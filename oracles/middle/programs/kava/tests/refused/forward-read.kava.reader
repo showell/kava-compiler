@@ -1,18 +1,18 @@
 kava-reader 1
 file	"forward-read.kava"
 strip_edits	4
-strip_edits	0	{start=276, end=281, text=""}
-strip_edits	1	{start=287, end=292, text=""}
-strip_edits	2	{start=293, end=298, text=""}
-strip_edits	3	{start=372, end=377, text=""}
+strip_edits	0	{start=304, end=309, text=""}
+strip_edits	1	{start=315, end=320, text=""}
+strip_edits	2	{start=321, end=326, text=""}
+strip_edits	3	{start=400, end=405, text=""}
 checked_edits	7
-checked_edits	0	{start=276, end=281, text=""}
-checked_edits	1	{start=287, end=292, text=""}
-checked_edits	2	{start=293, end=298, text=""}
-checked_edits	3	{start=303, end=309, text="{ const result ="}
-checked_edits	4	{start=328, end=328, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-read.kava, line 3)\"); return result; }"}
-checked_edits	5	{start=372, end=377, text=""}
-checked_edits	6	{start=382, end=382, text=" if (!($kava_is_i32(limit))) $kava_fail(\"kava: type limit: i32 failed (forward-read.kava, line 7)\");"}
+checked_edits	0	{start=304, end=309, text=""}
+checked_edits	1	{start=315, end=320, text=""}
+checked_edits	2	{start=321, end=326, text=""}
+checked_edits	3	{start=331, end=337, text="{ const result ="}
+checked_edits	4	{start=356, end=356, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-read.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=400, end=405, text=""}
+checked_edits	6	{start=410, end=410, text=" if (!($kava_is_i32(limit))) $kava_fail(\"kava: type limit: i32 failed (forward-read.kava, line 7)\");"}
 body_wraps	0
 uses	12
 uses	0	{name="clamp", index=1, line=3, column=10, role=Bound, code=Ordinary}

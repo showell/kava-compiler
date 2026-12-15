@@ -1,5 +1,2 @@
 kava-found 1
-moves	0
-appends	0
-takes	0
-take-calls	0
+refused	builtins	4	9	builtins: `Object.defineProperty` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins

@@ -1,10 +1,10 @@
 kava-reader 1
 file	"timer-global.kava"
 strip_edits	1
-strip_edits	0	{start=348, end=355, text=""}
+strip_edits	0	{start=362, end=369, text=""}
 checked_edits	2
-checked_edits	0	{start=348, end=355, text=""}
-checked_edits	1	{start=362, end=362, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (timer-global.kava, line 5)\");"}
+checked_edits	0	{start=362, end=369, text=""}
+checked_edits	1	{start=376, end=376, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (timer-global.kava, line 5)\");"}
 body_wraps	0
 uses	9
 uses	0	{name="xs", index=1, line=5, column=7, role=Bound, code=Ordinary}

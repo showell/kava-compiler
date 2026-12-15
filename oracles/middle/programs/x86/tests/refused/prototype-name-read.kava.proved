@@ -1,7 +1,2 @@
 kava-proved 1
-judged	false
-traps	0
-declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+refused	builtins	6	30	builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else

@@ -1,0 +1,1 @@
+kava: builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else (line 6, column 30)

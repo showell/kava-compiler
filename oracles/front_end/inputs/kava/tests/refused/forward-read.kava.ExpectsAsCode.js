@@ -1,4 +1,4 @@
-// refused: type: `limit` is declared at line 7; JavaScript throws if it's read before then: move the declaration up (line 6, column 22)
+// refused: `limit` is read here, but it is declared at line 7; JavaScript throws if it's read before then: move the declaration above this read (line 6, column 22)
 // General policy: a `let`'s, a `const`'s or a class's read before its declaration, in straight-line code, throws in node.
 function clamp(x     , most     )      {
   return Math.min(x, most);

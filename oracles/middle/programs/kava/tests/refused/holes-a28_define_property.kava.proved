@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	4	25	type: `xs` is i64[], and `defineProperty` is a method of a value with no known type, so untyped code could change it: type that value as the type it holds, or keep `xs` from it
+refused	builtins	4	9	builtins: `Object.defineProperty` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins

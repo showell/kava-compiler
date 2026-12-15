@@ -1,5 +1,2 @@
 kava-found 1
-moves	0
-appends	0
-takes	0
-take-calls	0
+refused	builtins	4	9	builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`

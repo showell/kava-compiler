@@ -5,7 +5,7 @@
    (Middle.Kava_program.ruled, then its arity step), and held to the
    refusal line of its `<program>.proved`, or to its being read.
 
-     compare_proved.exe <oracles/middle/programs> <steps> <oracles/middle/divergences.txt>
+     compare_proved.exe <oracles/middle/programs> <steps>
 
    <steps> is the format's steps in KavaProgram.read_steps' order, comma
    separated: found_format.shale's FOUND_STEPS, then proved_format.shale's
@@ -19,11 +19,6 @@
      `judged` line; its tables are U5's, not compared here);
    - match, a refusal: the oracle refuses at a step the port has, and the
      port's refusal line is the oracle's, byte for byte;
-   - differs as listed: a program the divergences list names (the same list
-     the found compare reads; its `expect` line is a refusal line of this
-     format too): the port's refusal line is the listed one. A listed
-     program whose port matches the oracle again, or gives anything else,
-     differs; so does an entry naming no program;
    - later layer: the oracle refuses at the type rules or the contracts,
      and the port passes every step before them (it may refuse at arity,
      the step after them, which it can't yet order against them);
@@ -79,31 +74,9 @@ let step_word line = match String.split_on_char '\t' line with "refused" :: step
 
 let said (outcome : outcome) = match outcome with Refused line -> line | Read { is_judged } -> Printf.sprintf "read, judged %b" is_judged
 
-type divergence = { program : string; outcome : string; reason : string }
-
-(* The divergences list, as compare_found reads it. *)
-let divergences path =
-  let fail why = Printf.printf "proved rules: %s: %s\n" path why; exit 2 in
-  let field line =
-    match String.index_opt line '\t' with
-    | Some at -> (String.sub line 0 at, String.sub line (at + 1) (String.length line - at - 1))
-    | None -> fail ("a line with no tab: " ^ line)
-  in
-  let rec blocks listed lines =
-    match lines with
-    | [] -> List.rev listed
-    | line :: rest when line = "" || line.[0] = '#' -> blocks listed rest
-    | a :: b :: c :: rest -> (
-      match (field a, field b, field c) with
-      | ("program", program), ("expect", outcome), ("why", reason) when reason <> "" -> blocks ({ program; outcome; reason } :: listed) rest
-      | _ -> fail ("a block is not `program`, `expect` and `why`, each given: " ^ a))
-    | line :: _ -> fail ("a block cut short: " ^ line)
-  in
-  blocks [] (String.split_on_char '\n' (read path))
-
 let () =
   match Sys.argv with
-  | [| _; folder; steps; listed_path |] ->
+  | [| _; folder; steps |] ->
     let order = String.split_on_char ',' steps in
     (match List.filter (fun s -> rank order s = None) later_steps with
      | [] -> ()
@@ -111,27 +84,14 @@ let () =
        Printf.printf "proved rules: the steps given (%s) don't name %s\n" steps (String.concat ", " missing);
        exit 2);
     let all = programs folder in
-    let listed_by_path = Hashtbl.create 16 in
-    let listed = divergences listed_path in
-    List.iter
-      (fun entry ->
-        let path = Filename.concat folder entry.program in
-        if Hashtbl.mem listed_by_path path then (Printf.printf "proved rules: %s lists %s twice\n" listed_path entry.program; exit 2);
-        Hashtbl.replace listed_by_path path entry)
-      listed;
-    let reads = ref 0 and refusals = ref 0 and listed_matched = ref 0 and later_layer = ref 0 and differing = ref [] in
+    let reads = ref 0 and refusals = ref 0 and later_layer = ref 0 and differing = ref [] in
     let differ path detail = differing := (path, detail) :: !differing in
-    List.iter (fun entry -> if not (List.mem (Filename.concat folder entry.program) all) then differ entry.program "listed as a divergence, but no such program") listed;
     List.iter
       (fun path ->
         let oracle = oracle_outcome (path ^ ".proved") (read (path ^ ".proved")) in
-        match (port_outcome ~file:(Filename.basename path) (read path), Hashtbl.find_opt listed_by_path path) with
-        | Error why, _ -> differ path ("the run broke: " ^ why)
-        | Ok got, Some entry ->
-          if got = oracle then differ path "listed as a divergence, but the port matches the oracle again: drop its entry"
-          else if got = Refused entry.outcome then incr listed_matched
-          else differ path (Printf.sprintf "listed as a divergence (%s):\n    listed: %s\n    port:   %s" entry.reason entry.outcome (said got))
-        | Ok got, None -> (
+        match port_outcome ~file:(Filename.basename path) (read path) with
+        | Error why -> differ path ("the run broke: " ^ why)
+        | Ok got -> (
           match oracle with
           | Refused line when List.mem (step_word line) later_steps -> (
             (* kava passed every step before the oracle's, so the port may
@@ -144,10 +104,10 @@ let () =
           | _ -> differ path (Printf.sprintf "\n    oracle: %s\n    port:   %s" (said oracle) (said got))))
       all;
     let differing = List.rev !differing in
-    Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d differ as listed (%s); %d refused by a later layer (%s); %d differ\n"
-      (!reads + !refusals) (List.length all) !reads !refusals !listed_matched listed_path !later_layer (String.concat ", " later_steps) (List.length differing);
+    Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d refused by a later layer (%s); %d differ\n"
+      (!reads + !refusals) (List.length all) !reads !refusals !later_layer (String.concat ", " later_steps) (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->
-    Printf.eprintf "usage: %s <oracles/middle/programs> <steps, comma separated> <oracles/middle/divergences.txt>\n" Sys.argv.(0);
+    Printf.eprintf "usage: %s <oracles/middle/programs> <steps, comma separated>\n" Sys.argv.(0);
     exit 2
