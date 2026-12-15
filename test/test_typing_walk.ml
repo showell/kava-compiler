@@ -228,6 +228,15 @@ let () =
     (outcome "type Count = i32;\nclass C {\n  n: Count = \"s\";\n}\nconst c: C = new C();\nconsole.log(c.n);\n")
     "kava: type: `C`'s field `n` is given `\"s\"`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = \"s\"` in the constructor (line 3, column 3)"
 
+(* ---- A Map's key or a Set's item named by an alias: Type_syntax refuses
+   the name as it reads the type, before the aliases resolve, and says to
+   write the key type out. ---- *)
+let () =
+  let program key = "type Name = string;\nconst s: Set<" ^ key ^ "> = new Set();\ns.add(\"a\");\nconsole.log(s.has(\"a\"));\n" in
+  same_text "an alias as a Set's item is refused: write the key type out" (outcome (program "Name"))
+    "kava: a Map's key or a Set's item is a string, an i32 or an i64 written out, not a name like `Name`, even an alias of one: write the key type out, not `Name`, or key an object by a string or an integer id (line 2, column 14)";
+  same_text "near miss: the key type written out is read" (outcome (program "string")) "ok"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
