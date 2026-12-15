@@ -93,7 +93,12 @@ let string_constant_bits shared text =
   in
   String_layout.boxed_bits address
 
-type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t }
+(* A loop's or a switch's labels, innermost first in the context: where a
+   `break` goes, where a `continue` goes (none for a switch, which a
+   `continue` passes through to its loop), and the source's labels it
+   carries, by their numbers (the parser's), for `break l` and
+   `continue l`. *)
+type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t option; labels : int list }
 
 type context = {
   shared : shared;
@@ -1085,13 +1090,13 @@ let rec statement ctx (s : statement) =
       statement ctx yes;
       (match no with Empty -> () | _ -> Code.else_ ctx.code label; statement ctx no);
       Code.end_ ctx.code label
-  | While { test; body; order = Test_first; _ } ->
-      loop ctx ~test_first:(Some test) ~body ~update:None ~test_after:None
-  | While { test; body; order = Test_after; _ } ->
-      loop ctx ~test_first:None ~body ~update:None ~test_after:(Some test)
-  | For { init; test; update; body; _ } ->
+  | While { test; body; order = Test_first; labels } ->
+      loop ctx ~labels ~test_first:(Some test) ~body ~update:None ~test_after:None
+  | While { test; body; order = Test_after; labels } ->
+      loop ctx ~labels ~test_first:None ~body ~update:None ~test_after:(Some test)
+  | For { init; test; update; body; labels; _ } ->
       statement ctx init;
-      loop ctx ~test_first:test ~body ~update ~test_after:None
+      loop ctx ~labels ~test_first:test ~body ~update ~test_after:None
   | Block_statement { statements; _ } -> List.iter (statement ctx) statements
   | Return Undefined -> add ctx Wasm_instr.Return
   | Return e ->
@@ -1099,7 +1104,7 @@ let rec statement ctx (s : statement) =
        | Some kind -> known ctx ~kind e
        | None -> invalid_arg "Lower: a value returned from a void function");
       add ctx Wasm_instr.Return
-  | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; _ }
+  | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ }
     when (match Node_kinds.natural ctx.shared.facts iterable with Some (Array_boxed _) -> true | _ -> false) ->
       (* An array's items by a counted loop: an i32 place from 0, below the
          length read again each pass (a body that pushes is walked into its
@@ -1125,14 +1130,14 @@ let rec statement ctx (s : statement) =
       place_written ctx target;
       local_get ctx place; i32_const ctx 1; numeric ctx Numeric_op.I32_add; local_set ctx place;
       let continue_label = Code.block ctx.code Block_type.Empty in
-      ctx.loops <- { exit_label; continue_label } :: ctx.loops;
+      ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;
       Code.br ctx.code top;
       Code.end_ ctx.code top;
       Code.end_ ctx.code exit_label
-  | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; _ } ->
+  | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ } ->
       (* A string's characters by code point (String_reads' character): a
          byte place from 0 to its count of bytes, moved past the
          character's own count of bytes before the body runs, so a body
@@ -1163,7 +1168,7 @@ let rec statement ctx (s : statement) =
       numeric ctx Numeric_op.I32_add;
       local_set ctx place;
       let continue_label = Code.block ctx.code Block_type.Empty in
-      ctx.loops <- { exit_label; continue_label } :: ctx.loops;
+      ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;
@@ -1171,19 +1176,79 @@ let rec statement ctx (s : statement) =
       Code.end_ ctx.code top;
       Code.end_ ctx.code exit_label
   | Break None -> (match ctx.loops with l :: _ -> Code.br ctx.code l.exit_label | [] -> invalid_arg "Lower: break")
-  | Continue None -> (match ctx.loops with l :: _ -> Code.br ctx.code l.continue_label | [] -> invalid_arg "Lower: continue")
+  | Break (Some label) -> Code.br ctx.code (labelled ctx label).exit_label
+  | Continue None -> (
+      match List.find_opt (fun l -> l.continue_label <> None) ctx.loops with
+      | Some { continue_label = Some c; _ } -> Code.br ctx.code c
+      | _ -> invalid_arg "Lower: continue")
+  | Continue (Some label) -> (
+      match (labelled ctx label).continue_label with
+      | Some c -> Code.br ctx.code c
+      | None -> invalid_arg "Lower: continue to a label of no loop")
+  | Switch { discriminant; cases; _ } -> switched ctx discriminant cases
   | Empty -> ()
   | _ -> invalid_arg "Lower: a statement Lower_refusals refuses"
+
+(* The loop a `break l` or `continue l` names. *)
+and labelled ctx label =
+  match List.find_opt (fun l -> List.mem label l.labels) ctx.loops with
+  | Some l -> l
+  | None -> invalid_arg "Lower: a label of no loop"
+
+(* A switch: its discriminant once, into a local; then a block for each
+   case, nested so that ending case k's block starts case k's statements,
+   which run on into case k + 1's (fall-through), all in an exit block a
+   `break` leaves by. Inside the innermost, the dispatch: each case's test
+   in written order, `===` to the discriminant, the first that holds
+   branching to its case; none holding, to the default's case wherever it
+   is written, or out. A test runs only until one holds, as in
+   JavaScript. *)
+and switched ctx discriminant cases =
+  let facts = ctx.shared.facts in
+  let kind = Node_kinds.switch_kind facts discriminant cases in
+  known ctx ~kind discriminant;
+  let d = new_local ctx kind in
+  local_set ctx d;
+  let exit_label = Code.block ctx.code Block_type.Empty in
+  let count = List.length cases in
+  (* Blocks for cases count - 1 down to 0, case 0's innermost. *)
+  let blocks = Array.make count exit_label in
+  for k = count - 1 downto 0 do blocks.(k) <- Code.block ctx.code Block_type.Empty done;
+  List.iteri
+    (fun k (case : case) ->
+      match case.test with
+      | Some test ->
+          local_get ctx d;
+          known ctx ~kind test;
+          (match kind with
+           | Text_boxed -> runtime_call ctx Runtime.equal_routine
+           | _ -> numeric ctx (comparison kind Strict_equal));
+          Code.br_if ctx.code blocks.(k)
+      | None -> ())
+    cases;
+  let rec default_at k = function
+    | [] -> None
+    | (case : case) :: rest -> if case.test = None then Some k else default_at (k + 1) rest
+  in
+  (match default_at 0 cases with Some k -> Code.br ctx.code blocks.(k) | None -> Code.br ctx.code exit_label);
+  ctx.loops <- { exit_label; continue_label = None; labels = [] } :: ctx.loops;
+  List.iteri
+    (fun k (case : case) ->
+      Code.end_ ctx.code blocks.(k);
+      List.iter (statement ctx) case.statements)
+    cases;
+  ctx.loops <- List.tl ctx.loops;
+  Code.end_ ctx.code exit_label
 
 (* A loop: an exit block, a loop, the test before the body (it leaves when
    false), the body in a continue block, the update, the test after, then
    back to the top. *)
-and loop ctx ~test_first ~body ~update ~test_after =
+and loop ctx ~labels ~test_first ~body ~update ~test_after =
   let exit_label = Code.block ctx.code Block_type.Empty in
   let top = Code.loop ctx.code Block_type.Empty in
   Option.iter (fun test -> tested ctx test; numeric ctx Numeric_op.I32_eqz; Code.br_if ctx.code exit_label) test_first;
   let continue_label = Code.block ctx.code Block_type.Empty in
-  ctx.loops <- { exit_label; continue_label } :: ctx.loops;
+  ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
   statement ctx body;
   ctx.loops <- List.tl ctx.loops;
   Code.end_ ctx.code continue_label;

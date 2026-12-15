@@ -9,6 +9,7 @@ divide-signs.kava
 for-of-written.kava
 literal-answer-arithmetic.kava
 literal-fold.kava
+loops-labelled.kava
 math-round-edges.kava
 math-round-sweep.kava
 object-field-order.kava
@@ -22,6 +23,7 @@ string-joins.kava
 string-order-equal.kava
 string-slices.kava
 string-utf16-lengths.kava
+switch-edges.kava
 to-number.kava
 trap-field-compound.kava
 trap-field-step.kava

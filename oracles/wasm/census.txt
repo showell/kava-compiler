@@ -31,6 +31,7 @@ oracles/wasm/programs/kava/tests/wasm/integer-select.kava	19 traps: 18 checked, 
 oracles/wasm/programs/kava/tests/wasm/integer-wrap.kava	8 traps: 4 checked, 4 kept
 oracles/wasm/programs/kava/tests/wasm/loop-invariant.kava	18 traps: 18 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/math-edges.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/nested-loops.kava	16 traps: 16 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/number-sweep.kava	20 traps: 17 checked, 3 kept
 oracles/wasm/programs/kava/tests/wasm/number-text-joined.kava	1 traps: 0 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/number-text.kava	0 traps: 0 checked, 0 kept
@@ -50,6 +51,7 @@ oracles/wasm/programs/kava/tests/wasm/quotient-edges.kava	2 traps: 2 checked, 0 
 oracles/wasm/programs/kava/tests/wasm/quotient-remainder.kava	9 traps: 9 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-calls.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-char-codes.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/string-compare.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-concat.kava	4 traps: 3 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/string-grow.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-length.kava	1 traps: 1 checked, 0 kept
@@ -59,6 +61,7 @@ oracles/wasm/programs/kava/tests/wasm/string-printing.kava	2 traps: 2 checked, 0
 oracles/wasm/programs/kava/tests/wasm/string-search.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-slice-beside-pair.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-slice.kava	2 traps: 2 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/string-utf16.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-walk.kava	2 traps: 2 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/template-literals.kava	2 traps: 1 checked, 1 kept
@@ -115,6 +118,7 @@ oracles/wasm/extra/divide-signs.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/extra/for-of-written.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/literal-answer-arithmetic.kava	5 traps: 5 checked, 0 kept
 oracles/wasm/extra/literal-fold.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/loops-labelled.kava	7 traps: 7 checked, 0 kept
 oracles/wasm/extra/math-round-edges.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/math-round-sweep.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/object-field-order.kava	0 traps: 0 checked, 0 kept
@@ -128,6 +132,7 @@ oracles/wasm/extra/string-joins.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/string-order-equal.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/string-slices.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/string-utf16-lengths.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/switch-edges.kava	8 traps: 8 checked, 0 kept
 oracles/wasm/extra/to-number.kava	6 traps: 0 checked, 6 kept
 oracles/wasm/extra/trap-field-compound.kava	2 traps: 2 checked, 0 kept
 oracles/wasm/extra/trap-field-step.kava	2 traps: 2 checked, 0 kept

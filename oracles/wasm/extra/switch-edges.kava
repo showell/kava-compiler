@@ -1,0 +1,74 @@
+// switch at its edges: fall-through from case to case, a default in the
+// middle (taken when nothing matches, and fallen into), no match and no
+// default, a case's test run only until one holds, strings and integers,
+// and `break` and `continue` inside a loop inside a case; held to node.
+function probe(n: i32): i32 {
+  console.log("probe", n);
+  return n;
+}
+function named(k: i32): string {
+  let out: string = "";
+  switch (k) {
+    case 1:
+      out += "one ";
+    case 2:
+      out += "two ";
+      break;
+    default:
+      out += "other ";
+    case 3:
+      out += "three ";
+    case 4: {
+      out += "four ";
+      break;
+    }
+    case 5:
+      out += "five ";
+  }
+  return out + "|";
+}
+for (let k: i32 = 0; k < 7; k++) console.log(k, named(k));
+const word: string = "b";
+switch (word) {
+  case "a":
+    console.log("a");
+    break;
+  case "b":
+    console.log("b");
+  case "c":
+    console.log("c, fallen into");
+}
+switch (9) {
+  case 1:
+    console.log("never");
+}
+switch (2) {
+  case probe(1):
+    console.log("matched 1");
+    break;
+  case probe(2):
+    console.log("matched 2");
+    break;
+  case probe(3):
+    console.log("matched 3");
+}
+let total: i32 = 0;
+for (let i: i32 = 0; i < 6; i++) {
+  switch (i % 3) {
+    case 0:
+      for (let j: i32 = 0; j < 10; j++) {
+        if (j === 2) continue;
+        if (j > 4) break;
+        total += j;
+      }
+      break;
+    case 1:
+      if (i > 3) continue;
+      total += 100;
+      break;
+    default:
+      total += 1000;
+  }
+  total += 10000;
+}
+console.log(total);

@@ -149,3 +149,12 @@ and arm_kind facts (e : expression) =
   | Number (f, _) | Unary { operator = Negate | Plus; operand = Number (f, _); _ } ->
       if Float.is_integer f then None else Some Value_kind.F64
   | _ -> natural facts e
+(* A switch's kind, its tests compared at: its discriminant's, or, for a
+   bare literal, its first test's that has one; a number where none has. *)
+let switch_kind facts discriminant (cases : case list) =
+  match natural facts discriminant with
+  | Some k -> k
+  | None -> (
+      match List.find_map (fun (case : case) -> Option.bind case.test (natural facts)) cases with
+      | Some k -> k
+      | None -> Value_kind.F64)

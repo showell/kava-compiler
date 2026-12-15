@@ -38,6 +38,7 @@ let rec statement_declarations table (s : statement) =
   | Block_statement { statements; _ } -> List.iter (statement_declarations table) statements
   | Function_declaration { definition; _ } -> function_declarations table definition
   | Labelled (_, inner) -> statement_declarations table inner
+  | Switch { cases; _ } -> List.iter (fun (case : case) -> List.iter (statement_declarations table) case.statements) cases
   | _ -> ()
 
 and function_declarations : 'name. _ -> 'name function_shape -> unit =

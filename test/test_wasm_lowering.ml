@@ -70,9 +70,10 @@ let () =
   compiled "function g(): void { }\nfunction f(): void { g(); }\nf();";
   refused "let x: number = 1;\nconsole.log(x = 2);" "an assignment used as a value";
   compiled "let x: number = 1;\nx = 2;\nconsole.log(x);";
-  refused "outer: for (let i: number = 0; i < 2; i++) { console.log(i); }" "a labelled loop";
+  compiled "outer: for (let i: number = 0; i < 2; i++) { console.log(i); }";
+  refused "const x: i32 = 1;\nblock: { if (x > 0) break block; console.log(x); }" "a label on a statement that is not a loop";
   compiled "for (let i: number = 0; i < 2; i++) { console.log(i); }";
-  refused "let i: number = 0;\nwhile (i < 3) { i++; switch (i) { case 1: break; } }" "switch";
+  compiled "let i: number = 0;\nwhile (i < 3) { i++; switch (i) { case 1: break; } }";
   compiled "const o: { a: number } = { a: 1 };\nconsole.log(o.a);";
   refused "const o: { a: number } = { a: 1 };\nconsole.log(o);" "printing an object";
   compiled "const o: { a: number, b: string } = { b: \"x\", a: 1 };\no.a += 2;\no.b += \"y\";\nconsole.log(o.a, o.b);";
@@ -96,7 +97,7 @@ let () =
   refused "try { console.log(1); } catch (e) { }" "try";
   refused "let x;\nx = 1;\nconsole.log(x);" "a declaration with no value";
   compiled "const x: i32 = 1;\nconsole.log(~x);";
-  refused "for (let i: number = 0; i < 2; i++) { inner: for (;;) { break inner; } }" "a labelled loop";
+  compiled "for (let i: number = 0; i < 2; i++) { inner: for (;;) { break inner; } }";
   refused "const f = (x: number): number => x;\nconsole.log(1);" "a function value (closures come later)";
   compiled "const s: string = \"ab\";\nfor (const c of s) console.log(c);";
   (* A string literal's integer answer is refused as a typed string's is,

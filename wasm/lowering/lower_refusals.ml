@@ -20,7 +20,7 @@ type refusal = { what : string; position : Lexer.source_position option }
 
 exception Refused of refusal
 
-let supported = "W6 compiles numbers, integers, booleans, strings, arrays, objects, if, loops, functions, Math's instructions and console.log"
+let supported = "W6 compiles numbers, integers, booleans, strings, arrays, objects, if, loops, switch, functions, Math's instructions and console.log"
 
 let text r =
   let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
@@ -259,7 +259,6 @@ let statement_expression facts own ~at (e : expression) =
         arguments
   | _ -> expression facts own ~at e
 
-let labels_refused labels at = if labels <> [] then refuse "a labelled loop" at
 
 let rec statement facts own ~top ~at (s : statement) =
   match s with
@@ -289,11 +288,11 @@ let rec statement facts own ~top ~at (s : statement) =
       statement facts own ~top:false ~at yes;
       statement facts own ~top:false ~at no
   | While { test; body; labels; _ } ->
-      labels_refused labels at;
+      ignore labels;
       expression facts own ~at test;
       statement facts own ~top:false ~at body
   | For { labels; init; test; update; body; _ } ->
-      labels_refused labels at;
+      ignore labels;
       statement facts own ~top:false ~at init;
       Option.iter (expression facts own ~at) test;
       Option.iter (statement_expression facts own ~at) update;
@@ -302,20 +301,36 @@ let rec statement facts own ~top ~at (s : statement) =
   | Return Undefined -> ()
   | Return e -> expression facts own ~at e
   | Break None | Continue None | Empty -> ()
-  | Break (Some _) | Continue (Some _) | Labelled _ -> refuse "a label" at
-  | For_of { labels = []; pattern = Leaf (To_name (_, Local { binding; _ }, name_at)); iterable; body; _ }
+  | Break (Some _) | Continue (Some _) -> ()
+  | Labelled _ -> refuse "a label on a statement that is not a loop" at
+  | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, name_at)); iterable; body; _ }
     when Node_kinds.natural facts iterable = Some Value_kind.Text_boxed ->
       expression facts own ~at iterable;
       kind_named facts binding (Some name_at);
       statement facts own ~top:false ~at body
-  | For_of { labels = []; pattern = Leaf (To_name (_, Local { binding; _ }, name_at)); iterable; body; position; _ }
+  | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, name_at)); iterable; body; position; _ }
     when (match Node_kinds.natural facts iterable with Some (Array_boxed _) -> true | _ -> false) ->
       ignore (lowered_items facts iterable ~what:"" (Some position));
       expression facts own ~at iterable;
       kind_named facts binding (Some name_at);
       statement facts own ~top:false ~at body
   | For_of { position; _ } -> refuse "a for-of of anything but a string or an array into a name" (Some position)
-  | Switch _ -> refuse "switch" at
+  | Switch { discriminant; cases; _ } ->
+      expression facts own ~at discriminant;
+      let kind = Some (Node_kinds.switch_kind facts discriminant cases) in
+      List.iter
+        (fun (case : case) ->
+          Option.iter
+            (fun test ->
+              expression facts own ~at test;
+              match kind, Node_kinds.natural facts test with
+              | _, None -> ()
+              | Some k, Some t when Value_kind.equal k t -> ()
+              | Some Value_kind.F64, Some Value_kind.I64 -> ()
+              | _ -> refuse "a switch case whose test is not of its discriminant's kind" at)
+            case.test;
+          List.iter (statement facts own ~top:false ~at) case.statements)
+        cases
   | Throw (_, position) -> refuse "throw" (Some position)
   | Try _ -> refuse "try" at
 

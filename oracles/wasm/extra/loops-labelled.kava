@@ -1,0 +1,31 @@
+// Labelled loops: `break` to an outer `for`, `while` and `for ... of`
+// from two loops in, `break` to the innermost by its label, and a labelled
+// `break` out of a switch inside a loop; held to node.
+let found: string = "";
+outer: for (let i: i32 = 0; i < 5; i++) {
+  let j: i32 = 0;
+  middle: while (j < 5) {
+    for (const c of "xyz") {
+      if (c === "y") continue;
+      if (i * j > 6) break outer;
+      if (j === 3) break middle;
+      found += "" + i + j + c + " ";
+    }
+    j++;
+  }
+}
+console.log(found);
+let n: i32 = 0;
+const xs: i32[] = [1, 2, 3, 4];
+walk: for (const x of xs) {
+  inner: for (let k: i32 = 0; k < 3; k++) {
+    if (k === x) break inner;
+    switch (x) {
+      case 3:
+        break walk;
+      default:
+        n += x * 10 + k;
+    }
+  }
+}
+console.log(n);
