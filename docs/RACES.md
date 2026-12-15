@@ -48,7 +48,12 @@ held by Shale's timing lock rather than by pinning alone.
 Date; this repository's commit; Roc's version and the Roc sources' origin
 commit; node's version and flags; the sizes; the method above; the box as
 measured (load, steal, others on core 1, and any other job that ran);
-both medians with their spreads; the verdict in words.
+both medians with their spreads; the verdict in words. The script prints
+the commit, the versions, the sizes, the box and the medians; the date,
+the Roc sources' origin and any other job are added by whoever records
+the verdict. The kava side has no optimization levels: kava_to_wasm
+writes one module, with the real free (`Listing`, not the debugging
+`Poisoning`).
 
 ## Verdicts
 
@@ -61,7 +66,7 @@ both medians with their spreads; the verdict in words.
 
 - **Verdict:** kava-wasm is 2.32x slower than roc-wasm (medians of 3;
   the gap is far wider than either spread).
-- **Commit:** kava-compiler 255fc04f (branch races, before its merge).
+- **Commit:** kava-compiler 255fc04f (merged fast-forward, so the hash is master's).
 - **Contestants:** Roc 0.1.0_RC1 (`--opt=speed --target=wasm32`), its
   sources copied from roc-js-interpreter 13fc2eb6, last changed there at
   10eacb3d; roc-wasm's module 8488 bytes, kava-wasm's 21027 bytes.
