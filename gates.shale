@@ -71,13 +71,13 @@ const FOUND = "found: 1603 of 1603 match (1392 Founds, 211 refusals); 0 refused 
 -- compared whole: its tables, signatures and traps (checks/proved_lines.ml).
 -- Held exactly; about 1.2 s.
 const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals); 26 refused by a later layer (contracts); 0 differ"
--- U8's compilers' tree (C3): each program's top-level expects dropped,
--- checked against the reparse with expects cut, and every function visited.
 -- U8-b's trap texts: each trap's quoted operation and place present in its
 -- program's checked build, and each trapping wasm run printing one of its
 -- traps' messages (checks/trap_texts_in_checked.ml).
 const TRAP_TEXTS = "trap texts: 2814 of 2814 traps' strings in 820 programs' checked builds (105 traps print nothing); 208 programs a later layer; 0 differ"
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
+-- U8's compilers' tree (C3): each program's top-level expects dropped,
+-- checked against the reparse with expects cut, and every function visited.
 const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the reparse's statements by start; 1026 programs' functions all visited; 0 differ"
 -- Gate 3's wasm runtime compare (scripts/wasm_runtime_compare.shale): the
 -- runtime's routines against oracles/wasm/runtime/runtime.txt, the bodies
@@ -219,8 +219,7 @@ function reader()
   return nil
 end
 
--- Gate 3's compare of U3: the hand ownership rules' `kava-found 1`
--- lines against the oracles (FOUND).
+-- Gate 3's trap texts (U8-b): TRAP_TEXTS and TRAP_RUNS, held exactly.
 function trap_texts()
   local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/trap_texts_in_checked.exe", "--", "oracles/middle/programs", "oracles/wasm/programs"}, {timeout_ms = 120000, tail = 40})
   local t = re_find(r.out, "trap texts: [^\n]*")
@@ -235,6 +234,8 @@ function trap_texts()
   print("ok   3 " .. t.text .. "; " .. u.text .. " (" .. r.ms .. " ms)")
 end
 
+-- Gate 3's compare of U3: the hand ownership rules' `kava-found 1`
+-- lines against the oracles (FOUND).
 function proved_rules()
   local steps = {}
   for s in FOUND_STEPS do push(steps, s) end
