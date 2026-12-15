@@ -37,7 +37,7 @@ let () =
     let digest =
       Digest.to_hex
         (Digest.string
-           (String.concat "\n" (List.concat (List.mapi (fun position (folder, paths) -> Long_lists.map (each position folder) paths) listed))))
+           (String.concat "\n" (Long_lists.concat_map (fun (position, (folder, paths)) -> Long_lists.map (each position folder) paths) (Long_lists.mapi (fun position listing -> (position, listing)) listed))))
     in
     let counts = Long_lists.map (fun (folder, paths) -> Printf.sprintf "%d under %s" (List.length paths) folder) listed in
     Printf.printf "files %s; digest %s\n" (String.concat ", " counts) digest
