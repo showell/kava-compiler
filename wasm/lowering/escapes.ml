@@ -4,28 +4,29 @@
    1. One walk a function, the top-level functions first and `_start`
       last (so `_start` knows which top-level bindings a function reads).
       A union-find covers the function's heap-kind bindings, its sites
-      and the fresh values it meets. `x = e` joins x's class with e's. An
-      item or field read is its container's class: a value stored into a
-      container is read back out of it, so the two share a fate (a fresh
-      class for the read, as the plan first said, would let `o.k = s;
-      return o.k` return s with s unmarked). A call's result is a fresh
-      class, a value this function didn't make.
-   2. A store (`c.k = v`, `c[i] = v`, `c.push(v)`, a literal's item) is
-      settled after its function's walk, in written order: into a class
-      holding only this function's own values, v joins c's class; into a
-      class holding a parameter, a call's result or a top-level binding,
-      v is marked Into_heap or Into_global and the two stay apart, so a
-      value pushed onto a parameter's array doesn't make the parameter
-      kept. (Settled in order, a later join can make an earlier target
-      foreign; either answer is sound, the join being the coarser.)
+      and the fresh values it meets. `x = e` joins x's class with e's. A
+      call's result is a fresh class, a value this function didn't make.
+      Each class has a contents class a field (Steensgaard's points-to,
+      field by field; an array's items are its one field, ""): what is
+      stored into its values (`c.k = v`, `c[i] = v`, `c.push(v)`, a
+      literal's items) joins that field's contents, and an item or field
+      read is them, so `o.k = s; return o.k` returns s's class. Joining
+      two classes joins their fields' contents too. A container and what it holds
+      stay apart: a fresh object holding a global's value is not itself
+      kept where the global is.
+   2. A container's fate flows down to its contents, never up: the
+      contents of a returned, kept or global value escape with it, and
+      the contents of a parameter's or a call's result's value are memory
+      this function didn't make (Into_heap), so a value pushed onto a
+      parameter's array escapes while the parameter stays not kept.
    3. Summaries, callee first over Tarjan's components, a worklist inside
       one: a parameter whose class is marked is Kept, once, and each
       argument passed to it is marked Kept_by_callee, which may make its
       own function's parameter Kept in turn.
    4. Globals: from each class holding a top-level binding, a value
-      reaches the arguments passed to a parameter in its class, the
-      results of calls to a function returning it, and what is stored
-      into it; then downward too, to the parameters those are passed to.
+      reaches its contents, the arguments passed to a parameter in its
+      class and the results of calls to a function returning it; then
+      downward too, to the parameters those are passed to.
    5. Outcomes, from each site's class.
 
    Each part is linear: a walk a function, union-find with path halving
@@ -87,8 +88,9 @@ let flag_returned = 8
 let flag_unknown = 16
 let flag_into_heap = 32
 let flag_into_global = 64
-let foreign = flag_parameter lor flag_result lor flag_top
-let kept_marks = flag_returned lor flag_top lor flag_unknown lor flag_into_heap lor flag_into_global
+(* The contents of a value some caller keeps (step 3's Kept_by_callee). *)
+let flag_kept_inside = 128
+let kept_marks = flag_returned lor flag_top lor flag_unknown lor flag_into_heap lor flag_into_global lor flag_kept_inside
 
 (* A growable array of ints. *)
 module Ints = struct
@@ -146,6 +148,7 @@ type state = {
   parent : Ints.t;
   size : Ints.t;
   flags : Ints.t;
+  mutable fields : (string * int) list array;  (* a root's contents classes, by field *)
   units : unit_facts array;
   function_units : int Program_facts.Binding_table.t;  (* a top-level function's binding: its unit *)
   bindings : (int * int, int * Binding.t) Hashtbl.t;  (* (unit, binding): its node, and the binding *)
@@ -154,8 +157,6 @@ type state = {
   mutable made_count : int;
   positioned : (int * int, int) Hashtbl.t;  (* (form, offset): the site's number *)
   objects : int Physical.t;
-  mutable stores : (int * int) list;  (* the current unit's (value, container), newest first *)
-  mutable store_edges : (int * int) list;  (* (container, value) of each store kept apart *)
   edge_from : Ints.t;  (* an argument's node *)
   edge_caller : Ints.t;
   edge_callee : Ints.t;
@@ -176,6 +177,11 @@ let fresh st flags =
   Ints.push st.parent n;
   Ints.push st.size 1;
   Ints.push st.flags flags;
+  if n >= Array.length st.fields then begin
+    let bigger = Array.make (2 * n + 64) [] in
+    Array.blit st.fields 0 bigger 0 (Array.length st.fields);
+    st.fields <- bigger
+  end;
   n
 
 let rec find st n =
@@ -187,20 +193,45 @@ let rec find st n =
     find st grand
   end
 
+(* Joins two classes and, in turn, their contents, without recursion. *)
 let union st a b =
-  let ra = find st a and rb = find st b in
-  if ra <> rb then begin
-    let big, small = if st.size.items.(ra) >= st.size.items.(rb) then ra, rb else rb, ra in
-    st.parent.items.(small) <- big;
-    st.size.items.(big) <- st.size.items.(big) + st.size.items.(small);
-    st.flags.items.(big) <- st.flags.items.(big) lor st.flags.items.(small)
-  end
+  let pending = ref [ (a, b) ] in
+  while !pending <> [] do
+    match !pending with
+    | [] -> ()
+    | (a, b) :: rest ->
+        pending := rest;
+        let ra = find st a and rb = find st b in
+        if ra <> rb then begin
+          let big, small = if st.size.items.(ra) >= st.size.items.(rb) then ra, rb else rb, ra in
+          st.parent.items.(small) <- big;
+          st.size.items.(big) <- st.size.items.(big) + st.size.items.(small);
+          st.flags.items.(big) <- st.flags.items.(big) lor st.flags.items.(small);
+          (* The smaller class's fields move to the bigger, each once. *)
+          List.iter
+            (fun (key, c) ->
+              match List.assoc_opt key st.fields.(big) with
+              | Some held -> pending := (held, c) :: !pending
+              | None -> st.fields.(big) <- (key, c) :: st.fields.(big))
+            st.fields.(small);
+          st.fields.(small) <- []
+        end
+  done
+
+(* [n]'s contents class, made on first need. *)
+let contents_class st n ~key =
+  let r = find st n in
+  match List.assoc_opt key st.fields.(r) with
+  | Some c -> find st c
+  | None ->
+      let c = fresh st 0 in
+      st.fields.(r) <- (key, c) :: st.fields.(r);
+      c
 
 let mark st n flag =
   let r = find st n in
   st.flags.items.(r) <- st.flags.items.(r) lor flag
 
-let flags_at st n = st.flags.items.(find st n)
 
 (* ---- Kinds. ---- *)
 
@@ -293,7 +324,7 @@ let site st u form ~position (e : expression) ~keys =
    | None -> Physical.replace st.objects e number);
   n
 
-let stored st value container = st.stores <- (value, container) :: st.stores
+let stored st value container ~key = union st value (contents_class st container ~key)
 
 let returned st u n =
   mark st n flag_returned;
@@ -344,14 +375,14 @@ let rec value st u (e : expression) : int option =
   | Assign { target = To_name (_, Local { binding; _ }, _); value = right; _ } ->
       ignore (value st u right);
       binding_node st u binding
-  | Assign { target = To_member (receiver, _); operator; value = right; position; _ } ->
+  | Assign { target = To_member (receiver, field); operator; value = right; position; _ } ->
       st.near <- Some position;
       let r = value st u receiver in
       let v = value st u right in
       (match operator, r with
-       | Set, Some r -> (match v with Some v -> stored st v r | None -> ()); direct st right Use_stored ~callee:0 ~number:0 ~is_top_target:false
+       | Set, Some r -> (match v with Some v -> stored st v r ~key:field | None -> ()); direct st right Use_stored ~callee:0 ~number:0 ~is_top_target:false
        | Combine Add, Some r when operation_kind facts Typing_facts.Binary_operation position = Some Value_kind.Text_boxed ->
-           stored st (site st u Text_appended ~position:(Some position) e ~keys:[]) r
+           stored st (site st u Text_appended ~position:(Some position) e ~keys:[]) r ~key:field
        | _ -> ());
       v
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value = right; position; _ } ->
@@ -359,7 +390,7 @@ let rec value st u (e : expression) : int option =
       let r = value st u receiver in
       ignore (value st u key);
       let v = value st u right in
-      (match r, v with Some r, Some v -> stored st v r | _ -> ());
+      (match r, v with Some r, Some v -> stored st v r ~key:"" | _ -> ());
       direct st right Use_stored ~callee:0 ~number:0 ~is_top_target:false;
       v
   | Assign { position; _ } -> refused_form (Printf.sprintf "an assignment (line %d)" position.line)
@@ -369,19 +400,19 @@ let rec value st u (e : expression) : int option =
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (fresh st flag_top)
   | Member { receiver = Name ("Math", Global _, _); _ } -> None
   | Member { receiver; key = "length"; _ } when not (is_heap_value facts e) -> ignore (value st u receiver); None
-  | Member { receiver; _ } ->
+  | Member { receiver; key; _ } -> (
       let r = value st u receiver in
-      if is_heap_value facts e then r else None
-  | Index { receiver; key; _ } ->
+      match r with Some r when is_heap_value facts e -> Some (contents_class st r ~key) | _ -> None)
+  | Index { receiver; key; _ } -> (
       let r = value st u receiver in
       ignore (value st u key);
-      if is_heap_value facts e then r else None
+      match r with Some r when is_heap_value facts e -> Some (contents_class st r ~key:"") | _ -> None)
   | Array_lit (items, position) ->
       let n = site st u Array_literal ~position:(Some position) e ~keys:[] in
       List.iter
         (function
           | Single item ->
-              (match value st u item with Some v -> stored st v n | None -> ());
+              (match value st u item with Some v -> stored st v n ~key:"" | None -> ());
               direct st item Use_stored ~callee:0 ~number:0 ~is_top_target:false
           | Spread (_, p) -> refused_form (Printf.sprintf "a spread (line %d)" p.line))
         items;
@@ -391,8 +422,8 @@ let rec value st u (e : expression) : int option =
       let n = site st u Object_literal ~position:None e ~keys in
       List.iter
         (function
-          | Field { value = item; _ } ->
-              (match value st u item with Some v -> stored st v n | None -> ());
+          | Field { key; value = item } ->
+              (match value st u item with Some v -> stored st v n ~key | None -> ());
               direct st item Use_stored ~callee:0 ~number:0 ~is_top_target:false
           | Object_spread (_, p) -> refused_form (Printf.sprintf "a spread (line %d)" p.line))
         parts;
@@ -434,7 +465,7 @@ let rec value st u (e : expression) : int option =
     when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
-      (match value st u pushed with Some v -> stored st v r | None -> ());
+      (match value st u pushed with Some v -> stored st v r ~key:"" | None -> ());
       direct st pushed Use_stored ~callee:0 ~number:0 ~is_top_target:false;
       union st r (site st u Grown ~position:(Some position) e ~keys:[]);
       None
@@ -495,7 +526,9 @@ let rec statement st u (s : statement) =
       statement st u body
   | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, position)); iterable; body; _ } ->
       st.near <- Some position;
-      (match value st u iterable, binding_node st u binding with Some r, Some x -> union st x r | _ -> ());
+      (match value st u iterable, binding_node st u binding with
+       | Some r, Some x -> union st x (if Node_kinds.natural st.facts iterable = Some Value_kind.Text_boxed then r else contents_class st r ~key:"")
+       | _ -> ());
       statement st u body
   | For_of { position; _ } -> refused_form (Printf.sprintf "a for-of into a pattern (line %d)" position.line)
   | Block_statement { statements; _ } -> List.iter (statement st u) statements
@@ -515,19 +548,29 @@ let rec statement st u (s : statement) =
   | Try _ -> refused_form "try"
   | Labelled _ -> refused_form "a label on a statement that is not a loop"
 
-(* The current unit's stores, settled in written order (step 2). *)
-let settle_stores st =
-  List.iter
-    (fun (v, c) ->
-      let target = flags_at st c in
-      if target land foreign = 0 then union st v c
-      else begin
-        if target land flag_top <> 0 then mark st v flag_into_global;
-        if target land (flag_parameter lor flag_result) <> 0 then mark st v flag_into_heap;
-        st.store_edges <- (c, v) :: st.store_edges
+(* Step 2: each class's fate flows down to its contents, to a fixed
+   point; a class's flags only grow, so each is queued a bounded number of
+   times. *)
+let flowed_down st =
+  let work = Queue.create () in
+  for n = 0 to st.parent.length - 1 do if find st n = n then Queue.add n work done;
+  while not (Queue.is_empty work) do
+    let r = Queue.pop work in
+    List.iter (fun (_, c) ->
+      let c = find st c in
+      let f = st.flags.items.(r) in
+      let down =
+        f land (flag_returned lor flag_into_heap lor flag_into_global lor flag_unknown lor flag_kept_inside)
+        lor (if f land flag_top <> 0 then flag_into_global else 0)
+        lor (if f land (flag_parameter lor flag_result) <> 0 then flag_into_heap else 0)
+      in
+      let before = st.flags.items.(c) in
+      if before lor down <> before then begin
+        st.flags.items.(c) <- before lor down;
+        Queue.add c work
       end)
-    (List.rev st.stores);
-  st.stores <- []
+      st.fields.(r)
+  done
 
 (* ---- Summaries: Tarjan's components, callee first. ---- *)
 
@@ -599,9 +642,9 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
   Program_facts.Binding_table.iter (fun binding (order, _) -> Program_facts.Binding_table.replace function_units binding (order + 1)) facts.functions;
   let found = read.typed.ruled.owned.found in
   let st =
-    { facts; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); units; function_units;
+    { facts; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; units; function_units;
       bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; made = []; made_count = 0;
-      positioned = Hashtbl.create 256; objects = Physical.create 64; stores = []; store_edges = [];
+      positioned = Hashtbl.create 256; objects = Physical.create 64;
       edge_from = Ints.create (); edge_caller = Ints.create (); edge_callee = Ints.create (); edge_number = Ints.create ();
       results = []; near = None; lent = Program_facts.Binding_table.create 8; owned = Program_facts.Binding_table.create 8;
       handovers = Hashtbl.create 16; met = Hashtbl.create 16; lent_arguments = [] }
@@ -624,12 +667,10 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
           | Some n -> mark st n flag_parameter; units.(u).parameter_nodes.(number) <- Some n
           | None -> ())
         f.definition.parameters.names;
-      List.iter (statement st u) f.definition.statements;
-      settle_stores st)
+      List.iter (statement st u) f.definition.statements)
     functions;
   st.near <- None;
   List.iter (statement st 0) read.compilers_tree.statements;
-  settle_stores st;
   (* kava's handovers, each met by the walk at its place. *)
   Hashtbl.iter
     (fun key (h : Ownership_facts.handover) ->
@@ -649,6 +690,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
           Hashtbl.iter (fun (_, b) (n, _) -> if b = binding then mark st n flag_unknown) st.bindings
       | _ -> ())
     st.handovers;
+  flowed_down st;
   (* Step 3. *)
   let edges = st.edge_from.length in
   let edge_root e = find st st.edge_from.items.(e) in
@@ -681,11 +723,31 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
           Queue.add (u, number) work
         end
       in
+      (* An argument kept: its class, and everything it holds, field by field
+         (each root once), each a parameter of its caller kept in turn. *)
       let mark_argument e =
+        let caller = st.edge_caller.items.(e) in
+        let kept_here root =
+          if Hashtbl.mem inside caller then
+            List.iter (fun (u, number) -> if u = caller then keep u number) (table_list root_parameters root)
+        in
         let root = edge_root e in
         push_table kept_by root (st.edge_callee.items.(e), st.edge_number.items.(e));
-        if Hashtbl.mem inside st.edge_caller.items.(e) then
-          List.iter (fun (u, number) -> if u = st.edge_caller.items.(e) then keep u number) (table_list root_parameters root)
+        kept_here root;
+        let below = ref (List.rev_map snd st.fields.(root)) in
+        while !below <> [] do
+          match !below with
+          | [] -> ()
+          | c :: rest ->
+              below := rest;
+              let d = find st c in
+              if st.flags.items.(d) land flag_kept_inside = 0 then begin
+                st.flags.items.(d) <- st.flags.items.(d) lor flag_kept_inside;
+                push_table kept_by d (st.edge_callee.items.(e), st.edge_number.items.(e));
+                kept_here d;
+                below := List.rev_append (List.rev_map snd st.fields.(d)) !below
+              end
+        done
       in
       (* Arguments to callees already summed up. *)
       List.iter
@@ -718,8 +780,6 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
   Array.iteri (fun u (f : unit_facts) -> List.iter (fun n -> push_table returned_from (find st n) u) f.returns) units;
   let results_of = Hashtbl.create 64 in
   List.iter (fun (n, callee) -> push_table results_of callee (find st n)) st.results;
-  let stores_from = Hashtbl.create 64 in
-  List.iter (fun (c, v) -> push_table stores_from (find st c) (find st v)) st.store_edges;
   let reached = Array.make (nodes + Array.length units) false in
   let queue = Queue.create () in
   let reach n = if not reached.(n) then begin reached.(n) <- true; Queue.add n queue end in
@@ -729,7 +789,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
       if n >= nodes then List.iter reach (table_list results_of (n - nodes))
       else begin
         List.iter (fun u -> reach (unit_node u)) (table_list returned_from n);
-        List.iter reach (table_list stores_from n);
+        List.iter (fun (_, c) -> reach (find st c)) st.fields.(n);
         if down then
           List.iter
             (fun e -> match parameter_root st.edge_callee.items.(e) st.edge_number.items.(e) with Some r -> reach r | None -> ())

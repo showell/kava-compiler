@@ -192,3 +192,17 @@ let compiled ~file ~exports ~free_body text =
       | Ok (m, census, integer_answers) ->
           Compiled { wasm = m; bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps; integer_answers }
       | Error refusal -> Lowering_refused refusal)
+
+(* The analyses' facts of a program the lowering accepts (its refusals and
+   the export boundary's checks passed), for the review dump and the unit
+   plants: the program read, its facts and its escape facts; or the text
+   of what stopped it. Lower_exports.page_checked is not called by
+   module_of_read yet (it waits on the owner's call for corner_page). *)
+let analysed ~file ~exports text =
+  match Kava_program.read ~file text with
+  | Error (refusal : Refusal.t) -> Error ("kava refused: " ^ refusal.why)
+  | Ok read -> (
+      let facts = Program_facts.of_read ~exports read in
+      match Result.bind (Lower_refusals.check facts read.compilers_tree read.program_traps) (fun () -> Lower_exports.check facts) with
+      | Error refusal -> Error refusal.what
+      | Ok () -> Ok (read, facts, Escapes.of_program read facts))
