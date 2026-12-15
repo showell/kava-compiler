@@ -11,7 +11,20 @@
 
    An i32[] keeps the Roc's layout, its items doubles (the orchestrator's
    call on the plan's Q6); its integers are inside ±(2^31), each exact as a
-   double, so the conversions are exact. *)
+   double, so the conversions are exact.
+
+   Why there is no laid_out.ml: the Roc's x86/roc/LaidOut.roc decides on
+   bytecode, where an array's type is lost past its maker, so it follows
+   each laid-out array through the program and, at one use it can't prove
+   handles the layout (a store into an object, `===`, a top-level cell),
+   boxes every array of that layout in the whole program. This lowering
+   reads the typed tree, where kava proves every array's type at every
+   place it meets one, and every place reads the layout from that type by
+   this one rule, so no place can meet another layout and there is
+   nothing to miss. The cost is parity: where the Roc's rule missed, the
+   Roc boxed an i64[] that is words here, so counts of word arrays (and
+   COUNTED's instructions) may differ from the Roc's. What a program
+   prints can't: every kava i64 is inside ±(2^53 - 1), exact either way. *)
 
 type t = Doubles | Integer_doubles | Words | Bytes
 

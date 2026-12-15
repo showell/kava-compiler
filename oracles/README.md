@@ -252,7 +252,8 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
 - `wasm/extra/`: this repository's own wasm programs, each `.kava` beside
   its `.wasm-run`, listed in its MANIFEST; held by
   `scripts/wasm_programs_compare.shale`. A run's printed lines are node's,
-  running the program's strip; a trap plant's message, which node can't
+  running the program's strip, which `dune exec commands/kava_strip.exe --
+  <plant>.kava` prints (never written by hand); a trap plant's message, which node can't
   print, follows the lines node printed before it, and
   checks/trap_texts_in_checked.ml holds it without Trap_texts: in kava's
   trap form, its file the plant's, its quoted operation (or conversion)
