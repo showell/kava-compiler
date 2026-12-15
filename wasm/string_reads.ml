@@ -20,15 +20,7 @@ let byte_instructions ~text ~place ~ahead =
   [ local_get text; local_get place; num I32_add;
     load Memory_access.I32_load8_u ~align:0 ~offset:(String_layout.text_offset + ahead) ]
 
-(* The step past the character whose lead byte is in [lead]: [seen] its
-   UTF-16 units on (1, 2 from a lead 0xF0), and [place] its bytes (1, 2
-   from 0xC0, 3 from 0xE0, 4 from 0xF0). *)
-let past_character_instructions ~lead ~seen ~place =
-  [ local_get seen; i32_const 1; num I32_add; local_get lead; i32_const 0xF0; num I32_ge_u;
-    num I32_add; local_set seen;
-    local_get place; i32_const 1; num I32_add; local_get lead; i32_const 0xC0; num I32_ge_u;
-    num I32_add; local_get lead; i32_const 0xE0; num I32_ge_u; num I32_add; local_get lead;
-    i32_const 0xF0; num I32_ge_u; num I32_add; local_set place ]
+let past_character_instructions = Strings_runtime.past_character_instructions
 
 (* The NaN charCodeAt answers out of range: the Roc's 0.0 / 0.0 as its
    constant holds it, the quiet NaN with the sign bit clear. *)
@@ -55,16 +47,16 @@ let unit_code_instructions =
       (* The walk to the character holding the unit. *)
       block; loop ];
     byte_instructions ~text ~place ~ahead:0;
-    [ local_set lead; local_get seen; i32_const 1; num I32_add; local_get lead; i32_const 0xF0;
+    [ local_set lead; local_get seen; i32_const 1; num I32_add; local_get lead; i32_const String_layout.lead_four_bytes;
       num I32_ge_u; num I32_add; local_tee next; local_get unit; num I32_gt_u; Wasm_instr.Br_if 1 ];
     past_character_instructions ~lead ~seen ~place;
-    [ Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End; local_get lead; i32_const 0x80;
+    [ Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End; local_get lead; i32_const String_layout.continuation_low;
       num I32_lt_u; if_; local_get lead; num F64_convert_i32_u; Wasm_instr.Return; Wasm_instr.End;
-      local_get lead; i32_const 0xE0; num I32_lt_u; if_; local_get lead; i32_const 0x1F;
+      local_get lead; i32_const String_layout.lead_three_bytes; num I32_lt_u; if_; local_get lead; i32_const 0x1F;
       num I32_and; i32_const 6; num I32_shl ];
     low6 1;
     [ num I32_or; num F64_convert_i32_u; Wasm_instr.Return; Wasm_instr.End; local_get lead;
-      i32_const 0xF0; num I32_lt_u; if_; local_get lead; i32_const 0x0F; num I32_and;
+      i32_const String_layout.lead_four_bytes; num I32_lt_u; if_; local_get lead; i32_const 0x0F; num I32_and;
       i32_const 12; num I32_shl ];
     low6 1;
     [ i32_const 6; num I32_shl; num I32_or ];
@@ -121,12 +113,12 @@ let character_instructions allocate =
   instructions [
     [ local_get 0; num I32_wrap_i64; local_set text ];
     byte_instructions ~text ~place ~ahead:0;
-    [ local_tee lead; i32_const 0xC0; num I32_ge_u; i32_const 1; num I32_add; local_get lead;
-      i32_const 0xE0; num I32_ge_u; num I32_add; local_get lead; i32_const 0xF0; num I32_ge_u;
+    [ local_tee lead; i32_const String_layout.lead_two_bytes; num I32_ge_u; i32_const 1; num I32_add; local_get lead;
+      i32_const String_layout.lead_three_bytes; num I32_ge_u; num I32_add; local_get lead; i32_const String_layout.lead_four_bytes; num I32_ge_u;
       num I32_add; local_set count ];
     Strings_runtime.block_size_instructions [ local_get count ];
     [ call allocate; local_tee made; local_get count; num I64_extend_i32_u;
-      Strings_runtime.store_length; local_get made; local_get lead; i32_const 0xF0; num I32_ge_u;
+      Strings_runtime.store_length; local_get made; local_get lead; i32_const String_layout.lead_four_bytes; num I32_ge_u;
       i32_const 1; num I32_add; num I64_extend_i32_u; Strings_runtime.store_units;
       local_get made; Strings_runtime.text_start; num I32_add; local_get text;
       Strings_runtime.text_start; num I32_add; local_get place; num I32_add; local_get count;

@@ -23,6 +23,7 @@ let data_start = 8
 let iovec_count_offset = 4
 let written_offset = 8
 let space_offset = 12
+let newline_offset = space_offset + 1
 let buffer_offset = 16
 let exponent_offset = 72
 let texts_offset = 80
@@ -39,8 +40,19 @@ let minus_zero_offset = texts_offset + 12
 let table_entries = 617
 let table_bytes_count = table_entries * 16
 
-(* Strings.roc's free lists' table and its scratch string. *)
-let free_lists_bytes = 144
+(* Strings.roc's free lists' table, past the numbered area in a module
+   with a heap: a head word for each class k, 0 to 32, the list of blocks
+   of 2^k bytes at 4 * k (class 32, a count of 0, is never filled); then the
+   floor's word (no block below it is listed or taken), the highest listed
+   address's word, and a word kept 0. *)
+let free_list_heads = 33
+let head_offset class_k = 4 * class_k
+let floor_word = head_offset free_list_heads
+let high_word = floor_word + 4
+let free_lists_bytes = high_word + 8
+
+(* The scratch string after the free lists: a number's text in a string's
+   layout, its two words and at most 25 bytes, 8-aligned. *)
 let scratch_bytes = 48
 
 (* The stop of a `slice` inside a surrogate pair (Strings.roc's cut_text). *)
@@ -64,6 +76,12 @@ let small_area_bytes =
    when [table_kept] (NumberText kept, Runtime's number_text_kept). *)
 let numbered_area_length ~table_kept =
   String.length small_area_bytes + if table_kept then table_bytes_count else 0
+
+(* Where the free lists' table, the scratch string and the cut text sit,
+   counted from the area's address. *)
+let free_lists_offset ~table_kept = numbered_area_length ~table_kept
+let scratch_offset ~table_kept = free_lists_offset ~table_kept + free_lists_bytes
+let cut_offset ~table_kept = scratch_offset ~table_kept + scratch_bytes
 
 (* The heap's tail after the numbered area: the free lists, the scratch,
    the cut text, then zeros to 8. *)

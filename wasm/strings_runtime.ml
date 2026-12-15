@@ -4,7 +4,8 @@
    byte by runtime.txt. A string is String_layout's: its count of bytes, its
    count of UTF-16 units, then its UTF-8 bytes; a value that is one is
    NaN-boxed, the tag 0xFFFA in its top 16 bits and its address in the low
-   32 (wasm32), so i32.wrap_i64 unboxes it.
+   48, of which a wasm32 address fills the low 32, so i32.wrap_i64 unboxes
+   it (String_layout).
 
    Memory is a bump allocator with free lists and no collector. The heap's
    next free address is a global; bump grows the memory, at least doubling
@@ -33,11 +34,18 @@ let load_text_byte = load Memory_access.I32_load8_u ~align:0 ~offset:String_layo
 (* How far a string's text is past its address, an i32. *)
 let text_start = i32_const String_layout.text_offset
 
-(* The floor's word in the free lists' table, past the 33 heads: no block
-   below it is listed or taken; and the word past it, at least every listed
-   block's address. *)
-let floor_word = 132
-let high_word = 136
+let floor_word = Memory_layout.floor_word
+let high_word = Memory_layout.high_word
+
+(* The bits of an i32, which i32.clz counts from. *)
+let word_bits = 32
+
+(* A page is 2^page_bits bytes. *)
+let page_bits = 16
+let page_bytes = 1 lsl page_bits
+
+(* The least block free lists: a smaller one is left, a leak. *)
+let least_listed_block = 8
 
 (* The pages a doubling grows the memory to at most: one under wasm32's
    65,536, so memory_end's i32 never wraps by a doubling. *)
@@ -48,7 +56,7 @@ let growth_cap = 65535
    a freed block is filed under the very class allocate takes it from. *)
 let block_size_instructions count_instructions =
   instructions [
-    [ i32_const 1; i32_const 32 ];
+    [ i32_const 1; i32_const word_bits ];
     count_instructions;
     [ i32_const (String_layout.text_offset - 1); num I32_add; num I32_clz; num I32_sub; num I32_shl ];
   ]
@@ -59,7 +67,8 @@ let block_size_instructions count_instructions =
 let taken_instructions table =
   let count = 0 and head = 5 and block_local = 6 in
   instructions [
-    [ i32_const (table + 128); local_get count; i32_const 1; num I32_sub; num I32_clz;
+    (* The class k = 32 - clz(n - 1), its head at table + 4 * k. *)
+    [ i32_const (table + Memory_layout.head_offset word_bits); local_get count; i32_const 1; num I32_sub; num I32_clz;
       i32_const 2; num I32_shl; num I32_sub; local_tee head ];
     [ load_word; local_tee block_local; num I32_eqz; num I32_eqz; local_get block_local;
       i32_const (table + floor_word); load_word; num I32_ge_u; num I32_and; if_ ];
@@ -74,10 +83,11 @@ let free_instructions table =
   let block_local = 0 and size = 1 and head = 2 in
   let high = i32_const (table + high_word) in
   instructions [
-    [ local_get size; i32_const 8; num I32_lt_u; local_get block_local;
+    [ local_get size; i32_const least_listed_block; num I32_lt_u; local_get block_local;
       i32_const (table + floor_word); load_word; num I32_lt_u; num I32_or; if_;
       Wasm_instr.Return; Wasm_instr.End ];
-    [ i32_const (table + 124); local_get size; num I32_clz; i32_const 2; num I32_shl;
+    (* The class k = 31 - clz(size), its head at table + 4 * k. *)
+    [ i32_const (table + Memory_layout.head_offset (word_bits - 1)); local_get size; num I32_clz; i32_const 2; num I32_shl;
       num I32_sub; local_set head ];
     [ local_get block_local; local_get head; load_word; store_word; local_get head;
       local_get block_local; store_word ];
@@ -112,7 +122,7 @@ let lists_reset_instructions table =
    falls back to the pages lacked; a refused growth traps. *)
 let bump_instructions heap =
   let count = 0 and start = 1 and end_local = 2 and lacking = 3 and doubled = 4 in
-  let memory_end = [ Wasm_instr.Memory_size; i32_const 16; num I32_shl ] in
+  let memory_end = [ Wasm_instr.Memory_size; i32_const page_bits; num I32_shl ] in
   let refused = [ i32_const (-1); num I32_eq ] in
   let bigger first second =
     [ local_get first; local_get second; local_get first; local_get second; num I32_gt_u;
@@ -125,7 +135,7 @@ let bump_instructions heap =
     memory_end;
     [ num I32_gt_u; if_; local_get end_local ];
     memory_end;
-    [ num I32_sub; i32_const 65535; num I32_add; i32_const 16; num I32_shr_u; local_set lacking ];
+    [ num I32_sub; i32_const (page_bytes - 1); num I32_add; i32_const page_bits; num I32_shr_u; local_set lacking ];
     [ i32_const growth_cap; Wasm_instr.Memory_size; num I32_sub; Wasm_instr.Memory_size;
       i32_const growth_cap; Wasm_instr.Memory_size; num I32_sub; Wasm_instr.Memory_size;
       num I32_lt_u; Wasm_instr.Select; local_set doubled ];
@@ -187,12 +197,16 @@ let equal_instructions =
 let compare_instructions =
   let first = 2 and second = 3 and first_count = 4 and second_count = 5 and shorter = 6 in
   let place = 7 and first_byte = 8 and second_byte = 9 and start = 10 in
+  (* The lead bytes at the start of the character that differs, in the
+     counts' locals, done with by then (the Roc shares them). *)
+  let first_lead = first_count and second_lead = second_count in
   let byte_at text at = [ local_get text; local_get at; num I32_add; load_text_byte ] in
   (* 1 when the lead byte in [local] starts 4 bytes, past U+FFFF. *)
-  let astral local = [ local_get local; i32_const 0xF0; num I32_ge_u ] in
+  let astral local = [ local_get local; i32_const String_layout.lead_four_bytes; num I32_ge_u ] in
   (* 1 when the lead byte in [local] starts a character from U+E000 to U+FFFF. *)
-  let high local =
-    [ local_get local; i32_const 0xEE; num I32_ge_u; local_get local; i32_const 0xF0;
+  let from_e000 local =
+    [ local_get local; i32_const String_layout.lead_e000; num I32_ge_u; local_get local;
+      i32_const String_layout.lead_four_bytes;
       num I32_lt_u; num I32_and ]
   in
   instructions [
@@ -212,18 +226,19 @@ let compare_instructions =
       local_get second_count; num I32_lt_u; num I32_sub; Wasm_instr.Return; Wasm_instr.End ];
     [ local_get place; local_set start; block; loop ];
     byte_at first start;
-    [ i32_const 0xC0; num I32_and; i32_const 0x80; num I32_ne; Wasm_instr.Br_if 1 ];
+    [ i32_const String_layout.continuation_mask; num I32_and; i32_const String_layout.continuation_low;
+      num I32_ne; Wasm_instr.Br_if 1 ];
     [ local_get start; i32_const 1; num I32_sub; local_set start; Wasm_instr.Br 0;
       Wasm_instr.End; Wasm_instr.End ];
     byte_at first start;
-    [ local_set first_count ];
+    [ local_set first_lead ];
     byte_at second start;
-    [ local_set second_count ];
-    astral first_count;
-    high second_count;
+    [ local_set second_lead ];
+    astral first_lead;
+    from_e000 second_lead;
     [ num I32_and; if_; i32_const (-1); Wasm_instr.Return; Wasm_instr.End ];
-    astral second_count;
-    high first_count;
+    astral second_lead;
+    from_e000 first_lead;
     [ num I32_and; if_; i32_const 1; Wasm_instr.Return; Wasm_instr.End ];
     [ i32_const (-1); i32_const 1; local_get first_byte; local_get second_byte; num I32_lt_u;
       Wasm_instr.Select ];
@@ -281,6 +296,18 @@ let concat3_instructions allocate =
     boxed_instructions made;
   ]
 
+(* The step past the character whose lead byte is in [lead]: [seen] its
+   UTF-16 units on (1, 2 from a 4-byte lead), and [place] its bytes (1, 2
+   from a 2-byte lead, 3 from a 3-byte one, 4 from a 4-byte one): slice's
+   walk and the reads'. *)
+let past_character_instructions ~lead ~seen ~place =
+  [ local_get seen; i32_const 1; num I32_add; local_get lead; i32_const String_layout.lead_four_bytes;
+    num I32_ge_u; num I32_add; local_set seen;
+    local_get place; i32_const 1; num I32_add; local_get lead; i32_const String_layout.lead_two_bytes;
+    num I32_ge_u; num I32_add; local_get lead; i32_const String_layout.lead_three_bytes; num I32_ge_u;
+    num I32_add; local_get lead; i32_const String_layout.lead_four_bytes; num I32_ge_u; num I32_add;
+    local_set place ]
+
 (* slice(s, start, end): each index made a place in 0 to s's units as
    JavaScript's slice makes it, end raised to start, the units between
    copied to a new string. An ASCII string has a byte a unit; any other is
@@ -290,6 +317,9 @@ let concat3_instructions allocate =
 let slice_instructions ~allocate ~trap ~cut =
   let start = 1 and end_local = 2 and text = 3 and from = 4 and to_ = 5 and place = 6 in
   let seen = 7 and from_byte = 8 and count = 9 and made = 10 and units = 11 in
+  (* The walk's lead byte, in count's local, which the walk is done with
+     before count is set (the Roc shares it). *)
+  let lead = count in
   let clamped index into =
     [ local_get index; num F64_trunc; f64_const 0.0; local_get index; local_get index; num F64_eq;
       Wasm_instr.Select; local_set index; local_get units; local_get index; num F64_add;
@@ -297,17 +327,15 @@ let slice_instructions ~allocate ~trap ~cut =
       f64_const 0.0; num F64_lt; Wasm_instr.Select; num I32_trunc_f64_u; local_set into ]
   in
   let walked unit =
-    [ block; loop; local_get seen; local_get unit; num I32_ge_u; Wasm_instr.Br_if 1;
-      local_get text; local_get place; num I32_add; load_text_byte; local_set count;
-      local_get seen; i32_const 1; num I32_add; local_get count; i32_const 0xF0; num I32_ge_u;
-      num I32_add; local_set seen;
-      local_get place; i32_const 1; num I32_add; local_get count; i32_const 0xC0; num I32_ge_u;
-      num I32_add; local_get count; i32_const 0xE0; num I32_ge_u; num I32_add; local_get count;
-      i32_const 0xF0; num I32_ge_u; num I32_add; local_set place; Wasm_instr.Br 0;
-      Wasm_instr.End; Wasm_instr.End;
-      local_get seen; local_get unit; num I32_ne; if_; i32_const cut;
-      i32_const (String.length Memory_layout.cut_text); f64_const 0.0; i32_const 0; i32_const 0;
-      i32_const 0; call trap; Wasm_instr.End ]
+    instructions [
+      [ block; loop; local_get seen; local_get unit; num I32_ge_u; Wasm_instr.Br_if 1;
+        local_get text; local_get place; num I32_add; load_text_byte; local_set lead ];
+      past_character_instructions ~lead ~seen ~place;
+      [ Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End;
+        local_get seen; local_get unit; num I32_ne; if_; i32_const cut;
+        i32_const (String.length Memory_layout.cut_text); f64_const 0.0; i32_const 0; i32_const 0;
+        i32_const 0; call trap; Wasm_instr.End ];
+    ]
   in
   instructions [
     [ local_get 0; num I32_wrap_i64; local_tee text; load_units; num F64_convert_i64_u;

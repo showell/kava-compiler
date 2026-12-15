@@ -132,15 +132,16 @@ let block ~first ~area ~heap ~frees ~calls =
     Printing_runtime.routines ~area ~write_all:(own + write_all_routine)
       ~number_text:(own + number_text_routine)
   in
-  let numbered = Memory_layout.numbered_area_length ~table_kept:flags.number_text_kept in
+  let table_kept = flags.number_text_kept in
   let strings =
     Strings_runtime.routines ~allocate:(first + allocate_routine) ~concat3:(first + concat3_routine)
-      ~heap:heap_global ~table:(area + numbered) ~write:(own + write_all_routine)
+      ~heap:heap_global ~table:(area + Memory_layout.free_lists_offset ~table_kept)
+      ~write:(own + write_all_routine)
       ~number_text:(own + number_text_routine) ~space:(area + Memory_layout.space_offset)
-      ~newline:(area + Memory_layout.space_offset + 1)
-      ~scratch:(area + numbered + Memory_layout.free_lists_bytes)
+      ~newline:(area + Memory_layout.newline_offset)
+      ~scratch:(area + Memory_layout.scratch_offset ~table_kept)
       ~trap:(own + trap_routine)
-      ~cut:(area + numbered + Memory_layout.free_lists_bytes + Memory_layout.scratch_bytes)
+      ~cut:(area + Memory_layout.cut_offset ~table_kept)
   in
   let strings_routine offset =
     if offset = allocate_routine then Some strings.allocate

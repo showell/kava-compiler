@@ -66,7 +66,7 @@ let trap_instructions ~area ~number_text =
     [ local_get 4; local_set 0; local_get 5; local_set 1 ];
     written;
     [ Wasm_instr.End ];
-    [ i32_const (area + Memory_layout.space_offset + 1); local_set 0; i32_const 1; local_set 1 ];
+    [ i32_const (area + Memory_layout.newline_offset); local_set 0; i32_const 1; local_set 1 ];
     written;
     [ i32_const 1; call 1; Wasm_instr.Unreachable ];
   ]
@@ -96,7 +96,7 @@ let routines ~area ~write_all ~number_text =
     locals = [];
     body = boolean_printed_instructions ~write_all ~area ~separator;
   } in
-  let newline = area + Memory_layout.space_offset + 1 in
+  let newline = area + Memory_layout.newline_offset in
   let space = area + Memory_layout.space_offset in
   {
     write_all = { signature = { parameters = [ I32; I32 ]; results = [] }; locals = [ I32 ];
