@@ -197,25 +197,31 @@ let words text =
   ignore (Liveness.of_program read facts e);
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
-(* The least CPU time of seven runs of ten of [f]: load on the box only
-   adds time to a run, so the least run is the one closest to the work's
-   own cost, where a median moves with a burst of load (the wide record's
-   ratio read 28.3 once under load, past its bound of 28). *)
-let least_seconds f =
+(* The least CPU time of [runs] runs of [reps] calls of [f], a call's
+   share: load on the box only adds time to a run, so the least run is the
+   one closest to the work's own cost, where a median moves with a burst of
+   load (the wide record's ratio read 28.3 once under load, past its bound
+   of 28). The small side, 8x, is seven runs of ten, so a run is long
+   enough to time; the large side, 64x, is five runs of one, each already
+   long (tens of ms), and a quadratic still reads about 64 there. *)
+let least_seconds ~runs ~reps f =
   let once () =
     let start = Sys.time () in
-    for _ = 1 to 10 do f () done;
+    for _ = 1 to reps do f () done;
     Sys.time () -. start
   in
-  List.fold_left Float.min infinity (List.init 7 (fun _ -> once ()))
+  List.fold_left Float.min infinity (List.init runs (fun _ -> once ())) /. float_of_int reps
+
+let small_side = (7, 10)
+let large_side = (5, 1)
 
 (* The front end and typing's CPU time on [text], one run, and the two
    analyses' (least_seconds), as a pair: one read of the text serves both. *)
-let front_and_seconds text =
+let front_and_seconds (runs, reps) text =
   let start = Sys.time () in
   let read, facts, _ = analysed text in
   let front = Sys.time () -. start in
-  (front, least_seconds (fun () ->
+  (front, least_seconds ~runs ~reps (fun () ->
       let e = Escapes.of_program read facts in
       ignore (Liveness.of_program read facts e)))
 
@@ -223,8 +229,8 @@ let grows name make n =
   let small = words (make n) and large = words (make (8 * n)) in
   let ratio = large /. small in
   (* Time from 8x to 64x: at 1x the runs are too short to measure. *)
-  let front_large, large_seconds = front_and_seconds (make (64 * n)) in
-  let front_small, small_seconds = front_and_seconds (make (8 * n)) in
+  let front_large, large_seconds = front_and_seconds large_side (make (64 * n)) in
+  let front_small, small_seconds = front_and_seconds small_side (make (8 * n)) in
   let time_ratio = large_seconds /. Float.max 1e-6 small_seconds in
   (* The front end and typing at the same sizes, a yardstick for the box's
      own growth in time (caches), printed, not held. *)
@@ -248,15 +254,15 @@ let lowering_words text =
 (* Lower_refusals' check allocates nothing a node, so its growth is held
    by time: each object's kind was read field by field at every use of it
    (Value_kind.of_shape, is_lowered_kind), now once per fields list. *)
-let refusals_seconds text =
+let refusals_seconds (runs, reps) text =
   let read, facts, _ = analysed text in
-  least_seconds (fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
+  least_seconds ~runs ~reps (fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
 
 (* Words from n to 8n, at an n past the runtime block's fixed words; time
    from 8 t to 64 t, at a t whose runs are long enough to measure. *)
 let lowering_grows name make ~n ~t =
   let ratio = lowering_words (make (8 * n)) /. lowering_words (make n) in
-  let time_ratio = refusals_seconds (make (64 * t)) /. Float.max 1e-6 (refusals_seconds (make (8 * t))) in
+  let time_ratio = refusals_seconds large_side (make (64 * t)) /. Float.max 1e-6 (refusals_seconds small_side (make (8 * t))) in
   Printf.printf "%s, lowered: words at 8x / at 1x: %.2f; refusals' time at 64x / at 8x: %.2f\n" name ratio time_ratio;
   check (Printf.sprintf "%s is lowered in linear words (at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0);
   check (Printf.sprintf "%s is checked for refusals in linear time (at 64x / at 8x: %.2f; linear 8, quadratic 64, bound 28)" name time_ratio) (time_ratio < 28.0)
