@@ -65,6 +65,9 @@ const READER_STRIPS = "reader strips: 1276 of 1603 match (701 strip texts, 57 th
 -- builtins): their 53 refusals (39, 9, 2, 3) moved from later layer to match,
 -- so every step is the port's and none is a later layer's.
 const FOUND = "found: 1603 of 1603 match (1392 Founds, 211 refusals); 0 refused by a later layer; 0 differ"
+-- W8 lane M: U3's handovers and holds, counted by kind over the corpus, each
+-- handover at an owned hold and each oracle move at a handover's place.
+const HANDOVERS = "handovers: 76 in 1392 programs (19 returned, 0 thrown, 17 bound, 0 unpacked, 14 stored, 23 own arguments, 3 captured); holds 174 (105 owned, 29 owned const, 25 inout, 15 lent); moves 39 of 39 at a handover; 0 differ"
 -- Gate 3's compare of U4's rules after found_of (checks/compare_proved.ml):
 -- every program against its `kava-proved 1` oracle, up to the contracts,
 -- which are a later layer's. Since U5-2, every read program's lines are
@@ -296,6 +299,11 @@ function found()
     fail(WHO .. ": 3 found: the port now says\n  " .. m.text .. "\nwhere gates.shale's FOUND holds\n  " .. FOUND)
   end
   print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  local h = re_find(r.out, "handovers: [^\n]*")
+  if h == nil or h.text ~= HANDOVERS then
+    fail(WHO .. ": 3 handovers: the census now says\n  " .. (h == nil and "nothing" or h.text) .. "\nwhere gates.shale's HANDOVERS holds\n  " .. HANDOVERS)
+  end
+  print("ok   3 " .. h.text)
   return nil
 end
 
