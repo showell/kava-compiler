@@ -258,14 +258,13 @@ let export_lines (m : Wasm_module.t) =
        m.exports)
 
 (* The same program built with the poisoned free (Strings_runtime's
-   Poisoning; the wasm design's F7): its bytes, which must run as the plain
-   module does; or why not, a difference. *)
-let poisoned_bytes ~exports source =
-  let text = In_channel.with_open_bin source In_channel.input_all in
-  match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports ~free_body:Poisoning text with
-  | Compiled compiled -> Ok compiled.bytes
-  | Kava_refused why -> Error ("kava refused its poisoned build: " ^ why)
-  | Lowering_refused refusal -> Error ("its poisoned build is not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)
+   Poisoning; the wasm design's F7), lowered from the plain build's read of
+   the text (kava's read doesn't depend on the free): its bytes, which must
+   run as the plain module does; or why not, a difference. *)
+let poisoned_bytes ~exports source (compiled : Wasm_lowering.Program_module.compiled_module) =
+  match Wasm_lowering.Program_module.module_of_read ~file:(Filename.basename source) ~exports ~free_body:Poisoning compiled.read with
+  | Ok (m, _, _) -> Ok (Encode.module_bytes m)
+  | Error refusal -> Error ("its poisoned build is not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)
   | exception (Failure why | Invalid_argument why) -> Error ("its poisoned build stopped: " ^ why)
 
 (* A module a page calls, written beside its strip, its export lines
@@ -275,11 +274,8 @@ let poisoned_bytes ~exports source =
    `-` for a canvas module (the harness holds the page's own), and the
    exports whose integer answer crosses as an f64, comma-separated. *)
 let page_written ~output ~pages ~name ~calls ~exports source (compiled : Wasm_lowering.Program_module.compiled_module) =
-  let text = In_channel.with_open_bin source In_channel.input_all in
-  match Middle.Kava_program.typed ~file:(Filename.basename source) text with
-  | Error (refusal : Middle.Refusal.t) -> Error refusal.why
-  | Ok typed ->
-      match poisoned_bytes ~exports source with
+  let typed = compiled.read.typed in
+      match poisoned_bytes ~exports source compiled with
       | Error why -> Error why
       | Ok poisoned ->
       let module_file = "p_" ^ name ^ ".wasm" and strip_file = "p_" ^ name ^ ".js" in
@@ -363,7 +359,7 @@ let () =
               Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes);
               (* Its poisoned build beside it, run and held the same. *)
               let poisoned_name = Printf.sprintf "z%03d.wasm" i in
-              (match poisoned_bytes ~exports source with
+              (match poisoned_bytes ~exports source compiled with
                | Ok poisoned -> Out_channel.with_open_bin (Filename.concat output poisoned_name) (fun c -> output_string c poisoned)
                | Error why -> incr kava_bugs; Printf.printf "DIFFER %s: %s\n" source why);
               Buffer.add_string manifest (Printf.sprintf "%s\t%s\t%s\t%s\n" name run (program_arguments ~races source) poisoned_name);

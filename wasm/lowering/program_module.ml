@@ -179,6 +179,7 @@ type compiled_module = {
   census : Lower_traps.counts;
   expect_traps : int;
   integer_answers : string list;  (* the exports whose integer answer crosses as an f64 *)
+  read : Kava_program.read;  (* kava's read of the text, for a second build of it (Poisoning) *)
 }
 
 type outcome = Compiled of compiled_module | Kava_refused of string | Lowering_refused of Lower_refusals.refusal
@@ -190,7 +191,7 @@ let compiled ~file ~exports ~free_body text =
   | Ok read -> (
       match module_of_read ~file ~exports ~free_body read with
       | Ok (m, census, integer_answers) ->
-          Compiled { wasm = m; bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps; integer_answers }
+          Compiled { wasm = m; bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps; integer_answers; read }
       | Error refusal -> Lowering_refused refusal)
 
 (* The analyses' facts of a program the lowering accepts (its refusals and
