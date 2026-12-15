@@ -223,7 +223,7 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
    writing routines held to what they write (fd_write writes at most 3
    bytes a call there, so write_all's loop over a short write runs) and
    how they end. *)
-let unit_cases ~area ~file ~every_call_file =
+let unit_cases ~area ~file ~every_call_file ~sequence_file =
   let remainders = [
     "5.5,2"; "-5.5,2"; "5.5,-2"; "7,7"; "-7,7"; "1,3"; "0,3"; "-0,3"; "3,0"; "3,-0";
     "0,0"; "-0,0"; "0,-0"; "-0,-0";
@@ -237,42 +237,53 @@ let unit_cases ~area ~file ~every_call_file =
   ] in
   let texts = area + Memory_layout.booleans_offset in
   let call f name args out err exit = Printf.sprintf "call\t%s\t%s\t%s\t%s\t%s\t%d" f name args out err exit in
-  (* A call held to its answer too; sK is checks/wasm_runtime.mjs's text K
-     boxed, a string answer is written "<text>"/<units>. *)
+  (* A case node holds to JavaScript's own answer on the same texts
+     (checks/wasm_runtime.mjs computes it from the export's operation): sK
+     is that file's text K boxed, iN an i64. *)
+  let js f name args = Printf.sprintf "js\t%s\t%s\t%s" f name args in
+  (* A call held to an answer written here: the allocator's addresses, a
+     runtime fact JavaScript has no counterpart of. *)
   let answer f name args result = Printf.sprintf "call\t%s\t%s\t%s\t\t\t0\t%s" f name args result in
-  let long = String.make 1000 'x' in
-  let strings = [
-    answer file "string_length" "s0" "0"; answer file "string_length" "s2" "4";
-    answer file "string_length" "s10" "1000";
-    answer file "string_equal" "s1,s1" "1"; answer file "string_equal" "s1,s3" "0";
-    answer file "string_equal" "s0,s0" "1"; answer file "string_equal" "s1,s6" "0";
-    answer file "string_compare" "s1,s3" "-1"; answer file "string_compare" "s3,s1" "1";
-    answer file "string_compare" "s5,s4" "-1"; answer file "string_compare" "s4,s5" "1";
-    answer file "string_compare" "s6,s1" "-1"; answer file "string_compare" "s0,s1" "-1";
-    answer file "string_compare" "s1,s1" "0";
-    answer file "string_concat" "s1,s2" "\"abcé😀b\"/7"; answer file "string_concat" "s0,s0" "\"\"/0";
-    answer file "string_concat" "s10,s10" (Printf.sprintf "\"%s%s\"/2000" long long);
-    answer file "string_concat3" "s1,i0,s8" "\"abcb\"/4";
-    answer every_call_file "string_slice" "s1,-2,Infinity" "\"bc\"/2";
-    answer every_call_file "string_slice" "s1,NaN,1" "\"a\"/1";
-    answer every_call_file "string_slice" "s1,2,1" "\"\"/0";
-    answer every_call_file "string_slice" "s2,1,3" "\"😀\"/2";
-    answer every_call_file "string_slice" "s2,0,10" "\"é😀b\"/4";
-    answer every_call_file "string_slice" "s2,2,2" "\"\"/0";
-    call every_call_file "string_slice" "s2,2,3" "" (Memory_layout.cut_text ^ "\\n") 1;
-    call file "string_print" "s2" "é😀b\\n" "" 0;
-    call file "string_write" "s1" "abc " "" 0;
-    answer file "string_char_code_at" "s1,1" "98"; answer file "string_char_code_at" "s2,1" "55357";
-    answer file "string_char_code_at" "s2,2" "56832"; answer file "string_char_code_at" "s2,3" "98";
-    answer file "string_char_code_at" "s2,4" "NaN"; answer file "string_char_code_at" "s2,-1" "NaN";
-    answer file "string_char_code_at" "s2,NaN" "233"; answer file "string_char_code_at" "s1,1.9" "98";
-    answer file "string_char_code_at" "s0,0" "NaN";
-    answer file "string_index_of" "s2,s8,0" "3"; answer file "string_index_of" "s1,s0,5" "3";
-    answer file "string_index_of" "s1,s11,0" "-1"; answer file "string_index_of" "s7,s9,3" "5";
-    answer file "string_index_of" "s2,s8,2" "3"; answer file "string_index_of" "s2,s5,0" "1";
-    answer file "string_index_of" "s0,s0,0" "0"; answer file "string_index_of" "s1,s7,0" "-1";
-    answer file "string_character" "s2,0" "\"é\"/1"; answer file "string_character" "s2,2" "\"😀\"/2";
-    answer file "string_character" "s2,6" "\"b\"/1";
+  let each name args_list = Long_lists.map (fun args -> js file name args) args_list in
+  let sliced args_list = Long_lists.map (fun args -> js every_call_file "string_slice" args) args_list in
+  let strings = Long_lists.concat_map Fun.id [
+    each "string_length" [ "s0"; "s2"; "s10" ];
+    each "string_equal" [ "s1,s1"; "s1,s3"; "s0,s0"; "s1,s6"; "s2,s2" ];
+    each "string_compare" [ "s1,s3"; "s3,s1"; "s5,s4"; "s4,s5"; "s6,s1"; "s0,s1"; "s1,s1"; "s2,s5" ];
+    each "string_concat" [ "s1,s2"; "s0,s0"; "s10,s10"; "s2,s0" ];
+    each "string_concat3" [ "s1,i0,s8"; "s2,s5,s1"; "i0,i0,i0" ];
+    sliced [ "s1,-2,Infinity"; "s1,NaN,1"; "s1,2,1"; "s2,1,3"; "s2,0,10"; "s2,2,2";
+             "s1,-0,2"; "s1,-0.5,2"; "s1,NaN,NaN"; "s7,1.7,2.2"; "s7,-10,-1";
+             "s7,-Infinity,Infinity"; "s7,Infinity,-Infinity"; "s7,0,-Infinity"; "s2,-1,Infinity" ];
+    [ call every_call_file "string_slice" "s2,2,3" "" (Memory_layout.cut_text ^ "\\n") 1 ];
+    each "string_print" [ "s2"; "s0" ];
+    each "string_write" [ "s1" ];
+    each "string_char_code_at" [ "s1,1"; "s2,1"; "s2,2"; "s2,3"; "s2,4"; "s2,-1"; "s2,NaN"; "s1,1.9";
+                                 "s0,0"; "s1,-0"; "s1,-0.5"; "s1,Infinity"; "s1,-Infinity";
+                                 "s1,2.999"; "s1,4294967296"; "s2,2.999" ];
+    each "string_index_of" [ "s2,s8,0"; "s1,s0,5"; "s1,s11,0"; "s7,s9,3"; "s2,s8,2"; "s2,s5,0";
+                             "s0,s0,0"; "s1,s7,0"; "s7,s9,-5"; "s7,s9,NaN"; "s7,s9,-0";
+                             "s7,s9,Infinity"; "s7,s9,-Infinity"; "s2,s0,99"; "s2,s8,-Infinity" ];
+    each "string_character" [ "s2,0"; "s2,2"; "s2,6" ];
+  ] in
+  (* The allocator in order, on its own module, so each address is known:
+     the heap starts at 552, past the area. *)
+  let sequence = [
+    answer sequence_file "allocate" "16" "552";
+    answer sequence_file "allocate" "16" "568";
+    answer sequence_file "free" "552,16" "undefined";
+    answer sequence_file "allocate" "16" "552";
+    answer sequence_file "free" "568,32" "undefined";
+    answer sequence_file "allocate" "17" "568";
+    answer sequence_file "allocate" "16" "584";
+    answer sequence_file "floor" "1000" "undefined";
+    answer sequence_file "free" "584,16" "undefined";
+    answer sequence_file "allocate" "16" "600";
+    answer sequence_file "lists_reset" "1000" "undefined";
+    answer sequence_file "allocate" "200000" "616";
+    Printf.sprintf "pages\t%s\t4" sequence_file;
+    js sequence_file "string_concat" "s1,s2";
+    js sequence_file "string_concat" "s10,s10";
   ] in
   Long_lists.concat_map Fun.id [
     Long_lists.map (fun xy -> Printf.sprintf "remainder\t%s\tremainder\t%s" file xy) remainders;
@@ -286,6 +297,7 @@ let unit_cases ~area ~file ~every_call_file =
     call every_call_file "number_write" "-0" "-0 " "" 0;
     ];
     strings;
+    sequence;
     [
     call every_call_file "trap" (Printf.sprintf "%d,5,0,0,0,0" texts) "" "false\\n" 1;
     call every_call_file "trap" (Printf.sprintf "%d,4,0,0,%d,5" (texts + 5) texts) "" "true\\n" 1;
@@ -388,8 +400,16 @@ let () =
         (Encode.module_bytes (variant_module ~first ~area ~block ~signatures));
       Buffer.add_string manifest ("module\t" ^ file ^ "\n"))
     [ (false, false); (false, true); (true, false); (true, true) ];
+  (* The allocator's sequence runs on a module of its own, its heap fresh. *)
+  let sequence_file = "runtime-sequence.wasm" in
+  let sequence_block =
+    Runtime.block ~first ~area ~heap:true ~frees:true ~calls:(variant_calls ~first ~every_call:false) in
+  write_file (Filename.concat folder sequence_file)
+    (Encode.module_bytes (variant_module ~first ~area ~block:sequence_block ~signatures));
+  Buffer.add_string manifest ("module\t" ^ sequence_file ^ "\n");
   List.iter (fun l -> Buffer.add_string manifest (l ^ "\n"))
-    (unit_cases ~area ~file:(variant_file false true) ~every_call_file:(variant_file true true));
+    (unit_cases ~area ~file:(variant_file false true) ~every_call_file:(variant_file true true)
+       ~sequence_file);
   write_file (Filename.concat folder "manifest.txt") (Buffer.contents manifest);
   Printf.printf
     "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; %d not ported yet; kept %d of %d; areas %d of %d (%d not ported yet)\n"
