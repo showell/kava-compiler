@@ -151,222 +151,236 @@ n	64	1	Binary
 a	65	1	StrictEqual
 n	65	2	Text
 a	66	1	1
-n	65	3	Number
-a	67	1	3ff0000000000000
-a	67	2	Integer
+n	65	3	Call
+n	67	1	Name
+a	68	1	String
+a	68	2	Global	3
+a	68	3	7	21
+n	67	2	Single
+n	69	1	Number
+a	70	1	3ff0000000000000
+a	70	2	Integer
+a	67	3	7	27
 a	65	4	7	17
 n	64	2	Number
-a	68	1	3ff0000000000000
-a	68	2	Integer
+a	71	1	3ff0000000000000
+a	71	2	Integer
 n	64	3	Number
-a	69	1	0000000000000000
-a	69	2	Integer
+a	72	1	0000000000000000
+a	72	2	Integer
 n	60	2	Single
-n	70	1	Conditional
-n	71	1	Binary
-a	72	1	StrictNotEqual
-n	72	2	Number
-a	73	1	3ff0000000000000
-a	73	2	Integer
-n	72	3	Text
-a	74	1	1
-a	72	4	7	34
-n	71	2	Number
-a	75	1	3ff0000000000000
-a	75	2	Integer
-n	71	3	Number
-a	76	1	0000000000000000
-a	76	2	Integer
-a	60	3	7	12
-n	1	statements	Declare
-a	77	1	Let
-n	77	2	Declarator
-n	78	pattern	Leaf
-n	79	1	ToName
-a	80	1	hits
-a	80	2	Local	0	2
-a	80	3	8	5
-n	78	init	Initialized
-n	81	1	Number
+n	73	1	Conditional
+n	74	1	Binary
+a	75	1	StrictNotEqual
+n	75	2	Call
+n	76	1	Name
+a	77	1	String
+a	77	2	Global	3
+a	77	3	7	40
+n	76	2	Single
+n	78	1	Number
+a	79	1	3ff0000000000000
+a	79	2	Integer
+a	76	3	7	46
+n	75	3	Text
+a	80	1	1
+a	75	4	7	50
+n	74	2	Number
+a	81	1	3ff0000000000000
+a	81	2	Integer
+n	74	3	Number
 a	82	1	0000000000000000
 a	82	2	Integer
-a	78	at	8	5
+a	60	3	7	12
 n	1	statements	Declare
 a	83	1	Let
 n	83	2	Declarator
 n	84	pattern	Leaf
 n	85	1	ToName
-a	86	1	word
-a	86	2	Local	0	3
-a	86	3	9	5
+a	86	1	hits
+a	86	2	Local	0	2
+a	86	3	8	5
 n	84	init	Initialized
-n	87	1	Text
-a	88	1	
-a	84	at	9	5
+n	87	1	Number
+a	88	1	0000000000000000
+a	88	2	Integer
+a	84	at	8	5
+n	1	statements	Declare
+a	89	1	Let
+n	89	2	Declarator
+n	90	pattern	Leaf
+n	91	1	ToName
+a	92	1	word
+a	92	2	Local	0	3
+a	92	3	9	5
+n	90	init	Initialized
+n	93	1	Text
+a	94	1	
+a	90	at	9	5
 n	1	statements	For
-n	89	1	ForLoop
-a	90	names	i
-n	90	init	Declare
-a	91	1	Let
-n	91	2	Declarator
-n	92	pattern	Leaf
-n	93	1	ToName
-a	94	1	i
-a	94	2	Local	0	0
-a	94	3	10	10
-n	92	init	Initialized
-n	95	1	Number
-a	96	1	0000000000000000
-a	96	2	Integer
-a	92	at	10	10
-n	90	test	Tested
-n	97	1	Binary
-a	98	1	Less
-n	98	2	Name
-a	99	1	i
-a	99	2	Local	0	0
-a	99	3	10	22
-n	98	3	Number
-a	100	1	4018000000000000
-a	100	2	Integer
-a	98	4	10	24
-n	90	update	Updated
-n	101	1	Update
-n	102	1	ToName
-a	103	1	i
-a	103	2	Local	0	0
-a	103	3	10	29
-a	102	2	Increment
-a	102	3	Postfix
-a	102	4	10	29
-n	90	body	BlockStatement
-n	104	1	Block
-n	105	statements	Expression
-n	106	1	Assign
-n	107	1	ToName
-a	108	1	word
-a	108	2	Local	1	3
-a	108	3	11	3
-a	107	2	Combine	Add
-n	107	3	Text
-a	109	1	z
-a	107	4	11	3
-n	105	statements	If
-n	110	1	Binary
-a	111	1	StrictEqual
-n	111	2	Name
-a	112	1	word
-a	112	2	Local	1	3
-a	112	3	12	7
-n	111	3	Text
-a	113	1	zzzz
-a	111	4	12	12
-n	110	2	Expression
-n	114	1	Assign
-n	115	1	ToName
-a	116	1	hits
-a	116	2	Local	1	2
-a	116	3	12	24
-a	115	2	Set
-n	115	3	Binary
-a	117	1	Add
+n	95	1	ForLoop
+a	96	names	i
+n	96	init	Declare
+a	97	1	Let
+n	97	2	Declarator
+n	98	pattern	Leaf
+n	99	1	ToName
+a	100	1	i
+a	100	2	Local	0	0
+a	100	3	10	10
+n	98	init	Initialized
+n	101	1	Number
+a	102	1	0000000000000000
+a	102	2	Integer
+a	98	at	10	10
+n	96	test	Tested
+n	103	1	Binary
+a	104	1	Less
+n	104	2	Name
+a	105	1	i
+a	105	2	Local	0	0
+a	105	3	10	22
+n	104	3	Number
+a	106	1	4018000000000000
+a	106	2	Integer
+a	104	4	10	24
+n	96	update	Updated
+n	107	1	Update
+n	108	1	ToName
+a	109	1	i
+a	109	2	Local	0	0
+a	109	3	10	29
+a	108	2	Increment
+a	108	3	Postfix
+a	108	4	10	29
+n	96	body	BlockStatement
+n	110	1	Block
+n	111	statements	Expression
+n	112	1	Assign
+n	113	1	ToName
+a	114	1	word
+a	114	2	Local	1	3
+a	114	3	11	3
+a	113	2	Combine	Add
+n	113	3	Text
+a	115	1	z
+a	113	4	11	3
+n	111	statements	If
+n	116	1	Binary
+a	117	1	StrictEqual
 n	117	2	Name
-a	118	1	hits
-a	118	2	Local	1	2
-a	118	3	12	31
-n	117	3	Number
-a	119	1	4024000000000000
-a	119	2	Integer
-a	117	4	12	36
-a	115	4	12	24
-n	110	3	Empty
-n	105	statements	If
-n	121	1	Binary
-a	122	1	StrictNotEqual
-n	122	2	Name
-a	123	1	word
-a	123	2	Local	1	3
-a	123	3	13	7
-n	122	3	Text
-a	124	1	zz
-a	122	4	13	12
-n	121	2	Expression
-n	125	1	Update
-n	126	1	ToName
-a	127	1	hits
-a	127	2	Local	1	2
-a	127	3	13	22
-a	126	2	Increment
-a	126	3	Postfix
-a	126	4	13	22
-n	121	3	Empty
-n	105	scoping	Unscoped
-a	105	capture	CapturesNothing
-a	90	capture	CapturesNothing
+a	118	1	word
+a	118	2	Local	1	3
+a	118	3	12	7
+n	117	3	Text
+a	119	1	zzzz
+a	117	4	12	12
+n	116	2	Expression
+n	120	1	Assign
+n	121	1	ToName
+a	122	1	hits
+a	122	2	Local	1	2
+a	122	3	12	24
+a	121	2	Set
+n	121	3	Binary
+a	123	1	Add
+n	123	2	Name
+a	124	1	hits
+a	124	2	Local	1	2
+a	124	3	12	31
+n	123	3	Number
+a	125	1	4024000000000000
+a	125	2	Integer
+a	123	4	12	36
+a	121	4	12	24
+n	116	3	Empty
+n	111	statements	If
+n	127	1	Binary
+a	128	1	StrictNotEqual
+n	128	2	Name
+a	129	1	word
+a	129	2	Local	1	3
+a	129	3	13	7
+n	128	3	Text
+a	130	1	zz
+a	128	4	13	12
+n	127	2	Expression
+n	131	1	Update
+n	132	1	ToName
+a	133	1	hits
+a	133	2	Local	1	2
+a	133	3	13	22
+a	132	2	Increment
+a	132	3	Postfix
+a	132	4	13	22
+n	127	3	Empty
+n	111	scoping	Unscoped
+a	111	capture	CapturesNothing
+a	96	capture	CapturesNothing
 n	1	statements	Expression
-n	130	1	Call
-n	131	1	Member
-n	132	1	Name
-a	133	1	console
-a	133	2	Global	0
-a	133	3	15	1
-a	132	2	log
-a	132	3	15	8
-n	131	2	Single
-n	134	1	Name
-a	135	1	hits
-a	135	2	Local	0	2
-a	135	3	15	13
-a	131	3	15	12
+n	136	1	Call
+n	137	1	Member
+n	138	1	Name
+a	139	1	console
+a	139	2	Global	0
+a	139	3	15	1
+a	138	2	log
+a	138	3	15	8
+n	137	2	Single
+n	140	1	Name
+a	141	1	hits
+a	141	2	Local	0	2
+a	141	3	15	13
+a	137	3	15	12
 n	1	statements	Switch
-n	136	1	SwitchStatement
-n	137	discriminant	Name
-a	138	1	b
-a	138	2	Local	0	1
-a	138	3	16	9
-n	137	cases	Case
-n	139	test	Matches
-n	140	1	Text
-a	141	1	ab
-n	139	statements	Expression
-n	142	1	Call
-n	143	1	Member
-n	144	1	Name
-a	145	1	console
-a	145	2	Global	0
-a	145	3	18	5
-a	144	2	log
-a	144	3	18	12
-n	143	2	Single
+n	142	1	SwitchStatement
+n	143	discriminant	Name
+a	144	1	b
+a	144	2	Local	0	1
+a	144	3	16	9
+n	143	cases	Case
+n	145	test	Matches
 n	146	1	Text
-a	147	1	no
-a	143	3	18	16
-n	139	statements	Break
-a	148	1	Unlabelled
-n	137	cases	Case
-n	149	test	Matches
-n	150	1	Text
-a	151	1	abc
-n	149	statements	Expression
-n	152	1	Call
-n	153	1	Member
-n	154	1	Name
-a	155	1	console
-a	155	2	Global	0
-a	155	3	21	5
-a	154	2	log
-a	154	3	21	12
-n	153	2	Single
+a	147	1	ab
+n	145	statements	Expression
+n	148	1	Call
+n	149	1	Member
+n	150	1	Name
+a	151	1	console
+a	151	2	Global	0
+a	151	3	18	5
+a	150	2	log
+a	150	3	18	12
+n	149	2	Single
+n	152	1	Text
+a	153	1	no
+a	149	3	18	16
+n	145	statements	Break
+a	154	1	Unlabelled
+n	143	cases	Case
+n	155	test	Matches
 n	156	1	Text
-a	157	1	yes
-a	153	3	21	16
-n	149	statements	Break
-a	158	1	Unlabelled
-n	137	scoping	Unscoped
-a	137	capture	CapturesNothing
+a	157	1	abc
+n	155	statements	Expression
+n	158	1	Call
+n	159	1	Member
+n	160	1	Name
+a	161	1	console
+a	161	2	Global	0
+a	161	3	21	5
+a	160	2	log
+a	160	3	21	12
+n	159	2	Single
+n	162	1	Text
+a	163	1	yes
+a	159	3	21	16
+n	155	statements	Break
+a	164	1	Unlabelled
+n	143	scoping	Unscoped
+a	143	capture	CapturesNothing
 n	1	scoping	Scoped
-a	160	1	a
-a	160	1	b
-a	160	1	hits
-a	160	1	word
+a	166	1	a
+a	166	1	b
+a	166	1	hits
+a	166	1	word
 a	1	capture	CapturesNothing

@@ -1,23 +1,23 @@
 kava-reader 1
 file	"string-compare.kava"
 strip_edits	5
-strip_edits	0	{start=141, end=149, text=""}
-strip_edits	1	{start=164, end=172, text=""}
-strip_edits	2	{start=366, end=371, text=""}
-strip_edits	3	{start=385, end=393, text=""}
-strip_edits	4	{start=410, end=415, text=""}
+strip_edits	0	{start=145, end=153, text=""}
+strip_edits	1	{start=168, end=176, text=""}
+strip_edits	2	{start=386, end=391, text=""}
+strip_edits	3	{start=405, end=413, text=""}
+strip_edits	4	{start=430, end=435, text=""}
 checked_edits	9
-checked_edits	0	{start=141, end=149, text=""}
-checked_edits	1	{start=158, end=158, text=" if (!(typeof a === \"string\")) $kava_fail(\"kava: type a: string failed (string-compare.kava, line 3)\");"}
-checked_edits	2	{start=164, end=172, text=""}
-checked_edits	3	{start=186, end=186, text=" if (!(typeof b === \"string\")) $kava_fail(\"kava: type b: string failed (string-compare.kava, line 4)\");"}
-checked_edits	4	{start=366, end=371, text=""}
-checked_edits	5	{start=376, end=376, text=" if (!($kava_is_i32(hits))) $kava_fail(\"kava: type hits: i32 failed (string-compare.kava, line 8)\");"}
-checked_edits	6	{start=385, end=393, text=""}
-checked_edits	7	{start=399, end=399, text=" if (!(typeof word === \"string\")) $kava_fail(\"kava: type word: string failed (string-compare.kava, line 9)\");"}
-checked_edits	8	{start=410, end=415, text=""}
+checked_edits	0	{start=145, end=153, text=""}
+checked_edits	1	{start=162, end=162, text=" if (!(typeof a === \"string\")) $kava_fail(\"kava: type a: string failed (string-compare.kava, line 3)\");"}
+checked_edits	2	{start=168, end=176, text=""}
+checked_edits	3	{start=190, end=190, text=" if (!(typeof b === \"string\")) $kava_fail(\"kava: type b: string failed (string-compare.kava, line 4)\");"}
+checked_edits	4	{start=386, end=391, text=""}
+checked_edits	5	{start=396, end=396, text=" if (!($kava_is_i32(hits))) $kava_fail(\"kava: type hits: i32 failed (string-compare.kava, line 8)\");"}
+checked_edits	6	{start=405, end=413, text=""}
+checked_edits	7	{start=419, end=419, text=" if (!(typeof word === \"string\")) $kava_fail(\"kava: type word: string failed (string-compare.kava, line 9)\");"}
+checked_edits	8	{start=430, end=435, text=""}
 body_wraps	0
-uses	33
+uses	35
 uses	0	{name="a", index=1, line=3, column=5, role=Bound, code=Ordinary}
 uses	1	{name="b", index=8, line=4, column=5, role=Bound, code=Ordinary}
 uses	2	{name="console", index=16, line=5, column=1, role=Read, code=Ordinary}
@@ -32,42 +32,44 @@ uses	10	{name="a", index=43, line=6, column=23, role=Read, code=Ordinary}
 uses	11	{name="a", index=51, line=6, column=43, role=Read, code=Ordinary}
 uses	12	{name="console", index=66, line=7, column=1, role=Read, code=Ordinary}
 uses	13	{name="log", index=68, line=7, column=9, role=Field, code=Ordinary}
-uses	14	{name="hits", index=88, line=8, column=5, role=Bound, code=Ordinary}
-uses	15	{name="word", index=95, line=9, column=5, role=Bound, code=Ordinary}
-uses	16	{name="i", index=104, line=10, column=10, role=Bound, code=Ordinary}
-uses	17	{name="i", index=110, line=10, column=22, role=Read, code=Ordinary}
-uses	18	{name="i", index=114, line=10, column=29, role=Updated, code=Ordinary}
-uses	19	{name="word", index=118, line=11, column=3, role=Updated, code=Ordinary}
-uses	20	{name="word", index=124, line=12, column=7, role=Read, code=Ordinary}
-uses	21	{name="hits", index=128, line=12, column=24, role=Assigned, code=Ordinary}
-uses	22	{name="hits", index=130, line=12, column=31, role=Read, code=Ordinary}
-uses	23	{name="word", index=136, line=13, column=7, role=Read, code=Ordinary}
-uses	24	{name="hits", index=140, line=13, column=22, role=Updated, code=Ordinary}
-uses	25	{name="console", index=144, line=15, column=1, role=Read, code=Ordinary}
-uses	26	{name="log", index=146, line=15, column=9, role=Field, code=Ordinary}
-uses	27	{name="hits", index=148, line=15, column=13, role=Read, code=Ordinary}
-uses	28	{name="b", index=153, line=16, column=9, role=Read, code=Ordinary}
-uses	29	{name="console", index=159, line=18, column=5, role=Read, code=Ordinary}
-uses	30	{name="log", index=161, line=18, column=13, role=Field, code=Ordinary}
-uses	31	{name="console", index=171, line=21, column=5, role=Read, code=Ordinary}
-uses	32	{name="log", index=173, line=21, column=13, role=Field, code=Ordinary}
+uses	14	{name="String", index=72, line=7, column=21, role=Read, code=Ordinary}
+uses	15	{name="String", index=81, line=7, column=40, role=Read, code=Ordinary}
+uses	16	{name="hits", index=94, line=8, column=5, role=Bound, code=Ordinary}
+uses	17	{name="word", index=101, line=9, column=5, role=Bound, code=Ordinary}
+uses	18	{name="i", index=110, line=10, column=10, role=Bound, code=Ordinary}
+uses	19	{name="i", index=116, line=10, column=22, role=Read, code=Ordinary}
+uses	20	{name="i", index=120, line=10, column=29, role=Updated, code=Ordinary}
+uses	21	{name="word", index=124, line=11, column=3, role=Updated, code=Ordinary}
+uses	22	{name="word", index=130, line=12, column=7, role=Read, code=Ordinary}
+uses	23	{name="hits", index=134, line=12, column=24, role=Assigned, code=Ordinary}
+uses	24	{name="hits", index=136, line=12, column=31, role=Read, code=Ordinary}
+uses	25	{name="word", index=142, line=13, column=7, role=Read, code=Ordinary}
+uses	26	{name="hits", index=146, line=13, column=22, role=Updated, code=Ordinary}
+uses	27	{name="console", index=150, line=15, column=1, role=Read, code=Ordinary}
+uses	28	{name="log", index=152, line=15, column=9, role=Field, code=Ordinary}
+uses	29	{name="hits", index=154, line=15, column=13, role=Read, code=Ordinary}
+uses	30	{name="b", index=159, line=16, column=9, role=Read, code=Ordinary}
+uses	31	{name="console", index=165, line=18, column=5, role=Read, code=Ordinary}
+uses	32	{name="log", index=167, line=18, column=13, role=Field, code=Ordinary}
+uses	33	{name="console", index=177, line=21, column=5, role=Read, code=Ordinary}
+uses	34	{name="log", index=179, line=21, column=13, role=Field, code=Ordinary}
 constants	0
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=101, past=144}
+loops	0	{first=107, past=150}
 bodies	0
 loop_bodies	1
-loop_bodies	0	{line=10, first=117, past=144}
+loop_bodies	0	{line=10, first=123, past=150}
 sites	8
 sites	0	{index=18, kind=Called("log")}
 sites	1	{index=39, kind=Called("log")}
 sites	2	{index=68, kind=Called("log")}
-sites	3	{index=118, kind=Grown("word")}
-sites	4	{index=130, kind=GrownBy("hits")}
-sites	5	{index=146, kind=Called("log")}
-sites	6	{index=161, kind=Called("log")}
-sites	7	{index=173, kind=Called("log")}
+sites	3	{index=124, kind=Grown("word")}
+sites	4	{index=136, kind=GrownBy("hits")}
+sites	5	{index=152, kind=Called("log")}
+sites	6	{index=167, kind=Called("log")}
+sites	7	{index=179, kind=Called("log")}
 cost_claims	0
 loop_claims	0
 sizes	0
@@ -83,9 +85,9 @@ contracted_functions	0
 typed_names	5
 typed_names	0	{index=1, shape=string, text="string"}
 typed_names	1	{index=8, shape=string, text="string"}
-typed_names	2	{index=88, shape=i32, text="i32"}
-typed_names	3	{index=95, shape=string, text="string"}
-typed_names	4	{index=104, shape=i32, text="i32"}
+typed_names	2	{index=94, shape=i32, text="i32"}
+typed_names	3	{index=101, shape=string, text="string"}
+typed_names	4	{index=110, shape=i32, text="i32"}
 signatures	0
 typed_parameters	0
 typed_fields	0

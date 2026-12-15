@@ -11,7 +11,7 @@ binding	1	4	5	string
 binding	2	8	5	i32
 binding	3	9	5	string
 binding	4	10	10	i32
-expressions	15
+expressions	17
 expression	0	4	22	Binary	string
 expression	1	5	15	Binary	boolean
 expression	2	5	32	Binary	boolean
@@ -19,12 +19,14 @@ expression	3	6	19	Binary	boolean
 expression	4	6	39	Binary	boolean
 expression	5	6	57	Binary	boolean
 expression	6	7	17	Binary	boolean
-expression	7	7	34	Binary	boolean
-expression	8	10	24	Binary	boolean
-expression	9	10	29	Step	i32
-expression	10	11	3	Binary	string
-expression	11	12	12	Binary	boolean
-expression	12	12	36	Binary	i32
-expression	13	13	12	Binary	boolean
-expression	14	13	22	Step	i32
+expression	7	7	27	Call	string
+expression	8	7	46	Call	string
+expression	9	7	50	Binary	boolean
+expression	10	10	24	Binary	boolean
+expression	11	10	29	Step	i32
+expression	12	11	3	Binary	string
+expression	13	12	12	Binary	boolean
+expression	14	12	36	Binary	i32
+expression	15	13	12	Binary	boolean
+expression	16	13	22	Step	i32
 signatures	0
