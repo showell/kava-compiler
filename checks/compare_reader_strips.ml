@@ -85,9 +85,9 @@ let reader_strip ~file text =
   | Invalid_argument why -> Broke ("invalid_arg: " ^ why)
   | Middle.Kava_reader.Crashed why -> Broke ("crash: " ^ why)
 
-(* What only a later layer writes in strip mode (the header's list). *)
-let later_edit_calls =
-  [ "toI32("; "toI64("; "toNumber("; "divTrunc("; "divFloor("; "wrapI32("; "wrapI64("; "indexOfFrom("; ".take(" ]
+(* What only a later layer writes in strip mode (the header's list): a
+   call of each of kava's own functions, from their one home, and `.take(`. *)
+let later_edit_calls = Long_lists.append (Long_lists.map (fun name -> name ^ "(") Middle.Typing_shapes.reserved_names) [ ".take(" ]
 
 (* [text] with each conversion's name erased where it is called: what
    strip mode writes for a conversion the type rules prove
