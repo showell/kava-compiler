@@ -1,16 +1,16 @@
 kava-reader 1
 file	"set-of-array-other-type.kava"
 strip_edits	3
-strip_edits	0	{start=345, end=352, text=""}
-strip_edits	1	{start=353, end=358, text=""}
-strip_edits	2	{start=373, end=383, text=""}
+strip_edits	0	{start=361, end=368, text=""}
+strip_edits	1	{start=369, end=374, text=""}
+strip_edits	2	{start=389, end=399, text=""}
 checked_edits	6
-checked_edits	0	{start=345, end=352, text=""}
-checked_edits	1	{start=353, end=358, text=""}
-checked_edits	2	{start=373, end=383, text=""}
-checked_edits	3	{start=398, end=398, text=" if (!((seen instanceof Set && Array.from(seen).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type seen: Set<i64> failed (set-of-array-other-type.kava, line 5)\");"}
-checked_edits	4	{start=401, end=407, text="{ const result ="}
-checked_edits	5	{start=418, end=418, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (set-of-array-other-type.kava, line 4)\"); return result; }"}
+checked_edits	0	{start=361, end=368, text=""}
+checked_edits	1	{start=369, end=374, text=""}
+checked_edits	2	{start=389, end=399, text=""}
+checked_edits	3	{start=414, end=414, text=" if (!((seen instanceof Set && Array.from(seen).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type seen: Set<i64> failed (set-of-array-other-type.kava, line 5)\");"}
+checked_edits	4	{start=417, end=423, text="{ const result ="}
+checked_edits	5	{start=434, end=434, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (set-of-array-other-type.kava, line 4)\"); return result; }"}
 body_wraps	0
 uses	10
 uses	0	{name="distinct", index=1, line=4, column=10, role=Bound, code=Ordinary}

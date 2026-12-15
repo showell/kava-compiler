@@ -306,6 +306,31 @@ let () =
     "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 4, column 14)";
   same_text "near miss: an untyped Map's source is untouched" (outcome "const m = new Map([[1, 2]]);\nconsole.log(m.size);\n") "ok"
 
+(* ---- A typed Set's source not written in place: typed by its own type
+   (an array or a Set of the item, a Map's keys() or values()), else
+   refused beside the near miss its fix writes. ---- *)
+let () =
+  let set_from declared source = declared ^ "const s: Set<string> = new Set(" ^ source ^ ");\nconsole.log(s.size);\n" in
+  let refusal text column =
+    "kava: type: `" ^ text ^ "` is the source of a Set<string>, and its items aren't known to be string: "
+    ^ "write them in place, `new Set([item, ...])`, or make it empty, `new Set()`, and add each with `add(item)` (line 2, column " ^ column ^ ")"
+  in
+  same_text "a string[] local as a Set<string>'s source is read" (outcome (set_from "const xs: string[] = [\"a\"];\n" "xs")) "ok";
+  same_text "a Set<string> as a Set<string>'s source is read" (outcome (set_from "const t: Set<string> = new Set();\n" "t")) "ok";
+  same_text "a Map's keys() as a Set's source is read" (outcome (set_from "const m: Map<string, i64> = new Map();\n" "m.keys()")) "ok";
+  same_text "a Map's values() as a Set's source is read"
+    (outcome "const m: Map<string, i64> = new Map();\nconst s: Set<i64> = new Set(m.values());\nconsole.log(s.size);\n") "ok";
+  same_text "an i64[] local as a Set<string>'s source is refused: write the items, or add each"
+    (outcome (set_from "const xs: i64[] = [1];\n" "xs")) (refusal "xs" "32");
+  same_text "an untyped array local as a Set<string>'s source is refused: write the items, or add each"
+    (outcome (set_from "const xs = [\"a\"];\n" "xs")) (refusal "xs" "32");
+  same_text "a Map's values() of another type as a Set's source is refused: write the items, or add each"
+    (outcome (set_from "const m: Map<i64, i64> = new Map();\n" "m.values()")) (refusal "m.values()" "32");
+  same_text "near miss: the items written in place are read" (outcome "const s: Set<string> = new Set([\"a\"]);\nconsole.log(s.size);\n") "ok";
+  same_text "near miss: the Set made empty, each item added, is read"
+    (outcome "const xs: i64[] = [1];\nconst s: Set<string> = new Set();\nfor (const x of xs) {\n  s.add(String(x));\n}\nconsole.log(s.size);\n") "ok";
+  same_text "near miss: an untyped Set's source is untouched" (outcome "const m = new Map();\nconst s = new Set(m.keys());\nconsole.log(s.size);\n") "ok"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -408,6 +408,13 @@ let map_source_refusal ~text map =
 let map_pair_refusal ~text map =
   "`" ^ text ^ "` is an item of a " ^ name map ^ "'s source, and each is a pair written out: write `[key, value]`"
 
+(* A typed Set's source not written in place whose items aren't known to
+   be the Set's. *)
+let set_source_refusal ~text set =
+  let item = match set with Kava_types.Set_of item -> name item | _ -> name set in
+  "`" ^ text ^ "` is the source of a " ^ name set ^ ", and its items aren't known to be " ^ item ^ ": "
+  ^ "write them in place, `new Set([item, ...])`, or make it empty, `new Set()`, and add each with `add(item)`"
+
 let rest_array_refusal ~text ~array ~place shape =
   "`" ^ text ^ "` is " ^ name array ^ ", and " ^ place ^ " is " ^ name shape ^ ": each argument there is one item: pass its items one by one"
 

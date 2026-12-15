@@ -351,7 +351,19 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
       | Array_lit (items, _) ->
         items_held state ~items ~item ~place:("the " ^ Typing_shapes.written_name (Set_of item) ^ "'s item") ~is_key_place:true;
         Declared (Set_of item)
-      | _ -> if consumed state source (Want (Array_of item)) = Declared (Array_of item) then Declared (Set_of item) else unknown (Written code) Unproved_instance)
+      | _ ->
+        (* Any other source is typed by its own type: an array or a Set of
+           the item, or a Map's keys() or values() of it. *)
+        let at = start_place source state.here in
+        let source_item =
+          match consumed state source (Want (Array_of item)) with
+          | Declared (Array_of found | Set_of found) -> Some found
+          | Unknown { why = Map_iterator (Map_of (key, _), Call { callee = Member { key = "keys"; _ }; _ }); _ } -> Some key
+          | Unknown { why = Map_iterator (Map_of (_, value), Call { callee = Member { key = "values"; _ }; _ }); _ } -> Some value
+          | _ -> None
+        in
+        if source_item <> Some item then State.refused state at (Typing_texts.set_source_refusal ~text:(spelling source) (Set_of item));
+        Declared (Set_of item))
     | _ ->
       ignore (free state source);
       unknown (Written code) Unproved_instance)
