@@ -477,6 +477,27 @@ Planted when written: a text's length counted byte by byte (no
 allocation, words still 4.0) stopped `length_walk.js` at its 4N bound,
 naming it.
 
+Then **the trap texts** (`checks/trap_texts_in_checked.exe
+oracles/middle/programs oracles/wasm/programs`, about 1 s), U8-b's check:
+the words `Middle.Trap_texts` gives each trap, against oracles already
+owned, both ways. Each program with a `.checked.js`, read by
+`Middle.Kava_program.read`: every trap outside its expects has its quoted
+operation and place there as the two JavaScript strings checked mode
+passes its helper (`"`+`", "f.kava, line 6, column 10"`; a conversion's
+place alone; a wrapping or keeping conversion's nothing), and every such
+string in the file is some trap's. A program with no `.checked.js` is
+judged by `checks/strip_refusals.ml`'s rule: a later layer (U6's cost
+check, U7's contracts), the middle's same refusal, or a difference. Then
+each `.wasm-run` under `oracles/wasm/programs` that prints a `kava:` line
+prints one of its program's traps' `Trap_texts.messages`. The held line
+(proposed, not yet in gates.shale): `trap texts: 2814 of 2814 traps'
+strings in 820 programs' checked builds (105 traps print nothing); 208
+programs a later layer; 0 differ`, with `trap runs: 37 of 37 runs that
+trap print one of their traps' messages`. Planted when written: a wrong
+quoted word (`[ ]`), a wrong message word and a column one past, each
+failed it. Its first run found U5's anchors wrong (every operator at the
+trap's position), fixed at the cause: 1605 differences, and 9 of 37 runs.
+
 Then **the reader strips** (`checks/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
 (docs/MIDDLE.md): every program under `oracles/middle/programs`, read by

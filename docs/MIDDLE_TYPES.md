@@ -412,8 +412,10 @@ type trap_messages =
   | No_message
   | Outside_message of string
   | Missing_message of string
-(* Trap_texts, the one home of every trap text:
-     messages : file:string -> Trap.t -> trap_messages           (backends)
+(* Trap_texts, the one home of every trap text (built at U8-b, as
+   middle/trap_texts.mli: the variant is its `messages`, `quoted` reads the
+   anchor's operator token from the tokens):
+     messages : file:string -> Tokens.t -> Trap.t -> trap_messages  (backends)
      patches  : file:string -> Output.t -> Trap.t -> patch list  (checked mode,
                 which reads the target's text from output) *)
 ```

@@ -1942,6 +1942,29 @@ let () =
   check "every row names a canvas native" (List.for_all (fun name -> List.mem name natives) Builtin_table.canvas_host_names);
   check "the three untyped natives are natives" (List.for_all (fun name -> List.mem name natives) untyped_natives)
 
+(* ---- Trap_texts: the five kinds whose quoted token is not the trap's
+   position, each message whole (the corpus holds them at
+   checks/trap_texts_in_checked.ml) ---- *)
+
+let () =
+  let text = "function f(xs: i32[], i: i32): i32 {\n  let n: i32 = 1;\n  n += i;\n  n++;\n  xs[i] = Math.abs(n);\n  return n;\n}\nconsole.log(f([1], 0));\n" in
+  match Kava_program.read ~file:"t.kava" text with
+  | Error refusal -> check ("the trap texts' program reads: " ^ refusal.why) false
+  | Ok read ->
+    let tokens = read.typed.ruled.owned.reader.tokens in
+    let said (messages : Trap_texts.messages) =
+      match messages with
+      | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text -> text
+      | Division_messages { overflow; zero } -> overflow ^ " / " ^ zero
+      | Power_messages { overflow; negative } -> overflow ^ " / " ^ negative
+      | Conversion_message { before; after } -> before ^ "<value>" ^ after
+      | No_message -> "nothing"
+    in
+    same_text "each trap's message, in met order" (String.concat "\n" (List.map (fun trap -> said (Trap_texts.messages ~file:"t.kava" tokens trap)) read.program_traps))
+      (String.concat "\n"
+         [ "kava: i32 overflow: `+=` (t.kava, line 3, column 5)"; "kava: i32 overflow: `++` (t.kava, line 4, column 4)";
+           "kava: i32 overflow: `Math.abs` (t.kava, line 5, column 11)"; "kava: item stored outside the array: `[]` (t.kava, line 5, column 5)" ])
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

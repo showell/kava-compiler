@@ -124,7 +124,7 @@ once in Roc and transpiled with its layer, as AstLines was.
 | `kava-reader 1` | the State's facts and both edit lists, every field but `src` and `tokens`, or the reader's refusal | U1, U2 |
 | `kava-found 1` | the ownership rules' `Found`, or the first refusal up to `found_in` | U3, U4 |
 | `kava-proved 1` | `Proved`: traps in order; bindings, expressions and signatures as Dicts sorted by key | U5 |
-| none (no `kava-read 1`) | `Kava_program.read` is held by compare_proved: `kava-proved 1` for what it shares with `typed`, and its `compilers' trees` line, a count: each program with expects has C3 start its statements where the reparse with the expects cut does; plus its plants in test/test_middle.ml and the backends' runs. The trap texts (U8-b) by each program's `.checked.js` | U8 |
+| none (no `kava-read 1`) | `Kava_program.read` is held by compare_proved: `kava-proved 1` for what it shares with `typed`, and its `compilers' trees` line, a count: each program with expects has C3 start its statements where the reparse with the expects cut does; plus its plants in test/test_middle.ml and the backends' runs. The trap texts (U8-b, `Trap_texts`) by checks/trap_texts_in_checked.ml: each trap's quoted operation and place against its program's `.checked.js`, both ways, and its messages against the wasm oracles' trap runs (docs/GATES.md) | U8 |
 | kava's own `strip`, `checked`, `counted`, `test` | the JavaScript, or the refusal | U9, end to end |
 
 Dicts are printed sorted by key, so neither side's hash order shows.
@@ -607,8 +607,8 @@ superseded: each unit is written by hand, after docs/MIDDLE_TYPES.md's types.
 5. **U5 typing**, held to `kava-proved 1`.
 6. **U8 and U7.** U8-a, `Kava_program.read` (the compilers' tree, C3, and
    the traps' split), held by compare_proved's `compilers' trees` line and
-   its plants: what a backend reads. U8-b, the trap texts, held to each
-   `.checked.js`; U7, the contracts, held by the strip refusals and the
+   its plants: what a backend reads. U8-b, the trap texts (`Trap_texts`:
+   `quoted`, `messages`), held to each `.checked.js` and the wasm trap runs; U7, the contracts, held by the strip refusals and the
    backends' runs.
    This is where the wasm and x86 lanes can start. (The VM no longer waits
    for it: it runs stripped JavaScript and needs only the front end, so
