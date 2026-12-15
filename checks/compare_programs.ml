@@ -55,10 +55,24 @@ type listed = {
 }
 
 let listed_programs text =
+  (* The line's first five fields, apart by spaces, then the rest of the
+     line as it is written (its spaces kept), trimmed. *)
+  let fields line =
+    let n = String.length line in
+    let rec skip_spaces i = if i < n && line.[i] = ' ' then skip_spaces (i + 1) else i in
+    let rec field_end i = if i < n && line.[i] <> ' ' then field_end (i + 1) else i in
+    let rec take count i taken =
+      if count = 0 then List.rev (String.trim (String.sub line i (n - i)) :: taken)
+      else
+        let start = skip_spaces i in
+        let stop = field_end start in
+        if start = stop then List.rev taken else take (count - 1) stop (String.sub line start (stop - start) :: taken)
+    in
+    take 5 0 []
+  in
   let parsed line =
-    let fields = List.filter (( <> ) "") (String.split_on_char ' ' line) in
-    match fields with
-    | source :: tier :: kind :: verdict :: expected :: rest ->
+    match fields line with
+    | [ source; tier; kind; verdict; expected; rest ] ->
       if tier <> "fast" && tier <> "slow" then failwith ("PROGRAMS: no tier `" ^ tier ^ "`: " ^ line);
       let kind = match kind with "console" -> `Console | "canvas" -> `Canvas | other -> failwith ("PROGRAMS: no kind `" ^ other ^ "`: " ^ line) in
       let is_load_only : bool = verdict = "accepted:load-only" in
@@ -67,7 +81,7 @@ let listed_programs text =
         else if String.starts_with ~prefix:"refused:" verdict then Some (String.sub verdict 8 (String.length verdict - 8))
         else failwith ("PROGRAMS: no verdict `" ^ verdict ^ "`: " ^ line)
       in
-      let arguments = match rest with [] -> None | _ -> Some (String.concat " " rest) in
+      let arguments = if rest = "" then None else Some rest in
       { source; tier; kind; refused_at; is_load_only; expected; arguments }
     | _ -> failwith ("PROGRAMS: `" ^ line ^ "` is not `<source> <tier> <kind> <verdict> <expected> [<arguments>]`")
   in
