@@ -21,6 +21,7 @@ oracles/wasm/programs/kava/tests/wasm/string-grow.kava	1 traps: 1 checked, 0 kep
 oracles/wasm/programs/kava/tests/wasm/string-length.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-order.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-printing.kava	2 traps: 2 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/string-search.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-slice-beside-pair.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-slice.kava	2 traps: 2 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/string-walk.kava	2 traps: 2 checked, 0 kept
@@ -43,6 +44,7 @@ oracles/wasm/programs/wasm/tests/traps/select-product.kava	1 traps: 1 checked, 0
 oracles/wasm/programs/wasm/tests/traps/slice-inside-pair.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/wasm/tests/traps/to-i32.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/conditional-mixed.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/literal-answer-arithmetic.kava	5 traps: 5 checked, 0 kept
 oracles/wasm/extra/literal-fold.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/print-i64-edges.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/print-order.kava	0 traps: 0 checked, 0 kept
@@ -69,3 +71,4 @@ oracles/wasm/extra/trap-to-i32-low.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-to-i32.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-to-i64-low.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-to-i64.kava	1 traps: 1 checked, 0 kept
+oracles/wasm/extra/typed-answer-arithmetic.kava	5 traps: 5 checked, 0 kept

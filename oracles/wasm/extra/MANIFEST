@@ -1,4 +1,5 @@
 conditional-mixed.kava
+literal-answer-arithmetic.kava
 literal-fold.kava
 print-i64-edges.kava
 print-order.kava
@@ -25,3 +26,4 @@ trap-to-i32-low.kava
 trap-to-i32.kava
 trap-to-i64-low.kava
 trap-to-i64.kava
+typed-answer-arithmetic.kava

@@ -1,0 +1,6 @@
+// The near miss: the same arithmetic on a typed string's answers.
+const s: string = "hello";
+const t: string = "ab";
+console.log(s.indexOf("l") + 1, 1 + s.length, t.length * 3, t.length - 5);
+const k: i64 = "ab".length * 3;
+console.log(k);

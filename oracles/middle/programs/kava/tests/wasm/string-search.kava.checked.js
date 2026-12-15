@@ -5,7 +5,7 @@ const t = "aé€😀z€"; if (!(typeof t === "string")) $kava_fail("kava: type
 console.log(t.indexOf("a"), t.indexOf("é"), t.indexOf("€"), t.indexOf("😀"), t.indexOf("z"), t.indexOf("q"));
 console.log((t).indexOf( "€", 3), (t).indexOf( "€", 4), (t).indexOf( "z", 4), t.indexOf(""), (t).indexOf( "", 4), (t).indexOf( "", 99));
 console.log(t.includes("😀z"), t.includes("zz"), "".includes(""), "".indexOf("a"), ("abc").indexOf( "c", 2), ("abc").indexOf( "c", 3));
-console.log("a,b\nc".includes("\n"), "hello. world.".indexOf(".") + 1, (t).indexOf( "€", 6) >= 0, (t).indexOf( "€", 7) >= 0);
+console.log("a,b\nc".includes("\n"), $kava_i64("hello. world.".indexOf(".") + 1, "`+`", "string-search.kava, line 8, column 67"), (t).indexOf( "€", 6) >= 0, (t).indexOf( "€", 7) >= 0);
 function $kava_fail(message) {
   throw new Error(message);
 }

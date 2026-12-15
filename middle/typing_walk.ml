@@ -58,6 +58,19 @@ let rec plain_chain (code : Ast.expression) : Ast.expression =
 let method_receiver (code : Ast.expression) =
   match code with Call { callee = Member { receiver = Name (name, _, _); _ }; _ } -> Some name | _ -> None
 
+(* Whether [code] is a written string's builtin answer: a method of a string
+   or template literal, or its `.length`. Its integer type is the builtin
+   table's, and no local holds it that a program could type, so in typed
+   code its arithmetic is held as declared (a row and a trap), never left
+   as JavaScript's own. Narrow on purpose: typing the literal itself
+   (`"ab"` read as a typed string) would also type string-literal operands
+   in comparisons (`"1" === 1` refused) and in local inference (`let text =
+   ""` typed), a separate language decision. *)
+let is_literal_text_answer (code : Ast.expression) : bool =
+  match code with
+  | Call { callee = Member { receiver = Text _ | Template _; _ }; _ } | Member { receiver = Text _ | Template _; _ } -> true
+  | _ -> false
+
 let pattern_leaves (pattern : Ast.pattern) =
   let rec add leaves (pattern : Ast.pattern) =
     match pattern with
@@ -968,7 +981,9 @@ and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declar
     State.refused state (place ()) (Typing_texts.integer_division_refusal ~text:(text ()) ~left:(operand_text left) ~right:(operand_text right) shape);
     Declared Number
   end
-  else if Typing_shapes.is_integer shape && not is_declared then
+  else if Typing_shapes.is_integer shape && not is_declared
+          && not (State.is_typed_code state && (Option.fold ~none:false ~some:is_literal_text_answer (operand_code left)
+                                                 || Option.fold ~none:false ~some:is_literal_text_answer (operand_code right))) then
     let receiver operand = Option.bind (operand_code operand) method_receiver in
     let root = match receiver left with Some name -> Some name | None -> receiver right in
     unknown (Named (text ())) (Builtin_arithmetic root)
