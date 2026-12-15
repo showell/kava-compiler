@@ -1,0 +1,32 @@
+// Copies with labelled loops of their own (scan's break inner) and a void
+// early return (fill), inside a caller's labelled loop that breaks out.
+function scan(xs: i64[], lim: i64): i64 {
+  let found: i64 = -1;
+  inner: for (let i: i64 = 0; i < xs.length; i++) {
+    for (let j: i64 = 0; j < xs.length; j++) {
+      if (j > i) break;
+      if (xs[i] + xs[j] > lim) { found = i * 10 + j; break inner; }
+    }
+  }
+  return found;
+}
+function fill(xs: i64[], v: i64): void {
+  for (let i: i64 = 0; i < xs.length; i++) { xs[i] = v + i; }
+  if (v > 100) return;
+  xs[0] = -1;
+}
+function main(): void {
+  const xs: i64[] = [1, 2, 3, 4];
+  outer: for (let a: i64 = 0; a < 5; a++) {
+    for (let b: i64 = 0; b < 5; b++) {
+      fill(xs, a * 30);
+      const r: i64 = scan(xs, a * 12 + b);
+      if (r === 21) break outer;
+      if (r < 0 && a > 3) break outer;
+      console.log(a, b, r, xs[0]);
+    }
+  }
+  fill(xs, 200);
+  console.log(xs[0], xs[3]);
+}
+main();

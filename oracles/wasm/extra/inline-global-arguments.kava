@@ -1,0 +1,12 @@
+// A global argument beside a later argument whose copy writes that global
+// (g(top, bump())): the global is read before bump runs, in main and in
+// the top-level code.
+function g(p: i64, q: i64): i64 { return p * 10 + q; }
+function h(): i64 { return 4; }
+let top: i64 = 1;
+function bump(): i64 { top = top + 1; return top; }
+function main(): void {
+  console.log(g(top, bump()), g(top, bump()));
+}
+main();
+console.log(g(top, bump()), top);

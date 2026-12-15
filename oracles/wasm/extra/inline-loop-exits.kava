@@ -1,0 +1,36 @@
+// Inlined copies whose returns leave their own loops (find's from inside
+// a for, sumTo's labelled break out of a while), called inside the
+// caller's loops with continue and break, and in a while's test.
+function find(xs: i64[], t: i64): i64 {
+  for (let i: i64 = 0; i < xs.length; i++) {
+    if (xs[i] === t) return i;
+  }
+  return -1;
+}
+function sumTo(n: i64): i64 {
+  let s: i64 = 0;
+  let k: i64 = 0;
+  outer: while (true) {
+    k++;
+    for (let j: i64 = 0; j < 3; j++) {
+      if (j === 1) continue;
+      if (k > n) break outer;
+      s += k * 10 + j;
+    }
+  }
+  return s;
+}
+function main(): void {
+  const xs: i64[] = [5, 6, 7];
+  for (let r: i64 = 0; r < 4; r++) {
+    for (let q: i64 = 0; q < 3; q++) {
+      if (q === 1) continue;
+      if (find(xs, 5 + q) > 0) break;
+      console.log(r, q, find(xs, 5 + r), sumTo(r));
+    }
+  }
+  let t: i64 = 0;
+  while (find(xs, t) < 0 && t < 10) { t++; }
+  console.log(t);
+}
+main();

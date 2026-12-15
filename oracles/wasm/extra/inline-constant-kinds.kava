@@ -1,0 +1,23 @@
+// Constant arguments of every kind a literal lowers to (a string, an i32,
+// a number, a boolean) read at each use inside a copy, beside the same
+// callee given a local's string.
+function k1(s: string, n: i32, f: number, b: boolean): i64 {
+  let c: i64 = 0;
+  for (const ch of s) { if (ch === "l") c++; }
+  if (s === "hello") c += 100;
+  switch (s) { case "hello": c += 1000; break; default: c += 5; }
+  c += toI64(s.charCodeAt(1));
+  c += `${s}!`.length;
+  const m: number = Math.sqrt(f) + Math.floor(f);
+  c += toI64(m);
+  if (b) c += 7;
+  const q: i32 = n + 3;
+  c += toI64(q);
+  return c + s.indexOf("l");
+}
+function main(): void {
+  console.log(k1("hello", 5, 16, true), k1("world", 2, 9, false));
+  const t: string = "xyz";
+  console.log(k1(t, 1, 4, true), k1("hello", 5, 16, true));
+}
+main();
