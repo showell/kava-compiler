@@ -346,6 +346,23 @@ function strips()
   return nil
 end
 
+-- Gate 3's programs compare (scripts/programs_compare.shale, its fast
+-- tier): the real programs of oracles/programs-extra/PROGRAMS through the
+-- middle, their strips run on node and on the VM against node's written
+-- output. Held exactly; about 11 s. The slow tier is on demand
+-- (scripts/programs_compare_slow.shale; docs/GATES.md).
+const PROGRAMS = "programs: 31 of 31 match (24 console, 7 canvas); 4 refused as expected (1 typing, 1 defaults, 2 math); 0 fail"
+function programs()
+  local r = run({"shale", "scripts/programs_compare.shale"}, {timeout_ms = 300000, tail = 40})
+  local m = re_find(r.out, "programs: [^\n]*")
+  if r.code ~= 0 or m == nil or m.text ~= PROGRAMS then
+    print(r.out)
+    fail(WHO .. ": 3 programs: the compare's line is not gates.shale's PROGRAMS\n  " .. PROGRAMS)
+  end
+  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  return nil
+end
+
 function reader_strips()
   local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_reader_strips.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "reader strips: [^\n]*")
@@ -523,6 +540,7 @@ function main()
   reader()
   reader_strips()
   strips()
+  programs()
   found()
   proved_rules()
   places()
