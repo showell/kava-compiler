@@ -31,7 +31,10 @@
      the list): the port's lines are the listed outcome, not the oracle's.
      A listed program whose port matches the oracle again, or gives
      anything but its listed outcome, differs, and so does an entry naming
-     no program; a program listed twice stops the compare;
+     no program; a program listed twice stops the compare. An entry whose
+     listed step is past the format's steps (a `kava-proved 1` step) is
+     the proved compare's (checks/compare_proved.ml), and this compare
+     holds its program to its oracle as any other;
    - differs: anything else, each named with its first differing line; a
      later-layer oracle the port refuses at a step before the oracle's
      (kava passed that step) differs too, named with both steps.
@@ -130,7 +133,11 @@ let () =
        exit 2);
     let later_steps = List.filter (fun s -> not (List.mem s ported_steps)) order in
     let all = programs folder in
-    let listed = divergences listed_path in
+    let listed =
+      List.filter
+        (fun entry -> match String.split_on_char '\t' entry.outcome with "refused" :: step :: _ -> rank order step <> None | _ -> true)
+        (divergences listed_path)
+    in
     let listed_by_path = Hashtbl.create 16 in
     List.iter
       (fun entry ->

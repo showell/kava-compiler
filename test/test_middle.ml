@@ -1151,6 +1151,30 @@ let () =
   same_text "the earliest later `const` is named"
     (ruled_outcome "function f() {\n  return J + K;\n}\nconsole.log(f());\nconst K = 1;\nconst J = 2;\n")
     "early-calls 4:13 `f` reads `K`, which is declared at line 5; JavaScript throws if it's read before then: move the declaration above this call";
+  (* Early_calls: every function that may run before a top-level
+     declaration, each hole the Roc's rule missed beside its near miss,
+     the declaration first *)
+  let g = "function g() {\n  return X;\n}\n" in
+  let pair name before after expected =
+    same_text name (ruled_outcome (g ^ before ^ "const X = 1;\n" ^ after)) expected;
+    same_text ("near miss: " ^ name ^ ", the declaration first") (ruled_outcome (g ^ "const X = 1;\n" ^ before ^ after)) "read"
+  in
+  let throws = "JavaScript throws if it's read before then: move the declaration above this call" in
+  pair "an arrow bound by `const`, called" "const k = () => g();\nk();\n" "" ("early-calls 5:1 `k` reads `X`, which is declared at line 6; " ^ throws);
+  pair "a function called where it is written" "(function () {\n  g();\n})();\n" "" ("early-calls 4:2 this function reads `X`, which is declared at line 7; " ^ throws);
+  pair "a callback a builtin runs" "console.log([1].map((v) => g()));\n" ""
+    ("early-calls 4:20 this call may run `g`, which reads `X`, which is declared at line 5; " ^ throws);
+  pair "a method of an object it is stored in" "const o = { g };\no.g();\n" ""
+    ("early-calls 5:4 this call may run `g`, which reads `X`, which is declared at line 6; " ^ throws);
+  same_text "a class's method, on an instance" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconsole.log(new C().m());\nconst X = 1;\n")
+    ("early-calls 6:17 this call may run `m`, which reads `X`, which is declared at line 7; " ^ throws);
+  same_text "near miss: a class's method, the declaration first" (ruled_outcome "class C {\n  m() {\n    return X;\n  }\n}\nconst X = 1;\nconsole.log(new C().m());\n") "read";
+  same_text "a `let` counts as a `const` does" (ruled_outcome (g ^ "g();\nlet X = 1;\n")) ("early-calls 4:1 `g` reads `X`, which is declared at line 5; " ^ throws);
+  same_text "near miss: the `let` first" (ruled_outcome (g ^ "let X = 1;\ng();\n")) "read";
+  same_text "a top-level read before the declaration, in an untyped program" (ruled_outcome "console.log(X);\nconst X = 1;\n")
+    "early-calls 1:13 `X` is read here, but it is declared at line 2; JavaScript throws if it's read before then: move the declaration above this read";
+  same_text "near miss: `typeof` of a function reads it, and runs nothing" (ruled_outcome (g ^ "const t = typeof g;\nconsole.log(t);\nconst X = 1;\n")) "read";
+  same_text "near miss: a function used as a value only after the declaration" (ruled_outcome (g ^ "console.log(1);\nconst X = 1;\nconsole.log([1].map(g));\n")) "read";
   (* Rules_on_reader.enforced_only, at its own step *)
   same_text "an addition whose enforcement isn't built is refused" (ruled_outcome "for (const x of [1]) cost constant {\n  console.log(x);\n}\n")
     "enforced-only 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";

@@ -1,9 +1,11 @@
-# The programs under oracles/middle/programs whose `kava-found 1` lines
-# from the OCaml depart from their Roc oracle on purpose, read by
-# checks/compare_found.ml (gates.shale passes it this file). Each block is
-# three lines, each a key, a tab and its value: `program`, the path under
-# oracles/middle/programs; `expect`, the OCaml's refusal line as the
-# `.found` format prints it (its fields split by tabs); `why`, the owner's
+# The programs under oracles/middle/programs whose `kava-found 1` or
+# `kava-proved 1` lines from the OCaml depart from their Roc oracle on
+# purpose, read by checks/compare_found.ml and checks/compare_proved.ml
+# (gates.shale passes them this file; an entry whose step is past the
+# ownership rules is the proved compare's alone). Each block is three
+# lines, each a key, a tab and its value: `program`, the path under
+# oracles/middle/programs; `expect`, the OCaml's refusal line as the two
+# formats print it (its fields split by tabs); `why`, the owner's
 # call and what the Roc does instead. The compare fails an entry whose
 # program the OCaml matches with the oracle again (drop the entry then), or
 # gives anything but its `expect` line.
@@ -27,3 +29,7 @@ why	the owner's call: kava refuses `globalThis` until a program proves a need; t
 program	x86/tests/refused/prototype-name-read.kava
 expect	refused	builtins	6	30	builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else
 why	the owner's call: kava refuses a `__proto__` member until a program proves a need; the Roc passes it, and js-x86 stops on it later as not compiled yet
+
+program	kava/tests/refused/forward-read.kava
+expect	refused	early-calls	6	22	`limit` is read here, but it is declared at line 7; JavaScript throws if it's read before then: move the declaration above this read
+why	the owner's call: a top-level read before its declaration throws in every program; the Roc lets its type step catch it, in typed programs alone, where the OCaml's early calls rule refuses it in every program

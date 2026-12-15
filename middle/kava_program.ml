@@ -37,7 +37,7 @@ let ruled ~file text =
   let { reader; bindings; _ } = owned in
   let* () = Rules_on_both.handovers_held reader bindings in
   let* () = Rules_on_bindings.block_functions_held bindings in
-  let* () = Rules_on_both.early_calls_held reader bindings in
+  let* () = Early_calls.early_calls_held owned.tree in
   (* The static cost check (U6) would be here, in a build whose claims are
      checked; the `kava-proved 1` oracle leaves them to be measured. *)
   let* () = Rules_on_reader.enforced_only reader Enforced_only in
