@@ -43,6 +43,28 @@ let slice_routine = 12
 (* The global holding the heap's next free address. *)
 let heap_global = 0
 
+(* Arrays.roc's routines, by offset from arrays_offset; then Objects.roc's,
+   by offset from objects_offset. *)
+let arrays_offset = strings_count
+let new_array_routine = 0
+let item_routine = 1
+let store_routine = 2
+let push_routine = 3
+let value_item_routine = 4
+let value_store_routine = 5
+let value_push_routine = 6
+let byte_item_routine = 7
+let byte_store_routine = 8
+let byte_push_routine = 9
+let reserve_routine = 10
+let join_routine = 11
+let word_item_routine = 12
+let word_store_routine = 13
+let word_push_routine = 14
+let objects_offset = arrays_offset + arrays_count
+let new_object_routine = 0
+let grow_routine = 1
+
 (* Printing.roc's own routines, by offset from own_offset. *)
 let write_all_routine = 0
 let print_number_routine = 1
@@ -129,7 +151,6 @@ type t = { routines : entry array; flags : flags; area_length : int }
    Arrays' and Objects' bodies read once they are ported), calling
    [calls]. Each ported routine is placed by its named offset. *)
 let block ~first ~area ~heap ~frees ~calls =
-  ignore frees;
   let flags = decided_flags ~first ~heap ~calls in
   let own = first + own_offset in
   let printing =
@@ -163,9 +184,36 @@ let block ~first ~area ~heap ~frees ~calls =
     else if offset = slice_routine then Some strings.slice
     else None
   in
+  let arrays_first = first + arrays_offset in
+  let free = if frees then Arrays_runtime.Freeing (first + free_routine) else Arrays_runtime.Kept in
+  let allocate = first + allocate_routine in
+  let arrays =
+    Arrays_runtime.routines ~push:(arrays_first + push_routine) ~value_push:(arrays_first + value_push_routine)
+      ~byte_push:(arrays_first + byte_push_routine) ~word_push:(arrays_first + word_push_routine) ~allocate ~free
+  in
+  let objects = Objects_runtime.routines ~allocate ~free in
+  let arrays_routine index =
+    if index = new_array_routine then arrays.new_array
+    else if index = item_routine then arrays.item
+    else if index = store_routine then arrays.store
+    else if index = push_routine then arrays.push
+    else if index = value_item_routine then arrays.value_item
+    else if index = value_store_routine then arrays.value_store
+    else if index = value_push_routine then arrays.value_push
+    else if index = byte_item_routine then arrays.byte_item
+    else if index = byte_store_routine then arrays.byte_store
+    else if index = byte_push_routine then arrays.byte_push
+    else if index = reserve_routine then arrays.reserve
+    else if index = join_routine then arrays.join
+    else if index = word_item_routine then arrays.word_item
+    else if index = word_store_routine then arrays.word_store
+    else arrays.word_push
+  in
   let ported offset =
     if offset < strings_count then strings_routine offset
-    else if offset < own_offset then None
+    else if offset < objects_offset then Some (arrays_routine (offset - arrays_offset))
+    else if offset < own_offset then
+      Some (if offset - objects_offset = new_object_routine then objects.new_object else objects.grow)
     else
       let index = offset - own_offset in
       if index = write_all_routine then Some printing.write_all

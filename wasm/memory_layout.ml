@@ -105,3 +105,27 @@ let area_length ~heap ~table_kept =
 let area_bytes ~heap ~table_kept ~table =
   let numbered = if table_kept then small_area_bytes ^ table else small_area_bytes in
   if heap then numbered ^ heap_tail_bytes else numbered
+
+(* A heap block's header (js-x86's): the block's kind code in its top 16
+   bits and the bytes asked in the low 47, 8 bytes before the record. *)
+let heap_header_bytes = 8
+let kind_code_shift = 48
+
+(* An array's record, which its value points at: its length, its capacity
+   and its items' address, 8 bytes each, then room for its first items
+   (inline_room past the record), at least least_room bytes. *)
+let record_length_offset = 0
+let record_capacity_offset = 8
+let record_items_offset = 16
+let inline_room = 24
+let least_room = 32
+
+(* An object's record (Objects.roc): five words, its count of keys, its
+   capacity, its entries' address (at record_items_offset, as an array's),
+   its table's address and the count the table covers (both 0), then room
+   for its first entries; an entry is 16 bytes, its key's address and its
+   boxed value. *)
+let object_record_bytes = 40
+let object_first_entries = 4
+let entry_bytes = 16
+let entry_shift = 4
