@@ -55,6 +55,20 @@ the verdict. The kava side has no optimization levels: kava_to_wasm
 writes one module, with the real free (`Listing`, not the debugging
 `Poisoning`).
 
+## Profiling
+
+`shale benchmark_races/profile_wasm_race.shale race=nibble|fib|squares` (add
+`size=full` for the full size) builds both contestants as the race does, runs
+each under node with `--cpu-prof` (the same host, flags and sampling interval),
+checks its output against the oracle, and prints each side's wasm functions by
+self time, the top 15. It is not a timing: no pinning, no timing lock, no
+verdict, and the profiler's cost is in every figure. Profiles go under the
+race's build folder. A function with no name in the module's name section
+shows as `wasm-function[N]`: kava-wasm names the program's own functions and
+its runtime routines, while the Roc module under `--opt=speed` keeps no names
+and inlines the whole program into one or two functions, so the two sides
+compare by total and by shape, not function for function.
+
 ## Verdicts
 
 ### nibble, 21,000 rounds: kava-wasm 2.32x slower (2026-12-15)

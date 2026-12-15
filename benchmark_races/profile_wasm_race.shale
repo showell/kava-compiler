@@ -1,0 +1,71 @@
+-- budget: steps=50000000
+-- benchmark_races/profile_wasm_race.shale: profiles each contestant of a wasm race
+-- under node and prints, for each side, its wasm functions by self time (the top
+-- 15, each with its share of the wasm time and its milliseconds), to see where
+-- kava-wasm's time goes against roc-wasm's. From the repository's root:
+--
+--   shale benchmark_races/profile_wasm_race.shale race=nibble              # the small size
+--   shale benchmark_races/profile_wasm_race.shale race=nibble size=full    # the full size
+--
+-- `race` is one of RACES' names (benchmark_races/wasm_race_contestants.shale):
+-- nibble, fib or squares. The modules are built and run exactly as
+-- benchmark_races/run_wasm_race.shale does (same host, same flags), with node's
+-- `--cpu-prof` added, and every run's output is checked against the race's
+-- oracle. Profiling is not a timing: no timing lock, no pinning, no verdict;
+-- the profiler's own cost is in every figure. The profiles are written under the
+-- race's build folder (race_dir), never in the repository, and summarized by
+-- benchmark_races/summarize_wasm_cpu_profile.mjs.
+-- A function the module's name section doesn't name shows as `wasm-function[N]`.
+
+use("./wasm_race_contestants.shale")
+
+const WHO_PROFILE = "benchmark_races/profile_wasm_race.shale"
+const WANT_SUMMARY = "race: node reads a race's .cpuprofile and prints its wasm functions by self time"
+-- The profiler's sampling interval in microseconds, the same for both sides.
+const SAMPLE_US = 100
+
+-- `contestant_argv`'s argv with node's profiler flags after the node.
+function profiled_argv(module, given, prof_dir)
+  local base = contestant_argv(module, given)
+  local out = {base[1], "--cpu-prof", "--cpu-prof-dir=" .. real(prof_dir), "--cpu-prof-interval=" .. SAMPLE_US}
+  for i = 2, #base do push(out, base[i]) end
+  return out
+end
+
+-- One side's run under the profiler: stops unless it exited 0 and matched the
+-- oracle; the top functions, printed.
+function profile_side(who, module, given, want, dir, race)
+  local prof_dir = dir .. "/profile-" .. who .. "-" .. race
+  mkdir(prof_dir)
+  for p in glob(prof_dir .. "/*.cpuprofile") do remove(p) end
+  local r = run(profiled_argv(module, given, prof_dir), {timeout_ms = TIMEOUT_MS, whole = 4000000, want = WANT_NODE})
+  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO_PROFILE .. ": " .. who .. " ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  local verdict = checked(r.out, want)
+  if not starts_with(verdict, "matched") then fail(WHO_PROFILE .. ": " .. who .. ": " .. verdict) end
+  local made = glob(prof_dir .. "/*.cpuprofile")
+  if #made ~= 1 then fail(WHO_PROFILE .. ": " .. #made .. " profiles under " .. prof_dir .. ", not one") end
+  print("")
+  print(who .. ": output " .. verdict .. "; " .. r.ms .. " ms under the profiler (not a timing); profile " .. real(made[1]))
+  print(must(run({"node", real("benchmark_races/summarize_wasm_cpu_profile.mjs"), real(made[1])}, {timeout_ms = 60000, tail = 30, want = WANT_SUMMARY})).out)
+end
+
+function main()
+  local race = arg("race", "")
+  if not has_key(RACES, race) then fail(WHO_PROFILE .. ": race=" .. race .. " is not one of " .. join(sort(keys(RACES)), ", ")) end
+  local size = arg("size", "small")
+  if size ~= "small" and size ~= "full" then fail(WHO_PROFILE .. ": size=" .. size .. " is not small or full") end
+  local given = RACES[race].small
+  if size == "full" then given = RACES[race].full end
+  local dir = race_dir()
+  local roc = roc_module(race, dir)
+  local kava = kava_module(race, dir)
+  local want = oracle(race, given)
+  local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = WANT_NODE})).out)
+  print("profile of race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; node " .. node .. " " .. join(NODE_FLAGS, " ") .. " --cpu-prof-interval=" .. SAMPLE_US)
+  print("profiling is not a timing: no pinning, no timing lock, no verdict; the profiler's cost is in every figure")
+  profile_side("roc-wasm", roc, given, want, dir, race)
+  profile_side("kava-wasm", kava, given, want, dir, race)
+  return nil
+end
+
+main()
