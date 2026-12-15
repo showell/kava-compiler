@@ -14,8 +14,9 @@
    first, a run that breaks (an exception) differs, whatever the oracle
    says. Then every program falls in one kind, every one counted:
 
-   - match, a read: the oracle reads the program, and the port refuses it
-     at no step it has (its tables are U5's, not compared here);
+   - match, a read: the oracle reads the program, the port refuses it at
+     no step it has, and the two say alike whether typing judges it (its
+     `judged` line; its tables are U5's, not compared here);
    - match, a refusal: the oracle refuses at a step the port has, and the
      port's refusal line is the oracle's, byte for byte;
    - differs as listed: a program the divergences list names (the same list
@@ -28,8 +29,9 @@
      the step after them, which it can't yet order against them);
    - differs: anything else, each named with both lines.
 
-   It prints the counts and the first differences, and exits 1 when any
-   program differs. *)
+   An oracle that is neither a refusal nor a read, as the format writes
+   them, stops the compare. It prints the counts and the first
+   differences, and exits 1 when any program differs. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
@@ -46,25 +48,36 @@ let rank order step =
   let rec go i = function [] -> None | s :: rest -> if s = step then Some i else go (i + 1) rest in
   go 0 order
 
-(* The port's answer: the refusal line it prints, or None for a program it
-   reads through every step it has. *)
-let port_refusal ~file text : (string option, string) result =
+(* A program's outcome as this compare reads it: refused, by its refusal
+   line, or read, with whether typing judges it. *)
+type outcome = Refused of string | Read of { is_judged : bool }
+
+(* The port's outcome, or how its run broke. *)
+let port_outcome ~file text : (outcome, string) result =
   let line (refusal : Middle.Refusal.t) =
-    Some (Printf.sprintf "refused\t%s\t%d\t%d\t%s" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column refusal.why)
+    Refused (Printf.sprintf "refused\t%s\t%d\t%d\t%s" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column refusal.why)
   in
   try
     match Middle.Kava_program.ruled ~file text with
     | Error refusal -> Ok (line refusal)
-    | Ok ruled -> ( match Middle.Kava_program.arity_reported ruled with Error refusal -> Ok (line refusal) | Ok () -> Ok None)
+    | Ok ruled -> (
+      match Middle.Kava_program.arity_reported ruled with Error refusal -> Ok (line refusal) | Ok () -> Ok (Read { is_judged = ruled.is_judged }))
   with e -> Error (Printexc.to_string e)
 
-(* The oracle's refusal line, or None for a program read. *)
-let oracle_refusal oracle =
+(* The oracle's outcome, by its header and second line; anything else
+   stops the compare. *)
+let oracle_outcome path oracle =
   match String.split_on_char '\n' oracle with
-  | "kava-proved 1" :: second :: _ when String.starts_with ~prefix:"refused\t" second -> Some second
-  | _ -> None
+  | "kava-proved 1" :: second :: _ when String.starts_with ~prefix:"refused\t" second -> Refused second
+  | "kava-proved 1" :: "judged\ttrue" :: _ -> Read { is_judged = true }
+  | "kava-proved 1" :: "judged\tfalse" :: _ -> Read { is_judged = false }
+  | _ ->
+    Printf.printf "proved rules: %s is no `kava-proved 1` oracle: neither a refusal nor a `judged` line after its header\n" path;
+    exit 2
 
 let step_word line = match String.split_on_char '\t' line with "refused" :: step :: _ -> step | _ -> ""
+
+let said (outcome : outcome) = match outcome with Refused line -> line | Read { is_judged } -> Printf.sprintf "read, judged %b" is_judged
 
 type divergence = { program : string; outcome : string; reason : string }
 
@@ -109,26 +122,25 @@ let () =
     let reads = ref 0 and refusals = ref 0 and listed_matched = ref 0 and later_layer = ref 0 and differing = ref [] in
     let differ path detail = differing := (path, detail) :: !differing in
     List.iter (fun entry -> if not (List.mem (Filename.concat folder entry.program) all) then differ entry.program "listed as a divergence, but no such program") listed;
-    let said line = match line with Some line -> line | None -> "read" in
     List.iter
       (fun path ->
-        let oracle = oracle_refusal (read (path ^ ".proved")) in
-        match (port_refusal ~file:(Filename.basename path) (read path), Hashtbl.find_opt listed_by_path path) with
+        let oracle = oracle_outcome (path ^ ".proved") (read (path ^ ".proved")) in
+        match (port_outcome ~file:(Filename.basename path) (read path), Hashtbl.find_opt listed_by_path path) with
         | Error why, _ -> differ path ("the run broke: " ^ why)
         | Ok got, Some entry ->
           if got = oracle then differ path "listed as a divergence, but the port matches the oracle again: drop its entry"
-          else if got = Some entry.outcome then incr listed_matched
+          else if got = Refused entry.outcome then incr listed_matched
           else differ path (Printf.sprintf "listed as a divergence (%s):\n    listed: %s\n    port:   %s" entry.reason entry.outcome (said got))
         | Ok got, None -> (
           match oracle with
-          | Some line when List.mem (step_word line) later_steps -> (
+          | Refused line when List.mem (step_word line) later_steps -> (
             (* kava passed every step before the oracle's, so the port may
                refuse only at a step after it. *)
             match got with
-            | Some port_line when rank order (step_word port_line) < rank order (step_word line) ->
+            | Refused port_line when rank order (step_word port_line) < rank order (step_word line) ->
               differ path (Printf.sprintf "the port refuses before the oracle's %s, which kava reached:\n    port:   %s" (step_word line) port_line)
-            | _ -> incr later_layer)
-          | _ when got = oracle -> if oracle = None then incr reads else incr refusals
+            | Refused _ | Read _ -> incr later_layer)
+          | _ when got = oracle -> ( match oracle with Read _ -> incr reads | Refused _ -> incr refusals)
           | _ -> differ path (Printf.sprintf "\n    oracle: %s\n    port:   %s" (said oracle) (said got))))
       all;
     let differing = List.rev !differing in
