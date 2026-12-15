@@ -75,6 +75,23 @@ let () =
   same_text "near miss: a test that moves `here` is replayed: the literal is refused at its `>`"
     (outcome (program "f(n) + (n > 0 ? 3000000000 : -1)")) ("kava: type: " ^ i32_past ^ " (line 6, column 26)")
 
+(* ---- An instance's member: placed where its receiver's walk left `here`. ---- *)
+let () =
+  let program tail = "class C {\n  v: i32 = 0;\n}\nfunction mk(n: i32): C {\n  return new C();\n}\nconst a: C = new C();\n" ^ tail in
+  let missing text column = Printf.sprintf "kava: type: `%s`: class `C` has no method `nosuch`: declare it among its members (line 8, column %d)" text column in
+  same_text "a method of a placeless receiver is refused where the receiver's call left `here`"
+    (outcome (program "console.log((true ? a : mk(1)).nosuch());\n")) (missing "(true ? a : mk(1)).nosuch()" 27);
+  same_text "near miss: a receiver that moves nothing leaves `here` at the call"
+    (outcome (program "console.log((true ? a : a).nosuch());\n")) (missing "(true ? a : a).nosuch()" 34);
+  let keys text column = Printf.sprintf "kava: type: `%s`: class `C` has no method `keys`: declare it among its members (line 8, column %d)" text column in
+  same_text "a loop's `keys()` of a placeless receiver: the same place"
+    (outcome (program "for (const x of (true ? a : mk(1)).keys()) {\n  console.log(x);\n}\n")) (keys "(true ? a : mk(1)).keys()" 31);
+  same_text "near miss: its receiver moving nothing, at the call"
+    (outcome (program "for (const x of (true ? a : a).keys()) {\n  console.log(x);\n}\n")) (keys "(true ? a : a).keys()" 36);
+  same_text "a field read of a placeless receiver: the same place"
+    (outcome (program "console.log((true ? a : mk(1)).w);\n"))
+    "kava: type: `(true ? a : mk(1)).w`: class `C` declares no field `w`: declare it among `C`'s members: `w: <its type> = <a literal>;` (line 8, column 27)"
+
 (* ---- member_written: a plain `=` keeps its object's walk. ---- *)
 let () =
   let program write = "const rs: { f: i32 }[] = [{ f: 1 }];\nlet i: i32 = 3;\n" ^ write ^ ";\nconsole.log(rs.length);\n" in

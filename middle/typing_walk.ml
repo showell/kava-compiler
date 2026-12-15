@@ -386,7 +386,7 @@ and spine (state : State.t) (code : Ast.expression) (want : want) : known =
         site_kept state Index_read position known;
         known
       | Call { callee = Member { receiver; key; _ }; arguments; position; span } ->
-        let known = method_call ~receiver_known:left_known ~here state ~code:node ~receiver ~method_name:key ~arguments ~at:position ~span:(edits_span span) in
+        let known = method_call ~receiver_known:left_known state ~code:node ~receiver ~method_name:key ~arguments ~at:position ~span:(edits_span span) in
         site_kept state Call position known;
         known
       | Logical (logical, left, right) ->
@@ -502,7 +502,7 @@ and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
   | Declared (Array_of _), "length" -> Declared (Whole I64)
   | Plain (Array_of _), "length" -> Plain (Whole I64)
   | Declared (Map_of _), "size" | Declared (Set_of _), "size" -> Declared (Whole I64)
-  | Declared (Instance class_name), _ -> instance_member state ~receiver ~class_name ~key ~called:None ~text:(fun () -> spelling code) ~here
+  | Declared (Instance class_name), _ -> instance_member state ~receiver ~class_name ~key ~called:None ~text:(fun () -> spelling code)
   | Declared (Record fields as record), _ -> (
     match List.assoc_opt key fields with
     | Some field -> Declared field
@@ -520,7 +520,12 @@ and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
       | Unknown { why = Item_of_untyped_array array; _ } -> unknown (Written code) (Field_of_untyped_item array)
       | _ -> unknown (Written code) Untyped_property))
 
-and instance_member (state : State.t) ~receiver ~class_name ~key ~called ~text ~here =
+(* A typed instance's member, read or called; a refusal's place is the
+   receiver's, or, for one the tree doesn't place, where the receiver's
+   walk left [here], as the Roc's (KavaTypingExpressions.instance_member
+   is given the walk after the receiver). *)
+and instance_member (state : State.t) ~receiver ~class_name ~key ~called ~text =
+  let here = state.here in
   let at = start_place receiver here in
   match (Class_table.field_type state.classes ~class_name key, Class_table.inherited_method state.classes ~class_name key, called) with
   | Some field, _, None -> Declared field
@@ -1170,8 +1175,7 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
     untyped_reached state ~values:arguments ~place:Untyped_destination;
     unknown (Written code) Untyped_callee
 
-and method_call ?receiver_known ?here (state : State.t) ~code ~receiver ~method_name ~arguments ~at ~span =
-  let here = match here with Some here -> here | None -> state.here in
+and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~arguments ~at ~span =
   let known = match receiver_known with Some known -> known | None -> free state receiver in
   let spelled () = Coercions.receiver_spelled receiver in
   (match known with
@@ -1210,7 +1214,7 @@ and method_call ?receiver_known ?here (state : State.t) ~code ~receiver ~method_
   | Declared (Array_of item) -> array_method state ~code ~item ~method_name ~arguments ~at ~span ~receiver:(spelled ())
   | Declared (Map_of (key, value)) -> map_method state ~code ~key ~value ~method_name ~arguments ~at ~span
   | Declared (Set_of item) -> set_method state ~code ~item ~method_name ~arguments ~at
-  | Declared (Instance class_name) -> instance_member state ~receiver ~class_name ~key:method_name ~called:(Some arguments) ~text:(fun () -> spelling code) ~here
+  | Declared (Instance class_name) -> instance_member state ~receiver ~class_name ~key:method_name ~called:(Some arguments) ~text:(fun () -> spelling code)
   | _ -> (
     let answer =
       match known with
