@@ -665,21 +665,67 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       known ctx ~kind no;
       Code.end_ ctx.code label;
       Some kind
-  | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; _ } ->
-      List.iter (function Single a -> known ctx ~kind:Value_kind.F64 a | Spread _ -> invalid_arg "Lower: a spread") arguments;
-      (match key with
-       | "floor" -> numeric ctx F64_floor | "ceil" -> numeric ctx F64_ceil | "trunc" -> numeric ctx F64_trunc
-       | "round" -> rounded ctx
-       | "abs" -> numeric ctx F64_abs | "sqrt" -> numeric ctx F64_sqrt
-       | "min" -> numeric ctx F64_min | "max" -> numeric ctx F64_max
-       | "fround" -> numeric ctx F32_demote_f64; numeric ctx F64_promote_f32
-       | _ -> invalid_arg "Lower: a Math method Lower_refusals refuses");
-      (* Where typing proves the answer an integer (Math.floor of an
-         i64), the double is whole and inside ±(2^53 - 1): exact. *)
-      (match kind_or ~hint:Value_kind.F64 (Node_kinds.natural facts e) with
-       | I64 -> numeric ctx Numeric_op.I64_trunc_sat_f64_s; Some Value_kind.I64
-       | F64 -> Some Value_kind.F64
-       | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> failwith "kava bug: a Math method's answer is no number")
+  (* Math's methods at the kind typing proved their answer (the call's
+     site): an integer's when every argument is one and the method keeps
+     integers (min, max, abs, floor, ceil, round, trunc; imul an i32's),
+     else a number's, each integer argument widened. On integers: min and
+     max by compare and select; abs by negating a negative, an i32's
+     checked by its Absolute trap (|-2^31| leaves i32's range); the
+     roundings are the integer itself; imul the low words' i32 product. *)
+  | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } -> (
+      let singles = Long_lists.map (function Single a -> a | Spread _ -> invalid_arg "Lower: a spread") arguments in
+      match kind_or ~hint:Value_kind.F64 (Node_kinds.natural facts e) with
+      | Value_kind.I64 ->
+          let folded op =
+            match singles with
+            | [] -> invalid_arg "Lower: Math's min or max of nothing"
+            | first :: rest ->
+                known ctx ~kind:Value_kind.I64 first;
+                List.iter
+                  (fun a ->
+                    let x = new_local ctx Value_kind.I64 and y = new_local ctx Value_kind.I64 in
+                    local_set ctx x;
+                    known ctx ~kind:Value_kind.I64 a;
+                    local_set ctx y;
+                    local_get ctx x; local_get ctx y; local_get ctx x; local_get ctx y;
+                    numeric ctx op;
+                    add ctx Wasm_instr.Select)
+                  rest
+          in
+          (match key, singles with
+           | "min", _ -> folded Numeric_op.I64_lt_s
+           | "max", _ -> folded Numeric_op.I64_gt_s
+           | ("floor" | "ceil" | "round" | "trunc"), [ a ] -> known ctx ~kind:Value_kind.I64 a
+           | "abs", [ a ] ->
+               known ctx ~kind:Value_kind.I64 a;
+               let x = new_local ctx Value_kind.I64 in
+               local_set ctx x;
+               (* x when x >= 0, else 0 - x: select takes its first when the test holds. *)
+               local_get ctx x;
+               add ctx (Wasm_instr.I64_const 0L); local_get ctx x; numeric ctx Numeric_op.I64_sub;
+               local_get ctx x; add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ge_s;
+               add ctx Wasm_instr.Select;
+               (match trap_found ctx position ~is_wanted:(function Trap.Integer_trap (Absolute, _) -> true | _ -> false) with
+                | Some trap -> Lower_traps.absolute_checked (emitter ctx) ctx.shared.census trap
+                | None -> ())
+           | "imul", [ a; b ] ->
+               known ctx ~kind:Value_kind.I64 a; numeric ctx Numeric_op.I32_wrap_i64;
+               known ctx ~kind:Value_kind.I64 b; numeric ctx Numeric_op.I32_wrap_i64;
+               numeric ctx Numeric_op.I32_mul;
+               numeric ctx Numeric_op.I64_extend_i32_s
+           | _ -> invalid_arg "Lower: a Math method of integers Lower_refusals refuses");
+          Some Value_kind.I64
+      | Value_kind.F64 ->
+          List.iter (known ctx ~kind:Value_kind.F64) singles;
+          (match key with
+           | "floor" -> numeric ctx F64_floor | "ceil" -> numeric ctx F64_ceil | "trunc" -> numeric ctx F64_trunc
+           | "round" -> rounded ctx
+           | "abs" -> numeric ctx F64_abs | "sqrt" -> numeric ctx F64_sqrt
+           | "min" -> numeric ctx F64_min | "max" -> numeric ctx F64_max
+           | "fround" -> numeric ctx F32_demote_f64; numeric ctx F64_promote_f32
+           | _ -> invalid_arg "Lower: a Math method Lower_refusals refuses");
+          Some Value_kind.F64
+      | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> failwith "kava bug: a Math method's answer is no number")
   (* kava's conversions, their traps at the name. toNumber keeps its value
      (exact: kava's integers are inside ±(2^53 - 1)); so do toI32 and toI64
      of an integer that fits, the same i64. A narrowing one (Converted) is

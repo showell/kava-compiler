@@ -40,8 +40,8 @@ let () =
   compiled "let a: i32 = 1;\nconsole.log(a > 0, a === 1);";
   compiled "console.log(Math.round(1.5));";
   refused "console.log(Math.sign(1.5));" "`Math.sign`";
-  refused "const a: i64 = 7;\nconsole.log(Math.round(a));" "Math's methods of an integer (convert it with toNumber first)";
-  refused "const a: i64 = -3;\nconsole.log(Math.abs(a), Math.min(a, 1.5));" "Math's methods of an integer (convert it with toNumber first)";
+  compiled "const a: i64 = 7;\nconsole.log(Math.round(a));";
+  compiled "const a: i32 = -3;\nconsole.log(Math.abs(a), Math.min(a, 1.5), Math.imul(a, a));";
   compiled "const a: i64 = -3;\nconsole.log(Math.abs(toNumber(a)), Math.min(toNumber(a), 1.5));";
   compiled "const a: i32 = -3;\nconst b: i64 = toI64(a);\nconst c: i32 = toI32(a);\nconsole.log(b, c);";
   compiled "const x: number = 2.5;\nconst b: i64 = toI64(x);\nconsole.log(b);";

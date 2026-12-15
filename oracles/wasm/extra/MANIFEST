@@ -10,6 +10,7 @@ for-of-written.kava
 literal-answer-arithmetic.kava
 literal-fold.kava
 loops-labelled.kava
+math-integers.kava
 math-round-edges.kava
 math-round-sweep.kava
 object-field-order.kava
@@ -50,6 +51,7 @@ trap-item-read-strings.kava
 trap-item-store-negative.kava
 trap-item-store-past.kava
 trap-item-store-strings.kava
+trap-math-abs-i32.kava
 trap-to-i32-low.kava
 trap-to-i32.kava
 trap-to-i64-low.kava

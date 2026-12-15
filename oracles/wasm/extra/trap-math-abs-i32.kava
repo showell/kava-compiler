@@ -1,0 +1,5 @@
+// Math.abs of an i32 past its range traps; at -2^31 + 1 it fits.
+const x: i32 = -2147483647;
+console.log(Math.abs(x));
+const y: i32 = x - 1;
+console.log(Math.abs(y));

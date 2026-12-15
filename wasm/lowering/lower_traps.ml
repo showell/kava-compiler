@@ -260,6 +260,13 @@ let converted_checked e census trap =
   local_get e x;
   numeric e Numeric_op.I64_trunc_f64_s
 
+(* Math.abs of the i64 on the stack (already made its absolute value),
+   checked by [trap] against its type's range: only an i32's -2^31 leaves
+   it. Leaves the value. *)
+let absolute_checked e census trap =
+  recorded census trap Checked;
+  range_checked e census trap (trap_integer_type trap)
+
 (* wrapI32's trap, which can't fire on a value of its proved kind
    (Trap_texts' Silent): Kept, as a conversion that keeps its value is,
    since Checked means a check that can fire. Recorded where the wrap is
@@ -293,6 +300,6 @@ let item_checked e census (trap : Trap.t) ~array ~index =
 let is_lowered (operation : Trap.operation) : bool =
   match operation with
   | Kept _ -> true
-  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped), _) -> true
+  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _) -> true
   | Item_trap (Indexed | Stored) -> true
-  | Integer_trap ((Absolute | Powered), _) | Item_trap Missing -> false
+  | Integer_trap (Powered, _) | Item_trap Missing -> false
