@@ -285,9 +285,9 @@ let () =
   same_text "a pair held in a local is refused: write `[key, value]`"
     (outcome "const pair: string[] = [\"a\", \"b\"];\nconst m: Map<string, string> = new Map([pair]);\nconsole.log(m.size);\n")
     "kava: type: `pair` is an item of a Map<string, string>'s source, and each is a pair written out: write `[key, value]` (line 2, column 41)";
-  same_text "a spread of pairs is refused: write `[key, value]`"
+  same_text "a spread of pairs is refused: write the pairs, or add each"
     (outcome "const pairs: string[][] = [];\nconst m: Map<string, string> = new Map([...pairs]);\nconsole.log(m.size);\n")
-    "kava: type: `...pairs` is an item of a Map<string, string>'s source, and each is a pair written out: write `[key, value]` (line 2, column 44)";
+    "kava: type: `...pairs` is the source of a Map<string, string>, which is made from its pairs written in place: write them, `new Map([[key, value], ...])`, or make it empty, `new Map()`, and add each with `set(key, value)` (line 2, column 44)";
   same_text "near miss: the pair written out is read" (outcome (map_made "Map<string, string>" "[\"a\", \"b\"]")) "ok";
   let source_refusal text map column =
     "kava: type: `" ^ text ^ "` is the source of a " ^ map ^ ", which is made from its pairs written in place: "
@@ -315,21 +315,55 @@ let () =
     "kava: type: `" ^ text ^ "` is the source of a Set<string>, and its items aren't known to be string: "
     ^ "write them in place, `new Set([item, ...])`, or make it empty, `new Set()`, and add each with `add(item)` (line 2, column " ^ column ^ ")"
   in
+  let named_refusal text column =
+    "kava: type: `" ^ text ^ "` is the source of a Set<string>, and its items are i64, not string: "
+    ^ "write them in place, `new Set([item, ...])`, or make it empty, `new Set()`, and add each with `add(item)` (line 2, column " ^ column ^ ")"
+  in
   same_text "a string[] local as a Set<string>'s source is read" (outcome (set_from "const xs: string[] = [\"a\"];\n" "xs")) "ok";
   same_text "a Set<string> as a Set<string>'s source is read" (outcome (set_from "const t: Set<string> = new Set();\n" "t")) "ok";
   same_text "a Map's keys() as a Set's source is read" (outcome (set_from "const m: Map<string, i64> = new Map();\n" "m.keys()")) "ok";
   same_text "a Map's values() as a Set's source is read"
     (outcome "const m: Map<string, i64> = new Map();\nconst s: Set<i64> = new Set(m.values());\nconsole.log(s.size);\n") "ok";
   same_text "an i64[] local as a Set<string>'s source is refused: write the items, or add each"
-    (outcome (set_from "const xs: i64[] = [1];\n" "xs")) (refusal "xs" "32");
+    (outcome (set_from "const xs: i64[] = [1];\n" "xs")) (named_refusal "xs" "32");
   same_text "an untyped array local as a Set<string>'s source is refused: write the items, or add each"
     (outcome (set_from "const xs = [\"a\"];\n" "xs")) (refusal "xs" "32");
   same_text "a Map's values() of another type as a Set's source is refused: write the items, or add each"
-    (outcome (set_from "const m: Map<i64, i64> = new Map();\n" "m.values()")) (refusal "m.values()" "32");
+    (outcome (set_from "const m: Map<i64, i64> = new Map();\n" "m.values()")) (named_refusal "m.values()" "32");
   same_text "near miss: the items written in place are read" (outcome "const s: Set<string> = new Set([\"a\"]);\nconsole.log(s.size);\n") "ok";
   same_text "near miss: the Set made empty, each item added, is read"
     (outcome "const xs: i64[] = [1];\nconst s: Set<string> = new Set();\nfor (const x of xs) {\n  s.add(String(x));\n}\nconsole.log(s.size);\n") "ok";
   same_text "near miss: an untyped Set's source is untouched" (outcome "const m = new Map();\nconst s = new Set(m.keys());\nconsole.log(s.size);\n") "ok"
+
+(* ---- A Set's source is typed only by a type declared for it, never by a
+   diagnostic: an iterator taken through a local, a branch or a
+   reassignment is refused, though one branch is a Map<string, i64>'s
+   keys(). ---- *)
+let () =
+  let maps = "const m: Map<string, i64> = new Map();\nconst n: Map<i64, i64> = new Map();\nconst c: boolean = true;\n" in
+  let set_from lines source = maps ^ lines ^ "const s: Set<string> = new Set(" ^ source ^ ");\nconsole.log(s.size);\n" in
+  let refusal text line =
+    "kava: type: `" ^ text ^ "` is the source of a Set<string>, and its items aren't known to be string: "
+    ^ "write them in place, `new Set([item, ...])`, or make it empty, `new Set()`, and add each with `add(item)` (line " ^ line ^ ", column 32)"
+  in
+  same_text "an iterator local reassigned is refused" (outcome (set_from "let it = m.keys();\nit = n.values();\n" "it")) (refusal "it" "6");
+  same_text "an iterator local reassigned in a function is refused"
+    (outcome (set_from "let it = m.keys();\nfunction g() { it = n.values(); }\ng();\n" "it")) (refusal "it" "7");
+  same_text "an iterator local reassigned in a loop is refused"
+    (outcome (set_from "let it = m.keys();\nfor (const x of [1]) { it = n.values(); }\n" "it")) (refusal "it" "6");
+  same_text "an iterator local of two branches is refused" (outcome (set_from "const it = c ? m.keys() : n.values();\n" "it")) (refusal "it" "5");
+  same_text "two iterators at `?:` are refused" (outcome (set_from "" "c ? m.keys() : n.values()")) (refusal "c ? m.keys() : n.values()" "4");
+  same_text "two iterators at `||` are refused" (outcome (set_from "" "m.keys() || n.values()")) (refusal "m.keys() || n.values()" "4");
+  same_text "two iterators at `??` are refused" (outcome (set_from "" "m.keys() ?? n.values()")) (refusal "m.keys() ?? n.values()" "4");
+  same_text "a function's iterator is refused" (outcome (set_from "function f() { return m.keys(); }\n" "f()")) (refusal "f()" "5");
+  same_text "near miss: the iterator written in place is read" (outcome (set_from "" "m.keys()")) "ok";
+  same_text "a Set of a Set<i64> as a Set<i64>'s source is read"
+    (outcome "const t: Set<i64> = new Set();\nconst s: Set<i64> = new Set(new Set(t));\nconsole.log(s.size);\n") "ok";
+  same_text "an i32[] as a Set<i64>'s source is refused, its items named"
+    (outcome "const xs: i32[] = [1];\nconst s: Set<i64> = new Set(xs);\nconsole.log(s.size);\n")
+    "kava: type: `xs` is the source of a Set<i64>, and its items are i32, not i64: write them in place, `new Set([item, ...])`, or make it empty, `new Set()`, and add each with `add(item)` (line 2, column 29)";
+  same_text "near miss: the Set made empty, each item converted and added, is read"
+    (outcome "const xs: i32[] = [1];\nconst s: Set<i64> = new Set();\nfor (const x of xs) {\n  s.add(toI64(x));\n}\nconsole.log(s.size);\n") "ok"
 
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;

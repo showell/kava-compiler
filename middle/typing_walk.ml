@@ -218,8 +218,9 @@ let rec place_held ?(is_consumed = false) ~is_key_place (state : State.t) ~code 
   let known = if is_consumed then consumed state code (Want shape) else expression state code (Want shape) in
   fit_checked ~is_key_place state ~code ~place ~shape ~at known
 
-(* An array a place reads the items of and keeps no array of (a Set's
-   source, a spread's): written out, no ArrayLit site is kept for it. *)
+(* An array a place reads the items of and keeps no array of (a spread's):
+   written out, no ArrayLit site is kept for it; any other value is walked
+   as an expression. *)
 and consumed state code want =
   match code with Array_lit (items, at) -> array_type state ~items ~at ~want ~is_kept:false | _ -> expression state code want
 
@@ -329,19 +330,19 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     | Want (Map_of (key, value)) when made = "Map" -> Declared (Map_of (key, value))
     | Want (Set_of item) when made = "Set" -> Declared (Set_of item)
     | _ -> unknown (Written code) (Made_untyped (if made = "Map" then Made_map else Made_set)))
-  | New (Name ("Map", Global _, _), [ Single source ], _) when (match want with Want (Map_of _) -> true | _ -> false) -> (
+  | New ((Name ("Map", Global _, _) as callee), ([ Single source ] as arguments), _) -> (
     match (want, source) with
     (* A typed Map's source is its pairs written in place: each key held as
        the Map's key (a key place), each value as its value. *)
     | Want (Map_of (key, value)), Array_lit (pairs, _) ->
       pairs_held state ~pairs ~key ~value;
       Declared (Map_of (key, value))
-    | Want map, _ ->
+    | Want (Map_of _ as map), _ ->
       let at = start_place source state.here in
       ignore (free state source);
       State.refused state at (Typing_texts.map_source_refusal ~text:(spelling source) map);
       Declared map
-    | Free, _ -> unknown (Written code) Unproved_instance)
+    | _ -> untyped_new state ~code ~callee ~arguments)
   | New (Name ("Set", Global _, _), [ Single source ], _) -> (
     match want with
     | Want (Set_of item) -> (
@@ -352,25 +353,27 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
         items_held state ~items ~item ~place:("the " ^ Typing_shapes.written_name (Set_of item) ^ "'s item") ~is_key_place:true;
         Declared (Set_of item)
       | _ ->
-        (* Any other source is typed by its own type: an array or a Set of
-           the item, or a Map's keys() or values() of it. *)
+        (* Any other source is typed by its own declared type: an array or
+           a Set of the item, or a typed Map's keys() or values() written in
+           place (iterator_items). *)
         let at = start_place source state.here in
-        let source_item =
-          match consumed state source (Want (Array_of item)) with
-          | Declared (Array_of found | Set_of found) -> Some found
-          | Unknown { why = Map_iterator (Map_of (key, _), Call { callee = Member { key = "keys"; _ }; _ }); _ } -> Some key
-          | Unknown { why = Map_iterator (Map_of (_, value), Call { callee = Member { key = "values"; _ }; _ }); _ } -> Some value
-          | _ -> None
+        let source_known =
+          match source with
+          | Call { callee = Member { receiver; key = ("entries" | "keys" | "values") as part; _ }; arguments = []; position; span } ->
+            iterator_items state ~iterable:source ~receiver ~part ~position ~span
+          | New (Name ("Set", Global _, _), _, _) -> expression state source (Want (Set_of item))
+          | _ -> expression state source (Want (Array_of item))
         in
-        if source_item <> Some item then State.refused state at (Typing_texts.set_source_refusal ~text:(spelling source) (Set_of item));
+        let refuse found = State.refused state at (Typing_texts.set_source_refusal ~text:(spelling source) ~item ~found) in
+        (match source_known with
+         | Declared (Array_of found | Set_of found) when found = item -> ()
+         | Declared (Array_of found | Set_of found) -> refuse (Some found)
+         | _ -> refuse None);
         Declared (Set_of item))
     | _ ->
       ignore (free state source);
       unknown (Written code) Unproved_instance)
-  | New (callee, arguments, _) ->
-    ignore (free state callee);
-    elements_walked state arguments;
-    unknown (Written code) Unproved_instance
+  | New (callee, arguments, _) -> untyped_new state ~code ~callee ~arguments
   | Instance (_, methods) ->
     ignore (free state methods);
     unknown Unnamed Is_instance
@@ -621,7 +624,7 @@ and pairs_held (state : State.t) ~(pairs : Ast.element list) ~key ~value =
       | Spread (pair, _) ->
         let at = start_place pair state.here in
         ignore (free state pair);
-        State.refused state at (Typing_texts.map_pair_refusal ~text:("..." ^ spelling pair) map))
+        State.refused state at (Typing_texts.map_source_refusal ~text:("..." ^ spelling pair) map))
     pairs
 
 and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
@@ -1062,6 +1065,32 @@ and walked_end (state : State.t) walk =
   let moves = state.here_moves in
   let known = walk () in
   (known, if state.here_moves > moves then Some state.here else None)
+
+(* An instance made of no class or type kava proves: the callee and the
+   arguments walked, the instance unproved. *)
+and untyped_new (state : State.t) ~code ~callee ~arguments =
+  ignore (free state callee);
+  elements_walked state arguments;
+  unknown (Written code) Unproved_instance
+
+(* The items an iterator call written in place gives, `x.keys()`,
+   `x.values()` or `x.entries()`: a typed Map's keys or values as an array
+   of them, its entries as the Map itself; any other receiver's call read
+   as the call it is, a Set's or a string's as an array of its items. The
+   receiver is walked once. The one home of what a Map's iterator holds,
+   for a loop's head and a Set's source. *)
+and iterator_items (state : State.t) ~(iterable : Ast.expression) ~receiver ~part ~position ~span : known =
+  let object_known, object_end = walked_end state (fun () -> free state receiver) in
+  match (object_known, part) with
+  | Declared (Map_of _), "entries" -> object_known
+  | Declared (Map_of (key, _)), "keys" -> Declared (Array_of key)
+  | Declared (Map_of (_, value)), _ -> Declared (Array_of value)
+  | _ -> (
+    State.move_here state position;
+    here_replayed state object_end;
+    let known = method_call ~receiver_known:object_known state ~code:iterable ~receiver ~method_name:part ~arguments:[] ~at:position ~span:(edits_span span) in
+    site_kept state Call position known;
+    match known with Declared (Set_of item) -> Declared (Array_of item) | Declared Text | Plain Text -> Declared (Array_of Text) | found -> found)
 
 (* A property written: a typed record's or instance's field held to its
    type; a property of a value of no known type takes no typed value. The
@@ -1668,20 +1697,9 @@ let check_return (state : State.t) value =
 let iterated_item (state : State.t) (iterable : Ast.expression) : known =
   let is_written_here : bool = match iterable with Array_lit _ -> true | _ -> false in
   match iterable with
-  | Call { callee = Member { receiver; key = ("entries" | "keys" | "values") as part; _ }; arguments = []; position; span } -> (
-    (* A Map's iterator walks the Map in place: its receiver is walked
-       once, and read as the call it is when it is no typed Map. *)
-    let object_known, object_end = walked_end state (fun () -> free state receiver) in
-    match (object_known, part) with
-    | Declared (Map_of _), "entries" -> object_known
-    | Declared (Map_of (key, _)), "keys" -> Declared (Array_of key)
-    | Declared (Map_of (_, value)), _ -> Declared (Array_of value)
-    | _ -> (
-      State.move_here state position;
-      here_replayed state object_end;
-      let known = method_call ~receiver_known:object_known state ~code:iterable ~receiver ~method_name:part ~arguments:[] ~at:position ~span:(edits_span span) in
-      site_kept state Call position known;
-      match known with Declared (Set_of item) -> Declared (Array_of item) | Declared Text | Plain Text -> Declared (Array_of Text) | found -> found))
+  (* A Map's iterator walks the Map in place. *)
+  | Call { callee = Member { receiver; key = ("entries" | "keys" | "values") as part; _ }; arguments = []; position; span } ->
+    iterator_items state ~iterable ~receiver ~part ~position ~span
   | _ -> (
     match free state iterable with
     | Declared (Set_of item) -> Declared (Array_of item)
