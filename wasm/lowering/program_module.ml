@@ -48,7 +48,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
         if exported then None
         else
           let escapes = Escapes.of_program read facts in
-          Some { escapes; liveness = Liveness.of_program read facts escapes }
+          Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes }
       in
       let shared = Lower.shared_of_facts facts ~census ~frees in
       let start = Lower.start shared read.compilers_tree in
@@ -136,7 +136,10 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                let routine = Runtime_routine.module_routine (Runtime_routine.chosen ~wanted:shared.frees_called.(index) routine) in
                { code_type_index = type_index routine.signature; locals = routine.locals;
                  body = Array.of_list routine.body; code_name = Some Frees_runtime.names.(index) })
-             (Frees_runtime.routines ~allocate:(first + Runtime.allocate_routine) ~free:(first + Runtime.free_routine)))
+             (Frees_runtime.routines ~allocate:(first + Runtime.allocate_routine) ~free:(first + Runtime.free_routine)
+                ~lists_reset:(first + Runtime.lists_reset_routine)
+                ~table:(area + Memory_layout.free_lists_offset ~table_kept:block.flags.number_text_kept)
+                ~heap:Runtime.heap_global ~free_body))
       in
       (* String_reads' group, after the frees', only where a code calls one. *)
       let read_codes =

@@ -583,6 +583,38 @@ let () =
       Buffer.add_string manifest ("module\t" ^ file ^ "\n");
       List.iter (fun l -> Buffer.add_string manifest (l ^ "\n")) (use_after_free_cases ~area ~file ~free_body))
     [ Listing; Poisoning ];
+  (* The pass reset's plant (Frees_runtime's pass routines after the
+     block), a fresh module of each free body: a mark, a 32-byte block made
+     in the pass, the pass ended. Listing hands the span back, so the next
+     block lands on it again and its free is a plain one; poisoning fills
+     the span and never hands it out, so the next block is past it, and a
+     free of the block made in the pass traps (the double-free check). *)
+  List.iter
+    (fun (free_body : Strings_runtime.free_body) ->
+      let file = match free_body with Listing -> "runtime-pass-listing.wasm" | Poisoning -> "runtime-pass-poisoning.wasm" in
+      let block =
+        Runtime.block ~first ~area ~heap:true ~frees:true ~free_body ~calls:(variant_calls ~first ~every_call:false) in
+      let routines =
+        Frees_runtime.routines ~allocate:(first + Runtime.allocate_routine) ~free:(first + Runtime.free_routine)
+          ~lists_reset:(first + Runtime.lists_reset_routine)
+          ~table:(area + Memory_layout.free_lists_offset ~table_kept:block.flags.number_text_kept)
+          ~heap:Runtime.heap_global ~free_body
+      in
+      let after = Array.to_list (Array.mapi (fun index routine -> (Frees_runtime.names.(index), routine)) routines) in
+      write_file (Filename.concat folder file) (Encode.module_bytes (variant_module ~after ~first ~area ~block ()));
+      Buffer.add_string manifest ("module\t" ^ file ^ "\n");
+      let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
+      let answer name args result = Printf.sprintf "call\t%s\t%s\t%s\t\t\t0\t%s" file name args result in
+      List.iter (fun l -> Buffer.add_string manifest (l ^ "\n"))
+        [ Printf.sprintf "call\t%s\tpass_mark\t\t\t\t0" file;
+          answer "allocate" "32" (string_of_int heap_start);
+          Printf.sprintf "call\t%s\tpass_end\ti%d\t\t\t0" file heap_start;
+          answer "allocate" "32" (string_of_int (match free_body with Listing -> heap_start | Poisoning -> heap_start + 32));
+          (match free_body with
+           | Listing -> answer "free" (Printf.sprintf "%d,32" heap_start) "undefined"
+           | Poisoning -> Printf.sprintf "call\t%s\tfree\t%d,32\t\t\ttrap" file heap_start);
+          Printf.sprintf "call\t%s\tpass_exit\ti%d\t\t\t0" file heap_start ])
+    [ Listing; Poisoning ];
   (* The arrays' and objects' scenarios, on modules that free and that
      keep, each fresh, so a freed block's reuse is known. *)
   List.iter

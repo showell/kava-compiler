@@ -55,6 +55,11 @@ val site_at : t -> Ast.expression -> site option
 (* Every site, in each function's written order, `_start`'s last. *)
 val sites : t -> site list
 
+(* [e]'s site's class's number: two sites of one class have the same
+   holders, so a client asking holders of many sites (Pass_reset) asks once
+   a class. None for a node that is no site. *)
+val site_class : t -> Ast.expression -> int option
+
 (* [e]'s site's number, its place in [sites], for a table beside them
    (Liveness keeps one). *)
 val site_index : t -> Ast.expression -> int option
@@ -76,8 +81,11 @@ type holder = Named of Binding.t | Iterated of Lexer.source_position
 (* Every holder that may reach [e]'s site's value: a binding of its class
    or of any class whose fields hold it (its containers, theirs and on
    up), and a for-of iterating one of those; none for a node that is no
-   site. L3 never asks this alone: Liveness.freeable_after asks it with
-   the site's escape and the holders live after its statement. *)
+   site. Its clients are exactly two, and no one else may ask it:
+   - Liveness.freeable_after, for one statement: may the site's previous
+     value go at its end (with the holders live after it);
+   - Pass_reset.proved_loops, for a whole pass: may every value the pass
+     made go at its jump back (no holder outlives the pass). *)
 val holders : t -> Ast.expression -> holder list
 
 (* The review aid, not held: one line a site, `owner form place -> outcome`. *)

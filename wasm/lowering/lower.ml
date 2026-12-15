@@ -24,7 +24,10 @@
    never released at its end: the run ends there. A site whose previous
    value Liveness.freeable_after lets its statement free (O2) has it
    released at the statement's end (with_frees); `s = s + x` and `s += x`
-   of strings append in place there instead (appended_shape).
+   of strings append in place there instead (appended_shape). A loop
+   Pass_reset proves hands each pass's heap back at its jump back (a mark
+   at its head, the floor put back at each exit), and no site inside one
+   keeps a slot (pass_marked).
 
    Arrays and objects (W6): each a NaN-boxed i64 of the runtime's, an
    array's items laid out by its items' type (Item_layout), an object's
@@ -37,7 +40,7 @@ module B = Program_facts.Binding_table
 
 (* The facts the frees read: where each site's value may go, and what is
    live after each statement. *)
-type frees = { escapes : Escapes.t; liveness : Liveness.t }
+type frees = { escapes : Escapes.t; liveness : Liveness.t; passes : Pass_reset.t }
 
 (* What the whole module's lowering shares: the facts, the functions'
    indexes, the runtime block's first index, the globals, the text
@@ -104,7 +107,8 @@ let shared_of_facts facts ~census ~frees =
            List.iteri
              (fun n (s : Escapes.site) ->
                match s.outcome, s.form with
-               | (Local | Passed_down), form when form <> Escapes.Grown -> Hashtbl.add by_owner s.owner (n, form)
+               | (Local | Passed_down), form when form <> Escapes.Grown && not (Pass_reset.is_in_proved_loop frees.passes n) ->
+                   Hashtbl.add by_owner s.owner (n, form)
                | _ -> ())
              (Escapes.sites frees.escapes))
          frees;
@@ -157,6 +161,7 @@ type context = {
   slots : (int, int) Hashtbl.t;  (* a site's number: the local holding its newest value *)
   previous : (int, int) Hashtbl.t;  (* a site's number: the local its value before its newest waits in to be freed *)
   mutable freeable_now : int list;  (* the sites whose previous value the statement being lowered may free *)
+  mutable marks : int list;  (* the enclosing proved loops' marks' locals, innermost first *)
   mutable moved : int list;  (* those freed at its end through [previous]: all but an in-place append's *)
   mutable released : (int * Escapes.form) list;  (* the slots each return and a void function's end release *)
 }
@@ -1301,7 +1306,7 @@ let with_frees ctx (s : statement) lower =
             if not is_freeable then None
             else
               match Escapes.site_index frees.escapes e, Escapes.site_at frees.escapes e with
-              | Some n, Some site -> Some (n, site.form)
+              | Some n, Some site when not (Pass_reset.is_in_proved_loop frees.passes n) -> Some (n, site.form)
               | _ -> None)
           (Liveness.freeable_after frees.liveness s)
       in
@@ -1322,6 +1327,35 @@ let with_frees ctx (s : statement) lower =
         ctx.freeable_now <- [];
         ctx.moved <- []
       end
+
+(* A proved loop's mark (Pass_reset): taken at its head, before its exit
+   block, into a local; None for a loop not proved. *)
+let pass_marked ctx (loop : statement) =
+  match ctx.shared.frees with
+  | Some frees when Pass_reset.is_proved frees.passes loop ->
+      frees_call ctx Frees_runtime.pass_mark_routine;
+      let m = new_typed_local ctx Value_type.I64 in
+      local_set ctx m;
+      ctx.marks <- m :: ctx.marks;
+      Some m
+  | _ -> None
+
+(* At each jump back: the pass's heap handed back, the mark answered again. *)
+let pass_ended ctx = function
+  | Some m -> local_get ctx m; frees_call ctx Frees_runtime.pass_end_routine; local_set ctx m
+  | None -> ()
+
+(* At the loop's exit block's end: the floor put back. *)
+let pass_exited ctx = function
+  | Some m -> local_get ctx m; frees_call ctx Frees_runtime.pass_exit_routine; ctx.marks <- List.tl ctx.marks
+  | None -> ()
+
+(* Before a `return` inside proved loops: the floor the outermost found put
+   back (an inner one's floor is only its outer pass's). *)
+let floor_restored ctx =
+  match List.rev ctx.marks with
+  | m :: _ -> local_get ctx m; frees_call ctx Frees_runtime.pass_exit_routine
+  | [] -> ()
 
 let rec statement ctx (s : statement) =
   match s with
@@ -1345,18 +1379,19 @@ let rec statement ctx (s : statement) =
       (match no with Empty -> () | _ -> Code.else_ ctx.code label; statement ctx no);
       Code.end_ ctx.code label
   | While { test; body; order = Test_first; labels } ->
-      loop ctx ~labels ~test_first:(Some test) ~body ~update:None ~test_after:None
+      loop ctx s ~labels ~test_first:(Some test) ~body ~update:None ~test_after:None
   | While { test; body; order = Test_after; labels } ->
-      loop ctx ~labels ~test_first:None ~body ~update:None ~test_after:(Some test)
+      loop ctx s ~labels ~test_first:None ~body ~update:None ~test_after:(Some test)
   | For { init; test; update; body; labels; _ } ->
       statement ctx init;
-      loop ctx ~labels ~test_first:test ~body ~update ~test_after:None
+      loop ctx s ~labels ~test_first:test ~body ~update ~test_after:None
   | Block_statement { statements; _ } -> List.iter (statement ctx) statements
-  | Return Undefined -> slots_released ctx; add ctx Wasm_instr.Return
+  | Return Undefined -> floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
   | Return e ->
       (match ctx.result with
        | Some kind -> known ctx ~kind e
        | None -> invalid_arg "Lower: a value returned from a void function");
+      floor_restored ctx;
       slots_released ctx;
       add ctx Wasm_instr.Return
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ }
@@ -1373,6 +1408,7 @@ let rec statement ctx (s : statement) =
       i32_const ctx 0;
       local_set ctx place;
       let target = place_of_binding ctx (slot_binding slot) in
+      let mark = pass_marked ctx s in
       let exit_label = Code.block ctx.code Block_type.Empty in
       let top = Code.loop ctx.code Block_type.Empty in
       local_get ctx place;
@@ -1389,9 +1425,11 @@ let rec statement ctx (s : statement) =
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;
+      pass_ended ctx mark;
       Code.br ctx.code top;
       Code.end_ ctx.code top;
-      Code.end_ ctx.code exit_label
+      Code.end_ ctx.code exit_label;
+      pass_exited ctx mark
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ } ->
       (* A string's characters by code point (String_reads' character): a
          byte place from 0 to its count of bytes, moved past the
@@ -1503,7 +1541,8 @@ and switched ctx discriminant cases =
 (* A loop: an exit block, a loop, the test before the body (it leaves when
    false), the body in a continue block, the update, the test after, then
    back to the top. *)
-and loop ctx ~labels ~test_first ~body ~update ~test_after =
+and loop ctx s ~labels ~test_first ~body ~update ~test_after =
+  let mark = pass_marked ctx s in
   let exit_label = Code.block ctx.code Block_type.Empty in
   let top = Code.loop ctx.code Block_type.Empty in
   Option.iter (fun test -> tested ctx test; numeric ctx Numeric_op.I32_eqz; Code.br_if ctx.code exit_label) test_first;
@@ -1513,11 +1552,13 @@ and loop ctx ~labels ~test_first ~body ~update ~test_after =
   ctx.loops <- List.tl ctx.loops;
   Code.end_ ctx.code continue_label;
   Option.iter (statement_expression ctx) update;
+  pass_ended ctx mark;
   (match test_after with
    | Some test -> tested ctx test; Code.br_if ctx.code top
    | None -> Code.br ctx.code top);
   Code.end_ ctx.code top;
-  Code.end_ ctx.code exit_label
+  Code.end_ ctx.code exit_label;
+  pass_exited ctx mark
 
 (* A function's lowered body: its parameters' kinds, its result's, its
    locals past the parameters, and its instructions. *)
@@ -1539,7 +1580,7 @@ let finished ctx ~parameters =
 
 let context shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
-    slots = Hashtbl.create 8; released = []; previous = Hashtbl.create 8; freeable_now = []; moved = [] }
+    slots = Hashtbl.create 8; released = []; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [] }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each

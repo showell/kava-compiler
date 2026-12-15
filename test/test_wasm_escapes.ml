@@ -188,13 +188,64 @@ let page text ~exports =
   let _, facts, e = analysed ~exports text in
   match Lower_exports.page_checked facts e with Ok () -> "kept" | Error r -> r.what
 
-(* ---- Growth: the two analyses' words at 1x and 8x. ---- *)
+(* ---- Pass_reset: which loops' passes hand their heap back. ---- *)
+
+(* Each loop of [owner]'s, in written order: "proved" or "kept". *)
+let passes text ~owner =
+  let read, facts, e = analysed text in
+  let p = Pass_reset.proved_loops read facts e in
+  let found = ref [] in
+  let rec walk (s : Ast.statement) =
+    match s with
+    | While { body; _ } -> found := s :: !found; walk body
+    | For { body; _ } -> found := s :: !found; walk body
+    | For_of { body; _ } -> found := s :: !found; walk body
+    | If (_, a, b) -> walk a; walk b
+    | Block_statement { statements; _ } -> List.iter walk statements
+    | Switch { cases; _ } -> List.iter (fun (c : Ast.case) -> List.iter walk c.statements) cases
+    | _ -> ()
+  in
+  let statements =
+    if owner = "_start" then read.compilers_tree.statements
+    else
+      match List.find_opt (fun (f : Program_facts.top_function) -> f.definition.name = owner) facts.function_order with
+      | Some f -> f.definition.statements
+      | None -> []
+  in
+  List.iter walk statements;
+  String.concat " " (List.rev_map (fun s -> if Pass_reset.is_proved p s then "proved" else "kept") !found)
+
+let reset what text ~owner expected = guarded what (fun () -> check_text what (passes text ~owner) expected)
+
+(* A site Liveness.freeable_after lets its statement free (it would get an
+   O2 free or an append), and whether it is inside a proved loop (so it gets
+   neither): the statement `w = w + "b"` in [owner]. *)
+let freeable_in_proved text =
+  let read, facts, e = analysed text in
+  let p = Pass_reset.proved_loops read facts e in
+  let l = Liveness.of_program read facts e in
+  let found = ref [] in
+  let rec walk (s : Ast.statement) =
+    match s with
+    | Expression (Assign { value = Binary _ as site; _ }) ->
+        List.iter (fun (x, ok) -> if x == site then found := (ok, Option.fold ~none:false ~some:(Pass_reset.is_in_proved_loop p) (Escapes.site_index e x)) :: !found)
+          (Liveness.freeable_after l s)
+    | While { body; _ } | For { body; _ } | For_of { body; _ } -> walk body
+    | If (_, a, b) -> walk a; walk b
+    | Block_statement { statements; _ } -> List.iter walk statements
+    | _ -> ()
+  in
+  List.iter (fun (f : Program_facts.top_function) -> List.iter walk f.definition.statements) facts.function_order;
+  !found
+
+(* ---- Growth: the analyses' words at 1x and 8x. ---- *)
 let words text =
   let read, facts, _ = analysed text in
   Gc.full_major ();
   let before = Gc.allocated_bytes () in
   let e = Escapes.of_program read facts in
   ignore (Liveness.of_program read facts e);
+  ignore (Pass_reset.proved_loops read facts e);
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
 (* The least CPU time of [runs] runs of [reps] calls of [f], a call's
@@ -239,7 +290,8 @@ let front_and_seconds side text =
   let front = Sys.time () -. start in
   (front, side_seconds side (fun () ->
       let e = Escapes.of_program read facts in
-      ignore (Liveness.of_program read facts e)))
+      ignore (Liveness.of_program read facts e);
+      ignore (Pass_reset.proved_loops read facts e)))
 
 let grows name make n =
   let small = words (make n) and large = words (make (8 * n)) in
@@ -291,6 +343,11 @@ let repeat n f = String.concat "" (List.init n f)
 let call_chain n =
   repeat n (fun i -> Printf.sprintf "function f%d(s: string): string { return f%d(s + \"x\"); }\n" i (i + 1))
   ^ Printf.sprintf "function f%d(s: string): string { return s; }\nconsole.log(f0(\"a\"));\n" n
+
+let loop_chain n =
+  repeat n (fun i ->
+      Printf.sprintf "function f%d(k: i32): number {\n  let t: number = 0;\n  for (let i: i32 = 0; i < k; i++) {\n    const a: number[] = [1];\n    t = t + a[0] + f%d(k - 1);\n  }\n  return t;\n}\n" i (i + 1))
+  ^ Printf.sprintf "function f%d(k: i32): number { return 1; }\nconsole.log(f0(2));\n" n
 
 let ring n =
   repeat n (fun i -> Printf.sprintf "function f%d(s: string, k: number): string { if (k <= 0) return s + \"!\"; return f%d(s + \"x\", k - 1); }\n" i ((i + 1) mod n))
@@ -547,7 +604,40 @@ let () =
   check_text "(h) a for-of whose iterable is reassigned inside it: its hidden iterable is live (xs, the target, is not)" (live_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of)";
   check_text "(h) near miss: a counted loop has no hidden iterable" (live_names ~nth:1 (for_of false) ~owner:"f" Array_literal) "";
   check_text "(h) the hidden iterable may hold the site's value" (holder_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of) xs";
+  (* Pass_reset. *)
+  let fn body = "function f(n: i32): number {\n  let t: number = 0;\n" ^ body ^ "  return t;\n}\nconsole.log(f(3));\n" in
+  reset "dropped each pass: an array, a string, an object" ~owner:"f"
+    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [1, 2];\n    const s: string = \"x\" + i;\n    const o: { k: number } = { k: 1 };\n    t = t + a[0] + toNumber(s.length) + o.k;\n  }\n")
+    "proved";
+  reset "near miss: one value of several kept past the pass" ~owner:"f"
+    (fn "  const keep: number[][] = [];\n  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [1, 2];\n    const b: number[] = [3];\n    keep.push(b);\n    t = t + a[0];\n  }\n  t = t + toNumber(keep.length);\n")
+    "kept";
+  reset "near miss: carried to the next pass" ~owner:"f"
+    (fn "  let last: string = \"\";\n  for (let i: i32 = 0; i < n; i++) {\n    last = \"x\" + i;\n  }\n  t = toNumber(last.length);\n")
+    "kept";
+  reset "nested: both proved, and an inner loop growing the outer pass's array kept" ~owner:"f"
+    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const row: number[] = [];\n    for (let j: i32 = 0; j < n; j++) row.push(j);\n    for (let j: i32 = 0; j < n; j++) {\n      const c: number[] = [j];\n      t = t + c[0];\n    }\n    t = t + row[0];\n  }\n")
+    "proved kept proved";
+  reset "break, continue and a return inside a proved loop" ~owner:"f"
+    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [i];\n    if (i === 1) continue;\n    if (i === 5) break;\n    if (i === 7) return a[0];\n    t = t + a[0];\n  }\n")
+    "proved";
+  reset "a callee's returned value dropped in the pass" ~owner:"_start"
+    "function p(i: i32): { x: i32 } {\n  return { x: i };\n}\nlet t: i32 = 0;\nfor (let i: i32 = 0; i < 9; i++) {\n  const q: { x: i32 } = p(i);\n  t = t + q.x;\n}\nconsole.log(t);\n"
+    "proved";
+  reset "near miss: a callee keeping its argument in a global" ~owner:"_start"
+    "const kept: number[][] = [];\nfunction k(a: number[]): void {\n  kept.push(a);\n}\nfor (let i: i32 = 0; i < 9; i++) {\n  k([1]);\n}\nconsole.log(kept.length);\n"
+    "kept";
+  reset "near miss: an item store, which may grow" ~owner:"f"
+    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [1];\n    a[1] = 2;\n    t = t + a[0];\n  }\n")
+    "kept";
+  reset "near miss: a pass that allocates nothing" ~owner:"f" (fn "  for (let i: i32 = 0; i < n; i++) t = t + 1;\n") "kept";
+  guarded "an append site inside a proved loop: freeable, so no slot" (fun () ->
+      check_text "an append site inside a proved loop: freeable, so no slot"
+        (String.concat "," (List.map (fun (ok, inside) -> Printf.sprintf "%b/%b" ok inside)
+           (freeable_in_proved (fn "  for (let i: i32 = 0; i < n; i++) {\n    let w: string = \"a\";\n    w = w + \"b\";\n    t = t + toNumber(w.length);\n  }\n"))))
+        "true/true");
   (* Growth. *)
+  grows "a loop in each function of a call chain" loop_chain 40;
   grows "a call chain" call_chain 40;
   grows "a recursive ring" ring 40;
   grows "nested loops" nested 6;

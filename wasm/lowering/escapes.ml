@@ -798,6 +798,7 @@ let site_number t (e : expression) =
   | _ -> None
 
 let site_at t e = Option.map (fun n -> t.all.(n)) (site_number t e)
+let site_class t e = Option.map (fun n -> t.site_roots.(n)) (site_number t e)
 let site_index = site_number
 let sites t = Array.to_list t.all
 
