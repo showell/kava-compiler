@@ -31,7 +31,7 @@
    never writes: each read of the parameter is the literal, one const,
    with no local); and
    the copy's exit, Falls_through when its one `return` is its last
-   statement (or a body has none), else Block.
+   top-level statement or it is void with none, else Block.
 
    Every function is still lowered as itself too, so indexes, exports and
    the facts keyed by function stay as they are; dropping a function no
@@ -93,12 +93,20 @@ let written_bindings statements =
     statements;
   written
 
+(* Falls_through when the callee is void with no `return`, or its one
+   `return` is its last top-level statement; Block otherwise. A valued
+   function with no `return` gets Block (its falling end Unreachable, as
+   finished writes it), never Falls_through, which would leave no value;
+   it is never met: kava refuses it first ("`f` can reach its end, which
+   gives `undefined`, and its result is i64: end each way with a
+   `return`"). *)
 let exit_shape (f : Program_facts.top_function) =
   let d = f.definition in
   let returns = ref 0 in
   Tree_nodes.iter (function Tree_nodes.A_statement (Return _) -> incr returns | _ -> ()) d.statements;
   let last_returns : bool = match List.rev d.statements with Return _ :: _ -> true | _ -> false in
-  if !returns = 0 || (!returns = 1 && last_returns) then Falls_through else Block
+  let is_void : bool = match f.signature with Some { result = Some _; _ } -> false | _ -> true in
+  if (!returns = 0 && is_void) || (!returns = 1 && last_returns) then Falls_through else Block
 
 let decided (facts : Program_facts.t) (program : program) ~(frees : (Escapes.t * Pass_reset.t * Scalar_sites.t) option) : t =
   let graph = Call_graph.of_program facts program in
