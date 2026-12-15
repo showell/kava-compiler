@@ -9,7 +9,8 @@
      VM, as js-vm (console) or as js-canvas at oracles/vm/goldens.txt's
      frames, keys and clicks (canvas), and what it printed, then
      `[exit <code>]`, must be the expected file byte for byte: node's output
-     for a console program, the js-canvas log in oracles/vm for a canvas one.
+     for a console program, the js-canvas log for a canvas one (oracles/vm's,
+     or oracles/programs-extra/expected's for a `.program` composition).
 
      compare_programs.exe <PROGRAMS> <fast|slow> <composition inputs> <goldens.txt> <out folder>
 
@@ -153,14 +154,18 @@ let with_arguments ~name arguments text =
   Buffer.add_string out (String.sub text last (String.length text - last));
   Buffer.contents out
 
-(* The canvas oracle a program's source names: the VM oracles' input of
-   the same path, `oracles/vm/programs/<path>`, whose `.log` is js-canvas's
-   log, and whose name goldens.txt's line is under. *)
-let vm_input source =
+(* The canvas oracle a program's source names, as a path whose `.log` is
+   js-canvas's log and whose base name, less its extension, goldens.txt's
+   line is under. A `.kava` source's is the VM oracles' input of the same
+   path, `oracles/vm/programs/<path>`. A `.program` composition's is its
+   expected file less `.log` (oracles/programs-extra/expected/), since the
+   VM oracles hold no compositions. *)
+let canvas_oracle_path source ~expected =
   let middle = "oracles/middle/programs/" in
   if String.starts_with ~prefix:middle source then
     "oracles/vm/programs/" ^ String.sub source (String.length middle) (String.length source - String.length middle)
-  else failwith ("a canvas program's source is under oracles/middle/programs, not " ^ source)
+  else if Filename.check_suffix source ".program" && Filename.check_suffix expected ".program.log" then Filename.chop_suffix expected ".log"
+  else failwith ("a canvas program's source is under oracles/middle/programs, or a `.program` with a `.program.log` expected file, not " ^ source)
 
 (* What a run printed, then `[exit <code>]`. *)
 let printed_with_exit run =
@@ -205,15 +210,26 @@ let outcome ~inputs ~goldens ~out_folder ~index ~node (p : listed) =
        write js strip;
        node js
      | `Canvas -> ());
-    if not (Sys.file_exists p.expected) then "fail no expected file " ^ p.expected
+    let canvas_log () =
+      let path = canvas_oracle_path p.source ~expected:p.expected in
+      if p.expected <> path ^ ".log" then failwith ("a canvas program's expected file is " ^ path ^ ".log, not " ^ p.expected);
+      printed_with_exit (fun out -> Vm_commands.js_canvas_main ~out (Oracle_compare.canvas_arguments goldens ~path vm_text))
+    in
+    if not (Sys.file_exists p.expected) then (
+      match p.kind with
+      | `Console -> "fail no expected file " ^ p.expected
+      | `Canvas ->
+        (* The VM's log and the strip text it ran, left to be checked by
+           hand (no node run holds a canvas log) before one is copied in. *)
+        let kept = Filename.concat out_folder (Printf.sprintf "%02d.canvas" index) in
+        write (kept ^ ".js") vm_text;
+        write (kept ^ ".log") (canvas_log ());
+        Printf.sprintf "fail no expected file %s; the VM's log is %s.log, of the strip text %s.js" p.expected kept kept)
     else
       let got =
         match p.kind with
         | `Console -> printed_with_exit (fun out -> Vm_commands.js_vm_main ~out [ vm_text ])
-        | `Canvas ->
-          let path = vm_input p.source in
-          if p.expected <> path ^ ".log" then failwith ("a canvas program's expected file is " ^ path ^ ".log, not " ^ p.expected);
-          printed_with_exit (fun out -> Vm_commands.js_canvas_main ~out (Oracle_compare.canvas_arguments goldens ~path vm_text))
+        | `Canvas -> canvas_log ()
       in
       let expected = read p.expected in
       let is_bare : bool = expected = "[exit 0]\n" in

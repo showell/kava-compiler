@@ -21,7 +21,8 @@
 #   `[exit 0]` alone unless the program is load-only, and a load-only
 #   program's that is anything else;
 # - expected: for a console program, what node prints running its strip,
-#   then `[exit <code>]`; for a canvas one, its js-canvas log in oracles/vm;
+#   then `[exit <code>]`; for a canvas one, its js-canvas log, in oracles/vm
+#   for a `.kava` source and `<expected>/<path>.program.log` for a `.program`;
 #   for a refused one, its refusal line, the middle oracles' own;
 # - arguments: a JSON array of the strings the program finds from
 #   `process.argv[2]` on, for a program that reads them: node is given
@@ -61,14 +62,14 @@ oracles/middle/programs/playground_kava_programs/click_to_place_dots.kava fast c
 oracles/middle/programs/playground_kava_programs/closures.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/closures.kava.out
 oracles/middle/programs/playground_kava_programs/countdown_on_timers.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/countdown_on_timers.kava.log
 oracles/middle/programs/playground_kava_programs/fib.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/fib.kava.out
-oracles/middle/programs/playground_kava_programs/fractal_tree.kava fast canvas refused:math oracles/middle/programs/playground_kava_programs/fractal_tree.kava.strip.refusal
+oracles/programs-extra/inputs/playground_kava_programs/fractal_tree.program fast canvas accepted oracles/programs-extra/expected/playground_kava_programs/fractal_tree.program.log
 oracles/middle/programs/playground_kava_programs/garbage_collection.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/garbage_collection.kava.out
 oracles/middle/programs/playground_kava_programs/garbage_collection_heard.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/garbage_collection_heard.kava.log
 oracles/middle/programs/playground_kava_programs/maps_patterns_and_errors.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/maps_patterns_and_errors.kava.out
 oracles/middle/programs/playground_kava_programs/quicksort.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/quicksort.kava.out
 oracles/middle/programs/playground_kava_programs/shopping_cart_ownership.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/shopping_cart_ownership.kava.out
 oracles/middle/programs/playground_kava_programs/starfield.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/starfield.kava.log
-oracles/middle/programs/playground_kava_programs/ticking_clock.kava fast canvas refused:math oracles/middle/programs/playground_kava_programs/ticking_clock.kava.strip.refusal
+oracles/programs-extra/inputs/playground_kava_programs/ticking_clock.program fast canvas accepted oracles/programs-extra/expected/playground_kava_programs/ticking_clock.program.log
 oracles/middle/programs/playground_kava_programs/timers.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/timers.kava.out
 oracles/middle/programs/playground_kava_programs/turtle_spiral.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/turtle_spiral.kava.log
 oracles/middle/programs/playground_kava_programs/types_contracts_and_cost_claims.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/types_contracts_and_cost_claims.kava.out
