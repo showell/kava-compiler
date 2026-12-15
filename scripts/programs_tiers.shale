@@ -11,7 +11,11 @@
 -- text, with the program's arguments as its own, and its output, then
 -- `[exit <code>]`, is held to the same expected file: so node and the VM
 -- agree on every console program, and the expected outputs can't drift
--- from node's.
+-- from node's. Each canvas `.program` composition's strip text runs
+-- under node too, in checks/canvas_node_host.mjs, a recording canvas host,
+-- and the lines it drew are held to the expected log's, the log's
+-- `frame <n> <t>` lines excepted (the VM's clock, which the host doesn't
+-- keep): so a composition's log can't drift from node's drawing either.
 --
 -- It prints one line,
 --   <head>: N of M match (A console, B canvas); R refused as expected (by step); F fail
@@ -59,6 +63,34 @@ function node_run(js, kept, expected, arguments)
   return {why = "node: the bytes differ, no line does", ms = r.ms}
 end
 
+-- A log's drawn lines: every line but js-canvas's `frame <n> <t>` ones.
+function drawn_lines(log)
+  local kept = {}
+  for l in lines(log) do
+    if not starts_with(l, "frame ") then push(kept, l) end
+  end
+  return kept
+end
+
+-- The node canvas host's run of [js] at [frames]: `{why, ms}`, [why] ""
+-- when the lines it drew are [expected]'s drawn lines.
+function canvas_node_run(js, expected, frames, keys)
+  if keys ~= "" then return {why = "node canvas host: goldens.txt gives keys or clicks, which it can't press", ms = 0} end
+  if not exists(expected) then return {why = "", ms = 0} end
+  local r = run({"node", "checks/canvas_node_host.mjs", js, frames}, {timeout_ms = 60000, whole = NODE_BYTES, want = NODE_WANT})
+  if r.ended ~= "exit" or r.code ~= 0 then return {why = "node canvas host: " .. trim(r.out), ms = r.ms} end
+  local a = drawn_lines(read(expected))
+  local b = drawn_lines(r.out)
+  local n = #a
+  if #b > n then n = #b end
+  for i = 1, n do
+    if get(a, i, "(none)") ~= get(b, i, "(none)") then
+      return {why = "node canvas host: drawn line " .. i .. ": expected `" .. get(a, i, "(none)") .. "`, got `" .. get(b, i, "(none)") .. "`", ms = r.ms}
+    end
+  end
+  return {why = "", ms = r.ms}
+end
+
 function compare_tier(who, tier, head, each_time)
   must(run({"dune", "build", "--root", ".", "./checks/compare_programs.exe"}, {timeout_ms = 300000, tail = 30}))
   local scratch = fresh_dir("scratch:", "programs-compare")
@@ -75,6 +107,11 @@ function compare_tier(who, tier, head, each_time)
     local f = split(l, "\t")
     if f[1] == "node" then
       local n = node_run(f[3], scratch .. "/" .. basename(f[3]) .. ".node.out", f[4], get(f, 5, ""))
+      if n.why ~= "" then node_said[f[2]] = n.why end
+      node_ms[f[2]] = n.ms
+      node_all = node_all + n.ms
+    elseif f[1] == "canvas-node" then
+      local n = canvas_node_run(f[3], f[4], f[5], get(f, 6, ""))
       if n.why ~= "" then node_said[f[2]] = n.why end
       node_ms[f[2]] = n.ms
       node_all = node_all + n.ms

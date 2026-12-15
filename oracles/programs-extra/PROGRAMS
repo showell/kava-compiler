@@ -22,7 +22,10 @@
 #   program's that is anything else;
 # - expected: for a console program, what node prints running its strip,
 #   then `[exit <code>]`; for a canvas one, its js-canvas log, in oracles/vm
-#   for a `.kava` source and `<expected>/<path>.program.log` for a `.program`;
+#   for a `.kava` source (the Roc's js-canvas golden), and for a `.program`
+#   `<expected>/<path>.program.log`, named as the source is, whose drawn
+#   lines node also draws (checks/canvas_node_host.mjs; its `frame` lines,
+#   the VM's clock, are the VM's alone);
 #   for a refused one, its refusal line, the middle oracles' own;
 # - arguments: a JSON array of the strings the program finds from
 #   `process.argv[2]` on, for a program that reads them: node is given
