@@ -21,8 +21,10 @@
    is past 2^53 - 1 exactly when the true one is. A remainder tests its
    divisor for 0 first. A divTrunc or a divFloor tests its divisor for 0
    first, then divides (below, divided_checked). A toI32 or toI64 of a
-   number tests that it is whole and in range, and prints its value. Each check that fails calls the
-   runtime's trap routine with its message (Trap_texts.messages), which
+   number tests that it is whole and in range, and prints its value. An
+   item's read tests its index below its array's length, and a store at
+   most at it (a store at the length appends). Each check that fails calls
+   the runtime's trap routine with its message (Trap_texts.messages), which
    writes it to file 2 and exits 1. *)
 
 type outcome = Checked | Kept
@@ -258,10 +260,33 @@ let converted_checked e census trap =
   local_get e x;
   numeric e Numeric_op.I64_trunc_f64_s
 
+(* An item's read or store, checked by [trap]: the i64 index in local
+   [index] against the length of the array whose boxed value is in local
+   [array], the record's first word. Compared unsigned, so a negative index
+   is past every length: a read's index must be below the length, a
+   store's at most at it. kava proves the index an integer, so no fraction
+   reaches here. Leaves nothing. *)
+let item_checked e census (trap : Trap.t) ~array ~index =
+  recorded census trap Checked;
+  let message = match census.messages trap with
+    | Trap_texts.Outside_message text -> text
+    | _ -> failwith "lowering bug: an item trap with no outside message"
+  in
+  local_get e index;
+  local_get e array;
+  numeric e Numeric_op.I32_wrap_i64;
+  add e (Wasm_instr.Load (Memory_access.load Memory_access.I64_load ~align:3 ~offset:Memory_layout.record_length_offset));
+  (match trap.operation with
+   | Item_trap Indexed -> numeric e Numeric_op.I64_ge_u
+   | Item_trap Stored -> numeric e Numeric_op.I64_gt_u
+   | _ -> failwith "lowering bug: an item check on a trap of no item read or store");
+  trapped_when e message
+
 (* Which kinds the lowering checks, the one allow-list Lower_refusals reads:
    any other trap refuses its program. *)
 let is_lowered (operation : Trap.operation) : bool =
   match operation with
   | Kept _ -> true
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored), _) -> true
-  | Integer_trap ((Wrapped | Absolute | Powered), _) | Item_trap _ -> false
+  | Item_trap (Indexed | Stored) -> true
+  | Integer_trap ((Wrapped | Absolute | Powered), _) | Item_trap Missing -> false

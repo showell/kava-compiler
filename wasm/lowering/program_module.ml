@@ -18,7 +18,7 @@ let aligned_8 n = (n + 7) land lnot 7
 let zero_of_kind (kind : Value_kind.t) =
   match kind with
   | F64 -> Initial_f64 0.0
-  | I64 | Text_boxed -> Initial_i64 0L
+  | I64 | Text_boxed | Array_boxed _ -> Initial_i64 0L
   | Boolean_i32 -> Initial_i32 (Wasm_i32.of_int32 0l)
 
 (* The module, with its trap census's counts (Lower_traps). *)
@@ -39,12 +39,16 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
       let first = shared.runtime_first in
       let area = aligned_8 (Memory_layout.data_start + Buffer.length shared.constants) in
       let calls = Hashtbl.fold (fun index () calls -> index :: calls) shared.runtime_calls [] in
-      (* A module that calls a string routine has the heap: Strings'
-         routines, the free lists and the scratch string in the area, the
-         heap's global from the area's end. W5's modules never free (frees
-         come at W8, the design's 3.7), so their heap only grows. *)
-      let heap = shared.reads_called || List.exists (fun index -> index >= first && index < first + Runtime.strings_count) calls in
-      let block = Runtime.block ~first ~area ~heap ~frees:false ~calls:(List.sort compare calls) in
+      (* A module that calls a string, array or object routine has the
+         heap: Strings' routines, the free lists and the scratch string in
+         the area, the heap's global from the area's end. The program's
+         values are never freed (the frees are W8's, the design's 3.7), so
+         the heap only grows, but an array's or an object's growth frees
+         the block it leaves, as the Roc's does in a module with no
+         exports (the W6 plan's Q1): the runtime's own fact, which no
+         value outlives. *)
+      let heap = shared.reads_called || List.exists (fun index -> index >= first && index < first + Runtime.own_offset) calls in
+      let block = Runtime.block ~first ~area ~heap ~frees:true ~calls:(List.sort compare calls) in
       (* Each function type interned once, in first-met order. *)
       let type_indexes = Hashtbl.create 16 in
       let types = ref [] in

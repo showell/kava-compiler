@@ -15,7 +15,7 @@ type refusal = { what : string; position : Lexer.source_position option }
 
 exception Refused of refusal
 
-let supported = "W3 compiles numbers, integers, booleans, if, loops, functions, Math's instructions and console.log"
+let supported = "W6 compiles numbers, integers, booleans, strings, arrays, if, loops, functions, Math's instructions and console.log"
 
 let text r =
   let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
@@ -32,10 +32,27 @@ let binary_name = function
   | Add | Subtract | Multiply | Divide | Remainder | Strict_equal | Strict_not_equal | Less | Less_or_equal
   | Greater | Greater_or_equal -> None
 
+(* Whether a kind's values are lowered: an array's only where its items
+   have a layout (Item_layout). *)
+let is_lowered_kind (kind : Value_kind.t) : bool =
+  match kind with
+  | Array_boxed item -> Item_layout.of_item item <> None
+  | F64 | I64 | Boolean_i32 | Text_boxed -> true
+
+let array_kind_refused position =
+  refuse "an array of strings, arrays or objects (W6 lowers arrays of numbers, integers and booleans)" position
+
 let kind_named facts binding position =
   match Program_facts.binding_kind facts binding with
-  | Some _ -> ()
-  | None -> refuse "a value that is not a number, an integer or a boolean (strings, arrays and objects come at W5 and on)" position
+  | Some kind -> if not (is_lowered_kind kind) then array_kind_refused position
+  | None -> refuse "a value that is not a number, an integer, a boolean, a string or an array (objects come at W6)" position
+
+(* The items' shape of the array [e], whose items have a layout, or the
+   refusal [what]. *)
+let lowered_items facts (e : expression) ~what position =
+  match Node_kinds.natural facts e with
+  | Some (Array_boxed item as kind) -> if is_lowered_kind kind then item else array_kind_refused position
+  | _ -> refuse what position
 
 (* [own] is the current function's bindings; a name is its own, a
    top-level value, or (as a callee only) a top-level function. *)
@@ -57,12 +74,18 @@ let rec expression facts own ~at (e : expression) =
   | Binary { operator; left; right; position; _ } -> (
       match binary_name operator with
       | Some name -> refuse name (Some position)
-      | None -> expression facts own ~at left; expression facts own ~at right)
+      | None ->
+          expression facts own ~at left;
+          expression facts own ~at right;
+          let is_array side : bool = match Node_kinds.natural facts side with Some (Array_boxed _) -> true | _ -> false in
+          if (is_array left || is_array right) && operator <> Strict_equal && operator <> Strict_not_equal then
+            refuse "an array as an operand of anything but `===` or `!==`" (Some position))
   | Logical (Nullish, _, _) -> refuse "the operator `??`" at
   | Logical ((And | Or), left, right) ->
       expression facts own ~at left;
       expression facts own ~at right;
       if Node_kinds.natural facts left <> Some Value_kind.Boolean_i32 then refuse "`&&` or `||` of values that are not booleans" at
+
   | Conditional (test, yes, no) -> List.iter (expression facts own ~at) [ test; yes; no ]
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ }
     when Program_facts.Binding_table.mem facts.functions binding ->
@@ -88,6 +111,14 @@ let rec expression facts own ~at (e : expression) =
   | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single _; Single _; Single _ ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
+    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+      ignore (lowered_items facts receiver ~what:"" (Some member_at));
+      expression facts own ~at receiver;
+      (match key, arguments with
+       | "push", [ Single _ ] -> ()
+       | _ -> refuse (Printf.sprintf "the method `%s` of an array (W6 lowers push and length)" key) (Some member_at));
+      arguments_checked facts own ~at:(Some position) arguments
+  | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
       expression facts own ~at receiver;
       let count = List.length arguments in
@@ -103,14 +134,34 @@ let rec expression facts own ~at (e : expression) =
       refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, divTrunc, divFloor, indexOfFrom or a string's methods" (Some position)
   | Text _ -> ()
   | Template (_, expressions, _) -> List.iter (expression facts own ~at) expressions
-  | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
-      expression facts own ~at receiver
+  | Member { receiver; key = "length"; position; _ } -> (
+      match Node_kinds.natural facts receiver with
+      | Some Value_kind.Text_boxed -> expression facts own ~at receiver
+      | Some (Value_kind.Array_boxed _) ->
+          ignore (lowered_items facts receiver ~what:"" (Some position));
+          expression facts own ~at receiver
+      | _ -> refuse "a property read" (Some position))
+  | Array_lit (items, position) ->
+      (match Node_kinds.natural facts e with
+       | Some _ -> ignore (lowered_items facts e ~what:"" (Some position))
+       | None when items = [] -> refuse "an empty `[]` with no type kava proves" (Some position)
+       | None -> refuse "an array written with no typed place" (Some position));
+      List.iter
+        (function
+          | Single item -> expression facts own ~at:(Some position) item
+          | Spread (_, p) -> refuse "a spread in an array" (Some p))
+        items
+  | Index { receiver; key; position; _ } ->
+      ignore (lowered_items facts receiver ~what:"an index read of anything but an array" (Some position));
+      expression facts own ~at receiver;
+      expression facts own ~at key
+  | Assign { target = To_index { receiver; key; position = bracket_at; _ }; operator = Set; value; _ } ->
+      item_stored facts own ~at ~receiver ~key ~value ~bracket_at
   | Null | Undefined -> refuse "null or undefined" at
-  | Array_lit (_, position) -> refuse "an array (arrays come at W6)" (Some position)
   | Object_lit _ -> refuse "an object (objects come at W6)" at
   | Assign { position; _ } | Update { position; _ } -> refuse "an assignment used as a value" (Some position)
   | Member { position; _ } | Optional_member { position; _ } -> refuse "a property read" (Some position)
-  | Index { position; _ } | Optional_index { position; _ } -> refuse "an index read (arrays come at W6)" (Some position)
+  | Optional_index { position; _ } -> refuse "an optional index read" (Some position)
   | Optional_call { position; _ } -> refuse "an optional call" (Some position)
   | Chain _ -> refuse "an optional chain" at
   | Function f -> refuse "a function value (closures come later)" (Some f.position)
@@ -118,6 +169,13 @@ let rec expression facts own ~at (e : expression) =
   | New (_, _, position) -> refuse "`new` (classes come at W9)" (Some position)
   | Instance _ -> refuse "a class instance (classes come at W9)" at
   | Instance_of (_, _, _, position) -> refuse "`instanceof`" (Some position)
+
+(* `a[i] = v`: the array, its index and the value, each walked. *)
+and item_stored facts own ~at ~receiver ~key ~value ~bracket_at =
+  ignore (lowered_items facts receiver ~what:"an item stored into anything but an array" (Some bracket_at));
+  expression facts own ~at receiver;
+  expression facts own ~at key;
+  expression facts own ~at value
 
 and arguments_checked facts own ~at arguments =
   List.iter
@@ -139,14 +197,20 @@ let statement_expression facts own ~at (e : expression) =
       | Set -> expression facts own ~at value
       | Combine op when binary_name op = None && not (Node_kinds.is_comparison op) -> expression facts own ~at value
       | Combine _ | Logically _ -> refuse "this compound assignment" (Some position))
-  | Assign { position; _ } -> refuse "an assignment to a property or an item" (Some position)
+  | Assign { target = To_index { receiver; key; position = bracket_at; _ }; operator = Set; value; _ } ->
+      item_stored facts own ~at ~receiver ~key ~value ~bracket_at
+  | Assign { position; _ } -> refuse "an assignment to a property, or a compound one to an item" (Some position)
   | Update { target = To_name (name, slot, p); _ } -> expression facts own ~at (Name (name, slot, p))
   | Update { position; _ } -> refuse "a step of a property or an item" (Some position)
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; position; _ } ->
       List.iter
         (function
           | Single (Text _) -> ()
-          | Single e -> expression facts own ~at:(Some position) e
+          | Single e ->
+              expression facts own ~at:(Some position) e;
+              (match Node_kinds.natural facts e with
+               | Some (Array_boxed _) -> refuse "printing an array" (Some position)
+               | _ -> ())
           | Spread (_, p) -> refuse "a spread argument" (Some p))
         arguments
   | _ -> expression facts own ~at e
@@ -194,7 +258,13 @@ let rec statement facts own ~top ~at (s : statement) =
       expression facts own ~at iterable;
       kind_named facts binding (Some name_at);
       statement facts own ~top:false ~at body
-  | For_of { position; _ } -> refuse "a for-of of anything but a string into a name (arrays come at W6)" (Some position)
+  | For_of { labels = []; pattern = Leaf (To_name (_, Local { binding; _ }, name_at)); iterable; body; position; _ }
+    when (match Node_kinds.natural facts iterable with Some (Array_boxed _) -> true | _ -> false) ->
+      ignore (lowered_items facts iterable ~what:"" (Some position));
+      expression facts own ~at iterable;
+      kind_named facts binding (Some name_at);
+      statement facts own ~top:false ~at body
+  | For_of { position; _ } -> refuse "a for-of of anything but a string or an array into a name" (Some position)
   | Switch _ -> refuse "switch" at
   | Throw (_, position) -> refuse "throw" (Some position)
   | Try _ -> refuse "try" at
@@ -218,17 +288,18 @@ and function_checked facts (f : declared_function) =
 
 (* A trap kind Lower_traps doesn't check yet, by name. No text here can be
    reached today: each kind's operation is refused earlier, by its own form
-   (wrapI32 as a call, `**` as an operator, Math.abs
-   of an integer as Math of an integer, an item's trap as an array), and
-   the walk's refusals come before the traps'. They stay as the allow-list's
-   other side, for when those forms are lowered. *)
+   (wrapI32 and a Map's `get` as calls, `**` as an operator, Math.abs of an
+   integer as Math of an integer), and the walk's refusals come before the
+   traps'. They stay as the allow-list's other side, for when those forms
+   are lowered. *)
 let trap_named (trap : Trap.t) =
   match trap.operation with
   | Integer_trap (Wrapped, _) -> "wrapI32"
   | Integer_trap (Absolute, _) -> "Math.abs of an integer and its trap"
   | Integer_trap (Powered, _) -> "an integer's `**` and its trap"
-  | Item_trap _ -> "an item's trap (arrays come at W6)"
-  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored), _) | Kept _ ->
+  | Item_trap Missing -> "a Map's `get` and its trap"
+  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored), _)
+  | Item_trap (Indexed | Stored) | Kept _ ->
       "a trap the lowering checks (a bug in Lower_traps.is_lowered)"
 
 (* The program's first refusal in written order, then its first trap of

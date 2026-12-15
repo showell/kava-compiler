@@ -175,9 +175,10 @@ let trap_runs folder =
    `.wasm-run` under oracles/wasm/extra prints is in the form the checked
    builds' helpers print, `kava: <i32|i64> <overflow|remainder by
    zero|division by zero>: `<op>` (<file>, line <l>, column <c>)` or
-   `kava: <toI32|toI64> of <value> traps: no <i32|i64> holds it (<place>)`,
-   its file the plant's, and its quoted operation (or conversion) the
-   source's own text at that line and column. So a plant's expected trap
+   `kava: <toI32|toI64> of <value> traps: no <i32|i64> holds it (<place>)`
+   or `kava: item <read|stored> outside the array: `[]` (<place>)`, its
+   file the plant's, and its quoted operation (or conversion, or an item's
+   `[`) the source's own text at that line and column. So a plant's expected trap
    line is held by the program's text, not by the words the lowering
    emits. *)
 let plant_line_fault ~file ~source line =
@@ -222,7 +223,9 @@ let plant_line_fault ~file ~source line =
                       else if op = "" then fault "an empty quoted operation"
                       else if not (at_place op) then fault "its quoted operation isn't at its place"
                       else None)
-              | _ -> fault "neither an integer's trap nor a conversion's")
+              | [ "item"; ("read" | "stored"); "outside"; "the"; "array:"; "`[]`" ] ->
+                  if not (at_place "[") then fault "its item's `[` isn't at its place" else None
+              | _ -> fault "neither an integer's trap, a conversion's nor an item's")
 
 let plant_traps folder =
   let plants = ref 0 and held = ref 0 in

@@ -1,0 +1,13 @@
+// A store's index is read before its value, and its check comes after
+// the value, which here pushes onto the same array (the design's 3.9).
+const a: i32[] = [1];
+function grow(): i32 {
+  a.push(5);
+  return 9;
+}
+a[1] = grow();
+console.log(a.length, a[0], a[1]);
+a[a.length] = grow();
+console.log(a.length, a[0], a[1], a[2]);
+const same: i32[] = a;
+console.log(same === a, same !== a, a[a.length - 1] = 4, a[2]);

@@ -27,8 +27,9 @@ let compiled text = check text "compiled"
 
 let () =
   (* Each refusal, then its near miss. *)
-  refused "function f(s: number[]): void { }\nconsole.log(1);"
-    "a value that is not a number, an integer or a boolean (strings, arrays and objects come at W5 and on)";
+  refused "function f(s: string[]): void { }\nconsole.log(1);"
+    "an array of strings, arrays or objects (W6 lowers arrays of numbers, integers and booleans)";
+  compiled "function f(s: number[]): void { }\nconsole.log(1);";
   compiled "function f(s: string): void { console.log(s); }\nf(\"a\");";
   compiled "const s: number = 1;\nconsole.log(s);";
   compiled "const a: i64 = 7;\nconst b: i32 = -7;\nconsole.log(divTrunc(a, 2), divFloor(a, -2), divTrunc(b, 2), divFloor(b, 2));";
@@ -66,13 +67,19 @@ let () =
   compiled "for (let i: number = 0; i < 2; i++) { console.log(i); }";
   refused "let i: number = 0;\nwhile (i < 3) { i++; switch (i) { case 1: break; } }" "switch";
   refused "const o = { a: 1 };\nconsole.log(o.a);" "an object (objects come at W6)";
-  refused "const xs: number[] = [1];\nconsole.log(1);" "an array (arrays come at W6)";
+  refused "const xs: number[] = [1];\nconsole.log(xs);" "printing an array";
+  compiled "const xs: number[] = [1];\nconsole.log(xs.length);";
+  refused "const xs: number[] = [1];\nconsole.log(xs.pop());" "the method `pop` of an array (W6 lowers push and length)";
+  compiled "const xs: number[] = [1];\nconsole.log(xs.push(2));";
+  compiled "const xs: boolean[] = [true];\nconsole.log(`${xs[0]}`);";
+  compiled "const xs: i64[] = [1];\nconst ys: i64[] = xs;\nconsole.log(xs === ys, xs !== ys);";
   refused "console.log(Number(\"1\"));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, divTrunc, divFloor, indexOfFrom or a string's methods";
   refused "console.log(Object);" "the global `Object`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nconsole.log(1);" "`new` (classes come at W9)";
   refused "console.log(Math.PI);" "a property read";
-  refused "const xs: number[] = [1];\nconsole.log(xs[0]);" "an array (arrays come at W6)";
+  compiled "const xs: number[] = [1];\nconsole.log(xs[0]);";
+  compiled "const xs: i32[] = [1];\nxs[1] = 2;\nfor (const x of xs) console.log(x);";
   refused "console.log(null);" "null or undefined";
   refused "try { console.log(1); } catch (e) { }" "try";
   refused "let x;\nx = 1;\nconsole.log(x);" "a declaration with no value";

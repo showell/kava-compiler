@@ -1,0 +1,5 @@
+// An item stored at the length appends; one past the length traps.
+const ns: i32[] = [1, 2];
+ns[2] = 3;
+console.log(ns.length, ns[2]);
+ns[ns.length + 1] = 4;

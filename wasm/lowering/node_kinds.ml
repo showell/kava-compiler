@@ -59,7 +59,21 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
     when natural facts left = Some Value_kind.Text_boxed || natural facts right = Some Value_kind.Text_boxed ->
       site_kind facts Typing_facts.Binary_operation position ~what:"a string's `+`" ~expected:(Some Value_kind.Text_boxed)
   | Member { key = "length"; position; _ } ->
-      site_kind facts Typing_facts.Member_read position ~what:"a string's length" ~expected:(Some Value_kind.I64)
+      site_kind facts Typing_facts.Member_read position ~what:"a length" ~expected:(Some Value_kind.I64)
+  (* An array literal's kind is its typed place's, which typing keeps at its
+     `[`; one with no typed place has none here (Lower_refusals names it). *)
+  | Array_lit (_, position) ->
+      if not facts.is_judged then None
+      else
+        Option.bind
+          (Typing_facts.Site_map.find_opt { operation = Array_literal; position } facts.typing.operation_shapes)
+          Value_kind.of_shape
+  | Index { position; _ } -> site_kind facts Typing_facts.Index_read position ~what:"an item read" ~expected:None
+  (* An item stored, as a value: the item's kind, its array's items'. *)
+  | Assign { target = To_index { receiver; _ }; operator = Set; _ } -> (
+      match natural facts receiver with
+      | Some (Value_kind.Array_boxed item) -> Value_kind.of_shape item
+      | _ -> None)
   | Binary { left; right; position; _ } -> (
       match natural facts left, natural facts right with
       | None, None -> None
@@ -67,7 +81,7 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
   | Logical _ -> Some Value_kind.Boolean_i32
   | Conditional (_, yes, no) -> (
       match arm_kind facts yes, arm_kind facts no with
-      | Some a, Some b when a = b -> Some a
+      | Some a, Some b when Value_kind.equal a b -> Some a
       | Some k, None | None, Some k -> Some k
       | None, None -> None
       | Some (Value_kind.I64 | Value_kind.F64), Some (Value_kind.I64 | Value_kind.F64) -> Some Value_kind.F64
@@ -85,6 +99,7 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
         | Member { key = "charCodeAt"; _ } -> Some Value_kind.F64
         | Member { key = "indexOf"; _ } -> Some Value_kind.I64
         | Member { key = "includes"; _ } -> Some Value_kind.Boolean_i32
+        | Member { key = "push"; _ } -> Some Value_kind.I64
         | Name (_, Local { binding; _ }, _) -> Program_facts.result_kind facts binding
         | _ -> None
       in
