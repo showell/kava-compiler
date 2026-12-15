@@ -304,20 +304,20 @@ let () =
       | _ -> failwith ("compare_wasm_runtime: a line the format doesn't have: " ^ line))
     lines;
   let first, area = match !points with p :: _ -> p | [] -> failwith "compare_wasm_runtime: no body line" in
-  let file_of every_call frees =
+  let variant_file every_call frees =
     Printf.sprintf "runtime-numbers%d-frees%d.wasm" (Bool.to_int every_call) (Bool.to_int frees)
   in
   let manifest = Buffer.create 4096 in
   List.iter
     (fun (every_call, frees) ->
       let block = Runtime.block ~first ~area ~heap:true ~frees ~calls:(variant_calls ~first ~every_call) in
-      let file = file_of every_call frees in
+      let file = variant_file every_call frees in
       write_file (Filename.concat folder file)
         (Encode.module_bytes (variant_module ~first ~area ~block ~signatures));
       Buffer.add_string manifest ("module\t" ^ file ^ "\n"))
     [ (false, false); (false, true); (true, false); (true, true) ];
   List.iter (fun l -> Buffer.add_string manifest (l ^ "\n"))
-    (unit_cases ~area ~file:(file_of false true) ~every_call_file:(file_of true true));
+    (unit_cases ~area ~file:(variant_file false true) ~every_call_file:(variant_file true true));
   write_file (Filename.concat folder "manifest.txt") (Buffer.contents manifest);
   Printf.printf
     "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; %d not ported yet; kept %d of %d; areas %d of %d (%d not ported yet)\n"
