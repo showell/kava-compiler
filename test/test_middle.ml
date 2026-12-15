@@ -424,7 +424,7 @@ let () =
      | Ok a -> Type_aliases.resolved a (Kava_types.Instance "M") = Kava_types.Map_of (Kava_types.Text, Kava_types.Text)
      | Error _ -> false);
   same_text "near miss: an alias as a Set's item is Type_syntax's refusal" (alias_refusal "type K = string;\ntype S = Set<K>;\n")
-    "10 a Map's key or a Set's item is a string, an i32 or an i64 written out, not a name like `K`, even an alias of one: write the key type out, not `K`, or key an object by a string or an integer id";
+    "10 a Map's key or a Set's item is `string`, `i32` or `i64` written out, not a name (`K`), even one that aliases a string: write the type itself, or key an object by a string or an integer id";
   (* The record keeps its written order through resolving. *)
   check "a record's fields keep their written order"
     (match aliases_of "type R = { z: number, a: N };\ntype N = i64;\n" with

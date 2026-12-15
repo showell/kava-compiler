@@ -56,17 +56,16 @@ and primary_at tokens at =
 
 (* A Map's key type or a Set's item type: a string or an integer, written
    out. A name is refused as it is read, before the aliases resolve, so its
-   text says to write the key out, whether the name is an alias of a string
-   or a class. *)
+   text fits both an alias of a string and a class. *)
 and key_at tokens at =
   let* read = shape_at tokens at in
   match read.shape with
-  | Text | Whole _ -> Ok read
+  | shape when is_key shape -> Ok read
   | Instance named ->
     refused at
       (String.concat " "
-         [ "a Map's key or a Set's item is a string, an i32 or an i64 written out,"; "not a name like `" ^ named ^ "`, even an alias of one:";
-           "write the key type out, not `" ^ named ^ "`, or key an object by a string or an integer id" ])
+         [ "a Map's key or a Set's item is `string`, `i32` or `i64` written out,"; "not a name (`" ^ named ^ "`), even one that aliases a string:";
+           "write the type itself, or key an object by a string or an integer id" ])
   | other ->
     refused at
       (String.concat " "

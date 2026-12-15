@@ -234,7 +234,7 @@ let () =
 let () =
   let program key = "type Name = string;\nconst s: Set<" ^ key ^ "> = new Set();\ns.add(\"a\");\nconsole.log(s.has(\"a\"));\n" in
   same_text "an alias as a Set's item is refused: write the key type out" (outcome (program "Name"))
-    "kava: a Map's key or a Set's item is a string, an i32 or an i64 written out, not a name like `Name`, even an alias of one: write the key type out, not `Name`, or key an object by a string or an integer id (line 2, column 14)";
+    "kava: a Map's key or a Set's item is `string`, `i32` or `i64` written out, not a name (`Name`), even one that aliases a string: write the type itself, or key an object by a string or an integer id (line 2, column 14)";
   same_text "near miss: the key type written out is read" (outcome (program "string")) "ok"
 
 (* ---- A number at a Map's key or a Set's item: the fix converts the value,
@@ -252,6 +252,10 @@ let () =
   same_text "a fraction in a Set<i64> is refused: name the rounding" (outcome (set_of "i64" "3.5"))
     "kava: type: `3.5` is number, and the Set<i64>'s item is i64: a number may hold a fraction or NaN, so name the rounding: `toI64(Math.floor(3.5))` (line 2, column 6)";
   same_text "near miss: the fix, rounded, is read" (outcome (set_of "i64" "toI64(Math.floor(3.5))")) "ok";
+  let set_made source = "const s: Set<string> = new Set([" ^ source ^ "]);\nconsole.log(s.size);\n" in
+  same_text "a number in a Set<string>'s source is refused as the Set's item: convert it" (outcome (set_made "1, 2"))
+    "kava: type: `1` is a number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 1, column 7)";
+  same_text "near miss: the source's items converted are read" (outcome (set_made "String(1)")) "ok";
   let map_keyed key = "const m: Map<string, i64> = new Map();\nm.set(" ^ key ^ ", 2);\nconsole.log(m.has(" ^ key ^ "));\n" in
   same_text "a number as a Map<string, i64>'s key is refused: convert it" (outcome (map_keyed "1"))
     "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 2, column 6)";

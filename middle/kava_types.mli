@@ -21,6 +21,11 @@ type shape =
    three times. *)
 type hold = Shared | Owned | Lent | In_out
 
+(* Whether a Map's key or a Set's item may be of the type: a string or an
+   integer. The one home of the key rule: Type_syntax refuses any other
+   key as written, and Typing_texts' fixes never retype a key otherwise. *)
+val is_key : shape -> bool
+
 (* A type as messages spell it: `number`, `i32`, `T[]`, `Map<K, V>`,
    `Set<T>`, a class's name, and a record as `{ a: T, b: U }` with its
    `name: type` texts sorted by their bytes, so two records of the same

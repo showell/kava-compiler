@@ -14,6 +14,8 @@ type shape =
 
 type hold = Shared | Owned | Lent | In_out
 
+let is_key (shape : shape) : bool = match shape with Text | Whole _ -> true | _ -> false
+
 (* String.compare is the order of the bytes, a text before every longer
    one it begins: KavaTypes.byte_order. *)
 let rec spelling = function

@@ -123,10 +123,6 @@ let conversion_fix ~(found : Kava_types.shape) fitting ~convert =
   | Whole I64, Whole I32 -> "an i64 may be past an i32's range: write `toI32(" ^ fitting.text ^ ")`, which traps when it is"
   | _ -> "convert it: `" ^ convert ^ "(" ^ fitting.text ^ ")`"
 
-(* Whether a Map's key or a Set's item may be of [shape]: a string or an
-   integer, as Type_syntax reads one. *)
-let is_key_shape (shape : Kava_types.shape) : bool = match shape with Text | Whole _ -> true | _ -> false
-
 (* The fix for a value of [found] at a Map's key or a Set's item, whose type
    can't become [found]: the value converted where a conversion is known,
    else keyed otherwise. *)
@@ -143,7 +139,7 @@ let fix (known : Known.known) fitting =
   let typed_place found = "type " ^ fitting.place ^ " as `" ^ name found ^ "`" in
   let is_convertible found : bool = convert <> "" && Typing_shapes.is_numeric found in
   match known with
-  | (Declared found | Plain found) when fitting.is_key_place && (not (is_key_shape found)) && not (is_convertible found) ->
+  | (Declared found | Plain found) when fitting.is_key_place && (not (Kava_types.is_key found)) && not (is_convertible found) ->
     key_fix ~found fitting ~convert
   | Literal when fitting.is_key_place -> key_fix ~found:Number fitting ~convert
   | Declared (Array_of _ as found) when is_array_place -> "an array changes in place, so its item type is exact: " ^ typed_place found
