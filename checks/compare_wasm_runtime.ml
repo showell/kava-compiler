@@ -220,7 +220,47 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
    writing routines held to what they write (fd_write writes at most 3
    bytes a call there, so write_all's loop over a short write runs) and
    how they end. *)
-let unit_cases ~area ~file ~every_call_file ~sequence_file =
+(* The numbers the hand-picked edges name: the zeros, NaN, the infinities,
+   the least and the largest doubles, the exponent form's edges (1e21,
+   1e-7) and their neighbours, 0.1 + 0.2, the integers around 2^53, and
+   numbers of 17 digits. *)
+let number_edges = [
+  "0"; "-0"; "NaN"; "Infinity"; "-Infinity"; "5e-324"; "-5e-324"; "1e-323";
+  "2.225073858507201e-308"; "2.2250738585072014e-308"; "1.7976931348623157e308";
+  "-1.7976931348623157e308"; "1e21"; "999999999999999900000"; "1e22"; "1e23"; "9.999999999999999e22";
+  "1e-7"; "1e-6"; "1.5e-7"; "-1e-7"; "5e-7"; "0.000001"; "0.0000012345";
+  "0.30000000000000004"; "0.1"; "0.2"; "0.3333333333333333"; "0.6666666666666666";
+  "1.0000000000000002"; "0.9999999999999999"; "4.35"; "123.456"; "1e16"; "1e17"; "1e20";
+  "1.2345678901234568e20"; "9007199254740991"; "9007199254740992"; "9007199254740993";
+  "9007199254740994"; "9007199254740996"; "18014398509481984"; "4294967295.5"; "4294967296";
+  "100"; "1"; "-1"; "0.5"; "-1.5"; "1e300"; "1e-300"; "2.5e-310"; "1e15"; "123456789012345680";
+]
+
+(* Where number_text writes in its cases: past the texts' region. *)
+let number_text_at = 40000
+
+(* Every double the vm numbers oracle's groups name, as f<bits>, once each:
+   their inputs and their answers. *)
+let oracle_numbers folder =
+  let seen = Hashtbl.create 4096 in
+  let out = ref [] in
+  List.iter
+    (fun group ->
+      let text = read_file (Filename.concat folder (group ^ ".txt")) in
+      let n = String.length text in
+      for i = 0 to n - 19 do
+        if (text.[i] = 'f' || text.[i] = 'n') && text.[i + 1] = ':' && (i = 0 || text.[i - 1] = '\t') then begin
+          let bits = String.sub text (i + 2) 16 in
+          if not (Hashtbl.mem seen bits) then begin
+            Hashtbl.add seen bits ();
+            out := ("f" ^ bits) :: !out
+          end
+        end
+      done)
+    [ "values"; "math"; "arithmetic" ];
+  List.rev !out
+
+let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
   let remainders = [
     "5.5,2"; "-5.5,2"; "5.5,-2"; "7,7"; "-7,7"; "1,3"; "0,3"; "-0,3"; "3,0"; "3,-0";
     "0,0"; "-0,0"; "0,-0"; "-0,-0";
@@ -263,6 +303,17 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file =
                              "s7,s9,Infinity"; "s7,s9,-Infinity"; "s2,s0,99"; "s2,s8,-Infinity" ];
     each "string_character" [ "s2,0"; "s2,2"; "s2,6" ];
   ] in
+  (* Numbers written, each held to JavaScript's String(x) (console.log's
+     -0 aside): the edges by hand, and every double the vm numbers oracle's
+     groups name (numbers), as f<bits>. *)
+  let printed = Long_lists.concat_map Fun.id [
+    Long_lists.map (fun x -> js every_call_file "number_print" x) number_edges;
+    Long_lists.map (fun x -> js every_call_file "number_write" x) [ "-0"; "1e21"; "0.1" ];
+    Long_lists.map (fun x -> js every_call_file "string_number_joined" (x ^ ",s1,s2"))
+      [ "-0"; "NaN"; "-Infinity"; "5e-324"; "1.7976931348623157e308"; "0.30000000000000004" ];
+    Long_lists.map (fun x -> js every_call_file "number_text" (x ^ "," ^ string_of_int number_text_at))
+      (Long_lists.append number_edges numbers);
+  ] in
   (* The allocator in order, on its own module, so each address is known:
      the heap starts at 552, past the area. *)
   let sequence = [
@@ -294,6 +345,7 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file =
     call every_call_file "number_write" "-0" "-0 " "" 0;
     ];
     strings;
+    printed;
     sequence;
     [
     call every_call_file "trap" (Printf.sprintf "%d,5,0,0,0,0" texts) "" "false\\n" 1;
@@ -404,7 +456,7 @@ let () =
   Buffer.add_string manifest ("module\t" ^ sequence_file ^ "\n");
   List.iter (fun l -> Buffer.add_string manifest (l ^ "\n"))
     (unit_cases ~area ~file:(variant_file false true) ~every_call_file:(variant_file true true)
-       ~sequence_file);
+       ~sequence_file ~numbers:(oracle_numbers "oracles/vm/numbers"));
   write_file (Filename.concat folder "manifest.txt") (Buffer.contents manifest);
   Printf.printf
     "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; %d not ported yet; kept %d of %d; areas %d of %d\n"

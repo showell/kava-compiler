@@ -13,7 +13,8 @@
 // what it writes. Cases run in the manifest's order, each module's state
 // kept from one to the next. An address a call answers (an allocation, a
 // string made) inside the texts' region fails the case.
-// A call's args are comma separated: a number, `i<n>` an i64 (a BigInt),
+// A call's args are comma separated: a number, `f<16 hex digits>` the
+// double of those bits, `i<n>` an i64 (a BigInt),
 // or `s<k>` the text TEXTS[k] boxed as a string, which is written into
 // memory at TEXTS_AT, in the string layout, before each call. Its answer,
 // when given, is what the call returns: a number as String() prints it, a
@@ -90,10 +91,17 @@ const EXPECTED = {
   string_char_code_at: ([s, index]) => ({ answer: shown(s.charCodeAt(index)) }),
   string_index_of: ([s, sought, from]) => ({ answer: shown(s.indexOf(sought, from)) }),
   string_character: ([s, place]) => ({ answer: stringText(characterAt(s, place)) }),
+  // console.log writes -0 as `-0`; String(-0) is "0".
+  number_print: ([x]) => ({ answer: "undefined", stdout: shown(x) + "\n" }),
+  number_write: ([x]) => ({ answer: "undefined", stdout: shown(x) + " " }),
+  string_number_joined: ([x, a, b]) => ({ answer: stringText(a + String(x) + b) }),
+  // Its answer is the count of bytes; the case reads the text it wrote.
+  number_text: ([x]) => ({ answer: `"${String(x)}"`, written: true }),
 };
 
 // A call's answer as the manifest writes it.
 function answerText(value) {
+  if (typeof value === "string") return value;
   if (typeof value === "bigint") {
     value = BigInt.asUintN(64, value);
     if ((value >> 48n) === 0xFFFAn) {
@@ -161,7 +169,8 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
     continue;
   }
   const places = laidOut();
-  const argument = (a) => a.startsWith("s") ? (TAG | BigInt(places[Number(a.slice(1))])) : a.startsWith("i") ? BigInt(a.slice(1)) : Number(a);
+  const bitsOf = (a) => new Float64Array(new BigUint64Array([BigInt("0x" + a.slice(1))]).buffer)[0];
+  const argument = (a) => a.startsWith("f") ? bitsOf(a) : a.startsWith("s") ? (TAG | BigInt(places[Number(a.slice(1))])) : a.startsWith("i") ? BigInt(a.slice(1)) : Number(a);
   const args = argumentText === "" ? [] : argumentText.split(",").map(argument);
   if (kind === "remainder") {
     const got = shown(instance.exports[name](...args));
@@ -178,10 +187,11 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
     const wrote = { 1: new TextDecoder().decode(new Uint8Array(out[1])), 2: new TextDecoder().decode(new Uint8Array(out[2])) };
     let want, expected;
     if (kind === "js") {
-      const texts = argumentText.split(",").map((a) => a.startsWith("s") ? TEXTS[Number(a.slice(1))] : a.startsWith("i") ? "" : Number(a));
+      const texts = argumentText.split(",").map((a) => a.startsWith("f") ? bitsOf(a) : a.startsWith("s") ? TEXTS[Number(a.slice(1))] : a.startsWith("i") ? "" : Number(a));
       const computed = EXPECTED[name](texts);
       want = { 1: computed.stdout ?? "", 2: "", code: 0 };
       expected = computed.answer;
+      if (computed.written && code === 0) value = `"${new TextDecoder().decode(new Uint8Array(memory.buffer, args[1], value))}"`;
     } else {
       want = { 1: unescape(stdout), 2: unescape(stderr), code: Number(exit) };
       expected = answer;
