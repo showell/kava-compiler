@@ -1299,12 +1299,9 @@ let main = (Machine.code_of (program) ((program : Bytecode.program).main)) in
 let entered = (Instructions.frame_filled (begun) (({ code = main; given = 0; boxes = Rlist.empty } : Instructions.frame_filled_argument))) in
 let finished = (loop_effect (host) (program) (entered) (0)) in
 let machine = (match (Machine.status finished) with
-| Run_status.Finished -> (begin
-let going = (Machine.resumed_for_events finished) in
-(match (settings).library with
-| Ast.Canvas -> ((first_frame_queued (going) (program)))
-| Ast.Core -> (going))
-end)
+| Run_status.Finished -> (match (settings).library with
+| Ast.Canvas -> ((first_frame_queued ((Machine.resumed_for_events finished)) (program)))
+| Ast.Core -> ((Machine.resumed_for_events finished)))
 | _ -> (finished)) in
 ({ machine = machine; program = program } : session)
 end

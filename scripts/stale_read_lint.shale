@@ -106,7 +106,6 @@ const REVIEWED = {
   ["vm/vm.ml:array_sort_effect:items"] = "items is a copy (Heap.Items.listed), a persistent list, so allocating the pinned cell can't change it",
   ["vm/vm.ml:ordering_of_effect:machine"] = "text_of only reads the store, both sides before any write",
   ["vm/vm.ml:event_run_effect:taken"] = "each consume is in its event's arm (Timed, Framed, a handler's call); each read is a later arm (another event kind, or No_handler), another path",
-  ["vm/vm.ml:start_effect:finished"] = "the consume is the running arm; the read is the next arm, another path",
   ["vm/instructions.ml:properties_left:machine"] = "the consume is inside the Ok arm's let; the read is the Error arm, another path, where nothing was written",
   ["vm/machine.ml:placed:machine"] = "Heap_store.placed consumes the machine's store field, not the machine; the next line writes the new store into that field",
   ["vm/machine.ml:with_error:machine"] = "the rules consume the machine's store and status fields; the next lines write both back",
