@@ -1,7 +1,7 @@
 -- gates.shale: kava-compiler's gates, the ones docs/GATES.md designs. From
 -- the repository's root:
 --
---   shale gates.shale              the gates and the freshness line
+--   shale gates.shale              the gates
 --   shale gates.shale coverage=1   and the coverage report too (about 6 s
 --                                  more; it fails the run only if it stops)
 --
@@ -26,9 +26,10 @@
 -- its drivers, to the `.out`, `.counts` (both schedules) and `.log`
 -- oracles end to end (checks/compare_vm.ml), and runs the linear-time
 -- tripwires. Every line is hand-written OCaml since the middle's step 5
--- deleted the transpiler and generated/. Any failing stops the run. The freshness line
--- warns when the Roc parser has moved since the oracles were written, and
--- never fails. The numbers line counts the sites where the port's numbers
+-- deleted the transpiler and generated/. Any failing stops the run. The oracles are
+-- kava-compiler's own (oracles/README.md): the gates read no other
+-- repository; scripts/seed_status.shale says, on demand, how a layer's seed
+-- stands against roc-js-interpreter. The numbers line counts the sites where the port's numbers
 -- can diverge from Roc's (scripts/number_divergence.shale), and never fails.
 -- It lives at the root, beside dune-project, since it is the one entry a
 -- merge runs; scripts/ holds what runs on demand.
@@ -37,7 +38,6 @@ use("./scripts/found_format.shale")
 use("./scripts/proved_format.shale")
 
 const WHO = "gates.shale"
-const SOURCE = "repos:roc-js-interpreter"
 const MANIFEST = "oracles/front_end/MANIFEST"
 const COVERAGE = arg("coverage", false)
 -- Gate 3's end-to-end compare of the middle's written unit, U1+U2
@@ -55,7 +55,7 @@ const COVERAGE = arg("coverage", false)
 -- roc-js-interpreter b7b17a31: 20 programs added, one taken away
 -- (1579 to 1598), every one compared and 0 differ.
 const READER = "reader: 1603 of 1603 match (1546 read, 57 refused); 0 differ"
-const READER_STRIPS = "reader strips: 759 of 1603 match (702 strip texts, 57 refusals); 37 match once the conversions the type rules prove are erased; 725 refused by a later layer, not compared; 82 differ only on lines calling another later layer's strip edits; 0 differ"
+const READER_STRIPS = "reader strips: 758 of 1603 match (701 strip texts, 57 refusals); 37 match once the conversions the type rules prove are erased; 726 refused by a later layer, not compared; 82 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's compare of the middle's unit U3, the ownership rules
 -- (checks/compare_found.ml): its summary line against the `kava-found 1`
 -- oracles, held exactly, as READER_STRIPS is: a program moving between
@@ -64,20 +64,13 @@ const READER_STRIPS = "reader strips: 759 of 1603 match (702 strip texts, 57 ref
 -- About 1.5 s. U4-3 ported the last four steps (defaults, math, searches,
 -- builtins): their 53 refusals (39, 9, 2, 3) moved from later layer to match,
 -- so every step is the port's and none is a later layer's.
--- FOUND moved with the same refresh (b7b17a31): 1598 of 1598, 0 differ.
--- Then 5 Founds became listed divergences (oracles/middle/divergences.txt):
--- the builtins rule refuses `__proto__`, `globalThis`, `Reflect` and any
--- `Object` member but `keys`, `values` and `entries`, the owner's call,
--- where the Roc passes them.
-const FOUND = "found: 1598 of 1603 match (1392 Founds, 206 refusals); 5 differ as listed (oracles/middle/divergences.txt); 0 refused by a later layer; 0 differ"
+const FOUND = "found: 1603 of 1603 match (1392 Founds, 211 refusals); 0 refused by a later layer; 0 differ"
 -- Gate 3's compare of U4's rules after found_of (checks/compare_proved.ml):
--- every program against its `kava-proved 1` oracle, up to the type rules;
--- typing and contracts refusals are a later layer's. Held exactly; about
--- 1.2 s. Six programs differ on purpose, each listed with its reason in
--- oracles/middle/divergences.txt.
--- Since U5-2, every read program's lines are compared whole, its
--- tables, signatures and traps (checks/proved_lines.ml).
-const PROVED_RULES = "proved rules: 1571 of 1603 match (1000 reads, 571 refusals); 6 differ as listed (oracles/middle/divergences.txt); 26 refused by a later layer (contracts); 0 differ"
+-- every program against its `kava-proved 1` oracle, up to the contracts,
+-- which are a later layer's. Since U5-2, every read program's lines are
+-- compared whole: its tables, signatures and traps (checks/proved_lines.ml).
+-- Held exactly; about 1.2 s.
+const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals); 26 refused by a later layer (contracts); 0 differ"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
@@ -100,45 +93,6 @@ function gate(name, argv)
     fail(WHO .. ": " .. name .. " failed")
   end
   print("ok   " .. name .. " (" .. r.ms .. " ms)")
-  return nil
-end
-
--- The freshness line: whether a watched file or a corpus folder differs
--- between the manifest's commit and the local roc-js-interpreter
--- checkout's local `master` branch, as it stands: the gates never fetch
--- or merge (no network in a gate), and a fetch alone moves origin/master,
--- not master, so the line names the commit it compared.
-function freshness()
-  local commit = nil
-  local watched = {}
-  for l in lines(trim(read(MANIFEST))) do
-    local parts = split(l, "\t")
-    if parts[1] == "commit" then commit = parts[2] end
-    if parts[1] == "watched" then push(watched, parts[2]) end
-    if parts[1] == "source" and parts[2] ~= "extra" then push(watched, parts[3]) end
-  end
-  if commit == nil or #watched == 0 then fail(WHO .. ": " .. MANIFEST .. " names no commit or no watched file") end
-  if not exists(SOURCE .. "/roc-version") then
-    print("skip freshness: no roc-js-interpreter checkout at " .. SOURCE)
-    return nil
-  end
-  local master = run({"git", "rev-parse", "--short=8", "master"}, {cwd = SOURCE, timeout_ms = 30000, tail = 2})
-  if master.code ~= 0 then
-    print("WARN freshness unknown: roc-js-interpreter has no master: " .. trim(master.out))
-    return nil
-  end
-  local compared = trim(master.out)
-  local argv = {"git", "diff", "--quiet", commit, "master", "--"}
-  for w in watched do push(argv, w) end
-  local r = run(argv, {cwd = SOURCE, timeout_ms = 30000, tail = 5})
-  local which = "roc-js-interpreter's local master branch at " .. compared .. " (never fetched by the gates)"
-  if r.code == 0 then
-    print("ok   oracles fresh: " .. which .. " has the watched files and corpus as at the oracles' " .. sub(commit, 1, 8))
-  elseif r.code == 1 then
-    print("WARN the Roc parser or corpus moved: " .. which .. " differs from the oracles' " .. sub(commit, 1, 8) .. "; run scripts/refresh_oracles.shale")
-  else
-    print("WARN freshness unknown: git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(r.out))
-  end
   return nil
 end
 
@@ -167,7 +121,7 @@ function check_digest()
     fail(WHO .. ": 3 oracle digest: " .. m.groups[1] .. " files under oracles/front_end/inputs, but " .. MANIFEST .. " says " .. manifest_value("files"))
   end
   if m.groups[3] ~= manifest_value("digest") then
-    fail(WHO .. ": 3 oracle digest: oracles/front_end/inputs or oracles/front_end/extra differs from the refresh's (" .. MANIFEST .. "'s digest); an oracle was edited by hand, or an extra input changed without a refresh: run scripts/refresh_oracles.shale")
+    fail(WHO .. ": 3 oracle digest: oracles/front_end/inputs or oracles/front_end/extra differs from the refresh's (" .. MANIFEST .. "'s digest); an oracle was edited by hand without recounting, or an extra input changed: run scripts/oracle_edit.shale")
   end
   print("ok   3 oracle digest: " .. m.groups[1] .. " oracle files and " .. m.groups[2] .. " extra inputs as the refresh left them (" .. r.ms .. " ms)")
   return nil
@@ -253,7 +207,7 @@ function proved_rules()
   local steps = {}
   for s in FOUND_STEPS do push(steps, s) end
   for s in READ_STEPS do push(steps, s) end
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_proved.exe", "--", "oracles/middle/programs", join(steps, ","), "oracles/middle/divergences.txt"}, {timeout_ms = 120000, tail = 40})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_proved.exe", "--", "oracles/middle/programs", join(steps, ",")}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "proved rules: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -268,7 +222,7 @@ end
 
 function found()
   -- The steps' order from their one home (scripts/found_format.shale).
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_found.exe", "--", "oracles/middle/programs", join(FOUND_STEPS, ","), "oracles/middle/divergences.txt"}, {timeout_ms = 120000, tail = 40})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_found.exe", "--", "oracles/middle/programs", join(FOUND_STEPS, ",")}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "found: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -494,8 +448,7 @@ function main()
   -- refusal, and oracles/found-extra's programs, their Founds' items and
   -- their near-miss pairs (docs/MIDDLE.md). The reader strips below compare
   -- the OCaml with the strip and checked outputs, and the found compare
-  -- (FOUND) with the `.found` oracles. Its freshness line warns and never
-  -- fails.
+  -- (FOUND) with the `.found` oracles.
   local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if middle.ended ~= "exit" or middle.code ~= 0 then
     print(middle.out)
@@ -506,7 +459,6 @@ function main()
   print(join(said, "\n") .. " (" .. middle.ms .. " ms in all)")
   -- The VM's oracles (scripts/vm_oracles_gate.shale, docs/VM.md): their
   -- digest, counts and stated refusals and stops; the compares below read them.
-  -- Its freshness line warns and never fails.
   local vm = run({"shale", "scripts/vm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if vm.ended ~= "exit" or vm.code ~= 0 then
     print(vm.out)
@@ -517,8 +469,7 @@ function main()
   print(join(vm_said, "\n") .. " (" .. vm.ms .. " ms in all)")
   -- The wasm backend's oracles (scripts/wasm_oracles_gate.shale,
   -- oracles/README.md): digest, counts, refusals, races and canvas modules,
-  -- and the one golden held to node at the pinned commit. About 0.2 s; its
-  -- freshness line warns and never fails.
+  -- and the one golden held to node. About 0.2 s.
   local wasm = run({"shale", "scripts/wasm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if wasm.ended ~= "exit" or wasm.code ~= 0 then
     print(wasm.out)
@@ -553,7 +504,6 @@ function main()
     fail(WHO .. ": 3 linear-time tripwires printed no ok line")
   end
   print(join(trip_said, "\n") .. " (" .. trip.ms .. " ms in all)")
-  freshness()
   -- The number divergence report's one line (docs/GATES.md): never fails.
   local numbers = run({"shale", "scripts/number_divergence.shale", "summary=1"}, {timeout_ms = 60000, tail = 3, not_re = "^── "})
   if numbers.code == 0 then print(trim(numbers.out)) else print("WARN the number divergence report stopped (it fails nothing)") end
