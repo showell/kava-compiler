@@ -33,6 +33,7 @@ let rec statement_declarations table (s : statement) =
   | If (_, a, b) -> statement_declarations table a; statement_declarations table b
   | While { body; _ } -> statement_declarations table body
   | For { init; body; _ } -> statement_declarations table init; statement_declarations table body
+  | For_of { pattern; body; _ } -> add_pattern table pattern; statement_declarations table body
   | Block_statement { statements; _ } -> List.iter (statement_declarations table) statements
   | Function_declaration { definition; _ } -> function_declarations table definition
   | Labelled (_, inner) -> statement_declarations table inner

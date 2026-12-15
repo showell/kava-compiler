@@ -1,0 +1,5 @@
+// Equality and order of strings, by UTF-16 units as node orders them.
+const a: string = "abc";
+const b: string = "ab" + "c";
+console.log(a === b, a !== b, a < "abd", "ab" < a, "b" > a, a <= b, a >= b);
+console.log("\uE000" < "😀", "é" < "z", "" < "a", "Z" < "a");

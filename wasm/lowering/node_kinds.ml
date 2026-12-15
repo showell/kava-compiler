@@ -46,6 +46,7 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
   match e with
   | Number _ -> None
   | Boolean _ -> Some Value_kind.Boolean_i32
+  | Text _ | Template _ -> Some Value_kind.Text_boxed
   | Name (("NaN" | "Infinity"), Global _, _) -> Some Value_kind.F64
   | Name (_, Local { binding; _ }, _) -> Program_facts.binding_kind facts binding
   | Unary { operator = Not; _ } -> Some Value_kind.Boolean_i32
@@ -54,6 +55,11 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
       | None -> None
       | expected -> site_kind facts Typing_facts.Unary_operation position ~what:"a unary operation" ~expected)
   | Binary { operator; _ } when is_comparison operator -> Some Value_kind.Boolean_i32
+  | Binary { operator = Add; left; right; position; _ }
+    when natural facts left = Some Value_kind.Text_boxed || natural facts right = Some Value_kind.Text_boxed ->
+      site_kind facts Typing_facts.Binary_operation position ~what:"a string's `+`" ~expected:(Some Value_kind.Text_boxed)
+  | Member { key = "length"; position; _ } ->
+      site_kind facts Typing_facts.Member_read position ~what:"a string's length" ~expected:(Some Value_kind.I64)
   | Binary { left; right; position; _ } -> (
       match natural facts left, natural facts right with
       | None, None -> None
@@ -74,6 +80,11 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
         | Member { receiver = Name ("Math", Global _, _); _ } -> None  (* a number, or an integer of an integer *)
         | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.F64
         | Name (("toI32" | "toI64"), (Global _ | Undeclared), _) -> Some Value_kind.I64
+        | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.I64
+        | Member { key = "slice"; _ } -> Some Value_kind.Text_boxed
+        | Member { key = "charCodeAt"; _ } -> Some Value_kind.F64
+        | Member { key = "indexOf"; _ } -> Some Value_kind.I64
+        | Member { key = "includes"; _ } -> Some Value_kind.Boolean_i32
         | Name (_, Local { binding; _ }, _) -> Program_facts.result_kind facts binding
         | _ -> None
       in

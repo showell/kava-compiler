@@ -27,10 +27,11 @@ let compiled text = check text "compiled"
 
 let () =
   (* Each refusal, then its near miss. *)
-  refused "function f(s: string): void { }\nconsole.log(1);"
+  refused "function f(s: number[]): void { }\nconsole.log(1);"
     "a value that is not a number, an integer or a boolean (strings, arrays and objects come at W5 and on)";
+  compiled "function f(s: string): void { console.log(s); }\nf(\"a\");";
   compiled "const s: number = 1;\nconsole.log(s);";
-  refused "const a: i64 = 7;\nconsole.log(divTrunc(a, 2));" "a call of anything but a top-level function, Math's methods, toNumber, toI32 or toI64";
+  refused "const a: i64 = 7;\nconsole.log(divTrunc(a, 2));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, indexOfFrom or a string's methods";
   compiled "let a: i32 = 1;\na = a + 1;\nconsole.log(a > 0);";
   compiled "let a: i32 = 1;\nconsole.log(a > 0, a === 1);";
   refused "console.log(Math.round(1.5));" "`Math.round`";
@@ -38,12 +39,15 @@ let () =
   compiled "const a: i64 = -3;\nconsole.log(Math.abs(toNumber(a)), Math.min(toNumber(a), 1.5));";
   compiled "const a: i32 = -3;\nconst b: i64 = toI64(a);\nconst c: i32 = toI32(a);\nconsole.log(b, c);";
   compiled "const x: number = 2.5;\nconst b: i64 = toI64(x);\nconsole.log(b);";
-  refused "const a: i32 = 7;\nconsole.log(wrapI32(toNumber(a)));" "a call of anything but a top-level function, Math's methods, toNumber, toI32 or toI64";
+  refused "const a: i32 = 7;\nconsole.log(wrapI32(toNumber(a)));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, indexOfFrom or a string's methods";
   compiled "console.log(Math.floor(1.5));";
   compiled "console.log(Math.min(1, 2));";
-  refused "console.log(\"a\" + \"b\");" "a string beyond a printed literal (strings come at W5)";
+  compiled "console.log(\"a\" + \"b\");";
+  refused "const s: string = \"ab\";\nconsole.log(s.toUpperCase());"
+    "the string method `toUpperCase` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom)";
+  compiled "const s: string = \"ab\";\nconsole.log(s.slice(0, 1), s.charCodeAt(0), s.indexOf(\"b\"), s.includes(\"a\"), s.length);";
   compiled "console.log(\"a\", \"b\");";
-  refused "const x: number = 1;\nconsole.log(`${x}`);" "a template literal (strings come at W5)";
+  compiled "const x: number = 1;\nconsole.log(`${x}`);";
   refused "const a: i32 = 2;\nconsole.log(a ** 2);" "the operator `**`";
   refused "const x: i32 = 6;\nconsole.log(x & 3);" "the operator `&`";
   compiled "const x: number = 6;\nconsole.log(x % 3);";
@@ -61,7 +65,7 @@ let () =
   refused "let i: number = 0;\nwhile (i < 3) { i++; switch (i) { case 1: break; } }" "switch";
   refused "const o = { a: 1 };\nconsole.log(o.a);" "an object (objects come at W6)";
   refused "const xs: number[] = [1];\nconsole.log(1);" "an array (arrays come at W6)";
-  refused "console.log(Number(\"1\"));" "a call of anything but a top-level function, Math's methods, toNumber, toI32 or toI64";
+  refused "console.log(Number(\"1\"));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, indexOfFrom or a string's methods";
   refused "console.log(Object);" "the global `Object`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nconsole.log(1);" "`new` (classes come at W9)";
@@ -73,7 +77,7 @@ let () =
   refused "const x: i32 = 1;\nconsole.log(~x);" "the operator `~`";
   refused "for (let i: number = 0; i < 2; i++) { inner: for (;;) { break inner; } }" "a labelled loop";
   refused "const f = (x: number): number => x;\nconsole.log(1);" "a function value (closures come later)";
-  refused "for (const c of \"ab\") console.log(1);" "for-of (arrays and strings come at W5 and W6)";
+  compiled "const s: string = \"ab\";\nfor (const c of s) console.log(c);";
   (* An i64 prints through f64, exactly at kava's edges. *)
   compiled "const a: i64 = 9007199254740991;\nconst b: i64 = -9007199254740991;\nconsole.log(a, b);";
   Printf.printf "WASM LOWERING: %d of %d cases\n" (!checks - !failures) !checks;

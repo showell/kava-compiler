@@ -18,7 +18,7 @@ let aligned_8 n = (n + 7) land lnot 7
 let zero_of_kind (kind : Value_kind.t) =
   match kind with
   | F64 -> Initial_f64 0.0
-  | I64 -> Initial_i64 0L
+  | I64 | Text_boxed -> Initial_i64 0L
   | Boolean_i32 -> Initial_i32 (Wasm_i32.of_int32 0l)
 
 (* The module, with its trap census's counts (Lower_traps). *)
@@ -39,7 +39,12 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
       let first = shared.runtime_first in
       let area = aligned_8 (Memory_layout.data_start + Buffer.length shared.constants) in
       let calls = Hashtbl.fold (fun index () calls -> index :: calls) shared.runtime_calls [] in
-      let block = Runtime.block ~first ~area ~heap:false ~frees:false ~calls:(List.sort compare calls) in
+      (* A module that calls a string routine has the heap: Strings'
+         routines, the free lists and the scratch string in the area, the
+         heap's global from the area's end. W5's modules never free (frees
+         come at W8, the design's 3.7), so their heap only grows. *)
+      let heap = shared.reads_called || List.exists (fun index -> index >= first && index < first + Runtime.strings_count) calls in
+      let block = Runtime.block ~first ~area ~heap ~frees:false ~calls:(List.sort compare calls) in
       (* Each function type interned once, in first-met order. *)
       let type_indexes = Hashtbl.create 16 in
       let types = ref [] in
@@ -68,6 +73,17 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
             { code_type_index = type_index routine.signature; locals = routine.locals;
               body = Array.of_list routine.body; code_name = Some Runtime.routine_names.(offset) })
       in
+      (* String_reads' group, after the block, only where a code calls one. *)
+      let read_codes =
+        if not shared.reads_called then []
+        else
+          Array.to_list
+            (Array.mapi
+               (fun index (routine : Runtime_routine.t) ->
+                 { code_type_index = type_index routine.signature; locals = routine.locals;
+                   body = Array.of_list routine.body; code_name = Some String_reads.names.(index) })
+               (Runtime.reads ~first))
+      in
       let heap_start = Initial_i32 (Wasm_i32.of_int32 (Int32.of_int (area + block.area_length))) in
       let program_globals =
         Long_lists.map (fun kind -> { mutability = Mutable; initial_value = zero_of_kind kind }) (List.rev shared.global_kinds)
@@ -77,7 +93,7 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
         ({ empty with
           types = List.rev !types;
           function_imports = [ import "fd_write" fd_write; import "proc_exit" exit_type ];
-          codes = Long_lists.append lowered_codes runtime_codes;
+          codes = Long_lists.append lowered_codes (Long_lists.append runtime_codes read_codes);
           memories = [ Limits.memory ~min_pages:1 ];
           globals = { mutability = Mutable; initial_value = heap_start } :: program_globals;
           exports =
@@ -88,7 +104,7 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
               (if constants = "" then []
                else [ { data_offset = Wasm_i32.of_int32 (Int32.of_int Memory_layout.data_start); bytes = constants } ])
               [ { data_offset = Wasm_i32.of_int32 (Int32.of_int area);
-                  bytes = Runtime.area_bytes ~heap:false ~table_kept:block.flags.number_text_kept } ];
+                  bytes = Runtime.area_bytes ~heap ~table_kept:block.flags.number_text_kept } ];
         }, counts)
 
 (* What compiling a program's text gives: the module's bytes with its

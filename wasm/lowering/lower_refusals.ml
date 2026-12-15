@@ -83,9 +83,26 @@ let rec expression facts own ~at (e : expression) =
       refuse "console.log used as a value" (Some position)
   | Call { callee = Name (("toNumber" | "toI32" | "toI64"), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
       expression facts own ~at:(Some position) a
-  | Call { position; _ } -> refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32 or toI64" (Some position)
-  | Text _ -> refuse "a string beyond a printed literal (strings come at W5)" at
-  | Template (_, _, _) -> refuse "a template literal (strings come at W5)" at
+  | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single _; Single _; Single _ ] as arguments; position; _ } ->
+      arguments_checked facts own ~at:(Some position) arguments
+  | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
+    when Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
+      expression facts own ~at receiver;
+      let count = List.length arguments in
+      (match key with
+       | "slice" when count = 2 -> ()  (* kava's arity rule asks both ends *)
+       | ("charCodeAt" | "indexOf" | "includes") when count = 1 -> ()
+       | _ ->
+           refuse
+             (Printf.sprintf "the string method `%s` of %d arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom)" key count)
+             (Some member_at));
+      arguments_checked facts own ~at:(Some position) arguments
+  | Call { position; _ } ->
+      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, indexOfFrom or a string's methods" (Some position)
+  | Text _ -> ()
+  | Template (_, expressions, _) -> List.iter (expression facts own ~at) expressions
+  | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
+      expression facts own ~at receiver
   | Null | Undefined -> refuse "null or undefined" at
   | Array_lit (_, position) -> refuse "an array (arrays come at W6)" (Some position)
   | Object_lit _ -> refuse "an object (objects come at W6)" at
@@ -170,7 +187,12 @@ let rec statement facts own ~top ~at (s : statement) =
   | Return e -> expression facts own ~at e
   | Break None | Continue None | Empty -> ()
   | Break (Some _) | Continue (Some _) | Labelled _ -> refuse "a label" at
-  | For_of { position; _ } -> refuse "for-of (arrays and strings come at W5 and W6)" (Some position)
+  | For_of { labels = []; pattern = Leaf (To_name (_, Local { binding; _ }, name_at)); iterable; body; _ }
+    when Node_kinds.natural facts iterable = Some Value_kind.Text_boxed ->
+      expression facts own ~at iterable;
+      kind_named facts binding (Some name_at);
+      statement facts own ~top:false ~at body
+  | For_of { position; _ } -> refuse "a for-of of anything but a string into a name (arrays come at W6)" (Some position)
   | Switch _ -> refuse "switch" at
   | Throw (_, position) -> refuse "throw" (Some position)
   | Try _ -> refuse "try" at

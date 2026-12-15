@@ -3,6 +3,10 @@ literal-fold.kava
 print-i64-edges.kava
 print-order.kava
 short-circuit.kava
+string-joins.kava
+string-order-equal.kava
+string-slices.kava
+string-utf16-lengths.kava
 to-number.kava
 trap-i32-add.kava
 trap-i32-compound-remainder.kava

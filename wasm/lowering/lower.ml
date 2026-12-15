@@ -10,7 +10,12 @@
    order; every other binding it declares gets one local of its kind when
    first met. A top-level binding is a global (index 0 is the runtime's
    heap global), so functions read it. A number literal takes its
-   context's kind (a hint): an integer context's literal is an i64.const. *)
+   context's kind (a hint): an integer context's literal is an i64.const.
+
+   Strings (W5): a string is the runtime's (String_layout), a NaN-boxed
+   i64; a module that uses one gets the heap. W5's modules never free: the
+   frees are W8's (the design's 3.7), so the heap only grows, by design,
+   not a leak. *)
 
 open Ast
 
@@ -27,7 +32,9 @@ type shared = {
   mutable global_count : int;  (* global_kinds' length *)
   constants : Buffer.t;
   constant_addresses : (string, int) Hashtbl.t;
+  string_addresses : (string, int) Hashtbl.t;  (* each string constant, laid out *)
   runtime_calls : (int, unit) Hashtbl.t;
+  mutable reads_called : bool;  (* a String_reads routine is called *)
   census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
 }
 
@@ -48,7 +55,9 @@ let shared_of_facts facts ~census =
     global_count = 0;
     constants = Buffer.create 64;
     constant_addresses = Hashtbl.create 16;
+    string_addresses = Hashtbl.create 16;
     runtime_calls = Hashtbl.create 8;
+    reads_called = false;
   }
 
 (* A text's address among the constants, from Memory_layout.data_start,
@@ -61,6 +70,23 @@ let constant_address shared text =
       Buffer.add_string shared.constants text;
       Hashtbl.replace shared.constant_addresses text address;
       address
+
+(* A string constant's boxed bits: laid out (String_layout.laid_out: its
+   two counts, its UTF-8 bytes, zeros to 8) at an 8-aligned address among
+   the constants, interned once. *)
+let string_constant_bits shared text =
+  let address =
+    match Hashtbl.find_opt shared.string_addresses text with
+    | Some address -> address
+    | None ->
+        let pad = (8 - (Buffer.length shared.constants mod 8)) mod 8 in
+        Buffer.add_string shared.constants (String.make pad '\000');
+        let address = Memory_layout.data_start + Buffer.length shared.constants in
+        Buffer.add_string shared.constants (String_layout.laid_out text);
+        Hashtbl.replace shared.string_addresses text address;
+        address
+  in
+  String_layout.boxed_bits address
 
 type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t }
 
@@ -84,6 +110,14 @@ let runtime_call ctx offset =
   add ctx (Wasm_instr.Call (Func_index.of_int index))
 
 let own_routine offset = Runtime.own_offset + offset
+
+(* A String_reads routine (charCodeAt, indexOf, a for-of's character): its
+   group follows the runtime block, in a module whose codes call one. *)
+let read_call ctx index =
+  ctx.shared.reads_called <- true;
+  add ctx (Wasm_instr.Call (Func_index.of_int (ctx.shared.runtime_first + Runtime.count + index)))
+
+let string_constant ctx text = add ctx (Wasm_instr.I64_const (string_constant_bits ctx.shared text))
 
 let new_typed_local ctx value_type =
   let index = ctx.next_local in
@@ -160,6 +194,11 @@ let kind_or ~hint = function Some k -> k | None -> hint
 let truth ctx kind =
   match (kind : Value_kind.t) with
   | Boolean_i32 -> ()
+  | Text_boxed ->
+      (* A string is true unless empty. *)
+      runtime_call ctx Runtime.length_routine;
+      add ctx (Wasm_instr.F64_const 0.0);
+      numeric ctx Numeric_op.F64_gt
   | I64 -> add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ne
   | F64 ->
       let x = new_local ctx Value_kind.F64 in
@@ -205,6 +244,60 @@ let binary_applied ctx (kind : Value_kind.t) operator ~position ~is_wanted =
       | F64, Remainder -> runtime_call ctx (own_routine Runtime.remainder_routine)
       | _ -> invalid_arg "Lower: an operator Lower_refusals refuses")
 
+(* The strings: a value joined into a string is a piece, held in a local:
+   a string, or a number (an integer as its exact double, JavaScript's
+   text of both being the same), or a boolean as the constant "true" or
+   "false". Joins follow `+`'s order, left then right. *)
+type piece = Piece_text of int | Piece_number of int
+
+let local_set ctx n = add ctx (Wasm_instr.Local_set (Local_index.of_int n))
+let local_get ctx n = add ctx (Wasm_instr.Local_get (Local_index.of_int n))
+
+(* The value of [kind] on the stack, made a piece. *)
+let piece_made ctx (kind : Value_kind.t) =
+  match kind with
+  | Text_boxed -> let l = new_local ctx Value_kind.Text_boxed in local_set ctx l; Piece_text l
+  | F64 -> let l = new_local ctx Value_kind.F64 in local_set ctx l; Piece_number l
+  | I64 ->
+      numeric ctx Numeric_op.F64_convert_i64_s;
+      let l = new_local ctx Value_kind.F64 in local_set ctx l; Piece_number l
+  | Boolean_i32 ->
+      let b = new_local ctx Value_kind.Boolean_i32 in
+      local_set ctx b;
+      string_constant ctx "true";
+      string_constant ctx "false";
+      local_get ctx b;
+      add ctx Wasm_instr.Select;
+      let l = new_local ctx Value_kind.Text_boxed in local_set ctx l; Piece_text l
+
+(* [left] ++ [right] ++ [after] (a constant), a string on the stack. *)
+let pieces_joined ctx left right ~after =
+  match left, right with
+  | Piece_text a, Piece_text b ->
+      local_get ctx a; local_get ctx b;
+      if after = "" then runtime_call ctx Runtime.concat_routine
+      else (string_constant ctx after; runtime_call ctx Runtime.concat3_routine)
+  | Piece_text a, Piece_number x ->
+      local_get ctx x; local_get ctx a; string_constant ctx after; runtime_call ctx Runtime.number_joined_routine
+  | Piece_number x, Piece_text b ->
+      if after <> "" then invalid_arg "Lower: a number then a string then a constant";
+      local_get ctx x; string_constant ctx ""; local_get ctx b; runtime_call ctx Runtime.number_joined_routine
+  | Piece_number _, Piece_number _ -> invalid_arg "Lower: a string joined of two numbers"
+
+(* A string comparison of the two strings on the stack, as an i32. *)
+let text_compared ctx (operator : binary_operator) =
+  match operator with
+  | Strict_equal -> runtime_call ctx Runtime.equal_routine
+  | Strict_not_equal -> runtime_call ctx Runtime.equal_routine; numeric ctx Numeric_op.I32_eqz
+  | Less | Less_or_equal | Greater | Greater_or_equal ->
+      runtime_call ctx Runtime.compare_routine;
+      i32_const ctx 0;
+      numeric ctx
+        (match operator with
+         | Less -> Numeric_op.I32_lt_s | Less_or_equal -> Numeric_op.I32_le_s
+         | Greater -> Numeric_op.I32_gt_s | _ -> Numeric_op.I32_ge_s)
+  | _ -> invalid_arg "Lower: not a string comparison"
+
 (* Lowers [e], leaving its value; its kind, or None for a void call. A
    bare literal takes [hint]. *)
 let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
@@ -219,7 +312,9 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
           if Float.of_int (Float.to_int f) <> f || Float.abs f > 9007199254740991.0 then
             failwith (Printf.sprintf "kava bug: the literal %h in an integer's place" f);
           add ctx (Wasm_instr.I64_const (Int64.of_float f)); Some Value_kind.I64
-      | Boolean_i32 -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64)
+      | Boolean_i32 | Text_boxed -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64)
+  | Text s -> string_constant ctx s; Some Value_kind.Text_boxed
+  | Template (parts, expressions, _) -> templated ctx parts expressions; Some Value_kind.Text_boxed
   | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean_i32
   | Name ("NaN", Global _, _) -> add ctx (Wasm_instr.F64_const Float.nan); Some Value_kind.F64
   | Name ("Infinity", Global _, _) -> add ctx (Wasm_instr.F64_const Float.infinity); Some Value_kind.F64
@@ -253,8 +348,48 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       in
       known ctx ~kind left;
       known ctx ~kind right;
-      numeric ctx (comparison kind operator);
+      (match kind with Text_boxed -> text_compared ctx operator | _ -> numeric ctx (comparison kind operator));
       Some Value_kind.Boolean_i32
+  | Binary { operator = Add; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Text_boxed ->
+      let a = piece ctx left in
+      let b = piece ctx right in
+      pieces_joined ctx a b ~after:"";
+      Some Value_kind.Text_boxed
+  | Member { receiver; key = "length"; _ } ->
+      known ctx ~kind:Value_kind.Text_boxed receiver;
+      runtime_call ctx Runtime.length_routine;
+      numeric ctx Numeric_op.I64_trunc_sat_f64_s;
+      Some Value_kind.I64
+  (* A cut between a surrogate pair's halves stops the run with the
+     runtime's cut text (slice's own stop, Memory_layout.cut_text): one
+     rule with the VM's, which refuses the same cut (vm/value_rules.ml,
+     units_sliced and lone_surrogate_why); kava refuses a lone surrogate
+     written in a literal. *)
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments; _ } ->
+      known ctx ~kind:Value_kind.Text_boxed receiver;
+      (match arguments with
+       | [ Single start; Single stop ] -> widened ctx ~kind:Value_kind.F64 start; widened ctx ~kind:Value_kind.F64 stop
+       | _ -> invalid_arg "Lower: a slice Lower_refusals refuses");
+      runtime_call ctx Runtime.slice_routine;
+      Some Value_kind.Text_boxed
+  | Call { callee = Member { receiver; key = "charCodeAt"; _ }; arguments = [ Single index ]; _ } ->
+      known ctx ~kind:Value_kind.Text_boxed receiver;
+      widened ctx ~kind:Value_kind.F64 index;
+      read_call ctx String_reads.char_code_at_routine;
+      Some Value_kind.F64
+  | Call { callee = Member { receiver; key = ("indexOf" | "includes") as key; _ }; arguments = [ Single sought ]; _ } ->
+      known ctx ~kind:Value_kind.Text_boxed receiver;
+      known ctx ~kind:Value_kind.Text_boxed sought;
+      add ctx (Wasm_instr.F64_const 0.0);
+      read_call ctx String_reads.index_of_routine;
+      if key = "includes" then (add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ge_s; Some Value_kind.Boolean_i32)
+      else Some Value_kind.I64
+  | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ]; _ } ->
+      known ctx ~kind:Value_kind.Text_boxed s;
+      known ctx ~kind:Value_kind.Text_boxed sought;
+      widened ctx ~kind:Value_kind.F64 from;
+      read_call ctx String_reads.index_of_routine;
+      Some Value_kind.I64
   | Binary { operator; left; right; position; _ } ->
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       known ctx ~kind left;
@@ -293,7 +428,7 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       (match kind_or ~hint:Value_kind.F64 (Node_kinds.natural facts e) with
        | I64 -> numeric ctx Numeric_op.I64_trunc_sat_f64_s; Some Value_kind.I64
        | F64 -> Some Value_kind.F64
-       | Boolean_i32 -> failwith "kava bug: a Math method's answer is a boolean")
+       | Boolean_i32 | Text_boxed -> failwith "kava bug: a Math method's answer is no number")
   (* kava's conversions, their traps at the name. toNumber keeps its value
      (exact: kava's integers are inside ±(2^53 - 1)); so do toI32 and toI64
      of an integer that fits, the same i64. A narrowing one (Converted) is
@@ -351,12 +486,40 @@ and tested ctx e =
   let kind = kind_or ~hint:Value_kind.F64 (value ctx ~hint:Value_kind.F64 e) in
   truth ctx kind
 
+(* [e] as a piece of a string (a bare number literal is a number). *)
+and piece ctx e = piece_made ctx (kind_or ~hint:Value_kind.F64 (value ctx ~hint:Value_kind.F64 e))
+
+(* A template: its first text, then each substitution joined with the text
+   after it, in order. *)
+and templated ctx parts expressions =
+  match parts with
+  | [] -> invalid_arg "Lower: a template with no text"
+  | first :: rest ->
+      string_constant ctx first;
+      let acc = new_local ctx Value_kind.Text_boxed in
+      local_set ctx acc;
+      List.iter2
+        (fun e after ->
+          let p = piece ctx e in
+          (match p with
+           | Piece_text _ -> pieces_joined ctx (Piece_text acc) p ~after
+           | Piece_number x ->
+               local_get ctx x; local_get ctx acc; string_constant ctx after;
+               runtime_call ctx Runtime.number_joined_routine);
+          local_set ctx acc)
+        expressions rest;
+      local_get ctx acc
+
+(* The routine that prints a value of [kind], its offset from the block's
+   first. *)
 let print_routine (kind : Value_kind.t) ~is_last =
   match kind, is_last with
-  | (F64 | I64), true -> Runtime.print_number_routine
-  | (F64 | I64), false -> Runtime.write_number_routine
-  | Boolean_i32, true -> Runtime.print_boolean_routine
-  | Boolean_i32, false -> Runtime.write_boolean_routine
+  | (F64 | I64), true -> own_routine Runtime.print_number_routine
+  | (F64 | I64), false -> own_routine Runtime.write_number_routine
+  | Boolean_i32, true -> own_routine Runtime.print_boolean_routine
+  | Boolean_i32, false -> own_routine Runtime.write_boolean_routine
+  | Text_boxed, true -> Runtime.print_routine
+  | Text_boxed, false -> Runtime.write_routine
 
 (* console.log: every argument evaluated first, in order, each into a
    local (a call among them may print), then each written: a value then a
@@ -398,15 +561,25 @@ let printed ctx arguments =
       | Printed_text s -> text_written (s ^ if is_last then "\n" else " ")
       | Printed_local (local, kind) ->
           add ctx (Wasm_instr.Local_get (Local_index.of_int local));
-          runtime_call ctx (own_routine (print_routine kind ~is_last)))
+          runtime_call ctx (print_routine kind ~is_last))
     evaluated
 
 let combined ctx place operator value_expression ~position ~is_wanted =
   let kind = place_kind place in
+  if kind = Value_kind.Text_boxed then begin
+    (* `s += e`: s read first, then e, joined. *)
+    place_read ctx place;
+    let a = piece_made ctx Value_kind.Text_boxed in
+    let b = piece ctx value_expression in
+    pieces_joined ctx a b ~after:"";
+    place_written ctx place
+  end
+  else begin
   place_read ctx place;
   known ctx ~kind value_expression;
   binary_applied ctx kind operator ~position ~is_wanted;
   place_written ctx place
+  end
 
 let statement_expression ctx (e : expression) =
   match e with
@@ -464,6 +637,37 @@ let rec statement ctx (s : statement) =
        | Some kind -> known ctx ~kind e
        | None -> invalid_arg "Lower: a value returned from a void function");
       add ctx Wasm_instr.Return
+  | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; _ } ->
+      (* A string's characters by code point (String_reads' character): a
+         byte place from 0 to its count of bytes, each step past the
+         character's own count of bytes. *)
+      known ctx ~kind:Value_kind.Text_boxed iterable;
+      let s = new_local ctx Value_kind.Text_boxed and place = new_local ctx Value_kind.Boolean_i32 in
+      local_set ctx s;
+      let target = place_of_binding ctx (slot_binding slot) in
+      let exit_label = Code.block ctx.code Block_type.Empty in
+      let top = Code.loop ctx.code Block_type.Empty in
+      local_get ctx place;
+      local_get ctx s; numeric ctx Numeric_op.I32_wrap_i64;
+      add ctx (Wasm_instr.Load (Memory_access.load Memory_access.I32_load ~align:2 ~offset:String_layout.bytes_offset));
+      numeric ctx Numeric_op.I32_ge_u;
+      Code.br_if ctx.code exit_label;
+      local_get ctx s; local_get ctx place;
+      read_call ctx String_reads.character_routine;
+      place_written ctx target;
+      let continue_label = Code.block ctx.code Block_type.Empty in
+      ctx.loops <- { exit_label; continue_label } :: ctx.loops;
+      statement ctx body;
+      ctx.loops <- List.tl ctx.loops;
+      Code.end_ ctx.code continue_label;
+      local_get ctx place;
+      place_read ctx target; numeric ctx Numeric_op.I32_wrap_i64;
+      add ctx (Wasm_instr.Load (Memory_access.load Memory_access.I32_load ~align:2 ~offset:String_layout.bytes_offset));
+      numeric ctx Numeric_op.I32_add;
+      local_set ctx place;
+      Code.br ctx.code top;
+      Code.end_ ctx.code top;
+      Code.end_ ctx.code exit_label
   | Break None -> (match ctx.loops with l :: _ -> Code.br ctx.code l.exit_label | [] -> invalid_arg "Lower: break")
   | Continue None -> (match ctx.loops with l :: _ -> Code.br ctx.code l.continue_label | [] -> invalid_arg "Lower: continue")
   | Empty -> ()
