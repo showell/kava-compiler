@@ -62,7 +62,7 @@ let taken_instructions =
    than the divisor or the same size. *)
 let answered_instructions =
   let product = [ local_get dividend; local_get divisor; num F64_mul ] in
-  let not_a_number =
+  let nan_answered =
     [ local_get divisor_bits; i64_const 1L; num I64_shl; num I64_eqz ]
     @ [ local_get divisor; local_get divisor; num F64_ne; num I32_or ]
     @ [ local_get dividend_exponent; i32_const 0x7FF; num I32_eq; num I32_or; if_ ]
@@ -73,7 +73,7 @@ let answered_instructions =
     [ local_get dividend_bits; i64_const 1L; num I64_shl ]
     @ [ local_get divisor_bits; i64_const 1L; num I64_shl ]
   in
-  let not_larger =
+  let small_dividend_answered =
     doubled
     @ [ num I64_le_u; if_ ]
     @ doubled
@@ -81,7 +81,7 @@ let answered_instructions =
     @ zero_returned_instructions
     @ [ Wasm_instr.End; local_get dividend; Wasm_instr.Return; Wasm_instr.End ]
   in
-  not_a_number @ not_larger
+  nan_answered @ small_dividend_answered
 
 let remainder_instructions =
   let split =

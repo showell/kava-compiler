@@ -55,31 +55,34 @@ let routine_names = [|
   "trap";
 |]
 
-(* What a module's calls decide (Printing.runtime's flags). *)
+(* What a module's calls decide (Printing.runtime's flags), each a name for
+   one thing. *)
 type flags = {
-  numbers : bool;
-  remainder : bool;
-  booleans : bool;
-  traps : bool;
-  (* NumberText's table is in the area: a number printed, or a trap. *)
-  trap_numbers : bool;
+  remainder_called : bool;
+  (* boolean_print or boolean_write is called. *)
+  booleans_printed : bool;
+  (* The trap routine is called, or a slice, which stops by it. *)
+  trap_reached : bool;
+  (* NumberText's routines, the numbers' printing and the table in the
+     area are kept: a number is printed or joined to a string, or a trap is
+     reached (it prints its value). *)
+  number_text_kept : bool;
 }
 
-let flags_of ~first ~heap ~calls =
+let decided_flags ~first ~heap ~calls =
   let own = first + own_offset in
   let called index = List.mem index calls in
-  let numbers =
+  let number_printed =
     called (own + print_number_routine) || called (own + write_number_routine)
     || (heap && called (first + number_joined_routine))
   in
   let sliced = heap && called (first + slice_routine) in
-  let traps = called (own + trap_routine) || sliced in
+  let trap_reached = called (own + trap_routine) || sliced in
   {
-    numbers;
-    remainder = called (own + remainder_routine);
-    booleans = called (own + print_boolean_routine) || called (own + write_boolean_routine);
-    traps;
-    trap_numbers = numbers || traps;
+    remainder_called = called (own + remainder_routine);
+    booleans_printed = called (own + print_boolean_routine) || called (own + write_boolean_routine);
+    trap_reached;
+    number_text_kept = number_printed || trap_reached;
   }
 
 (* Whether the routine at [offset] gets its body (else a stub). *)
@@ -88,42 +91,53 @@ let wanted ~heap flags offset =
   else
     let index = offset - own_offset in
     if index = write_all_routine then true
-    else if index = trap_routine then flags.traps
-    else if index = remainder_routine then flags.remainder
-    else if index = print_boolean_routine || index = write_boolean_routine then flags.booleans
-    else flags.trap_numbers
+    else if index = trap_routine then flags.trap_reached
+    else if index = remainder_routine then flags.remainder_called
+    else if index = print_boolean_routine || index = write_boolean_routine then flags.booleans_printed
+    else flags.number_text_kept
 
-(* A routine of the block, as this port has it so far. *)
+(* A routine of the block, as wanted decided it. *)
 type entry =
-  | Routine of Runtime_routine.t
-  (* A stub whose group is not ported yet: its signature is its group's. *)
-  | Stub_not_ported
-  (* A body whose group is not ported yet (Strings W2b, NumberText W2c,
-     Arrays and Objects W2d). *)
+  | Body of Runtime_routine.t
+  | Stub of Runtime_routine.t
+  (* A body or a stub whose group is not ported yet (Strings W2b,
+     NumberText W2c, Arrays and Objects W2d). *)
   | Body_not_ported
+  | Stub_not_ported
 
 type t = { routines : entry array; flags : flags; area_length : int }
 
 (* The block for a module whose first routine is [first], whose area is at
    [area], with a heap or not, its growths freeing or not ([frees], which
    Arrays' and Objects' bodies read once they are ported), calling
-   [calls]. *)
+   [calls]. Each ported routine is placed by its named offset. *)
 let block ~first ~area ~heap ~frees ~calls =
   ignore frees;
-  let flags = flags_of ~first ~heap ~calls in
+  let flags = decided_flags ~first ~heap ~calls in
   let own = first + own_offset in
-  let own_bodies =
-    Array.of_list
-      (Printing_runtime.own_routines ~area ~write_all:(own + write_all_routine)
-         ~number_text:(own + number_text_routine))
+  let printing =
+    Printing_runtime.routines ~area ~write_all:(own + write_all_routine)
+      ~number_text:(own + number_text_routine)
+  in
+  let ported offset =
+    if offset < own_offset then None
+    else
+      let index = offset - own_offset in
+      if index = write_all_routine then Some printing.write_all
+      else if index = print_number_routine then Some printing.number_print
+      else if index = write_number_routine then Some printing.number_write
+      else if index = remainder_routine then Some Remainder.routine
+      else if index = print_boolean_routine then Some printing.boolean_print
+      else if index = write_boolean_routine then Some printing.boolean_write
+      else if index = trap_routine then Some printing.trap
+      else None
   in
   let routines =
     Array.init count (fun offset ->
-        let body = if offset < own_offset then None else own_bodies.(offset - own_offset) in
-        match body, wanted ~heap flags offset with
-        | Some routine, true -> Routine routine
-        | Some routine, false -> Routine (Runtime_routine.stub routine)
+        match ported offset, wanted ~heap flags offset with
+        | Some routine, true -> Body routine
+        | Some routine, false -> Stub (Runtime_routine.stub routine)
         | None, true -> Body_not_ported
         | None, false -> Stub_not_ported)
   in
-  { routines; flags; area_length = Memory_layout.area_length ~heap ~numbers:flags.trap_numbers }
+  { routines; flags; area_length = Memory_layout.area_length ~heap ~table_kept:flags.number_text_kept }

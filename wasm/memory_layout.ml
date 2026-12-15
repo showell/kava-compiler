@@ -19,6 +19,8 @@
 
 let data_start = 8
 
+(* The iovec's count, after its address. *)
+let iovec_count_offset = 4
 let written_offset = 8
 let space_offset = 12
 let buffer_offset = 16
@@ -29,6 +31,9 @@ let table_offset = 112
 
 (* The special numbers' texts, as NumberText lays them out at texts_offset. *)
 let number_texts = "NaN-Infinity-0"
+
+(* `-0`, the last two bytes of number_texts. *)
+let minus_zero_offset = texts_offset + 12
 
 (* Schubfach's table's size in bytes: 617 entries of two 8-byte words. *)
 let table_entries = 617
@@ -56,9 +61,9 @@ let small_area_bytes =
   Buffer.contents b
 
 (* The area's length before the heap's tail: the small area, and the table
-   when [numbers]. *)
-let numbered_area_length ~numbers =
-  String.length small_area_bytes + if numbers then table_bytes_count else 0
+   when [table_kept] (NumberText kept, Runtime's number_text_kept). *)
+let numbered_area_length ~table_kept =
+  String.length small_area_bytes + if table_kept then table_bytes_count else 0
 
 (* The heap's tail after the numbered area: the free lists, the scratch,
    the cut text, then zeros to 8. *)
@@ -69,16 +74,16 @@ let heap_tail_bytes =
   ^ String.make ((8 - (cut mod 8)) mod 8) '\000'
 
 (* The area's whole length (Printing.runtime's area_bytes' length). *)
-let area_length ~heap ~numbers =
-  numbered_area_length ~numbers + if heap then String.length heap_tail_bytes else 0
+let area_length ~heap ~table_kept =
+  numbered_area_length ~table_kept + if heap then String.length heap_tail_bytes else 0
 
-(* The area's bytes, given the table's bytes when [numbers] (NumberTable,
+(* The area's bytes, given the table's bytes when [table_kept] (NumberTable,
    W2c); None when the table is asked for and not given. *)
-let area_bytes ~heap ~numbers ~table =
-  match numbers, table with
+let area_bytes ~heap ~table_kept ~table =
+  match table_kept, table with
   | true, None -> None
   | _ ->
       let numbered =
-        if numbers then small_area_bytes ^ Option.get table else small_area_bytes
+        if table_kept then small_area_bytes ^ Option.get table else small_area_bytes
       in
       Some (if heap then numbered ^ heap_tail_bytes else numbered)

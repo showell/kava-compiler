@@ -10,7 +10,6 @@ type t = {
 }
 
 (* A routine no path reaches: its type kept, no locals, its body the one
-   instruction unreachable (Printing.roc's unreachable_routine). *)
+   instruction unreachable (Printing.roc's unreachable_routine). Which
+   routines are stubs is Runtime.wanted's decision alone. *)
 let stub routine = { routine with locals = []; body = [ Wasm_instr.Unreachable ] }
-
-let is_stub routine = routine.locals = [] && routine.body = [ Wasm_instr.Unreachable ]
