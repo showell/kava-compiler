@@ -5,9 +5,8 @@
 --   shale scripts/name_lint.shale
 --
 -- budget: steps=80000000
--- (It spent about 8.8M steps at 824 bindings: re_lines and re_find, and
--- without_comments over every file; the budget leaves room as the code
--- grows.)
+-- (It spent about 18M steps at 3816 bindings, nearly half of it re_find;
+-- the budget leaves room as the code grows.)
 --
 -- What it reads, exactly, with comments blanked first
 -- (scripts/ocaml_comments.shale, as fault_texts.shale reads them; a
@@ -86,7 +85,14 @@ function hits_in(path, allow)
       end
     end
   end
-  for h in re_lines(text, "(^|[{;])\\s*(mutable\\s+)?(is|has|can)_[A-Za-z0-9_']*\\s*:") do
+  -- The field pattern costs over a dozen steps a byte over the whole
+  -- text, so it is tried only on the lines that hold `is_`, `has_` or
+  -- `can_`, which each of its matches does: the same lines, a few steps a byte.
+  local field_lines = {}
+  for h in re_lines(text, "(is|has|can)_") do
+    if re_match(h.text, "(^|[{;])\\s*(mutable\\s+)?(is|has|can)_[A-Za-z0-9_']*\\s*:") then push(field_lines, h) end
+  end
+  for h in field_lines do
     local rest = h.text
     local m = re_find(rest, "(?:^|[{;])\\s*(?:mutable\\s+)?((?:is|has|can)_[A-Za-z0-9_']*)\\s*:\\s*([^;}]*)")
     while m ~= nil do
