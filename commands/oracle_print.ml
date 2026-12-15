@@ -71,6 +71,9 @@ let wasm =
         (".wasm-counted", "a baseline, never regenerated: the Roc module's count and pages (scripts/refresh_wasm_oracles.shale), which the port's are held at or below; scripts/oracle_regen.shale deletes it with counted=drop");
         (".wasm-refusal", "the Roc's refusal, whose words are not ours; the port's outcome is a line of oracles/wasm/refusals.txt") ] }
 
+(* Every kind the layer names, printed ones first. *)
+let layer_kinds layer = Long_lists.append layer.printed (Long_lists.map fst layer.unprinted)
+
 let layers = [ front_end; middle; vm; wasm ]
 
 let accepted_paths =
@@ -85,7 +88,7 @@ let program_layer path =
        VM's `<name>.kava.strip.js` inputs end in a middle kind and are. *)
     List.find_opt
       (fun l ->
-        not (List.exists (fun suffix -> Filename.check_suffix path suffix) (l.printed @ List.map fst l.unprinted))
+        not (List.exists (fun suffix -> Filename.check_suffix path suffix) (layer_kinds l))
         && List.exists (fun folder -> String.starts_with ~prefix:folder path) l.folders
         && Filename.check_suffix path l.program_suffix
         && (l.name <> "vm" || Sys.file_exists (path ^ ".out") || Sys.file_exists (path ^ ".log")))
@@ -168,18 +171,19 @@ let () =
   match Sys.argv with
   | [| _; kind; path |] -> (
     let layer = match program_layer path with Some l -> l | None -> fail_with 2 (Printf.sprintf "%s is not %s" path accepted_paths) in
-    let kinds = layer.printed @ List.map fst layer.unprinted in
+    let kinds = layer_kinds layer in
     match kind with
     | "files" ->
       let lines =
         guarded (fun () ->
-            Option.to_list (later_layer layer path)
-            @ List.filter_map
+            Long_lists.append (Option.to_list (later_layer layer path))
+            @@ Long_lists.append
+                 (List.filter_map
               (fun k ->
                 if List.mem k front_end_kinds && not (has_front_end_texts path) then None
                 else Some ((match printed layer k path with Some _ -> "write " | None -> "none ") ^ k ^ " " ^ target k path))
-              layer.printed
-            @ List.map (fun (k, _) -> "unprinted " ^ k ^ " " ^ target k path) layer.unprinted)
+              layer.printed)
+                 (Long_lists.map (fun (k, _) -> "unprinted " ^ k ^ " " ^ target k path) layer.unprinted))
       in
       List.iter print_endline lines
     | _ when List.mem_assoc kind layer.unprinted ->
