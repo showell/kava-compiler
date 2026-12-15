@@ -4,13 +4,10 @@ open Kava_types
 
 let reserved_names = [ "toI32"; "toI64"; "toNumber"; "divTrunc"; "divFloor"; "wrapI32"; "wrapI64"; "indexOfFrom" ]
 
+(* A scalar's name is Kava_types.spelling's, its one home; a record keeps
+   its fields in the order written, where spelling sorts them. *)
 let rec written_name = function
-  | Number -> "number"
-  | Whole I32 -> "i32"
-  | Whole I64 -> "i64"
-  | Text -> "string"
-  | Boolean -> "boolean"
-  | Big -> "bigint"
+  | (Number | Whole _ | Text | Boolean | Big) as scalar -> Kava_types.spelling scalar
   | Array_of inner -> written_name inner ^ "[]"
   | Record fields -> "{ " ^ String.concat ", " (Long_lists.map (fun (name, field) -> name ^ ": " ^ written_name field) fields) ^ " }"
   | Instance class_name -> class_name
