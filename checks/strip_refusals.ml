@@ -89,3 +89,17 @@ let verdict ~strip ~proved ~middle =
     if List.mem step steps_after_cost_held then unless_middle (Some line) Later_cost
     else if List.mem step steps_after_cost_missing then unless_middle None Later_cost
     else Oracles_apart
+
+(* The oracles' half of [verdict]'s rule, with no middle: whether the
+   committed strip refusal and `.proved` make the program a later layer's
+   (U6's cost check, U7's contracts), whatever the middle now says of it:
+   Some Later_cost, Some Later_contracts, or None. scripts/oracle_regen.shale
+   (through commands/oracle_print.ml) refuses such a program, since the
+   port's files of it are not the oracle's. *)
+let later_by_oracles ~strip ~proved =
+  match proved with
+  | Proved_refuses { step; line } when line = strip -> if step = "contracts" then Some Later_contracts else None
+  | _ when why_word strip <> Some "cost" -> None
+  | Proved_reads -> Some Later_cost
+  | Proved_refuses { step; _ } ->
+    if List.mem step steps_after_cost_held || List.mem step steps_after_cost_missing then Some Later_cost else None

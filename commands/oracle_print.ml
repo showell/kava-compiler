@@ -51,7 +51,7 @@ let front_end = { name = "front_end"; folders = [ "oracles/front_end/inputs/" ];
 
 let middle =
   { name = "middle"; folders = [ "oracles/middle/programs/" ]; program_suffix = ".kava";
-    printed = [ ".reader"; ".found"; ".proved"; ".strip.js"; ".strip.refusal"; ".ExpectsAsCode.js"; ".ExpectsCut.js" ];
+    printed = [ ".reader"; ".found"; ".proved"; ".strip.js"; ".strip.refusal"; ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.js.tree"; ".ExpectsCut.js.tree" ];
     unprinted =
       [ (".checked.js", "the port has no checked mode yet (middle/kava_output.mli: strip mode only)");
         (".checked.refusal", "the port has no checked mode yet (middle/kava_output.mli: strip mode only)") ] }
@@ -94,9 +94,9 @@ let program_layer path =
         && (l.name <> "vm" || Sys.file_exists (path ^ ".out") || Sys.file_exists (path ^ ".log")))
       layers
 
-(* The front end's texts of a middle program: kinds whose files are
-   oracles/front_end/inputs/<program><kind>, not beside it. *)
-let front_end_kinds = [ ".ExpectsAsCode.js"; ".ExpectsCut.js" ]
+(* The front end's texts of a middle program and their trees: kinds whose
+   files are oracles/front_end/inputs/<program><kind>, not beside it. *)
+let front_end_kinds = [ ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.js.tree"; ".ExpectsCut.js.tree" ]
 
 let middle_folder = "oracles/middle/programs/"
 
@@ -112,7 +112,7 @@ let has_front_end_texts path : bool = Sys.file_exists (target ".ExpectsAsCode.js
 
 (* The port's file of [kind] for the program at [path] of [layer]: Some
    bytes, or None when it writes none. *)
-let printed layer kind path =
+let rec printed layer kind path =
   let file = Filename.basename path in
   let text = read path in
   match (layer.name, kind) with
@@ -128,6 +128,8 @@ let printed layer kind path =
       match Oracle_texts.blanked ~file text with
       | Blanked_refused _ -> None
       | Blanked_texts { as_code; cut } -> if kind = ".ExpectsAsCode.js" then Some as_code else cut)
+  | "middle", (".ExpectsAsCode.js.tree" | ".ExpectsCut.js.tree") ->
+    Option.map Oracle_texts.tree (printed layer (Filename.chop_suffix kind ".tree") path)
   | "vm", (".places" | ".canvas-places") ->
     (* A canvas input (its `.log` beside it) is placed on the canvas
        library, a console input on the core one. *)
@@ -147,23 +149,25 @@ let printed layer kind path =
       | Lowering_refused refusal -> fail_with 3 (path ^ ": a canvas module not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)))
   | _ -> fail_with 2 (Printf.sprintf "kava's bug: the %s layer names %s, which no printer here prints" layer.name kind)
 
-(* A middle program whose committed strip refusal is a step the port
-   doesn't have yet (U6's cost check, U7's contracts), by the strip
-   compare's own rule (Strip_refusals.verdict): `later cost` or `later
-   contracts`, else None. The port's files of such a program are not the
-   oracle's, so they are no edit. *)
+(* A middle program whose strip refusal on disk is a step the port
+   doesn't have yet (U6's cost check, U7's contracts), judged by the
+   oracles alone (Strip_refusals.later_by_oracles), never the program's
+   text: `later cost` or `later contracts`; `later unjudged` for a strip
+   refusal with no readable `.proved` beside it; else None. The port's files
+   of such a program are not the oracle's, so they are no edit.
+   scripts/oracle_regen.shale refuses any changed oracle file first, so the
+   files on disk are the committed ones. *)
 let later_layer layer path =
   let refusal_at = path ^ ".strip.refusal" and proved_at = path ^ ".proved" in
-  if layer.name <> "middle" || not (Sys.file_exists refusal_at) || not (Sys.file_exists proved_at) then None
+  if layer.name <> "middle" || not (Sys.file_exists refusal_at) then None
   else
-    match Strip_refusals.proved_outcome (read proved_at) with
-    | None -> None
+    match if Sys.file_exists proved_at then Strip_refusals.proved_outcome (read proved_at) else None with
+    | None -> Some "later unjudged"
     | Some proved -> (
-      let middle = match Oracle_texts.strip ~file:(Filename.basename path) (read path) with Strip_refused line -> Some line | Strip_text _ -> None in
-      match Strip_refusals.verdict ~strip:(read refusal_at) ~proved ~middle with
-      | Later_cost -> Some "later cost"
-      | Later_contracts -> Some "later contracts"
-      | Matched _ | Differs | Oracles_apart -> None)
+      match Strip_refusals.later_by_oracles ~strip:(read refusal_at) ~proved with
+      | Some Later_cost -> Some "later cost"
+      | Some Later_contracts -> Some "later contracts"
+      | Some (Matched _ | Differs | Oracles_apart) | None -> None)
 
 let guarded f = try f () with e -> fail_with 3 ("the port broke: " ^ Printexc.to_string e)
 

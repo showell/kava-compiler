@@ -14,8 +14,9 @@
 -- confirmed by whoever makes it, having read its list.
 --
 -- For each program, commands/oracle_print.exe's `files` says its files:
--- each `write` file is written with the port's bytes (a front-end text's
--- `.tree` after it), each `none` file that exists is deleted, and each
+-- each `write` file is written with the port's bytes (a front-end text
+-- and its `.tree` are both kinds), each `none` file that exists is
+-- deleted (but a `.places` or `.canvas-places`, below), and each
 -- `unprinted` one that exists is listed to edit by hand (its count is in
 -- files=, like any changed path), as is its line in oracles/wasm/census.txt
 -- or refusals.txt. It refuses, changing nothing:
@@ -31,7 +32,12 @@
 --   listing would move);
 -- - a `.wasm-counted` (the Roc's count and pages, a baseline the port is
 --   held to, never regenerated), unless counted=drop deletes it;
--- - a files= count that isn't the number of paths that would differ.
+-- - an existing `.places` or `.canvas-places` the port no longer writes
+--   (it refuses the program): whether it goes is a hand decision;
+-- - a files= count that isn't the number of paths that would differ,
+--   checked before anything is written.
+--
+-- It builds first (dune build), so the printers are the source's.
 --
 -- Then it prints every changed line (git diff), refuses if any path
 -- outside the planned ones moved, and runs scripts/oracle_edit.shale with
@@ -74,6 +80,9 @@ if #programs == 0 or programs[1] == "" then fail(WHO .. ": name programs=<path>,
 if files < 0 then fail(WHO .. ": give files=<n>, the exact count of paths under oracles/ that will differ") end
 if counted ~= "" and counted ~= "drop" then fail(WHO .. ": counted= takes only `drop`") end
 
+-- The printers are built first, so they are never older than the source.
+must(run({"dune", "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}))
+
 local front_manifest = read("oracles/front_end/MANIFEST")
 local census = read("oracles/wasm/census.txt")
 local wasm_refusals = read("oracles/wasm/refusals.txt")
@@ -97,7 +106,11 @@ for p in programs do
       if out.code ~= 0 then fail(WHO .. ": oracle_print " .. w[2] .. " " .. p .. ": " .. trim(out.out)) end
       push(writes, {path = w[3], bytes = out.out, front = starts_with(w[3], "oracles/front_end/")})
     elseif w[1] == "none" then
-      if exists(w[3]) then push(deletes, w[3]) end
+      if exists(w[3]) and (w[2] == ".places" or w[2] == ".canvas-places") then
+        push(refusals, p .. ": the port no longer compiles it, so it writes no " .. w[3] .. "; whether that file goes is a hand decision")
+      elseif exists(w[3]) then
+        push(deletes, w[3])
+      end
     elseif w[1] == "unprinted" then
       if exists(w[3]) then
         if w[2] == ".wasm-counted" then
@@ -133,23 +146,6 @@ for p in programs do
   if contains(wasm_refusals, p .. "\t") then push(by_hand, "oracles/wasm/refusals.txt (" .. p .. "'s line)") end
 end
 
--- The front end's texts' trees: written after their texts, from the port.
--- Each is planned now from the text to be written.
-local tree_writes = {}
-for w in writes do
-  if w.front then push(tree_writes, w.path) end
-end
-local tree_deletes = {}
-for d in deletes do
-  if starts_with(d, "oracles/front_end/") and exists(d .. ".tree") then push(tree_deletes, d .. ".tree") end
-end
-for d in tree_deletes do push(deletes, d) end
-
-if #refusals > 0 then
-  for r in refusals do print("refused: " .. r) end
-  fail(WHO .. ": " .. #refusals .. " refusals (above); nothing changed")
-end
-
 -- What may differ before it starts: the programs' sources, a copy of one
 -- byte for byte (found-extra/ and the like, which a layer's gate holds its
 -- copy to), and the files to edit by hand.
@@ -164,9 +160,15 @@ for c in changed_paths() do
   if not in_list(allowed, c) and not (exists(c) and in_list(sources, read(c))) then fail(WHO .. ": " .. c .. " differs from the last commit, and is no named program's source nor a file to edit by hand; nothing changed") end
 end
 
--- The plan: every path that will differ, the trees counted as written
--- when their text changes (a tree whose bytes stay is no change, which the
--- final count shows).
+-- Only now, every oracle file on disk the committed one, do the refusals
+-- stand (a `later` line judges the committed strip refusal and .proved).
+if #refusals > 0 then
+  for r in refusals do print("refused: " .. r) end
+  fail(WHO .. ": " .. #refusals .. " refusals (above); nothing changed")
+end
+
+-- The plan: every path that will differ (a write whose bytes stay is no
+-- change), held to files= before anything is written.
 local planned = {}
 for c in changed_paths() do push(planned, c) end
 for w in writes do
@@ -176,29 +178,30 @@ for d in deletes do
   if not in_list(planned, d) then push(planned, d) end
 end
 
-if #planned > files then
+if #planned ~= files then
   for p in planned do print("would change: " .. p) end
-  fail(WHO .. ": " .. #planned .. " paths would differ (above), more than files=" .. files .. "; nothing changed")
+  fail(WHO .. ": " .. #planned .. " paths would differ (above), not files=" .. files .. "; nothing changed")
 end
 
--- Write, then the trees of the front-end texts written.
 for w in writes do
   if read_or(w.path, nil) ~= w.bytes then replace(w.path, w.bytes) end
 end
 for d in deletes do remove(d) end
-for t in tree_writes do
-  local out = oracle_print(".tree", t)
-  if out.code ~= 0 then fail(WHO .. ": oracle_print .tree " .. t .. ": " .. trim(out.out) .. " (the texts are written; git checkout them to undo)") end
-  if read_or(t .. ".tree", nil) ~= out.out then
-    replace(t .. ".tree", out.out)
-    if not in_list(planned, t .. ".tree") then push(planned, t .. ".tree") end
-  end
-end
 
+-- What moved must be the plan; if not, how to undo it: git checkout for
+-- the tracked paths, and the new files this run made, by name.
 local moved = changed_paths()
-for m in moved do
-  if not in_list(planned, m) then fail(WHO .. ": " .. m .. " moved, and it is no planned path; undo with git checkout") end
+local made = {}
+for w in writes do
+  if not in_list(moved, w.path) then continue end
+  local tracked = run({"git", "ls-files", "--error-unmatch", "--", w.path}, {timeout_ms = 60000, tail = 2})
+  if tracked.code ~= 0 then push(made, w.path) end
 end
+local undo = "undo with `git checkout -- oracles`" .. (#made > 0 and (" and remove the files it made: " .. join(made, " ")) or "")
+for m in moved do
+  if not in_list(planned, m) then fail(WHO .. ": " .. m .. " moved, and it is no planned path; " .. undo) end
+end
+if #moved ~= #planned then fail(WHO .. ": " .. #moved .. " paths moved where " .. #planned .. " were planned; " .. undo) end
 for h in by_hand do print("edit by hand: " .. h) end
 print(must(run({"git", "diff", "-U0", "--", "oracles"}, {timeout_ms = 60000, head = 400})).out)
 -- A new file is no part of git's diff: its lines, each a `+`.
@@ -210,9 +213,6 @@ for n in lines(untracked) do
   end
 end
 for m in moved do print("changed: " .. m) end
-if #moved ~= files then
-  fail(WHO .. ": " .. #moved .. " paths under oracles/ differ, not files=" .. files .. "; read the list above, then git checkout to undo or give the count")
-end
 print(WHO .. ": " .. #programs .. " programs, " .. #moved .. " paths changed; recounting")
 local use_edit = run({"shale", "scripts/oracle_edit.shale", "files=" .. files}, {timeout_ms = 1800000, tail = 40, want = "oracle-edit: the recount after a regeneration, oracle_edit.shale itself"})
 print(use_edit.out)
