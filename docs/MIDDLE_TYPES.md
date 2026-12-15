@@ -387,7 +387,7 @@ carries what the rules proved about held values, for W8's escapes
 ```ocaml
 type held = { binding; name; mode : Owned | Owned_const | In_out | Lent; owner : function_number option }
 type into = Returned | Thrown | Bound of Binding.t option | Unpacked | Stored
-          | Own_argument of { callee : Binding.t option; number : int } | Captured
+          | Own_argument of { callee : Binding.t option; number : int } | Printed | Captured
 type handover = { binding; name; at : position; into : into }
 type Ownership.t = { appends; takes; held : held list; handovers : handover list }
 ```
@@ -398,7 +398,9 @@ recorded where the walk judges it (a hold where the variable is declared
 or its function entered, a handover where the walk spends an owned
 variable), once. `kava-found 1` prints neither, so its oracles don't move;
 the plants in test/test_middle.ml and the census in checks/compare_found.ml
-(its `handovers:` line) hold them.
+(its `handovers:` line, checks/handover_census.ml's rules) hold them. A
+value the program doesn't mark has no hold and no handover: W8 derives
+its own facts for those.
 
 ## U8 traps and their texts (against checked mode; PROVISIONAL)
 

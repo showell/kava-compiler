@@ -60,7 +60,7 @@ type tree_facts = {
   parameters : (int, Binding.t option list) Hashtbl.t;
 }
 
-let is_console_log (callee : Ast.expression) =
+let is_console_log (callee : Ast.expression) : bool =
   match callee with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
 
 let pattern_destination (pattern : Ast.pattern) = match pattern with Leaf (To_name (_, slot, _)) -> Bound (variable slot) | _ -> Unpacked
@@ -116,7 +116,7 @@ let tree_facts (program : Ast.program) : tree_facts =
                | Leaf (To_name (_, _, at)) when at.origin <> Written -> None
                | Leaf (To_name (_, slot, _)) -> Some (variable slot)
                | _ -> Some None)
-             (Long_lists.append (List.map (fun (d : Ast.defaulted_pattern) -> d.pattern) items) (Option.to_list rest))
+             (Long_lists.append (Long_lists.map (fun (d : Ast.defaulted_pattern) -> d.pattern) items) (Option.to_list rest))
        in
        Hashtbl.replace facts.parameters definition.position.offset bindings
      | Desugared -> ());

@@ -121,7 +121,7 @@ let census_taken path (owned : Middle.Kava_program.owned) =
   | Error refusal -> differ ("the second walk refused it: " ^ refusal.why)
   | Ok (again, spends) ->
     if again <> found then differ "the second walk found other holds or handovers";
-    census.spends <- census.spends + List.length (List.sort_uniq compare (List.map (fun (b, line) -> (Binding.to_int b, line)) spends));
+    census.spends <- census.spends + List.length (List.sort_uniq compare (Long_lists.map (fun (b, line) -> (Binding.to_int b, line)) spends));
     List.iter differ (Handover_census.differences ~reader ~tree:owned.tree.tree ~found ~spends)
 
 (* The hand middle's `kava-found 1` lines of [text], as FoundLines.roc's
