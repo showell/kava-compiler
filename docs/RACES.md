@@ -77,6 +77,26 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### A repeat of the three, on a quiet box (2026-12-15, evening)
+
+The same modules as the three verdicts below (kava-compiler 94e67e0f, whose
+compiler is 33033c0d's; every module the same size), run again with no
+other job on the box, to see how far a verdict moves between runs.
+
+| race | roc-wasm median (spread) | kava-wasm median (spread) | verdict | the afternoon's |
+|---|---|---|---|---|
+| nibble, 21,000 rounds | 18.53 s (1.1%) | 31.85 s (1.2%) | 72% slower | 76% slower |
+| squares, 400 maps | 7.69 s (2.6%) | 15.98 s (1.3%) | 2.08x slower | 100% slower |
+| fib, F(740,000) | 57.13 s (6.8%) | 177.19 s (2.7%) | 3.10x slower | 2.92x slower |
+
+- **The box over each race's 6 timed runs:** steal at most 0.0%, 0.1% and
+  0.2%; others on core 1 at most 0.0%; load 0.62 to 0.97, 0.90 to 0.97 and
+  1.00 to 1.25 (nibble, squares, fib). Every run matched its oracle.
+- **What moved:** Roc's medians fell 8% to 13% against the afternoon's
+  (fib 65.37 s to 57.13 s), kava's 5% to 10%; the spreads are narrower. A
+  verdict here moves by up to about 0.2x between quiet runs, so a change
+  smaller than that needs repeated runs to show.
+
 ### nibble, 21,000 rounds: kava-wasm 76% slower (2026-12-15, after W9's inliner)
 
 | contestant | median | min | max | spread |
