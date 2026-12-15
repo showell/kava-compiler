@@ -3,16 +3,16 @@ commit	13fc2eb6e5129bdf383930293d0ee8503452a124
 branch	master
 js-vm	757eb71c8a39eec4
 js-canvas	d855892ad688c040
-inputs	211
-files	981
-digest	1ab9b95153565d5db1d84b6b2abffc28
-out-exit-0	87
+inputs	212
+files	986
+digest	d1547ba8afbbfc252acdd2a9c0eaf1a0
+out-exit-0	88
 out-exit-1	109
-counts	152
+counts	153
 counts-none	44
 logs	9
 rails	6
-extras	9
+extras	10
 playground-kava	2
 playground-console	9
 playground-canvas	9
@@ -22,7 +22,7 @@ strips-watched	kava/roc
 places-dump	2fffcc41cf3e71c3
 places-printer	oracles/roc/PlacesDump.roc	3b6bae520c83090b22f43cf24b157ec9f6cc6dc8
 places-printer	oracles/roc/BytecodePlaces.roc	fb4bd3ed1e9030061606a03f193eeb0ad7bca5d0
-places	152
+places	153
 canvas-places	15
 playground	kava	playground_kava_programs/types_contracts_and_cost_claims.kava
 playground	kava	playground_kava_programs/shopping_cart_ownership.kava

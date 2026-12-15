@@ -276,6 +276,11 @@ let evaluated_2 = (Builtin_arguments.number_at arguments 1) in
 (evaluated_1, evaluated_2)) with
 | (Some (x), Some (y)) -> (({ machine = machine; value = Heap.Number ((Value_rules.power (x) (y))) } : Value_rules.got))
 | _ -> ((Value_rules.fault_got (machine) (("unsupported: Math.pow of anything but two numbers" ^ ((Value_rules.line_note (site)))))))))
+(* Math.imul: each number's 32-bit word (ToInt32), their product modulo
+   2^32, read as a signed word. *)
+| Heap.Imul -> ((match (Builtin_arguments.number_at arguments 0, Builtin_arguments.number_at arguments 1) with
+| (Some (x), Some (y)) -> (({ machine = machine; value = Heap.Number ((Int32.to_float ((Int32.mul (Js_word.word_of x) (Js_word.word_of y))))) } : Value_rules.got))
+| _ -> ((Value_rules.fault_got (machine) (("unsupported: Math.imul of anything but two numbers" ^ ((Value_rules.line_note (site)))))))))
 | Heap.Min -> ((min_max (machine) (arguments) (Min) (site)))
 | Heap.Max -> ((min_max (machine) (arguments) (Max) (site)))
 | Heap.Keys -> ((object_listing (machine) (arguments) ((Heap.Keys : Heap.view)) (site)))
@@ -345,7 +350,7 @@ s := (log : Value_rules.got).machine;
 let console = (Value_rules.alloc (!s) (Heap.Namespace ("console", Heap.Properties.of_list (Rlist.of_list [ ({ key = "log"; value = (log : Value_rules.got).value } : Heap.property) ])))) in
 s := (console : Value_rules.got).machine;
 let math_properties = ref ((Rlist.of_list [ ({ key = "PI"; value = Heap.Number (3.141592653589793) } : Heap.property); ({ key = "E"; value = Heap.Number (2.718281828459045) } : Heap.property) ])) in
-Rlist.iter ((Rlist.of_list [ Heap.Floor; Heap.Ceil; Heap.Round; Heap.Trunc; Heap.Abs; Heap.Sign; Heap.Sqrt; Heap.Pow; Heap.Min; Heap.Max; Heap.Sin; Heap.Cos; Heap.Tan; Heap.Atan; Heap.Fround ])) (fun native ->
+Rlist.iter ((Rlist.of_list [ Heap.Floor; Heap.Ceil; Heap.Round; Heap.Trunc; Heap.Abs; Heap.Sign; Heap.Sqrt; Heap.Pow; Heap.Min; Heap.Max; Heap.Sin; Heap.Cos; Heap.Tan; Heap.Atan; Heap.Fround; Heap.Imul ])) (fun native ->
 begin
 let made = (Value_rules.alloc (!s) (Heap.Builtin (native, Heap.Properties.created ()))) in
 s := (made : Value_rules.got).machine;

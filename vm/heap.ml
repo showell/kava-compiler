@@ -210,7 +210,7 @@ type sense = Mouse_x | Mouse_y | Key_is_down
 
 type timing = Set_timeout | Set_interval | Clear_timeout | Clear_interval
 
-type native = Log | Floor | Ceil | Round | Trunc | Abs | Sign | Sqrt | Pow | Min | Max | Sin | Cos | Tan | Atan | Fround | Keys | Values | Entries | String_of | From_char_code | Is_array | Array_from | Array_of | Is_integer | Paint of paint | Move of move | Sense of sense | Timing of timing | On_click | On_collect | Make_error of error_name | Make_map | Make_set
+type native = Log | Floor | Ceil | Round | Trunc | Abs | Sign | Sqrt | Pow | Min | Max | Sin | Cos | Tan | Atan | Fround | Imul | Keys | Values | Entries | String_of | From_char_code | Is_array | Array_from | Array_of | Is_integer | Paint of paint | Move of move | Sense of sense | Timing of timing | On_click | On_collect | Make_error of error_name | Make_map | Make_set
 
 type closure = { fun_ : Ast.function_definition; scope : int }
 
@@ -415,6 +415,7 @@ let native_name (native : native) : Rstr.t =
 | Tan -> ("tan")
 | Atan -> ("atan")
 | Fround -> ("fround")
+| Imul -> ("imul")
 | Keys -> ("keys")
 | Values -> ("values")
 | Entries -> ("entries")
