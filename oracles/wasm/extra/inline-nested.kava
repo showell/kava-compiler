@@ -1,0 +1,15 @@
+// An inlined callee's own copies inside its arguments: g(a, g(a, b)),
+// whose inner copy binds the same parameters before the outer copy binds
+// them, the same with the copy first, inc(inc(1)) for one parameter, and
+// constants in both copies.
+function g(a: i64, b: i64): i64 { return a * 10 + b; }
+function inc(a: i64): i64 { return a + 1; }
+function main(): void {
+  const a: i64 = 3;
+  const b: i64 = 4;
+  console.log(g(a, g(a, b)));
+  console.log(g(g(b, a), a));
+  console.log(inc(inc(1)));
+  console.log(g(1, g(2, 3)));
+}
+main();

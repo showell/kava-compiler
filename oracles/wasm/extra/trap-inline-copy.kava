@@ -1,0 +1,8 @@
+// A trap inside an inlined copy prints the copied function's line and
+// column: divTrunc by 2 passes; by 0 it traps.
+function half(a: i64, b: i64): i64 { return divTrunc(a, b); }
+function main(): void {
+  console.log(half(9, 2));
+  console.log(half(9, 0));
+}
+main();

@@ -141,6 +141,8 @@ oracles/wasm/extra/exports-arrays.kava	5 traps: 4 checked, 1 kept
 oracles/wasm/extra/exports-integers.kava	5 traps: 3 checked, 2 kept
 oracles/wasm/extra/exports-numbers.kava	1 traps: 0 checked, 1 kept
 oracles/wasm/extra/for-of-written.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/inline-nested.kava	3 traps: 3 checked, 0 kept
+oracles/wasm/extra/inline-returns.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/literal-answer-arithmetic.kava	5 traps: 5 checked, 0 kept
 oracles/wasm/extra/literal-fold.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/loops-labelled.kava	7 traps: 7 checked, 0 kept
@@ -185,6 +187,7 @@ oracles/wasm/extra/trap-i64-floor-zero.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-i64-product-edge.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-i64-product.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-i64-remainder.kava	1 traps: 1 checked, 0 kept
+oracles/wasm/extra/trap-inline-copy.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-item-read-length.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/extra/trap-item-read-negative.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/extra/trap-item-read-strings.kava	3 traps: 3 checked, 0 kept

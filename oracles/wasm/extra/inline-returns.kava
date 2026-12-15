@@ -1,0 +1,23 @@
+// Calls the inliner copies (wasm/lowering/inlining.ml) whose callees
+// return early: a result from several return sites, each one taken, and a
+// void callee whose early return skips its print.
+function grade(n: i64): i64 {
+  if (n < 0) return -1;
+  if (n === 0) return 0;
+  if (n < 10) return 1;
+  return 2;
+}
+function note(n: i64): void {
+  if (n < 0) return;
+  console.log(n);
+}
+function main(): void {
+  const a: i64 = -5;
+  const b: i64 = 0;
+  const c: i64 = 7;
+  const d: i64 = 12;
+  console.log(grade(a), grade(b), grade(c), grade(d));
+  note(a);
+  note(c);
+}
+main();
