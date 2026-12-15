@@ -114,7 +114,9 @@ let with_arguments ~name arguments text =
     if n < 2 || t.[0] <> '[' || t.[n - 1] <> ']' then failwith ("arguments `" ^ arguments ^ "` are no JSON array")
     else String.trim (String.sub t 1 (n - 2))
   in
-  let literal = Printf.sprintf "([\"node\", %S%s])" name (if inner = "" then "" else ", " ^ inner) in
+  if String.exists (fun c -> c = '"' || c = '\\' || Char.code c >= 128) name then
+    failwith ("the program's name `" ^ name ^ "` holds a quote, a backslash or a non-ASCII byte, which the array's text would have to escape");
+  let literal = "([\"node\", \"" ^ name ^ "\"" ^ (if inner = "" then "" else ", " ^ inner) ^ "])" in
   let key = "process.argv" in
   let is_name_char c : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '$' -> true | _ -> false in
   (* `process.argv` as a whole name: no name character after it, and no
