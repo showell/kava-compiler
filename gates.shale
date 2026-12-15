@@ -327,6 +327,25 @@ end
 
 -- Gate 3's end-to-end compare of the middle's written unit: the hand
 -- reader's strip texts and refusals against kava's (READER_STRIPS).
+-- Gate 3's strip compare (checks/compare_strips.ml): kava's strip mode
+-- (U9-1: the typed, search, take and expect edits on the reader's cuts),
+-- every program's text against its `.strip` oracle byte for byte. Held
+-- exactly.
+const STRIP = "strip: 820 of 820 strip texts match; 575 of 783 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 0 differ"
+function strips()
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_strips.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
+  local m = re_find(r.out, "strip: [^\n]*")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 strip failed: a program's strip text or refusal differs from its oracle (above)")
+  end
+  if m.text ~= STRIP then
+    fail(WHO .. ": 3 strip: the port now says\n  " .. m.text .. "\nwhere gates.shale's STRIP holds\n  " .. STRIP)
+  end
+  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  return nil
+end
+
 function reader_strips()
   local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_reader_strips.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "reader strips: [^\n]*")
@@ -503,6 +522,7 @@ function main()
   print(join(wasm_said, "\n") .. " (" .. wasm.ms .. " ms in all)")
   reader()
   reader_strips()
+  strips()
   found()
   proved_rules()
   places()
