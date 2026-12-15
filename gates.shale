@@ -91,19 +91,19 @@ const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the 
 const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identical; kept 1024 of 1024; areas 4 of 4; constants 1 of 1"
 -- W3 onward: whole kava programs lowered to wasm, run under node, each held
 -- byte for byte to its .wasm-run oracle; the rest refused "not compiled yet".
-const WASM_RUNS = "WASM RUNS: 210 of 215 run and match; 5 refused not compiled yet; 0 differ"
+const WASM_RUNS = "WASM RUNS: 211 of 215 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
 -- each Roc-counted program's count against the Roc module's; the races
 -- reported, not held. Held exactly, so a count moving either way shows.
-const WASM_COUNTED = "COUNTED: 59 of 77 at or below Roc; 0 excepted; 18 above (integer-parameters.kava, object-scalar.kava, integer-ops.kava, fib-remainder.kava, object-heap.kava, array-free.kava, string-walk.kava, object-fields.kava, object-literal.kava, object-functions.kava, string-slice.kava, string-concat.kava, string-slice-beside-pair.kava, string-grow.kava, integer-edges.kava, template-literals.kava, printing.kava, number-text.kava); 80 of 85 Roc-counted programs compiled, 3 races reported"
+const WASM_COUNTED = "COUNTED: 59 of 78 at or below Roc; 0 excepted; 19 above (integer-parameters.kava, object-scalar.kava, integer-ops.kava, fib-remainder.kava, object-heap.kava, array-free.kava, string-walk.kava, object-fields.kava, object-literal.kava, object-functions.kava, string-slice.kava, string-concat.kava, string-slice-beside-pair.kava, string-grow.kava, integer-edges.kava, array-join.kava, template-literals.kava, printing.kava, number-text.kava); 81 of 85 Roc-counted programs compiled, 3 races reported"
 const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 21 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 116, 102 of them printing; 1: 263, 228 of them printing; 10: 483, 259 of them printing; 1000: 21335, 321 of them printing), the same on a second run; uncounted, it printed its line alone"
 -- W8 L1: memory pages against the Roc's `pages` figures (held exactly,
 -- naming each above), and every program and page run again under the
 -- poisoned free, which fills a freed block and never reuses it.
-const WASM_PAGES = "PAGES: 71 of 80 at or below Roc; 9 above (campfire_digest.kava, queens_digest.kava, array-free.kava, object-heap.kava, owned-again.kava, owned-free.kava, pass-reset.kava, string-owned.kava, string-utf16.kava)"
-const WASM_POISONED = "POISONED: 210 of 210 run and match under the poisoned free"
+const WASM_PAGES = "PAGES: 72 of 81 at or below Roc; 9 above (campfire_digest.kava, queens_digest.kava, array-free.kava, object-heap.kava, owned-again.kava, owned-free.kava, pass-reset.kava, string-owned.kava, string-utf16.kava)"
+const WASM_POISONED = "POISONED: 211 of 211 run and match under the poisoned free"
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 118 of 118 page calls under the poisoned free equal to node over the strip"
 -- Every .kava under oracles/ through the wasm compiler: each program kava
 -- accepts compiles or is refused by name; none crashes (scripts/wasm_no_crashes.shale).
@@ -115,7 +115,7 @@ const WASM_FRAMES = "FRAMES: 118 of 118 page calls equal to node over the strip"
 const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refused not compiled yet, 6 refused by kava, 0 compiled"
 -- W4's trap census (oracles/wasm/census.txt): every trap of every compiled
 -- program checked or kept, none dropped, each program's count its .proved's.
-const WASM_TRAPS = "TRAPS: 1890 of 1890 recorded; 1750 checked, 140 kept; 0 moved, 0 elided"
+const WASM_TRAPS = "TRAPS: 1891 of 1891 recorded; 1751 checked, 140 kept; 0 moved, 0 elided"
 const WASM_RUNTIME_RUN = "validated 10 of 10 modules; ran 6622 of 6622 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
