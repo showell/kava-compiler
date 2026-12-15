@@ -40,6 +40,8 @@ deleted on 2026-12-14 and are in git history (docs/PLAN.md).
 - `docs/LANGUAGE.md`: the reference for Kava as a language: what a program
   may write, what the compiler proves, what each refusal asks for, and
   whether each rule is built here, held by the oracles, or decided.
+- `docs/ITEM_LOANS.md`: the approved design for lending an array's item to
+  a call, `f(lent xs[i])`, and the ownership fixes it rests on; not built.
 
 ## Building
 
