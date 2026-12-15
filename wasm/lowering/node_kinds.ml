@@ -4,7 +4,8 @@
    shape at its site. An arithmetic operator's result is its operands'
    kind and a comparison's a boolean, which is also what typing proves:
    in a judged program the site's shape must agree, and a site typing has
-   no shape for is kava's bug (the coverage gate), never a refusal. An
+   no shape for is kava's bug (the coverage gate), never a refusal, but for
+   the integer operators typing leaves as JavaScript's own (site_kind). An
    unjudged program has no tables, so its operations take the rule alone.
    A number literal, and an operation of literals alone (`2 * 3`, `-1`),
    has no kind of its own: typing keeps it as a literal (Known.Literal,
@@ -35,12 +36,19 @@ let is_bitwise operator : bool =
 (* The kind at [site]. In a judged program, typing's shape there, which
    must agree with the rule's [expected] when the rule knows one (a node
    of bare literals it doesn't); else kava's bug. In an unjudged program,
-   the rule's, a number where it knows none. *)
+   the rule's, a number where it knows none. One site of a judged program
+   is untyped by typing's own rule: an operator over integers no type
+   declares (a builtin's answer, `s.indexOf(t) + 1`, in untyped code),
+   which typing leaves as JavaScript's own arithmetic and keeps no shape
+   for (Typing_walk.settled: Builtin_arithmetic, Own_bitwise). It takes the
+   rule's kind, as in an unjudged program; any other site with no shape
+   is still kava's bug. *)
 let site_kind (facts : Program_facts.t) operation position ~what ~expected =
   if not facts.is_judged then (match expected with Some k -> Some k | None -> Some Value_kind.F64)
   else
     let site : Typing_facts.site = { operation; position } in
     match Typing_facts.Site_map.find_opt site facts.typing.operation_shapes with
+    | None when (operation = Typing_facts.Binary_operation || operation = Unary_operation) && expected = Some Value_kind.I64 -> expected
     | None -> kava_bug what position
     | Some shape -> (
         let proved = Value_kind.of_shape shape in
