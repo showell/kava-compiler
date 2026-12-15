@@ -103,7 +103,7 @@ let kept_in_local (state : State.t) ~variable ~local ~(known : known) ~at =
 (* A typed array, record, instance, Map or Set reaching an untyped place. *)
 let kept_typed (state : State.t) ~(known : known) ~text ~place ~at =
   match known with
-  | Declared shape when Typing_shapes.is_changeable shape -> State.refused state at (Typing_texts.kept_typed_refusal ~text:(text ()) shape place)
+  | Declared shape when Typing_shapes.is_changeable shape -> State.refused state (at ()) (Typing_texts.kept_typed_refusal ~text:(text ()) shape place)
   | _ -> ()
 
 let joined_kept (state : State.t) ~side ~(known : known) ~other ~(other_known : known) ~(joined : known) ~operator ~start_place =
@@ -119,4 +119,4 @@ let joined_kept (state : State.t) ~side ~(known : known) ~other ~(other_known : 
       | (Ast.Array_lit _ | Ast.Object_lit _), _ | _, Literal -> Type_the_place
       | _ -> Type_the_source
     in
-    kept_typed state ~known ~text:(fun () -> Expression_text.spelling side) ~place:(Joined { other; operator; fix }) ~at:(start_place side)
+    kept_typed state ~known ~text:(fun () -> Expression_text.spelling side) ~place:(Joined { other; operator; fix }) ~at:(fun () -> start_place side)

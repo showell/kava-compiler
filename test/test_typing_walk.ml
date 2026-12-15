@@ -108,6 +108,28 @@ let () =
   let near count = "const x: i32 = " ^ String.concat " + " (List.init count (fun _ -> "1")) ^ ";\n" in
   check "near miss: a sum's words grow with its terms" (words (near 2000) > words (near 500))
 
+(* ---- Growth in time alone: the steps taken to find places. ---- *)
+let place_steps text =
+  let before = Typing_walk.place_steps_taken () in
+  (match typed text with Ok _ -> () | Error refusal -> failwith ("a growth program refused: " ^ refusal.why));
+  Typing_walk.place_steps_taken () - before
+
+let () =
+  let joined count =
+    (* `s` and `b` untyped, so each `||` joins two plain booleans and holds
+       both sides (Typing_locals.joined_kept), whose place is the side's,
+       the whole chain below on the left. *)
+    "const k: i32 = 1;\nconst s = \"a\";\nconst b = " ^ String.concat " || " (List.init count (fun _ -> "s.length < 2")) ^ ";\nconsole.log(b, k);\n"
+  in
+  let small = place_steps (joined 500) and large = place_steps (joined 2000) in
+  Printf.printf "an `||` chain: place steps at 2000 terms / at 500: %d / %d\n" large small;
+  check "an `||` chain finds no place per level (place steps at 2000 terms at most 8 times those at 500)" (large <= 8 * max 1 small);
+  (* Near miss: each argument held to a parameter finds its own place, a
+     step or two each, so the count grows with the program, linearly. *)
+  let held count = "function f(n: i32): i32 {\n  return n;\n}\nconst n: i32 = 1;\nconsole.log(" ^ String.concat ", " (List.init count (fun _ -> "f(n)")) ^ ");\n" in
+  let small = place_steps (held 500) and large = place_steps (held 2000) in
+  check (Printf.sprintf "near miss: arguments held find their places, linearly (%d at 500, %d at 2000)" small large) (small > 0 && large > small && large <= 8 * small)
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -41,7 +41,7 @@ val kept_typed :
   Typing_state.t ->
   known:Known.known ->
   text:(unit -> string) ->
-  place:Known.untyped_place -> at:Lexer.source_position -> unit
+  place:Known.untyped_place -> at:(unit -> Lexer.source_position) -> unit
 val joined_kept :
   Typing_state.t ->
   side:Ast.expression ->

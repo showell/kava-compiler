@@ -13,11 +13,18 @@ module State = Typing_state
 
 let spelling = Expression_text.spelling
 
-(* Where an expression starts, if the tree places it. *)
+(* The nodes [first_place] has stepped down, for the growth tests: a walk
+   that finds a place at every level of a spine is quadratic in time and
+   allocates nothing, so only a count shows it. *)
+let place_steps = ref 0
+
+let place_steps_taken () = !place_steps
+
 (* Where an expression starts, if the tree places it: down its left spine
    by a loop, each node's own place the fallback for what is under it. *)
 let first_place (code : Ast.expression) : Lexer.source_position option =
   let rec down (code : Ast.expression) fallback =
+    incr place_steps;
     match code with
     | Name (_, _, at) | New (_, _, at) -> Some at
     | Unary { position; _ } | Assign { position; _ } | Update { position; _ } -> Some position
@@ -236,7 +243,7 @@ and untyped_read (state : State.t) ~(values : Ast.element list) ~place =
     (fun (element : Ast.element) ->
       let value = match element with Single single -> single | Spread (spread, _) -> spread in
       let known = free state value in
-      Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place ~at:(start_place value here);
+      Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place ~at:(fun () -> start_place value here);
       known)
     values
 
@@ -576,7 +583,7 @@ and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
       (fun (part : Ast.object_part) ->
         let value = match part with Field property -> property.value | Object_spread (spread, _) -> spread in
         let known = free state value in
-        Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:Enclosing_object ~at:(start_place value here))
+        Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:Enclosing_object ~at:(fun () -> start_place value here))
       parts;
     unknown Unnamed Untyped_object_literal
 
@@ -1022,7 +1029,7 @@ and member_written (state : State.t) ~receiver ~key ~change ~at ~span =
     | Declared (Array_of item), _ -> refuse (Typing_texts.array_property_refusal ~key (Array_of item))
     | _, `Assigned (_, value) ->
       let known = free state value in
-      Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Property_target (To_member (receiver, key))) ~at;
+      Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Property_target (To_member (receiver, key))) ~at:(fun () -> at);
       unknown (Named written) Property_written
     | _, `Step _ -> unknown (Named written) Property_written)
 
@@ -1075,7 +1082,7 @@ and item_written (state : State.t) ~receiver ~key ~change ~at ~span =
     unknown (Named written) Refused
   | _, `Assigned (_, value) ->
     let known = free state value in
-    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Item_target (To_index (receiver, key))) ~at;
+    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Item_target (To_index (receiver, key))) ~at:(fun () -> at);
     unknown (Named written) Item_written
   | _ -> unknown (Named written) Item_written
 
@@ -1474,7 +1481,7 @@ and callbacks_held (state : State.t) ~method_name ~(arguments : Ast.element list
    | _ -> ());
   match (method_name, arguments, given) with
   | "reduce", _ :: Single initial :: _, _ :: known :: _ ->
-    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling initial) ~place:Accumulated ~at:(start_place initial at)
+    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling initial) ~place:Accumulated ~at:(fun () -> start_place initial at)
   | _ -> ()
 
 (* A call of a function the program declares. *)
@@ -1562,7 +1569,7 @@ let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.de
     | Some value ->
       let at = start_place value state.here in
       let known = free state value in
-      Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Free_name local) ~at
+      Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Free_name local) ~at:(fun () -> at)
     | None -> ())
   | pattern -> (
     match declarator.init with
@@ -1585,7 +1592,7 @@ let check_return (state : State.t) value =
   | { function_name; _ } :: _ ->
     let at = start_place value state.here in
     let known = free state value in
-    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Function_result function_name) ~at
+    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Function_result function_name) ~at:(fun () -> at)
   | [] -> ignore (free state value)
 
 let iterated_item (state : State.t) (iterable : Ast.expression) : known =
@@ -1689,7 +1696,7 @@ and statement (state : State.t) (code : Ast.statement) =
   | Throw (value, thrown_at) ->
     let at = start_place value thrown_at in
     let known = free state value in
-    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:Thrown ~at
+    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:Thrown ~at:(fun () -> at)
   | Try { handler; _ } when State.is_typed_code state ->
     let at = match handler with Some clause -> clause.position | None -> state.here in
     State.refused state at Typing_texts.try_refusal
