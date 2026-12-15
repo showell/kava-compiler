@@ -39,8 +39,6 @@ type deferred = {
   here : position;
   in_class : string option;
 }
-(* A ternary's test by its identity (physical equality). *)
-module Tests : Hashtbl.S with type key = Ast.expression
 module Bindings : Map.S with type key = Binding.t
 type t = {
   classes : Class_table.t;
@@ -68,8 +66,7 @@ type t = {
   mutable deferred : deferred list;
   mutable bodies_met : int;
   mutable literal_target : Binding.t option;
-  free_ends : (int, position) Hashtbl.t;
-  test_ends : position Tests.t;
+  literal_ends : (int, (Ast.expression * position) list) Hashtbl.t;
 }
 val start :
   classes:Class_table.t ->
@@ -108,3 +105,9 @@ val write_rule :
    | `Unwritable ]
 val function_met : t -> Ast.function_definition -> unit
 val move_here : t -> position -> unit
+
+(* Settle's one table: where a literal part's free walk left [here] (an
+   operator's walk, a ternary's test's), by the node itself, compared
+   physically; [bucket] is an offset the node starts at or owns. *)
+val literal_end_kept : t -> bucket:int -> Ast.expression -> position -> unit
+val literal_end : t -> bucket:int -> Ast.expression -> position option

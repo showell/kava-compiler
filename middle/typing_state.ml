@@ -16,16 +16,6 @@ type literal_given = { local_name : string; text : string; at : position; first 
 
 type deferred = { number : int; definition : Ast.function_definition; frames : frame list; here : position; in_class : string option }
 
-(* A ternary's test by its identity, the node itself (it has no place of
-   its own): its hash reads the node's structure, positions included, so
-   two tests hash apart unless they are one. *)
-module Tests = Hashtbl.Make (struct
-  type t = Ast.expression
-
-  let equal = ( == )
-  let hash = Hashtbl.hash
-end)
-
 module Bindings = Map.Make (struct
   type t = Binding.t
 
@@ -58,8 +48,7 @@ type t = {
   mutable deferred : deferred list;  (* newest first *)
   mutable bodies_met : int;
   mutable literal_target : Binding.t option;
-  free_ends : (int, position) Hashtbl.t;  (* settle's: where a literal operator's free walk left [here], by its offset *)
-  test_ends : position Tests.t;  (* settle's: where a literal ternary's test left [here], by the test *)
+  literal_ends : (int, (Ast.expression * position) list) Hashtbl.t;
 }
 
 let start ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals =
@@ -68,7 +57,7 @@ let start ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~wri
     literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
     pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
-    free_ends = Hashtbl.create 16; test_ends = Tests.create 8 }
+    literal_ends = Hashtbl.create 16 }
 
 let variable_binding state variable = match Hashtbl.find_opt state.bindings variable with Some binding -> binding | None -> Local Unassigned
 
@@ -134,3 +123,14 @@ let function_met state (definition : Ast.function_definition) =
 let move_here state position =
   state.here <- position;
   state.here_moves <- state.here_moves + 1
+
+(* Settle's one table: where a literal part's free walk left [here] (an
+   operator's walk, a ternary's test's), by the node itself, compared
+   physically, so two nodes are never one entry. The bucket is an offset
+   the caller gives (an operator's own, a ternary's test's start), so a
+   bucket holds only nodes that start at one byte: a spine's nested ones. *)
+let literal_end_kept state ~bucket node position =
+  let entries = match Hashtbl.find_opt state.literal_ends bucket with Some entries -> entries | None -> [] in
+  Hashtbl.replace state.literal_ends bucket ((node, position) :: entries)
+
+let literal_end state ~bucket node = match Hashtbl.find_opt state.literal_ends bucket with Some entries -> List.assq_opt node entries | None -> None

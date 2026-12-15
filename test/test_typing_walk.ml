@@ -65,6 +65,16 @@ let () =
   same_text "a right literal inside a call is refused at its operator" (outcome (right "3000000000")) ("kava: type: " ^ i32_past ^ " (line 5, column 20)");
   same_text "near miss: in range, read" (outcome (right "2000000000")) "ok"
 
+(* ---- settle's `here` in a ternary: its test's walk replayed, or none. ---- *)
+let () =
+  let program sum = functions [ "f" ] ^ "const n: i32 = 1;\nconst c: boolean = true;\nconst x: i32 = " ^ sum ^ ";\nconsole.log(x);\n" in
+  same_text "a ternary whose test moves nothing: its literal is refused where its other arm's walk left `here`"
+    (outcome (program "f(n) + (c ? 3000000000 : -1)")) ("kava: type: " ^ i32_past ^ " (line 6, column 41)");
+  same_text "near miss: an arm that moves nothing leaves `here` at the left operand's call"
+    (outcome (program "f(n) + (c ? 3000000000 : 1)")) ("kava: type: " ^ i32_past ^ " (line 6, column 17)");
+  same_text "near miss: a test that moves `here` is replayed: the literal is refused at its `>`"
+    (outcome (program "f(n) + (n > 0 ? 3000000000 : -1)")) ("kava: type: " ^ i32_past ^ " (line 6, column 26)")
+
 (* ---- member_written: a plain `=` keeps its object's walk. ---- *)
 let () =
   let program write = "const rs: { f: i32 }[] = [{ f: 1 }];\nlet i: i32 = 3;\n" ^ write ^ ";\nconsole.log(rs.length);\n" in

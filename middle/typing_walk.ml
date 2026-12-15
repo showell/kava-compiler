@@ -188,17 +188,25 @@ let numeric_want (want : want) = match want with Want shape when Typing_shapes.i
 
 (* ---- settle: a literal operand typed once its sibling decides ---- *)
 
+(* A literal part's bucket in settle's table: an operator's own offset, a
+   ternary's test's start (-1 for a test the tree doesn't place). *)
+let literal_bucket (code : Ast.expression) =
+  match code with
+  | Binary { position; _ } | Unary { position; _ } -> position.offset
+  | Conditional (test, _, _) -> ( match first_place test with Some place -> place.offset | None -> -1)
+  | _ -> invalid_arg "Typing_walk.literal_bucket: no literal part of settle's table"
+
 (* Where an operand's free walk left [here]: an operator's, as recorded
    when it was walked; a ternary's or a logical's, from its parts; None
    when the walk entered no node that sets it. *)
 let rec free_end (state : State.t) (code : Ast.expression) =
   match code with
-  | Binary { position; _ } | Unary { position; _ } -> Hashtbl.find_opt state.free_ends position.offset
+  | Binary _ | Unary _ -> State.literal_end state ~bucket:(literal_bucket code) code
   | Logical (_, left, right) -> ( match free_end state right with Some _ as found -> found | None -> free_end state left)
-  | Conditional (test, yes, no) -> (
+  | Conditional (_, yes, no) -> (
     match free_end state no with
     | Some _ as found -> found
-    | None -> ( match free_end state yes with Some _ as found -> found | None -> State.Tests.find_opt state.test_ends test))
+    | None -> ( match free_end state yes with Some _ as found -> found | None -> State.literal_end state ~bucket:(literal_bucket code) code))
   | _ -> None
 
 let here_replayed (state : State.t) = function Some place -> State.move_here state place | None -> ()
@@ -271,18 +279,19 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
   | Object_lit parts -> object_type state ~parts ~want
   | Unary { operator; operand; position; span } ->
     let known = unary state ~operator ~operand ~at:position ~span ~want in
-    if known = Literal then Hashtbl.replace state.free_ends position.offset state.here;
+    if known = Literal then State.literal_end_kept state ~bucket:position.offset code state.here;
     site_kept state Unary_operation position known;
     known
   | Binary _ | Member _ | Index _ | Logical _ -> spine state code want
   | Call { callee = Member { receiver; key; _ }; _ } when is_method_callee receiver key -> spine state code want
   | Conditional (test, yes, no) ->
-    ignore (free state test);
-    let test_end = state.here in
+    (* Where the test's walk left [here], if it moved it: settle replays
+       it, and replays nothing for a test that moves nothing. *)
+    let _, test_end = walked_end state (fun () -> free state test) in
     let yes_known = expression state yes want in
     let otherwise_known = expression state no want in
     let known = either state ~left:yes ~left_known:yes_known ~right:no ~right_known:otherwise_known ~want ~operator:Conditional_join in
-    if known = Literal then State.Tests.replace state.test_ends test test_end;
+    (match (known, test_end) with Literal, Some test_end -> State.literal_end_kept state ~bucket:(literal_bucket code) code test_end | _ -> ());
     known
   | Assign { target; operator; value; position; span; _ } -> assignment_type state ~target ~operator ~value ~at:position ~span
   | Update { target; step; fixity; position; span; _ } -> update state ~target ~step ~fixity ~at:position ~span
@@ -366,7 +375,7 @@ and spine (state : State.t) (code : Ast.expression) (want : want) : known =
         let known =
           binary state ~operator ~left:(Code_walked { code = left; known = left_known; walk_end }) ~right:(Code right) ~at:position ~span ~want ~trap:`Operator
         in
-        if known = Literal then Hashtbl.replace state.free_ends position.offset state.here;
+        if known = Literal then State.literal_end_kept state ~bucket:position.offset node state.here;
         known
       | Member { receiver; key; position; _ } ->
         let known = member_known state ~code:node ~receiver ~key ~here left_known in
@@ -667,8 +676,8 @@ and settle (state : State.t) (code : Ast.expression) shape : known =
     ignore (settle state left shape);
     ignore (settle state right shape);
     Declared shape
-  | Conditional (test, yes, no) ->
-    here_replayed state (State.Tests.find_opt state.test_ends test);
+  | Conditional (_, yes, no) ->
+    here_replayed state (State.literal_end state ~bucket:(literal_bucket code) code);
     ignore (settle state yes shape);
     ignore (settle state no shape);
     Declared shape
