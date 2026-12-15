@@ -30,9 +30,6 @@ let numbered_arguments (name : Rstr.t) : int Rlist.t =
 | ("indexOf" | "includes") -> ((Rlist.of_list [ 1 ]))
 | _ -> (Rlist.empty))
 
-let is_space_byte (byte : int) : bool =
-  byte = 32 (* ' ' *) || byte = 9 (* '\t' *) || byte = 10 (* '\n' *) || byte = 13 (* '\r' *) || byte = 11 || byte = 12
-
 (* The text with its white space taken off the ends asked for: ASCII text's
    in place; other text's by JavaScript's set (vm/string_to_number.mli). *)
 let trimmed_at (text : Text_value.t) (ends : trimmed_at_argument) : Text_value.t =
@@ -40,9 +37,9 @@ let trimmed_at (text : Text_value.t) (ends : trimmed_at_argument) : Text_value.t
     Text_value.of_string (String_to_number.trimmed_ends (Text_value.to_string text) ~trim_start:(ends <> End) ~trim_end:(ends <> Start))
   else
   let length = Text_value.length_in_bytes text in
-  let rec first_kept i = if ends <> End && i < length && is_space_byte (Text_value.byte_at text i) then first_kept (i + 1) else i in
+  let rec first_kept i = if ends <> End && i < length && String_to_number.is_ascii_space (Text_value.byte_at text i) then first_kept (i + 1) else i in
   let start = first_kept 0 in
-  let rec end_kept i = if ends <> Start && i > start && is_space_byte (Text_value.byte_at text (i - 1)) then end_kept (i - 1) else i in
+  let rec end_kept i = if ends <> Start && i > start && String_to_number.is_ascii_space (Text_value.byte_at text (i - 1)) then end_kept (i - 1) else i in
   let stop = end_kept length in
   Text_value.sub text ~start_byte:start ~length_in_bytes:(stop - start)
 

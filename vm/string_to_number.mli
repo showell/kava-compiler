@@ -16,6 +16,11 @@
 
 val of_text : string -> float
 
+(* Whether a byte is one of the set's ASCII members (tab, line feed,
+   vertical tab, form feed, carriage return, space): all of it that ASCII
+   text can hold. *)
+val is_ascii_space : int -> bool
+
 (* The text without the white space above at the ends asked for: the one
    home of JavaScript's set, which `trim`, `trimStart` and `trimEnd` take
    off too. *)

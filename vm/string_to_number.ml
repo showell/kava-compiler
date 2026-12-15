@@ -5,11 +5,13 @@
 
 (* The width in bytes of the white space or line terminator that starts at
    byte [i], or 0 when none does. *)
+let is_ascii_space (byte : int) : bool = byte = 0x20 || (byte >= 0x09 && byte <= 0x0D)
+
 let space_width (s : string) (i : int) : int =
   let n = String.length s in
   let byte k = if i + k < n then Char.code s.[i + k] else -1 in
   match byte 0 with
-  | 0x09 | 0x0A | 0x0B | 0x0C | 0x0D | 0x20 -> 1
+  | b when is_ascii_space b -> 1
   | 0xC2 when byte 1 = 0xA0 -> 2
   | 0xE1 when byte 1 = 0x9A && byte 2 = 0x80 -> 3
   | 0xE2 when byte 1 = 0x80 && ((byte 2 >= 0x80 && byte 2 <= 0x8A) || byte 2 = 0xA8 || byte 2 = 0xA9 || byte 2 = 0xAF) -> 3
