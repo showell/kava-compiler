@@ -535,6 +535,36 @@ writing take-calls for takes (failed, the take programs named); every
 program whose oracle refuses at `defaults` refused by the port at `tree`
 (failed, 39 named with both steps).
 
+Then **the programs compare** (`scripts/programs_compare.shale`, which
+runs `checks/compare_programs.exe` and then node): the old repository's
+real programs, whole, end to end, so nothing that works today regresses
+quietly. `oracles/programs-extra/PROGRAMS` lists them in a fixed order
+(its header says the fields): the benchmark races' contestants, the
+playground, the x86 kernels, `kava/lib/scene.kava`, the campfire's raster,
+and the 13 `.program` compositions (the squares race and examples, the
+campfire's, the corner's, the font's and the queens' digests, pages and
+reports), put together from their pieces, which
+`oracles/programs-extra/inputs/` holds under the old repository's paths, as
+its program_pieces did. For each: the middle accepts it, or refuses it at
+the listed step with the middle oracles' own refusal line; an accepted
+program's strip text (`Middle.Kava_output.strip`) runs on the VM, as js-vm
+or, for a canvas program, as js-canvas at `oracles/vm/goldens.txt`'s
+frames, keys and clicks, and what it printed, then `[exit <code>]`, must be
+the expected file: for a console program
+`oracles/programs-extra/expected/<path>.out`, for a canvas one its js-canvas
+log in `oracles/vm`. Then node runs each console program's strip text and
+must print that same expected file, so node and the VM agree and the
+expected outputs can't drift from node's. A race's size comes as its
+arguments (the list's last field, smaller than the race's own so the
+compare stays fast): node gets them as its own; the VM has no `process`,
+so the check puts the array in place of `process.argv` in the VM's text,
+in one place (`with_arguments`). The script prints one line,
+`programs: N of M match (A console, B canvas); R refused as expected (by
+step); F fail`, then each failing program and why; it fails nothing
+itself, and gates.shale holds the line exactly. A new program is a line in
+PROGRAMS; with no expected file it fails, and node's output is left in the
+scratch folder it names, to be read by hand and copied in.
+
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An
 intermediate oracle is scaffolding: it lets a layer be held while the

@@ -1,0 +1,8 @@
+ann 3
+bob 5
+cy 4
+3 0 { bob: 5, cy: 4 }
+[ 'bob', 5 ]
+caught TypeError: Cannot read properties of null (reading 'name')
+Set(4) { 'm', 'i', 's', 'p' } no dee
+[exit 0]

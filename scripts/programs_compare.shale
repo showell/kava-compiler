@@ -1,0 +1,124 @@
+-- programs_compare.shale: the real programs, whole, end to end
+-- (docs/GATES.md, "The programs compare"). From the repository's root:
+--
+--   shale scripts/programs_compare.shale
+--
+-- It builds checks/compare_programs.exe and runs it on
+-- oracles/programs-extra/PROGRAMS (its header says the fields): each
+-- program through the middle, accepted or refused exactly as listed, and
+-- an accepted one's strip text on the VM, its output held to the expected
+-- file. Then node runs each console program's strip text, with the
+-- program's arguments as its own, and its output, then `[exit <code>]`, is
+-- held to the same expected file: so node and the VM agree on every
+-- console program, and the expected outputs can't drift from node's.
+--
+-- It prints one line,
+--   programs: N of M match (A console, B canvas); R refused as expected (by step); F fail
+-- then each failing program and why, then the time. It fails nothing
+-- itself (gates.shale holds its line exactly); it stops only when the
+-- check can't run. A program with no expected file fails, and node's
+-- output is left in the scratch folder it names, to be read by hand and
+-- copied into oracles/programs-extra/expected/.
+
+const WHO = "scripts/programs_compare.shale"
+const NODE_WANT = "programs-compare: node runs each program's strip text, the reference the expected outputs are held to"
+const PROGRAMS = "oracles/programs-extra/PROGRAMS"
+const INPUTS = "oracles/programs-extra/inputs"
+const GOLDENS = "oracles/vm/goldens.txt"
+-- The most bytes node may print for one program; past it the run stops.
+const NODE_BYTES = 10000000
+
+-- Why node's run of [js] with [arguments] (a JSON array's text, or "")
+-- isn't [expected], or nil when it is; node's output is left in [kept]
+-- (a scratch path) when there is no expected file.
+function node_difference(js, kept, expected, arguments)
+  local argv = {"node", js}
+  if arguments ~= "" then
+    for a in json_read(arguments) do push(argv, a) end
+  end
+  local r = run(argv, {timeout_ms = 60000, whole = NODE_BYTES, want = NODE_WANT})
+  local ending = r.ended
+  if r.ended == "exit" then ending = tostring(r.code) end
+  local printed = r.out .. "[exit " .. ending .. "]\n"
+  if not exists(expected) then
+    replace(kept, printed)
+    return "node: no expected file; node's output is " .. real(kept)
+  end
+  local want = read(expected)
+  if printed == want then return nil end
+  local a = lines(want)
+  local b = lines(printed)
+  local n = #a
+  if #b > n then n = #b end
+  for i = 1, n do
+    if get(a, i, "(none)") ~= get(b, i, "(none)") then
+      return "node: line " .. i .. ": expected `" .. get(a, i, "(none)") .. "`, got `" .. get(b, i, "(none)") .. "`"
+    end
+  end
+  return "node: the bytes differ, no line does"
+end
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./checks/compare_programs.exe"}, {timeout_ms = 300000, tail = 30}))
+  local scratch = fresh_dir("scratch:", "programs-compare")
+  local folder = real(scratch)
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_programs.exe", "--", PROGRAMS, INPUTS, GOLDENS, folder}, {timeout_ms = 120000, tail = 1000})
+  if r.ended ~= "exit" or r.code ~= 0 then
+    print(r.out)
+    fail(WHO .. ": checks/compare_programs.exe stopped (above)")
+  end
+  -- Node on each console program the middle accepts.
+  local node_said = {}
+  for l in lines(r.out) do
+    local f = split(l, "\t")
+    if f[1] == "node" then
+      local why = node_difference(f[3], scratch .. "/" .. basename(f[3]) .. ".node.out", f[4], get(f, 5, ""))
+      if why ~= nil then node_said[f[2]] = why end
+    end
+  end
+  -- The outcomes, counted.
+  local accepted = 0
+  local console = 0
+  local canvas = 0
+  local refused = 0
+  local by_step = {}
+  local steps = {}
+  local fails = {}
+  local programs = 0
+  local slowest = {source = "", ms = -1}
+  for l in lines(r.out) do
+    local f = split(l, "\t")
+    if f[1] == "program" then
+      programs = programs + 1
+      local source = f[2]
+      local kind = f[3]
+      local said = f[5]
+      local ms = parse_int(f[6])
+      if ms > slowest.ms then slowest = {source = source, ms = ms} end
+      if f[4] == "accepted" then accepted = accepted + 1 end
+      if said == "match" and has_key(node_said, source) then said = "fail " .. node_said[source] end
+      if said == "match" then
+        if kind == "canvas" then canvas = canvas + 1 else console = console + 1 end
+      elseif starts_with(said, "refused ") then
+        local step = sub(said, 9)
+        refused = refused + 1
+        if not has_key(by_step, step) then
+          by_step[step] = 0
+          push(steps, step)
+        end
+        by_step[step] = by_step[step] + 1
+      else
+        push(fails, source .. ": " .. sub(said, 6))
+      end
+    end
+  end
+  if programs == 0 then fail(WHO .. ": the check compared no program") end
+  local causes = {}
+  for s in steps do push(causes, by_step[s] .. " " .. s) end
+  print("programs: " .. (console + canvas) .. " of " .. accepted .. " match (" .. console .. " console, " .. canvas .. " canvas); " .. refused .. " refused as expected (" .. join(causes, ", ") .. "); " .. #fails .. " fail")
+  for f in fails do print("  fail " .. f) end
+  print("--   " .. programs .. " programs; the slowest in the check " .. slowest.source .. " (" .. slowest.ms .. " ms CPU); the check " .. r.ms .. " ms")
+  return nil
+end
+
+main()

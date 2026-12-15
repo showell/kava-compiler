@@ -1,0 +1,211 @@
+(* Hand-written, not generated. The programs compare (docs/GATES.md): the
+   real programs, whole, end to end. For each program
+   oracles/programs-extra/PROGRAMS lists (its header says the fields), in
+   its order:
+
+   - the middle (Middle.Kava_program.typed) accepts it, or refuses it at
+     the step the list names with the refusal line its expected file holds;
+   - an accepted program's strip text (Middle.Kava_output.strip) runs on the
+     VM, as js-vm (console) or as js-canvas at oracles/vm/goldens.txt's
+     frames, keys and clicks (canvas), and what it printed, then
+     `[exit <code>]`, must be the expected file byte for byte: node's output
+     for a console program, the js-canvas log in oracles/vm for a canvas one.
+
+     compare_programs.exe <PROGRAMS> <composition inputs> <goldens.txt> <out folder>
+
+   A `.program` source is put together from its pieces, paths under
+   <composition inputs>. Node is scripts/programs_compare.shale's to run:
+   for each console program the middle accepts, this writes the strip text
+   to <out folder>/<n>.js and prints a `node` line naming it, its expected
+   file and its arguments.
+
+   It prints, tab separated, one `program` line a program, with its kind,
+   its listed verdict, its outcome (`match`, `refused <step>` or
+   `fail <why>`) and the CPU milliseconds it took, and the `node` lines. It exits 0 whatever the outcomes, which the
+   script counts; 2 when the list or its arguments can't be read. *)
+
+let read path = In_channel.with_open_bin path In_channel.input_all
+let write path text = Out_channel.with_open_bin path (fun oc -> Out_channel.output_string oc text)
+
+(* [text] on one line, for an outcome. *)
+let one_line text = String.concat " " (String.split_on_char '\n' (String.trim text))
+
+(* Every place [part] starts in [text], first to last. *)
+let places_found text part =
+  let n = String.length part in
+  let rec walk i found =
+    if i + n > String.length text then List.rev found
+    else if String.sub text i n = part then walk (i + 1) (i :: found)
+    else walk (i + 1) found
+  in
+  walk 0 []
+
+(* One line of the list. *)
+type listed = {
+  source : string;
+  kind : [ `Console | `Canvas ];
+  refused_at : string option; (* the step that refuses it, or none when accepted *)
+  expected : string;
+  arguments : string option; (* the JSON array's text *)
+}
+
+let listed_programs text =
+  let parsed line =
+    let fields = List.filter (( <> ) "") (String.split_on_char ' ' line) in
+    match fields with
+    | source :: kind :: verdict :: expected :: rest ->
+      let kind = match kind with "console" -> `Console | "canvas" -> `Canvas | other -> failwith ("PROGRAMS: no kind `" ^ other ^ "`: " ^ line) in
+      let refused_at =
+        if verdict = "accepted" then None
+        else if String.starts_with ~prefix:"refused:" verdict then Some (String.sub verdict 8 (String.length verdict - 8))
+        else failwith ("PROGRAMS: no verdict `" ^ verdict ^ "`: " ^ line)
+      in
+      let arguments = match rest with [] -> None | _ -> Some (String.concat " " rest) in
+      { source; kind; refused_at; expected; arguments }
+    | _ -> failwith ("PROGRAMS: `" ^ line ^ "` is not `<source> <kind> <verdict> <expected> [<arguments>]`")
+  in
+  String.split_on_char '\n' text
+  |> List.filter (fun l -> String.trim l <> "" && not (String.starts_with ~prefix:"#" (String.trim l)))
+  |> Long_lists.map parsed
+
+(* A `.program` composition's text, put together as the old repository's
+   program_pieces does (its .shale/prelude.shale, the format's one home): a
+   path a line, `#` lines and blank ones skipped, each piece ending at a
+   line's end; a path followed by ` until <literal>` is that file's text up
+   to the one line that starts with the literal. *)
+let composed_text ~inputs manifest =
+  let piece line =
+    let path, literal =
+      match places_found line " until " with
+      | at :: _ -> (String.sub line 0 at, Some (String.sub line (at + 7) (String.length line - at - 7)))
+      | [] -> (line, None)
+    in
+    let text = read (Filename.concat inputs path) in
+    let text =
+      match literal with
+      | None -> text
+      | Some literal -> (
+        match places_found text ("\n" ^ literal) with
+        | [ at ] -> String.sub text 0 (at + 1)
+        | found -> failwith (Printf.sprintf "%s: %s has %d lines starting `%s`, not one" manifest path (List.length found) literal))
+    in
+    if text <> "" && not (String.ends_with ~suffix:"\n" text) then text ^ "\n" else text
+  in
+  let lines = List.filter (fun l -> l <> "" && not (String.starts_with ~prefix:"#" l)) (Long_lists.map String.trim (String.split_on_char '\n' (read manifest))) in
+  if lines = [] then failwith (manifest ^ " names no file");
+  String.concat "" (Long_lists.map piece lines)
+
+(* [text] with every `process.argv` replaced by an array literal: the
+   program's name, then [arguments] (a JSON array's text, which is a
+   JavaScript array literal's too). The VM has no process arguments (vm/
+   defines no `process`), so this is how it runs a program that reads
+   them; node is given them as its own. The one place the text is changed. *)
+let with_arguments ~name arguments text =
+  let inner =
+    let t = String.trim arguments in
+    let n = String.length t in
+    if n < 2 || t.[0] <> '[' || t.[n - 1] <> ']' then failwith ("arguments `" ^ arguments ^ "` are no JSON array")
+    else String.trim (String.sub t 1 (n - 2))
+  in
+  let literal = Printf.sprintf "([%S%s])" name (if inner = "" then "" else ", " ^ inner) in
+  let key = "process.argv" in
+  let is_name_char c : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '$' -> true | _ -> false in
+  let found =
+    List.filter (fun at -> at + String.length key >= String.length text || not (is_name_char text.[at + String.length key])) (places_found text key)
+  in
+  if found = [] then failwith "the program has arguments but reads no `process.argv`";
+  let out = Buffer.create (String.length text + 64) in
+  let last =
+    List.fold_left
+      (fun from at ->
+        Buffer.add_string out (String.sub text from (at - from));
+        Buffer.add_string out literal;
+        at + String.length key)
+      0 found
+  in
+  Buffer.add_string out (String.sub text last (String.length text - last));
+  Buffer.contents out
+
+(* goldens.txt's line for [name]: js-canvas's arguments after the program,
+   as checks/compare_vm.ml's canvas_arguments gives them (`-` for no keys;
+   the keys when keys or clicks are given, the clicks when they are). *)
+let canvas_arguments goldens ~name src =
+  let line =
+    List.find_opt
+      (fun l -> match List.filter (( <> ) "") (String.split_on_char ' ' l) with first :: _ -> first = name | [] -> false)
+      (String.split_on_char '\n' goldens)
+  in
+  match line with
+  | None -> failwith (name ^ " is named in no line of goldens.txt")
+  | Some l -> (
+    match List.filter (( <> ) "") (String.split_on_char ' ' l) with
+    | _ :: frames :: [] -> [ frames; src ]
+    | _ :: frames :: keys :: [] -> [ frames; src; (if keys = "-" then "" else keys) ]
+    | _ :: frames :: keys :: clicks :: _ -> [ frames; src; (if keys = "-" then "" else keys); clicks ]
+    | _ -> failwith ("goldens.txt: `" ^ l ^ "` is not `<name> <frames> [<keys>|-] [<clicks>]`"))
+
+(* What a run printed, then `[exit <code>]`. *)
+let printed_with_exit run =
+  let buffer = Buffer.create 4096 in
+  let code = run (Buffer.add_string buffer) in
+  Buffer.add_string buffer (Printf.sprintf "[exit %d]\n" code);
+  Buffer.contents buffer
+
+(* Why [got] isn't [expected], at their first differing line. *)
+let difference ~what expected got =
+  match Oracle_compare.first_difference expected got with
+  | Some (line, e, g) -> Printf.sprintf "%s: line %d: expected `%s`, got `%s`" what line e g
+  | None -> what ^ ": the bytes differ, no line does"
+
+(* One program's outcome; [node] is called with its strip's path when
+   node is to run it. *)
+let outcome ~inputs ~goldens ~out_folder ~index ~node (p : listed) =
+  let name = Filename.basename p.source in
+  let text = if Filename.check_suffix p.source ".program" then composed_text ~inputs p.source else read p.source in
+  match (Middle.Kava_program.typed ~file:name text, p.refused_at) with
+  | Error (r : Middle.Refusal.t), Some step ->
+    let line = Printf.sprintf "kava: %s (line %d, column %d)\n" r.why r.position.line r.position.column in
+    let said = Middle.Refusal.step_word r.rule in
+    if said <> step then Printf.sprintf "fail refused at %s, not %s: %s" said step (one_line r.why)
+    else if line <> read p.expected then "fail " ^ difference ~what:"refusal" (read p.expected) line
+    else "refused " ^ step
+  | Error r, None -> Printf.sprintf "fail refused at %s: %s" (Middle.Refusal.step_word r.rule) (one_line r.why)
+  | Ok _, Some step -> "fail accepted, where it is refused at " ^ step
+  | Ok typed, None ->
+    let strip = Middle.Kava_output.strip typed in
+    let vm_text = match p.arguments with None -> strip | Some arguments -> with_arguments ~name arguments strip in
+    (match p.kind with
+     | `Console ->
+       let js = Filename.concat out_folder (Printf.sprintf "%02d.js" index) in
+       write js strip;
+       node js
+     | `Canvas -> ());
+    if not (Sys.file_exists p.expected) then "fail no expected file " ^ p.expected
+    else
+      let got =
+        match p.kind with
+        | `Console -> printed_with_exit (fun out -> Vm_commands.js_vm_main ~out [ vm_text ])
+        | `Canvas ->
+          let goldens_name = Filename.remove_extension name in
+          printed_with_exit (fun out -> Vm_commands.js_canvas_main ~out (canvas_arguments goldens ~name:goldens_name vm_text))
+      in
+      let expected = read p.expected in
+      if got = expected then "match" else "fail " ^ difference ~what:"vm" expected got
+
+let () =
+  match Sys.argv with
+  | [| _; list_path; inputs; goldens_path; out_folder |] ->
+    let listed = try listed_programs (read list_path) with Failure why -> prerr_endline why; exit 2 in
+    let goldens = read goldens_path in
+    List.iteri
+      (fun index (p : listed) ->
+        let started = Sys.time () in
+        let node js = Printf.printf "node\t%s\t%s\t%s\t%s\n" p.source js p.expected (Option.value p.arguments ~default:"") in
+        let said = try outcome ~inputs ~goldens ~out_folder ~index ~node p with e -> "fail raised " ^ one_line (Printexc.to_string e) in
+        let kind = match p.kind with `Console -> "console" | `Canvas -> "canvas" in
+        let verdict = match p.refused_at with None -> "accepted" | Some step -> "refused:" ^ step in
+        Printf.printf "program\t%s\t%s\t%s\t%s\t%d\n%!" p.source kind verdict said (int_of_float ((Sys.time () -. started) *. 1000.)))
+      listed
+  | _ ->
+    prerr_endline "usage: compare_programs.exe <PROGRAMS> <composition inputs> <goldens.txt> <out folder>";
+    exit 2
