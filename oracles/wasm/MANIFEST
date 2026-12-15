@@ -4,7 +4,7 @@ branch	master
 js-to-wasm	e18562312f1e1cdc
 kava	d1180a42998739e8
 files	509
-digest	c41237bc412c9dd082a2ee587d036ea9
+digest	0c6f36bef3d27b78f3861d47d3e21dac
 ports	82
 ports-compiled	79
 ports-refused	3
@@ -46,4 +46,4 @@ source	canvas
 source	kava/lib
 wasmtime-version	wasmtime 51.0.0 (32656dc48 2026-11-20)
 node-version	v22.23.2
-manifest-digest	a5d5f506f0703a5eb371422487f43931b15469bc
+manifest-digest	1b6b9b49a9a44d2c50e37be299a879cbbe4e96fd

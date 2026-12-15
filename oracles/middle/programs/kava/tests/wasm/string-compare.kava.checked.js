@@ -4,7 +4,7 @@ let a = "abc"; if (!(typeof a === "string")) $kava_fail("kava: type a: string fa
 let b = "ab" + "c"; if (!(typeof b === "string")) $kava_fail("kava: type b: string failed (string-compare.kava, line 4)");
 console.log(a === b ? 1 : 0, a !== b ? 1 : 0);
 console.log("abd" === a ? 1 : 0, "ab" === a ? 1 : 0, "" === "" ? 1 : 0);
-console.log("1" === String(1) ? 1 : 0, String(1) !== "1" ? 1 : 0);
+console.log("1" === `${1}` ? 1 : 0, `${1}` !== "1" ? 1 : 0);
 let hits = 0; if (!($kava_is_i32(hits))) $kava_fail("kava: type hits: i32 failed (string-compare.kava, line 8)");
 let word = ""; if (!(typeof word === "string")) $kava_fail("kava: type word: string failed (string-compare.kava, line 9)");
 for (let i = 0; i < 6; (i = $kava_i32(i + 1, "`++`", "string-compare.kava, line 10, column 30"), i - 1)) {

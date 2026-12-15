@@ -54,8 +54,8 @@ const COVERAGE = arg("coverage", false)
 -- READER and READER_STRIPS moved with the middle oracles' refresh at
 -- roc-js-interpreter b7b17a31: 20 programs added, one taken away
 -- (1579 to 1598), every one compared and 0 differ.
-const READER = "reader: 1603 of 1603 match (1546 read, 57 refused); 0 differ"
-const READER_STRIPS = "reader strips: 1276 of 1603 match (701 strip texts, 57 the reader's refusals, 338 refused at typing, 12 at arity, 168 at the earlier steps); 37 match once the conversions the type rules prove are erased; 208 refused by a later layer, not compared (182 at cost, 26 at the contracts); 82 differ only on lines calling another later layer's strip edits; 0 differ"
+const READER = "reader: 1602 of 1602 match (1545 read, 57 refused); 0 differ"
+const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 the reader's refusals, 337 refused at typing, 12 at arity, 168 at the earlier steps); 37 match once the conversions the type rules prove are erased; 208 refused by a later layer, not compared (182 at cost, 26 at the contracts); 82 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's compare of the middle's unit U3, the ownership rules
 -- (checks/compare_found.ml): its summary line against the `kava-found 1`
 -- oracles, held exactly, as READER_STRIPS is: a program moving between
@@ -64,20 +64,20 @@ const READER_STRIPS = "reader strips: 1276 of 1603 match (701 strip texts, 57 th
 -- About 1.5 s. U4-3 ported the last four steps (defaults, math, searches,
 -- builtins): their 53 refusals (39, 9, 2, 3) moved from later layer to match,
 -- so every step is the port's and none is a later layer's.
-const FOUND = "found: 1603 of 1603 match (1392 Founds, 211 refusals); 0 refused by a later layer; 0 differ"
+const FOUND = "found: 1602 of 1602 match (1391 Founds, 211 refusals); 0 refused by a later layer; 0 differ"
 -- W8 lane M: U3's handovers and holds, counted by kind over the corpus, each
 -- handover at an owned hold and each oracle move at a handover's place.
-const HANDOVERS = "handovers: 76 in 1392 programs (19 returned, 0 thrown, 17 bound, 0 unpacked, 14 stored, 23 own arguments, 0 printed, 3 captured); holds 174 (105 owned, 29 owned const, 25 inout, 15 lent); 76 owned spends, each a handover's; 0 differ"
+const HANDOVERS = "handovers: 76 in 1391 programs (19 returned, 0 thrown, 17 bound, 0 unpacked, 14 stored, 23 own arguments, 0 printed, 3 captured); holds 174 (105 owned, 29 owned const, 25 inout, 15 lent); 76 owned spends, each a handover's; 0 differ"
 -- Gate 3's compare of U4's rules after found_of (checks/compare_proved.ml):
 -- every program against its `kava-proved 1` oracle, up to the contracts,
 -- which are a later layer's. Since U5-2, every read program's lines are
 -- compared whole: its tables, signatures and traps (checks/proved_lines.ml).
 -- Held exactly; about 1.2 s.
-const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals); 26 refused by a later layer (contracts); 0 differ"
+const PROVED_RULES = "proved rules: 1576 of 1602 match (1000 reads, 576 refusals); 26 refused by a later layer (contracts); 0 differ"
 -- U8-b's trap texts: each trap's quoted operation and place present in its
 -- program's checked build, and each trapping wasm run printing one of its
 -- traps' messages (checks/trap_texts_in_checked.ml).
-const TRAP_TEXTS = "trap texts: 2815 of 2815 traps' strings in 820 programs' checked builds (105 traps print nothing); 575 programs the port refuses alike; 208 programs a later layer; 0 differ"
+const TRAP_TEXTS = "trap texts: 2815 of 2815 traps' strings in 820 programs' checked builds (105 traps print nothing); 574 programs the port refuses alike; 208 programs a later layer; 0 differ"
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
 const PLANT_TRAPS = "plant traps: 30 of 30 plants that trap print a line in kava's trap form, its operation the source's at its place"
 -- U8's compilers' tree (C3): each program's top-level expects dropped,
@@ -91,23 +91,23 @@ const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the 
 const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identical; kept 1024 of 1024; areas 4 of 4; constants 1 of 1"
 -- W3 onward: whole kava programs lowered to wasm, run under node, each held
 -- byte for byte to its .wasm-run oracle; the rest refused "not compiled yet".
-const WASM_RUNS = "WASM RUNS: 211 of 215 run and match; 4 refused not compiled yet; 0 differ"
+const WASM_RUNS = "WASM RUNS: 210 of 214 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
 -- each Roc-counted program's count against the Roc module's; the races
 -- reported, not held. Held exactly, so a count moving either way shows.
-const WASM_COUNTED = "COUNTED: 58 of 78 at or below Roc; 0 excepted; 20 above (integer-parameters.kava, integer-ops.kava, fib-remainder.kava, object-heap.kava, array-free.kava, object-scalar.kava, string-walk.kava, string-slice.kava, string-slice-beside-pair.kava, template-literals.kava, string-calls.kava, array-booleans.kava, array-join.kava, string-owned.kava, integer-edges.kava, object-scalar-identity.kava, number-text-joined.kava, array-kinds.kava, printing.kava, number-text.kava); 81 of 85 Roc-counted programs compiled, 3 races reported"
+const WASM_COUNTED = "COUNTED: 57 of 78 at or below Roc; 0 excepted; 21 above (integer-parameters.kava, integer-ops.kava, fib-remainder.kava, object-heap.kava, array-free.kava, object-scalar.kava, string-walk.kava, string-slice.kava, string-compare.kava, string-slice-beside-pair.kava, template-literals.kava, string-calls.kava, array-booleans.kava, array-join.kava, string-owned.kava, integer-edges.kava, object-scalar-identity.kava, number-text-joined.kava, array-kinds.kava, printing.kava, number-text.kava); 81 of 85 Roc-counted programs compiled, 3 races reported"
 const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 21 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 116, 102 of them printing; 1: 263, 228 of them printing; 10: 483, 259 of them printing; 1000: 21335, 321 of them printing), the same on a second run; uncounted, it printed its line alone"
 -- W8 L1: memory pages against the Roc's `pages` figures (held exactly,
 -- naming each above), and every program and page run again under the
 -- poisoned free, which fills a freed block and never reuses it.
 const WASM_PAGES = "PAGES: 77 of 81 at or below Roc; 4 above (campfire_digest.kava, array-free.kava, owned-free.kava, string-utf16.kava)"
-const WASM_POISONED = "POISONED: 211 of 211 run and match under the poisoned free"
+const WASM_POISONED = "POISONED: 210 of 210 run and match under the poisoned free"
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 118 of 118 page calls under the poisoned free equal to node over the strip"
 -- Every .kava under oracles/ through the wasm compiler: each program kava
 -- accepts compiles or is refused by name; none crashes (scripts/wasm_no_crashes.shale).
-const WASM_NO_CRASHES = "NO CRASHES: 1422 of 1422 programs kava accepts compile or are refused by name"
+const WASM_NO_CRASHES = "NO CRASHES: 1421 of 1421 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 118 of 118 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -399,7 +399,7 @@ end
 -- (U9-1: the typed, search, take and expect edits on the reader's cuts),
 -- every program's text against its `.strip` oracle byte for byte. Held
 -- exactly.
-const STRIP = "strip: 820 of 820 strip texts match; 575 of 783 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 0 differ"
+const STRIP = "strip: 820 of 820 strip texts match; 574 of 782 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 0 differ"
 function strips()
   local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_strips.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "strip: [^\n]*")

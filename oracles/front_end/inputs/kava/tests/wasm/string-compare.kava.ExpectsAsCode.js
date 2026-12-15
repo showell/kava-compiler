@@ -4,7 +4,7 @@ let a         = "abc";
 let b         = "ab" + "c";
 console.log(a === b ? 1 : 0, a !== b ? 1 : 0);
 console.log("abd" === a ? 1 : 0, "ab" === a ? 1 : 0, "" === "" ? 1 : 0);
-console.log("1" === String(1) ? 1 : 0, String(1) !== "1" ? 1 : 0);
+console.log("1" === `${1}` ? 1 : 0, `${1}` !== "1" ? 1 : 0);
 let hits      = 0;
 let word         = "";
 for (let i      = 0; i < 6; i++) {
