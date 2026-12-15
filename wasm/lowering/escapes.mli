@@ -3,15 +3,13 @@
    site, the Roc's Local, Passed_down or an escape, with the escape's
    reasons. Facts only: nothing here frees a value (W8's L3 reads these).
 
-   One walk a function (top-level code is `_start`'s), flow-insensitive:
-   a union-find over the function's heap-kind bindings and sites. The
-   functions' summaries (which parameters a function keeps) are found
-   callee first over the call graph's strongly connected components, with a
-   worklist inside a component. kava's ownership facts are read, not
-   derived again (Ownership_facts.held and handovers): a `lent` or `inout`
-   parameter is never kept, and an owned variable's escaping uses are its
-   handovers, each held against the walk. It runs only on a program
-   Lower_refusals let through. *)
+   One program-wide unification, Steensgaard style, flow- and
+   context-insensitive (escapes.ml's header says why it is sound): one
+   walk, then each function's sites read against its own boundary (its
+   parameters' and return class's contents) and the globals'. kava's
+   ownership facts are held against the walk as cross-checks (a `lent`
+   name returned or stored, an owned name's handover met). It runs only
+   on a program Lower_refusals let through. *)
 
 (* The allocating nodes, the one allow-list (site_of in escapes.ml). *)
 type form =
@@ -28,10 +26,8 @@ type form =
    `_start`'s values live: the Roc's one "escape", split (the plan's Q7). *)
 type reason =
   | Returned  (* returned from its function *)
-  | Into_global  (* its class holds a top-level binding a function reads (written to one, stored into or pushed onto one's value), or process.argv *)
-  | Into_global_value  (* its class may hold a top-level binding's value through a call: an argument, a parameter or a call's result *)
-  | Into_heap  (* stored into a value its function didn't make (a parameter's or a call's result); a growth of one *)
-  | Kept_by_callee of { callee : string; number : int }  (* an argument to a parameter its function keeps (numbered from 0) *)
+  | Into_global  (* held, through fields, by a top-level binding a function reads, or by process.argv *)
+  | Into_heap  (* held, through fields, by one of its function's parameters; a growth of one *)
   | Unknown_call  (* an argument to a call off the allow-list: none reaches it today, its other side *)
 
 type outcome = Local | Passed_down | Escapes of reason list  (* the reasons in the order above, each once, never none *)

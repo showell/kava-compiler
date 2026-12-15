@@ -175,11 +175,32 @@ let words text =
   ignore (Liveness.of_program read facts e);
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
+(* The two analyses' CPU time, the median of five runs of ten. *)
+let seconds text =
+  let read, facts, _ = analysed text in
+  let once () =
+    let start = Sys.time () in
+    for _ = 1 to 10 do
+      let e = Escapes.of_program read facts in
+      ignore (Liveness.of_program read facts e)
+    done;
+    Sys.time () -. start
+  in
+  let runs = List.sort compare (List.init 5 (fun _ -> once ())) in
+  List.nth runs 2
+
 let grows name make n =
   let small = words (make n) and large = words (make (8 * n)) in
   let ratio = large /. small in
-  Printf.printf "%s: words at 8x / at 1x: %.2f\n" name ratio;
-  check (Printf.sprintf "%s grows linearly (words at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0)
+  (* Time from 8x to 64x: at 1x the runs are too short to measure. *)
+  let time_ratio = seconds (make (64 * n)) /. Float.max 1e-6 (seconds (make (8 * n))) in
+  (* The front end and typing at the same sizes, a yardstick for the box's
+     own growth in time (caches), printed, not held. *)
+  let front text = let start = Sys.time () in ignore (analysed text); Sys.time () -. start in
+  let yardstick = front (make (64 * n)) /. Float.max 1e-6 (front (make (8 * n))) in
+  Printf.printf "%s: words at 8x / at 1x: %.2f; time at 64x / at 8x: %.2f (the front end's: %.2f)\n" name ratio time_ratio yardstick;
+  check (Printf.sprintf "%s grows linearly (words at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0);
+  check (Printf.sprintf "%s grows linearly in time (at 64x / at 8x: %.2f; linear 8, quadratic 64, bound 28: caches cost the box up to 2.5 times linear here)" name time_ratio) (time_ratio < 28.0)
 
 let repeat n f = String.concat "" (List.init n f)
 
@@ -204,6 +225,10 @@ let nested_contents n =
 let linked_chain n =
   repeat n (fun i -> Printf.sprintf "function f%d(a: string[], b: string[]): void { f%d(a, b); }\n" i (i + 1))
   ^ Printf.sprintf "function f%d(a: string[], b: string[]): void { b.push(a[0]); }\nconst G: string[] = [];\nfunction g(t: string): void { f0([t + \"!\"], G); }\ng(\"a\");\nconsole.log(G.length);\n" n
+
+let linked_ring n =
+  repeat n (fun i -> Printf.sprintf "function f%d(a: string[], b: string[], k: number): void { if (k <= 0) { b.push(a[0]); return; } f%d(b, a, k - 1); }\n" i ((i + 1) mod n))
+  ^ "function g(t: string): i64 { const out: string[] = []; f0([t + \"!\"], out, 5); return out.length; }\nconsole.log(g(\"a\"));\n"
 
 let appends n = "function f(): string {\n  let s: string = \"\";\n" ^ repeat n (fun i -> Printf.sprintf "  s += \"%d\";\n" i) ^ "  return s;\n}\nconsole.log(f());\n"
 
@@ -239,17 +264,17 @@ let () =
   plant "passed to a parameter its callee keeps nothing of"
     "function n(s: string): i64 { return s.length; }\nfunction f(t: string): i64 { return n(t + \"!\"); }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "passed down";
   plant "near miss: the callee returns it"
-    "function k(s: string): string { return s; }\nfunction f(t: string): i64 { return k(t + \"!\").length; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "kept by k's parameter 0";
+    "function k(s: string): string { return s; }\nfunction f(t: string): i64 { return k(t + \"!\").length; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "passed down";
   plant "passed to a callee that pushes it onto a global's array: the link puts it in the global"
     "const G: string[] = [];\nfunction keep(xs: string[], s: string): void { xs.push(s); }\nfunction f(t: string): void { keep(G, t + \"!\"); }\nf(\"a\");\nconsole.log(G.length);"
-    ~owner:"f" Text_joined "into a global, kept by keep's parameter 0";
+    ~owner:"f" Text_joined "into a global";
   (* A recursive pair, iterated inside its component. *)
   let ring_text keep =
     Printf.sprintf
       "function a(s: string, n: number): %s { if (n <= 0) return %s; return b(s, n - 1); }\nfunction b(s: string, n: number): %s { return a(s, n); }\nfunction f(t: string): i64 { return %s; }\nconsole.log(f(\"x\"));"
       (if keep then "string" else "i64") (if keep then "s" else "s.length") (if keep then "string" else "i64") (if keep then "a(t + \"y\", 3).length" else "a(t + \"y\", 3)")
   in
-  plant "a recursive pair that returns its parameter keeps it" (ring_text true) ~owner:"f" Text_joined "kept by a's parameter 0";
+  plant "a recursive pair that returns its parameter hands it back to f, which drops it" (ring_text true) ~owner:"f" Text_joined "passed down";
   check "both of the pair keep it" (kept (ring_text true) "a" 0 && kept (ring_text true) "b" 0);
   plant "near miss: a recursive pair that only reads it" (ring_text false) ~owner:"f" Text_joined "passed down";
   (* Printing keeps nothing (the plan's Q2). *)
@@ -305,23 +330,25 @@ let () =
     Printf.sprintf "%s\nfunction f(t: string): i64 { const s: string = t + \"!\"; return %s; }\nconsole.log(f(\"a\"));" callee use
   in
   plant "(a) a callee returning its parameter's item keeps it"
-    (callee_contents "function first(xs: string[]): string { return xs[0]; }" "first([s]).length") ~owner:"f" Text_joined "kept by first's parameter 0";
+    (callee_contents "function first(xs: string[]): string { return xs[0]; }" "first([s]).length") ~owner:"f" Text_joined "passed down";
+  plant "(a) f returning what first returns returns s"
+    "function first(xs: string[]): string { return xs[0]; }\nfunction f(t: string): string { const s: string = t + \"!\"; return first([s]); }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "returned";
   plant "(a) near miss: a callee reading its parameter's item keeps nothing"
-    (callee_contents "function first(xs: string[]): i64 { return xs[0].length; }" "first([s])") ~owner:"f" Text_joined "local";
+    (callee_contents "function first(xs: string[]): i64 { return xs[0].length; }" "first([s])") ~owner:"f" Text_joined "passed down";
   plant "(b) a callee pushing its parameter's item into another parameter: the caller's out holds it"
     "function mv(a: string[], b: string[]): void { b.push(a[0]); }\nfunction f(out: string[], t: string): void { const s: string = t + \"!\"; mv([s], out); }\nconst G: string[] = [];\nf(G, \"a\");\nconsole.log(G[0]);"
-    ~owner:"f" Text_joined "into the heap, kept by mv's parameter 0";
+    ~owner:"f" Text_joined "into the heap";
   plant "(b) near miss: pushing a new string made of it keeps nothing"
     "function mv(a: string[], b: string[]): void { b.push(a[0] + \"?\"); }\nfunction f(out: string[], t: string): void { const s: string = t + \"!\"; mv([s], out); }\nconst G: string[] = [];\nf(G, \"a\");\nconsole.log(G[0]);"
-    ~owner:"f" Text_joined "local";
+    ~owner:"f" Text_joined "passed down";
   plant "(c) a callee wrapping its parameter's item in a returned object keeps it"
-    ("type B = { k: string };\n" ^ callee_contents "function wrap(xs: string[]): B { return { k: xs[0] }; }" "wrap([s]).k.length") ~owner:"f" Text_joined "kept by wrap's parameter 0";
+    ("type B = { k: string };\n" ^ callee_contents "function wrap(xs: string[]): B { return { k: xs[0] }; }" "wrap([s]).k.length") ~owner:"f" Text_joined "passed down";
   plant "(c) near miss: wrapping a constant keeps nothing"
-    ("type B = { k: string };\n" ^ callee_contents "function wrap(xs: string[]): B { return { k: \"c\" }; }" "wrap([s]).k.length") ~owner:"f" Text_joined "local";
+    ("type B = { k: string };\n" ^ callee_contents "function wrap(xs: string[]): B { return { k: \"c\" }; }" "wrap([s]).k.length") ~owner:"f" Text_joined "passed down";
   plant "(d) a callee writing its parameter's item to a global keeps it there"
-    ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0]; return 0; }" "save([s])") ~owner:"f" Text_joined "into a global, kept by save's parameter 0";
+    ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0]; return 0; }" "save([s])") ~owner:"f" Text_joined "into a global";
   plant "(d) near miss: writing a new string keeps nothing of it"
-    ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0] + \"?\"; return 0; }" "save([s])") ~owner:"f" Text_joined "local";
+    ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0] + \"?\"; return 0; }" "save([s])") ~owner:"f" Text_joined "passed down";
   check_text "kava refuses writing an inout parameter, so escapes' mark for it is only a guard"
     (refusal_of "function reset(inout xs: number[]): void { xs = [7, 8]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());")
     "kava refused: `xs` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place (line 1, column 44)";
@@ -334,9 +361,52 @@ let () =
       "type B = { k: string };\nconst G: B[] = [];\nfunction put(c: B[], o: B): void { c.push(o); }\nfunction f(t: string): i64 { const o: B = { k: t + \"!\" }; const l: B[] = []; put(l, o); for (const x of l) { %s } return l.length; }\nf(\"a\");\nconsole.log(G.length);"
       (if to_global then "G.push(x);" else "console.log(x.k);")
   in
-  plant "a value a callee links into another argument reaches a global through it" (via true) ~owner:"f" Object_literal "into a global, kept by put's parameter 0";
-  plant "near miss: the other argument's items never reach a global" (via false) ~owner:"f" Object_literal "kept by put's parameter 0";
-  plant "the linked value's own contents reach the global too" (via true) ~owner:"f" Text_joined "into a global, kept by put's parameter 0";
+  plant "a value a callee links into another argument reaches a global through it" (via true) ~owner:"f" Object_literal "into a global";
+  plant "near miss: the other argument's items never reach a global" (via false) ~owner:"f" Object_literal "passed down";
+  plant "the linked value's own contents reach the global too" (via true) ~owner:"f" Text_joined "into a global";
+  (* The second review's programs: a path through a forwarder, a
+     parameter aliasing two of its own fields, recursive rotations, and
+     liveness past break, switch and an inner loop. *)
+  let deep forwarded = Printf.sprintf "type B = { k: string };\nconst G: string[] = [];\nfunction keep(xs: B[]): void { for (const b of xs) { G.push(b.k); } }\nfunction g(xs: B[]): void { keep(xs); }\nfunction h(): void { const t: string = \"a\" + G.length; const o: B = { k: t }; const xs: B[] = [o]; %s(xs); }\nh();\nconsole.log(G[0]);" (if forwarded then "g" else "keep") in
+  plant "q/a: a field of an item, through a forwarder, into a global" (deep true) ~owner:"h" Text_joined "into a global";
+  plant "q/b: the same, called directly" (deep false) ~owner:"h" Text_joined "into a global";
+  plant "q/c: an item through a forwarder into a global"
+    "const G: string[] = [];\nfunction keep(xs: string[]): void { for (const x of xs) { G.push(x); } }\nfunction g(xs: string[]): void { keep(xs); }\nfunction h(): void { const t: string = \"a\" + G.length; const xs: string[] = [t]; g(xs); }\nh();\nconsole.log(G[0]);"
+    ~owner:"h" Text_joined "into a global";
+  let alias first second = Printf.sprintf "type P = { x: string, y: string };\nconst G: string[] = [];\nfunction m(o: P): void { o.%s = o.%s; G.push(o.%s); }\nfunction h(): void { const s: string = \"a\" + G.length; const o: P = { %s: \"\", %s: s }; m(o); }\nh();\nconsole.log(G[0]);" first second first first second in
+  plant "q/d: a parameter aliasing two of its fields, x = y" (alias "x" "y") ~owner:"h" Text_joined "into a global";
+  plant "q/e: the same, y = x" (alias "y" "x") ~owner:"h" Text_joined "into a global";
+  check_text "q/f: the aliased field's reader holds the value"
+    (holder_names "type P = { x: string, y: string };\nfunction m(o: P): void { o.x = o.y; }\nfunction f(n: number): number {\n  let u: string = \"\";\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    const o: P = { x: \"\", y: s };\n    m(o);\n    if (i % 2 === 0) { u = o.x; }\n  }\n  return toNumber(u.length);\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
+    "o s u";
+  plant "q/g: appended after it went through a forwarder into a global"
+    "const G: string[] = [];\nfunction keep(xs: string[]): void { for (const x of xs) { G.push(x); } }\nfunction g(xs: string[]): void { keep(xs); }\nfunction h(n: number): number { let s: string = \"a\" + n; const xs: string[] = [s]; g(xs); s += \"b\"; return toNumber(s.length); }\nconsole.log(h(1));\nconsole.log(G[0]);"
+    ~owner:"h" Text_appended "into a global";
+  check_text "r/h: a recursive rotation's push reaches the caller's array: z holds s"
+    (holder_names "function rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); }\n}\nfunction f(n: number): number {\n  const z: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    rot([], [], z, s, 2);\n  }\n  for (const q of z) { t = t + toNumber(q.length); }\n  return t;\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
+    "(for-of) a b c q s z";
+  plant "r/i: a rotation that pushes into a global"
+    "const G: string[][] = [];\nfunction rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); G.push(c); }\n}\nfunction f(n: number): i64 {\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    const x: string[] = [];\n    rot(x, [], [], s, 1);\n  }\n  return G.length;\n}\nconsole.log(f(3));"
+    ~owner:"f" Text_joined "into a global";
+  check_text "r/j: a for-of over a field the body rewrites: its hidden iterable is live"
+    (live_names "type O = { xs: string[] };\nfunction f(n: number): number {\n  const o: O = { xs: [\"a\"] };\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    for (const x of o.xs) {\n      o.xs = [x + \"b\"];\n      t = t + toNumber(x.length);\n    }\n  }\n  return t;\n}\nconsole.log(f(3));" ~owner:"f" Array_literal)
+    "(for-of) o x";
+  check_text "r/k: past a break and a continue, last is live"
+    (live_names "function f(n: number): number {\n  let last: string = \"\";\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    if (i > 5) { last = s; break; }\n    if (i > 2) { last = s; continue; }\n    t = t + 1;\n  }\n  return t + toNumber(last.length);\n}\nconsole.log(f(9));" ~owner:"f" Text_joined)
+    "last";
+  check_text "r/l: past a switch's fall-through, keep is live"
+    (live_names "function f(n: number): number {\n  let keep: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    switch (i % 3) {\n      case 0: keep = [s]; break;\n      case 1: t = t + 1;\n      default: t = t + 2;\n    }\n  }\n  for (const k of keep) { t = t + toNumber(k.length); }\n  return t;\n}\nconsole.log(f(9));" ~owner:"f" Text_joined)
+    "keep";
+  check_text "r/m: an inner loop's site, hold read after it"
+    (live_names "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    let hold: string[] = [];\n    for (let j: number = 0; j < n; j++) {\n      const s: string = \"a\" + j;\n      if (j === 0) { hold = [s]; }\n    }\n    for (const h of hold) { t = t + toNumber(h.length); }\n  }\n  return t;\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
+    "hold";
+  plant "s/d: a conditional's arm returned" "function f(n: number): string { const s: string = \"a\" + n; const t: string = n > 0 ? s : \"z\"; return t; }\nconsole.log(f(1));" ~owner:"f" Text_joined "returned";
+  check_text "s/a: `s || \"z\"` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nconsole.log(f(1));") "`&&` or `||` of values that are not booleans";
+  check_text "s/b: String(s) is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nconsole.log(f(1));")
+    "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or a string's methods";
+  check_text "s/c: `t ||= s` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nconsole.log(f(1));") "this compound assignment";
+  check_text "s/e: toString is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nconsole.log(f(1));")
+    "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom)";
   (* (e)-(h): what may hold a site's value includes its containers and a
      for-of's hidden iterable. *)
   let kept_in_loop pushed = Printf.sprintf "function f(n: number): i64 {\n  const keep: %s = [];\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"x\" + i;\n    keep.push(%s);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" (if pushed then "string[]" else "i64[]") (if pushed then "s" else "s.length") in
@@ -359,5 +429,6 @@ let () =
   grows "`s +=` sites" appends 100;
   grows "nested contents" nested_contents 6;
   grows "linked parameters down a call chain" linked_chain 40;
+  grows "linked parameters round a ring" linked_ring 40;
   Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -78,7 +78,17 @@ let answer w ~recording (e : expression) live =
     match Escapes.site_index w.escapes e with
     | Some n ->
         let found = ref (List.rev_map (fun at -> Escapes.Iterated at) w.iterating) in
-        for i = w.count - 1 downto 0 do if Bits.mem live i then found := Escapes.Named w.bindings.(i) :: !found done;
+        (* Only the set bits, a word at a time. *)
+        Array.iteri
+          (fun word bits ->
+            let rest = ref bits in
+            while !rest <> 0 do
+              let low = !rest land (- !rest) in
+              let rec bit_index b k = if b = 1 then k else bit_index (b lsr 1) (k + 1) in
+              found := Escapes.Named w.bindings.(word * 63 + bit_index low 0) :: !found;
+              rest := !rest lxor low
+            done)
+          live;
         w.answers.(n) <- Some !found
     | None -> ()
 
@@ -124,6 +134,10 @@ let jump_target targets ~is_continue (label : label option) =
   in
   go targets
 
+(* The depth a new target takes: one past the innermost's, never a count of
+   the list (a nest of loops would count it again at each level). *)
+let next_depth targets = match targets with t :: _ -> t.depth + 1 | [] -> 0
+
 let rec stmt w ~recording targets (s : statement) live =
   match s with
   | Expression e -> expr w ~recording e live
@@ -151,7 +165,7 @@ let rec stmt w ~recording targets (s : statement) live =
       t.continue_at
   | Labelled (_, inner) -> stmt w ~recording targets inner live
   | Switch { discriminant; cases; _ } ->
-      let frame = { labels = []; is_loop = false; exit = live; continue_at = live; depth = List.length targets } in
+      let frame = { labels = []; is_loop = false; exit = live; continue_at = live; depth = next_depth targets } in
       let targets = frame :: targets in
       let entries, _ =
         List.fold_left
@@ -175,7 +189,7 @@ and statements_before w ~recording targets statements live =
 (* A loop's head, given [head] at its back edges and [exit] after it: what
    is live where each pass starts. *)
 and head_given w ~recording targets (s : statement) ~head ~exit =
-  let depth = List.length targets in
+  let depth = next_depth targets in
   match s with
   | While { test; body; order = Test_first; labels } ->
       let frame = { labels; is_loop = true; exit; continue_at = head; depth } in
@@ -207,7 +221,7 @@ and summed_head w targets (s : statement) ~exit =
     let h = head_given w ~recording:false targets s ~head:(Bits.empty w.count) ~exit in
     let reached = w.lowest in
     w.lowest <- min saved reached;
-    (h, reached >= List.length targets)
+    (h, reached >= next_depth targets)
   in
   match Statements.find_opt w.summaries s with
   | Some (Some (h0, h1)) -> Bits.union h0 (Bits.inter exit h1)
