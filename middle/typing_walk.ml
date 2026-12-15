@@ -267,13 +267,8 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     if known = Literal then Hashtbl.replace state.free_ends position.offset state.here;
     site_kept state Unary_operation position known;
     known
-  | Binary _ | Member _ | Index _ -> spine state code want
+  | Binary _ | Member _ | Index _ | Logical _ -> spine state code want
   | Call { callee = Member { receiver; key; _ }; _ } when is_method_callee receiver key -> spine state code want
-  | Logical (logical, left, right) ->
-    let left_known = expression state left want in
-    let right_known = expression state right want in
-    let operator = match logical with And -> And_join | Or -> Or_join | Nullish -> Nullish_join in
-    either state ~left ~left_known ~right ~right_known ~want ~operator
   | Conditional (test, yes, no) ->
     ignore (free state test);
     let test_end = state.here in
@@ -349,6 +344,7 @@ and spine (state : State.t) (code : Ast.expression) (want : want) : known =
       State.move_here state position;
       descend left Free ((code, want, state.here_moves, state.here) :: frames)
     | Member { receiver; _ } | Index { receiver; _ } -> descend receiver Free ((code, want, state.here_moves, state.here) :: frames)
+    | Logical (_, left, _) -> descend left want ((code, want, state.here_moves, state.here) :: frames)
     | Call { callee = Member { receiver; key; _ }; position; _ } when is_method_callee receiver key ->
       State.move_here state position;
       descend receiver Free ((code, want, state.here_moves, state.here) :: frames)
@@ -377,6 +373,10 @@ and spine (state : State.t) (code : Ast.expression) (want : want) : known =
         let known = method_call ~receiver_known:left_known ~here state ~code:node ~receiver ~method_name:key ~arguments ~at:position ~span:(edits_span span) in
         site_kept state Call position known;
         known
+      | Logical (logical, left, right) ->
+        let right_known = expression state right want in
+        let operator = match logical with And -> And_join | Or -> Or_join | Nullish -> Nullish_join in
+        either state ~left ~left_known ~right ~right_known ~want ~operator
       | _ -> invalid_arg "Typing_walk.spine: a frame of no spine node")
     foot_known frames
 

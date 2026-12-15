@@ -284,6 +284,8 @@ let () =
   let items = size_of 100_000 in
   held_text (Printf.sprintf "a %d-item typed array literal is typed whole" items)
     (typed_outcome ("const a: i32[] = [" ^ repeated items ~between:", " (fun _ -> "1") ^ "];\nconsole.log(a);\n")) "typed";
+  held_text (Printf.sprintf "a %d-long `&&` chain in a typed program is typed whole" terms)
+    (typed_outcome (linked ~start:"const t: boolean = true;\nconst b: boolean = t" ~link:" && t" ~finish:";\nconsole.log(b);\n" terms)) "typed";
   let lines = size_of 60_000 in
   held_text (Printf.sprintf "%d typed declarations are typed whole" lines)
     (typed_outcome (repeated lines ~between:"" (fun n -> Printf.sprintf "let a%d: i32 = %d;\n" n n))) "typed"
