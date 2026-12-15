@@ -46,8 +46,12 @@ let rec identity = function
   | (Number | Whole _ | Text | Boolean | Big) as scalar -> spelling scalar
 
 (* A scalar by its constructor; any other type by its identity, a record's
-   fields in any order. *)
+   fields in any order. A type is equal to itself at no cost: typing hands
+   a named type's one value to its every use, and spelling it there cost
+   the type's width at each use. *)
 let equal one other =
+  one == other
+  ||
   match (one, other) with
   | (Number | Whole _ | Text | Boolean | Big), _ | _, (Number | Whole _ | Text | Boolean | Big) -> one = other
   | _ -> String.equal (identity one) (identity other)

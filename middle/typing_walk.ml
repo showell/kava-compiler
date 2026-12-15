@@ -646,14 +646,20 @@ and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
   | Want (Record fields as record) ->
     let here = state.here in
     let written = Hashtbl.create 8 in
+    (* The record's fields by name, the first of a name kept as
+       List.assoc_opt would find it, and its name spelled once: a literal
+       of n fields costs n, where a scan and a spelling a field cost n^2. *)
+    let by_name = Hashtbl.create (List.length fields) in
+    List.iter (fun (name, field) -> if not (Hashtbl.mem by_name name) then Hashtbl.replace by_name name field) fields;
+    let record_name = Typing_shapes.written_name record in
     List.iteri
       (fun index (part : Ast.object_part) ->
         match part with
         | Field property -> (
-          match List.assoc_opt property.key fields with
+          match Hashtbl.find_opt by_name property.key with
           | Some field ->
             Hashtbl.replace written property.key ();
-            place_held ~is_key_place:false state ~code:property.value ~place:("`" ^ Typing_shapes.written_name record ^ "`'s field `" ^ property.key ^ "`") ~shape:field
+            place_held ~is_key_place:false state ~code:property.value ~place:("`" ^ record_name ^ "`'s field `" ^ property.key ^ "`") ~shape:field
           | None ->
             let at = start_place property.value state.here in
             ignore (free state property.value);

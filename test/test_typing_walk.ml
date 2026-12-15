@@ -141,6 +141,32 @@ let () =
   let near count = "const x: i32 = " ^ String.concat " + " (List.init count (fun _ -> "1")) ^ ";\n" in
   check "near miss: a sum's words grow with its terms" (words (near 2000) > words (near 500))
 
+(* ---- Growth: typing's own words on a wide record. ---- *)
+(* A record of n fields, written out once as a literal and passed n times:
+   typing spelled the record at each field of the literal and at each
+   argument held to it (Kava_types.equal), n^2 words. Typing's words
+   alone, at n and 4n, the steps before it run outside the count. *)
+let typing_words text =
+  let ok = function Ok v -> v | Error (refusal : Refusal.t) -> failwith ("a growth program refused: " ^ refusal.why) in
+  let ruled = ok (Kava_program.ruled ~file:"plant.kava" text) in
+  let { Kava_program.reader; tree; bindings; _ } = ruled.owned in
+  Gc.full_major ();
+  let before = Gc.allocated_bytes () in
+  ignore (ok (Typing.proved_program reader tree ~written_methods:bindings.written_methods));
+  (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
+
+let () =
+  let wide n =
+    let fields = String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: string" i)) in
+    let values = String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: \"a\"" i)) in
+    let callers = String.concat "" (List.init n (fun i -> Printf.sprintf "function g%d(r: R): i64 { return h(r); }\n" i)) in
+    let calls = String.concat "" (List.init n (fun i -> Printf.sprintf "u = u + g%d(o);\n" i)) in
+    Printf.sprintf "type R = { %s };\nfunction h(r: R): i64 { return r.f0.length; }\n%sconst o: R = { %s };\nlet u: i64 = 0;\n%sconsole.log(u);\n" fields callers values calls
+  in
+  let ratio = typing_words (wide 400) /. typing_words (wide 100) in
+  Printf.printf "a wide record: typing's words at 400 fields / at 100: %.2f\n" ratio;
+  check (Printf.sprintf "a wide record is typed in linear words (at 400 fields / at 100: %.2f; linear 4, quadratic 16, bound 8)" ratio) (ratio < 8.0)
+
 (* ---- Growth in time alone: the steps taken to find places. ---- *)
 let place_steps text =
   let before = Typing_walk.place_steps_taken () in
