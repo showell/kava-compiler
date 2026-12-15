@@ -123,6 +123,11 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
   gap is far wider than either spread), just under 2x. squares' first
   verdict; W9 inlines nothing in it (its module is byte for byte the one
   before W9).
+- **A forced difference, disclosed:** Roc's wasm32 build multiplies its
+  checked U64s through `__multi3`, a call that is about 27% of roc-wasm's
+  work per map (the 12-07 audit, roc-js-interpreter's races); kava's i64
+  multiply is one instruction. The language pair forces it, so the race
+  keeps it and says so.
 - **Commit:** kava-compiler 33033c0d; the arguments `400 200 40 20261203`.
 - **Contestants:** as nibble's; roc-wasm's module 7759 bytes, kava-wasm's
   23221 bytes.
