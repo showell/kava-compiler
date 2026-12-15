@@ -145,7 +145,7 @@ type state = {
   mutable units : unit_facts array;
   function_units : int Program_facts.Binding_table.t;  (* a top-level function's binding: its unit *)
   bindings : (int, int * Binding.t) Hashtbl.t;  (* a binding: its node, and the binding *)
-  read_by_functions : unit Program_facts.Binding_table.t;  (* the top-level bindings a function reads *)
+  read_by_functions : unit Program_facts.Binding_table.t;  (* the top-level bindings a function names, of any kind *)
   mutable made : made list;  (* newest first *)
   mutable made_count : int;
   positioned : (int * int, int) Hashtbl.t;  (* (form, offset): the site's number *)
@@ -300,11 +300,16 @@ let plain st e use = direct st e use ~is_known:true ~is_top_target:false
 
 (* ---- The walk. ---- *)
 
+(* A function's use of [binding], of any kind: a top-level one is then no
+   `_start` local (Lower) and, of a heap kind, a global class. *)
+let function_use_noted st u binding =
+  if u > 0 && Program_facts.Binding_table.mem st.facts.top_level binding then
+    Program_facts.Binding_table.replace st.read_by_functions binding ()
+
 let binding_node st u binding =
+  function_use_noted st u binding;
   if not (is_heap (Program_facts.binding_kind st.facts binding)) then None
   else begin
-    if u > 0 && Program_facts.Binding_table.mem st.facts.top_level binding then
-      Program_facts.Binding_table.replace st.read_by_functions binding ();
     let key = Binding.to_int binding in
     match Hashtbl.find_opt st.bindings key with
     | Some (n, _) -> Some n
@@ -395,6 +400,7 @@ let rec value st u (e : expression) : int option =
       v
   | Assign { position; _ } -> refused_form (Printf.sprintf "an assignment (line %d)" position.line)
   | Update { target = To_member (receiver, _); _ } -> ignore (value st u receiver); None
+  | Update { target = To_name (_, Local { binding; _ }, _); _ } -> function_use_noted st u binding; None
   | Update { target = To_name _; _ } -> None
   | Update { position; _ } -> refused_form (Printf.sprintf "a step of an item (line %d)" position.line)
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (fresh st flag_top)
@@ -578,6 +584,7 @@ type t = {
   iterated : (int, Lexer.source_position) Hashtbl.t;  (* a class's for-ofs iterating it (find_all) *)
   kept_parameters : (string, bool array) Hashtbl.t;
   called : (string, string list) Hashtbl.t;
+  named_by_functions : unit Program_facts.Binding_table.t;
 }
 
 let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
@@ -771,7 +778,8 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
   let site_roots = Array.map (fun m -> find st m.made_node) made in
   let called = Hashtbl.create 16 in
   Array.iter (fun (f : unit_facts) -> Hashtbl.replace called f.name (List.rev_map (fun c -> units.(c).name) f.callee_order)) units;
-  { all; at_place = st.positioned; at_object = st.objects; site_roots; members; parents; iterated; kept_parameters; called }
+  { all; at_place = st.positioned; at_object = st.objects; site_roots; members; parents; iterated; kept_parameters; called;
+    named_by_functions = st.read_by_functions }
 
 (* ---- Queries. ---- *)
 
@@ -797,6 +805,8 @@ let kept t name number =
   match Hashtbl.find_opt t.kept_parameters name with
   | Some k when number >= 0 && number < Array.length k -> k.(number)
   | _ -> invalid_arg (Printf.sprintf "Escapes.kept: no parameter %d of `%s`" number name)
+
+let is_named_by_a_function t binding : bool = Program_facts.Binding_table.mem t.named_by_functions binding
 
 let callees t name = Option.value ~default:[] (Hashtbl.find_opt t.called name)
 

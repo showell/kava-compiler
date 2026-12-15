@@ -126,7 +126,7 @@ let i32_message ~file (p : Typing_facts.parameter) =
 (* The wrapper of the function at [index]: each i32 parameter range-checked
    in order, then the call, then an integer answer converted. *)
 let wrapper shared ~file ~index ~(lowered : Lower.lowered) ~(f : Program_facts.top_function) ~integer_result =
-  let ctx = Lower.context shared ~result:None ~next_local:(List.length lowered.parameters) in
+  let ctx = Lower.context shared ~is_start:false ~result:None ~next_local:(List.length lowered.parameters) in
   let e = Lower.emitter ctx in
   let parameters = match f.signature with Some s -> s.parameters | None -> [] in
   List.iteri

@@ -213,5 +213,16 @@ let () =
   in
   check_value "imports with exports" (imports [ "v" ]) "fd_write,proc_exit";
   check_value "imports with none" (imports []) "fd_write,proc_exit,args_sizes_get,args_get";
+  (* W8's Q1: a top-level binding no function names is `_start`'s local in a
+     module that frees; one a function names, and every one in a module with
+     exports, stays a global (past the heap's and process.argv's two). *)
+  let globals exports text =
+    match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing text with
+    | Compiled { wasm; _ } -> string_of_int (List.length wasm.globals)
+    | _ -> "not compiled"
+  in
+  let two = "let s: string = \"\";\nlet n: i32 = 0;\nfunction v(x: number): number { return x + n; }\nfor (let i: i32 = 0; i < 3; i++) s = s + \"ab\";\nconsole.log(s.length, v(1));" in
+  check_value "top-level bindings a function names, as globals" (globals [] two) "3";
+  check_value "top-level bindings in a module with exports, as globals" (globals [ "v" ] two) "4";
   Printf.printf "WASM LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

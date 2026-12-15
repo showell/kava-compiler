@@ -62,6 +62,10 @@ val site_index : t -> Ast.expression -> int option
 (* Whether the function [name] keeps its parameter [number] (from 0). *)
 val kept : t -> string -> int -> bool
 
+(* Whether a top-level function reads or writes the top-level binding
+   [binding], of any kind; one no function names is `_start`'s own. *)
+val is_named_by_a_function : t -> Binding.t -> bool
+
 (* The top-level functions [name] calls (`_start` for top-level code). *)
 val callees : t -> string -> string list
 

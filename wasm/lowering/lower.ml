@@ -8,8 +8,9 @@
 
    Locals and globals: a function's parameters are its first locals, in
    order; every other binding it declares gets one local of its kind when
-   first met. A top-level binding is a global (index 0 is the runtime's
-   heap global), so functions read it. A number literal takes its
+   first met. A top-level binding a function names is a global (index 0 is
+   the runtime's heap global), so functions read it; one no function names
+   is `_start`'s local, in a module that frees (W8's Q1), else a global. A number literal takes its
    context's kind (a hint): an integer context's literal is an i64.const.
 
    Strings (W5): a string is the runtime's (String_layout), a NaN-boxed
@@ -152,6 +153,7 @@ type context = {
   mutable local_types : Value_type.t list;  (* reversed, past the parameters *)
   mutable loops : loop_labels list;
   result : Value_kind.t option;
+  is_start : bool;  (* lowering `_start`, the top-level code *)
   slots : (int, int) Hashtbl.t;  (* a site's number: the local holding its newest value *)
   previous : (int, int) Hashtbl.t;  (* a site's number: the local its value before its newest waits in to be freed *)
   mutable freeable_now : int list;  (* the sites whose previous value the statement being lowered may free *)
@@ -232,7 +234,12 @@ let place_of_binding ctx binding =
   match B.find_opt ctx.locals binding with
   | Some (index, kind) -> Local_place (index, kind)
   | None ->
-      if B.mem ctx.shared.facts.top_level binding then (
+      let is_start_own : bool =
+        match ctx.shared.frees with
+        | Some frees -> ctx.is_start && not (Escapes.is_named_by_a_function frees.escapes binding)
+        | None -> false
+      in
+      if B.mem ctx.shared.facts.top_level binding && not is_start_own then (
         match B.find_opt ctx.shared.globals binding with
         | Some (index, kind) -> Global_place (index, kind)
         | None ->
@@ -499,7 +506,7 @@ let field_stored ctx (kind : Value_kind.t) ~offset =
   add ctx (Wasm_instr.Store (Memory_access.store op ~align ~offset))
 
 (* Site [n]'s slot, or its previous value's local, made on first need. *)
-let local_of table ctx n =
+let site_local table ctx n =
   match Hashtbl.find_opt table n with
   | Some l -> l
   | None -> let l = new_typed_local ctx Value_type.I64 in Hashtbl.replace table n l; l
@@ -515,9 +522,9 @@ let site_kept ctx (e : expression) =
   | Some frees -> (
       match Escapes.site_index frees.escapes e with
       | Some n when List.mem n ctx.moved ->
-          let slot = local_of ctx.slots ctx n in
+          let slot = site_local ctx.slots ctx n in
           add ctx (Wasm_instr.Local_get (Local_index.of_int slot));
-          add ctx (Wasm_instr.Local_set (Local_index.of_int (local_of ctx.previous ctx n)));
+          add ctx (Wasm_instr.Local_set (Local_index.of_int (site_local ctx.previous ctx n)));
           add ctx (Wasm_instr.Local_tee (Local_index.of_int slot))
       | Some n -> (
           match Hashtbl.find_opt ctx.slots n with
@@ -1220,7 +1227,7 @@ let combined ctx place operator value_expression ~site ~position ~is_wanted =
    made, so append (Frees_runtime) may write s's block or free the site's
    previous one before the statement's end. The site and x, or None. *)
 let appended_shape facts (e : expression) =
-  let is_text binding right =
+  let is_text binding right : bool =
     Program_facts.binding_kind facts binding = Some Value_kind.Text_boxed && Node_kinds.natural facts right = Some Value_kind.Text_boxed
   in
   match e with
@@ -1249,7 +1256,7 @@ let statement_expression ctx (e : expression) =
       (* s, then x, then append with the site's previous value, which it
          frees when it doesn't write s's block in place. *)
       let place = place_of_binding ctx (slot_binding slot) in
-      let site_slot = local_of ctx.slots ctx n in
+      let site_slot = site_local ctx.slots ctx n in
       place_read ctx place;
       known ctx ~kind:Value_kind.Text_boxed right;
       local_get ctx site_slot;
@@ -1300,14 +1307,14 @@ let with_frees ctx (s : statement) lower =
       in
       if freed = [] then lower ()
       else begin
-        ctx.freeable_now <- List.map fst freed;
+        ctx.freeable_now <- Long_lists.map fst freed;
         let appended = match s with Expression e -> Option.map fst (appended_site ctx e) | _ -> None in
         let freed = List.filter (fun (n, _) -> Some n <> appended) freed in
-        ctx.moved <- List.map fst freed;
+        ctx.moved <- Long_lists.map fst freed;
         lower ();
         List.iter
           (fun (n, form) ->
-            let previous = local_of ctx.previous ctx n in
+            let previous = site_local ctx.previous ctx n in
             slot_released ctx previous form;
             add ctx (Wasm_instr.I64_const 0L);
             local_set ctx previous)
@@ -1530,8 +1537,8 @@ let finished ctx ~parameters =
     body = Code.instructions ctx.code;
   }
 
-let context shared ~result ~next_local =
-  { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result;
+let context shared ~is_start ~result ~next_local =
+  { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; previous = Hashtbl.create 8; freeable_now = []; moved = [] }
 
 (* A function's slots, made before its body is lowered (a `return` met
@@ -1547,7 +1554,7 @@ let slots_made ctx ~owner =
     (List.rev (Hashtbl.find_all ctx.shared.released_sites owner))
 
 let start shared (program : program) =
-  let ctx = context shared ~result:None ~next_local:0 in
+  let ctx = context shared ~is_start:true ~result:None ~next_local:0 in
   List.iter (statement ctx) program.statements;
   finished ctx ~parameters:[]
 
@@ -1555,7 +1562,7 @@ let top_function shared (f : Program_facts.top_function) =
   let definition = f.definition in
   let kinds = Array.of_list (Program_facts.parameter_kinds f) in
   let result = match f.signature with Some { result = Some shape; _ } -> Value_kind.of_shape shape | _ -> None in
-  let ctx = context shared ~result ~next_local:(List.length definition.parameters.names) in
+  let ctx = context shared ~is_start:false ~result ~next_local:(List.length definition.parameters.names) in
   slots_made ctx ~owner:definition.name;
   let parameters =
     Long_lists.mapi
