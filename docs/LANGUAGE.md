@@ -593,7 +593,8 @@ This table orients and is expected to drift: each lane that moves a layer is mea
 | the front end (`front_end/`) | built, held to `oracles/front_end/` |
 | the middle, through the type rules (`middle/`): the reader, the claims, the ghosts, the parse, the expects, the defaults, `Math`, the searches, the builtins, ownership, the hand-overs, the block functions, the early calls, the additions enforced, the type rules (U5: middle/typing.ml and middle/typing_walk.ml) and the arity rule | built, held to each program's `.reader`, `.found` and `.proved` oracles, the `.proved` whole, every program but those the contracts refuse; where kava-compiler departs from the seed on purpose (the builtins rule refuses more), the oracle says kava-compiler's outcome |
 | the contracts (U7) | next; each program's `.proved` and `.strip.refusal` oracles hold them |
-| the static cost check (U6), the trap texts and the `read` record (U8) | not written; each program's `.strip.refusal` and `.checked.js` oracles hold them |
+| the `read` record (U8-a: middle/kava_program.ml's `read`, the compilers' tree and the traps' split) | built, held to each program's `.proved` (its `expects-cut` step) and test/test_middle.ml's plants |
+| the static cost check (U6) and the trap texts (U8-b) | not written; each program's `.strip.refusal` and `.checked.js` oracles hold them |
 | strip and checked modes (U9) | not written; each program's `.strip.js` and `.checked.js` oracles hold them |
 | the VM (`vm/`) | built: runs plain JavaScript, held to `oracles/vm/`; the playground refuses a program marked `// Kava:` until U9 lands; trapping and running typed Kava are decided (sections 2.4 and 3, "Targets") |
 | wasm | next; `oracles/wasm/` holds the behaviour it is to match |
