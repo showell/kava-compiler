@@ -552,7 +552,10 @@ or, for a canvas program, as js-canvas at `oracles/vm/goldens.txt`'s
 frames, keys and clicks, and what it printed, then `[exit <code>]`, must be
 the expected file: for a console program
 `oracles/programs-extra/expected/<path>.out`, for a canvas one its js-canvas
-log in `oracles/vm`. Then node runs each console program's strip text and
+log in `oracles/vm` (the path its source names, checked). An expected file
+that is `[exit 0]` alone is refused unless the list marks the program
+`accepted:load-only` (a page's module or a library, which prints nothing),
+so an output lost can't pass as an empty one. Then node runs each console program's strip text and
 must print that same expected file, so node and the VM agree and the
 expected outputs can't drift from node's. A race's size comes as its
 arguments (the list's last field, smaller than the race's own so the

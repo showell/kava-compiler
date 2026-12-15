@@ -49,6 +49,7 @@ type listed = {
   tier : string; (* `fast` or `slow` *)
   kind : [ `Console | `Canvas ];
   refused_at : string option; (* the step that refuses it, or none when accepted *)
+  is_load_only : bool; (* accepted, and prints nothing: its expected file is `[exit 0]` alone *)
   expected : string;
   arguments : string option; (* the JSON array's text *)
 }
@@ -60,13 +61,14 @@ let listed_programs text =
     | source :: tier :: kind :: verdict :: expected :: rest ->
       if tier <> "fast" && tier <> "slow" then failwith ("PROGRAMS: no tier `" ^ tier ^ "`: " ^ line);
       let kind = match kind with "console" -> `Console | "canvas" -> `Canvas | other -> failwith ("PROGRAMS: no kind `" ^ other ^ "`: " ^ line) in
+      let is_load_only : bool = verdict = "accepted:load-only" in
       let refused_at =
-        if verdict = "accepted" then None
+        if verdict = "accepted" || is_load_only then None
         else if String.starts_with ~prefix:"refused:" verdict then Some (String.sub verdict 8 (String.length verdict - 8))
         else failwith ("PROGRAMS: no verdict `" ^ verdict ^ "`: " ^ line)
       in
       let arguments = match rest with [] -> None | _ -> Some (String.concat " " rest) in
-      { source; tier; kind; refused_at; expected; arguments }
+      { source; tier; kind; refused_at; is_load_only; expected; arguments }
     | _ -> failwith ("PROGRAMS: `" ^ line ^ "` is not `<source> <tier> <kind> <verdict> <expected> [<arguments>]`")
   in
   String.split_on_char '\n' text
@@ -193,7 +195,10 @@ let outcome ~inputs ~goldens ~out_folder ~index ~node (p : listed) =
           printed_with_exit (fun out -> Vm_commands.js_canvas_main ~out (Oracle_compare.canvas_arguments goldens ~path vm_text))
       in
       let expected = read p.expected in
-      if got = expected then "match" else "fail " ^ difference ~what:"vm" expected got
+      let is_bare : bool = expected = "[exit 0]\n" in
+      if is_bare && not p.is_load_only then "fail the expected file is `[exit 0]` alone, but the program isn't marked load-only"
+      else if p.is_load_only && not is_bare then "fail the program is marked load-only, but its expected file isn't `[exit 0]` alone"
+      else if got = expected then "match" else "fail " ^ difference ~what:"vm" expected got
 
 let () =
   match Sys.argv with
