@@ -43,15 +43,15 @@ let passed ~file tokens (trap : Middle.Trap.t) =
   let quoted = Middle.Trap_texts.quoted tokens trap in
   let place = Middle.Check_texts.string_literal (Middle.Trap_texts.place_text ~file quoted.place) in
   match Middle.Trap_texts.messages ~file tokens trap with
-  | No_message -> Nothing_passed
+  | Silent -> Nothing_passed
   | Conversion_message _ -> Place_alone place
   | Overflow_message _ | Remainder_messages _ | Division_messages _ | Power_messages _ | Outside_message _ | Missing_message _ ->
     Quoted_and_place (Middle.Check_texts.string_literal (Middle.Trap_texts.quoted_text quoted) ^ ", " ^ place)
 
-let is_digits text = text <> "" && String.for_all (fun c -> c >= '0' && c <= '9') text
+let is_digits text : bool = text <> "" && String.for_all (fun c -> c >= '0' && c <= '9') text
 
 (* Whether [literal] is a place string, `"<file>, line <n>, column <n>"`. *)
-let is_place ~file literal =
+let is_place ~file literal : bool =
   let prefix = "\"" ^ file ^ ", line " in
   String.starts_with ~prefix literal
   && String.ends_with ~suffix:"\"" literal
@@ -137,14 +137,14 @@ let checked_builds folder =
     !checked_programs !no_text !later_layer
 
 (* Whether a printed line is one of [messages]. *)
-let is_message line (messages : Middle.Trap_texts.messages) =
+let is_message line (messages : Middle.Trap_texts.messages) : bool =
   match messages with
   | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text -> line = text
   | Division_messages { overflow; zero } -> line = overflow || line = zero
   | Power_messages { overflow; negative } -> line = overflow || line = negative
   | Conversion_message { before; after } ->
     String.length line > String.length before + String.length after && String.starts_with ~prefix:before line && String.ends_with ~suffix:after line
-  | No_message -> false
+  | Silent -> false
 
 let trap_runs folder =
   let runs = ref 0 and held = ref 0 in

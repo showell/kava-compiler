@@ -1958,7 +1958,7 @@ let () =
       | Division_messages { overflow; zero } -> overflow ^ " / " ^ zero
       | Power_messages { overflow; negative } -> overflow ^ " / " ^ negative
       | Conversion_message { before; after } -> before ^ "<value>" ^ after
-      | No_message -> "nothing"
+      | Silent -> "nothing"
     in
     same_text "each trap's message, in met order" (String.concat "\n" (List.map (fun trap -> said (Trap_texts.messages ~file:"t.kava" tokens trap)) read.program_traps))
       (String.concat "\n"

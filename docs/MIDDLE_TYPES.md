@@ -409,7 +409,7 @@ type trap_messages =
   | Division_messages of { overflow : string; zero : string }
   | Power_messages of { overflow : string; negative : string }
   | Conversion_message of { before : string; after : string }
-  | No_message
+  | Silent  (* No_message until U8-b: the name lint refuses a negative constructor *)
   | Outside_message of string
   | Missing_message of string
 (* Trap_texts, the one home of every trap text (built at U8-b, as

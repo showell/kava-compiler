@@ -15,15 +15,15 @@ let token_spelling tokens index =
 
 (* The tokens from [first] up to [past], each as written, with nothing
    between them: `Math.abs`. *)
-let rec spellings_from tokens (first : Tokens.index) (past : Tokens.index) =
-  if (first :> int) >= (past :> int) then "" else token_spelling tokens first ^ spellings_from tokens (Tokens.next first) past
+let rec joined_spellings tokens (first : Tokens.index) (past : Tokens.index) =
+  if (first :> int) >= (past :> int) then "" else token_spelling tokens first ^ joined_spellings tokens (Tokens.next first) past
 
 let quoted tokens (trap : Trap.t) =
   let place = trap.anchor.operator in
   let spelling =
     match trap.operation with
     | Item_trap (Indexed | Stored) -> "[]"
-    | Integer_trap (Absolute, _) -> spellings_from tokens (index_at tokens place) (index_at tokens trap.position)
+    | Integer_trap (Absolute, _) -> joined_spellings tokens (index_at tokens place) (index_at tokens trap.position)
     | _ -> token_spelling tokens (index_at tokens place)
   in
   { spelling; place }
@@ -39,7 +39,7 @@ type messages =
   | Conversion_message of { before : string; after : string }
   | Outside_message of string
   | Missing_message of string
-  | No_message
+  | Silent
 
 let messages ~file tokens (trap : Trap.t) =
   let quoted = quoted tokens trap in
@@ -56,8 +56,8 @@ let messages ~file tokens (trap : Trap.t) =
     | Converted ->
       Conversion_message
         { before = "kava: " ^ quoted.spelling ^ " of "; after = Printf.sprintf " traps: no %s holds it %s" (Kava_types.spelling (Whole integer_type)) placed }
-    | Wrapped -> No_message)
-  | Kept _ -> No_message
+    | Wrapped -> Silent)
+  | Kept _ -> Silent
   | Item_trap Indexed -> Outside_message (said "item read outside the array")
   | Item_trap Stored -> Outside_message (said "item stored outside the array")
   | Item_trap Missing -> Missing_message (said (quoted.spelling ^ " of a key the Map doesn't hold"))
