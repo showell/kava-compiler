@@ -11,10 +11,10 @@
      (Kava_program.read's [program_traps]) has its strings there, written
      by Check_texts.string_literal; and every such string there, a place in
      the program's file with a line and a column, with or without a quoted
-     operation before it, is some trap's. A program with no `.checked.js`
-     that the port reads is a later layer when checked mode refused it at
-     the static cost check (U6, its refusal `kava: cost: ...`) or its
-     `.proved` refuses at the contracts (U7); any other differs.
+     operation before it, is some trap's. A program with no `.checked.js`, its
+     `.checked.refusal` judged by Strip_refusals' rule as the strip compare
+     judges a strip refusal, is a later layer (U6's cost check or U7's
+     contracts) or the port's same refusal; any other differs.
    - The trap runs. Each `.wasm-run` under the wasm oracles that prints a
      `kava: ` line prints one of its program's traps' messages
      (Trap_texts.messages), a conversion's as its text before the value and
@@ -90,11 +90,19 @@ let strings_passed ~file js =
 
 let passed_text = function Quoted_and_place text | Place_alone text -> text | Nothing_passed -> "nothing"
 
-(* The `.proved` oracle's refusal step, or "" for a read. *)
-let proved_step path =
-  match String.split_on_char '\n' (read (path ^ ".proved")) with
-  | _ :: second :: _ -> ( match String.split_on_char '\t' second with "refused" :: step :: _ -> step | _ -> "")
-  | _ -> ""
+(* A program checked mode refused, by Strip_refusals' rule (the strip
+   compare's): a later layer's (U6's or U7's), the middle's same refusal, or
+   a difference. *)
+let refused_verdict path (port : (Middle.Kava_program.read, Middle.Refusal.t) result) =
+  let proved =
+    match Strip_refusals.proved_outcome (read (path ^ ".proved")) with
+    | Some proved -> proved
+    | None ->
+      Printf.printf "trap texts: %s.proved is no `kava-proved 1` oracle\n" path;
+      exit 2
+  in
+  let middle = match port with Error (r : Middle.Refusal.t) -> Some (Printf.sprintf "kava: %s (line %d, column %d)\n" r.why r.position.line r.position.column) | Ok _ -> None in
+  Strip_refusals.verdict ~strip:(read (path ^ ".checked.refusal")) ~proved ~middle
 
 let checked_builds folder =
   let held = ref 0 and with_texts = ref 0 and no_text = ref 0 and checked_programs = ref 0 and later_layer = ref 0 in
@@ -104,11 +112,12 @@ let checked_builds folder =
       let checked = path ^ ".checked.js" in
       match (try Ok (Middle.Kava_program.read ~file (read path)) with e -> Error (Printexc.to_string e)) with
       | Error why -> differ path ("the read broke: " ^ why)
-      | Ok (Error (refusal : Middle.Refusal.t)) -> if Sys.file_exists checked then differ path ("the port refuses what checked mode built: " ^ refusal.why)
-      | Ok (Ok _) when not (Sys.file_exists checked) ->
-        let refusal = read (path ^ ".checked.refusal") in
-        if String.starts_with ~prefix:"kava: cost: " refusal || proved_step path = "contracts" then incr later_layer
-        else differ path ("the port reads a program checked mode refused: " ^ String.trim refusal)
+      | Ok port when not (Sys.file_exists checked) -> (
+        match refused_verdict path port with
+        | Later_cost | Later_contracts -> incr later_layer
+        | Matched _ -> ()
+        | Differs | Oracles_apart -> differ path ("checked mode refused it, and the port doesn't say so: " ^ String.trim (read (path ^ ".checked.refusal"))))
+      | Ok (Error (refusal : Middle.Refusal.t)) -> differ path ("the port refuses what checked mode built: " ^ refusal.why)
       | Ok (Ok program) ->
         incr checked_programs;
         let tokens = program.typed.ruled.owned.reader.tokens in
