@@ -1,0 +1,30 @@
+-- wasm_programs_compare.shale: kava programs compiled to wasm and run
+-- under node, held to their `.wasm-run` oracles (the wasm design's tier P;
+-- W3 on). From the repository's root:
+--
+--   shale scripts/wasm_programs_compare.shale
+--
+-- It builds checks/compare_wasm_programs.exe, which compiles every
+-- program with a `.wasm-run` oracle under oracles/wasm/programs and
+-- oracles/wasm/extra into a fresh scratch folder (a refusal counted by its
+-- reason, printed), then node runs checks/wasm_programs.mjs on it: each
+-- module's output and exit held byte for byte. It prints the held line,
+-- `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`,
+-- and fails on any difference.
+
+const WHO = "scripts/wasm_programs_compare.shale"
+const NODE_WANT = "wasm-programs: node runs the compiled kava modules"
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./checks/compare_wasm_programs.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "wasm-programs")
+  local written = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_wasm_programs.exe", "--", "oracles/wasm", real(folder)}, {timeout_ms = 120000, tail = 60})
+  print(trim(written.out))
+  if written.code ~= 0 then fail(WHO .. ": compiling the programs failed (above)") end
+  local r = run({"node", "checks/wasm_programs.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
+  print(trim(r.out))
+  if r.code ~= 0 then fail(WHO .. ": a module's run differs from its oracle (above)") end
+  return nil
+end
+
+main()

@@ -35,3 +35,10 @@
 (rule
  (alias runtest)
  (action (diff js_canvas_frames.expected js_canvas_frames.output)))
+
+; kava_to_wasm compiles a kava program to a wasm module (wasm/lowering).
+(executable
+ (name kava_to_wasm)
+ (modules kava_to_wasm)
+ (libraries wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

@@ -116,9 +116,7 @@ let statement_expression facts own ~at (e : expression) =
       List.iter
         (function
           | Single (Text _) -> ()
-          | Single e ->
-              expression facts own ~at:(Some position) e;
-              if Node_kinds.natural facts e = Some Value_kind.I64 then refuse "printing an i64" (Some position)
+          | Single e -> expression facts own ~at:(Some position) e
           | Spread (_, p) -> refuse "a spread argument" (Some p))
         arguments
   | _ -> expression facts own ~at e
@@ -190,7 +188,6 @@ let check (facts : Program_facts.t) (program : program) (traps : Trap.t list) : 
     let own = Program_facts.Binding_table.create 16 in
     List.iter (Program_facts.statement_declarations own) program.statements;
     let own = Program_facts.Binding_table.(let t = create 16 in iter (fun b _ -> replace t b ()) own; t) in
-    if program.captures then refuse "a top-level variable a closure captures" None;
     List.iter (statement facts own ~top:true ~at:None) program.statements;
     match traps with
     | trap :: _ -> refuse "a trap (traps come at W4)" (Some trap.position)

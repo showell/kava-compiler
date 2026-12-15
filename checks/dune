@@ -59,3 +59,12 @@
  (modules compare_wasm_runtime)
  (libraries compiler wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The wasm programs' compare (scripts/wasm_programs_compare.shale): each
+; `.wasm-run` oracle's program compiled by wasm/lowering, for
+; checks/wasm_programs.mjs to run under node and hold.
+(executable
+ (name compare_wasm_programs)
+ (modules compare_wasm_programs)
+ (libraries compiler wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
