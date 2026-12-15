@@ -85,7 +85,9 @@
 -- layer's inputs (paths under oracles/vm/programs, `js/tests/a.js`, `vm-extra/b.js`)
 -- already here, byte for byte, with its MANIFEST's lines, and seeds only
 -- new ones; a layer with no MANIFEST seeds whole. `reseed=vm` writes
--- the whole layer again; `reseed=<path>,<path>` writes those again. It
+-- the whole layer again; `reseed=<path>,<path>` writes those again; but
+-- either refuses, naming the files, if it would overwrite a `.counts`,
+-- `.every.counts` or `.log` (refused_counts_overwrite). It
 -- refuses uncommitted changes under the layer, and still runs the Roc
 -- over everything; what it keeps is put back after, and
 -- scripts/oracle_edit.shale recounts.
@@ -215,6 +217,26 @@ function split_counts(line, roc, ours, label)
   return ours .. "\njs-vm: steps " .. m.groups[1] .. " cells " .. (cells - roc.cells) .. " live " .. (live - roc.live) .. " collections " .. m.groups[4] .. "\n"
 end
 
+-- The Roc seeds only: a `.counts`, `.every.counts` or `.log` the layer
+-- holds is this repository's own (our VM's start-up line, our doubling
+-- schedule), so no refresh writes one again. Before anything runs, a
+-- reseed (`reseed=vm`, or `reseed=` naming a program) that would
+-- overwrite one stops, naming the files; a new program seeds as ever.
+function refused_counts_overwrite(plan)
+  if plan.mode == "new" then return nil end
+  local held = seed_files_by_key(plan.spec, plan.spec.programs)
+  local hit = {}
+  for key in sort(keys(held)) do
+    if plan.mode == "layer" or has_key(plan.named, key) then
+      for rel in sort(held[key]) do
+        if ends_with(rel, ".counts") or ends_with(rel, ".log") then push(hit, plan.spec.programs .. "/" .. rel) end
+      end
+    end
+  end
+  if #hit > 0 then fail(WHO .. ": the reseed would overwrite " .. #hit .. " counts files and logs, which are this repository's own, never the Roc's (oracles/README.md, \"Seeding\"): " .. join(take(hit, 10), ", ") .. "; a change to them is a deliberate edit (scripts/oracle_edit.shale)") end
+  return nil
+end
+
 -- An input's places: the printer [exe] on [library_name], written to
 -- [path] when it compiles (exit 0); nothing written when it is refused
 -- (exit 1). True when written.
@@ -249,6 +271,7 @@ function main()
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
   local commit = git_out({"rev-parse", "HEAD"})
   local plan = seed_plan(SEED, arg("reseed", ""), WHO)
+  refused_counts_overwrite(plan)
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
   local middle_commit = nil
   local middle_digest = nil

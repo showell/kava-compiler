@@ -220,6 +220,12 @@ exists:
 | `.counts` | js-vm `--counts`, both schedules (`Doubling`, `--collect-at-every-allocation`) | start-up's cells and live cells (the builtins, before the first step), then the program's own steps, cells, live cells, collections: the allocator, the collector's schedule and its roots, exactly | V4, V5 |
 | `.log` | js-canvas, as js/canvas.shale runs it | the canvas samples' logs (a copy of the goldens, checked equal at refresh) and canvas_rails' stops | V4's Canvas, V5, the drivers |
 
+**The one exception to start-up on a line of its own:** a canvas
+program that hears collections (`onCollect`) is told the heap's cells and
+live cells with start-up's in them (Canvas.sweep, vm/machine.ml), since
+that is what the program sees; so a new builtin moves such a log
+(`garbage_collection_heard.kava.log`).
+
 Beside the corpus, **this repository's own inputs**, `oracles/vm-extra/*.js`,
 for limits the corpus never reaches, each run as a console input (all its
 outputs): `core-library-forward.js` (`forward(10)` on the core library, a

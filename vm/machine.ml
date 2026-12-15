@@ -616,6 +616,7 @@ let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : in
     | Every_allocation -> Every_allocation_since (Heap_store.allocation_mark store)
   in
   let no_handler = { depth = 0; code = 0; pc = 0; base = 0; top = 0; kind = Bytecode.Catching } in
+  let machine =
   { store; stack = Array.make stack_start_capacity Heap.Undefined; numbers = Array.make stack_start_capacity 0.0; top = 0;
     frame_codes = Array.make frames_start_capacity 0; frame_pcs = Array.make frames_start_capacity 0;
     frame_bases = Array.make frames_start_capacity 0; frame_results = Array.make frames_start_capacity 0; depth = 0;
@@ -623,6 +624,18 @@ let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : in
     events = Events.at_start; code = main; pc = 0; base = 0; builtins; start_up_cells = Heap_store.cells_issued store; collecting = { due; collections = 0 };
     status = Run_status.running; steps = 0; effects = 0; budget = { step_limit; effect_limit; budgeted = The_program };
     turtle = Canvas.turtle_start }
+  in
+  (* Every start-up cell is reached from the builtins, the roots of the
+     whole run, whose properties can't be written: so none is ever freed,
+     and the program's counts are the run's less start-up's. A builtin made
+     but reached from no global would break both, so it stops here. *)
+  let live = live_count machine in
+  if live <> machine.start_up_cells then
+    Crash.crash
+      (Printf.sprintf
+         "Machine.started: %d start-up cells but %d of them reached from the builtins: a builtin made at start-up and named by no global would be freed and its cell reused, so the program's counts could not be the run's less start-up's"
+         machine.start_up_cells live);
+  machine
 
 (* Registers *)
 

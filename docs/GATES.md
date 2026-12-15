@@ -323,7 +323,9 @@ written:
   compile: the refresh stops on one that doesn't, for the owner to
   decide); nothing else is there,
   each output ends `[exit 0]` or `[exit 1]`, a counts file is a start-up
-  line then a counts line, or `none`, on both schedules alike, and the counts are the MANIFEST's
+  line then a counts line, or `none`, on both schedules alike, the
+  start-up line the same in every counts file (planted: one file's
+  start-up made 43; failed, naming both files), and the counts are the MANIFEST's
   (planted: `logs` misstated in the MANIFEST; failed, naming both counts).
 - *The stated refusals and stops*: each js/tests/refused program's `.out`
   ends `js: ` and what its first line states, exit 1, and each
@@ -442,10 +444,13 @@ against `.counts`; and with `--collect-at-every-allocation --counts`
 against `.every.counts`. The counts must have the refresh's shapes
 (START_UP, then COUNTS, the program's own counts) and stand where js-vm
 prints them, together, last on exit 0 and just before the last line on
-exit 1, and each counted run without it must be the plain run, with
+exit 1, and each counted run without them must be the plain run, with
 its exit code. Each canvas input (a `.log` beside it) is recorded as
 js-canvas, a sample at goldens.txt's frames, keys and clicks, a rail at 3
-frames, against `.log`. It prints a line a kind (`vm out`, `vm counts`, `vm
+frames, against `.log`. One exception to a new builtin moving only the
+start-up line: a canvas program that hears collections is told cells and
+live with start-up's in them (Canvas.sweep), so a new builtin moves its
+log too (`garbage_collection_heard.kava.log`). It prints a line a kind (`vm out`, `vm counts`, `vm
 every counts`, `vm logs`: N of M match), each differing input's first
 differing line after them; gates.shale requires each kind N of N, as many
 as the VM MANIFEST's `out-exit-0` and `out-exit-1` (the console kinds) and

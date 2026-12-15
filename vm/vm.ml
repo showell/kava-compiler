@@ -1314,7 +1314,8 @@ begin
 let started = (started_machine program settings) in
 (* Read before the first step: the machine is mutated as it runs. *)
 let start_up_cells = (Machine.start_up_cells started) in
-let start_up_live = (Machine.live_count started) in
+(* Machine.started holds every start-up cell live. *)
+let start_up_live = start_up_cells in
 let ({ machine = begun; program = _; _ } : session) = (start_effect_from (host) (program) (settings) (started)) in
 let ended = (drained_effect (host) (program) (begun)) in
 let ending = (match (standing_of (ended)) with
@@ -1323,7 +1324,6 @@ let ending = (match (standing_of (ended)) with
 | Uncaught (line) -> ((Uncaught (line) : ending))) in
 let live = (Machine.live_count ended) in
 let collections = (Machine.collections ended) in
-if live < start_up_live then Crash.crash (Printf.sprintf "Vm.run_effect: %d cells live at the end, fewer than start-up's %d: a start-up cell was freed, so the program's counts can't be start-up's less" live start_up_live);
 ({ ending = ending; steps = (Machine.steps ended); start_up_cells; start_up_live; program_cells = (Heap_store.cells_issued ((Machine.store ended))) - start_up_cells; program_live = live - start_up_live; collections = collections } : outcome)
 end
 

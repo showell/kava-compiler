@@ -39,7 +39,11 @@ those programs again. A refresh writes everything under `_seeding/`
 first and installs it only once the Roc has finished, so a run that stops
 partway changes nothing (the next run refuses while `_seeding/` is
 there); it refuses uncommitted changes under its layer, and recounts with
-`scripts/oracle_edit.shale` after.
+`scripts/oracle_edit.shale` after. The VM layer's `.counts`,
+`.every.counts` and `.log` files are never the Roc's once here (our
+start-up line, our doubling schedule): scripts/refresh_vm_oracles.shale
+refuses, naming them, any reseed that would overwrite one, `reseed=vm`
+included; a change to one is a deliberate edit.
 
 Each layer's `SEEDS` file (`front_end/SEEDS`, `middle/SEEDS`, `vm/SEEDS`,
 `vm/numbers/SEEDS`, `wasm/SEEDS`) names the roc-js-interpreter commit each
