@@ -85,7 +85,7 @@ let written_bindings statements =
     statements;
   written
 
-let exit_of (d : declared_function) =
+let exit_shape (d : declared_function) =
   let returns = ref 0 in
   Tree_nodes.iter (function Tree_nodes.A_statement (Return _) -> incr returns | _ -> ()) d.statements;
   let last_returns : bool = match List.rev d.statements with Return _ :: _ -> true | _ -> false in
@@ -108,7 +108,7 @@ let decided (facts : Program_facts.t) (program : program) ~(frees : (Escapes.t *
         in
         sizes.(u) <- size;
         let verdict =
-          if graph.is_recursive.(u) then Recursive
+          if graph.recursive_by_unit.(u) then Recursive
           else if Hashtbl.mem owners d.name then Owns_a_site
           else if (match frees with Some (_, passes) -> holds_a_proved_loop passes d.statements | None -> false) then Holds_a_proved_loop
           else if size > bound then Too_big
@@ -118,7 +118,7 @@ let decided (facts : Program_facts.t) (program : program) ~(frees : (Escapes.t *
         if verdict = Inlined then begin
           let written_set = written_bindings d.statements in
           let written = Array.of_list (Long_lists.mapi (fun i _ -> B.mem written_set (Binding.nth d.base i)) d.parameters.names) in
-          copies.(u) <- Some { callee = f; exit = exit_of d; written }
+          copies.(u) <- Some { callee = f; exit = exit_shape d; written }
         end
       end)
     graph.callee_first;
