@@ -43,6 +43,7 @@ type t = {
   mutable frames : frame list;
   mutable findings : finding list;  (* newest first *)
   mutable here : position;
+  mutable here_moves : int;  (* how often the walk has moved [here]: whether a walk moved it *)
   mutable in_class : string option;
   mutable declared : (position * Binding.t) list;  (* newest first *)
   mutable facts : Typing_facts.t;
@@ -59,7 +60,7 @@ let start ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~wri
   { classes; typed_names; signatures; expect_spans; is_typed_program; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
     literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; expects_met = Hashtbl.create 8; frames = []; findings = [];
-    here = { line = 1; column = 1; offset = 0; origin = Written }; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
+    here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
     signature_order = []; pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
     free_ends = Hashtbl.create 16; test_ends = [] }
 
@@ -123,3 +124,7 @@ let function_met state (definition : Ast.function_definition) =
   state.bodies_met <- number + 1;
   state.deferred <- { number; definition; frames = state.frames; here = state.here; in_class = state.in_class } :: state.deferred;
   state.findings <- Body number :: state.findings
+(* The walk moves [here] to a node that places what it refuses. *)
+let move_here state position =
+  state.here <- position;
+  state.here_moves <- state.here_moves + 1

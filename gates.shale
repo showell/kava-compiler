@@ -78,7 +78,7 @@ const FOUND = "found: 1598 of 1603 match (1392 Founds, 206 refusals); 5 differ a
 -- U5-1 compares the type rules' refusals before their walk, and every
 -- read program's lines whole: a judged program awaits the walk (U5-2),
 -- which ports it form by form, so that count falls as the walk grows.
-const PROVED_RULES = "proved rules: 1263 of 1603 match (830 reads, 433 refusals); 6 differ as listed (oracles/middle/divergences.txt); 308 await the typing walk; 26 refused by a later layer (contracts); 0 differ"
+const PROVED_RULES = "proved rules: 1453 of 1603 match (928 reads, 525 refusals); 6 differ as listed (oracles/middle/divergences.txt); 118 await the typing walk; 26 refused by a later layer (contracts); 0 differ"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,

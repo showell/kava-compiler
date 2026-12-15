@@ -172,3 +172,11 @@ val comparator_parameters_refusal : string
 val array_slot_refusal : parameter:string option -> Kava_types.shape -> string
 val rest_slot_refusal : Kava_types.shape -> string
 val callback_placed_refusal : string -> Kava_types.shape -> string
+
+(* A property's or an item's write refused (member_written, item_written,
+   typed_change). *)
+val typed_member_write_refusal : written:string -> object_text:string -> string -> string
+val array_property_refusal : key:string -> Kava_types.shape -> string
+val stepped_field_refusal : written:string -> Kava_types.shape -> string
+val store_index_refusal : written:string -> key:string -> string
+val item_changed_refusal : written:string -> Kava_types.shape -> string

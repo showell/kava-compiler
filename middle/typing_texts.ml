@@ -527,3 +527,19 @@ let rest_slot_refusal array =
 
 let callback_placed_refusal method_name array =
   "`" ^ method_name ^ "`'s callback on a " ^ name array ^ " must be written in place, so its parameters can be held: write `." ^ method_name ^ "((item) => ...)`"
+
+let typed_member_write_refusal ~written ~object_text key =
+  "`" ^ written ^ "`: `" ^ object_text ^ "` has no known type, and a typed class has a member `" ^ key ^ "`, which this write could reach: type `" ^ object_text
+  ^ "` as the class it holds"
+
+let array_property_refusal ~key array =
+  "a " ^ name array ^ "'s `" ^ key ^ "` isn't written: its items would no longer be its type: make a new array: `xs.slice(0, n)`"
+
+let stepped_field_refusal ~written shape = "`" ^ written ^ "` is stepped as a number, and it is " ^ name shape ^ ": type it as a number"
+
+let store_index_refusal ~written ~key =
+  "`" ^ written ^ "` stores at `" ^ key
+  ^ "`, which is no integer: an index is a whole number, and a store outside the array traps: type the index `i32` where it is declared, or convert it: `toI32(...)`"
+
+let item_changed_refusal ~written array =
+  "`" ^ written ^ "` is changed from its old value, an item of a " ^ name array ^ ", which may be `undefined`: write it a new value: `" ^ written ^ " = <a value>`"
