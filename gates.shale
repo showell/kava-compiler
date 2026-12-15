@@ -359,7 +359,7 @@ end
 -- middle, their strips run on node and on the VM against node's written
 -- output. Held exactly; about 11 s. The slow tier is on demand
 -- (scripts/programs_compare_slow.shale; docs/GATES.md).
-const PROGRAMS = "programs: 31 of 31 match (24 console, 7 canvas); 4 refused as expected (1 typing, 1 defaults, 2 math); 0 fail"
+const PROGRAMS = "programs: 33 of 33 match (24 console, 9 canvas); 2 refused as expected (1 typing, 1 defaults); 0 fail"
 function programs()
   local r = run({"shale", "scripts/programs_compare.shale"}, {timeout_ms = 300000, tail = 40})
   local m = re_find(r.out, "programs: [^\n]*")
