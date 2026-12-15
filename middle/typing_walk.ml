@@ -935,23 +935,16 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
   match target with
   | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
     let binding = State.variable_binding state variable in
-    let compound =
-      match operator with
-      | Combine combined -> (
-        Some (combined, combined))
-      | Logically _ -> None
-      | Set -> None
-    in
+    let combined = match operator with Combine combined -> Some combined | Logically _ | Set -> None in
     let read = name_operand state ~local ~slot ~name_at in
     let written_text =
-      match compound with
-      | Some (combined, _) -> local ^ " " ^ Typing_texts.compound_text combined ^ " " ^ spelling value
+      match combined with
+      | Some combined -> local ^ " " ^ Typing_texts.compound_text combined ^ " " ^ spelling value
       | None -> local ^ " = " ^ spelling value
     in
     let untyped_value () =
-      match compound with
-      | Some (combined, compound) ->
-        binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:Free ~trap:(`Compound (compound, at, edits_span span))
+      match combined with
+      | Some combined -> binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:Free ~trap:(`Compound (combined, at, edits_span span))
       | None -> free state value
     in
     let kept_value () =
@@ -967,10 +960,10 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
     | _ -> (
       match State.write_rule binding with
       | `Held shape -> (
-        match compound with
-        | Some (combined, compound) ->
+        match combined with
+        | Some combined ->
           let compound_written = local ^ " " ^ Expression_text.operator_spelling combined ^ " " ^ spelling value in
-          let known = binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:(Want shape) ~trap:(`Compound (compound, at, edits_span span)) in
+          let known = binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:(Want shape) ~trap:(`Compound (combined, at, edits_span span)) in
           Typing_locals.local_held state ~local ~variable ~shape ~known ~text:written_text ~written_as:(Writes compound_written) ~is_division:(combined = Divide) ~at;
           known
         | None ->
@@ -1055,10 +1048,9 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
   let implied_read () = site_kept state Member_read at (Declared field) in
   match change with
   | `Assigned (Ast.Combine combined, value) -> (
-    let compound = combined in
     implied_read ();
     let known =
-      binary state ~operator:combined ~left:field_operand ~right:(Code value) ~at ~span ~want:(Want field) ~trap:(`Compound (compound, at, edits_span span))
+      binary state ~operator:combined ~left:field_operand ~right:(Code value) ~at ~span ~want:(Want field) ~trap:(`Compound (combined, at, edits_span span))
     in
     let text = written ^ " " ^ Typing_texts.compound_text combined ^ " " ^ spelling value in
     match Typing_texts.fit_refusal known { text; is_division = is_quotient value; place; shape = field } with Some why -> State.refused state at why; known | None -> known)
@@ -1211,7 +1203,7 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
       | _ -> ());
      if method_name = "join" then Typing_arguments.operands_coerced state ~site:Joined ~operands:[ (receiver, known) ] ~at);
   match known with
-  | Declared (Array_of item) -> array_method state ~code ~item ~method_name ~arguments ~at ~span ~receiver:(spelled ())
+  | Declared (Array_of item) -> array_method state ~code ~item ~method_name ~arguments ~at ~receiver:(spelled ())
   | Declared (Map_of (key, value)) -> map_method state ~code ~key ~value ~method_name ~arguments ~at ~span
   | Declared (Set_of item) -> set_method state ~code ~item ~method_name ~arguments ~at
   | Declared (Instance class_name) -> instance_member state ~receiver ~class_name ~key:method_name ~called:(Some arguments) ~text:(fun () -> spelling code)
@@ -1395,8 +1387,7 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
    untyped code. Which arguments' walk is kept is chosen by the method
    before any is walked (the design's 4.2: `push`, `unshift` and `fill`
    hold their stores, every other method reads its arguments). *)
-and array_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.element list) ~at ~span ~receiver =
-  ignore span;
+and array_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.element list) ~at ~receiver =
   comparator_placed state ~method_name ~arguments ~item;
   let array = Kava_types.Array_of item in
   let text () = spelling code in
