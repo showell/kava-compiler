@@ -1,0 +1,310 @@
+-- scripts/race_timing.shale: a library (use("./race_timing.shale")) of the
+-- rules scripts/race.shale times a race by, apart from the race itself, so
+-- scripts/test_race_timing.shale can hold each to planted numbers. A port
+-- of roc-js-interpreter's benchmark_races/pinned_runs_and_box_health.shale
+-- and benchmark_races/timing_rules.shale (at 13fc2eb6), cut to what the
+-- wasm races use (docs/RACES.md, "The method"):
+--   - **a pinned run** (`pinned_run`): a contestant on core 1 under the
+--     box's timing lock, at nice 0, timed from outside, start to exit, its CPU time and peak
+--     memory beside, the box's health read before and after it;
+--   - **the box's health**: steal, other processes' share of core 1 and the
+--     load, each held to a bound; a run past one is tried again at most
+--     twice, then the timing stops;
+--   - **the order**: a warm-up round, discarded, then the rounds, the
+--     contestants taking turns within each (A B A B), never A A B B;
+--   - **the spread and the verdict**: each contestant's median, min, max
+--     and spread; the verdict on the medians, in words ("11% faster",
+--     "2.27x slower"), and a gap no wider than the wider spread said so.
+
+-- ── The box's health over a timed run ─────────────────────────────────────
+--
+-- `run`'s `cpus = {1}` keeps the contestant on core 1, but nothing keeps
+-- the box's other processes off it, and the hypervisor may take core 1's
+-- time for another guest (steal). So each pinned run reads /proc/stat and
+-- /proc/loadavg just before and just after itself:
+--   - **steal**: core 1's steal ticks over all its ticks in the run;
+--   - **others on core 1**: core 1's busy ticks (user, nice, system, irq,
+--     softirq) less the contestant's own CPU time, over all its ticks. The
+--     ticks are 10 ms and sampled, the CPU time is rusage, so
+--     HEALTH_GRACE_TICKS of others are forgiven before the share is held;
+--   - **load**: the 1-minute load average before and after, the box's; it
+--     lags and counts the contestant, so it is a backstop only.
+-- The bounds are the old races' (benchmark_races/LADDER.md, "The box's
+-- health", readings of 2026-11-29): steal 3.0%, others 5.0%, load 3.00.
+const CLK_TCK = 100
+const HEALTH_GRACE_TICKS = 3
+const HEALTH_STEAL_PM = 30
+const HEALTH_OTHERS_PM = 50
+const HEALTH_LOAD_CENTI = 300
+const HEALTH_RETRIES = 2
+const HEALTH_RETRY_WAIT_MS = 10000
+const WANT_PINNED = "race: /usr/bin/time reads a timed contestant's peak memory"
+
+-- A /proc file's text (Shale's `read` reaches no absolute path, so dd
+-- reads it).
+function proc_text(path)
+  local r = run({"dd", "if=" .. path, "status=none"}, {timeout_ms = 10000, whole = 65536})
+  if r.code ~= 0 then fail("scripts/race_timing.shale: dd of " .. path .. " exited " .. get(r, "code", -1) .. ": " .. r.out) end
+  return r.out
+end
+
+-- One cpu line of /proc/stat's text, as ticks: `{total, busy, steal}`.
+-- The fields are user, nice, system, idle, iowait, irq, softirq, steal (and
+-- guest, guest_nice, already inside user and nice).
+function cpu_ticks(stat, name)
+  for l in lines(stat) do
+    local w = words(l)
+    if #w >= 9 and w[1] == name then
+      local f = {}
+      for i = 2, 9 do push(f, tonumber(w[i])) end
+      local busy = f[1] + f[2] + f[3] + f[6] + f[7]
+      return {total = busy + f[4] + f[5] + f[8], busy = busy, steal = f[8]}
+    end
+  end
+  fail("scripts/race_timing.shale: /proc/stat has no `" .. name .. "` line")
+  return nil
+end
+
+-- A load average's text, "2.04", in hundredths: 204.
+function load_centi(s)
+  local m = re_find(s, "^([0-9]+)\\.([0-9][0-9])$")
+  if m == nil then fail("scripts/race_timing.shale: a load average of " .. json_write(s) .. " is not d.dd") end
+  return tonumber(m.groups[1]) * 100 + tonumber(m.groups[2])
+end
+
+-- The box now: core 1's ticks and the 1-minute load, in hundredths.
+function box_sample()
+  local core = cpu_ticks(proc_text("/proc/stat"), "cpu1")
+  local load = words(proc_text("/proc/loadavg"))[1]
+  return {total = core.total, busy = core.busy, steal = core.steal, load = load_centi(load)}
+end
+
+-- What core 1 did between two samples while a contestant pinned there took
+-- `cpu_ms` of CPU: `{ticks, steal, others, steal_pm, others_pm,
+-- load_before, load_after}`, the shares in thousandths of core 1's ticks.
+function box_health(before, after, cpu_ms)
+  local ticks = after.total - before.total
+  local steal = after.steal - before.steal
+  local ours = (cpu_ms * CLK_TCK + 500) // 1000
+  local others = after.busy - before.busy - ours
+  if others < 0 then others = 0 end
+  local held = others - HEALTH_GRACE_TICKS
+  if held < 0 then held = 0 end
+  local steal_pm = 0
+  local others_pm = 0
+  if ticks > 0 then
+    steal_pm = (steal * 1000 + ticks // 2) // ticks
+    others_pm = (held * 1000 + ticks // 2) // ticks
+  end
+  return {ticks = ticks, steal = steal, others = others, steal_pm = steal_pm, others_pm = others_pm, load_before = before.load, load_after = after.load}
+end
+
+-- Thousandths as a percent to the tenth: 23 is "2.3%".
+function pm_text(pm)
+  return (pm // 10) .. "." .. (pm % 10) .. "%"
+end
+
+-- Hundredths with two digits after the point: 204 is "2.04".
+function centi_text(c)
+  local frac = "" .. c % 100
+  if #frac < 2 then frac = "0" .. frac end
+  return (c // 100) .. "." .. frac
+end
+
+-- Milliseconds as seconds to the hundredth: 1234 is "1.23 s".
+function secs(ms)
+  return centi_text((ms + 5) // 10) .. " s"
+end
+
+-- A run's health as its `box:` line gives it.
+function health_text(h)
+  return "steal " .. pm_text(h.steal_pm) .. ", others on core 1 " .. pm_text(h.others_pm) .. " (" .. h.others .. " of " .. h.ticks .. " ticks), load " .. centi_text(h.load_before) .. " to " .. centi_text(h.load_after)
+end
+
+-- The bounds a run's health is past, as a sentence, or "" for none.
+function health_breaches(h)
+  local out = {}
+  if h.steal_pm > HEALTH_STEAL_PM then push(out, "steal " .. pm_text(h.steal_pm) .. " is over " .. pm_text(HEALTH_STEAL_PM)) end
+  if h.others_pm > HEALTH_OTHERS_PM then push(out, "others on core 1 " .. pm_text(h.others_pm) .. " is over " .. pm_text(HEALTH_OTHERS_PM)) end
+  local load = h.load_before
+  if h.load_after > load then load = h.load_after end
+  if load > HEALTH_LOAD_CENTI then push(out, "load " .. centi_text(load) .. " is over " .. centi_text(HEALTH_LOAD_CENTI)) end
+  return join(out, "; ")
+end
+
+-- What a guarded run does with one try's health, `retries` tries refused
+-- before it: `{action, line, why}`, `action` "keep" (its `box:` line),
+-- "retry" (a `box refused` line; wait and run again) or "refuse" (`why`,
+-- the stop's text).
+function guard_verdict(label, h, retries, ms, cpu_ms)
+  local past = health_breaches(h)
+  if past == "" then
+    local line = "box: " .. label .. ": " .. health_text(h)
+    if retries > 0 then line = line .. "; kept after " .. retries .. " refused" end
+    return {action = "keep", line = line, why = ""}
+  end
+  local line = "box refused, try " .. (retries + 1) .. " of " .. (HEALTH_RETRIES + 1) .. ": " .. label .. ": " .. past .. " (" .. health_text(h) .. ")"
+  if retries < HEALTH_RETRIES then return {action = "retry", line = line .. "; again in " .. secs(HEALTH_RETRY_WAIT_MS), why = ""} end
+  return {action = "refuse", line = line, why = "the box was not quiet in " .. (HEALTH_RETRIES + 1) .. " tries, the last: " .. past .. " (" .. health_text(h) .. "; " .. secs(ms) .. " wall, " .. secs(cpu_ms) .. " CPU)"}
+end
+
+-- A contestant's run, pinned to core 1 at nice 0 by Shale's `timing =
+-- true` (the box's timing lock: while it is held every other `shale` runs
+-- on core 0, and the run waits first for core 1 to go quiet; Shale's
+-- docs/SHALE-AGENTS.md, "Every run uses every CPU"): `{ended, code, out, ms,
+-- cpu_ms, rss_kb, health, retries}`. `ms` is the wall time from outside,
+-- start to exit; `cpu_ms` the whole run's user and system time (every
+-- thread's: V8's compiler and collector threads share the one core);
+-- `rss_kb` /usr/bin/time's `%M`, written to `time_file` (a build-mount
+-- path) so it never mixes with the output. `opts`: `timeout_ms`, `whole`,
+-- `want`, `label` (the `box:` lines' name) and `guard`, true for a timed
+-- run, which holds the health bounds (`guard_verdict`).
+function pinned_run(argv, time_file, opts)
+  local full = {"/usr/bin/time", "-f", "%M", "-o", real(dirname(time_file)) .. "/" .. basename(time_file)}
+  for a in argv do push(full, a) end
+  local retries = 0
+  local r = nil
+  local health = nil
+  while true do
+    if exists(time_file) then remove(time_file) end
+    local before = box_sample()
+    r = run(full, {timeout_ms = opts.timeout_ms, whole = opts.whole, want = WANT_PINNED .. "; " .. opts.want, nice = 0, timing = true})
+    health = box_health(before, box_sample(), r.cpu_ms)
+    if not opts.guard then break end
+    local v = guard_verdict(opts.label, health, retries, r.ms, r.cpu_ms)
+    print(v.line)
+    if v.action == "keep" then break end
+    if v.action == "refuse" then fail("scripts/race_timing.shale: a timed run of " .. opts.label .. " is refused: " .. v.why) end
+    retries = retries + 1
+    sleep(HEALTH_RETRY_WAIT_MS)
+  end
+  local rss = -1
+  if exists(time_file) then
+    local ls = lines(trim(read(time_file)))
+    local m = re_find(ls[#ls], "^([0-9]+)$")
+    if m ~= nil then rss = tonumber(m.group) end
+  end
+  if r.ended == "exit" and r.code == 0 and rss < 0 then fail("scripts/race_timing.shale: /usr/bin/time wrote no peak memory for " .. opts.label) end
+  return {ended = r.ended, code = get(r, "code", -1), out = r.out, ms = r.ms, cpu_ms = r.cpu_ms, rss_kb = rss, health = health, retries = retries}
+end
+
+-- A run's CPU time and peak memory beside its wall time: `(cpu 30.80 s,
+-- peak 5.2 MiB)`.
+function usage_text(cpu_ms, rss_kb)
+  local tenths = (rss_kb * 10 + 512) // 1024
+  return "(cpu " .. secs(cpu_ms) .. ", peak " .. (tenths // 10) .. "." .. (tenths % 10) .. " MiB)"
+end
+
+-- The warm-up's line, its words before the contestant's name so no reading
+-- of the per-run lines takes it for a run.
+function warm_up_text(who, ms, cpu_ms, rss_kb)
+  return "warm-up, discarded: " .. who .. " " .. secs(ms) .. " " .. usage_text(cpu_ms, rss_kb)
+end
+
+-- ── The order ─────────────────────────────────────────────────────────────
+
+-- A warm-up round of one run each, discarded, then `rounds` rounds, the
+-- contestants in `names`' order within each: each step `{who, i, warm}`,
+-- the warm-up's `i` 0.
+function race_order(names, rounds)
+  local out = {}
+  for who in names do push(out, {who = who, i = 0, warm = true}) end
+  for i = 1, rounds do
+    for who in names do push(out, {who = who, i = i, warm = false}) end
+  end
+  return out
+end
+
+-- ── The spread and the verdict ────────────────────────────────────────────
+
+-- A contestant's runs (in ms): `{min, median, max, spread_pm}`, the spread
+-- (max - min) / median in thousandths. An even count's median is its
+-- lower middle.
+function spread_of(list)
+  if #list == 0 then fail("scripts/race_timing.shale: a spread of no runs") end
+  local sorted = {}
+  for x in list do push(sorted, x) end
+  sort(sorted)
+  local lo = sorted[1]
+  local hi = sorted[#sorted]
+  local mid = sorted[(#sorted + 1) // 2]
+  local pm = 0
+  if mid > 0 then pm = ((hi - lo) * 1000 + mid // 2) // mid end
+  return {min = lo, median = mid, max = hi, spread_pm = pm}
+end
+
+-- The gap between two medians in thousandths of the smaller.
+function gap_pm(a, b)
+  local lo = a
+  local hi = b
+  if b < a then
+    lo = b
+    hi = a
+  end
+  if lo <= 0 then return 0 end
+  return ((hi - lo) * 1000 + lo // 2) // lo
+end
+
+-- Whether two spreads' medians are no further apart than the wider spread,
+-- so the runs don't tell them apart.
+function inside_spread(a, b)
+  local wider = a.spread_pm
+  if b.spread_pm > wider then wider = b.spread_pm end
+  return gap_pm(a.median, b.median) <= wider
+end
+
+-- A contestant's spread as a line gives it: `1.22 s (min 1.20, max 1.25,
+-- spread 4.1%)`.
+function spread_text(s)
+  return secs(s.median) .. " (min " .. centi_text((s.min + 5) // 10) .. ", max " .. centi_text((s.max + 5) // 10) .. ", spread " .. pm_text(s.spread_pm) .. ")"
+end
+
+-- How `a_ms` compares with `b_ms`, in the races' wording: faster as the
+-- share of b's time saved ("11% faster": 7.91 s against 8.86 s), slower as
+-- the share added under 2x ("2% slower") and as a multiple from 2x on
+-- ("2.27x slower"); "the same time" when the medians are equal. Percents
+-- round to the whole.
+function compared_text(a_ms, b_ms)
+  if a_ms == b_ms then return "the same time" end
+  if a_ms < b_ms then return ((b_ms - a_ms) * 100 + b_ms // 2) // b_ms .. "% faster" end
+  if a_ms < 2 * b_ms then return ((a_ms - b_ms) * 100 + b_ms // 2) // b_ms .. "% slower" end
+  return centi_text((a_ms * 100 + b_ms // 2) // b_ms) .. "x slower"
+end
+
+-- The verdict of `a` against `b` (each a spread_of), named: `kava-wasm is
+-- 11% faster than roc-wasm (7.91 s against 8.86 s)`, and when the gap is
+-- inside the wider spread, that said.
+function verdict_text(name_a, a, name_b, b)
+  local text = name_a .. " is " .. compared_text(a.median, b.median) .. " than " .. name_b .. " (" .. secs(a.median) .. " against " .. secs(b.median) .. ")"
+  if inside_spread(a, b) then
+    local wider = a.spread_pm
+    if b.spread_pm > wider then wider = b.spread_pm end
+    text = text .. ", inside the spread: gap " .. pm_text(gap_pm(a.median, b.median)) .. ", spread " .. pm_text(wider) .. "; the runs don't tell them apart"
+  end
+  return text
+end
+
+-- The worst of many runs' health (each box_health's): the most steal, the
+-- most others' share of core 1, and the load's range.
+function worst_health(hs)
+  local w = {steal_pm = 0, others_pm = 0, load_low = -1, load_high = 0, runs = 0}
+  for h in hs do
+    local lo = h.load_before
+    local hi = h.load_after
+    if hi < lo then
+      lo = h.load_after
+      hi = h.load_before
+    end
+    if h.steal_pm > w.steal_pm then w.steal_pm = h.steal_pm end
+    if h.others_pm > w.others_pm then w.others_pm = h.others_pm end
+    if w.load_low < 0 or lo < w.load_low then w.load_low = lo end
+    if hi > w.load_high then w.load_high = hi end
+    w.runs = w.runs + 1
+  end
+  if w.load_low < 0 then w.load_low = 0 end
+  return w
+end
+
+function worst_health_text(w)
+  return "steal at most " .. pm_text(w.steal_pm) .. ", others on core 1 at most " .. pm_text(w.others_pm) .. ", load " .. centi_text(w.load_low) .. " to " .. centi_text(w.load_high) .. ", over " .. w.runs .. " runs"
+end

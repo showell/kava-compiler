@@ -1,0 +1,154 @@
+-- scripts/test_race_timing.shale: scripts/race_timing.shale's rules held to
+-- planted numbers, none of them the box's (a port of roc-js-interpreter's
+-- benchmark_races/test_timing_rules.shale, at 13fc2eb6, cut to the rules
+-- kept). From the repository's root:
+--
+--   shale scripts/test_race_timing.shale
+--
+-- Five cases:
+--   - a planted run past each bound (steal, others on core 1, the load) is
+--     refused, naming the bound and its number; a quiet one, and a few
+--     ticks of noise inside the grace, pass;
+--   - a refused run is tried again at most twice, the kept run saying how
+--     many were refused, a third refusal a stop;
+--   - the order: a warm-up round, then the rounds, interleaved;
+--   - the spread, the gap and the "inside the spread" mark, worked by hand;
+--   - the verdict's words: "11% faster", "2% slower", "2.27x slower".
+-- It runs no program and takes well under a second.
+
+use("./race_timing.shale")
+
+const WHO = "scripts/test_race_timing.shale"
+
+function check(t, ok, what)
+  if ok then print("ok: " .. what) else
+    print("FAIL: " .. what)
+    t.failed = t.failed + 1
+  end
+  return nil
+end
+
+-- A planted pair of samples: core 1 ran `busy` ticks of `ticks`, `steal`
+-- of them stolen, the load going from `l1` to `l2` hundredths.
+function planted(ticks, busy, steal, l1, l2)
+  local before = {total = 1000000, busy = 400000, steal = 2000, load = l1}
+  local after = {total = 1000000 + ticks, busy = 400000 + busy, steal = 2000 + steal, load = l2}
+  return {before = before, after = after}
+end
+
+function the_bounds(t)
+  -- 1,000 ticks, the contestant's 9.9 s of CPU: 990 ticks its own, 2
+  -- others', inside the grace.
+  local q = planted(1000, 992, 0, 150, 160)
+  local h = box_health(q.before, q.after, 9900)
+  check(t, h.others == 2 and h.others_pm == 0, "two ticks of others are inside the grace: 0.0%")
+  check(t, health_breaches(h) == "", "a quiet run passes")
+  check(t, health_text(h) == "steal 0.0%, others on core 1 0.0% (2 of 1000 ticks), load 1.50 to 1.60", "a quiet run's text: " .. health_text(h))
+  local o = planted(1000, 1050, 0, 150, 160)
+  local ho = box_health(o.before, o.after, 9900)
+  check(t, ho.others_pm == 57, "60 ticks of others, 57 past the grace: 5.7%: " .. ho.others_pm)
+  check(t, health_breaches(ho) == "others on core 1 5.7% is over 5.0%", "others past their bound are refused: " .. health_breaches(ho))
+  local o2 = planted(1000, 1040, 0, 150, 160)
+  check(t, health_breaches(box_health(o2.before, o2.after, 9900)) == "", "others at 4.7% pass")
+  local s = planted(1000, 960, 31, 150, 160)
+  check(t, health_breaches(box_health(s.before, s.after, 9600)) == "steal 3.1% is over 3.0%", "steal past its bound is refused")
+  local s2 = planted(1000, 960, 30, 150, 160)
+  check(t, health_breaches(box_health(s2.before, s2.after, 9600)) == "", "steal at its bound exactly passes")
+  local l = planted(1000, 992, 0, 280, 301)
+  check(t, health_breaches(box_health(l.before, l.after, 9900)) == "load 3.01 is over 3.00", "a load past its bound, after the run, is refused")
+  local all = planted(1000, 1200, 50, 320, 310)
+  check(t, health_breaches(box_health(all.before, all.after, 9000)) == "steal 5.0% is over 3.0%; others on core 1 29.7% is over 5.0%; load 3.20 is over 3.00", "every bound past is named: " .. health_breaches(box_health(all.before, all.after, 9000)))
+  local n = planted(1000, 980, 0, 150, 150)
+  check(t, box_health(n.before, n.after, 9950).others == 0, "a contestant's CPU over core 1's busy ticks leaves others at 0")
+  check(t, cpu_ticks("cpu  1 2 3 4 5 6 7 8 9 10\ncpu1 10 20 30 40 50 60 70 80 0 0\n", "cpu1").busy == 10 + 20 + 30 + 60 + 70, "a cpu line's busy ticks are user, nice, system, irq and softirq")
+  check(t, cpu_ticks("cpu1 10 20 30 40 50 60 70 80 0 0\n", "cpu1").total == 360, "its total counts idle, iowait and steal too")
+  check(t, load_centi("2.04") == 204, "a load average's text in hundredths")
+  local w = worst_health({h, ho})
+  check(t, worst_health_text(w) == "steal at most 0.0%, others on core 1 at most 5.7%, load 1.50 to 1.60, over 2 runs", "the worst of two runs: " .. worst_health_text(w))
+  return nil
+end
+
+-- A guarded run's tries, as pinned_run makes them, over planted healths:
+-- the verdicts in order, until one is kept or refused.
+function tries(hs)
+  local out = {}
+  local retries = 0
+  for h in hs do
+    local v = guard_verdict("fib", h, retries, 2000, 1900)
+    push(out, v)
+    if v.action ~= "retry" then return out end
+    retries = retries + 1
+  end
+  return out
+end
+
+function the_retries(t)
+  local quiet = planted(1000, 992, 0, 150, 160)
+  local busy = planted(1000, 1100, 0, 150, 160)
+  local q = box_health(quiet.before, quiet.after, 9900)
+  local b = box_health(busy.before, busy.after, 9900)
+  local once = tries({q})
+  check(t, #once == 1 and once[1].action == "keep" and once[1].line == "box: fib: " .. health_text(q), "a quiet run is kept at once: " .. once[1].line)
+  local again = tries({b, q})
+  check(t, #again == 2 and again[1].action == "retry" and again[2].action == "keep", "a refused try, then a quiet one: kept after one retry")
+  check(t, starts_with(again[1].line, "box refused, try 1 of 3: fib: others on core 1 10.7% is over 5.0%") and ends_with(again[1].line, "; again in 10.00 s"), "the refused try's line names the bound and the wait: " .. again[1].line)
+  check(t, ends_with(again[2].line, "; kept after 1 refused"), "the kept run's line says how many were refused: " .. again[2].line)
+  local never = tries({b, b, b, q})
+  check(t, #never == 3 and never[3].action == "refuse", "three refused tries stop: no third retry")
+  check(t, find(never[3].why, "the box was not quiet in 3 tries, the last: others on core 1 10.7% is over 5.0%") ~= nil and find(never[3].why, "2.00 s wall, 1.90 s CPU") ~= nil, "the stop names the tries, the bound and the run: " .. never[3].why)
+  return nil
+end
+
+function the_order(t)
+  local got = {}
+  for s in race_order({"roc-wasm", "kava-wasm"}, 3) do
+    local mark = ""
+    if s.warm then mark = "w" end
+    push(got, s.who .. s.i .. mark)
+  end
+  check(t, join(got, " ") == "roc-wasm0w kava-wasm0w roc-wasm1 kava-wasm1 roc-wasm2 kava-wasm2 roc-wasm3 kava-wasm3", "a warm-up round, then the rounds interleaved: " .. join(got, " "))
+  check(t, warm_up_text("roc-wasm", 1234, 1200, 8704) == "warm-up, discarded: roc-wasm 1.23 s (cpu 1.20 s, peak 8.5 MiB)", "the warm-up's line says it was discarded")
+  return nil
+end
+
+function the_spread(t)
+  local a = spread_of({1100, 1000, 1050})
+  check(t, a.min == 1000 and a.median == 1050 and a.max == 1100, "min, median and max of 1.10, 1.00 and 1.05 s")
+  check(t, a.spread_pm == 95, "the spread is (max - min) / median, 9.5%: " .. a.spread_pm)
+  check(t, spread_text(a) == "1.05 s (min 1.00, max 1.10, spread 9.5%)", "its text: " .. spread_text(a))
+  check(t, spread_of({1000, 2000, 3000, 4000}).median == 2000, "an even count's median is its lower middle")
+  check(t, gap_pm(1000, 1050) == 50 and gap_pm(1050, 1000) == 50, "the gap of 1.00 and 1.05 s is 5.0%, either way round")
+  local b = spread_of({1000, 1010, 1020})
+  local c = spread_of({1500, 1510, 1520})
+  check(t, not inside_spread(b, c), "a 49% gap between two 2% spreads is a result")
+  local d = spread_of({1000, 1030, 1060})
+  local e = spread_of({1020, 1040, 1080})
+  check(t, inside_spread(d, e), "a 1.0% gap inside a 5.8% spread is not")
+  check(t, verdict_text("kava-wasm", d, "roc-wasm", e) == "kava-wasm is 1% faster than roc-wasm (1.03 s against 1.04 s), inside the spread: gap 1.0%, spread 5.8%; the runs don't tell them apart", "and its verdict says so: " .. verdict_text("kava-wasm", d, "roc-wasm", e))
+  check(t, verdict_text("kava-wasm", b, "roc-wasm", c) == "kava-wasm is 33% faster than roc-wasm (1.01 s against 1.51 s)", "a result's verdict says only its words: " .. verdict_text("kava-wasm", b, "roc-wasm", c))
+  return nil
+end
+
+function the_words(t)
+  check(t, compared_text(7910, 8860) == "11% faster", "7.91 s against 8.86 s is 11% faster: " .. compared_text(7910, 8860))
+  check(t, compared_text(6180, 11390) == "46% faster", "6.18 s against 11.39 s is 46% faster: " .. compared_text(6180, 11390))
+  check(t, compared_text(5420, 5330) == "2% slower", "5.42 s against 5.33 s is 2% slower: " .. compared_text(5420, 5330))
+  check(t, compared_text(19900, 10000) == "99% slower", "just under 2x is a percent: " .. compared_text(19900, 10000))
+  check(t, compared_text(22700, 10000) == "2.27x slower", "2x and over is a multiple: " .. compared_text(22700, 10000))
+  check(t, compared_text(5000, 5000) == "the same time", "equal medians: " .. compared_text(5000, 5000))
+  return nil
+end
+
+function main()
+  local t = {failed = 0}
+  the_bounds(t)
+  the_retries(t)
+  the_order(t)
+  the_spread(t)
+  the_words(t)
+  if t.failed > 0 then fail(WHO .. ": " .. t.failed .. " checks failed") end
+  print("test_race_timing: every check passed")
+  return nil
+end
+
+main()
