@@ -24,6 +24,7 @@ type shared = {
   runtime_first : int;
   globals : (int * Value_kind.t) B.t;
   mutable global_kinds : Value_kind.t list;  (* reversed, past the heap's *)
+  mutable global_count : int;  (* global_kinds' length *)
   constants : Buffer.t;
   constant_addresses : (string, int) Hashtbl.t;
   runtime_calls : (int, unit) Hashtbl.t;
@@ -42,6 +43,7 @@ let shared_of_facts facts =
     runtime_first = start_index + 1 + List.length facts.Program_facts.function_order;
     globals = B.create 16;
     global_kinds = [];
+    global_count = 0;
     constants = Buffer.create 64;
     constant_addresses = Hashtbl.create 16;
     runtime_calls = Hashtbl.create 8;
@@ -103,8 +105,9 @@ let place_of_binding ctx binding =
         | Some (index, kind) -> Global_place (index, kind)
         | None ->
             let kind = binding_kind_known ctx binding in
-            let index = 1 + List.length ctx.shared.global_kinds in
+            let index = 1 + ctx.shared.global_count in
             ctx.shared.global_kinds <- kind :: ctx.shared.global_kinds;
+            ctx.shared.global_count <- ctx.shared.global_count + 1;
             B.replace ctx.shared.globals binding (index, kind);
             Global_place (index, kind))
       else
@@ -179,7 +182,12 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
   | Number (f, _) -> (
       match hint with
       | F64 -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64
-      | I64 -> add ctx (Wasm_instr.I64_const (Int64.of_float f)); Some Value_kind.I64
+      | I64 ->
+          (* kava proves an integer context's literal whole; a fraction
+             here is its bug, never truncated. *)
+          if Float.of_int (Float.to_int f) <> f || Float.abs f > 9007199254740991.0 then
+            failwith (Printf.sprintf "kava bug: the literal %h in an integer's place" f);
+          add ctx (Wasm_instr.I64_const (Int64.of_float f)); Some Value_kind.I64
       | Boolean_i32 -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64)
   | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean_i32
   | Name ("NaN", Global _, _) -> add ctx (Wasm_instr.F64_const Float.nan); Some Value_kind.F64
@@ -228,20 +236,25 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       tested ctx test;
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       let label = Code.if_ ctx.code (Block_type.Value (Value_kind.value_type kind)) in
-      known ctx ~kind yes;
+      widened ctx ~kind yes;
       Code.else_ ctx.code label;
-      known ctx ~kind no;
+      widened ctx ~kind no;
       Code.end_ ctx.code label;
       Some kind
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; _ } ->
-      List.iter (function Single a -> known ctx ~kind:Value_kind.F64 a | Spread _ -> invalid_arg "Lower: a spread") arguments;
+      List.iter (function Single a -> widened ctx ~kind:Value_kind.F64 a | Spread _ -> invalid_arg "Lower: a spread") arguments;
       (match key with
        | "floor" -> numeric ctx F64_floor | "ceil" -> numeric ctx F64_ceil | "trunc" -> numeric ctx F64_trunc
        | "abs" -> numeric ctx F64_abs | "sqrt" -> numeric ctx F64_sqrt
        | "min" -> numeric ctx F64_min | "max" -> numeric ctx F64_max
        | "fround" -> numeric ctx F32_demote_f64; numeric ctx F64_promote_f32
        | _ -> invalid_arg "Lower: a Math method Lower_refusals refuses");
-      Some Value_kind.F64
+      (* Where typing proves the answer an integer (Math.floor of an
+         i64), the double is whole and inside ±(2^53 - 1): exact. *)
+      (match kind_or ~hint:Value_kind.F64 (Node_kinds.natural facts e) with
+       | I64 -> numeric ctx Numeric_op.I64_trunc_sat_f64_s; Some Value_kind.I64
+       | F64 -> Some Value_kind.F64
+       | Boolean_i32 -> failwith "kava bug: a Math method's answer is a boolean")
   | Call { callee = Name (_, slot, _); arguments; _ } ->
       let binding = slot_binding slot in
       let f =
@@ -249,11 +262,11 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
         | Some (_, f) -> f
         | None -> invalid_arg "Lower: a call of no top-level function"
       in
-      let kinds = Program_facts.parameter_kinds f in
+      let kinds = Array.of_list (Program_facts.parameter_kinds f) in
       List.iteri
         (fun i argument ->
-          match argument, List.nth_opt kinds i with
-          | Single a, Some (Some kind) -> known ctx ~kind a
+          match argument with
+          | Single a when i < Array.length kinds && kinds.(i) <> None -> known ctx ~kind:(Option.get kinds.(i)) a
           | _ -> invalid_arg "Lower: an argument with no parameter kind")
         arguments;
       add ctx (Wasm_instr.Call (Func_index.of_int (function_index ctx.shared binding)));
@@ -264,6 +277,15 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
 and known ctx ~kind e =
   match value ctx ~hint:kind e with
   | Some k when k = kind -> ()
+  | _ -> failwith "kava bug: an operand's kind is not its operation's"
+
+(* Lowers [e] as a value of [kind], an integer widened where kava's types
+   take it as a number (a conditional's arm beside a number, Math's
+   argument): exact, as kava's integers are inside ±(2^53 - 1). *)
+and widened ctx ~kind e =
+  match value ctx ~hint:kind e, kind with
+  | Some k, _ when k = kind -> ()
+  | Some Value_kind.I64, Value_kind.F64 -> numeric ctx Numeric_op.F64_convert_i64_s
   | _ -> failwith "kava bug: an operand's kind is not its operation's"
 
 (* A test's truth as an i32. *)
@@ -278,10 +300,14 @@ let print_routine (kind : Value_kind.t) ~is_last =
   | Boolean_i32, true -> Runtime.print_boolean_routine
   | Boolean_i32, false -> Runtime.write_boolean_routine
 
-(* console.log: each value then a space, the last a newline. A literal
-   text is one constant with its separator. An i64 prints through f64:
-   kava's i64 range is ±(2^53 - 1) (middle/kava_integers.mli,
-   safe_integer_range), every value of which a double holds exactly. *)
+(* console.log: every argument evaluated first, in order, each into a
+   local (a call among them may print), then each written: a value then a
+   space, the last a newline. A literal text is one constant with its
+   separator. An i64 prints through f64: kava's i64 range is ±(2^53 - 1)
+   (middle/kava_integers.mli, safe_integer_range), every value of which a
+   double holds exactly. *)
+type printed_value = Printed_text of string | Printed_local of int * Value_kind.t
+
 let printed ctx arguments =
   let count = List.length arguments in
   let text_written text =
@@ -290,17 +316,32 @@ let printed ctx arguments =
     runtime_call ctx (own_routine Runtime.write_all_routine)
   in
   if count = 0 then text_written "\n";
+  let evaluated =
+    Long_lists.map
+      (fun argument ->
+        match argument with
+        | Single (Text s) -> Printed_text s
+        | Single e ->
+            let kind =
+              match kind_or ~hint:Value_kind.F64 (value ctx ~hint:Value_kind.F64 e) with
+              | I64 -> numeric ctx Numeric_op.F64_convert_i64_s; Value_kind.F64
+              | kind -> kind
+            in
+            let local = new_local ctx kind in
+            add ctx (Wasm_instr.Local_set (Local_index.of_int local));
+            Printed_local (local, kind)
+        | Spread _ -> invalid_arg "Lower: a spread")
+      arguments
+  in
   List.iteri
-    (fun i argument ->
+    (fun i printed_value ->
       let is_last : bool = i = count - 1 in
-      match argument with
-      | Single (Text s) -> text_written (s ^ if is_last then "\n" else " ")
-      | Single e ->
-          let kind = kind_or ~hint:Value_kind.F64 (value ctx ~hint:Value_kind.F64 e) in
-          if kind = Value_kind.I64 then numeric ctx Numeric_op.F64_convert_i64_s;
-          runtime_call ctx (own_routine (print_routine kind ~is_last))
-      | Spread _ -> invalid_arg "Lower: a spread")
-    arguments
+      match printed_value with
+      | Printed_text s -> text_written (s ^ if is_last then "\n" else " ")
+      | Printed_local (local, kind) ->
+          add ctx (Wasm_instr.Local_get (Local_index.of_int local));
+          runtime_call ctx (own_routine (print_routine kind ~is_last)))
+    evaluated
 
 let combined ctx place operator value_expression =
   let kind = place_kind place in
@@ -413,14 +454,14 @@ let start shared (program : program) =
 
 let top_function shared (f : Program_facts.top_function) =
   let definition = f.definition in
-  let kinds = Program_facts.parameter_kinds f in
+  let kinds = Array.of_list (Program_facts.parameter_kinds f) in
   let result = match f.signature with Some { result = Some shape; _ } -> Value_kind.of_shape shape | _ -> None in
   let ctx = context shared ~result ~next_local:(List.length definition.parameters.names) in
   let parameters =
     Long_lists.mapi
       (fun i _ ->
-        match List.nth_opt kinds i with
-        | Some (Some kind) ->
+        match if i < Array.length kinds then kinds.(i) else None with
+        | Some kind ->
             B.replace ctx.locals (Binding.nth definition.base i) (i, kind);
             Value_kind.value_type kind
         | _ -> invalid_arg "Lower: a parameter with no kind")

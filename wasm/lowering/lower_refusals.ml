@@ -68,6 +68,14 @@ let rec expression facts own ~at (e : expression) =
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } ->
       (* kava's arity rule holds each method's count of arguments. *)
       if not (List.mem key math_methods) then refuse (Printf.sprintf "`Math.%s`" key) (Some position);
+      (* kava's typing settles no answer for some of Math's methods of an
+         integer (`Math.min(a, 1.5)`), so none is lowered: convert first. *)
+      List.iter
+        (function
+          | Single a when Node_kinds.natural facts a = Some Value_kind.I64 ->
+              refuse "Math's methods of an integer (convert it with toNumber first)" (Some position)
+          | _ -> ())
+        arguments;
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; position; _ } ->
       refuse "console.log used as a value" (Some position)

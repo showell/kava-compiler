@@ -36,13 +36,17 @@ let module_of_read (read : Kava_program.read) : (Wasm_module.t, Lower_refusals.r
       let area = aligned_8 (Memory_layout.data_start + Buffer.length shared.constants) in
       let calls = Hashtbl.fold (fun index () calls -> index :: calls) shared.runtime_calls [] in
       let block = Runtime.block ~first ~area ~heap:false ~frees:false ~calls:(List.sort compare calls) in
+      (* Each function type interned once, in first-met order. *)
+      let type_indexes = Hashtbl.create 16 in
       let types = ref [] in
-      let type_index signature =
-        let rec find i = function
-          | [] -> types := Long_lists.append !types [ signature ]; i
-          | s :: rest -> if s = signature then i else find (i + 1) rest
-        in
-        Type_index.of_int (find 0 !types)
+      let type_index (signature : function_type) =
+        match Hashtbl.find_opt type_indexes signature with
+        | Some index -> Type_index.of_int index
+        | None ->
+            let index = Hashtbl.length type_indexes in
+            Hashtbl.replace type_indexes signature index;
+            types := signature :: !types;
+            Type_index.of_int index
       in
       let fd_write = type_index { parameters = [ I32; I32; I32; I32 ]; results = [ I32 ] } in
       let exit_type = type_index { parameters = [ I32 ]; results = [] } in
@@ -67,7 +71,7 @@ let module_of_read (read : Kava_program.read) : (Wasm_module.t, Lower_refusals.r
       let constants = Buffer.contents shared.constants in
       Ok
         { empty with
-          types = !types;
+          types = List.rev !types;
           function_imports = [ import "fd_write" fd_write; import "proc_exit" exit_type ];
           codes = Long_lists.append lowered_codes runtime_codes;
           memories = [ Limits.memory ~min_pages:1 ];

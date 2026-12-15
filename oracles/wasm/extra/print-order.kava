@@ -1,0 +1,4 @@
+// console.log evaluates every argument before it writes any: f prints first.
+function f(): number { console.log("inside"); return 2; }
+console.log(1, f());
+console.log(f(), "after", f());

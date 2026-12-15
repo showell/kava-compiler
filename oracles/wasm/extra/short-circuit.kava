@@ -1,0 +1,8 @@
+// && and || evaluate their right side only when they must, in order.
+let g: number = 0;
+function t(): boolean { g = g + 1; console.log("t", g); return true; }
+function f(): boolean { g = g + 10; console.log("f", g); return false; }
+console.log(f() && t(), t() || f(), t() && f(), f() || t());
+console.log(g);
+const c: boolean = t() ? f() : t();
+console.log(c ? 1 : 2.5);

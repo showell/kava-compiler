@@ -33,6 +33,8 @@ let () =
   refused "let a: i32 = 1;\na = a + 1;\nconsole.log(a > 0);" "a trap (traps come at W4)";
   compiled "let a: i32 = 1;\nconsole.log(a > 0, a === 1);";
   refused "console.log(Math.round(1.5));" "`Math.round`";
+  refused "const a: i64 = -3;\nconsole.log(Math.abs(a), Math.min(a, 1.5));" "Math's methods of an integer (convert it with toNumber first)";
+  compiled "const a: number = -3;\nconsole.log(Math.abs(a), Math.min(a, 1.5));";
   compiled "console.log(Math.floor(1.5));";
   compiled "console.log(Math.min(1, 2));";
   refused "console.log(\"a\" + \"b\");" "a string beyond a printed literal (strings come at W5)";

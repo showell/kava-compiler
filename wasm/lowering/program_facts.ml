@@ -63,7 +63,7 @@ let of_read (read : Kava_program.read) : t =
           let signature = Typing_facts.Function_map.find_opt definition.number typing.signatures in
           let f = { definition; signature } in
           Binding_table.remove top_level binding;
-          Binding_table.replace functions binding (List.length !order, f);
+          Binding_table.replace functions binding (Binding_table.length functions, f);
           order := f :: !order
       | _ -> ())
     program.statements;

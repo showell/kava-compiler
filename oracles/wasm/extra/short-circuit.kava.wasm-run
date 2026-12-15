@@ -1,0 +1,12 @@
+f 10
+t 11
+t 12
+f 22
+f 32
+t 33
+false true false true
+33
+t 34
+f 44
+2.5
+[exit 0]

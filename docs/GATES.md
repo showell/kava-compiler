@@ -541,6 +541,19 @@ writing take-calls for takes (failed, the take programs named); every
 program whose oracle refuses at `defaults` refused by the port at `tree`
 (failed, 39 named with both steps).
 
+Then **the wasm programs compare** (`scripts/wasm_programs_compare.shale`,
+held by gates.shale's WASM_RUNS): every program with a `.wasm-run` oracle,
+under `oracles/wasm/programs/` (its count held to `oracles/wasm/MANIFEST`'s
+`runs`) and `oracles/wasm/extra/` (held to that folder's MANIFEST, one
+program a line, each expected output node's), compiled to wasm by
+`wasm/lowering/` (`checks/compare_wasm_programs.exe`) and run under node by
+`checks/wasm_programs.mjs`, a WASI host of fd_write and proc_exit: what it
+wrote to files 1 and 2, then `[exit <code>]`, byte for byte the oracle. A
+program the lowering doesn't compile yet is counted by its "not compiled
+yet" reason; kava refusing a program with a run oracle, or the lowering
+stopping on kava's bug, is a difference. A missing oracle fails it. Its
+line: `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`.
+
 Then **the programs compare** (`scripts/programs_compare.shale`, which
 runs `checks/compare_programs.exe` and then node): the old repository's
 real programs, whole, end to end, so nothing that works today regresses

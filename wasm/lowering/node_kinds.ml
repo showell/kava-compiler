@@ -6,8 +6,12 @@
    in a judged program the site's shape must agree, and a site typing has
    no shape for is kava's bug (the coverage gate), never a refusal. An
    unjudged program has no tables, so its operations take the rule alone.
-   A bare number literal has no kind of its own: it takes its context's
-   ([None] here). *)
+   A number literal, and an operation of literals alone (`2 * 3`, `-1`),
+   has no kind of its own: typing keeps it as a literal (Known.Literal,
+   which keys no site; Typing_state.add_operation_shape) and it takes its
+   context's kind ([None] here). A conditional has no site: its kind is
+   its arms' (the design's 3.3, the either rule), a number where one arm
+   is a number and the other an integer. *)
 
 open Ast
 
@@ -45,28 +49,39 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
   | Name (("NaN" | "Infinity"), Global _, _) -> Some Value_kind.F64
   | Name (_, Local { binding; _ }, _) -> Program_facts.binding_kind facts binding
   | Unary { operator = Not; _ } -> Some Value_kind.Boolean_i32
-  (* A signed number literal is a literal: it takes its context's kind,
-     as typing does, which keys some (`-0.5` an argument of a function)
-     and not others (`-1` Math.sqrt's). *)
-  | Unary { operator = Negate | Plus; operand = Number _; _ } -> None
-  | Unary { operand; position; _ } ->
-      site_kind facts Typing_facts.Unary_operation position ~what:"a unary operation" ~expected:(natural facts operand)
-  | Binary { operator; left; right; position; _ } ->
-      let expected =
-        if is_comparison operator then Some Value_kind.Boolean_i32
-        else match natural facts left with Some k -> Some k | None -> natural facts right
-      in
-      site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected
-  | Logical (_, left, right) | Conditional (_, left, right) -> (
-      match natural facts left with Some k -> Some k | None -> natural facts right)
+  | Unary { operand; position; _ } -> (
+      match natural facts operand with
+      | None -> None
+      | expected -> site_kind facts Typing_facts.Unary_operation position ~what:"a unary operation" ~expected)
+  | Binary { operator; _ } when is_comparison operator -> Some Value_kind.Boolean_i32
+  | Binary { left; right; position; _ } -> (
+      match natural facts left, natural facts right with
+      | None, None -> None
+      | Some k, _ | None, Some k -> site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some k))
+  | Logical _ -> Some Value_kind.Boolean_i32
+  | Conditional (_, yes, no) -> (
+      match arm_kind facts yes, arm_kind facts no with
+      | Some a, Some b when a = b -> Some a
+      | Some k, None | None, Some k -> Some k
+      | None, None -> None
+      | Some (Value_kind.I64 | Value_kind.F64), Some (Value_kind.I64 | Value_kind.F64) -> Some Value_kind.F64
+      | Some _, Some _ -> failwith "kava bug: a conditional's arms are a boolean and a number")
+
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when Program_facts.result_kind facts binding = None -> None
   | Call { position; callee; _ } ->
       let expected =
         match callee with
-        | Member { receiver = Name ("Math", Global _, _); _ } -> Some Value_kind.F64
+        | Member { receiver = Name ("Math", Global _, _); _ } -> None  (* a number, or an integer of an integer *)
         | Name (_, Local { binding; _ }, _) -> Program_facts.result_kind facts binding
         | _ -> None
       in
       site_kind facts Typing_facts.Call position ~what:"a call" ~expected
   | _ -> None
 
+(* A conditional's arm's kind: its own, or a number for a fractional
+   literal, which no integer holds (`t ? a : 0.5` is a number). *)
+and arm_kind facts (e : expression) =
+  match e with
+  | Number (f, _) | Unary { operator = Negate | Plus; operand = Number (f, _); _ } ->
+      if Float.is_integer f then None else Some Value_kind.F64
+  | _ -> natural facts e

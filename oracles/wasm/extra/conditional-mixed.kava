@@ -1,0 +1,7 @@
+// A conditional of an i64 arm and a number arm is a number: neither truncates.
+const t: boolean = false;
+const a: i64 = 3;
+console.log(t ? a : 1.5);
+console.log(t ? 1.5 : a);
+console.log(!t ? a : 1.5);
+if (t ? a : 0.5) { console.log("y"); }
