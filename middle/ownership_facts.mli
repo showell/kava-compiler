@@ -27,13 +27,22 @@ type held_mode = Owned | Owned_const | In_out | Lent
 type held = { binding : Binding.t; name : string; mode : held_mode; owner : Ast.function_number option }
 
 (* Where a handed-over value goes: returned or thrown out of its function;
-   bound to a name a declaration or an assignment gives it (None for a name
-   the program doesn't declare); into a destructuring pattern's names;
-   stored into a value (an array literal's item, an object literal's field,
-   an assignment to a field or an item, a method's `own` argument such as
-   `xs.push(own v)`, a class's methods); a call's `own` argument, by the
-   callee's binding when it is a name the program declares; or captured by
-   a closure written here. *)
+   bound to a name a declaration or an assignment gives it; into a
+   destructuring pattern's names; stored into a value (an array literal's
+   item, an object literal's field, an assignment to a field or an item, a
+   method's `own` argument such as `xs.push(own v)`, a class's methods); a
+   call's `own` argument; or captured by a closure written here.
+
+   When each option is None, so a reader treats it as unknown:
+   - [Bound None]: the name has no variable of the program's (its slot is
+     Global, Undeclared or Unresolved, Ownership_names.variable), so where
+     the value went is not a binding the program holds;
+   - [Own_argument { callee = None; _ }]: the callee is no name with a
+     variable (a computed callee such as `fs[0](own s)`, or a global's
+     name), so which function took the value is unknown. A method's `own`
+     argument is Stored, never this. A [Some] callee names a variable,
+     which may hold a function the program declares or any other function
+     value. *)
 type into =
   | Returned
   | Thrown

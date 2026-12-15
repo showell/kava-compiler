@@ -379,6 +379,27 @@ The parallel `takes` and `take_calls` lists become one list. `Append.form`
 has no reader and is dropped. `moves` is read by checked mode alone, so it
 moves to `output`.
 
+**Amended (W8, the wasm design's Q3, decided yes):** U3's output also
+carries what the rules proved about held values, for W8's escapes
+(`wasm/escapes.ml`) to read rather than derive again
+(middle/ownership_facts.mli has the types and when each option is None):
+
+```ocaml
+type held = { binding; name; mode : Owned | Owned_const | In_out | Lent; owner : function_number option }
+type into = Returned | Thrown | Bound of Binding.t option | Unpacked | Stored
+          | Own_argument of { callee : Binding.t option; number : int } | Captured
+type handover = { binding; name; at : position; into : into }
+type Ownership.t = { appends; takes; held : held list; handovers : handover list }
+```
+
+A Lent or In_out parameter is never kept by its function; an owned
+variable's value has one name and leaves it only at its handovers. Each is
+recorded where the walk judges it (a hold where the variable is declared
+or its function entered, a handover where the walk spends an owned
+variable), once. `kava-found 1` prints neither, so its oracles don't move;
+the plants in test/test_middle.ml and the census in checks/compare_found.ml
+(its `handovers:` line) hold them.
+
 ## U8 traps and their texts (against checked mode; PROVISIONAL)
 
 ```ocaml

@@ -557,6 +557,18 @@ passes it to the driver, and the middle refresh holds FoundLines.roc's
 purpose (the owner's call), the oracle says the port's outcome, edited by
 hand (oracles/README.md, "Editing an oracle"), so the compare holds every
 program to its oracle alike. gates.shale's `FOUND` holds the summary line exactly.
+The same run takes the handover census (W8, the wasm design's Q3): U3's
+proved holds and owned handovers (Ownership_facts' `held` and
+`handovers`), which no oracle prints, held to what the reader and the
+oracle do say. In each found program, the holds are one for each `own`
+declaration and each named parameter written `own`, `lent` or `inout`;
+each handover is of a variable with an owned hold; and each move the
+`.found` oracle holds is some handover's place. A program breaking one
+fails the driver, named. Its line counts the handovers by where they go,
+so a drop in one kind shows: `handovers: H in P programs (r returned, t
+thrown, b bound, u unpacked, s stored, o own arguments, c captured); holds
+K (o owned, c owned const, i inout, l lent); moves M of M at a handover;
+D differ`.
 Planted once each, on the generated U3, before the hand U3 (middle/ownership*.ml) replaced it: the bridge turning every local
 slot Undeclared (failed, programs named with their moves and appends
 lost); the printer

@@ -784,16 +784,41 @@ let handovers_outcome text =
              (List.map (fun (h : Ownership_facts.handover) -> Printf.sprintf "%s %s %s" h.name (place h.at) (into h.into)) found.handovers))))
 
 let () =
-  let plants = [
-    "let t = s", "own let s = \"a\";\nlet t = s;\nconsole.log(t);\n";
-    "f(own s)", "function f(own x) {\n  return x;\n}\nown let s = [1];\nconsole.log(f(own s));\n";
-    "push(own v)", "own const q = [];\nown let v = [\"x\"];\nq.push(own v);\nconsole.log(q.length);\n";
-    "closure", "own let s = [1];\nconst g = () => s.length;\nconsole.log(g());\n";
-    "lent and inout", "function f(lent a, inout b) {\n  b.push(a.length);\n}\nown const a = [1];\nown const b = [];\nf(lent a, inout b);\nconsole.log(b.length);\n";
-    "destructure", "own let s = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n";
-    "loop", "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nconsole.log(t);\n";
-  ] in
-  List.iter (fun (name, text) -> print_endline ("PLANT " ^ name ^ ": " ^ handovers_outcome text)) plants
+  (* U3's holds and handovers (Ownership_facts' held and handovers), each
+     destination beside a near miss that hands nothing over. *)
+  same_text "a declaration binds a handed-over owned value: Bound, to its new name"
+    (handovers_outcome "own let s = \"a\";\nlet t = s;\nconsole.log(t);\n") "held [s#0 Owned top] handovers [s 2:9 Bound #1]";
+  same_text "near miss: a read of it lends it, and hands nothing over"
+    (handovers_outcome "own let s = \"a\";\nlet n = s.length;\nconsole.log(n, s);\n") "held [s#0 Owned top] handovers []";
+  same_text "an `own` argument to a declared function: Own_argument, its callee and number; and its parameter returned"
+    (handovers_outcome "function f(own x) {\n  return x;\n}\nown let s = [1];\nconsole.log(f(own s));\n")
+    "held [s#1 Owned top, x#2 Owned function] handovers [x 2:10 Returned, s 5:19 Own_argument #0 0]";
+  same_text "near miss: lent to a `lent` parameter, it is a Lent hold and no handover"
+    (handovers_outcome "function f(lent x) {\n  return x.length;\n}\nown let s = [1];\nconsole.log(f(lent s));\n")
+    "held [s#1 Owned top, x#2 Lent function] handovers []";
+  same_text "a method's `own` argument: Stored, into its receiver"
+    (handovers_outcome "own const q = [];\nown let v = [\"x\"];\nq.push(own v);\nconsole.log(q.length);\n")
+    "held [q#0 Owned_const top, v#1 Owned top] handovers [v 3:12 Stored]";
+  same_text "near miss: a plain variable handed with `own` is spent, but holds nothing proved"
+    (handovers_outcome "own const q = [];\nlet v = [\"x\"];\nq.push(own v);\nconsole.log(q.length);\n")
+    "held [q#0 Owned_const top] handovers []";
+  same_text "a closure written here takes an owned value: Captured, at its function"
+    (handovers_outcome "own let s = [1];\nconst g = () => s.length;\nconsole.log(g());\n") "held [s#0 Owned top] handovers [s 2:11 Captured]";
+  same_text "near miss: a closure over a plain variable takes nothing owned"
+    (handovers_outcome "let s = [1];\nconst g = () => s.length;\nconsole.log(g());\n") "held [] handovers []";
+  same_text "a destructuring takes it apart: Unpacked"
+    (handovers_outcome "own let s = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n") "held [s#0 Owned top] handovers [s 2:16 Unpacked]";
+  same_text "`lent` and `inout` parameters are holds, with no handover"
+    (handovers_outcome
+       "function f(lent a, inout b) {\n  b.push(a.length);\n}\nown const a = [1];\nown const b = [];\nf(lent a, inout b);\nconsole.log(b.length);\n")
+    "held [a#1 Owned_const top, b#2 Owned_const top, a#3 Lent function, b#4 In_out function] handovers []";
+  same_text "a loop's body, walked until its head settles, gives its handover once"
+    (handovers_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nconsole.log(t);\n")
+    "held [s#0 Owned top] handovers [s 4:7 Bound #1]";
+  same_text "near miss: two places in the body are two handovers"
+    (handovers_outcome
+       "own let s = \"a\";\nlet t = \"\";\nlet u = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n  u = s;\n  s = \"c\";\n}\nconsole.log(t, u);\n")
+    "held [s#0 Owned top] handovers [s 5:7 Bound #1, s 7:7 Bound #2]"
 
 let () =
   (* Ownership_names: a use after a hand-over, and an owned `const` given a value. *)
