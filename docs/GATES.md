@@ -580,7 +580,12 @@ The trap census (wasm/lowering/lower_traps.ml: one outcome per trap,
 checked or kept) is held too: `oracles/wasm/census.txt` byte for byte, and
 each program's count against its `.proved` trap count; a difference in
 either counts in `d`. Its line: `TRAPS: n of n recorded; c checked, k
-kept; 0 moved, 0 elided`.
+kept; 0 moved, 0 elided`. Every program with a `.wasm-refusal` oracle (the
+Roc's refusal, in words that are not ours) is compiled too, so a crash
+there is a difference: its outcome (our "not compiled yet" text, kava's
+refusal, or `compiled`) is held byte for byte by `oracles/wasm/refusals.txt`.
+Its line: `REFUSALS: n programs the Roc refuses, each held: r refused not
+compiled yet, k refused by kava, c compiled`.
 
 Then **the programs compare** (`scripts/programs_compare.shale`, which
 runs `checks/compare_programs.exe` and then node): the old repository's

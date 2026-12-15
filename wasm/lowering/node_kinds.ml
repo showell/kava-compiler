@@ -84,9 +84,13 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
       match natural facts receiver with
       | Some (Value_kind.Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
       | _ -> None)
+  (* An arithmetic operation's kind: its operands', a number where either
+     is one (kava widens an i32 beside a number). *)
   | Binary { left; right; position; _ } -> (
       match natural facts left, natural facts right with
       | None, None -> None
+      | Some Value_kind.F64, _ | _, Some Value_kind.F64 ->
+          site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.F64)
       | Some k, _ | None, Some k -> site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some k))
   | Logical _ -> Some Value_kind.Boolean_i32
   | Conditional (_, yes, no) -> (
@@ -99,18 +103,23 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
 
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when Program_facts.result_kind facts binding = None -> None
   | Call { position; callee; _ } ->
+      (* A method's answer by its receiver's kind: a string's, an array's;
+         any other's is typing's alone (Lower_refusals names it). *)
+      let receiver_kind = match callee with Member { receiver; _ } -> natural facts receiver | _ -> None in
+      let is_text : bool = receiver_kind = Some Value_kind.Text_boxed in
+      let is_array : bool = match receiver_kind with Some (Value_kind.Array_boxed _) -> true | _ -> false in
       let expected =
         match callee with
         | Member { receiver = Name ("Math", Global _, _); _ } -> None  (* a number, or an integer of an integer *)
         | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.F64
         | Name (("toI32" | "toI64" | "divTrunc" | "divFloor"), (Global _ | Undeclared), _) -> Some Value_kind.I64
         | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.I64
-        | Member { key = "slice"; _ } -> Some Value_kind.Text_boxed
-        | Member { key = "charCodeAt"; _ } -> Some Value_kind.F64
-        | Member { key = "indexOf"; _ } -> Some Value_kind.I64
-        | Member { key = "includes"; _ } -> Some Value_kind.Boolean_i32
-        | Member { key = "push"; _ } -> Some Value_kind.I64
-        | Member { key = "join"; _ } -> Some Value_kind.Text_boxed
+        | Member { key = "slice"; _ } when is_text -> Some Value_kind.Text_boxed
+        | Member { key = "charCodeAt"; _ } when is_text -> Some Value_kind.F64
+        | Member { key = "indexOf"; _ } when is_text -> Some Value_kind.I64
+        | Member { key = "includes"; _ } when is_text -> Some Value_kind.Boolean_i32
+        | Member { key = "push"; _ } when is_array -> Some Value_kind.I64
+        | Member { key = "join"; _ } when is_array -> Some Value_kind.Text_boxed
         | Name (_, Local { binding; _ }, _) -> Program_facts.result_kind facts binding
         | _ -> None
       in

@@ -58,6 +58,10 @@ let () =
   refused "const x: i32 = 6;\nconsole.log(x & 3);" "the operator `&`";
   compiled "const x: number = 6;\nconsole.log(x % 3);";
   refused "console.log(typeof 1);" "`typeof`";
+  refused "console.log(\"10\" < 9);" "a string's order compared with a value that is not a string";
+  compiled "console.log(\"1\" === 1, 1 !== \"1\");";
+  compiled "console.log(\"10\" < \"9\");";
+  refused "const xs: i32[] = [1, 2, 3];\nfor (const v of xs.slice(0, 2)) console.log(v);" "the method `slice` of an array (W6 lowers push, length and a string[]'s join)";
   refused "const x: number = 1;\nconsole.log(x ?? 2);" "the operator `??`";
   refused "const x: number = 1;\nconsole.log(x && 2);" "`&&` or `||` of values that are not booleans";
   compiled "const x: boolean = true;\nconsole.log(x && false);";

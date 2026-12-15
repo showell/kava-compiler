@@ -15,10 +15,15 @@
    oracles/wasm/census.txt, held byte for byte so a dropped trap can't
    pass, and its count is held to the middle oracle's `.proved` trap count
    where one exists; the totals print as the TRAPS line. Prints the
-   refusals' counts by reason. Usage: compare_wasm_programs <oracles/wasm> <out folder>. *)
+   refusals' counts by reason. Every program with a `.wasm-refusal` oracle
+   (the Roc's refusal, whose words are not ours) is compiled too, so a
+   crash there is a difference: its outcome, our refusal's text, kava's
+   refusal or "compiled", is a line of oracles/wasm/refusals.txt, held
+   byte for byte; the totals print as the REFUSALS line. Usage:
+   compare_wasm_programs <oracles/wasm> <out folder>. *)
 
-(* The `.wasm-run` files under [folder], sorted, in one walk. *)
-let oracles_under folder =
+(* The files under [folder] ending in [suffix], sorted, in one walk. *)
+let files_under ~suffix folder =
   let rec walk folder found =
     let entries = Sys.readdir folder in
     Array.sort compare entries;
@@ -26,11 +31,13 @@ let oracles_under folder =
       (fun found entry ->
         let path = Filename.concat folder entry in
         if Sys.is_directory path then walk path found
-        else if Filename.check_suffix entry ".wasm-run" then path :: found
+        else if Filename.check_suffix entry suffix then path :: found
         else found)
       found entries
   in
   List.rev (walk folder [])
+
+let oracles_under = files_under ~suffix:".wasm-run"
 
 let file_lines path = String.split_on_char '\n' (In_channel.with_open_bin path In_channel.input_all)
 
@@ -135,6 +142,34 @@ let () =
         Printf.printf "DIFFER oracles/wasm/census.txt: this run's census (%s) is not the held one\n"
           (Filename.concat output "census.txt")
       end;
+      (* The `.wasm-refusal` programs: each compiled, its outcome held. *)
+      let refusal_lines = Buffer.create 4096 in
+      let lowering_refused = ref 0 and kava_refused_too = ref 0 and compiled_too = ref 0 in
+      List.iter
+        (fun oracle ->
+          let source = Filename.chop_suffix oracle ".wasm-refusal" in
+          let text = In_channel.with_open_bin source In_channel.input_all in
+          let outcome =
+            match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) text with
+            | exception (Failure why | Invalid_argument why) ->
+                incr kava_bugs;
+                Printf.printf "DIFFER %s: %s\n" source why;
+                "crashed: " ^ why
+            | Compiled _ -> incr compiled_too; "compiled"
+            | Kava_refused why -> incr kava_refused_too; "kava refused: " ^ why
+            | Lowering_refused refusal -> incr lowering_refused; Wasm_lowering.Lower_refusals.text refusal
+          in
+          Buffer.add_string refusal_lines (Printf.sprintf "%s\t%s\n" source outcome))
+        (files_under ~suffix:".wasm-refusal" (Filename.concat oracles "programs"));
+      let refusals_text = Buffer.contents refusal_lines in
+      Out_channel.with_open_bin (Filename.concat output "refusals.txt") (fun c -> output_string c refusals_text);
+      let held_refusals = Filename.concat oracles "refusals.txt" in
+      if (if Sys.file_exists held_refusals then In_channel.with_open_bin held_refusals In_channel.input_all else "") <> refusals_text then begin
+        incr census_differ;
+        Printf.printf "DIFFER oracles/wasm/refusals.txt: this run's (%s) is not the held one\n" (Filename.concat output "refusals.txt")
+      end;
+      Printf.printf "REFUSALS: %d programs the Roc refuses, each held: %d refused not compiled yet, %d refused by kava, %d compiled\n"
+        (!lowering_refused + !kava_refused_too + !compiled_too) !lowering_refused !kava_refused_too !compiled_too;
       Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, 0 elided\n" (!total.checked + !total.kept)
         !expected_traps !total.checked !total.kept;
       Out_channel.with_open_bin (Filename.concat output "manifest.txt") (fun c ->

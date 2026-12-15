@@ -13,9 +13,9 @@
    context's kind (a hint): an integer context's literal is an i64.const.
 
    Strings (W5): a string is the runtime's (String_layout), a NaN-boxed
-   i64; a module that uses one gets the heap. W5's modules never free: the
-   frees are W8's (the design's 3.7), so the heap only grows, by design,
-   not a leak.
+   i64; a module that uses one gets the heap. No value is freed: those
+   frees are W8's (the design's 3.7). Only an array's or an object's
+   growth frees the block it leaves (Program_module).
 
    Arrays and objects (W6): each a NaN-boxed i64 of the runtime's, an
    array's items laid out by its items' type (Item_layout), an object's
@@ -340,20 +340,25 @@ let array_length ctx =
   numeric ctx Numeric_op.I32_wrap_i64;
   record_load ctx Memory_access.I64_load ~align:3 ~offset:Memory_layout.record_length_offset
 
-(* The address of the item at the i64 index in local [index] (none: the
-   first) of the array in local [array], as an i32. *)
+(* An item's index, in a local: none (the first item), an i64 (a read's
+   or a store's), or an i32 (a for-of's place). *)
+type item_index = First_item | Index_i64 of int | Index_i32 of int
+
+(* The address of the item at [index] of the array in local [array], as an
+   i32: the one home of an item's place. *)
 let item_address ctx ~array ~index layout =
   local_get ctx array;
   numeric ctx Numeric_op.I32_wrap_i64;
   record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_items_offset;
+  let shifted () =
+    let shift = Item_layout.shift layout in
+    if shift > 0 then (i32_const ctx shift; numeric ctx Numeric_op.I32_shl);
+    numeric ctx Numeric_op.I32_add
+  in
   match index with
-  | None -> ()
-  | Some i ->
-      local_get ctx i;
-      numeric ctx Numeric_op.I32_wrap_i64;
-      let shift = Item_layout.shift layout in
-      if shift > 0 then (i32_const ctx shift; numeric ctx Numeric_op.I32_shl);
-      numeric ctx Numeric_op.I32_add
+  | First_item -> ()
+  | Index_i64 i -> local_get ctx i; numeric ctx Numeric_op.I32_wrap_i64; shifted ()
+  | Index_i32 i -> local_get ctx i; shifted ()
 
 (* The item at the address on the stack, [offset] past it, as its kind. *)
 let item_loaded ctx layout ~offset =
@@ -446,6 +451,15 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
           | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.I64)
       | _ -> known ctx ~kind:Value_kind.F64 operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.F64)
   | Unary { operator = Plus; operand; _ } -> value ctx ~hint operand
+  (* `===` or `!==` of a string and a value that is not one: both walked,
+     in order, for what they do; the answer is known, false or true. *)
+  | Binary { operator = (Strict_equal | Strict_not_equal) as operator; left; right; _ }
+    when (Node_kinds.natural facts left = Some Value_kind.Text_boxed) <> (Node_kinds.natural facts right = Some Value_kind.Text_boxed) ->
+      List.iter
+        (fun side -> match value ctx ~hint:Value_kind.F64 side with Some _ -> add ctx Wasm_instr.Drop | None -> ())
+        [ left; right ];
+      i32_const ctx (if operator = Strict_equal then 0 else 1);
+      Some Value_kind.Boolean_i32
   | Binary { operator; left; right; _ } when Node_kinds.is_comparison operator ->
       (* The operands' kind: one's, or the other's when one is a bare
          literal; a number where one is a number and the other an integer
@@ -456,8 +470,8 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
         | Some k, _ -> k
         | None, right_kind -> kind_or ~hint:Value_kind.F64 right_kind
       in
-      widened ctx ~kind left;
-      widened ctx ~kind right;
+      known ctx ~kind left;
+      known ctx ~kind right;
       (match kind with Text_boxed -> text_compared ctx operator | _ -> numeric ctx (comparison kind operator));
       Some Value_kind.Boolean_i32
   | Binary { operator = Add; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Text_boxed ->
@@ -529,7 +543,7 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       let i = new_local ctx Value_kind.I64 in
       local_set ctx i;
       item_trap_checked ctx position Trap.Indexed ~array:a ~index:i;
-      item_address ctx ~array:a ~index:(Some i) layout;
+      item_address ctx ~array:a ~index:(Index_i64 i) layout;
       item_loaded ctx layout ~offset:0;
       Some (item_kind kind)
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ } ->
@@ -556,13 +570,13 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
   | Call { callee = Member { receiver; key = "slice"; _ }; arguments; _ } ->
       known ctx ~kind:Value_kind.Text_boxed receiver;
       (match arguments with
-       | [ Single start; Single stop ] -> widened ctx ~kind:Value_kind.F64 start; widened ctx ~kind:Value_kind.F64 stop
+       | [ Single start; Single stop ] -> known ctx ~kind:Value_kind.F64 start; known ctx ~kind:Value_kind.F64 stop
        | _ -> invalid_arg "Lower: a slice Lower_refusals refuses");
       runtime_call ctx Runtime.slice_routine;
       Some Value_kind.Text_boxed
   | Call { callee = Member { receiver; key = "charCodeAt"; _ }; arguments = [ Single index ]; _ } ->
       known ctx ~kind:Value_kind.Text_boxed receiver;
-      widened ctx ~kind:Value_kind.F64 index;
+      known ctx ~kind:Value_kind.F64 index;
       read_call ctx String_reads.char_code_at_routine;
       Some Value_kind.F64
   | Call { callee = Member { receiver; key = ("indexOf" | "includes") as key; _ }; arguments = [ Single sought ]; _ } ->
@@ -575,14 +589,14 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
   | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ]; _ } ->
       known ctx ~kind:Value_kind.Text_boxed s;
       known ctx ~kind:Value_kind.Text_boxed sought;
-      widened ctx ~kind:Value_kind.F64 from;
+      known ctx ~kind:Value_kind.F64 from;
       read_call ctx String_reads.index_of_routine;
       Some Value_kind.I64
   | Binary { operator; left; right; position; _ } ->
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       (* A number's operand may be an i32, which kava widens exactly. *)
-      widened ctx ~kind left;
-      widened ctx ~kind right;
+      known ctx ~kind left;
+      known ctx ~kind right;
       let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap ((Overflow | Remainder), _) -> true | _ -> false in
       binary_applied ctx kind operator ~position ~is_wanted;
       Some kind
@@ -599,13 +613,13 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       tested ctx test;
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       let label = Code.if_ ctx.code (Block_type.Value (Value_kind.value_type kind)) in
-      widened ctx ~kind yes;
+      known ctx ~kind yes;
       Code.else_ ctx.code label;
-      widened ctx ~kind no;
+      known ctx ~kind no;
       Code.end_ ctx.code label;
       Some kind
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; _ } ->
-      List.iter (function Single a -> widened ctx ~kind:Value_kind.F64 a | Spread _ -> invalid_arg "Lower: a spread") arguments;
+      List.iter (function Single a -> known ctx ~kind:Value_kind.F64 a | Spread _ -> invalid_arg "Lower: a spread") arguments;
       (match key with
        | "floor" -> numeric ctx F64_floor | "ceil" -> numeric ctx F64_ceil | "trunc" -> numeric ctx F64_trunc
        | "round" -> rounded ctx
@@ -625,13 +639,13 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
      checked on its value as a double, exact for an integer too. *)
   | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
       kept_recorded ctx at;
-      widened ctx ~kind:Value_kind.F64 a;
+      known ctx ~kind:Value_kind.F64 a;
       Some Value_kind.F64
   | Call { callee = Name (("toI32" | "toI64"), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
       let is_converted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Converted, _) -> true | _ -> false in
       match trap_found ctx at ~is_wanted:is_converted with
       | Some trap ->
-          widened ctx ~kind:Value_kind.F64 a;
+          known ctx ~kind:Value_kind.F64 a;
           Lower_traps.converted_checked (emitter ctx) ctx.shared.census trap;
           Some Value_kind.I64
       | None ->
@@ -695,10 +709,17 @@ and rounded ctx =
   numeric ctx Numeric_op.F64_ge;
   add ctx Wasm_instr.Select
 
-(* Lowers [e] as a value of [kind]; any other kind is kava's bug. *)
+(* Lowers [e] as a value of [kind], the one home of how a value meets
+   its place: of its own kind, or an integer where kava's types take it as
+   a number, widened exactly (kava's integers are inside ±(2^53 - 1), and
+   kava admits only an i32 there, never an i64). Every place a value goes
+   comes through here: an operand, an argument, a declaration, an
+   assignment, a returned value, an item and a field. Any other kind is
+   kava's bug. *)
 and known ctx ~kind e =
-  match value ctx ~hint:kind e with
-  | Some k when Value_kind.equal k kind -> ()
+  match value ctx ~hint:kind e, kind with
+  | Some k, _ when Value_kind.equal k kind -> ()
+  | Some Value_kind.I64, Value_kind.F64 -> numeric ctx Numeric_op.F64_convert_i64_s
   | _ -> failwith "kava bug: an operand's kind is not its operation's"
 
 (* An array literal of [kind]: a new array of its count of items (the
@@ -719,7 +740,7 @@ and array_made ctx kind items =
     (fun i item ->
       match item with
       | Single v ->
-          item_address ctx ~array:a ~index:None layout;
+          item_address ctx ~array:a ~index:First_item layout;
           item_value ctx kind v;
           add ctx (Wasm_instr.Store (Item_layout.store layout ~offset:(i lsl shift)))
       | Spread _ -> invalid_arg "Lower: a spread in an array")
@@ -849,14 +870,6 @@ and item_trap_checked ctx position operation ~array ~index =
   | Some trap -> Lower_traps.item_checked (emitter ctx) ctx.shared.census trap ~array ~index
   | None -> failwith "kava bug: an item's read or store with no trap proved"
 
-(* Lowers [e] as a value of [kind], an integer widened where kava's types
-   take it as a number (a conditional's arm beside a number, Math's
-   argument): exact, as kava's integers are inside ±(2^53 - 1). *)
-and widened ctx ~kind e =
-  match value ctx ~hint:kind e, kind with
-  | Some k, _ when k = kind -> ()
-  | Some Value_kind.I64, Value_kind.F64 -> numeric ctx Numeric_op.F64_convert_i64_s
-  | _ -> failwith "kava bug: an operand's kind is not its operation's"
 
 (* A test's truth as an i32. *)
 and tested ctx e =
@@ -1036,12 +1049,7 @@ let rec statement ctx (s : statement) =
       record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_length_offset;
       numeric ctx Numeric_op.I32_ge_u;
       Code.br_if ctx.code exit_label;
-      local_get ctx a; numeric ctx Numeric_op.I32_wrap_i64;
-      record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_items_offset;
-      local_get ctx place;
-      let shift = Item_layout.shift layout in
-      if shift > 0 then (i32_const ctx shift; numeric ctx Numeric_op.I32_shl);
-      numeric ctx Numeric_op.I32_add;
+      item_address ctx ~array:a ~index:(Index_i32 place) layout;
       item_loaded ctx layout ~offset:0;
       place_written ctx target;
       local_get ctx place; i32_const ctx 1; numeric ctx Numeric_op.I32_add; local_set ctx place;

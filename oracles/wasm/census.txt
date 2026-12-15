@@ -120,6 +120,7 @@ oracles/wasm/extra/out-of-memory-string-loop.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/print-i64-edges.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/print-order.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/short-circuit.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/string-equal-mixed.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/string-joins.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/string-order-equal.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/string-slices.kava	0 traps: 0 checked, 0 kept
@@ -155,3 +156,13 @@ oracles/wasm/extra/trap-to-i32.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-to-i64-low.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-to-i64.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/typed-answer-arithmetic.kava	5 traps: 5 checked, 0 kept
+oracles/wasm/extra/widen-binary-items.kava	7 traps: 7 checked, 0 kept
+oracles/wasm/extra/widen-binary.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/widen-declared-argument.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/widen-field-compound.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/widen-field-literal.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/widen-field-store.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/widen-item-literal.kava	1 traps: 1 checked, 0 kept
+oracles/wasm/extra/widen-items.kava	4 traps: 4 checked, 0 kept
+oracles/wasm/extra/widen-push.kava	1 traps: 1 checked, 0 kept
+oracles/wasm/extra/widen-store.kava	2 traps: 2 checked, 0 kept

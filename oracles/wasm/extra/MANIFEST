@@ -16,6 +16,7 @@ out-of-memory-string-loop.kava
 print-i64-edges.kava
 print-order.kava
 short-circuit.kava
+string-equal-mixed.kava
 string-joins.kava
 string-order-equal.kava
 string-slices.kava
@@ -51,3 +52,13 @@ trap-to-i32.kava
 trap-to-i64-low.kava
 trap-to-i64.kava
 typed-answer-arithmetic.kava
+widen-binary-items.kava
+widen-binary.kava
+widen-declared-argument.kava
+widen-field-compound.kava
+widen-field-literal.kava
+widen-field-store.kava
+widen-item-literal.kava
+widen-items.kava
+widen-push.kava
+widen-store.kava

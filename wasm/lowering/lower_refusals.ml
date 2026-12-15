@@ -20,7 +20,7 @@ type refusal = { what : string; position : Lexer.source_position option }
 
 exception Refused of refusal
 
-let supported = "W6 compiles numbers, integers, booleans, strings, arrays, if, loops, functions, Math's instructions and console.log"
+let supported = "W6 compiles numbers, integers, booleans, strings, arrays, objects, if, loops, functions, Math's instructions and console.log"
 
 let text r =
   let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
@@ -84,6 +84,10 @@ let rec expression facts own ~at (e : expression) =
       | None ->
           expression facts own ~at left;
           expression facts own ~at right;
+          let is_text side : bool = Node_kinds.natural facts side = Some Text_boxed in
+          if Node_kinds.is_comparison operator && is_text left <> is_text right
+             && operator <> Strict_equal && operator <> Strict_not_equal then
+            refuse "a string's order compared with a value that is not a string" (Some position);
           let is_boxed side : bool = match Node_kinds.natural facts side with Some (Array_boxed _ | Object_boxed _) -> true | _ -> false in
           if (is_boxed left || is_boxed right) && operator <> Strict_equal && operator <> Strict_not_equal then
             refuse "an array or an object as an operand of anything but `===` or `!==`" (Some position))

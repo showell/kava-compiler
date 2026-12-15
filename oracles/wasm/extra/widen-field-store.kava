@@ -1,0 +1,6 @@
+// From the W6 review: an i32 where kava takes a number, widened exactly
+// (Lower.known, the one home), held to node.
+const i: i32 = 3;
+const o: { n: number } = { n: 1.5 };
+o.n = i;
+console.log(o.n);

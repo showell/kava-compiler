@@ -181,6 +181,25 @@ let trap_runs folder =
    `[`) the source's own text at that line and column. So a plant's expected trap
    line is held by the program's text, not by the words the lowering
    emits. *)
+(* Whether the `[` at line [l], column [c] (1-based) opens a store's
+   target: past its matching `]`, on its line, comes `=` and not `==`. *)
+let is_store_target (source_lines : string array) l c : bool =
+  let row = source_lines.(l - 1) in
+  let n = String.length row in
+  let rec close i depth =
+    if i >= n then None
+    else
+      match row.[i] with
+      | '[' -> close (i + 1) (depth + 1)
+      | ']' -> if depth = 1 then Some i else close (i + 1) (depth - 1)
+      | _ -> close (i + 1) depth
+  in
+  match close (c - 1) 0 with
+  | None -> false
+  | Some j ->
+      let rest = String.trim (String.sub row (j + 1) (n - j - 1)) in
+      String.length rest >= 1 && rest.[0] = '=' && not (String.length rest >= 2 && rest.[1] = '=')
+
 let plant_line_fault ~file ~source line =
   let fault why = Some (why ^ ": " ^ line) in
   let prefix = "kava: " in
@@ -223,8 +242,11 @@ let plant_line_fault ~file ~source line =
                       else if op = "" then fault "an empty quoted operation"
                       else if not (at_place op) then fault "its quoted operation isn't at its place"
                       else None)
-              | [ "item"; ("read" | "stored"); "outside"; "the"; "array:"; "`[]`" ] ->
-                  if not (at_place "[") then fault "its item's `[` isn't at its place" else None
+              | [ "item"; ("read" | "stored" as access); "outside"; "the"; "array:"; "`[]`" ] ->
+                  if not (at_place "[") then fault "its item's `[` isn't at its place"
+                  else if is_store_target source_lines l c <> (access = "stored") then
+                    fault (if access = "stored" then "its `[` is no store's target" else "its `[` is a store's target, not a read")
+                  else None
               | _ -> fault "neither an integer's trap, a conversion's nor an item's")
 
 let plant_traps folder =

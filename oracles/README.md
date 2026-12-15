@@ -271,6 +271,11 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   a trap the lowering drops can't pass as a faster module, and each
   program's count is held to its `middle/programs` `.proved` trap count.
   A deliberate change takes the compare's new census by hand.
+- `wasm/refusals.txt`: one line per program with a `.wasm-refusal`
+  oracle, its outcome under this lowering (its "not compiled yet" text,
+  kava's refusal, or `compiled`), written by the compare and held byte for
+  byte, so a crash on a refused program fails it. A deliberate change takes
+  the compare's new file by hand, as the census.
 
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and
