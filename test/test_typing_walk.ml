@@ -237,6 +237,29 @@ let () =
     "kava: a Map's key or a Set's item is a string, an i32 or an i64 written out, not a name like `Name`, even an alias of one: write the key type out, not `Name`, or key an object by a string or an integer id (line 2, column 14)";
   same_text "near miss: the key type written out is read" (outcome (program "string")) "ok"
 
+(* ---- A number at a Map's key or a Set's item: the fix converts the value,
+   since the key's type can't become a number; each fix is the near miss. ---- *)
+let () =
+  let set_of item added = "const s: Set<" ^ item ^ "> = new Set();\ns.add(" ^ added ^ ");\nconsole.log(s.has(" ^ added ^ "));\n" in
+  same_text "a number literal in a Set<string> is refused: convert it" (outcome (set_of "string" "3.5"))
+    "kava: type: `3.5` is number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(3.5)` (line 2, column 6)";
+  same_text "near miss: the fix, converted, is read" (outcome (set_of "string" "String(3.5)")) "ok";
+  same_text "a boolean in a Set<string> is refused: convert it" (outcome (set_of "string" "true"))
+    "kava: type: `true` is boolean, and the Set<string>'s item is string: a Map's key or a Set's item can't be a boolean: convert it: `String(true)` (line 2, column 6)";
+  same_text "a number local in a Set<string> is refused: convert it"
+    (outcome "const x: number = 3.5;\nconst s: Set<string> = new Set();\ns.add(x);\nconsole.log(s.size);\n")
+    "kava: type: `x` is number, and the Set<string>'s item is string: a Map's key or a Set's item can't be a number: convert it: `String(x)` (line 3, column 7)";
+  same_text "a fraction in a Set<i64> is refused: name the rounding" (outcome (set_of "i64" "3.5"))
+    "kava: type: `3.5` is number, and the Set<i64>'s item is i64: a number may hold a fraction or NaN, so name the rounding: `toI64(Math.floor(3.5))` (line 2, column 6)";
+  same_text "near miss: the fix, rounded, is read" (outcome (set_of "i64" "toI64(Math.floor(3.5))")) "ok";
+  let map_keyed key = "const m: Map<string, i64> = new Map();\nm.set(" ^ key ^ ", 2);\nconsole.log(m.has(" ^ key ^ "));\n" in
+  same_text "a number as a Map<string, i64>'s key is refused: convert it" (outcome (map_keyed "1"))
+    "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 2, column 6)";
+  same_text "near miss: the fix, converted, is read" (outcome (map_keyed "String(1)")) "ok";
+  same_text "near miss: an array's item may be retyped as a number"
+    (outcome "const xs: string[] = [];\nxs.push(1);\nconsole.log(xs.length);\n")
+    "kava: type: `1` is a number, and the string[]'s item is string: type the string[]'s item as `number` (line 2, column 8)"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

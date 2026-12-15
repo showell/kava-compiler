@@ -186,7 +186,7 @@ let integer value : Ast.expression = Number (value, Integer)
 (* The refusal of [known] held to [place], [shape], its text the
    expression's spelling. *)
 let refusal ?(is_division = false) ~text known place shape =
-  match Typing_texts.fit_refusal known { text; is_division; place; shape } with Some why -> why | None -> "fits"
+  match Typing_texts.fit_refusal known { text; is_division; place; shape; is_key_place = false } with Some why -> why | None -> "fits"
 
 let spelled = Expression_text.spelling
 

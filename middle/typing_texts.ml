@@ -105,7 +105,7 @@ let reason = function
   | Parameter_called parameter -> "is a call of `" ^ parameter ^ "`, " ^ passed_function_why
   | Unknown_receiver receiver -> "is a method called on `" ^ Expression_text.spelling receiver ^ "`, " ^ "which has no known type"
 
-type fitting = { text : string; is_division : bool; place : string; shape : Kava_types.shape }
+type fitting = { text : string; is_division : bool; place : string; shape : Kava_types.shape; is_key_place : bool }
 
 let fraction_why = "a number may hold a fraction or NaN, so name the rounding"
 
@@ -123,14 +123,31 @@ let conversion_fix ~(found : Kava_types.shape) fitting ~convert =
   | Whole I64, Whole I32 -> "an i64 may be past an i32's range: write `toI32(" ^ fitting.text ^ ")`, which traps when it is"
   | _ -> "convert it: `" ^ convert ^ "(" ^ fitting.text ^ ")`"
 
+(* Whether a Map's key or a Set's item may be of [shape]: a string or an
+   integer, as Type_syntax reads one. *)
+let is_key_shape (shape : Kava_types.shape) : bool = match shape with Text | Whole _ -> true | _ -> false
+
+(* The fix for a value of [found] at a Map's key or a Set's item, whose type
+   can't become [found]: the value converted where a conversion is known,
+   else keyed otherwise. *)
+let key_fix ~(found : Kava_types.shape) fitting ~convert =
+  match (fitting.shape, found) with
+  | Text, (Number | Boolean | Big) -> "a Map's key or a Set's item can't be a " ^ name found ^ ": convert it: `String(" ^ fitting.text ^ ")`"
+  | Whole _, Number -> rounding_fix ~text:fitting.text ~is_division:fitting.is_division ~convert
+  | _ -> "a Map's key or a Set's item is a string, an i32 or an i64, not " ^ name found ^ ": key by a string or an integer id"
+
 let fix (known : Known.known) fitting =
   let target = name fitting.shape in
   let convert = match fitting.shape with Number -> "toNumber" | Whole I32 -> "toI32" | Whole I64 -> "toI64" | _ -> "" in
   let is_array_place : bool = match fitting.shape with Array_of _ -> true | _ -> false in
   let typed_place found = "type " ^ fitting.place ^ " as `" ^ name found ^ "`" in
+  let is_convertible found : bool = convert <> "" && Typing_shapes.is_numeric found in
   match known with
+  | (Declared found | Plain found) when fitting.is_key_place && (not (is_key_shape found)) && not (is_convertible found) ->
+    key_fix ~found fitting ~convert
+  | Literal when fitting.is_key_place -> key_fix ~found:Number fitting ~convert
   | Declared (Array_of _ as found) when is_array_place -> "an array changes in place, so its item type is exact: " ^ typed_place found
-  | (Declared found | Plain found) when convert <> "" && Typing_shapes.is_numeric found -> conversion_fix ~found fitting ~convert
+  | (Declared found | Plain found) when is_convertible found -> conversion_fix ~found fitting ~convert
   | Declared found | Plain found -> typed_place found
   | Literal -> "type " ^ fitting.place ^ " as `number`"
   | Unassigned -> "give `" ^ fitting.text ^ "` a " ^ target ^ " where it is " ^ "declared: `let " ^ fitting.text ^ ": " ^ target ^ " = ...`"

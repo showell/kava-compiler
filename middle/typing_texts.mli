@@ -20,9 +20,11 @@ val known_text : Known.known -> string
 val reason : Known.unknowing -> string
 
 (* A value held to a typed place: its text, whether it is a division, the
-   place's words (`` `x` ``, `the i64[]'s item`) and the place's type. The
-   caller writes [text] and [place] only once the value doesn't fit. *)
-type fitting = { text : string; is_division : bool; place : string; shape : Kava_types.shape }
+   place's words (`` `x` ``, `the i64[]'s item`), the place's type, and
+   whether the place is a Map's key or a Set's item, whose type is a string
+   or an integer only, so its fix never retypes it otherwise. The caller
+   writes [text] and [place] only once the value doesn't fit. *)
+type fitting = { text : string; is_division : bool; place : string; shape : Kava_types.shape; is_key_place : bool }
 
 (* The refusal of a value that doesn't fit its typed place, or None when it
    fits (KavaTypingReasons.fit_why). *)

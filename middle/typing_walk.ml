@@ -213,10 +213,10 @@ let here_replayed (state : State.t) = function Some place -> State.move_here sta
 
 (* ---- the walk ---- *)
 
-let rec place_held ?(is_consumed = false) (state : State.t) ~code ~place ~shape =
+let rec place_held ?(is_consumed = false) ?(is_key_place = false) (state : State.t) ~code ~place ~shape =
   let at = start_place code state.here in
   let known = if is_consumed then consumed state code (Want shape) else expression state code (Want shape) in
-  fit_checked state ~code ~place ~shape ~at known
+  fit_checked ~is_key_place state ~code ~place ~shape ~at known
 
 (* An array a place reads the items of and keeps no array of (a Set's
    source, a spread's): written out, no ArrayLit site is kept for it. *)
@@ -224,14 +224,14 @@ and consumed state code want =
   match code with Array_lit (items, at) -> array_type state ~items ~at ~want ~is_kept:false | _ -> expression state code want
 
 (* A value walked with its place's want, held to the place's type. *)
-and fit_checked (state : State.t) ~code ~place ~shape ~at (known : known) =
+and fit_checked ?(is_key_place = false) (state : State.t) ~code ~place ~shape ~at (known : known) =
   let fitted =
     match (known, shape) with
     | Declared (Instance child), Kava_types.Instance ancestor when Class_table.descends state.classes ~child ~ancestor -> Declared shape
     | _ -> known
   in
   if not (Typing_shapes.is_fit fitted shape) then
-    match Typing_texts.fit_refusal fitted { text = spelling code; is_division = is_quotient code; place; shape } with Some why -> State.refused state at why | None -> ()
+    match Typing_texts.fit_refusal fitted { text = spelling code; is_division = is_quotient code; place; shape; is_key_place } with Some why -> State.refused state at why | None -> ()
 
 and argument_held state ~code ~place ~shape ~is_rest =
   if not is_rest then place_held state ~code ~place ~shape
@@ -472,7 +472,7 @@ and record_updated (state : State.t) ~spread ~fields ~at =
    | Declared found, _ -> State.refused state at (Typing_texts.other_record_refusal ~text found record)
    | _ ->
      let said =
-       match Typing_texts.fit_refusal known { text; is_division = is_quotient spread; place = "the record it updates"; shape = record } with
+       match Typing_texts.fit_refusal known { text; is_division = is_quotient spread; place = "the record it updates"; shape = record; is_key_place = false } with
        | Some why -> why
        | None -> Typing_texts.unrecorded_text ~text record
      in
@@ -1053,7 +1053,7 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
       binary state ~operator:combined ~left:field_operand ~right:(Code value) ~at ~span ~want:(Want field) ~trap:(`Compound (combined, at, edits_span span))
     in
     let text = written ^ " " ^ Typing_texts.compound_text combined ^ " " ^ spelling value in
-    match Typing_texts.fit_refusal known { text; is_division = is_quotient value; place; shape = field } with Some why -> State.refused state at why; known | None -> known)
+    match Typing_texts.fit_refusal known { text; is_division = is_quotient value; place; shape = field; is_key_place = false } with Some why -> State.refused state at why; known | None -> known)
   | `Assigned (_, value) ->
     place_held state ~code:value ~place ~shape:field;
     Declared field
@@ -1283,12 +1283,13 @@ and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element lis
   | None, Some (Whole I64) -> unknown (Written code) (Math_on_i64 method_name)
   | None, _ -> made Number
 
-(* Each argument held to one type. *)
-and each_held (state : State.t) ~(arguments : Ast.element list) ~shape ~place =
+(* Each argument held to one type; [is_key_place] for a Map's key or a
+   Set's item. *)
+and each_held ?(is_key_place = false) (state : State.t) ~(arguments : Ast.element list) ~shape ~place =
   List.iter
     (fun (argument : Ast.element) ->
       match argument with
-      | Single value -> place_held state ~code:value ~place ~shape
+      | Single value -> place_held ~is_key_place state ~code:value ~place ~shape
       | Spread (value, _) ->
         let at = start_place value state.here in
         ignore (free state value);
@@ -1307,7 +1308,7 @@ and unknown_collection_method (state : State.t) ~code ~method_name ~arguments ~a
 and map_method (state : State.t) ~code ~key ~value ~method_name ~(arguments : Ast.element list) ~at ~span =
   let map = Kava_types.Map_of (key, value) in
   let map_name = Typing_shapes.written_name map in
-  let keyed () = each_held state ~arguments:(List.filteri (fun index _ -> index < 1) arguments) ~shape:key ~place:("the " ^ map_name ^ "'s key") in
+  let keyed () = each_held ~is_key_place:true state ~arguments:(List.filteri (fun index _ -> index < 1) arguments) ~shape:key ~place:("the " ^ map_name ^ "'s key") in
   match (method_name, List.length arguments) with
   | ("get" | "take"), 1 ->
     keyed ();
@@ -1328,7 +1329,7 @@ and set_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.elem
   let set = Kava_types.Set_of item in
   match (method_name, List.length arguments) with
   | ("has" | "delete" | "add"), 1 ->
-    each_held state ~arguments ~shape:item ~place:("the " ^ Typing_shapes.written_name set ^ "'s item");
+    each_held ~is_key_place:true state ~arguments ~shape:item ~place:("the " ^ Typing_shapes.written_name set ^ "'s item");
     if method_name = "add" then Declared set else Declared Boolean
   | _ -> unknown_collection_method state ~code ~method_name ~arguments ~at ~owner:set ~known:Typing_texts.set_methods_known
 
@@ -1386,7 +1387,7 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
         Declared target
       | None ->
         let said =
-          match Typing_texts.fit_refusal known { text = spelling value; is_division = is_quotient value; place = "`" ^ conversion ^ "`'s value"; shape = Number } with
+          match Typing_texts.fit_refusal known { text = spelling value; is_division = is_quotient value; place = "`" ^ conversion ^ "`'s value"; shape = Number; is_key_place = false } with
           | Some why -> why
           | None -> Typing_texts.numberless_text (spelling value)
         in
