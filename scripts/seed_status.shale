@@ -1,0 +1,87 @@
+-- scripts/seed_status.shale: whether roc-js-interpreter has moved since
+-- each layer's oracles were seeded from it. From the repository's root:
+--
+--   shale scripts/seed_status.shale
+--
+-- The gates never run it: the oracles are this repository's own
+-- (oracles/README.md), and the Roc is only the seed of a layer not yet
+-- ported. It is for deciding whether a layer still seeded from the Roc
+-- should take a deliberate reseed (each refresh script's `reseed=`). It
+-- never fails on what it finds; it prints one line a layer.
+--
+-- For each layer's MANIFEST (front end, middle, VM, wasm), it compares the
+-- MANIFEST's `watched` files and `source` folders between the MANIFEST's
+-- commit and roc-js-interpreter's local `master` branch, as it stands (it
+-- never fetches or merges; a fetch alone moves origin/master, not master).
+-- The VM's MANIFEST also names the strips' writer (`strips-watched`, kava's
+-- Roc), checked on its own line. With no roc-js-interpreter checkout at
+-- SEED_SOURCE it says so and stops there.
+
+const WHO = "scripts/seed_status.shale"
+const SEED_SOURCE = "repos:roc-js-interpreter"
+-- Each layer: its MANIFEST, and the refresh that reseeds it.
+const LAYERS = {
+  {name = "front end", manifest = "oracles/front_end/MANIFEST", refresh = "scripts/refresh_oracles.shale"},
+  {name = "middle", manifest = "oracles/middle/MANIFEST", refresh = "scripts/refresh_middle_oracles.shale"},
+  {name = "vm", manifest = "oracles/vm/MANIFEST", refresh = "scripts/refresh_vm_oracles.shale"},
+  {name = "wasm", manifest = "oracles/wasm/MANIFEST", refresh = "scripts/refresh_wasm_oracles.shale"},
+}
+
+-- The last field of each MANIFEST line keyed [names] (a map), but the
+-- front end's own extra folder (`source extra <folder>`), which lives here.
+function named_paths(manifest, names)
+  local out = {}
+  for l in lines(read(manifest)) do
+    local parts = split(l, "\t")
+    if has_key(names, parts[1]) and #parts >= 2 and parts[2] ~= "extra" then push(out, parts[#parts]) end
+  end
+  return out
+end
+
+function commit_of(manifest)
+  for l in lines(read(manifest)) do
+    local parts = split(l, "\t")
+    if parts[1] == "commit" and #parts == 2 then return parts[2] end
+  end
+  fail(WHO .. ": " .. manifest .. " has no commit line")
+  return nil
+end
+
+-- One line: whether [paths] differ between [commit] and master.
+function moved_line(label, commit, paths, master, refresh)
+  if #paths == 0 then fail(WHO .. ": " .. label .. ": its MANIFEST names nothing to watch") end
+  local argv = {"git", "diff", "--quiet", commit, "master", "--"}
+  for p in paths do push(argv, p) end
+  local r = run(argv, {cwd = SEED_SOURCE, timeout_ms = 30000, tail = 5})
+  local at = "roc-js-interpreter's local master at " .. master
+  if r.code == 0 then
+    print("ok   " .. label .. ": " .. at .. " has what it watches as at its seed, " .. sub(commit, 1, 8))
+  elseif r.code == 1 then
+    print("MOVED " .. label .. ": " .. at .. " differs from its seed, " .. sub(commit, 1, 8) .. "; a reseed is " .. refresh .. " with reseed= (only for a layer not yet ported)")
+  else
+    print("WARN " .. label .. ": unknown, git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(r.out))
+  end
+  return nil
+end
+
+function main()
+  if not exists(SEED_SOURCE .. "/roc-version") then
+    print("skip seed status: no roc-js-interpreter checkout at " .. SEED_SOURCE)
+    return nil
+  end
+  local m = run({"git", "rev-parse", "--short=8", "master"}, {cwd = SEED_SOURCE, timeout_ms = 30000, tail = 2})
+  if m.code ~= 0 then
+    print("WARN seed status unknown: roc-js-interpreter has no master: " .. trim(m.out))
+    return nil
+  end
+  local master = trim(m.out)
+  for layer in LAYERS do
+    local commit = commit_of(layer.manifest)
+    moved_line(layer.name, commit, named_paths(layer.manifest, {watched = true, source = true}), master, layer.refresh)
+    local strips = named_paths(layer.manifest, {["strips-watched"] = true})
+    if #strips > 0 then moved_line(layer.name .. " strips (kava's Roc, which wrote them)", commit, strips, master, "scripts/refresh_middle_oracles.shale, then " .. layer.refresh) end
+  end
+  return nil
+end
+
+main()

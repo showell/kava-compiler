@@ -61,6 +61,86 @@ function staged_build()
   return b.value
 end
 
+-- A file's lines as the copies check compares them: trimmed, blank and
+-- comment lines left out, `BuiltinRules.` and `Canvas.` taken off names.
+function compared_lines(text)
+  local out = {}
+  for l in lines(text) do
+    local t = trim(l)
+    if t ~= "" and not starts_with(t, "#") then push(out, re_replace(re_replace(t, "\\bBuiltinRules\\.", ""), "\\bCanvas\\.", "")) end
+  end
+  return out
+end
+
+-- NumberDump.roc's copied pieces: {file, anchor, lines}, each the code
+-- between `# copy: <File>.roc after: <anchor>` and `# end copy`.
+function copied_pieces()
+  local pieces = {}
+  local current = nil
+  for l in lines(read(PRINTER)) do
+    local t = trim(l)
+    local m = re_find(t, "^# copy: ([A-Za-z]+\\.roc) after: (.+)$")
+    if m ~= nil then
+      if current ~= nil then fail(WHO .. ": numbers copies: a `# copy:` inside another in " .. PRINTER) end
+      current = {file = m.groups[1], anchor = m.groups[2], text = {}}
+    elseif t == "# end copy" then
+      if current == nil then fail(WHO .. ": numbers copies: an `# end copy` with no `# copy:` in " .. PRINTER) end
+      current.lines = compared_lines(join(current.text, "\n"))
+      push(pieces, current)
+      current = nil
+    elseif current ~= nil then
+      push(current.text, l)
+    end
+  end
+  if current ~= nil then fail(WHO .. ": numbers copies: a `# copy:` with no `# end copy` in " .. PRINTER) end
+  return pieces
+end
+
+-- Where [piece] stands in [source] (compared lines): nil, or why not.
+function piece_misses(piece, source)
+  local anchors = {}
+  for i = 1, #source do if source[i] == piece.anchor then push(anchors, i) end end
+  if #anchors ~= 1 then return "its anchor `" .. piece.anchor .. "` is on " .. #anchors .. " lines, not one" end
+  local at = anchors[1]
+  for start = at, at + 8 do
+    if start + #piece.lines - 1 <= #source then
+      local same = true
+      for k = 1, #piece.lines do
+        if source[start + k - 1] ~= piece.lines[k] then
+          same = false
+          break
+        end
+      end
+      if same then return nil end
+    end
+  end
+  return "its " .. #piece.lines .. " lines (from `" .. piece.lines[1] .. "`) are not the file's within 8 lines of `" .. piece.anchor .. "`"
+end
+
+-- Before it seeds: each piece of the printer's code it marks as copied
+-- (`# copy: <File>.roc after: <anchor>` to `# end copy`) is
+-- js/roc/<File>.roc's as the checkout stands (its js/roc is committed, which
+-- main holds), in its place: the anchor on one line, the piece's lines one
+-- after the other within 8 lines of it (docs/VM.md, section 3: the printer
+-- repeats BuiltinRules' and Canvas's code, so a change there must stop the
+-- seed).
+function check_number_copies()
+  local pieces = copied_pieces()
+  if #pieces == 0 then fail(WHO .. ": numbers copies: " .. PRINTER .. " marks no copied piece") end
+  local held = {}
+  local missing = {}
+  local count = 0
+  for c in pieces do
+    if not has_key(held, c.file) then held[c.file] = compared_lines(read(SOURCE .. "/js/roc/" .. c.file)) end
+    local why = piece_misses(c, held[c.file])
+    if why ~= nil then push(missing, c.file .. ": " .. why) end
+    count = count + #c.lines
+  end
+  if #missing > 0 then fail(WHO .. ": numbers copies: NumberDump.roc's copies are no longer js/roc's:\n  " .. join(missing, "\n  ")) end
+  print("ok   numbers copies: " .. #pieces .. " pieces of NumberDump.roc's code (" .. count .. " lines) are js/roc's, each in its place")
+  return nil
+end
+
 function main()
   if not exists(SOURCE .. "/roc-version") then fail(WHO .. ": no roc-js-interpreter checkout at " .. SOURCE) end
   local dirty_args = {"status", "--porcelain", "--"}
@@ -69,6 +149,7 @@ function main()
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
   local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER}, {timeout_ms = 10000, tail = 5})).out)
   if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first:\n" .. printer_dirty) end
+  check_number_copies()
   local commit = git_out({"rev-parse", "HEAD"})
   local printer = staged_build()
   local hash = trim(must(run({"git", "hash-object", "--no-filters", PRINTER}, {timeout_ms = 10000, tail = 2})).out)

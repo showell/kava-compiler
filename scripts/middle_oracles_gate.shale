@@ -7,9 +7,10 @@
 --
 --   shale scripts/middle_oracles_gate.shale
 --
--- It needs `dune build` first (checks/oracle_digest.exe), and no
--- roc-js-interpreter checkout but for the freshness line. Each check that
--- fails stops the run; it prints one `ok   3 middle ...` line a check:
+-- It needs `dune build` first (checks/oracle_digest.exe), and never reads
+-- roc-js-interpreter: the oracles are this repository's own
+-- (oracles/README.md). Each check that fails stops the run; it prints one
+-- `ok   3 middle ...` line a check:
 --
 -- - digest: oracles/middle/programs is what the refresh wrote, its file
 --   count and digest the MANIFEST's, so nothing was edited, added or taken
@@ -26,13 +27,9 @@
 --   four sections in order, each count its numbered items);
 -- - found printer: oracles/roc/FoundLines.roc is the printer the MANIFEST's
 --   `printer` line names by its git hash, so the `.found` oracles are its
---   output, not an older printer's; and KavaProgram.roc's Step union at the
---   MANIFEST's commit, and the printer's step_word, are
---   scripts/found_format.shale's FOUND_STEPS, in order (their one home,
---   which gates.shale gives checks/compare_found.ml); with no
---   roc-js-interpreter checkout, the steps are skipped with a line. The
---   printer's steps are KavaProgram.found_of, the prefix KavaProgram.read
---   goes on from, so every Found is read's own;
+--   output, not an older printer's (the refresh holds KavaProgram.roc's
+--   Step union and the printer's step_word to scripts/found_format.shale's
+--   FOUND_STEPS, in order, before it seeds);
 -- - found agrees with kava strip: each `.found` refusal, rebuilt as
 --   `kava: <why> (line <n>, column <n>)`, is its program's
 --   `.strip.refusal` byte for byte, and every program kava strips has a
@@ -54,24 +51,19 @@
 --   format (scripts/proved_format.shale), counted as the MANIFEST's
 --   `proved-read`, `proved-judged` and `proved-refused`;
 --   oracles/roc/ProvedLines.roc is the printer its `printer` line names by
---   its git hash, and KavaProgram.roc's Step and ReadStep unions at the
---   MANIFEST's commit, and the printer's step_word and read_step_word, are
---   FOUND_STEPS and READ_STEPS, in order (skipped with a line with no
---   roc-js-interpreter checkout); and each `.proved` refusal at a step of
+--   its git hash (the refresh holds its steps to FOUND_STEPS and READ_STEPS
+--   before it seeds); and each `.proved` refusal at a step of
 --   found_of is its `.found`'s refusal, line for line, and each `.found`
 --   refusal has its `.proved` refused so.
 --
--- Then the freshness line, which never fails: whether a watched folder
--- (the MANIFEST's: kava/roc, js/roc, native/platform, roc-version) or a
--- corpus folder differs between the MANIFEST's commit and
--- roc-js-interpreter's local master.
+-- Whether roc-js-interpreter moved since the seed is
+-- scripts/seed_status.shale's, which the gates never run.
 
 use("./found_format.shale")
 use("./reader_format.shale")
 use("./proved_format.shale")
 
 const WHO = "scripts/middle_oracles_gate.shale"
-const SOURCE = "repos:roc-js-interpreter"
 const PROGRAMS = "oracles/middle/programs"
 const MANIFEST = "oracles/middle/MANIFEST"
 const REFUSED = "kava/tests/refused"
@@ -363,7 +355,7 @@ function check_reader_agrees(steps, reader_steps)
 end
 
 -- The committed proved printer is the one that wrote the `.proved`
--- oracles, and its steps are the unions' at the MANIFEST's commit.
+-- oracles.
 function check_proved_printer()
   local line = nil
   for l in lines(read(MANIFEST)) do
@@ -375,17 +367,7 @@ function check_proved_printer()
   if trim(r.out) ~= line[3] then
     fail(WHO .. ": 3 middle proved printer: " .. PROVED_PRINTER .. " differs from the printer that wrote the .proved oracles (" .. MANIFEST .. "'s printer line): run scripts/refresh_middle_oracles.shale")
   end
-  if not exists(SOURCE .. "/roc-version") then
-    print("ok   3 middle proved printer: " .. PROVED_PRINTER .. " wrote the .proved oracles")
-    print("skip 3 middle proved steps: no roc-js-interpreter checkout at " .. SOURCE)
-    return nil
-  end
-  local commit = manifest_value("commit")
-  local program_text = git_show(SOURCE, commit .. ":kava/roc/KavaProgram.roc")
-  local drift = step_words_drift(read(PROVED_PRINTER), program_text)
-  if drift ~= "" then drift = "ProvedLines.roc's step_word: " .. drift else drift = read_step_words_drift(read(PROVED_PRINTER), program_text) end
-  if drift ~= "" then fail(WHO .. ": 3 middle proved printer: " .. drift) end
-  print("ok   3 middle proved printer: " .. PROVED_PRINTER .. " wrote the .proved oracles; KavaProgram's Step and ReadStep at " .. sub(commit, 1, 8) .. ", and its step_word and read_step_word, are FOUND_STEPS and READ_STEPS, in order")
+  print("ok   3 middle proved printer: " .. PROVED_PRINTER .. " wrote the .proved oracles")
   return nil
 end
 
@@ -430,15 +412,7 @@ function check_found_printer()
   if trim(r.out) ~= line[3] then
     fail(WHO .. ": 3 middle found printer: " .. PRINTER .. " differs from the printer that wrote the .found oracles (" .. MANIFEST .. "'s printer line): run scripts/refresh_middle_oracles.shale")
   end
-  if not exists(SOURCE .. "/roc-version") then
-    print("ok   3 middle found printer: " .. PRINTER .. " wrote the .found oracles")
-    print("skip 3 middle found steps: no roc-js-interpreter checkout at " .. SOURCE)
-    return nil
-  end
-  local commit = manifest_value("commit")
-  local drift = step_words_drift(read(PRINTER), git_show(SOURCE, commit .. ":kava/roc/KavaProgram.roc"))
-  if drift ~= "" then fail(WHO .. ": 3 middle found printer: " .. drift) end
-  print("ok   3 middle found printer: " .. PRINTER .. " wrote the .found oracles; KavaProgram.Step at " .. sub(commit, 1, 8) .. " and its step_word are FOUND_STEPS, in order")
+  print("ok   3 middle found printer: " .. PRINTER .. " wrote the .found oracles")
   return nil
 end
 
@@ -560,28 +534,6 @@ function check_found_agrees(steps)
   return nil
 end
 
-function freshness()
-  if not exists(SOURCE .. "/roc-version") then
-    print("skip middle freshness: no roc-js-interpreter checkout at " .. SOURCE)
-    return nil
-  end
-  local commit = manifest_value("commit")
-  local argv = {"git", "diff", "--quiet", commit, "master", "--"}
-  for w in manifest_values("watched") do push(argv, w) end
-  for s in manifest_values("source") do push(argv, s) end
-  local master = run({"git", "rev-parse", "--short=8", "master"}, {cwd = SOURCE, timeout_ms = 30000, tail = 2})
-  local r = run(argv, {cwd = SOURCE, timeout_ms = 30000, tail = 5})
-  local which = "roc-js-interpreter's local master at " .. trim(master.out)
-  if r.code == 0 then
-    print("ok   middle oracles fresh: " .. which .. " has kava's Roc, the front end and the corpus as at " .. sub(commit, 1, 8))
-  elseif r.code == 1 then
-    print("WARN kava's Roc, the front end or the corpus moved: " .. which .. " differs from the middle oracles' " .. sub(commit, 1, 8) .. "; run scripts/refresh_middle_oracles.shale")
-  else
-    print("WARN middle freshness unknown: git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(r.out))
-  end
-  return nil
-end
-
 check_digest()
 check_refusals()
 local counted = check_counts()
@@ -592,4 +544,3 @@ check_found_agrees(counted.found)
 check_reader_agrees(counted.found, counted.reader)
 check_proved_agrees(counted.found, counted.proved)
 check_found_extras(counted.found)
-freshness()

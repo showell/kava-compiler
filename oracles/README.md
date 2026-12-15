@@ -11,6 +11,17 @@ byte for byte, one folder for each part of the compiler:
 
 None is edited by hand; each part's refresh script writes it.
 
+## The corpus is ours
+
+Every program the gates compare has its copy here, under
+`front_end/inputs` and `*/programs`, and no gate reads
+roc-js-interpreter. New tests are written in this repository, never in
+roc-js-interpreter: a new program goes in its layer's own-inputs folder
+(`front_end/extra`, `found-extra`, `vm-extra`), which the layer's gate
+holds its copy to. The wasm layer has no such folder yet; its first new
+test makes one. Whether roc-js-interpreter has moved since a layer was
+seeded is `scripts/seed_status.shale`'s, run on demand, never by the gates.
+
 ## The front end's oracles (`front_end/`)
 
 What roc-js-interpreter's `kava` binary prints for the parser's corpus.

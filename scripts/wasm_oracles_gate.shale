@@ -5,9 +5,10 @@
 --
 --   shale scripts/wasm_oracles_gate.shale
 --
--- It needs `dune build` first (checks/oracle_digest.exe), node, and no
--- roc-js-interpreter checkout but for the freshness line. Each check that
--- fails stops the run; it prints one `ok   3 wasm ...` line a check:
+-- It needs `dune build` first (checks/oracle_digest.exe) and node, and
+-- never reads roc-js-interpreter: the oracles are this repository's own
+-- (oracles/README.md). Each check that fails stops the run; it prints one
+-- `ok   3 wasm ...` line a check:
 --
 -- - digest: oracles/wasm/programs is what the refresh wrote, its file count
 --   and digest the MANIFEST's, and the MANIFEST is what the refresh wrote,
@@ -35,12 +36,10 @@
 --   line at the commit, names as many ports compiled and refused as the
 --   oracles hold. oracles/middle at another commit fails: refresh both.
 --
--- Then the freshness line, which never fails: whether a watched folder or a
--- source differs between the MANIFEST's commit and roc-js-interpreter's
--- local master.
+-- Whether roc-js-interpreter moved since the seed is
+-- scripts/seed_status.shale's, which the gates never run.
 
 const WHO = "scripts/wasm_oracles_gate.shale"
-const SOURCE = "repos:roc-js-interpreter"
 const PROGRAMS = "oracles/wasm/programs"
 const MANIFEST = "oracles/wasm/MANIFEST"
 const MIDDLE = "oracles/middle"
@@ -270,31 +269,8 @@ function check_golden()
   return nil
 end
 
-function freshness()
-  if not exists(SOURCE .. "/roc-version") then
-    print("skip wasm freshness: no roc-js-interpreter checkout at " .. SOURCE)
-    return nil
-  end
-  local commit = manifest_value("commit")
-  local argv = {"git", "diff", "--quiet", commit, "master", "--"}
-  for w in manifest_values("watched") do push(argv, w[2]) end
-  for s in manifest_values("source") do push(argv, s[2]) end
-  local master = run({"git", "rev-parse", "--short=8", "master"}, {cwd = SOURCE, timeout_ms = 30000, tail = 2})
-  local r = run(argv, {cwd = SOURCE, timeout_ms = 30000, tail = 5})
-  local which = "roc-js-interpreter's local master at " .. trim(master.out)
-  if r.code == 0 then
-    print("ok   wasm oracles fresh: " .. which .. " has js-to-wasm and its corpus as at " .. sub(commit, 1, 8))
-  elseif r.code == 1 then
-    print("WARN js-to-wasm or its corpus moved: " .. which .. " differs from the wasm oracles' " .. sub(commit, 1, 8) .. "; run scripts/refresh_wasm_oracles.shale")
-  else
-    print("WARN wasm freshness unknown: git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(r.out))
-  end
-  return nil
-end
-
 check_digest()
 check_counts()
 check_refusals()
 check_races_and_canvas()
 check_golden()
-freshness()
