@@ -1,0 +1,34 @@
+// Arrays of strings and arrays of arrays: string items pushed past the
+// record's room many times (the values move, the block they leave is
+// freed), read at length - 1, stored inside and at the length, joined
+// (none, one and many items, an empty separator), and an i64[][] and a
+// string[][] grown row by row, each row pushed to through a walk.
+const s: string[] = [];
+for (let i: i32 = 0; i < 70; i++) s.push("w" + i);
+console.log(s.length, s[0], s[3], s[4], s[5], s[69], s[s.length - 1]);
+s[0] = "first";
+s[s.length] = "past";
+console.log(s.length, s[0], s[70]);
+const none: string[] = [];
+const one: string[] = ["one"];
+console.log("[" + none.join(",") + "]", one.join(","), s.join("").length);
+const parts: string[] = ["a", "é", "😀"];
+console.log(parts.join(""), parts.join(" | "), parts.join("").length);
+const grid: i64[][] = [];
+for (let r: i64 = 0; r < 9; r++) {
+  const row: i64[] = [r];
+  grid.push(row);
+}
+for (const row of grid) {
+  for (let k: i32 = 0; k < 6; k++) row.push(row.length * 10);
+}
+let total: i64 = 0;
+for (const row of grid) for (const x of row) total = total + x;
+console.log(grid.length, total);
+const lines: string[][] = [["x", "y"], []];
+for (const line of lines) line.push("z");
+let joined: string = "";
+for (const line of lines) joined = joined + line.join("-") + ";";
+console.log(joined, lines.length);
+const same: string[][] = lines;
+console.log(same === lines);

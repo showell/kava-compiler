@@ -1,0 +1,5 @@
+// A string item stored one past the length traps, after its value.
+const names: string[] = ["ann"];
+names[1] = "bo";
+console.log(names.length, names[1]);
+names[3] = names[0] + names[1];

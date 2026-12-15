@@ -1,6 +1,7 @@
 array-edges.kava
 array-loops-nested.kava
 array-store-order.kava
+array-strings-nested.kava
 conditional-mixed.kava
 divide-signs.kava
 for-of-written.kava
@@ -36,8 +37,10 @@ trap-i64-product.kava
 trap-i64-remainder.kava
 trap-item-read-length.kava
 trap-item-read-negative.kava
+trap-item-read-strings.kava
 trap-item-store-negative.kava
 trap-item-store-past.kava
+trap-item-store-strings.kava
 trap-to-i32-low.kava
 trap-to-i32.kava
 trap-to-i64-low.kava

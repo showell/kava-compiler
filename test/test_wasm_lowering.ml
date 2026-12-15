@@ -27,8 +27,11 @@ let compiled text = check text "compiled"
 
 let () =
   (* Each refusal, then its near miss. *)
-  refused "function f(s: string[]): void { }\nconsole.log(1);"
-    "an array of strings, arrays or objects (W6 lowers arrays of numbers, integers and booleans)";
+  compiled "function f(s: string[]): void { }\nconsole.log(1);";
+  compiled "const s: string[] = [\"a\", \"b\"];\nconsole.log(s.join(\", \"));";
+  refused "const z: number = 1;\nconsole.log([\"a\", \"b\"].join(\", \"), z);" "a method of an array written with no typed place";
+  compiled "const b: boolean = [\"a\", \"b\"] === [\"a\"];\nconsole.log(b);";
+  compiled "const s: i64[][] = [[1], []];\nfor (const row of s) row.push(2);\nconsole.log(s.length);";
   compiled "function f(s: number[]): void { }\nconsole.log(1);";
   compiled "function f(s: string): void { console.log(s); }\nf(\"a\");";
   compiled "const s: number = 1;\nconsole.log(s);";
@@ -69,7 +72,7 @@ let () =
   refused "const o = { a: 1 };\nconsole.log(o.a);" "an object (objects come at W6)";
   refused "const xs: number[] = [1];\nconsole.log(xs);" "printing an array";
   compiled "const xs: number[] = [1];\nconsole.log(xs.length);";
-  refused "const xs: number[] = [1];\nconsole.log(xs.pop());" "the method `pop` of an array (W6 lowers push and length)";
+  refused "const xs: number[] = [1];\nconsole.log(xs.pop());" "the method `pop` of an array (W6 lowers push, length and a string[]'s join)";
   compiled "const xs: number[] = [1];\nconsole.log(xs.push(2));";
   compiled "const xs: boolean[] = [true];\nconsole.log(`${xs[0]}`);";
   compiled "const xs: i64[] = [1];\nconst ys: i64[] = xs;\nconsole.log(xs === ys, xs !== ys);";

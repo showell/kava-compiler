@@ -1,13 +1,16 @@
 oracles/wasm/programs/kava/tests/wasm/array-arguments.kava	8 traps: 7 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/array-booleans.kava	15 traps: 15 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/array-kinds.kava	6 traps: 5 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/array-literal.kava	18 traps: 18 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/array-push.kava	10 traps: 9 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/array-span.kava	31 traps: 31 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/array-strings.kava	12 traps: 12 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/array-walk.kava	7 traps: 7 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/boolean-functions.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/boolean-locals.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/branch-free.kava	29 traps: 29 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/calls.kava	5 traps: 5 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/constant-divisors.kava	22 traps: 22 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/div-rem-pairs.kava	36 traps: 36 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/fib-iterative.kava	2 traps: 2 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/fib-recursive.kava	3 traps: 3 checked, 0 kept
@@ -25,6 +28,8 @@ oracles/wasm/programs/kava/tests/wasm/math-edges.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/number-sweep.kava	20 traps: 17 checked, 3 kept
 oracles/wasm/programs/kava/tests/wasm/number-text-joined.kava	1 traps: 0 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/number-text.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/pass-reset.kava	31 traps: 29 checked, 2 kept
+oracles/wasm/programs/kava/tests/wasm/pattern-item-read.kava	2 traps: 2 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/printing.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/quotient-edges.kava	2 traps: 2 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/quotient-remainder.kava	9 traps: 9 checked, 0 kept
@@ -42,6 +47,8 @@ oracles/wasm/programs/kava/tests/wasm/string-walk.kava	2 traps: 2 checked, 0 kep
 oracles/wasm/programs/kava/tests/wasm/string.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/template-literals.kava	2 traps: 1 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/top-level-constants.kava	6 traps: 6 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/walks-counted.kava	8 traps: 8 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/words-nested.kava	6 traps: 6 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/words.kava	29 traps: 29 checked, 0 kept
 oracles/wasm/programs/wasm/tests/traps/branch-free-outside.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/programs/wasm/tests/traps/bytes-outside.kava	1 traps: 1 checked, 0 kept
@@ -84,6 +91,7 @@ oracles/wasm/programs/wasm/tests/traps/words-read-outside.kava	2 traps: 2 checke
 oracles/wasm/extra/array-edges.kava	52 traps: 51 checked, 1 kept
 oracles/wasm/extra/array-loops-nested.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/extra/array-store-order.kava	10 traps: 10 checked, 0 kept
+oracles/wasm/extra/array-strings-nested.kava	16 traps: 16 checked, 0 kept
 oracles/wasm/extra/conditional-mixed.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/divide-signs.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/extra/for-of-written.kava	0 traps: 0 checked, 0 kept
@@ -119,8 +127,10 @@ oracles/wasm/extra/trap-i64-product.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-i64-remainder.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-item-read-length.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/extra/trap-item-read-negative.kava	3 traps: 3 checked, 0 kept
+oracles/wasm/extra/trap-item-read-strings.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/extra/trap-item-store-negative.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/extra/trap-item-store-past.kava	4 traps: 4 checked, 0 kept
+oracles/wasm/extra/trap-item-store-strings.kava	5 traps: 5 checked, 0 kept
 oracles/wasm/extra/trap-to-i32-low.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-to-i32.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-to-i64-low.kava	1 traps: 1 checked, 0 kept

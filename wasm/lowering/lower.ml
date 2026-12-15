@@ -447,6 +447,11 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ } ->
       item_stored ctx ~receiver ~key ~stored ~position;
       Some (item_kind (array_kind facts receiver))
+  | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; _ } ->
+      known ctx ~kind:(array_kind facts receiver) receiver;
+      known ctx ~kind:Value_kind.Text_boxed separator;
+      array_call ctx Runtime.join_routine;
+      Some Value_kind.Text_boxed
   | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ } ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in

@@ -40,7 +40,7 @@ let is_lowered_kind (kind : Value_kind.t) : bool =
   | F64 | I64 | Boolean_i32 | Text_boxed -> true
 
 let array_kind_refused position =
-  refuse "an array of strings, arrays or objects (W6 lowers arrays of numbers, integers and booleans)" position
+  refuse "an array of objects (W6 lowers arrays of numbers, integers, booleans, strings and arrays)" position
 
 let kind_named facts binding position =
   match Program_facts.binding_kind facts binding with
@@ -112,11 +112,19 @@ let rec expression facts own ~at (e : expression) =
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
-      ignore (lowered_items facts receiver ~what:"" (Some member_at));
+      let item = lowered_items facts receiver ~what:"" (Some member_at) in
       expression facts own ~at receiver;
+      (* Typing keeps no answer's shape for a method of an array written
+         with no typed place (`["a"].join(",")`): refused until it does. *)
+      (match receiver with
+       | Array_lit (_, at_bracket)
+         when not (Typing_facts.Site_map.mem { operation = Array_literal; position = at_bracket } facts.typing.operation_shapes) ->
+           refuse "a method of an array written with no typed place" (Some member_at)
+       | _ -> ());
       (match key, arguments with
        | "push", [ Single _ ] -> ()
-       | _ -> refuse (Printf.sprintf "the method `%s` of an array (W6 lowers push and length)" key) (Some member_at));
+       | "join", [ Single _ ] when item = Kava_types.Text -> ()
+       | _ -> refuse (Printf.sprintf "the method `%s` of an array (W6 lowers push, length and a string[]'s join)" key) (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->

@@ -61,13 +61,16 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
   | Member { key = "length"; position; _ } ->
       site_kind facts Typing_facts.Member_read position ~what:"a length" ~expected:(Some Value_kind.I64)
   (* An array literal's kind is its typed place's, which typing keeps at its
-     `[`; one with no typed place has none here (Lower_refusals names it). *)
-  | Array_lit (_, position) ->
+     `[`. One with no typed place is typing's agreed item (`["a", s]`, kava's
+     rule for an array written out alone), here only where its items'
+     kinds name their type: strings, booleans or numbers, a number literal
+     among numbers. Any other has none here (Lower_refusals names it). *)
+  | Array_lit (items, position) -> (
       if not facts.is_judged then None
       else
-        Option.bind
-          (Typing_facts.Site_map.find_opt { operation = Array_literal; position } facts.typing.operation_shapes)
-          Value_kind.of_shape
+        match Typing_facts.Site_map.find_opt { operation = Array_literal; position } facts.typing.operation_shapes with
+        | Some shape -> Value_kind.of_shape shape
+        | None -> agreed_items facts items)
   | Index { position; _ } -> site_kind facts Typing_facts.Index_read position ~what:"an item read" ~expected:None
   (* An item stored, as a value: the item's kind, its array's items'. *)
   | Assign { target = To_index { receiver; _ }; operator = Set; _ } -> (
@@ -100,11 +103,28 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
         | Member { key = "indexOf"; _ } -> Some Value_kind.I64
         | Member { key = "includes"; _ } -> Some Value_kind.Boolean_i32
         | Member { key = "push"; _ } -> Some Value_kind.I64
+        | Member { key = "join"; _ } -> Some Value_kind.Text_boxed
         | Name (_, Local { binding; _ }, _) -> Program_facts.result_kind facts binding
         | _ -> None
       in
       site_kind facts Typing_facts.Call position ~what:"a call" ~expected
   | _ -> None
+
+and agreed_items facts items =
+  let kinds = Long_lists.map (function Single item -> Some (natural facts item) | Spread _ -> None) items in
+  let named = List.filter_map (function Some (Some k) -> Some k | _ -> None) kinds in
+  if List.mem None kinds then None
+  else
+    match named with
+    | [] -> None
+    | first :: rest when List.for_all (fun k -> k = first) rest -> (
+        let literals = List.length named < List.length kinds in
+        match first with
+        | Value_kind.Text_boxed when not literals -> Some (Value_kind.Array_boxed Kava_types.Text)
+        | Value_kind.Boolean_i32 when not literals -> Some (Value_kind.Array_boxed Kava_types.Boolean)
+        | Value_kind.F64 -> Some (Value_kind.Array_boxed Kava_types.Number)
+        | _ -> None)
+    | _ -> None
 
 (* A conditional's arm's kind: its own, or a number for a fractional
    literal, which no integer holds (`t ? a : 0.5` is a number). *)

@@ -1,0 +1,4 @@
+// A string item read at the length traps; at length - 1 it reads.
+const names: string[] = ["ann", "bo"];
+console.log(names[names.length - 1]);
+console.log(names[names.length]);

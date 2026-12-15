@@ -1,0 +1,3 @@
+2 bo
+kava: item stored outside the array: `[]` (trap-item-store-strings.kava, line 5, column 6)
+[exit 1]
