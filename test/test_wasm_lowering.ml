@@ -1,0 +1,74 @@
+(* The wasm lowering's refusals (wasm/lowering/lower_refusals.ml): a plant
+   for each "not compiled yet" text, each held exactly, beside a near miss
+   that compiles; and the i64 printing at kava's edges, ±(2^53 - 1), which
+   oracles/wasm/extra runs. Its line: `WASM LOWERING: N of N cases`. *)
+
+open Wasm_lowering
+
+let failures = ref 0
+let checks = ref 0
+
+let outcome text =
+  match Program_module.compiled ~file:"plant.kava" text with
+  | Compiled _ -> "compiled"
+  | Kava_refused why -> "kava refused: " ^ why
+  | Lowering_refused refusal -> refusal.what
+
+let check text expected =
+  incr checks;
+  let got = outcome text in
+  if got <> expected then begin
+    incr failures;
+    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" text got expected
+  end
+
+let refused text what = check text what
+let compiled text = check text "compiled"
+
+let () =
+  (* Each refusal, then its near miss. *)
+  refused "function f(s: string): void { }\nconsole.log(1);"
+    "a value that is not a number, an integer or a boolean (strings, arrays and objects come at W5 and on)";
+  compiled "const s: number = 1;\nconsole.log(s);";
+  refused "let a: i32 = 1;\na = a + 1;\nconsole.log(a > 0);" "a trap (traps come at W4)";
+  compiled "let a: i32 = 1;\nconsole.log(a > 0, a === 1);";
+  refused "console.log(Math.round(1.5));" "`Math.round`";
+  compiled "console.log(Math.floor(1.5));";
+  compiled "console.log(Math.min(1, 2));";
+  refused "console.log(\"a\" + \"b\");" "a string beyond a printed literal (strings come at W5)";
+  compiled "console.log(\"a\", \"b\");";
+  refused "const x: number = 1;\nconsole.log(`${x}`);" "a template literal (strings come at W5)";
+  refused "const a: i32 = 2;\nconsole.log(a ** 2);" "the operator `**`";
+  refused "const x: i32 = 6;\nconsole.log(x & 3);" "the operator `&`";
+  compiled "const x: number = 6;\nconsole.log(x % 3);";
+  refused "console.log(typeof 1);" "`typeof`";
+  refused "const x: number = 1;\nconsole.log(x ?? 2);" "the operator `??`";
+  refused "const x: number = 1;\nconsole.log(x && 2);" "`&&` or `||` of values that are not booleans";
+  compiled "const x: boolean = true;\nconsole.log(x && false);";
+  refused "function f(): number { return 1; }\nconsole.log(f);" "a function used as a value";
+  refused "function f(): void { function g(): void { } g(); }\nf();" "a function declared inside a function";
+  compiled "function g(): void { }\nfunction f(): void { g(); }\nf();";
+  refused "let x: number = 1;\nconsole.log(x = 2);" "an assignment used as a value";
+  compiled "let x: number = 1;\nx = 2;\nconsole.log(x);";
+  refused "outer: for (let i: number = 0; i < 2; i++) { console.log(i); }" "a labelled loop";
+  compiled "for (let i: number = 0; i < 2; i++) { console.log(i); }";
+  refused "let i: number = 0;\nwhile (i < 3) { i++; switch (i) { case 1: break; } }" "switch";
+  refused "const o = { a: 1 };\nconsole.log(o.a);" "an object (objects come at W6)";
+  refused "const xs: number[] = [1];\nconsole.log(1);" "an array (arrays come at W6)";
+  refused "console.log(Number(\"1\"));" "a call of anything but a top-level function or Math's methods";
+  refused "console.log(Object);" "the global `Object`";
+  refused "throw new Error(\"x\");" "throw";
+  refused "const e = new Error(\"x\");\nconsole.log(1);" "`new` (classes come at W9)";
+  refused "console.log(Math.PI);" "a property read";
+  refused "const xs: number[] = [1];\nconsole.log(xs[0]);" "an array (arrays come at W6)";
+  refused "console.log(null);" "null or undefined";
+  refused "try { console.log(1); } catch (e) { }" "try";
+  refused "let x;\nx = 1;\nconsole.log(x);" "a declaration with no value";
+  refused "const x: i32 = 1;\nconsole.log(~x);" "the operator `~`";
+  refused "for (let i: number = 0; i < 2; i++) { inner: for (;;) { break inner; } }" "a labelled loop";
+  refused "const f = (x: number): number => x;\nconsole.log(1);" "a function value (closures come later)";
+  refused "for (const c of \"ab\") console.log(1);" "for-of (arrays and strings come at W5 and W6)";
+  (* An i64 prints through f64, exactly at kava's edges. *)
+  compiled "const a: i64 = 9007199254740991;\nconst b: i64 = -9007199254740991;\nconsole.log(a, b);";
+  Printf.printf "WASM LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
+  if !failures > 0 then exit 1

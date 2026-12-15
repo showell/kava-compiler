@@ -292,7 +292,7 @@ let printed ctx arguments =
   if count = 0 then text_written "\n";
   List.iteri
     (fun i argument ->
-      let is_last = i = count - 1 in
+      let is_last : bool = i = count - 1 in
       match argument with
       | Single (Text s) -> text_written (s ^ if is_last then "\n" else " ")
       | Single e ->

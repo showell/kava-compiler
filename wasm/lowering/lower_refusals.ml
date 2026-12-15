@@ -66,9 +66,8 @@ let rec expression facts own ~at (e : expression) =
     when Program_facts.Binding_table.mem facts.functions binding ->
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } ->
+      (* kava's arity rule holds each method's count of arguments. *)
       if not (List.mem key math_methods) then refuse (Printf.sprintf "`Math.%s`" key) (Some position);
-      let wanted = if key = "min" || key = "max" then 2 else 1 in
-      if List.length arguments <> wanted then refuse (Printf.sprintf "`Math.%s` of %d arguments" key (List.length arguments)) (Some position);
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; position; _ } ->
       refuse "console.log used as a value" (Some position)
@@ -132,8 +131,8 @@ let rec statement facts own ~top ~at (s : statement) =
         (fun (d : declarator) ->
           match d.pattern, d.init with
           | Leaf (To_name (_, Local { binding; _ }, position)), Some init ->
-              kind_named facts binding (Some position);
-              expression facts own ~at:(Some position) init
+              expression facts own ~at:(Some position) init;
+              kind_named facts binding (Some position)
           | Leaf (To_name _), None -> refuse "a declaration with no value" (Some d.position)
           | _ -> refuse "a destructuring" (Some d.position))
         declarators
@@ -167,7 +166,6 @@ let rec statement facts own ~top ~at (s : statement) =
 and function_checked facts (f : declared_function) =
   let at = Some f.position in
   if f.form <> Ordinary then refuse "a method or a class's function" at;
-  if f.captures then refuse "a function a closure captures" at;
   (match f.parameters.binding with Plain -> () | Patterned _ -> refuse "a patterned parameter" at);
   let own = Program_facts.Binding_table.create 16 in
   List.iteri (fun i _ -> Program_facts.Binding_table.replace own (Binding.nth f.base i) ()) f.parameters.names;
@@ -179,7 +177,8 @@ and function_checked facts (f : declared_function) =
   List.iteri
     (fun i (p : parameter_name) -> kind_named facts (Binding.nth f.base i) (Some p.position))
     f.parameters.names;
-  List.iter (statement facts own ~top:false ~at) f.statements
+  List.iter (statement facts own ~top:false ~at) f.statements;
+  if f.captures then refuse "a function a closure captures" at
 
 (* The program's first refusal in written order, then its first trap
    (traps come at W4); or Ok. *)

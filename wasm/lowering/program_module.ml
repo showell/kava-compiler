@@ -85,7 +85,7 @@ let module_of_read (read : Kava_program.read) : (Wasm_module.t, Lower_refusals.r
 
 (* What compiling a program's text gives: the module's bytes, kava's
    refusal (its text), or the lowering's "not compiled yet". *)
-type outcome = Compiled of string | Kava_refused of string | Not_compiled_yet of Lower_refusals.refusal
+type outcome = Compiled of string | Kava_refused of string | Lowering_refused of Lower_refusals.refusal
 
 let compiled ~file text =
   match Kava_program.read ~file text with
@@ -94,4 +94,4 @@ let compiled ~file text =
   | Ok read -> (
       match module_of_read read with
       | Ok m -> Compiled (Encode.module_bytes m)
-      | Error refusal -> Not_compiled_yet refusal)
+      | Error refusal -> Lowering_refused refusal)

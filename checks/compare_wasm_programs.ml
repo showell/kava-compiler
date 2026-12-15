@@ -45,7 +45,7 @@ let () =
           | Kava_refused why ->
               incr kava_refused;
               Printf.printf "DIFFER %s: kava refused it: %s\n" source why
-          | Not_compiled_yet refusal ->
+          | Lowering_refused refusal ->
               incr refused;
               let what = refusal.what in
               Hashtbl.replace reasons what (1 + Option.value ~default:0 (Hashtbl.find_opt reasons what)))

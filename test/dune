@@ -126,3 +126,11 @@
  (modules test_number_slots)
  (libraries roc compiler vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The wasm lowering's refusals (wasm/lowering/): a plant for each "not
+; compiled yet" text beside a near miss. It prints `WASM LOWERING: N of N cases`.
+(test
+ (name test_wasm_lowering)
+ (modules test_wasm_lowering)
+ (libraries wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
