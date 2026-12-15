@@ -66,13 +66,18 @@ recounted fails them; and an edit that breaks another check (a stated
 refusal, a format, a `.found` that disagrees with its `.strip.refusal`)
 stops oracle_edit, with the gate's words.
 
-A file the port prints need not be typed by hand: `dune exec
+A program's port-printed files are regenerated, not typed:
+`shale scripts/oracle_regen.shale programs=<path>,<path> files=<n>` after
+the program's source is edited (its header says what it writes and
+refuses). Underneath, `dune exec
 commands/oracle_print.exe -- <kind> <program>` prints the port's bytes of
 `<program><kind>` (checks/oracle_texts.ml, the printers the compares hold
 the oracles to), and `oracle_print files <program>` lists the program's
 layer's kinds: `write`, a file the port writes; `none`, a kind it writes
 no file of for this program (a strip refusal has no `.strip.js`); and
-`unprinted`, a kind with no port printer, which it refuses: `.checked.js`
+`unprinted`, a kind with no port printer, which it refuses (each with
+its file's path; a middle program's `.ExpectsAsCode.js` and
+`.ExpectsCut.js` are its front-end texts, under `front_end/inputs`): `.checked.js`
 and `.checked.refusal` (no checked mode yet), the VM's runs (`.out`,
 `.counts`, `.every.counts`, `.log`), the wasm layer's `.wasm-run` (node's)
 and `.wasm-refusal` (the Roc's words), and `.wasm-counted`, the Roc's

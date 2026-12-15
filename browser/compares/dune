@@ -5,8 +5,10 @@
 ; integer overflow the compilers report. The compares' sources are
 ; checks/'s own, the tests' (linked here) test/'s.
 ;
-; The library list is a second home: it is checks/dune's executables'
-; list (and test/dune's for the tests); change them together.
+; The library list holds what these three compares need from checks/dune's
+; executables' list (and test/dune's for the tests): a library one of
+; them starts using goes in both. oracle_texts, which they don't use,
+; stays out, since it brings the wasm backend.
 (copy_files# (files ../checks/{compare_numbers,compare_vm,compare_resolved_trees}.ml))
 
 (executables
