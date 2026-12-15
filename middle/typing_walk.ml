@@ -1373,7 +1373,11 @@ and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element lis
     if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operator:(State.token_before state dot_at) ~operation:(Integer_trap (Absolute, I32));
     made shape
   | None, Some (Whole I64) -> unknown (Written code) (Math_on_i64 method_name)
-  | None, _ -> made Number
+  | None, _ ->
+    (* Number-valued: its literal arguments settled to number, as the
+       integer branch above settles them to its type. *)
+    List.iter (fun literal -> ignore (settle state literal Number)) (List.rev !literals);
+    made Number
 
 (* Each argument held to one type; [is_key_place] for a Map's key or a
    Set's item. *)

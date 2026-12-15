@@ -129,6 +129,11 @@ once in Roc and transpiled with its layer, as AstLines was.
 
 Dicts are printed sorted by key, so neither side's hash order shows.
 
+An operation of literals alone (`2 * 3`, a `-1` with no typed place) has no
+row in the expressions table, since literals alone agree on no type
+(LANGUAGE.md), so a backend gives it its context's kind; a literal argument
+of a number-valued Math call is settled to number, so it has one.
+
 **The `kava-found 1` format.** The printer (`oracles/roc/`) runs
 `KavaProgram.found_of`, the prefix of `KavaProgram.read` that ends at
 `found_in` and that `read` itself goes on from, as kava's modes call it

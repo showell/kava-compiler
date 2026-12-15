@@ -1861,6 +1861,23 @@ let () =
   if ratio >= 8.0 then Printf.printf "read at 32000 expects against 8000: median ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
   check "read at 32,000 expects takes under 8 times its time at 8,000 (a square would be 16)" (ratio < 8.0)
 
+(* ---- A literal argument of a number-valued Math call is settled to
+   number, as the integer branch's are: its operation has a row ---- *)
+
+let () =
+  let unary_rows text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
+    | Ok typed ->
+      Typing_facts.Site_map.fold
+        (fun (site : Typing_facts.site) _ rows ->
+          match site.operation with Unary_operation -> rows ^ Printf.sprintf "%d:%d " site.position.line site.position.column | _ -> rows)
+        typed.proved.typing.operation_shapes ""
+  in
+  same_text "a negated literal in Math.sqrt has its row" (unary_rows "const n: number = 2;\nconsole.log(Math.sqrt(-1), n);\n") "2:23 ";
+  same_text "near miss: a negated literal with no context has none (LANGUAGE.md: literals alone agree on no type)"
+    (unary_rows "const n: number = 2;\nconsole.log(-1, n);\n") ""
+
 (* ---- Kava_program.typed's time grows with the program, not its square ---- *)
 
 let () =
