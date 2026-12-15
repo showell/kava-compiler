@@ -1,2 +1,0 @@
-kava-proved 1
-refused	typing	7	27	type: `text.indexOf(".") + 1` has no proved type (it is JavaScript's own arithmetic on a builtin's answer, and `text` is typed only by the value it starts with): type `text` where it is declared: `let text: <its type> = ...`

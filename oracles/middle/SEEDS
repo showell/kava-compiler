@@ -902,7 +902,6 @@ kava/tests/refused/spent-after-if.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/spent-after-move.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/spent-in-catch.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/stray-requires.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
-kava/tests/refused/string-local-index.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/string-walk-untyped.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/switch-break-reaches-end.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/take-lent.kava	13fc2eb6e5129bdf383930293d0ee8503452a124

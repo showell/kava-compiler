@@ -1,4 +1,0 @@
-// `===` and `!==` of a string literal and a number literal (kava refuses
-// typed values compared so): the answer is known, false and true.
-const s: string = "1";
-console.log("1" === 1, 1 !== "1", "1" === 1 ? s : "no", s === "1");

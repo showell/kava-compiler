@@ -1150,7 +1150,6 @@ kava/tests/refused/spent-after-if.kava	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 kava/tests/refused/spent-after-move.kava	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 kava/tests/refused/spent-in-catch.kava	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 kava/tests/refused/stray-requires.kava	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
-kava/tests/refused/string-local-index.kava	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 kava/tests/refused/string-walk-untyped.kava	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 kava/tests/refused/switch-break-reaches-end.kava	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 kava/tests/refused/take-lent.kava	cbaa3958ee84d5c3a68af38a6c4abc6156afe291

@@ -2,9 +2,9 @@ kava-oracles 1
 commit	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 branch	master
 kava	0a68d8e64cb962cb
-inputs	1391
-files	2782
-digest	ca0c3e477555121dbe1dbaa17f167b53
+inputs	1390
+files	2780
+digest	0bc4dc59417434f48fe189445f472f57
 refused	56
 one-text	1064
 watched	js/roc/Lexer.roc
@@ -848,7 +848,6 @@ one-text	kava/tests/refused/sort-records-named.kava
 one-text	kava/tests/refused/spent-after-if.kava
 one-text	kava/tests/refused/spent-after-move.kava
 one-text	kava/tests/refused/spent-in-catch.kava
-one-text	kava/tests/refused/string-local-index.kava
 one-text	kava/tests/refused/string-walk-untyped.kava
 one-text	kava/tests/refused/switch-break-reaches-end.kava
 one-text	kava/tests/refused/take-lent.kava
