@@ -43,7 +43,7 @@ let captured run =
   | code -> Ok (Buffer.contents buffer, code)
   | exception e -> Error (Printexc.to_string e)
 
-let is_number w = w <> "" && String.for_all (fun c -> c >= '0' && c <= '9') w
+let is_number w : bool = w <> "" && String.for_all (fun c -> c >= '0' && c <= '9') w
 
 (* Whether [l] is a counts line, the program's own counts: the refresh's
    COUNTS, `^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$`. *)
