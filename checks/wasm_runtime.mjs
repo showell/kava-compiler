@@ -29,13 +29,18 @@ import { join } from "node:path";
 
 const folder = process.argv[2];
 const instances = new Map();
-let modules = 0, validated = 0, cases = 0, ran = 0, swept = 0, sweptRight = 0;
+let modules = 0, validated = 0, cases = 0, ran = 0, swept = 0, sweptRight = 0, stepped = 0, steppedRight = 0;
+
+// The arguments the WASI host hands over: the module's path, an empty one,
+// and one past ASCII.
+const ARGS = ["runtime.wasm", "", "é😀 x"];
 let memory = null;
 let out = { 1: [], 2: [] };
 
 // The texts the cases name as s0, s1, ...: empty, ASCII, a 2-byte and a
 // 4-byte character (a surrogate pair), U+E000, the longest (1000 bytes).
-const TEXTS = ["", "abc", "é😀b", "abd", "\uE000", "😀", "ab", "abcabc", "b", "c", "x".repeat(1000), "d"];
+const TEXTS = ["", "abc", "é😀b", "abd", "\uE000", "😀", "ab", "abcabc", "b", "c", "x".repeat(1000), "d",
+  "  42 ", "-0", "+7", "0", "123456789012345", "\t\n 9\r", "-123456789012345", "007"];
 const TEXTS_AT = 32768;
 const TAG = 0xFFFAn << 48n;
 
@@ -162,6 +167,163 @@ function sweep(numberText) {
   return { ran, failed };
 }
 
+// A scenario's checker: each step's expectation is JavaScript's own (a
+// mirror array, String.join, Number) or the layout's facts.
+function checker(what) {
+  const state = { ran: 0, failed: 0 };
+  state.check = (ok, step) => {
+    state.ran++;
+    if (!ok) { state.failed++; if (state.failed < 20) console.log(`FAIL ${what}: ${step}`); }
+  };
+  state.traps = (f, step) => {
+    let trapped = false;
+    try { f(); } catch (e) { trapped = e instanceof WebAssembly.RuntimeError; }
+    state.check(trapped, `${step} should trap`);
+  };
+  return state;
+}
+
+const recordOf = (boxed) => Number(BigInt.asUintN(64, boxed) & 0xFFFFFFFFn);
+const word = (at) => new DataView(memory.buffer).getBigUint64(at, true);
+const word32 = (at) => new DataView(memory.buffer).getUint32(at, true);
+const codeAt = (block) => Number(word(block) >> 48n);
+const askedAt = (block) => Number(word(block) & 0x7FFFFFFFFFFFn);
+const isPowerOfTwo = (n) => n > 0 && (n & (n - 1)) === 0;
+const stringOf = (boxed) => {
+  const at = recordOf(boxed);
+  return new TextDecoder().decode(new Uint8Array(memory.buffer, at + 16, Number(word(at))));
+};
+
+// Arrays and objects on a fresh module that frees or keeps: every layout
+// (numbers, values, bytes, words) pushed past several growths, each item
+// read back against a JavaScript mirror, stores inside and at the length,
+// the traps outside, the headers' kinds and power-of-two blocks, reserve,
+// join against Array.prototype.join, an object's new and grow, and whether
+// a grown-out block is reused (freeing) or not (keeping).
+function heapScenario(ex, freeing) {
+  const s = checker(`heap (frees ${freeing ? 1 : 0})`);
+  const places = laidOut();
+  const boxedText = (k) => TAG | BigInt(places[k]);
+  const layouts = [
+    { name: "numbers", code: 14, shift: 3, grown: 3, push: ex.array_push, item: ex.array_item, store: ex.array_store,
+      value: (i) => [i * 1.5 - 7, -0, NaN, Infinity, 5e-324][i % 5] },
+    { name: "values", code: 2, shift: 3, grown: 3, push: ex.array_value_push, item: ex.array_value_item, store: ex.array_value_store,
+      value: (i) => boxedText(i % TEXTS.length) },
+    { name: "bytes", code: 16, shift: 0, grown: 17, push: ex.array_byte_push, item: ex.array_byte_item, store: ex.array_byte_store,
+      value: (i) => (i * 7) % 3 === 0 ? 1 : 0 },
+    { name: "words", code: 18, shift: 3, grown: 17, push: ex.array_word_push, item: ex.array_word_item, store: ex.array_word_store,
+      value: (i) => BigInt.asIntN(64, BigInt(i) * 0x0123456789ABCDEFn - 1n) },
+  ];
+  const same = (a, b) => typeof a === "bigint" ? BigInt.asIntN(64, a) === BigInt.asIntN(64, b) : Object.is(a, b);
+  for (const L of layouts) {
+    const array = ex.array_new(0, L.shift, L.code);
+    const record = recordOf(array);
+    s.check(codeAt(record - 8) === L.code, `${L.name}: new's header code ${codeAt(record - 8)}`);
+    s.check(word32(record) === 0 && Number(word(record + 8)) * (1 << L.shift) >= 32, `${L.name}: new's length and room`);
+    const mirror = [];
+    for (let i = 0; i < 70; i++) {
+      const x = L.value(i);
+      mirror.push(x);
+      s.check(L.push(array, x) === mirror.length, `${L.name}: push ${i} answers the length`);
+      s.check(Number(word(record + 8)) >= mirror.length, `${L.name}: capacity at least the length after ${i}`);
+    }
+    const items = word32(record + 16);
+    s.check(items !== record + 24 && codeAt(items - 8) === L.grown, `${L.name}: grown items' block kind ${codeAt(items - 8)}`);
+    s.check(isPowerOfTwo(askedAt(items - 8) + 8), `${L.name}: grown block is a power of two (${askedAt(items - 8) + 8})`);
+    s.check(mirror.every((x, j) => same(L.item(array, j), x)), `${L.name}: every item reads back`);
+    s.check(same(L.item(array, -0), mirror[0]), `${L.name}: item at -0 is item 0`);
+    for (const bad of [-1, mirror.length, 0.5, NaN, Infinity, -Infinity, 2 ** 32]) s.traps(() => L.item(array, bad), `${L.name}: item(${bad})`);
+    const y = L.value(3);
+    mirror[5] = y;
+    s.check(same(L.store(array, 5, y), y) && same(L.item(array, 5), y), `${L.name}: store inside`);
+    mirror.push(y);
+    s.check(same(L.store(array, mirror.length - 1, y), y) && word32(record) === mirror.length, `${L.name}: store at the length pushes`);
+    s.traps(() => L.store(array, mirror.length + 1, y), `${L.name}: store past the length`);
+  }
+  // new with items asked: the record's room the items' bytes, at least 32.
+  for (const [count, shift] of [[0, 3], [3, 3], [5, 3], [10, 3], [40, 0], [33, 0]]) {
+    const record = recordOf(ex.array_new(count, shift, 14));
+    s.check(word32(record) === count && Number(word(record + 8)) === Math.max(32, Math.ceil((count << shift) / 8) * 8) >> shift, `new(${count}, ${shift})'s length and capacity`);
+  }
+  // reserve: room for the length and the count, the items kept, then no growth.
+  for (const [shift, code, grown] of [[3, 14, 3], [0, 16, 17]]) {
+    const array = ex.array_new(0, shift, code);
+    const record = recordOf(array);
+    const push = shift === 3 ? ex.array_push : ex.array_byte_push;
+    for (let i = 0; i < 3; i++) push(array, shift === 3 ? i + 0.5 : 1);
+    ex.array_reserve(array, 100n, shift);
+    const items = word32(record + 16);
+    s.check(Number(word(record + 8)) >= 103 && codeAt(items - 8) === grown, `reserve(${shift}): room ${word(record + 8)}, kind ${codeAt(items - 8)}`);
+    for (let i = 0; i < 100; i++) push(array, shift === 3 ? i : 0);
+    s.check(word32(record + 16) === items && word32(record) === 103, `reserve(${shift}): 100 pushes after it don't grow`);
+    s.check((shift === 3 ? ex.array_item(array, 2) : ex.array_byte_item(array, 2)) === (shift === 3 ? 2.5 : 1), `reserve(${shift}): items kept`);
+  }
+  // join, against Array.prototype.join, separators of 0, 1 and several bytes.
+  for (const ks of [[], [1], [1, 2, 0, 5], [10, 10], [0, 0, 0]]) {
+    for (const sep of [0, 8, 2]) {
+      const array = ex.array_new(0, 3, 2);
+      for (const k of ks) ex.array_value_push(array, boxedText(k));
+      const joined = ex.array_join(array, boxedText(sep));
+      const want = ks.map((k) => TEXTS[k]).join(TEXTS[sep]);
+      const units = Number(word(recordOf(joined) + 8));
+      s.check(stringOf(joined) === want && units === want.length, `join of [${ks}] by s${sep}`);
+    }
+  }
+  // An object: new's record, then grow twice, its entries copied.
+  const object = ex.object_new();
+  const record = recordOf(object);
+  s.check(codeAt(record - 8) === 4 && askedAt(record - 8) === 104, `object_new's header`);
+  s.check(word(record) === 0n && word(record + 8) === 4n && word32(record + 16) === record + 40 && word(record + 24) === 0n && word(record + 32) === 0n, `object_new's record`);
+  const view = new DataView(memory.buffer);
+  for (let k = 0; k < 64; k++) view.setUint8(record + 40 + k, (k * 37 + 11) & 255);
+  let capacity = 4;
+  for (let round = 0; round < 2; round++) {
+    const before = new Uint8Array(memory.buffer, word32(record + 16), capacity * 16).slice();
+    ex.object_grow(record);
+    const entries = word32(record + 16);
+    s.check(Number(word(record + 8)) === capacity * 2 && codeAt(entries - 8) === 5, `object_grow ${round}: capacity and kind`);
+    s.check(new Uint8Array(memory.buffer, entries, capacity * 16).every((b, k) => b === before[k]), `object_grow ${round}: entries copied`);
+    capacity *= 2;
+  }
+  // A grown-out block's reuse: freed, the next allocate of its class takes
+  // it; kept, it doesn't.
+  const array = ex.array_new(0, 3, 14);
+  const rec = recordOf(array);
+  for (let i = 0; i < 5; i++) ex.array_push(array, i);
+  const first = word32(rec + 16);
+  // Its asked bytes, read before the free overwrites the header's low word
+  // with the list's link.
+  const asked = askedAt(first - 8);
+  for (let i = 5; i < 16; i++) ex.array_push(array, i);
+  const block = ex.allocate(asked);
+  s.check((block === first - 8) === freeing, `a grown-out block ${freeing ? "is" : "isn't"} reused (${block} vs ${first - 8})`);
+  return s;
+}
+
+// process.argv against node's own shape (the path twice, then the
+// arguments), its second call the same array; Number of text against
+// JavaScript's Number, the forms it compiles.
+function argumentsScenario(ex) {
+  const s = checker("arguments");
+  const array = ex.arguments_array();
+  const record = recordOf(array);
+  const want = [ARGS[0], ARGS[0], ...ARGS.slice(1)];
+  s.check(word32(record) === want.length, `argv's length ${word32(record)}`);
+  want.forEach((text, k) => {
+    const item = ex.array_value_item(array, k);
+    s.check(stringOf(item) === text && Number(word(recordOf(item) + 8)) === text.length, `argv[${k}]`);
+  });
+  s.check(ex.arguments_array() === array, "argv's second call is the same array");
+  const places = laidOut();
+  for (const text of ["", "  42 ", "-0", "+7", "0", "123456789012345", "\t\n 9\r", "-123456789012345", "007"]) {
+    const k = TEXTS.indexOf(text);
+    if (k < 0) { s.check(false, `Number's text ${JSON.stringify(text)} isn't among TEXTS`); continue; }
+    const got = ex.number_of_text(TAG | BigInt(places[k]));
+    s.check(Object.is(got, Number(text)), `Number(${JSON.stringify(text)}): ${got}`);
+  }
+  return s;
+}
+
 // A call's answer as the manifest writes it.
 function answerText(value) {
   if (typeof value === "string") return value;
@@ -193,8 +355,25 @@ const wasi = {
     return 0;
   },
   proc_exit(code) { throw new Exit(code); },
-  args_sizes_get() { return 0; },
-  args_get() { return 0; },
+  // WASI's arguments: ARGS, each NUL-ended.
+  args_sizes_get(countAt, bytesAt) {
+    const view = new DataView(memory.buffer);
+    view.setUint32(countAt, ARGS.length, true);
+    view.setUint32(bytesAt, ARGS.reduce((n, a) => n + new TextEncoder().encode(a).length + 1, 0), true);
+    return 0;
+  },
+  args_get(pointersAt, bufferAt) {
+    const view = new DataView(memory.buffer);
+    let at = bufferAt;
+    ARGS.forEach((a, k) => {
+      const bytes = new TextEncoder().encode(a);
+      view.setUint32(pointersAt + 4 * k, at, true);
+      new Uint8Array(memory.buffer, at, bytes.length).set(bytes);
+      view.setUint8(at + bytes.length, 0);
+      at += bytes.length + 1;
+    });
+    return 0;
+  },
 };
 
 const shown = (x) => (Object.is(x, -0) ? "-0" : String(x));
@@ -225,6 +404,13 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
   const instance = instances.get(file);
   if (instance === undefined) { console.log(`FAIL ${file} ${name}: its module didn't instantiate`); continue; }
   memory = instance.exports.memory;
+  if (kind === "heap" || kind === "arguments") {
+    const result = kind === "heap" ? heapScenario(instance.exports, name === "1") : argumentsScenario(instance.exports);
+    stepped += result.ran;
+    steppedRight += result.ran - result.failed;
+    if (result.failed === 0) ran++;
+    continue;
+  }
   if (kind === "sweep") {
     const result = sweep(instance.exports.number_text);
     swept += result.ran;
@@ -279,5 +465,5 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
     console.log(`FAIL a manifest line node doesn't know: ${line}`);
   }
 }
-console.log(`validated ${validated} of ${modules} modules; ran ${ran} of ${cases} cases; swept ${sweptRight} of ${swept} numbers`);
-process.exit(validated === modules && ran === cases && sweptRight === swept ? 0 : 1);
+console.log(`validated ${validated} of ${modules} modules; ran ${ran} of ${cases} cases; swept ${sweptRight} of ${swept} numbers; stepped ${steppedRight} of ${stepped} heap steps`);
+process.exit(validated === modules && ran === cases && sweptRight === swept && steppedRight === stepped ? 0 : 1);

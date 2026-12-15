@@ -144,8 +144,10 @@ let variant_calls ~first ~every_call =
     [ own + Runtime.remainder_routine; own + Runtime.print_boolean_routine ]
 
 (* The module node validates for one body variant: the oracle's signature
-   for each offset, this port's routine where it has one. *)
-let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_type array) =
+   for each offset, this port's routine where it has one; then [after],
+   named, each exported (Strings' reads by default, where Arguments'
+   routines would be in a module that has none), and [constants]' data. *)
+let variant_module ?after ?(constants = []) ~first ~area ~(block : Runtime.t) ~(signatures : function_type array) () =
   let types = ref [] in
   let type_index signature =
     let rec find i = function
@@ -174,18 +176,20 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
         { code_type_index = type_index routine.signature; locals = routine.locals;
           body = Array.of_list routine.body; code_name = Some Runtime.routine_names.(offset) })
   in
-  (* Strings' reads after the block, where Arguments' routines would be in
-     a module that has none. *)
-  let reads = Runtime.reads ~first in
+  let after =
+    match after with
+    | Some named -> Array.of_list named
+    | None -> Array.mapi (fun index routine -> (String_reads.names.(index), routine)) (Runtime.reads ~first)
+  in
   let read_codes =
-    List.init (Array.length reads) (fun index ->
-        let routine = reads.(index) in
+    List.init (Array.length after) (fun index ->
+        let name, (routine : Runtime_routine.t) = after.(index) in
         { code_type_index = type_index routine.signature; locals = routine.locals;
-          body = Array.of_list routine.body; code_name = Some String_reads.names.(index) })
+          body = Array.of_list routine.body; code_name = Some name })
   in
   let read_exports =
-    List.init (Array.length reads) (fun index ->
-        { export_name = String_reads.names.(index);
+    List.init (Array.length after) (fun index ->
+        { export_name = fst after.(index);
           target = Function (Func_index.of_int (first + Runtime.count + index)) })
   in
   let exports =
@@ -210,8 +214,11 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
       { export_name = "memory"; target = Memory (Memory_index.of_int 0) }
       :: Long_lists.append exports read_exports;
     (* The area as a module with a heap has it. *)
-    data_segments = [ { data_offset = Wasm_i32.of_int32 (Int32.of_int area);
-                        bytes = Runtime.area_bytes ~heap:true ~table_kept:block.flags.number_text_kept } ];
+    data_segments =
+      Long_lists.append
+        (Long_lists.map (fun (at, bytes) -> { data_offset = Wasm_i32.of_int32 (Int32.of_int at); bytes }) constants)
+        [ { data_offset = Wasm_i32.of_int32 (Int32.of_int area);
+            bytes = Runtime.area_bytes ~heap:true ~table_kept:block.flags.number_text_kept } ];
   }
 
 (* The numbers the hand-picked edges name: the zeros, NaN, the infinities,
@@ -465,7 +472,7 @@ let () =
       let block = Runtime.block ~first ~area ~heap:true ~frees ~calls:(variant_calls ~first ~every_call) in
       let file = variant_file every_call frees in
       write_file (Filename.concat folder file)
-        (Encode.module_bytes (variant_module ~first ~area ~block ~signatures));
+        (Encode.module_bytes (variant_module ~first ~area ~block ~signatures ()));
       Buffer.add_string manifest ("module\t" ^ file ^ "\n"))
     [ (false, false); (false, true); (true, false); (true, true) ];
   (* The allocator's sequence runs on a module of its own, its heap fresh. *)
@@ -473,8 +480,44 @@ let () =
   let sequence_block =
     Runtime.block ~first ~area ~heap:true ~frees:true ~calls:(variant_calls ~first ~every_call:false) in
   write_file (Filename.concat folder sequence_file)
-    (Encode.module_bytes (variant_module ~first ~area ~block:sequence_block ~signatures));
+    (Encode.module_bytes (variant_module ~first ~area ~block:sequence_block ~signatures ()));
   Buffer.add_string manifest ("module\t" ^ sequence_file ^ "\n");
+  (* The arrays' and objects' scenarios, on modules that free and that
+     keep, each fresh, so a freed block's reuse is known. *)
+  List.iter
+    (fun frees ->
+      let file = Printf.sprintf "runtime-heap-frees%d.wasm" (Bool.to_int frees) in
+      let block =
+        Runtime.block ~first ~area ~heap:true ~frees ~calls:(variant_calls ~first ~every_call:false) in
+      write_file (Filename.concat folder file)
+        (Encode.module_bytes (variant_module ~first ~area ~block ~signatures ()));
+      Buffer.add_string manifest (Printf.sprintf "module\t%s\nheap\t%s\t%d\n" file file (Bool.to_int frees)))
+    [ false; true ];
+  (* Arguments' routines after the block, as a module whose program reads
+     process.argv and calls Number has them: the WASI imports 2 and 3, the
+     array's global 1, Number's text a constant at data_start. *)
+  let arguments_file = "runtime-arguments.wasm" in
+  let number_text_at = Memory_layout.data_start in
+  let arguments_block =
+    Runtime.block ~first ~area ~heap:true ~frees:true ~calls:(variant_calls ~first ~every_call:true) in
+  let arguments =
+    Runtime.arguments ~first ~uses:{ arguments = true; numbers = true } ~sizes_import:2 ~values_import:3
+      ~global:1 ~number_text_at
+  in
+  let constant =
+    let text = Arguments_runtime.number_text in
+    let b = Buffer.create 128 in
+    Buffer.add_int64_le b (Int64.of_int (String.length text));
+    Buffer.add_int64_le b (Int64.of_int (String.length text));
+    Buffer.add_string b text;
+    Buffer.contents b
+  in
+  write_file (Filename.concat folder arguments_file)
+    (Encode.module_bytes
+       (variant_module ~first ~area ~block:arguments_block ~signatures
+          ~after:(List.mapi (fun index routine -> (Arguments_runtime.names.(index), routine)) arguments)
+          ~constants:[ (number_text_at, constant) ] ()));
+  Buffer.add_string manifest (Printf.sprintf "module\t%s\narguments\t%s\n" arguments_file arguments_file);
   List.iter (fun l -> Buffer.add_string manifest (l ^ "\n"))
     (unit_cases ~area ~file:(variant_file false true) ~every_call_file:(variant_file true true)
        ~sequence_file ~numbers:(oracle_numbers "oracles/vm/numbers"));
