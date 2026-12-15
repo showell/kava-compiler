@@ -134,3 +134,18 @@ let export_lines (m : Wasm_backend.Wasm_module.t) =
              let value_type = match g.initial_value with Initial_i32 _ -> "i32" | Initial_i64 _ -> "i64" | Initial_f64 _ -> "f64" in
              Printf.sprintf "%s global %s %s\n" e.export_name value_type (match g.mutability with Mutable -> "var" | Constant -> "const"))
        m.exports)
+
+(* kava's blanked mode, the front end's texts of a middle program
+   (oracles/front_end/inputs/<program>.ExpectsAsCode.js and
+   `.ExpectsCut.js`): the reader's refusal, or the text with each `expect`
+   kept as code and, when it differs, the text with each cut. The front
+   end's MANIFEST lists a refused program (kava's blanked mode refuses at
+   later steps too) and a program with one text, so neither is a file. *)
+type blanked = Blanked_refused of string | Blanked_texts of { as_code : string; cut : string option }
+
+let blanked ~file text =
+  match Middle.Kava_reader.read ~file text with
+  | Error (refusal : Middle.Refusal.t) -> Blanked_refused refusal.why
+  | Ok reader ->
+    let as_code = Middle.Ownership.blanked_text reader Expects_as_code and cut = Middle.Ownership.blanked_text reader Expects_cut in
+    Blanked_texts { as_code; cut = (if cut = as_code then None else Some cut) }

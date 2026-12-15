@@ -17,11 +17,20 @@
    compile no `.places`, a module no page calls no `.wasm-exports`), says so
    on stderr and exits 1.
 
-   `files` lists the program's layer's kinds, one a line: `write <kind>`
-   for a file the port writes, `none <kind>` for a kind it prints but
-   writes no file of for this program, and `unprinted <kind>` for a kind
-   that has no port printer (the Roc's, node's or a run's output), which
-   this command refuses.
+   A middle program's `.ExpectsAsCode.js` and `.ExpectsCut.js` are the
+   front end's texts of it (kava's blanked mode), whose files are
+   oracles/front_end/inputs/<program><kind>; only a program whose first
+   text is there has them.
+
+   `files` lists the program's layer's kinds, one a line, each with its
+   file's path: `write <kind> <path>` for a file the port writes, `none
+   <kind> <path>` for a kind it prints but writes no file of for this
+   program, and `unprinted <kind> <path>` for a kind that has no port
+   printer (the Roc's, node's or a run's output), which this command
+   refuses. A middle program whose committed strip refusal is a later
+   layer's (the cost check or the contracts, by the strip compare's rule)
+   gets a first line, `later cost` or `later contracts`: its port files are
+   not the oracle's.
 
    A path that is not a program under oracles/, an unknown kind or an
    unprinted one is refused, naming what it accepts, with exit 2; a port
@@ -42,7 +51,7 @@ let front_end = { name = "front_end"; folders = [ "oracles/front_end/inputs/" ];
 
 let middle =
   { name = "middle"; folders = [ "oracles/middle/programs/" ]; program_suffix = ".kava";
-    printed = [ ".reader"; ".found"; ".proved"; ".strip.js"; ".strip.refusal" ];
+    printed = [ ".reader"; ".found"; ".proved"; ".strip.js"; ".strip.refusal"; ".ExpectsAsCode.js"; ".ExpectsCut.js" ];
     unprinted =
       [ (".checked.js", "the port has no checked mode yet (middle/kava_output.mli: strip mode only)");
         (".checked.refusal", "the port has no checked mode yet (middle/kava_output.mli: strip mode only)") ] }
@@ -59,7 +68,7 @@ let wasm =
   { name = "wasm"; folders = [ "oracles/wasm/programs/"; "oracles/wasm/extra/" ]; program_suffix = ".kava"; printed = [ ".wasm-exports" ];
     unprinted =
       [ (".wasm-run", "node's run of the program (the strip, for an extra plant; oracles/README.md), not the port's");
-        (".wasm-counted", "a baseline, never regenerated: the Roc module's count and pages (scripts/refresh_wasm_oracles.shale), which the port's are held at or below");
+        (".wasm-counted", "a baseline, never regenerated: the Roc module's count and pages (scripts/refresh_wasm_oracles.shale), which the port's are held at or below; scripts/oracle_regen.shale deletes it with counted=drop");
         (".wasm-refusal", "the Roc's refusal, whose words are not ours; the port's outcome is a line of oracles/wasm/refusals.txt") ] }
 
 let layers = [ front_end; middle; vm; wasm ]
@@ -82,6 +91,22 @@ let layer_of path =
         && (l.name <> "vm" || Sys.file_exists (path ^ ".out") || Sys.file_exists (path ^ ".log")))
       layers
 
+(* The front end's texts of a middle program: kinds whose files are
+   oracles/front_end/inputs/<program><kind>, not beside it. *)
+let front_end_kinds = [ ".ExpectsAsCode.js"; ".ExpectsCut.js" ]
+
+let middle_folder = "oracles/middle/programs/"
+
+(* Where the file of [kind] for the program at [path] is. *)
+let target kind path =
+  if List.mem kind front_end_kinds then
+    "oracles/front_end/inputs/" ^ String.sub path (String.length middle_folder) (String.length path - String.length middle_folder) ^ kind
+  else path ^ kind
+
+(* Whether the front end holds the program's texts: its first text is
+   there (a program the front end's MANIFEST lists as refused has none). *)
+let has_front_end_texts path : bool = Sys.file_exists (target ".ExpectsAsCode.js" path)
+
 (* The port's file of [kind] for the program at [path] of [layer]: Some
    bytes, or None when it writes none. *)
 let printed layer kind path =
@@ -94,6 +119,12 @@ let printed layer kind path =
   | "middle", ".proved" -> Some (Oracle_texts.proved ~file text)
   | "middle", ".strip.js" -> ( match Oracle_texts.strip ~file text with Strip_text js -> Some js | Strip_refused _ -> None)
   | "middle", ".strip.refusal" -> ( match Oracle_texts.strip ~file text with Strip_refused line -> Some line | Strip_text _ -> None)
+  | "middle", (".ExpectsAsCode.js" | ".ExpectsCut.js") -> (
+    if not (has_front_end_texts path) then None
+    else
+      match Oracle_texts.blanked ~file text with
+      | Blanked_refused _ -> None
+      | Blanked_texts { as_code; cut } -> if kind = ".ExpectsAsCode.js" then Some as_code else cut)
   | "vm", (".places" | ".canvas-places") ->
     (* A canvas input (its `.log` beside it) is placed on the canvas
        library, a console input on the core one. *)
@@ -113,6 +144,24 @@ let printed layer kind path =
       | Lowering_refused refusal -> fail_with 3 (path ^ ": a canvas module not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)))
   | _ -> fail_with 2 (Printf.sprintf "kava's bug: the %s layer names %s, which no printer here prints" layer.name kind)
 
+(* A middle program whose committed strip refusal is a step the port
+   doesn't have yet (U6's cost check, U7's contracts), by the strip
+   compare's own rule (Strip_refusals.verdict): `later cost` or `later
+   contracts`, else None. The port's files of such a program are not the
+   oracle's, so they are no edit. *)
+let later_layer layer path =
+  let refusal_at = path ^ ".strip.refusal" and proved_at = path ^ ".proved" in
+  if layer.name <> "middle" || not (Sys.file_exists refusal_at) || not (Sys.file_exists proved_at) then None
+  else
+    match Strip_refusals.proved_outcome (read proved_at) with
+    | None -> None
+    | Some proved -> (
+      let middle = match Oracle_texts.strip ~file:(Filename.basename path) (read path) with Strip_refused line -> Some line | Strip_text _ -> None in
+      match Strip_refusals.verdict ~strip:(read refusal_at) ~proved ~middle with
+      | Later_cost -> Some "later cost"
+      | Later_contracts -> Some "later contracts"
+      | Matched _ | Differs | Oracles_apart -> None)
+
 let guarded f = try f () with e -> fail_with 3 ("the port broke: " ^ Printexc.to_string e)
 
 let () =
@@ -124,8 +173,13 @@ let () =
     | "files" ->
       let lines =
         guarded (fun () ->
-            List.map (fun k -> (match printed layer k path with Some _ -> "write " | None -> "none ") ^ k) layer.printed
-            @ List.map (fun (k, _) -> "unprinted " ^ k) layer.unprinted)
+            Option.to_list (later_layer layer path)
+            @ List.filter_map
+              (fun k ->
+                if List.mem k front_end_kinds && not (has_front_end_texts path) then None
+                else Some ((match printed layer k path with Some _ -> "write " | None -> "none ") ^ k ^ " " ^ target k path))
+              layer.printed
+            @ List.map (fun (k, _) -> "unprinted " ^ k ^ " " ^ target k path) layer.unprinted)
       in
       List.iter print_endline lines
     | _ when List.mem_assoc kind layer.unprinted ->
