@@ -22,7 +22,8 @@
    void function's falling end release it (Frees_runtime). `_start`'s are
    never released at its end: the run ends there. A site whose previous
    value Liveness.freeable_after lets its statement free (O2) has it
-   released at the statement's end (with_frees).
+   released at the statement's end (with_frees); `s = s + x` and `s += x`
+   of strings append in place there instead (appended_shape).
 
    Arrays and objects (W6): each a NaN-boxed i64 of the runtime's, an
    array's items laid out by its items' type (Item_layout), an object's
@@ -1213,7 +1214,49 @@ let combined ctx place operator value_expression ~site ~position ~is_wanted =
   place_written ctx place
   end
 
+(* The one shape an in-place append takes: the whole statement `s = s + x`
+   or `s += x`, s a string binding and x a string. Its site's value is s's
+   new value, and nothing in the statement reads s's old one after x is
+   made, so append (Frees_runtime) may write s's block or free the site's
+   previous one before the statement's end. The site and x, or None. *)
+let appended_shape facts (e : expression) =
+  let is_text binding right =
+    Program_facts.binding_kind facts binding = Some Value_kind.Text_boxed && Node_kinds.natural facts right = Some Value_kind.Text_boxed
+  in
+  match e with
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set;
+             value = Binary { operator = Add; left = Name (_, Local { binding = read; _ }, _); right; _ } as site; _ }
+    when Binding.compare read binding = 0 && is_text binding right -> Some (site, right)
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; _ } when is_text binding right -> Some (e, right)
+  | _ -> None
+
+(* The in-place append's site in [e], a statement's expression, when the
+   statement may free the site's previous value. *)
+let appended_site ctx (e : expression) =
+  match ctx.shared.frees with
+  | None -> None
+  | Some frees -> (
+      match appended_shape ctx.shared.facts e with
+      | Some (site, right) -> (
+          match Escapes.site_index frees.escapes site with
+          | Some n when List.mem n ctx.freeable_now -> Some (n, right)
+          | _ -> None)
+      | None -> None)
+
 let statement_expression ctx (e : expression) =
+  match appended_site ctx e, e with
+  | Some (n, right), Assign { target = To_name (_, slot, _); _ } ->
+      (* s, then x, then append with the site's previous value, which it
+         frees when it doesn't write s's block in place. *)
+      let place = place_of_binding ctx (slot_binding slot) in
+      let site_slot = local_of ctx.slots ctx n in
+      place_read ctx place;
+      known ctx ~kind:Value_kind.Text_boxed right;
+      local_get ctx site_slot;
+      frees_call ctx Frees_runtime.append_routine;
+      add ctx (Wasm_instr.Local_tee (Local_index.of_int site_slot));
+      place_written ctx place
+  | _ ->
   match e with
   | Assign { target = To_name (_, slot, _); operator; value = right; position; _ } -> (
       let place = place_of_binding ctx (slot_binding slot) in
@@ -1258,7 +1301,9 @@ let with_frees ctx (s : statement) lower =
       if freed = [] then lower ()
       else begin
         ctx.freeable_now <- List.map fst freed;
-        ctx.moved <- ctx.freeable_now;
+        let appended = match s with Expression e -> Option.map fst (appended_site ctx e) | _ -> None in
+        let freed = List.filter (fun (n, _) -> Some n <> appended) freed in
+        ctx.moved <- List.map fst freed;
         lower ();
         List.iter
           (fun (n, form) ->
