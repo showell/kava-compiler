@@ -23,7 +23,7 @@
 // when given, is what the call returns: a number as String() prints it, a
 // string as `"<text>"/<units>`; its stdout and stderr are what
 // it writes to files 1 and 2 (`\n` a line break); its exit is 0 for a
-// return, or proc_exit's code. The WASI host here: fd_write writes at most
+// return, proc_exit's code, or `trap` for a wasm trap (a RuntimeError). The WASI host here: fd_write writes at most
 // 3 bytes a call (so write_all's loop over a short write runs), proc_exit
 // throws, and args_sizes_get and args_get hand over ARGS. A sweep, a heap
 // and an arguments case each count as one case, their numbers and steps
@@ -480,7 +480,9 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
     let code = 0;
     let value;
     try { value = instance.exports[name](...args); } catch (e) {
-      if (e instanceof Exit) code = e.code; else { console.log(`FAIL ${name}(${argumentText}): ${e.message}`); continue; }
+      if (e instanceof Exit) code = e.code;
+      else if (exit === "trap" && e instanceof WebAssembly.RuntimeError) code = "trap";
+      else { console.log(`FAIL ${name}(${argumentText}): ${e.message}`); continue; }
     }
     const wrote = { 1: new TextDecoder().decode(new Uint8Array(out[1])), 2: new TextDecoder().decode(new Uint8Array(out[2])) };
     let want, expected;
@@ -491,7 +493,7 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
       expected = computed.answer;
       if (computed.written && code === 0) value = writtenText(value);
     } else {
-      want = { 1: unescape(stdout), 2: unescape(stderr), code: Number(exit) };
+      want = { 1: unescape(stdout), 2: unescape(stderr), code: exit === "trap" ? "trap" : Number(exit) };
       expected = answer;
     }
     const got = code === 0 && expected !== undefined ? answerText(value) : expected;

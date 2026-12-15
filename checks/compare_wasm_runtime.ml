@@ -396,7 +396,10 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
    read of the units word still answers 6, the silent stale read; the
    poisoned free filled the block with 0xFF, so the read answers 2^64 - 1
    units. The next 32-byte allocation takes the listed block again, and
-   under poison never does. *)
+   under poison never does. Then the block is freed a second time: Listing
+   takes it back (the allocation just handed it out again), and the
+   poisoned free, finding its first 8 bytes already 0xFF, traps, so the
+   poisoned compare catches a double free. *)
 let use_after_free_cases ~area ~file ~(free_body : Strings_runtime.free_body) =
   let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
   let answer name args result = Printf.sprintf "call\t%s\t%s\t%s\t\t\t0\t%s" file name args result in
@@ -404,7 +407,10 @@ let use_after_free_cases ~area ~file ~(free_body : Strings_runtime.free_body) =
   [ answer "string_concat" "s1,s1" "\"abcabc\"/6";
     answer "free" (Printf.sprintf "%d,32" heap_start) "undefined";
     answer "string_length" ("i" ^ boxed) (match free_body with Listing -> "6" | Poisoning -> "18446744073709552000");
-    answer "allocate" "32" (string_of_int (match free_body with Listing -> heap_start | Poisoning -> heap_start + 32)) ]
+    answer "allocate" "32" (string_of_int (match free_body with Listing -> heap_start | Poisoning -> heap_start + 32));
+    (match free_body with
+     | Listing -> answer "free" (Printf.sprintf "%d,32" heap_start) "undefined"
+     | Poisoning -> Printf.sprintf "call\t%s\tfree\t%d,32\t\t\ttrap" file heap_start) ]
 
 let () =
   if Array.length Sys.argv <> 3 then fail_usage ();
