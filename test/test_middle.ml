@@ -1672,6 +1672,53 @@ let () =
   same_text "near miss: an unworded refusal `.proved` reads past: the oracles part" (verdict contract Proved_reads None) "oracles apart";
   same_text "near miss: a typing refusal `.proved` reads past: the oracles part" (verdict typed Proved_reads (Some typed)) "oracles apart"
 
+(* ---- Kava_output.strip: each edit kind beside its near miss ---- *)
+
+let () =
+  let stripped text =
+    match Kava_program.typed ~file:"plant.kava" text with
+    | Ok typed -> Kava_output.strip typed
+    | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
+  in
+  let typed_half = "function h(n: i32): i32 { return divTrunc(n, 2); }\nconsole.log(h(7));\n" in
+  same_text "a proved divTrunc is Math.trunc, the comma's spaces kept" (stripped typed_half)
+    "function h(n) { return Math.trunc((n) / ( 2)); }\nconsole.log(h(7));\n";
+  same_text "a proved divFloor is Math.floor, its first comma at depth 0"
+    (stripped "function f(a: i32, b: i32): i32 { return a + b; }\nfunction h(n: i32): i32 { return divFloor(f(n, n), 2); }\nconsole.log(h(-7));\n")
+    "function f(a, b) { return a + b; }\nfunction h(n) { return Math.floor((f(n, n)) / ( 2)); }\nconsole.log(h(-7));\n";
+  same_text "a proved wrapI32 is ToInt32" (stripped "function h(n: i32): i32 { return wrapI32(n * n); }\nconsole.log(h(70000));\n")
+    "function h(n) { return ((n * n) | 0); }\nconsole.log(h(70000));\n";
+  same_text "a narrowing toI32 and a kept toNumber lose their names"
+    (stripped "function h(n: i64): number { return toNumber(toI32(n)); }\nconsole.log(h(7));\n")
+    "function h(n) { return ((n)); }\nconsole.log(h(7));\n";
+  same_text "near miss: an untyped value's divTrunc is refused, never left a call"
+    (stripped "function h(n) { return divTrunc(n, 2); }\nconsole.log(h(7));\n")
+    "refused: type: `divTrunc(n, 2)` divides two i32s or two i64s, and a value with no known type isn't one: write `Math.floor(a / b)` on numbers";
+  same_text "near miss: an object's property named divTrunc is no call of kava's"
+    (stripped "const o = { divTrunc: (a, b) => a - b };\nconsole.log(o.divTrunc(7, 2));\n")
+    "const o = { divTrunc: (a, b) => a - b };\nconsole.log(o.divTrunc(7, 2));\n";
+  same_text "near miss: a local function named divTrunc can't shadow kava's: it is refused"
+    (stripped "function u() { const divTrunc = (a, b) => a - b; return divTrunc(7, 2); }\nconsole.log(u());\n")
+    "refused: type: `divTrunc` is kava's own conversion: a program may not declare it: rename it";
+  same_text "a search is JavaScript's indexOf, from its first comma at depth 0"
+    (stripped "console.log(indexOfFrom([\"a,b\"].join(\",\"), \",\", 0));\n")
+    "console.log(([\"a,b\"].join(\",\")).indexOf( \",\", 0));\n";
+  same_text "near miss: an object's property named indexOfFrom is left alone"
+    (stripped "const o = { indexOfFrom: (a, b) => a };\nconsole.log(o.indexOfFrom(1, 2));\n")
+    "const o = { indexOfFrom: (a, b) => a };\nconsole.log(o.indexOfFrom(1, 2));\n";
+  same_text "a take is kava's method, and the method follows the program on a line of its own"
+    (stripped "own const xs = [[1], [2]];\nconst a = xs.take(1);\nconsole.log(a.length);")
+    ("const xs = [[1], [2]];\nconst a = xs[$kava_take()](1);\nconsole.log(a.length);\n" ^ Check_texts.take_method);
+  same_text "the take method's text" Check_texts.take_method "function $kava_take() {\n  if ($kava_take.key === undefined) {\n    const key = Symbol(\"kava take\");\n    const put = (proto, value) => Object.defineProperty(proto, key, { value });\n    put(Map.prototype, function (k) {\n      const v = this.get(k);\n      this.delete(k);\n      return v;\n    });\n    put(Array.prototype, function (i) { return this.splice(i, 1)[0]; });\n    put(Object.prototype, function () {\n      throw new Error(\"kava: `take` moves an item out of a Map or an Array\");\n    });\n    $kava_take.key = key;\n  }\n  return $kava_take.key;\n}\n";
+  same_text "an optional take keeps its `?.`"
+    (stripped "own const m = new Map([[\"k\", [4]]]);\nconst b = m?.take(\"k\");\nconsole.log(b);\n")
+    ("const m = new Map([[\"k\", [4]]]);\nconst b = m?.[$kava_take()](\"k\");\nconsole.log(b);\n" ^ Check_texts.take_method);
+  same_text "near miss: a program with no take gets no method" (stripped "const xs = [[1], [2]];\nconsole.log(xs.length);\n")
+    "const xs = [[1], [2]];\nconsole.log(xs.length);\n";
+  same_text "a typed edit inside an expect goes with the expect; one beside it stays"
+    (stripped "function h(n: i32): i32 { return divTrunc(n, 2); }\nconst nine: i32 = 9;\nexpect divTrunc(nine, 2) === 4;\nconsole.log(divTrunc(nine, 2));\n")
+    "function h(n) { return Math.trunc((n) / ( 2)); }\nconst nine = 9;\n\nconsole.log(Math.trunc((nine) / ( 2)));\n"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
