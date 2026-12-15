@@ -19,8 +19,9 @@
    its range is tested on the f64 product: a true product past 2^53 - 1 is
    at least 2^53, a double, and rounding is monotonic, so the f64 product
    is past 2^53 - 1 exactly when the true one is. A remainder tests its
-   divisor for 0 first. A toI32 or toI64 of a number tests that it is whole
-   and in range, and prints its value. Each check that fails calls the
+   divisor for 0 first. A divTrunc or a divFloor tests its divisor for 0
+   first, then divides (below, divided_checked). A toI32 or toI64 of a
+   number tests that it is whole and in range, and prints its value. Each check that fails calls the
    runtime's trap routine with its message (Trap_texts.messages), which
    writes it to file 2 and exits 1. *)
 
@@ -112,8 +113,9 @@ let overflow_text census trap =
   | Trap_texts.Overflow_message text -> text
   | _ -> failwith "lowering bug: an overflow trap with no overflow message"
 
-(* The i64 on the stack tested against [integer_type]'s range, and left. *)
-let range_checked e census trap integer_type =
+(* The i64 on the stack tested against [integer_type]'s range, and left;
+   past it, the trap printing [message]. *)
+let range_checked_with e message integer_type =
   let low, high = bounds integer_type in
   let x = e.temporary Value_type.I64 in
   local_tee e x;
@@ -123,8 +125,10 @@ let range_checked e census trap integer_type =
   add e (Wasm_instr.I64_const high);
   numeric e Numeric_op.I64_gt_s;
   numeric e Numeric_op.I32_or;
-  trapped_when e (overflow_text census trap);
+  trapped_when e message;
   local_get e x
+
+let range_checked e census trap integer_type = range_checked_with e (overflow_text census trap) integer_type
 
 let trap_integer_type (trap : Trap.t) =
   match trap.operation with
@@ -177,6 +181,55 @@ let negated_checked e census trap =
   numeric e Numeric_op.I64_sub;
   range_checked e census trap (trap_integer_type trap)
 
+(* divTrunc(a, b) or divFloor(a, b) of the two i64s on the stack, checked
+   by [trap], left as an i64. A zero divisor traps first. Then i64.div_s,
+   which rounds toward zero and can't trap itself: its one trap, MIN / -1,
+   needs an operand at -2^63, and kava's are inside ±(2^53 - 1). A divFloor
+   takes 1 from that quotient when the division wasn't exact and its
+   operands' signs differ: the remainder is not 0 and (remainder xor b) is
+   negative, the remainder taking a's sign. An integer has no -0, and
+   i64 has none, so `divTrunc(-1, 2)` is 0. The answer's size is at most
+   a's, so only an i32's -2^31 / -1 leaves its range, and only an i32's
+   answer is range checked, with the division's overflow message; an
+   i64's range is symmetric, so its answer always fits. *)
+let divided_checked e census (trap : Trap.t) =
+  recorded census trap Checked;
+  let overflow, zero = match census.messages trap with
+    | Trap_texts.Division_messages { overflow; zero } -> (overflow, zero)
+    | _ -> failwith "lowering bug: a division trap with no division messages"
+  in
+  let b = e.temporary Value_type.I64 and a = e.temporary Value_type.I64 in
+  local_set e b;
+  local_set e a;
+  local_get e b;
+  numeric e Numeric_op.I64_eqz;
+  trapped_when e zero;
+  local_get e a;
+  local_get e b;
+  numeric e Numeric_op.I64_div_s;
+  (match trap.operation with
+   | Integer_trap (Floored, _) ->
+       let r = e.temporary Value_type.I64 in
+       local_get e a;
+       local_get e b;
+       numeric e Numeric_op.I64_rem_s;
+       local_tee e r;
+       add e (Wasm_instr.I64_const 0L);
+       numeric e Numeric_op.I64_ne;
+       local_get e r;
+       local_get e b;
+       numeric e Numeric_op.I64_xor;
+       add e (Wasm_instr.I64_const 0L);
+       numeric e Numeric_op.I64_lt_s;
+       numeric e Numeric_op.I32_and;
+       numeric e Numeric_op.I64_extend_i32_u;
+       numeric e Numeric_op.I64_sub
+   | Integer_trap (Divided, _) -> ()
+   | _ -> failwith "lowering bug: a division checked by a trap of no division");
+  match trap_integer_type trap with
+  | I32 -> range_checked_with e overflow Kava_integers.I32
+  | I64 -> ()
+
 (* toI32 or toI64 of the f64 on the stack: whole and in range, else the
    trap with its value; left as an i64. *)
 let converted_checked e census trap =
@@ -210,5 +263,5 @@ let converted_checked e census trap =
 let is_lowered (operation : Trap.operation) : bool =
   match operation with
   | Kept _ -> true
-  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted), _) -> true
-  | Integer_trap ((Divided | Floored | Wrapped | Absolute | Powered), _) | Item_trap _ -> false
+  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored), _) -> true
+  | Integer_trap ((Wrapped | Absolute | Powered), _) | Item_trap _ -> false

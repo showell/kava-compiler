@@ -419,6 +419,7 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       List.iter (function Single a -> widened ctx ~kind:Value_kind.F64 a | Spread _ -> invalid_arg "Lower: a spread") arguments;
       (match key with
        | "floor" -> numeric ctx F64_floor | "ceil" -> numeric ctx F64_ceil | "trunc" -> numeric ctx F64_trunc
+       | "round" -> rounded ctx
        | "abs" -> numeric ctx F64_abs | "sqrt" -> numeric ctx F64_sqrt
        | "min" -> numeric ctx F64_min | "max" -> numeric ctx F64_max
        | "fround" -> numeric ctx F32_demote_f64; numeric ctx F64_promote_f32
@@ -448,6 +449,19 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
           kept_recorded ctx at;
           known ctx ~kind:Value_kind.I64 a;
           Some Value_kind.I64)
+  (* divTrunc and divFloor: both operands of the answer's integer kind,
+     in order, then the check of the trap kava proved at the name. *)
+  | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single a; Single b ]; _ } -> (
+      known ctx ~kind:Value_kind.I64 a;
+      known ctx ~kind:Value_kind.I64 b;
+      let is_wanted (operation : Trap.operation) : bool =
+        match operation, name with
+        | Trap.Integer_trap (Divided, _), "divTrunc" | Trap.Integer_trap (Floored, _), "divFloor" -> true
+        | _ -> false
+      in
+      match trap_found ctx at ~is_wanted with
+      | Some trap -> Lower_traps.divided_checked (emitter ctx) ctx.shared.census trap; Some Value_kind.I64
+      | None -> failwith "kava bug: a division with no trap proved")
   | Call { callee = Name (_, slot, _); arguments; _ } ->
       let binding = slot_binding slot in
       let f =
@@ -465,6 +479,30 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       add ctx (Wasm_instr.Call (Func_index.of_int (function_index ctx.shared binding)));
       Program_facts.result_kind facts binding
   | _ -> invalid_arg "Lower: an expression Lower_refusals refuses"
+
+(* Math.round of the f64 on the stack, as JavaScript rounds: halves toward
+   +Infinity. No wasm instruction rounds so (f64.nearest takes halves to
+   even), so: x - floor(x) >= 0.5 ? ceil(x) : floor(x), the VM's rule
+   (vm/builtin_rules.ml, Round). The difference is exact for every finite
+   x: for x >= 1 or x <= -1, floor(x) is within a factor of 2 of x
+   (Sterbenz); for x in [-1, -0.5] so is -1; in [0, 1) floor(x) is 0; in
+   (-0.5, 0) the true difference is past 0.5, and rounding is monotonic,
+   so the computed one is at least 0.5 too. ceil keeps the sign, so
+   [-0.5, -0] gives -0; NaN and the infinities make the difference NaN,
+   the test false, and floor keeps them. *)
+and rounded ctx =
+  let x = new_local ctx Value_kind.F64 in
+  add ctx (Wasm_instr.Local_tee (Local_index.of_int x));
+  numeric ctx Numeric_op.F64_ceil;
+  local_get ctx x;
+  numeric ctx Numeric_op.F64_floor;
+  local_get ctx x;
+  local_get ctx x;
+  numeric ctx Numeric_op.F64_floor;
+  numeric ctx Numeric_op.F64_sub;
+  add ctx (Wasm_instr.F64_const 0.5);
+  numeric ctx Numeric_op.F64_ge;
+  add ctx Wasm_instr.Select
 
 (* Lowers [e] as a value of [kind]; any other kind is kava's bug. *)
 and known ctx ~kind e =

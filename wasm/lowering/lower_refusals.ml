@@ -23,7 +23,7 @@ let text r =
 
 let refuse what position = raise (Refused { what; position })
 
-let math_methods = [ "floor"; "ceil"; "trunc"; "abs"; "sqrt"; "fround"; "min"; "max" ]
+let math_methods = [ "floor"; "ceil"; "round"; "trunc"; "abs"; "sqrt"; "fround"; "min"; "max" ]
 
 let binary_name = function
   | Power -> Some "the operator `**`" | Bit_and -> Some "the operator `&`" | Bit_or -> Some "the operator `|`"
@@ -83,6 +83,8 @@ let rec expression facts own ~at (e : expression) =
       refuse "console.log used as a value" (Some position)
   | Call { callee = Name (("toNumber" | "toI32" | "toI64"), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
       expression facts own ~at:(Some position) a
+  | Call { callee = Name (("divTrunc" | "divFloor"), (Global _ | Undeclared), _); arguments = [ Single _; Single _ ] as arguments; position; _ } ->
+      arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single _; Single _; Single _ ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
@@ -98,7 +100,7 @@ let rec expression facts own ~at (e : expression) =
              (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments
   | Call { position; _ } ->
-      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, indexOfFrom or a string's methods" (Some position)
+      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, divTrunc, divFloor, indexOfFrom or a string's methods" (Some position)
   | Text _ -> ()
   | Template (_, expressions, _) -> List.iter (expression facts own ~at) expressions
   | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
@@ -216,18 +218,17 @@ and function_checked facts (f : declared_function) =
 
 (* A trap kind Lower_traps doesn't check yet, by name. No text here can be
    reached today: each kind's operation is refused earlier, by its own form
-   (divTrunc, divFloor and wrapI32 as calls, `**` as an operator, Math.abs
+   (wrapI32 as a call, `**` as an operator, Math.abs
    of an integer as Math of an integer, an item's trap as an array), and
    the walk's refusals come before the traps'. They stay as the allow-list's
    other side, for when those forms are lowered. *)
 let trap_named (trap : Trap.t) =
   match trap.operation with
-  | Integer_trap ((Divided | Floored), _) -> "divTrunc and divFloor and their traps"
   | Integer_trap (Wrapped, _) -> "wrapI32"
   | Integer_trap (Absolute, _) -> "Math.abs of an integer and its trap"
   | Integer_trap (Powered, _) -> "an integer's `**` and its trap"
   | Item_trap _ -> "an item's trap (arrays come at W6)"
-  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted), _) | Kept _ ->
+  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored), _) | Kept _ ->
       "a trap the lowering checks (a bug in Lower_traps.is_lowered)"
 
 (* The program's first refusal in written order, then its first trap of
