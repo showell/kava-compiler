@@ -71,6 +71,9 @@ const FOUND = "found: 1603 of 1603 match (1392 Founds, 211 refusals); 0 refused 
 -- compared whole: its tables, signatures and traps (checks/proved_lines.ml).
 -- Held exactly; about 1.2 s.
 const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals); 26 refused by a later layer (contracts); 0 differ"
+-- U8's compilers' tree (C3): each program's top-level expects dropped,
+-- checked against the reparse with expects cut, and every function visited.
+const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the reparse's statements by start; 1026 programs' functions all visited; 0 differ"
 -- Gate 3's wasm runtime compare (scripts/wasm_runtime_compare.shale): the
 -- runtime's routines against oracles/wasm/runtime/runtime.txt, the bodies
 -- not ported yet named, never counted as differing; then node validates
@@ -224,6 +227,11 @@ function proved_rules()
     fail(WHO .. ": 3 proved rules: the port now says\n  " .. m.text .. "\nwhere gates.shale's PROVED_RULES holds\n  " .. PROVED_RULES)
   end
   print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  local c = re_find(r.out, "compilers' trees: [^\n]*")
+  if c == nil or c.text ~= COMPILERS_TREES then
+    fail(WHO .. ": 3 compilers' trees: the port now says\n  " .. (c == nil and "nothing" or c.text) .. "\nwhere gates.shale's COMPILERS_TREES holds\n  " .. COMPILERS_TREES)
+  end
+  print("ok   3 " .. c.text)
   return nil
 end
 
