@@ -20,7 +20,10 @@
    then planned here: each argument Fresh (its value into a new local) or
    Aliased (the parameter reads the caller's local itself: the argument is
    a local's name, the body never writes that parameter, and no later
-   argument writes that local, which the copy would otherwise see); and
+   argument writes that local, which the copy would otherwise see), or
+   Constant (a number, boolean or string literal for a parameter the body
+   never writes: each read of the parameter is the literal, one const,
+   with no local); and
    the copy's exit, Falls_through when its one `return` is its last
    statement (or a void body has none), else Block.
 
@@ -47,7 +50,7 @@ let verdict_text = function
 
 type exit = Falls_through | Block
 
-type argument = Fresh | Aliased of Binding.t
+type argument = Fresh | Aliased of Binding.t | Constant of expression
 
 (* A function's copy, where it is inlined: itself, its exit, and which of
    its parameters its body writes. *)
@@ -141,6 +144,7 @@ let plan t binding (arguments : element list) =
         | (argument : element) :: later ->
             let a =
               match argument with
+              | Single ((Number _ | Boolean _ | Text _) as literal) when i < Array.length copy.written && not copy.written.(i) -> Constant literal
               | Single (Name (_, Local { binding = b; _ }, _)) when i < Array.length copy.written && not copy.written.(i) ->
                   let later_writes = written_bindings (Long_lists.map (fun (e : element) -> match e with Single x | Spread (x, _) -> Expression x) later) in
                   if B.mem later_writes b then Fresh else Aliased b

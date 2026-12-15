@@ -185,6 +185,7 @@ type context = {
   mutable released : (int * Escapes.form) list;  (* the slots each return and a void function's end release *)
   fields : (int * string, int) Hashtbl.t;  (* a replaced site's number and key: its field's local (Scalar_sites) *)
   mutable return_to : return_to;
+  constants : (expression * Value_kind.t) B.t;  (* a copy's parameters read as their call's literal (Inlining's Constant) *)
 }
 
 let add ctx instruction = Code.add ctx.code instruction
@@ -646,6 +647,12 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
   | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean_i32
   | Name ("NaN", Global _, _) -> add ctx (Wasm_instr.F64_const Float.nan); Some Value_kind.F64
   | Name ("Infinity", Global _, _) -> add ctx (Wasm_instr.F64_const Float.infinity); Some Value_kind.F64
+  (* A copy's parameter bound to its call's literal (Inlining's Constant):
+     the literal, at each read. *)
+  | Name (_, Local { binding; _ }, _) when B.mem ctx.constants binding ->
+      let literal, kind = B.find ctx.constants binding in
+      known ctx ~kind literal;
+      Some kind
   | Name (_, slot, _) ->
       let place = place_of_binding ctx (slot_binding slot) in
       place_read ctx place;
@@ -1269,7 +1276,9 @@ and templated ctx parts expressions =
    source order, each Fresh one at its parameter's kind as a call passes
    it, set into a new local, last first; an Aliased one's parameter reads
    the caller's local of its kind itself (else it is Fresh after all, as
-   for a global or a replaced object). Then the callee's body, its
+   for a global, a replaced object or a parameter read as a constant); a
+   Constant one's parameter is its literal at each read (the Name arm,
+   ctx.constants), with no local. Then the callee's body, its
    `return`s going to the copy's end (return_to): in a block with the
    result's type for Block, ended by Unreachable where a result is owed
    (as finished ends a function); or straight through for Falls_through.
@@ -1290,23 +1299,26 @@ and inlined_call ctx (plan : Inlining.plan) arguments =
            | Some kind, Single a -> (
                let alias =
                  match planned with
-                 | Aliased b when scalar_site ctx b = None -> (
+                 | Aliased b when scalar_site ctx b = None && not (B.mem ctx.constants b) -> (
                      match B.find_opt ctx.locals b with Some (index, k) when Value_kind.equal k kind -> Some index | _ -> None)
                  | _ -> None
                in
-               match alias with
-               | Some index -> [ (parameter, kind, Some index) ]
-               | None -> known ctx ~kind a; [ (parameter, kind, None) ])
+               match planned, alias with
+               | Constant literal, _ -> [ (parameter, kind, `Constant literal) ]
+               | _, Some index -> [ (parameter, kind, `Local index) ]
+               | _, None -> known ctx ~kind a; [ (parameter, kind, `Fresh) ])
            | _ -> invalid_arg "Lower: an argument with no parameter kind")
          (List.combine arguments plan.arguments))
   in
   (* Bound only now, every argument evaluated: an argument's own copy of
      this function (`g(a, g(a, b))`) binds the same parameters again. *)
   List.iter
-    (fun (parameter, kind, alias) ->
-      match alias with
-      | Some index -> B.replace ctx.locals parameter (index, kind)
-      | None ->
+    (fun (parameter, kind, bound_to) ->
+      match bound_to with
+      | `Constant literal -> B.replace ctx.constants parameter (literal, kind)
+      | `Local index -> B.remove ctx.constants parameter; B.replace ctx.locals parameter (index, kind)
+      | `Fresh ->
+          B.remove ctx.constants parameter;
           let l = new_local ctx kind in
           local_set ctx l;
           B.replace ctx.locals parameter (l, kind))
@@ -1796,7 +1808,7 @@ let finished ctx ~parameters =
 let context shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
-    return_to = Function_end }
+    return_to = Function_end; constants = B.create 4 }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each

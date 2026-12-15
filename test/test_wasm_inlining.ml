@@ -83,6 +83,32 @@ let replaced text ~owner =
       List.iteri (fun i (s : Escapes.site) -> if s.owner = owner && Scalar_sites.is_replaced_site scalars i then incr n) (Escapes.sites escapes);
       Printf.sprintf "%d replaced" !n
 
+(* The plan of the first call of a top-level function [caller] makes:
+   each argument's kind, joined by ", ". *)
+let planned text ~caller =
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  | Error why -> "stopped: " ^ why
+  | Ok (read, facts, escapes) -> (
+      let scalars = Scalar_sites.of_program read facts escapes in
+      let t = Inlining.decided facts read.compilers_tree ~frees:(Some (escapes, Pass_reset.proved_loops read facts escapes scalars)) in
+      let f = List.find (fun (f : Program_facts.top_function) -> f.definition.name = caller) facts.function_order in
+      let first = ref None in
+      Middle.Tree_nodes.iter
+        (function
+          | Middle.Tree_nodes.An_expression (Ast.Call { callee = Name (_, Local { binding; _ }, _); arguments; _ })
+            when !first = None && Program_facts.Binding_table.mem facts.functions binding ->
+              first := Some (binding, arguments)
+          | _ -> ())
+        f.definition.statements;
+      match !first with
+      | None -> "no call"
+      | Some (binding, arguments) -> (
+          match Inlining.plan t binding arguments with
+          | None -> "a call"
+          | Some p ->
+              String.concat ", "
+                (List.map (function Inlining.Fresh -> "fresh" | Aliased _ -> "aliased" | Constant _ -> "constant") p.arguments)))
+
 let read_file path = In_channel.with_open_bin path In_channel.input_all
 
 let () =
@@ -135,5 +161,14 @@ let () =
   (* The census: a trap in a function copied twice is one trap, checked
      once, as without copies. *)
   check_text "a trap copied twice is one trap, checked once" (census "function half(a: i64, b: i64): i64 { return divTrunc(a, b); }\nfunction main(): void { console.log(half(9, 2), half(8, 2)); }\nmain();") "1 traps, 1 checked, 0 kept";
+  (* Arguments: a literal for a parameter never written is a constant,
+     beside a written parameter's literal and a computed argument (fresh)
+     and a local's name (aliased). *)
+  let args = "function g(a: i64, b: number, c: boolean, s: string, d: i64): i64 { d = d + 1; return a + d; }\nfunction main(): void { const x: i64 = 2; console.log(g(3, 1.5, true, \"t\", x)); }\nmain();" in
+  check_text "literals for parameters never written" (planned args ~caller:"main") "constant, constant, constant, constant, fresh";
+  let second = "function g(a: i64, b: i64): i64 { b = b + 1; return a + b; }\nfunction main(): void { const x: i64 = 2; console.log(g(x + 1, x)); }\nmain();" in
+  check_text "a computed argument, a written parameter's local" (planned second ~caller:"main") "fresh, fresh";
+  let third = "function g(a: i64, b: i64): i64 { return a + b; }\nfunction main(): void { const x: i64 = 2; console.log(g(x, 7)); }\nmain();" in
+  check_text "a local's name, a literal" (planned third ~caller:"main") "aliased, constant";
   Printf.printf "WASM INLINING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
