@@ -135,6 +135,16 @@
  (libraries wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The wasm inliner (wasm/lowering/inlining.ml): each verdict beside its
+; near miss, and the lowering's copies beside calls kept. It prints
+; `WASM INLINING: N of N cases`.
+(test
+ (name test_wasm_inlining)
+ (modules test_wasm_inlining)
+ (deps ../benchmark_kava_programs/nibble_machine.kava)
+ (libraries wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and
 ; the counter's own rules. It prints `COUNTER: N of N cases`.
 (test
