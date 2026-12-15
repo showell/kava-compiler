@@ -13,3 +13,16 @@ type t = {
    instruction unreachable (Printing.roc's unreachable_routine). Which
    routines are stubs is Runtime.wanted's decision alone. *)
 let stub routine = { routine with locals = []; body = [ Wasm_instr.Unreachable ] }
+
+(* A routine's locals past its [parameters], from its named locals and
+   their types, by index: the one list a routine's names and its locals'
+   types both come from. invalid_arg unless the indexes run from
+   [parameters] on, one each. *)
+let locals_by_index ~parameters (named : (int * Value_type.t) list) =
+  let sorted = List.sort (fun (a, _) (b, _) -> compare a b) named in
+  List.iteri
+    (fun k (index, _) ->
+      if index <> parameters + k then
+        invalid_arg (Printf.sprintf "Runtime_routine.locals_by_index: local %d where %d belongs" index (parameters + k)))
+    sorted;
+  List.rev (List.rev_map snd sorted)

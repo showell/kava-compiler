@@ -214,12 +214,6 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
                         bytes = Runtime.area_bytes ~heap:true ~table_kept:block.flags.number_text_kept } ];
   }
 
-(* The unit cases node runs (checks/wasm_runtime.mjs): the remainder held
-   to node's own %, over small cases and the edges (zeros of both signs,
-   infinities, NaN, subnormals, the largest double, cancellation); the
-   writing routines held to what they write (fd_write writes at most 3
-   bytes a call there, so write_all's loop over a short write runs) and
-   how they end. *)
 (* The numbers the hand-picked edges name: the zeros, NaN, the infinities,
    the least and the largest doubles, the exponent form's edges (1e21,
    1e-7) and their neighbours, 0.1 + 0.2, the integers around 2^53, and
@@ -235,9 +229,6 @@ let number_edges = [
   "9007199254740994"; "9007199254740996"; "18014398509481984"; "4294967295.5"; "4294967296";
   "100"; "1"; "-1"; "0.5"; "-1.5"; "1e300"; "1e-300"; "2.5e-310"; "1e15"; "123456789012345680";
 ]
-
-(* Where number_text writes in its cases: past the texts' region. *)
-let number_text_at = 40000
 
 (* Every double the vm numbers oracle's groups name, as f<bits>, once each:
    their inputs and their answers. *)
@@ -257,9 +248,16 @@ let oracle_numbers folder =
           end
         end
       done)
-    [ "values"; "math"; "arithmetic" ];
+    [ "values"; "math"; "arithmetic"; "turtle" ];
   List.rev !out
 
+(* The unit cases node runs (checks/wasm_runtime.mjs): the remainder held
+   to node's own %, over small cases and the edges (zeros of both signs,
+   infinities, NaN, subnormals, the largest double, cancellation); the
+   writing routines held to what they write (fd_write writes at most 3
+   bytes a call there, so write_all's loop over a short write runs) and
+   how they end; the strings', the numbers' and the allocator's cases; and
+   the number sweep node generates itself. *)
 let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
   let remainders = [
     "5.5,2"; "-5.5,2"; "5.5,-2"; "7,7"; "-7,7"; "1,3"; "0,3"; "-0,3"; "3,0"; "3,-0";
@@ -311,7 +309,7 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
     Long_lists.map (fun x -> js every_call_file "number_write" x) [ "-0"; "1e21"; "0.1" ];
     Long_lists.map (fun x -> js every_call_file "string_number_joined" (x ^ ",s1,s2"))
       [ "-0"; "NaN"; "-Infinity"; "5e-324"; "1.7976931348623157e308"; "0.30000000000000004" ];
-    Long_lists.map (fun x -> js every_call_file "number_text" (x ^ "," ^ string_of_int number_text_at))
+    Long_lists.map (fun x -> js every_call_file "number_text" x)
       (Long_lists.append number_edges numbers);
   ] in
   (* The allocator in order, on its own module, so each address is known:
@@ -346,6 +344,7 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
     ];
     strings;
     printed;
+    [ Printf.sprintf "sweep\t%s" every_call_file ];
     sequence;
     [
     call every_call_file "trap" (Printf.sprintf "%d,5,0,0,0,0" texts) "" "false\\n" 1;

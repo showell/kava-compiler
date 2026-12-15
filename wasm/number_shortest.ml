@@ -208,7 +208,11 @@ let rounded_product ~high_product : Runtime_routine.t = {
 let shortest ~high_product ~rounded_product ~exponent ~table : Runtime_routine.t = {
   signature = { parameters = [ I32; I64 ]; results = [ I64 ] };
   locals =
-    List.init 19 (fun i ->
-        if i = 4 || i = 5 || (i >= 15 && i <= 17) then Value_type.I32 else Value_type.I64);
+    Runtime_routine.locals_by_index ~parameters:2
+      [ (odd, I64); (middle, I64); (lower, I64); (upper, I64); (decimal_exponent, I32);
+        (shift, I32); (table_high, I64); (table_low, I64); (scaled_middle, I64);
+        (scaled_lower, I64); (scaled_upper, I64); (digits, I64); (shorter_below, I64);
+        (shorter_above, I64); (digits_above, I64); (below_inside, I32); (above_inside, I32);
+        (entry_address, I32); (distance, I64) ];
   body = shortest_instructions ~high_product ~rounded_product ~exponent ~table;
 }

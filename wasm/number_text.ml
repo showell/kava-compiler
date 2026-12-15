@@ -197,10 +197,14 @@ let layout_instructions ~digits_end =
     [ local_get position; local_get start; num I32_sub ];
   ]
 
+(* number_text's parameters: the number and where its text starts. *)
+let number = 0
+let start = 1
+
 (* The text at [offset] in the special texts, of [count] bytes, written at
    start and returned when the test the code leaves is nonzero. *)
 let special_instructions ~texts ~offset ~count =
-  [ if_; local_get 1; i32_const (texts + offset); i32_const count; Wasm_instr.Memory_copy;
+  [ if_; local_get start; i32_const (texts + offset); i32_const count; Wasm_instr.Memory_copy;
     i32_const count; Wasm_instr.Return; Wasm_instr.End ]
 
 (* The locals of number_text, past its parameters x (0) and start (1). *)
@@ -245,7 +249,7 @@ let zero_text = (13, 1)
 (* number_text(x, start): the special numbers by their texts, a sign, then
    the digits by the fast path or shortest, laid out by layout. *)
 let number_text_instructions ~shortest ~layout ~exponent ~texts =
-  let x = 0 and start = 1 in
+  let x = number in
   let special (offset, count) = special_instructions ~texts ~offset ~count in
   let specials = instructions [
     [ local_get x; local_get x; num F64_ne ];
@@ -282,13 +286,19 @@ let number_text_instructions ~shortest ~layout ~exponent ~texts =
 
 let number_text ~shortest ~layout ~exponent ~texts : Runtime_routine.t = {
   signature = { parameters = [ F64; I32 ]; results = [ I32 ] };
-  locals = [ I64; I32; I64; I32; I32; I64; I64; I32 ];
+  locals =
+    Runtime_routine.locals_by_index ~parameters:2
+      [ (bits, I64); (text_position, I32); (fraction, I64); (biased, I32); (right_shift, I32);
+        (text_significand, I64); (text_digits, I64); (text_exponent, I32) ];
   body = number_text_instructions ~shortest ~layout ~exponent ~texts;
 }
 
 let layout ~digits_end : Runtime_routine.t = {
   signature = { parameters = [ I64; I32; I32 ]; results = [ I32 ] };
-  locals = List.init 6 (fun _ -> Value_type.I32);
+  locals =
+    Runtime_routine.locals_by_index ~parameters:3
+      [ (layout_position, I32); (first_digit, I32); (digit_count, I32); (point, I32);
+        (zeros_left, I32); (shown_exponent, I32) ];
   body = layout_instructions ~digits_end;
 }
 

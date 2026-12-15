@@ -29,7 +29,7 @@ import { join } from "node:path";
 
 const folder = process.argv[2];
 const instances = new Map();
-let modules = 0, validated = 0, cases = 0, ran = 0;
+let modules = 0, validated = 0, cases = 0, ran = 0, swept = 0, sweptRight = 0;
 let memory = null;
 let out = { 1: [], 2: [] };
 
@@ -99,6 +99,69 @@ const EXPECTED = {
   number_text: ([x]) => ({ answer: `"${String(x)}"`, written: true }),
 };
 
+// Where number_text writes in its cases: just past the texts, 8-aligned,
+// with GUARD_BYTES of GUARD after the most it may write (25 bytes), so a
+// write past its count shows.
+const WRITE_AT = Math.ceil(TEXTS_END / 8) * 8;
+const MOST_WRITTEN = 25;
+const GUARD = 0xA5;
+const GUARD_BYTES = 8;
+const WRITES_TEXT = new Set(["number_text"]);
+
+function guarded() {
+  new Uint8Array(memory.buffer, WRITE_AT, MOST_WRITTEN + GUARD_BYTES).fill(GUARD);
+}
+
+// The text number_text wrote, quoted, or why it is wrong: a count past the
+// most, or a byte past its count changed.
+function writtenText(count) {
+  const bytes = new Uint8Array(memory.buffer, WRITE_AT, MOST_WRITTEN + GUARD_BYTES);
+  if (count > MOST_WRITTEN) return `(a count of ${count})`;
+  if (bytes[count] !== GUARD) return `(a byte past its ${count} changed)`;
+  return `"${new TextDecoder().decode(bytes.subarray(0, count))}"`;
+}
+
+// The number sweep (the W2c review's): number_text against String(x) on
+// every power of 2 and of 10 in range with its neighbours to 2 ulps, both
+// signs; short digit strings at each power of 10; each biased exponent
+// with fraction 0, 1, 2, max, max - 1 and 2^51; the subnormals 1 to 2000;
+// the integers past 2^53 with their neighbours; and SWEEP_RANDOM bit
+// patterns and a quarter as many short decimals from a fixed xorshift64
+// seed. The same numbers every run, so its count is held.
+const SWEEP_RANDOM = 20000;
+function sweep(numberText) {
+  const word = new BigUint64Array(1), float = new Float64Array(word.buffer);
+  const double = (b) => { word[0] = BigInt.asUintN(64, b); return float[0]; };
+  const bits = (x) => { float[0] = x; return word[0]; };
+  let ran = 0, failed = 0;
+  const check = (x) => {
+    ran++;
+    guarded();
+    const got = writtenText(numberText(x, WRITE_AT));
+    const want = `"${String(x)}"`;
+    if (got !== want) { failed++; if (failed < 20) console.log(`FAIL sweep bits ${bits(x).toString(16)}: got ${got}, expected ${want}`); }
+  };
+  const near = (x) => {
+    const b = bits(x);
+    for (const d of [-2n, -1n, 0n, 1n, 2n]) { const y = double(b + d); if (Number.isFinite(y)) { check(y); check(-y); } }
+  };
+  for (let e = -1074; e <= 1023; e++) near(2 ** e);
+  for (let k = -323; k <= 308; k++) near(Number("1e" + k));
+  for (let k = -323; k <= 308; k++) for (const m of ["5", "25", "9.999999999999999", "1.5", "4.35", "9.5"]) near(Number(m + "e" + k));
+  const fractions = [0n, 1n, 2n, (1n << 52n) - 1n, (1n << 52n) - 2n, 1n << 51n];
+  for (let biased = 0n; biased <= 2046n; biased++) for (const f of fractions) check(double((biased << 52n) | f));
+  for (let i = 1; i <= 2000; i++) check(double(BigInt(i)));
+  for (let i = 0; i < 64; i++) near(2 ** 53 + i);
+  let s = 0x9E3779B97F4A7C15n;
+  const next = () => { s ^= (s << 13n) & 0xFFFFFFFFFFFFFFFFn; s ^= s >> 7n; s ^= (s << 17n) & 0xFFFFFFFFFFFFFFFFn; return s; };
+  for (let i = 0; i < SWEEP_RANDOM; i++) { const x = double(next()); if (!Number.isNaN(x)) check(x); }
+  for (let i = 0; i < SWEEP_RANDOM / 4; i++) {
+    const r = next();
+    check(Number(Number(r % 100000n) + "e" + (Number((r >> 20n) % 640n) - 330)));
+  }
+  return { ran, failed };
+}
+
 // A call's answer as the manifest writes it.
 function answerText(value) {
   if (typeof value === "string") return value;
@@ -162,6 +225,13 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
   const instance = instances.get(file);
   if (instance === undefined) { console.log(`FAIL ${file} ${name}: its module didn't instantiate`); continue; }
   memory = instance.exports.memory;
+  if (kind === "sweep") {
+    const result = sweep(instance.exports.number_text);
+    swept += result.ran;
+    sweptRight += result.ran - result.failed;
+    if (result.failed === 0) ran++;
+    continue;
+  }
   if (kind === "pages") {
     const pages = memory.buffer.byteLength / 65536;
     if (String(pages) === name) ran++;
@@ -172,6 +242,7 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
   const bitsOf = (a) => new Float64Array(new BigUint64Array([BigInt("0x" + a.slice(1))]).buffer)[0];
   const argument = (a) => a.startsWith("f") ? bitsOf(a) : a.startsWith("s") ? (TAG | BigInt(places[Number(a.slice(1))])) : a.startsWith("i") ? BigInt(a.slice(1)) : Number(a);
   const args = argumentText === "" ? [] : argumentText.split(",").map(argument);
+  if (WRITES_TEXT.has(name)) { args.push(WRITE_AT); guarded(); }
   if (kind === "remainder") {
     const got = shown(instance.exports[name](...args));
     const expected = shown(args[0] % args[1]);
@@ -191,7 +262,7 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
       const computed = EXPECTED[name](texts);
       want = { 1: computed.stdout ?? "", 2: "", code: 0 };
       expected = computed.answer;
-      if (computed.written && code === 0) value = `"${new TextDecoder().decode(new Uint8Array(memory.buffer, args[1], value))}"`;
+      if (computed.written && code === 0) value = writtenText(value);
     } else {
       want = { 1: unescape(stdout), 2: unescape(stderr), code: Number(exit) };
       expected = answer;
@@ -208,5 +279,5 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
     console.log(`FAIL a manifest line node doesn't know: ${line}`);
   }
 }
-console.log(`validated ${validated} of ${modules} modules; ran ${ran} of ${cases} cases`);
-process.exit(validated === modules && ran === cases ? 0 : 1);
+console.log(`validated ${validated} of ${modules} modules; ran ${ran} of ${cases} cases; swept ${sweptRight} of ${swept} numbers`);
+process.exit(validated === modules && ran === cases && sweptRight === swept ? 0 : 1);
