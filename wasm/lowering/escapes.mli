@@ -1,0 +1,76 @@
+(* Where each value the program allocates may go (the wasm design's 3.7,
+   F10, and the W8 plan's section 3): one outcome for each allocation
+   site, the Roc's Local, Passed_down or an escape, with the escape's
+   reasons. Facts only: nothing here frees a value (W8's L3 reads these).
+
+   One walk a function (top-level code is `_start`'s), flow-insensitive:
+   a union-find over the function's heap-kind bindings and sites. The
+   functions' summaries (which parameters a function keeps) are found
+   callee first over the call graph's strongly connected components, with a
+   worklist inside a component. kava's ownership facts are read, not
+   derived again (Ownership_facts.held and handovers): a `lent` or `inout`
+   parameter is never kept, and an owned variable's escaping uses are its
+   handovers, each held against the walk. It runs only on a program
+   Lower_refusals let through. *)
+
+(* The allocating nodes, the one allow-list (site_of in escapes.ml). *)
+type form =
+  | Array_literal  (* `[...]` *)
+  | Object_literal  (* `{...}` *)
+  | Text_joined  (* a string's `+`, a number joined to a string included *)
+  | Text_appended  (* `s += x` or `o.k += x` on a string *)
+  | Templated  (* a template with values in it; its joins between are its own *)
+  | Sliced  (* `s.slice(a, b)` *)
+  | Joined  (* `xs.join(sep)` *)
+  | Grown  (* `xs.push(v)`: its growth makes the receiver's next block *)
+
+(* Why a site's value may outlive its function, or be reached from where
+   `_start`'s values live: the Roc's one "escape", split (the plan's Q7). *)
+type reason =
+  | Returned  (* returned from its function *)
+  | Into_global  (* its class holds a top-level binding a function reads (written to one, stored into or pushed onto one's value), or process.argv *)
+  | Into_global_value  (* its class may hold a top-level binding's value through a call: an argument, a parameter or a call's result *)
+  | Into_heap  (* stored into a value its function didn't make (a parameter's or a call's result); a growth of one *)
+  | Kept_by_callee of { callee : string; number : int }  (* an argument to a parameter its function keeps (numbered from 0) *)
+  | Unknown_call  (* an argument to a call off the allow-list: none reaches it today, its other side *)
+
+type outcome = Local | Passed_down | Escapes of reason list  (* the reasons in the order above, each once, never none *)
+
+type site = {
+  form : form;
+  owner : string;  (* the function's name, or `_start` for top-level code *)
+  position : Lexer.source_position option;  (* None only for an object literal: the tree gives it none *)
+  near : Lexer.source_position option;  (* an object literal's nearest enclosing place, for the dump *)
+  keys : string list;  (* an object literal's keys, for the dump *)
+  outcome : outcome;
+}
+
+type t
+
+(* The one entry: every site's outcome and every function's summary. A
+   derived fact that contradicts kava's proof is kava's fault
+   (Invalid_argument). *)
+val of_program : Kava_program.read -> Program_facts.t -> t
+
+(* The site at [e], the node itself (an object literal) or its form and
+   place (every other); None for a node that allocates nothing. *)
+val site_at : t -> Ast.expression -> site option
+
+(* Every site, in each function's written order, `_start`'s last. *)
+val sites : t -> site list
+
+(* Whether the function [name] keeps its parameter [number] (from 0). *)
+val kept : t -> string -> int -> bool
+
+(* The top-level functions [name] calls (`_start` for top-level code). *)
+val callees : t -> string -> string list
+
+(* The bindings in [e]'s site's class, the values it may share (L3's
+   frees and liveness read them); none for a node that is no site. *)
+val class_bindings : t -> Ast.expression -> Binding.t list
+
+(* The review aid, not held: one line a site, `owner form place -> outcome`. *)
+val dump : t -> string
+
+val reason_text : reason -> string
+val form_text : form -> string

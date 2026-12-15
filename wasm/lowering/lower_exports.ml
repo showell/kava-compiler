@@ -38,9 +38,10 @@
    - a value an export allocates during a frame and stores in a global (a
      top-level binding, or an array or object `_start` made) is lost at the
      page's next heap reset: its bytes are handed out again;
-   - W8's escape facts are where this becomes a compile-time refusal (an
-     export's allocation that escapes into a global). Until then the page
-     convention is the programmer's to keep. *)
+   - since W8 the lowering refuses what breaks it (page_checked, from
+     Escapes): a site in a function an export reaches whose value may be
+     kept where `_start`'s values live (Into_global or Into_global_value),
+     a push's growth of a `_start` array among them. *)
 
 type refusal = Lower_refusals.refusal
 
@@ -184,3 +185,43 @@ let section ~start_index (boundary : boundary) : Wasm_module.export list =
        Long_lists.append
          (Long_lists.map (fun (name, index) -> { Wasm_module.export_name = name; target = Function (Func_index.of_int index) }) boundary.named)
          [ { export_name = heap_name; target = Global (Global_index.of_int 0) } ])
+
+(* The page's contract, checked (the header's last rule): in a module with
+   exports, no site in a function an export reaches (its own or any it
+   calls, `_start` aside) may be kept where `_start`'s values live, since
+   the page's next heap reset hands its bytes out again. The first such
+   site in written order is refused, with its form, its function and why. *)
+let page_checked (facts : Program_facts.t) (escapes : Escapes.t) : (unit, refusal) result =
+  if not (Program_facts.is_exported facts) then Ok ()
+  else begin
+    let reached = Hashtbl.create 16 in
+    let rec visit = function
+      | [] -> ()
+      | name :: rest ->
+          if Hashtbl.mem reached name then visit rest
+          else begin
+            Hashtbl.replace reached name ();
+            visit (List.rev_append (Escapes.callees escapes name) rest)
+          end
+    in
+    visit facts.exports;
+    let is_kept_globally (reason : Escapes.reason) : bool =
+      match reason with Into_global | Into_global_value -> true | _ -> false
+    in
+    match
+      List.find_opt
+        (fun (s : Escapes.site) ->
+          Hashtbl.mem reached s.owner
+          && match s.outcome with Escapes reasons -> List.exists is_kept_globally reasons | Local | Passed_down -> false)
+        (Escapes.sites escapes)
+    with
+    | None -> Ok ()
+    | Some s ->
+        let reasons = match s.outcome with Escapes reasons -> reasons | Local | Passed_down -> [] in
+        Error
+          { what =
+              Printf.sprintf
+                "a value made during a page's call and kept where `_start`'s values live (a %s in `%s`: %s); the page's heap reset would hand its bytes out again, so make it in `_start`"
+                (Escapes.form_text s.form) s.owner (String.concat ", " (List.rev (List.rev_map Escapes.reason_text reasons)));
+            position = (match s.position with Some p -> Some p | None -> s.near) }
+  end
