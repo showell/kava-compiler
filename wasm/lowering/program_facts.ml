@@ -12,6 +12,21 @@ module Binding_table = Hashtbl.Make (struct
   let hash b = Hashtbl.hash (Binding.to_int b)
 end)
 
+(* A table keyed by node identity (physical equality), hashed by the
+   node's place where it has one (constant work a node, where a whole
+   node's hash would read only its first few levels and collide down a
+   chain); Node_kinds' memo of each node's kind. *)
+module Node_table = Hashtbl.Make (struct
+  type t = Ast.expression
+  let equal = ( == )
+  let hash (e : Ast.expression) =
+    match e with
+    | Name (_, _, position) | Array_lit (_, position) | Binary { position; _ } | Unary { position; _ } | Member { position; _ }
+    | Index { position; _ } | Call { position; _ } | Assign { position; _ } ->
+        Hashtbl.hash position
+    | _ -> Hashtbl.hash e
+end)
+
 type top_function = { definition : Ast.declared_function; signature : Typing_facts.signature option }
 
 type t = {
@@ -23,6 +38,7 @@ type t = {
   function_order : top_function list;
   records : Record_layout.t;  (* each record's entry order *)
   exports : string list;  (* the top-level functions the module exports, in the order given *)
+  kinds : Value_kind.t option Node_table.t;  (* each node's kind, found once (Node_kinds.natural) *)
 }
 
 let add_pattern table (pattern : pattern) =
@@ -73,7 +89,7 @@ let of_read ~exports (read : Kava_program.read) : t =
       | _ -> ())
     program.statements;
   { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; functions; function_order = List.rev !order;
-    records = Record_layout.of_typing typing; exports }
+    records = Record_layout.of_typing typing; exports; kinds = Node_table.create 256 }
 
 let is_exported facts : bool = facts.exports <> []
 

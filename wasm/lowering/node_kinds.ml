@@ -72,7 +72,19 @@ let operator_kind (facts : Program_facts.t) operation position ~what ~expected ~
    a number for a number or an integer. *)
 let own_arithmetic (k : Value_kind.t) : Value_kind.t = match k with I64 -> F64 | k -> k
 
+(* A node's kind, found once a node: the memo in facts (keyed by the
+   node itself) holds each answer, so a walk asking every node's kind
+   costs each node once, not its subtree's size (a chain of n `+`s n^2). *)
 let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option =
+  match Program_facts.Node_table.find_opt facts.kinds e with
+  | Some k -> k
+  | None ->
+      let k = computed_kind facts e in
+      Program_facts.Node_table.replace facts.kinds e k;
+      k
+
+(* A node's kind by the rule, its operands' read through natural. *)
+and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t option =
   match e with
   | Number _ -> None
   | Boolean _ -> Some Value_kind.Boolean_i32

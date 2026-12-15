@@ -272,16 +272,19 @@ let lowering_words text =
    (Value_kind.of_shape, is_lowered_kind), now once per fields list. *)
 let refusals_seconds side text =
   let read, facts, _ = analysed text in
-  side_seconds side (fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
+  side_seconds side (fun () ->
+      (* Each run from an empty memo, as one compile runs it. *)
+      Program_facts.Node_table.reset facts.kinds;
+      ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
 
 (* Words from n to 8n, at an n past the runtime block's fixed words; time
    from 8 t to 64 t, at a t whose runs are long enough to measure. *)
-let lowering_grows ?(time_bound = 28.0) ?(time_why = "linear 8, quadratic 64, bound 28") name make ~n ~t =
+let lowering_grows name make ~n ~t =
   let ratio = lowering_words (make (8 * n)) /. lowering_words (make n) in
   let time_ratio = refusals_seconds large_side (make (64 * t)) /. Float.max 1e-6 (refusals_seconds small_side (make (8 * t))) in
   Printf.printf "%s, lowered: words at 8x / at 1x: %.2f; refusals' time at 64x / at 8x: %.2f\n" name ratio time_ratio;
   check (Printf.sprintf "%s is lowered in linear words (at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0);
-  check (Printf.sprintf "%s is checked for refusals in time (at 64x / at 8x: %.2f; %s)" name time_ratio time_why) (time_ratio < time_bound)
+  check (Printf.sprintf "%s is checked for refusals in linear time (at 64x / at 8x: %.2f; linear 8, quadratic 64, bound 28)" name time_ratio) (time_ratio < 28.0)
 
 let repeat n f = String.concat "" (List.init n f)
 
@@ -554,11 +557,8 @@ let () =
   grows "linked parameters round a ring" linked_ring 40;
   grows "a wide record shared by many functions" wide 5;
   lowering_grows "a wide record shared by many functions" wide ~n:40 ~t:5;
-  (* Its words are held linear; its refusals' time is held below cubic,
-     not linear: each node's kind still walks its operands (Node_kinds.natural
-     at every `+` of the chain), so a chain of n operators is n^2 / 2 steps.
-     The exponential it held at 3^n read past a million here. *)
-  lowering_grows "a callee of many string[] parameters, summed back" many_params ~n:8 ~t:1
-    ~time_bound:160.0 ~time_why:"linear 8, quadratic 64, cubic 512, bound 160: one chain's kinds are quadratic";
+  (* Each node's kind found once (Node_kinds' memo): asked again at each
+     `+` of the chain it cost 3^n, and walked again n^2 / 2. *)
+  lowering_grows "a callee of many string[] parameters, summed back" many_params ~n:8 ~t:1;
   Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
