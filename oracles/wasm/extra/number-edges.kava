@@ -1,0 +1,4 @@
+// Number of the texts the runtime reads (whitespace trimmed, empty text
+// 0, an optional sign and 1 to 15 digits), held to node.
+const texts: string[] = ["0", "7", "007", "+5", "-5", "-0", "+0", "", "   ", "\t 42\n", "\r\n-17\u000b\f", "999999999999999", "-999999999999999", "000000000000001"];
+for (const t of texts) console.log("[" + t + "]", Number(t), 1 / Number(t));

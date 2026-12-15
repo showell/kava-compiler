@@ -1,0 +1,3 @@
+// Number of a hex text stops (the runtime's deliberate stop), after one it reads.
+console.log(Number(" 16 "));
+console.log(Number("0x10"));

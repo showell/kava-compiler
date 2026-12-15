@@ -570,7 +570,10 @@ under `oracles/wasm/programs/` (its count held to `oracles/wasm/MANIFEST`'s
 `runs`) and `oracles/wasm/extra/` (held to that folder's MANIFEST, one
 program a line, each expected output node's), compiled to wasm by
 `wasm/lowering/` (`checks/compare_wasm_programs.exe`) and run under node by
-`checks/wasm_programs.mjs`, a WASI host of fd_write and proc_exit: what it
+`checks/wasm_programs.mjs`, a WASI host of fd_write, proc_exit, args_sizes_get
+and args_get (each program's arguments from its `// arguments:` or
+`// arguments-json:` line, its untyped twin's under wasm/tests, or the
+MANIFEST's `race-input`): what it
 wrote to files 1 and 2, then `[exit <code>]`, byte for byte the oracle. A
 program the lowering doesn't compile yet is counted by its "not compiled
 yet" reason; kava refusing a program with a run oracle, or the lowering

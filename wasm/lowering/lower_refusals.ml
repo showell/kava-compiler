@@ -108,6 +108,10 @@ let rec expression facts own ~at (e : expression) =
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single _; Single _; Single _ ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments
+  | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; position; _ } ->
+      expression facts own ~at:(Some position) s;
+      if Node_kinds.natural facts s <> Some Value_kind.Text_boxed then refuse "`Number` of anything but a string" (Some position)
+  | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> ()
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
       let item = lowered_items facts receiver ~what:"" (Some member_at) in
@@ -137,7 +141,7 @@ let rec expression facts own ~at (e : expression) =
              (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments
   | Call { position; _ } ->
-      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom or a string's methods" (Some position)
+      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or a string's methods" (Some position)
   | Text _ -> ()
   | Template (_, expressions, _) -> List.iter (expression facts own ~at) expressions
   | Member { receiver; key = "length"; position; _ } -> (

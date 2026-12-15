@@ -1,0 +1,8 @@
+// arguments-json: ["a b", "é日本", "", "😀", "  12  ", "x"]
+// process.argv with several arguments: one holding spaces, one past
+// ASCII (its UTF-16 length counted), an empty one, an astral one, and one
+// read as a number.
+const args: string[] = process.argv;
+console.log(args.length);
+for (let i: i64 = 2; i < args.length; i++) console.log(i, "[" + args[i] + "]", args[i].length);
+console.log(Number(args[6]) + 1, args === process.argv);

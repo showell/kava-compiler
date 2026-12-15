@@ -1,3 +1,6 @@
+argv-none.kava
+argv-one.kava
+argv-several.kava
 array-edges.kava
 array-empty-typed.kava
 array-loops-nested.kava
@@ -20,6 +23,11 @@ loops-labelled.kava
 math-integers.kava
 math-round-edges.kava
 math-round-sweep.kava
+number-edges.kava
+number-stop-digits.kava
+number-stop-exponent.kava
+number-stop-hex.kava
+number-stop-sign.kava
 object-field-order.kava
 object-grown.kava
 out-of-memory-string-loop.kava

@@ -66,6 +66,7 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
   | Binary { operator = Add; left; right; position; _ }
     when natural facts left = Some Value_kind.Text_boxed || natural facts right = Some Value_kind.Text_boxed ->
       site_kind facts Typing_facts.Binary_operation position ~what:"a string's `+`" ~expected:(Some Value_kind.Text_boxed)
+  | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (Value_kind.Array_boxed Kava_types.Text)
   | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object_boxed _) -> true | _ -> false) ->
       site_kind facts Typing_facts.Member_read position ~what:"a field read" ~expected:None
   | Member { key = "length"; position; _ } ->
@@ -132,6 +133,7 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
         | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.F64
         | Name (("toI32" | "toI64" | "divTrunc" | "divFloor" | "wrapI32"), (Global _ | Undeclared), _) -> Some Value_kind.I64
         | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.I64
+        | Name ("Number", (Global _ | Undeclared), _) -> Some Value_kind.F64
         | Member { key = "slice"; _ } when is_text -> Some Value_kind.Text_boxed
         | Member { key = "charCodeAt"; _ } when is_text -> Some Value_kind.F64
         | Member { key = "indexOf"; _ } when is_text -> Some Value_kind.I64

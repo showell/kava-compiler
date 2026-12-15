@@ -43,6 +43,70 @@ let file_lines path = String.split_on_char '\n' (In_channel.with_open_bin path I
 
 let stop why = prerr_endline ("compare_wasm_programs: " ^ why); exit 1
 
+(* The corpus programs oracles/middle holds no copy of, each with why: its
+   census is held to typing's own list, as an extra plant's is. The one
+   allow-list; any other program with no `.proved` is a difference. *)
+let programs_middle_lacks =
+  [ (* The squares race's wasm contestant; middle copies benchmark_races/squares, whose program is examples.kava. *)
+    "races/squares_race.kava" ]
+
+(* Where [needle] first starts in [s], or None. *)
+let substring_at s needle =
+  let n = String.length needle and m = String.length s in
+  let rec look i = if i + n > m then None else if String.sub s i n = needle then Some i else look (i + 1) in
+  look 0
+
+(* A string as a JSON string. *)
+let json_string s =
+  let b = Buffer.create (String.length s + 2) in
+  Buffer.add_char b '"';
+  String.iter
+    (fun c ->
+      match c with
+      | '"' -> Buffer.add_string b "\\\""
+      | '\\' -> Buffer.add_string b "\\\\"
+      | c when Char.code c < 0x20 -> Buffer.add_string b (Printf.sprintf "\\u%04x" (Char.code c))
+      | c -> Buffer.add_char b c)
+    s;
+  Buffer.add_char b '"';
+  Buffer.contents b
+
+(* A program's arguments, as the JSON list checks/wasm_programs.mjs reads:
+   its own `// arguments-json: [...]` line (an argument with a space), or
+   its own `// arguments: a b` line (words), or its untyped twin's (a
+   kava/tests/wasm port's original under wasm/tests, which keeps the line),
+   or the MANIFEST's `race-input` for it; else none. *)
+let program_arguments ~races source =
+  let arguments_line path =
+    if not (Sys.file_exists path) then None
+    else
+      List.find_map
+        (fun line ->
+          match String.starts_with ~prefix:"// arguments-json: " line, String.starts_with ~prefix:"// arguments: " line with
+          | true, _ -> Some (String.sub line 19 (String.length line - 19))
+          | _, true ->
+              let words = List.filter (( <> ) "") (String.split_on_char ' ' (String.sub line 14 (String.length line - 14))) in
+              Some ("[" ^ String.concat "," (Long_lists.map json_string words) ^ "]")
+          | _ -> None)
+        (file_lines path)
+  in
+  let twin =
+    let marker = "/kava/tests/wasm/" in
+    match substring_at source marker with
+    | Some at ->
+        Some (String.sub source 0 at ^ "/wasm/tests/" ^ String.sub source (at + String.length marker) (String.length source - at - String.length marker))
+    | None -> None
+  in
+  match arguments_line source with
+  | Some json -> json
+  | None -> (
+      match Option.bind twin arguments_line with
+      | Some json -> json
+      | None -> (
+          match List.find_opt (fun (path, _) -> Filename.check_suffix source ("/" ^ path)) races with
+          | Some (_, words) -> "[" ^ String.concat "," (Long_lists.map json_string words) ^ "]"
+          | None -> "[]"))
+
 let () =
   match Sys.argv with
   | [| _; oracles; output |] ->
@@ -66,6 +130,15 @@ let () =
       if List.sort compare listed <> extra then
         stop "oracles/wasm/extra/MANIFEST and the extra folder's .wasm-run files differ";
       let runs = Long_lists.append programs extra in
+      (* The races' inputs: `race-input <name> <path> <file> <input words>`. *)
+      let races =
+        List.filter_map
+          (fun line ->
+            match String.split_on_char '\t' line with
+            | [ "race-input"; _; path; _; input ] -> Some (path, List.filter (( <> ) "") (String.split_on_char ' ' input))
+            | _ -> None)
+          (file_lines (Filename.concat oracles "MANIFEST"))
+      in
       let reasons = Hashtbl.create 16 in
       let manifest = Buffer.create 4096 in
       let refused = ref 0 and kava_refused = ref 0 and kava_bugs = ref 0 and census_differ = ref 0 in
@@ -85,7 +158,7 @@ let () =
           | Compiled { bytes; census; expect_traps } ->
               let name = Printf.sprintf "m%03d.wasm" i in
               Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes);
-              Buffer.add_string manifest (Printf.sprintf "%s\t%s\n" name run);
+              Buffer.add_string manifest (Printf.sprintf "%s\t%s\t%s\n" name run (program_arguments ~races source));
               Buffer.add_string census_lines
                 (Printf.sprintf "%s\t%d traps: %d checked, %d kept\n" source census.traps census.checked census.kept);
               total := { traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept };
@@ -93,9 +166,15 @@ let () =
                  middle oracle's `.proved` count less its expects' (an
                  oracle independent of this run; one missing is a
                  difference); for an extra plant, which has no `.proved`,
-                 typing's own list. Every one must have an outcome. *)
+                 typing's own list, as for the programs named in
+                 [programs_middle_lacks]. Every one must have an outcome. *)
+              let relative_to_programs =
+                if String.starts_with ~prefix:programs_prefix source then
+                  Some (String.sub source (String.length programs_prefix) (String.length source - String.length programs_prefix))
+                else None
+              in
               let expected =
-                if String.starts_with ~prefix:programs_prefix source then begin
+                if relative_to_programs <> None && not (List.mem (Option.get relative_to_programs) programs_middle_lacks) then begin
                   let relative = String.sub source (String.length programs_prefix) (String.length source - String.length programs_prefix) in
                   let proved = Filename.concat middle_programs (relative ^ ".proved") in
                   let held =

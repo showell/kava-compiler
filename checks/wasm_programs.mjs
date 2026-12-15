@@ -1,7 +1,9 @@
 // The wasm programs' compare, its running half (scripts/wasm_programs_compare.shale
 // runs it): the folder checks/compare_wasm_programs.ml wrote. Each module in
 // its manifest.txt is run by `_start` under a WASI host of fd_write (files 1
-// and 2) and proc_exit; what it wrote to file 1, then file 2, then
+// and 2), proc_exit, args_sizes_get and args_get (argument 0 the module's
+// file name, then the program's own, the manifest row's third field, a JSON
+// list of strings); what it wrote to file 1, then file 2, then
 // `[exit <n>]`, must equal its `.wasm-run` oracle byte for byte. A wasm
 // trap that is no proc_exit is a difference. Prints each difference, then
 // `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`
@@ -18,7 +20,9 @@ let matched = 0, differ = Number(kavaRefused) + Number(kavaBugs) + Number(census
 
 for (const row of rows) {
   if (row === "") continue;
-  const [file, oracle] = row.split("\t");
+  const [file, oracle, argumentsJson] = row.split("\t");
+  const encoder = new TextEncoder();
+  const argv = [file, ...JSON.parse(argumentsJson ?? "[]")].map((a) => encoder.encode(a + "\0"));
   const expected = readFileSync(oracle, "utf8");
   const decoder = new TextDecoder();
   const written = { 1: [], 2: [] };
@@ -36,6 +40,23 @@ for (const row of rows) {
       return 0;
     },
     proc_exit(code) { throw new Exit(code); },
+    args_sizes_get(countAt, bytesAt) {
+      const view = new DataView(memory.buffer);
+      view.setUint32(countAt, argv.length, true);
+      view.setUint32(bytesAt, argv.reduce((n, a) => n + a.length, 0), true);
+      return 0;
+    },
+    args_get(pointersAt, bytesAt) {
+      const view = new DataView(memory.buffer);
+      const bytes = new Uint8Array(memory.buffer);
+      let at = bytesAt;
+      argv.forEach((a, i) => {
+        view.setUint32(pointersAt + 4 * i, at, true);
+        bytes.set(a, at);
+        at += a.length;
+      });
+      return 0;
+    },
   };
   let code = 0, crash = "";
   try {

@@ -83,7 +83,9 @@ let () =
   compiled "const xs: number[] = [1];\nconsole.log(xs.push(2));";
   compiled "const xs: boolean[] = [true];\nconsole.log(`${xs[0]}`);";
   compiled "const xs: i64[] = [1];\nconst ys: i64[] = xs;\nconsole.log(xs === ys, xs !== ys);";
-  refused "console.log(Number(\"1\"));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom or a string's methods";
+  compiled "console.log(Number(\"1\"));";
+  compiled "const args: string[] = process.argv;\nconsole.log(args.length, Number(args[0]));";
+  refused "console.log(String(1));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or a string's methods";
   refused "console.log(Object);" "the global `Object`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nconsole.log(1);" "`new` (classes come at W9)";

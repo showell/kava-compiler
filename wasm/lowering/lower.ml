@@ -40,10 +40,22 @@ type shared = {
   string_addresses : (string, int) Hashtbl.t;  (* each string constant, laid out *)
   runtime_calls : (int, unit) Hashtbl.t;
   mutable reads_called : bool;  (* a String_reads routine is called *)
+  mutable arguments_called : bool;  (* process.argv is read *)
+  mutable number_text_at : int option;  (* Number(s) is called: its stop text's address *)
   census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
 }
 
-let start_index = 2
+(* The module's fixed indexes (Program_module's header): four WASI imports
+   in every module (fd_write, proc_exit, args_sizes_get, args_get), then
+   `_start`; global 0 the heap's next address, global 1 process.argv's
+   array once made, the program's top-level bindings from 2. *)
+let start_index = 4
+let arguments_global = 1
+let first_program_global = 2
+
+(* Arguments' group, after the block, in every module: its two routines
+   (stubs where unused), then String_reads' group where a code calls one. *)
+let arguments_count = Array.length Arguments_runtime.names
 
 let function_index (shared : shared) binding =
   match B.find_opt shared.facts.functions binding with
@@ -63,6 +75,8 @@ let shared_of_facts facts ~census =
     string_addresses = Hashtbl.create 16;
     runtime_calls = Hashtbl.create 8;
     reads_called = false;
+    arguments_called = false;
+    number_text_at = None;
   }
 
 (* A text's address among the constants, from Memory_layout.data_start,
@@ -79,19 +93,18 @@ let constant_address shared text =
 (* A string constant's boxed bits: laid out (String_layout.laid_out: its
    two counts, its UTF-8 bytes, zeros to 8) at an 8-aligned address among
    the constants, interned once. *)
-let string_constant_bits shared text =
-  let address =
-    match Hashtbl.find_opt shared.string_addresses text with
-    | Some address -> address
-    | None ->
-        let pad = (8 - (Buffer.length shared.constants mod 8)) mod 8 in
-        Buffer.add_string shared.constants (String.make pad '\000');
-        let address = Memory_layout.data_start + Buffer.length shared.constants in
-        Buffer.add_string shared.constants (String_layout.laid_out text);
-        Hashtbl.replace shared.string_addresses text address;
-        address
-  in
-  String_layout.boxed_bits address
+let string_constant_address shared text =
+  match Hashtbl.find_opt shared.string_addresses text with
+  | Some address -> address
+  | None ->
+      let pad = (8 - (Buffer.length shared.constants mod 8)) mod 8 in
+      Buffer.add_string shared.constants (String.make pad '\000');
+      let address = Memory_layout.data_start + Buffer.length shared.constants in
+      Buffer.add_string shared.constants (String_layout.laid_out text);
+      Hashtbl.replace shared.string_addresses text address;
+      address
+
+let string_constant_bits shared text = String_layout.boxed_bits (string_constant_address shared text)
 
 (* A loop's or a switch's labels, innermost first in the context: where a
    `break` goes, where a `continue` goes (none for a switch, which a
@@ -125,6 +138,11 @@ let own_routine offset = Runtime.own_offset + offset
    group follows the runtime block, in a module whose codes call one. *)
 let read_call ctx index =
   ctx.shared.reads_called <- true;
+  add ctx (Wasm_instr.Call (Func_index.of_int (ctx.shared.runtime_first + Runtime.count + arguments_count + index)))
+
+(* An Arguments routine (process.argv's array, Number of a string), in its
+   group just past the block. *)
+let arguments_call ctx index =
   add ctx (Wasm_instr.Call (Func_index.of_int (ctx.shared.runtime_first + Runtime.count + index)))
 
 let string_constant ctx text = add ctx (Wasm_instr.I64_const (string_constant_bits ctx.shared text))
@@ -176,7 +194,7 @@ let place_of_binding ctx binding =
         | Some (index, kind) -> Global_place (index, kind)
         | None ->
             let kind = binding_kind_known ctx binding in
-            let index = 1 + ctx.shared.global_count in
+            let index = first_program_global + ctx.shared.global_count in
             ctx.shared.global_kinds <- kind :: ctx.shared.global_kinds;
             ctx.shared.global_count <- ctx.shared.global_count + 1;
             B.replace ctx.shared.globals binding (index, kind);
@@ -479,6 +497,23 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
           | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.I64)
       | _ -> known ctx ~kind:Value_kind.F64 operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.F64)
   | Unary { operator = Plus; operand; _ } -> value ctx ~hint operand
+  (* process.argv: the runtime's array of strings (Arguments_runtime),
+     made at its first read and kept in its global: WASI's argument 0
+     twice, then the program's own, as node gives them. *)
+  | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } ->
+      ctx.shared.arguments_called <- true;
+      arguments_call ctx Arguments_runtime.array_routine;
+      Some (Value_kind.Array_boxed Kava_types.Text)
+  (* Number(s) of a string, js-x86's scoped meaning (Arguments_runtime):
+     whitespace trimmed, empty text 0, a sign and up to 15 digits their
+     number; any other text stops the run with the runtime's stop text, a
+     string constant of the module's. *)
+  | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } ->
+      known ctx ~kind:Value_kind.Text_boxed s;
+      ctx.shared.number_text_at <- Some (string_constant_address ctx.shared Arguments_runtime.number_text);
+      Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
+      arguments_call ctx Arguments_runtime.number_routine;
+      Some Value_kind.F64
   (* `~x`: the i32's bits flipped, an i32 again. *)
   | Unary { operator = Bit_not; operand; _ } ->
       known ctx ~kind:Value_kind.I64 operand;
