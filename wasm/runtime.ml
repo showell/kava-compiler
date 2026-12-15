@@ -49,6 +49,10 @@ let print_number_routine = 1
 let write_number_routine = 2
 let remainder_routine = 3
 let number_text_routine = 4
+let number_layout_routine = 5
+let number_shortest_routine = 6
+let rounded_product_routine = 7
+let high_product_routine = 8
 let print_boolean_routine = 9
 let write_boolean_routine = 10
 let trap_routine = 11
@@ -168,6 +172,21 @@ let block ~first ~area ~heap ~frees ~calls =
       else if index = print_number_routine then Some printing.number_print
       else if index = write_number_routine then Some printing.number_write
       else if index = remainder_routine then Some Remainder.routine
+      else if index = number_text_routine then
+        Some (Number_text.number_text ~shortest:(own + number_shortest_routine)
+                ~layout:(own + number_layout_routine)
+                ~exponent:(area + Memory_layout.exponent_offset)
+                ~texts:(area + Memory_layout.texts_offset))
+      else if index = number_layout_routine then
+        Some (Number_text.layout ~digits_end:(area + Memory_layout.digits_end_offset))
+      else if index = number_shortest_routine then
+        Some (Number_shortest.shortest ~high_product:(own + high_product_routine)
+                ~rounded_product:(own + rounded_product_routine)
+                ~exponent:(area + Memory_layout.exponent_offset)
+                ~table:(area + Memory_layout.table_offset))
+      else if index = rounded_product_routine then
+        Some (Number_shortest.rounded_product ~high_product:(own + high_product_routine))
+      else if index = high_product_routine then Some Number_shortest.high_product
       else if index = print_boolean_routine then Some printing.boolean_print
       else if index = write_boolean_routine then Some printing.boolean_write
       else if index = trap_routine then Some printing.trap
@@ -186,3 +205,8 @@ let block ~first ~area ~heap ~frees ~calls =
 (* Strings.roc's reads, the group a module gets last (after Arguments'
    routines), only where its codes call one, given the block's first. *)
 let reads ~first = String_reads.routines ~allocate:(first + allocate_routine)
+
+(* The area's bytes (Printing.runtime's area_bytes), with NumberText's table
+   when [table_kept]. *)
+let area_bytes ~heap ~table_kept =
+  Memory_layout.area_bytes ~heap ~table_kept ~table:Number_text.table_bytes

@@ -23,7 +23,7 @@
    is counted not ported, never as a difference. It prints each
    difference, then
 
-     RUNTIME: b of B bodies and s of S stubs byte-identical; p not ported yet; kept m of M; areas a of A (q not ported yet)
+     RUNTIME: b of B bodies and s of S stubs byte-identical; p not ported yet; kept m of M; areas a of A
 
    and exits 1 on any difference. Into the folder it writes, for each of
    the four body variants at the first point, a module of the whole block
@@ -115,7 +115,7 @@ type counts = {
   mutable stubs : int; mutable same_stubs : int;
   mutable not_ported : int;
   mutable kept : int; mutable same_kept : int;
-  mutable areas : int; mutable same_areas : int; mutable areas_not_ported : int;
+  mutable areas : int; mutable same_areas : int;
   mutable differences : int;
 }
 
@@ -209,12 +209,9 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
     exports =
       { export_name = "memory"; target = Memory (Memory_index.of_int 0) }
       :: Long_lists.append exports read_exports;
-    (* The area as a module with a heap has it, its table zeros until
-       NumberTable is ported (W2c): no case here prints a number. *)
+    (* The area as a module with a heap has it. *)
     data_segments = [ { data_offset = Wasm_i32.of_int32 (Int32.of_int area);
-                        bytes = Option.get (Memory_layout.area_bytes ~heap:true
-                                              ~table_kept:block.flags.number_text_kept
-                                              ~table:(Some (String.make Memory_layout.table_bytes_count '\000'))) } ];
+                        bytes = Runtime.area_bytes ~heap:true ~table_kept:block.flags.number_text_kept } ];
   }
 
 (* The unit cases node runs (checks/wasm_runtime.mjs): the remainder held
@@ -309,7 +306,7 @@ let () =
   let lines = String.split_on_char '\n' (read_file Sys.argv.(1)) in
   let folder = Sys.argv.(2) in
   let counts = { bodies = 0; same_bodies = 0; stubs = 0; same_stubs = 0; not_ported = 0;
-                 kept = 0; same_kept = 0; areas = 0; same_areas = 0; areas_not_ported = 0;
+                 kept = 0; same_kept = 0; areas = 0; same_areas = 0;
                  differences = 0 } in
   let points = ref [] in
   let signatures = Array.make Runtime.count ({ parameters = []; results = [] } : function_type) in
@@ -339,11 +336,9 @@ let () =
       | [ "area-bytes"; heap; numbers; hex ] ->
           counts.areas <- counts.areas + 1;
           let heap = bit (field "heap" heap) and table_kept = bit (field "numbers" numbers) in
-          (match Memory_layout.area_bytes ~heap ~table_kept ~table:None with
-           | None -> counts.areas_not_ported <- counts.areas_not_ported + 1
-           | Some bytes ->
-               if oracle_hex bytes = hex then counts.same_areas <- counts.same_areas + 1
-               else differ counts (Printf.sprintf "area heap=%b table_kept=%b" heap table_kept))
+          if oracle_hex (Runtime.area_bytes ~heap ~table_kept) = hex then
+            counts.same_areas <- counts.same_areas + 1
+          else differ counts (Printf.sprintf "area heap=%b table_kept=%b" heap table_kept)
       | [ "body"; first; area; numbers; frees; offset; name; signature; locals; hex ] ->
           let first = int_field "first" first and area = int_field "area" area in
           if not (List.mem (first, area) !points) then points := Long_lists.append !points [ (first, area) ];
@@ -412,7 +407,7 @@ let () =
        ~sequence_file);
   write_file (Filename.concat folder "manifest.txt") (Buffer.contents manifest);
   Printf.printf
-    "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; %d not ported yet; kept %d of %d; areas %d of %d (%d not ported yet)\n"
+    "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; %d not ported yet; kept %d of %d; areas %d of %d\n"
     counts.same_bodies counts.bodies counts.same_stubs counts.stubs counts.not_ported
-    counts.same_kept counts.kept counts.same_areas counts.areas counts.areas_not_ported;
+    counts.same_kept counts.kept counts.same_areas counts.areas;
   if counts.differences > 0 then exit 1

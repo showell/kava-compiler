@@ -38,7 +38,12 @@ let minus_zero_offset = texts_offset + 12
 
 (* Schubfach's table's size in bytes: 617 entries of two 8-byte words. *)
 let table_entries = 617
-let table_bytes_count = table_entries * 16
+let table_entry_bytes = 16
+let table_bytes_count = table_entries * table_entry_bytes
+
+(* The end of the 24 bytes layout writes digits into, last first: the
+   exponent's word, just past them. *)
+let digits_end_offset = exponent_offset
 
 (* Strings.roc's free lists' table, past the numbered area in a module
    with a heap: a head word for each class k, 0 to 32, the list of blocks
@@ -95,13 +100,8 @@ let heap_tail_bytes =
 let area_length ~heap ~table_kept =
   numbered_area_length ~table_kept + if heap then String.length heap_tail_bytes else 0
 
-(* The area's bytes, given the table's bytes when [table_kept] (NumberTable,
-   W2c); None when the table is asked for and not given. *)
+(* The area's bytes, given the table's bytes (Number_text.table_bytes),
+   which it holds when [table_kept]. *)
 let area_bytes ~heap ~table_kept ~table =
-  match table_kept, table with
-  | true, None -> None
-  | _ ->
-      let numbered =
-        if table_kept then small_area_bytes ^ Option.get table else small_area_bytes
-      in
-      Some (if heap then numbered ^ heap_tail_bytes else numbered)
+  let numbered = if table_kept then small_area_bytes ^ table else small_area_bytes in
+  if heap then numbered ^ heap_tail_bytes else numbered
