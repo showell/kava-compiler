@@ -129,9 +129,9 @@ Two number types on one operator meet at the wider when the narrower widens exac
 
 Each takes an `i32`, an `i64` or a `number`. An unknown value given to one is refused (`refused/type-conversion-unknown.kava`). These names, `wrapI64` and `indexOfFrom` are kava's: a program may not declare them (`refused/type-reserved-name.kava`; the list is middle/typing_shapes.ml's `reserved_names`). Strip mode writes `divTrunc(a, b)` as `Math.trunc((a) / (b))`, `divFloor(a, b)` as `Math.floor((a) / (b))`, `wrapI32(x)` as `((x) | 0)` and each conversion as its value. `kava/tests/typed.kava` and the `kava/tests/trap-*.kava` programs use them.
 
-**Wrapping is never implicit, and nothing saturates.** The arithmetic operators trap, and a program that wants a wrap asks for it by name: `wrapI32` says where a hash wants it (`kava/tests/wraps.kava`). `wrapI64` is refused, by decision: an `i64` holds at most ±(2^53 - 1), so 64-bit wrapping isn't defined for it; use `wrapI32`, or check the value's range explicitly (`refused/type-wrap-i64.kava`).
+**Wrapping is never implicit, and nothing saturates.** The arithmetic operators trap, and a program that wants a wrap asks for it by name: `wrapI32` says where a hash wants it (`kava/tests/wraps.kava`), and `Math.imul` multiplies with a wrap (below). `wrapI64` is refused, by decision: an `i64` holds at most ±(2^53 - 1), so 64-bit wrapping isn't defined for it; use `wrapI32`, or check the value's range explicitly (`refused/type-wrap-i64.kava`).
 
-**[Status: Decided]** `imul32(a, b)` is planned: a 32-bit wrapping multiply of two `i32`s, giving an `i32`, for hashes, exact on every target as JavaScript's `Math.imul` is. It is decided and not built, so no program can call it yet. A hash that multiplies 32-bit values today writes the product in 16-bit halves (`kava/lib/hash.kava`'s `imul`). `Math.imul` passes the `Math` rule (section 2.19), but as a `Math` call of numbers it gives a `number`, not an `i32`.
+**[Status: Built]** `Math.imul(a, b)` is the 32-bit wrapping multiply: in typed code it takes two `i32`s and gives an `i32`, the product modulo 2^32 read as a signed word, and never traps. Its integer literals settle to `i32`. A `number` or an `i64` operand is refused as a bitwise operator's is, naming `toI32`, since JavaScript would cut its bits to 32: ``type: `Math.imul(x, b)` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` ``. A wrong count is the arity rule's. In untyped code it is JavaScript's own. Strip mode writes it as it is. The typing is middle/typing_walk.ml's `math_call`, with its plants in `test/test_typing_walk.ml`; the VM runs it (`oracles/vm-extra/math-imul.js`, checked against node). kava names no `imul32`: JavaScript's name is exact here (section 2.19, "kava's builtins rule"). `kava/lib/hash.kava` still writes its product in 16-bit halves.
 
 ### 2.4 Overflow traps
 
@@ -482,6 +482,10 @@ A local named `globalThis`, `Reflect` or `Function` is refused too, since a read
 
 **[Status: Unverified]** The rule reads spellings alone, and these pass it: a write through a parameter (`xs.push = f` of a parameter `xs`), on a member's value (`o.a.push = f`), through a computed key (`o[k]` with `k` holding `"__proto__"`), through an alias (`const A = Array; A.prototype.push = f`, `const O = Object; O.assign(...)`), and through `prototype` or `constructor` on a value (`[].constructor.prototype.push = f`). Whether each is closed is the owner's call.
 
+**kava's builtins rule.** **[Status: Built]** kava uses JavaScript's name for a builtin whenever JavaScript's meaning, narrowed by kava's types, is exact on every target, and invents a name only where JavaScript has no exact named spelling: `Math.imul` on `i32`s (section 2.3) rather than a name of kava's, and `wrapI32`, `divTrunc` and `toI32` where JavaScript has only an operator or a pattern. Two kinds of refusal follow from it. A soundness refusal, one that keeps a program's types true, stays for as long as a program needs it. A coverage refusal, a builtin refused only because kava hasn't taken it on yet, goes once that builtin is pure and exact on every target. A builtin that can fail waits for Result (section 3, "Errors and traps").
+
+**[Status: Planned]** A wider `Math`: the trigonometric functions, `exp` and `log`, `Math.pow` on numbers, all the constants, and `clz32` on `i32`s. Each awaits a design pass on one fdlibm port for each backend, so that every target agrees with node bit for bit.
+
 **`Math` is an allow-list too.** **[Status: Built]** `Math` is read only as a member, `Math.<name>`, and only these: `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul` and the constants `PI` and `E` (Rules_on_bindings.math_held, `refused/math-*.kava`). `Math.PI` and `Math.E` are numbers: a call of one is refused, ``arity: `Math.E` is a number, not a function: read it as `Math.E`, with no call`` (Builtin_table's `Constant` rows; `test/test_middle.ml`), by the arity rule in a program the type rules don't judge, and by the type rules, through the same text (`Coercions.parameters`), in one they do.
 
 ## 3. Decided, not yet built
@@ -532,7 +536,7 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ### Integer operations
 
-**[Status: Built]** `wrapI32` and `divFloor` are typed, and `wrapI64` is refused by decision (section 2.3); **[Status: Held]** what they compute is checked mode's. **[Status: Decided]** `imul32`, a 32-bit wrapping multiply (section 2.3). **[Status: Planned]** An opaque wrapping 64-bit type, only once a real program needs one (section 2.1).
+**[Status: Built]** `wrapI32` and `divFloor` are typed, and `wrapI64` is refused by decision (section 2.3); **[Status: Held]** what they compute is checked mode's. **[Status: Built]** `Math.imul` on `i32`s, a 32-bit wrapping multiply (section 2.3). **[Status: Planned]** An opaque wrapping 64-bit type, only once a real program needs one (section 2.1).
 
 ### Index reads of arrays and records
 
