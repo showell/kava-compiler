@@ -1,0 +1,10 @@
+// From the W4b review: a comparison, a case or a sum between kinds kava
+// accepts (Node_kinds.compared, the one home), held to node.
+const n: i32 = 1;
+switch (1.5) {
+  case n:
+    console.log("matched n");
+    break;
+  default:
+    console.log("default");
+}

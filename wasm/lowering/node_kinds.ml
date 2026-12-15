@@ -24,6 +24,14 @@ let is_comparison operator : bool =
   | Add | Subtract | Multiply | Divide | Remainder | Power | Bit_and | Bit_or | Bit_exclusive_or | Shift_left
   | Shift_right | Shift_right_unsigned -> false
 
+(* The bitwise operators, the one home of the set: i32s alone (LANGUAGE.md
+   2.3), never a trap; `>>>`'s answer an i64. *)
+let is_bitwise operator : bool =
+  match operator with
+  | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true
+  | Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal
+  | Greater | Greater_or_equal -> false
+
 (* The kind at [site]. In a judged program, typing's shape there, which
    must agree with the rule's [expected] when the rule knows one (a node
    of bare literals it doesn't); else kava's bug. In an unjudged program,
@@ -84,14 +92,24 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
       match natural facts receiver with
       | Some (Value_kind.Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
       | _ -> None)
+  (* A bitwise operation's kind: an integer's, its operands i32s. *)
+  | Binary { operator; left; right; position; _ } when is_bitwise operator -> (
+      match natural facts left, natural facts right with
+      | None, None -> None
+      | _ -> site_kind facts Typing_facts.Binary_operation position ~what:"a bitwise operation" ~expected:(Some Value_kind.I64))
   (* An arithmetic operation's kind: its operands', a number where either
-     is one (kava widens an i32 beside a number). *)
+     is one (kava widens an i32 beside a number), a fractional literal a
+     number (arm_kind: `k + 0.5` is a number's sum). An operation of bare
+     literals alone has none: typing keeps it as a literal. *)
   | Binary { left; right; position; _ } -> (
       match natural facts left, natural facts right with
       | None, None -> None
-      | Some Value_kind.F64, _ | _, Some Value_kind.F64 ->
-          site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.F64)
-      | Some k, _ | None, Some k -> site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some k))
+      | _ -> (
+          match arm_kind facts left, arm_kind facts right with
+          | Some Value_kind.F64, _ | _, Some Value_kind.F64 ->
+              site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.F64)
+          | Some k, _ | None, Some k -> site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some k)
+          | None, None -> None))
   | Logical _ -> Some Value_kind.Boolean_i32
   | Conditional (_, yes, no) -> (
       match arm_kind facts yes, arm_kind facts no with
@@ -149,12 +167,22 @@ and arm_kind facts (e : expression) =
   | Number (f, _) | Unary { operator = Negate | Plus; operand = Number (f, _); _ } ->
       if Float.is_integer f then None else Some Value_kind.F64
   | _ -> natural facts e
-(* A switch's kind, its tests compared at: its discriminant's, or, for a
-   bare literal, its first test's that has one; a number where none has. *)
-let switch_kind facts discriminant (cases : case list) =
-  match natural facts discriminant with
-  | Some k -> k
-  | None -> (
-      match List.find_map (fun (case : case) -> Option.bind case.test (natural facts)) cases with
-      | Some k -> k
-      | None -> Value_kind.F64)
+(* What a comparison or a switch's case compares at, the one home of the
+   rule: the two sides' kinds (a bare integer literal takes the other's, a
+   fractional one is a number's, arm_kind), one kind where they agree, a
+   number where one is a number and the other an integer (the integer
+   widened, exactly); and where they can never be equal (a string, a
+   boolean, an array or an object beside another kind), Never_equal: `===`
+   is false, `!==` true, a case never matches. *)
+type compared = Compared of Value_kind.t | Never_equal
+
+let compared_kinds (a : Value_kind.t option) (b : Value_kind.t option) =
+  match a, b with
+  | None, None -> Compared Value_kind.F64
+  | Some k, None | None, Some k -> (
+      match k with Value_kind.F64 | Value_kind.I64 -> Compared k | _ -> Never_equal)
+  | Some x, Some y when Value_kind.equal x y -> Compared x
+  | Some (Value_kind.I64 | Value_kind.F64), Some (Value_kind.I64 | Value_kind.F64) -> Compared Value_kind.F64
+  | Some _, Some _ -> Never_equal
+
+let compared facts left right = compared_kinds (arm_kind facts left) (arm_kind facts right)

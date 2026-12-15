@@ -1,0 +1,5 @@
+true true false true true false 2.5 3
+number matched the i32
+i32 matched the number
+true true
+[exit 0]

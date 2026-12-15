@@ -114,8 +114,15 @@ oracles/wasm/extra/array-loops-nested.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/extra/array-store-order.kava	10 traps: 10 checked, 0 kept
 oracles/wasm/extra/array-strings-nested.kava	16 traps: 16 checked, 0 kept
 oracles/wasm/extra/bitwise-edges.kava	1 traps: 1 checked, 0 kept
+oracles/wasm/extra/case-fraction-on-i32.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/case-i32-on-fraction.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/case-number-on-boolean.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/case-number-on-string.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/case-string-on-number.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/compare-widened.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/conditional-mixed.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/divide-signs.kava	4 traps: 4 checked, 0 kept
+oracles/wasm/extra/equal-i32-fraction.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/for-of-written.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/literal-answer-arithmetic.kava	5 traps: 5 checked, 0 kept
 oracles/wasm/extra/literal-fold.kava	0 traps: 0 checked, 0 kept
@@ -134,6 +141,7 @@ oracles/wasm/extra/string-joins.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/string-order-equal.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/string-slices.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/string-utf16-lengths.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/sum-i32-fraction.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/switch-edges.kava	8 traps: 8 checked, 0 kept
 oracles/wasm/extra/to-number.kava	6 traps: 0 checked, 6 kept
 oracles/wasm/extra/trap-field-compound.kava	2 traps: 2 checked, 0 kept

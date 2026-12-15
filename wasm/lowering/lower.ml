@@ -250,12 +250,6 @@ let comparison (kind : Value_kind.t) operator : Numeric_op.t =
    taken, the i32 instruction applied (wasm, as JavaScript, shifts by the
    count's low 5 bits), and the word sign-extended back to an i64, but for
    `>>>`'s, which is read unsigned (kava types it an i64). *)
-let is_bitwise operator : bool =
-  match operator with
-  | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true
-  | Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal
-  | Greater | Greater_or_equal -> false
-
 let bitwise ctx operator =
   (* The right's word first, kept, then the left's under it. *)
   numeric ctx Numeric_op.I32_wrap_i64;
@@ -276,7 +270,7 @@ let bitwise ctx operator =
    [is_wanted] picks (its operator's, or its compound assignment's or
    step's), when there is one. *)
 let binary_applied ctx (kind : Value_kind.t) operator ~position ~is_wanted =
-  if is_bitwise operator then bitwise ctx operator
+  if Node_kinds.is_bitwise operator then bitwise ctx operator
   else
   match (match kind with I64 -> trap_found ctx position ~is_wanted | _ -> None) with
   | Some trap -> Lower_traps.binary_checked (emitter ctx) ctx.shared.census trap operator
@@ -493,33 +487,26 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       numeric ctx Numeric_op.I32_xor;
       numeric ctx Numeric_op.I64_extend_i32_s;
       Some Value_kind.I64
-  | Binary { operator; left; right; _ } when is_bitwise operator ->
+  | Binary { operator; left; right; _ } when Node_kinds.is_bitwise operator ->
       known ctx ~kind:Value_kind.I64 left;
       known ctx ~kind:Value_kind.I64 right;
       bitwise ctx operator;
       Some Value_kind.I64
-  (* `===` or `!==` of a string and a value that is not one: both walked,
-     in order, for what they do; the answer is known, false or true. *)
-  | Binary { operator = (Strict_equal | Strict_not_equal) as operator; left; right; _ }
-    when (Node_kinds.natural facts left = Some Value_kind.Text_boxed) <> (Node_kinds.natural facts right = Some Value_kind.Text_boxed) ->
-      List.iter
-        (fun side -> match value ctx ~hint:Value_kind.F64 side with Some _ -> add ctx Wasm_instr.Drop | None -> ())
-        [ left; right ];
-      i32_const ctx (if operator = Strict_equal then 0 else 1);
-      Some Value_kind.Boolean_i32
+  (* A comparison at the kind Node_kinds.compared gives (its one home):
+     both sides at it, an integer widened beside a number; or, for kinds
+     that are never equal, both walked in order for what they do and the
+     known answer, `===` false and `!==` true (Lower_refusals refuses an
+     order compared so). *)
   | Binary { operator; left; right; _ } when Node_kinds.is_comparison operator ->
-      (* The operands' kind: one's, or the other's when one is a bare
-         literal; a number where one is a number and the other an integer
-         (kava widens an i32 beside a number, exactly). *)
-      let kind =
-        match Node_kinds.natural facts left, Node_kinds.natural facts right with
-        | Some Value_kind.I64, Some Value_kind.F64 | Some Value_kind.F64, Some Value_kind.I64 -> Value_kind.F64
-        | Some k, _ -> k
-        | None, right_kind -> kind_or ~hint:Value_kind.F64 right_kind
-      in
-      known ctx ~kind left;
-      known ctx ~kind right;
-      (match kind with Text_boxed -> text_compared ctx operator | _ -> numeric ctx (comparison kind operator));
+      (match Node_kinds.compared facts left right with
+       | Compared kind ->
+           known ctx ~kind left;
+           known ctx ~kind right;
+           (match kind with Text_boxed -> text_compared ctx operator | _ -> numeric ctx (comparison kind operator))
+       | Never_equal ->
+           walked_dropped ctx left;
+           walked_dropped ctx right;
+           i32_const ctx (if operator = Strict_not_equal then 1 else 0));
       Some Value_kind.Boolean_i32
   | Binary { operator = Add; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Text_boxed ->
       let a = piece ctx left in
@@ -830,6 +817,11 @@ and rounded ctx =
   add ctx (Wasm_instr.F64_const 0.5);
   numeric ctx Numeric_op.F64_ge;
   add ctx Wasm_instr.Select
+
+(* [e] walked for what it does, its value dropped: a bare number literal
+   as a number. *)
+and walked_dropped ctx e =
+  match value ctx ~hint:Value_kind.F64 e with Some _ -> add ctx Wasm_instr.Drop | None -> ()
 
 (* Lowers [e] as a value of [kind], the one home of how a value meets
    its place: of its own kind, or an integer where kava's types take it as
@@ -1251,7 +1243,7 @@ and labelled ctx label =
    JavaScript. *)
 and switched ctx discriminant cases =
   let facts = ctx.shared.facts in
-  let kind = Node_kinds.switch_kind facts discriminant cases in
+  let kind = kind_or ~hint:Value_kind.F64 (Node_kinds.arm_kind facts discriminant) in
   known ctx ~kind discriminant;
   let d = new_local ctx kind in
   local_set ctx d;
@@ -1263,13 +1255,18 @@ and switched ctx discriminant cases =
   List.iteri
     (fun k (case : case) ->
       match case.test with
-      | Some test ->
-          local_get ctx d;
-          known ctx ~kind test;
-          (match kind with
-           | Text_boxed -> runtime_call ctx Runtime.equal_routine
-           | _ -> numeric ctx (comparison kind Strict_equal));
-          Code.br_if ctx.code blocks.(k)
+      | Some test -> (
+          (* `===` at Node_kinds.compared's kind, as a comparison is. *)
+          match Node_kinds.compared_kinds (Some kind) (Node_kinds.arm_kind facts test) with
+          | Compared at ->
+              local_get ctx d;
+              if at = Value_kind.F64 && kind = Value_kind.I64 then numeric ctx Numeric_op.F64_convert_i64_s;
+              known ctx ~kind:at test;
+              (match at with
+               | Text_boxed -> runtime_call ctx Runtime.equal_routine
+               | _ -> numeric ctx (comparison at Strict_equal));
+              Code.br_if ctx.code blocks.(k)
+          | Never_equal -> walked_dropped ctx test)
       | None -> ())
     cases;
   let rec default_at k = function

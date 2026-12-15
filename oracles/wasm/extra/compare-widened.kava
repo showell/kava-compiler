@@ -1,0 +1,22 @@
+// Comparisons and cases where an integer meets a number: the integer
+// widened and compared as a number, so equal values match; a fraction
+// beside an integer orders as node orders it.
+const x: number = 2;
+const k: i32 = 2;
+const big: i64 = 9007199254740991;
+console.log(x === k, k === x, x !== k, k < 2.5, k > 1.5, k <= 1.5, k + 0.5, k * 1.5);
+switch (x) {
+  case k:
+    console.log("number matched the i32");
+    break;
+  default:
+    console.log("no");
+}
+switch (k) {
+  case 2.5:
+    console.log("no");
+    break;
+  case x:
+    console.log("i32 matched the number");
+}
+console.log(big === 9007199254740991, big > 9007199254740990);

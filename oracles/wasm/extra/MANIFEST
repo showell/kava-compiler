@@ -4,8 +4,15 @@ array-loops-nested.kava
 array-store-order.kava
 array-strings-nested.kava
 bitwise-edges.kava
+case-fraction-on-i32.kava
+case-i32-on-fraction.kava
+case-number-on-boolean.kava
+case-number-on-string.kava
+case-string-on-number.kava
+compare-widened.kava
 conditional-mixed.kava
 divide-signs.kava
+equal-i32-fraction.kava
 for-of-written.kava
 literal-answer-arithmetic.kava
 literal-fold.kava
@@ -24,6 +31,7 @@ string-joins.kava
 string-order-equal.kava
 string-slices.kava
 string-utf16-lengths.kava
+sum-i32-fraction.kava
 switch-edges.kava
 to-number.kava
 trap-field-compound.kava

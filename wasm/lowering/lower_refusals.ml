@@ -32,9 +32,7 @@ let math_methods = [ "floor"; "ceil"; "round"; "trunc"; "abs"; "sqrt"; "fround";
 
 let binary_name = function
   | Power -> Some "the operator `**`"
-  | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
-  | Add | Subtract | Multiply | Divide | Remainder | Strict_equal | Strict_not_equal | Less | Less_or_equal
-  | Greater | Greater_or_equal -> None
+  | _ -> None  (* the arithmetic, comparing and bitwise (Node_kinds.is_bitwise) operators are lowered *)
 
 (* Whether a kind's values are lowered: an array's only where its items
    have a layout (Item_layout). *)
@@ -82,10 +80,9 @@ let rec expression facts own ~at (e : expression) =
       | None ->
           expression facts own ~at left;
           expression facts own ~at right;
-          let is_text side : bool = Node_kinds.natural facts side = Some Text_boxed in
-          if Node_kinds.is_comparison operator && is_text left <> is_text right
-             && operator <> Strict_equal && operator <> Strict_not_equal then
-            refuse "a string's order compared with a value that is not a string" (Some position);
+          if Node_kinds.is_comparison operator && operator <> Strict_equal && operator <> Strict_not_equal
+             && Node_kinds.compared facts left right = Node_kinds.Never_equal then
+            refuse "an order compared between values of kinds that are never equal" (Some position);
           let is_boxed side : bool = match Node_kinds.natural facts side with Some (Array_boxed _ | Object_boxed _) -> true | _ -> false in
           if (is_boxed left || is_boxed right) && operator <> Strict_equal && operator <> Strict_not_equal then
             refuse "an array or an object as an operand of anything but `===` or `!==`" (Some position))
@@ -309,18 +306,9 @@ let rec statement facts own ~top ~at (s : statement) =
   | For_of { position; _ } -> refuse "a for-of of anything but a string or an array into a name" (Some position)
   | Switch { discriminant; cases; _ } ->
       expression facts own ~at discriminant;
-      let kind = Some (Node_kinds.switch_kind facts discriminant cases) in
       List.iter
         (fun (case : case) ->
-          Option.iter
-            (fun test ->
-              expression facts own ~at test;
-              match kind, Node_kinds.natural facts test with
-              | _, None -> ()
-              | Some k, Some t when Value_kind.equal k t -> ()
-              | Some Value_kind.F64, Some Value_kind.I64 -> ()
-              | _ -> refuse "a switch case whose test is not of its discriminant's kind" at)
-            case.test;
+          Option.iter (expression facts own ~at) case.test;
           List.iter (statement facts own ~top:false ~at) case.statements)
         cases
   | Throw (_, position) -> refuse "throw" (Some position)

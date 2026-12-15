@@ -58,7 +58,7 @@ let () =
   compiled "const x: i32 = 6;\nconsole.log(x & 3, x >>> 1, x << 31);";
   compiled "const x: number = 6;\nconsole.log(x % 3);";
   refused "console.log(typeof 1);" "`typeof`";
-  refused "console.log(\"10\" < 9);" "a string's order compared with a value that is not a string";
+  refused "console.log(\"10\" < 9);" "an order compared between values of kinds that are never equal";
   compiled "console.log(\"1\" === 1, 1 !== \"1\");";
   compiled "console.log(\"10\" < \"9\");";
   refused "const xs: i32[] = [1, 2, 3];\nfor (const v of xs.slice(0, 2)) console.log(v);" "the method `slice` of an array (W6 lowers push, length and a string[]'s join)";
