@@ -264,6 +264,48 @@ let () =
     (outcome "const xs: string[] = [];\nxs.push(1);\nconsole.log(xs.length);\n")
     "kava: type: `1` is a number, and the string[]'s item is string: type the string[]'s item as `number` (line 2, column 8)"
 
+(* ---- A typed Map's source: its pairs written in place, each key held as
+   the Map's key (a key place), each value as its value; any other source
+   or pair is refused, beside the near miss its fix writes. ---- *)
+let () =
+  let map_made map pairs = "const m: " ^ map ^ " = new Map([" ^ pairs ^ "]);\nconsole.log(m.size);\n" in
+  same_text "a Map<string, i64> made from its pairs is read" (outcome (map_made "Map<string, i64>" "[\"a\", 1], [\"b\", 2]")) "ok";
+  same_text "a Map<string, i64> made from no pairs is read" (outcome (map_made "Map<string, i64>" "")) "ok";
+  same_text "a number as a Map<string, i64>'s source key is refused: convert it" (outcome (map_made "Map<string, i64>" "[1, 2]"))
+    "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 1, column 7)";
+  same_text "near miss: the source's key converted is read" (outcome (map_made "Map<string, i64>" "[String(1), 2]")) "ok";
+  same_text "a fraction as a Map<i64, string>'s source key is refused: name the rounding" (outcome (map_made "Map<i64, string>" "[1.5, \"a\"]"))
+    "kava: type: `1.5` is number, and the Map<i64, string>'s key is i64: a number may hold a fraction or NaN, so name the rounding: `toI64(Math.floor(1.5))` (line 1, column 7)";
+  same_text "near miss: the source's key rounded is read" (outcome (map_made "Map<i64, string>" "[toI64(Math.floor(1.5)), \"a\"]")) "ok";
+  same_text "a string as a Map<string, i64>'s source value is refused: retype the value" (outcome (map_made "Map<string, i64>" "[\"a\", \"b\"]"))
+    "kava: type: `\"b\"` is string, and the Map<string, i64>'s value is i64: type the Map<string, i64>'s value as `string` (line 1, column 7)";
+  same_text "near miss: the value retyped is read" (outcome (map_made "Map<string, string>" "[\"a\", \"b\"]")) "ok";
+  same_text "a pair of one item is refused: write `[key, value]`" (outcome (map_made "Map<string, i64>" "[\"a\"]"))
+    "kava: type: `[...]` is an item of a Map<string, i64>'s source, and each is a pair written out: write `[key, value]` (line 1, column 7)";
+  same_text "a pair held in a local is refused: write `[key, value]`"
+    (outcome "const pair: string[] = [\"a\", \"b\"];\nconst m: Map<string, string> = new Map([pair]);\nconsole.log(m.size);\n")
+    "kava: type: `pair` is an item of a Map<string, string>'s source, and each is a pair written out: write `[key, value]` (line 2, column 41)";
+  same_text "a spread of pairs is refused: write `[key, value]`"
+    (outcome "const pairs: string[][] = [];\nconst m: Map<string, string> = new Map([...pairs]);\nconsole.log(m.size);\n")
+    "kava: type: `...pairs` is an item of a Map<string, string>'s source, and each is a pair written out: write `[key, value]` (line 2, column 44)";
+  same_text "near miss: the pair written out is read" (outcome (map_made "Map<string, string>" "[\"a\", \"b\"]")) "ok";
+  let source_refusal text map column =
+    "kava: type: `" ^ text ^ "` is the source of a " ^ map ^ ", which is made from its pairs written in place: "
+    ^ "write them, `new Map([[key, value], ...])`, or make it empty, `new Map()`, and add each with `set(key, value)` (line 2, column " ^ column ^ ")"
+  in
+  same_text "a Map as a typed Map's source is refused: write the pairs, or add each"
+    (outcome "const other: Map<string, i64> = new Map();\nconst m: Map<string, i64> = new Map(other);\nconsole.log(m.size);\n")
+    (source_refusal "other" "Map<string, i64>" "37");
+  same_text "an array local as a typed Map's source is refused: write the pairs, or add each"
+    (outcome "const pairs: string[][] = [[\"a\", \"b\"]];\nconst m: Map<string, string> = new Map(pairs);\nconsole.log(m.size);\n")
+    (source_refusal "pairs" "Map<string, string>" "40");
+  same_text "near miss: the Map made empty, each pair added, is read"
+    (outcome "const m: Map<string, string> = new Map();\nm.set(\"a\", \"b\");\nconsole.log(m.size);\n") "ok";
+  same_text "a typed parameter's Map source holds its keys too"
+    (outcome "function f(m: Map<string, i64>): i64 {\n  return m.size;\n}\nconsole.log(f(new Map([[1, 2]])));\n")
+    "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 4, column 14)";
+  same_text "near miss: an untyped Map's source is untouched" (outcome "const m = new Map([[1, 2]]);\nconsole.log(m.size);\n") "ok"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

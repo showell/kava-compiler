@@ -329,6 +329,19 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     | Want (Map_of (key, value)) when made = "Map" -> Declared (Map_of (key, value))
     | Want (Set_of item) when made = "Set" -> Declared (Set_of item)
     | _ -> unknown (Written code) (Made_untyped (if made = "Map" then Made_map else Made_set)))
+  | New (Name ("Map", Global _, _), [ Single source ], _) when (match want with Want (Map_of _) -> true | _ -> false) -> (
+    match (want, source) with
+    (* A typed Map's source is its pairs written in place: each key held as
+       the Map's key (a key place), each value as its value. *)
+    | Want (Map_of (key, value)), Array_lit (pairs, _) ->
+      pairs_held state ~pairs ~key ~value;
+      Declared (Map_of (key, value))
+    | Want map, _ ->
+      let at = start_place source state.here in
+      ignore (free state source);
+      State.refused state at (Typing_texts.map_source_refusal ~text:(spelling source) map);
+      Declared map
+    | Free, _ -> unknown (Written code) Unproved_instance)
   | New (Name ("Set", Global _, _), [ Single source ], _) -> (
     match want with
     | Want (Set_of item) -> (
@@ -576,6 +589,28 @@ and items_held (state : State.t) ~(items : Ast.element list) ~item ~place ~is_ke
       | Single value -> place_held ~is_key_place state ~code:value ~place ~shape:item
       | Spread (value, _) -> place_held ~is_consumed:true ~is_key_place:false state ~code:value ~place:"this spread" ~shape:(Array_of item))
     items
+
+(* A typed Map's source pairs, each `[key, value]` written out: the key
+   held to [key] at a key place, the value to [value]. Any other item is
+   refused, since its parts' types aren't known. *)
+and pairs_held (state : State.t) ~(pairs : Ast.element list) ~key ~value =
+  let map = Kava_types.Map_of (key, value) in
+  let map_name = Typing_shapes.written_name map in
+  List.iter
+    (fun (element : Ast.element) ->
+      match element with
+      | Single (Array_lit ([ Single key_code; Single value_code ], _)) ->
+        place_held ~is_key_place:true state ~code:key_code ~place:("the " ^ map_name ^ "'s key") ~shape:key;
+        place_held ~is_key_place:false state ~code:value_code ~place:("the " ^ map_name ^ "'s value") ~shape:value
+      | Single pair ->
+        let at = start_place pair state.here in
+        ignore (free state pair);
+        State.refused state at (Typing_texts.map_pair_refusal ~text:(spelling pair) map)
+      | Spread (pair, _) ->
+        let at = start_place pair state.here in
+        ignore (free state pair);
+        State.refused state at (Typing_texts.map_pair_refusal ~text:("..." ^ spelling pair) map))
+    pairs
 
 and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
   match want with

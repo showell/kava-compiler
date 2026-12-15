@@ -399,6 +399,15 @@ let kept_typed_refusal ~text shape place =
   in
   "`" ^ text ^ "` is " ^ named ^ ", and " ^ untyped_place_text place ^ ", so untyped code could change it: " ^ fix
 
+(* A typed Map's source that isn't its pairs written in place. *)
+let map_source_refusal ~text map =
+  "`" ^ text ^ "` is the source of a " ^ name map ^ ", which is made from its pairs written in place: "
+  ^ "write them, `new Map([[key, value], ...])`, or make it empty, `new Map()`, and add each with `set(key, value)`"
+
+(* An item of a typed Map's source that isn't a `[key, value]` written out. *)
+let map_pair_refusal ~text map =
+  "`" ^ text ^ "` is an item of a " ^ name map ^ "'s source, and each is a pair written out: write `[key, value]`"
+
 let rest_array_refusal ~text ~array ~place shape =
   "`" ^ text ^ "` is " ^ name array ^ ", and " ^ place ^ " is " ^ name shape ^ ": each argument there is one item: pass its items one by one"
 
