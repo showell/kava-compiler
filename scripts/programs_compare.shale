@@ -9,7 +9,8 @@
 -- prints one line, `programs: N of M match (...); R refused as expected
 -- (...); F fail`, which gates.shale holds exactly, then each failing
 -- program and the time. The `slow` programs are
--- scripts/programs_compare_slow.shale's, on demand. About 15 s.
+-- scripts/programs_compare_slow.shale's, on demand. Its cost is in
+-- docs/GATES.md.
 
 use("./programs_tiers.shale")
 

@@ -11,9 +11,8 @@
 -- canvas scenes' digests, the corner's page, the campfire's raster report
 -- and the x86 sum kernel. It prints one line, `programs, slow tier: N of M
 -- match (...); F fail`, then each failing program, each program's time in
--- the check and on node, and the total. It fails nothing itself. About
--- 100 s, nearly all the VM (docs/GATES.md lists each program's VM time
--- beside node's).
+-- the check and on node, and the total. It fails nothing itself.
+-- docs/GATES.md gives its cost, each program's VM time beside node's.
 
 use("./programs_tiers.shale")
 
