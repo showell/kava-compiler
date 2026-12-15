@@ -8,6 +8,8 @@ type edit =
 
 let insertion at text = Insert { at; text }
 
+let edit_span = function Insert { at; _ } -> { start = at; stop = at } | Replace { span; _ } -> span
+
 let replacement span text =
   if span.stop < span.start then invalid_arg (Printf.sprintf "Edits.replacement: a span that stops (%d) before it starts (%d)" span.stop span.start)
   else if span.stop > span.start then Replace { span; text }

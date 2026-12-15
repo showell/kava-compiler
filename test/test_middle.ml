@@ -1678,6 +1678,19 @@ let () =
   same_text "near miss: an unworded refusal `.proved` reads past: the oracles part" (verdict contract Proved_reads None) "oracles apart";
   same_text "near miss: a typing refusal `.proved` reads past: the oracles part" (verdict typed Proved_reads (Some typed)) "oracles apart"
 
+(* ---- Expect_edits.erased: an edit in the spaces an expect's deletion takes ---- *)
+
+let () =
+  let text = "const a = 1;\n  expect a === 1;\nconsole.log(a);\n" in
+  match Kava_reader.read ~file:"plant.kava" text with
+  | Error (refusal : Refusal.t) -> same_text "the expect plant reads" refusal.why ""
+  | Ok facts ->
+    let erased_with edits = applied text (Expect_edits.erased facts edits) in
+    same_text "an insertion at the expect's own start, inside its deletion's spaces, goes with it"
+      (erased_with [ Edits.insertion 15 "X" ]) "const a = 1;\n\nconsole.log(a);\n";
+    same_text "near miss: an insertion at the deletion's start belongs to the code beside it"
+      (erased_with [ Edits.insertion 13 "X" ]) "const a = 1;\nX\nconsole.log(a);\n"
+
 (* ---- Kava_output.strip: each edit kind beside its near miss ---- *)
 
 let () =

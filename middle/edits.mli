@@ -19,6 +19,10 @@ type edit = private
 
 val insertion : int -> string -> edit
 
+(* The bytes an edit takes: a replacement's span, an insertion's empty
+   span at its byte. *)
+val edit_span : edit -> span
+
 (* [text] in place of [span]'s bytes; an [Insert] when the span is empty.
    A span that stops before it starts is kava's bug: Invalid_argument. *)
 val replacement : span -> string -> edit

@@ -1,14 +1,11 @@
 (* Erasing a program's `expect` statements. Roc oracle:
    KavaOutput.roc:63-74 (`is_inside`, `erased`). *)
 
-(* The bytes an edit takes: an insertion's is empty, at its byte. *)
-let edit_span (edit : Edits.edit) : Edits.span =
-  match edit with Insert { at; _ } -> { start = at; stop = at } | Replace { span; _ } -> span
-
-(* Whether [edit] is inside one of [spans] (the expects', in written order,
-   apart): a binary search for the last span starting at or before it. *)
+(* Whether [edit] is inside one of [spans] (the expects' deletions, in
+   written order, apart): a binary search for the last span starting at or
+   before it. *)
 let is_inside (spans : Edits.span array) edit : bool =
-  let taken = edit_span edit in
+  let taken = Edits.edit_span edit in
   let rec last_starting low high found =
     if low > high then found
     else
@@ -22,8 +19,11 @@ let is_inside (spans : Edits.span array) edit : bool =
     let is_edge : bool = taken.stop = taken.start && (taken.start = span.start || taken.start = span.stop) in
     is_within && not is_edge
 
+(* Each edit is tested against the deletion's span, the expect's bytes
+   with the spaces it takes, not the expect's own: an edit in those spaces
+   would overlap the deletion. (The Roc tests the expect's own span.) *)
 let erased (facts : Reader_facts.t) edits =
-  let spans = Long_lists.map (Reader_facts.expect_span facts) facts.expects in
-  let span_table = Array.of_list spans in
-  let kept = List.filter (fun edit -> not (is_inside span_table edit)) edits in
-  Long_lists.append kept (Long_lists.map (fun span -> Edits.cut (Edits.deletion facts.text span Edits.Spaces_after)) spans)
+  let deletions = Long_lists.map (fun expected -> Edits.deletion facts.text (Reader_facts.expect_span facts expected) Edits.Spaces_after) facts.expects in
+  let deletion_table = Array.of_list deletions in
+  let kept = List.filter (fun edit -> not (is_inside deletion_table edit)) edits in
+  Long_lists.append kept (Long_lists.map Edits.cut deletions)
