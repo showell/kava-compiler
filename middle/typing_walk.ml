@@ -11,8 +11,6 @@
 open Known
 module State = Typing_state
 
-let awaited form = raise (State.Walk_awaited form)
-
 let spelling = Expression_text.spelling
 
 (* Where an expression starts, if the tree places it. *)
@@ -185,9 +183,18 @@ let here_replayed (state : State.t) = function Some place -> State.move_here sta
 
 (* ---- the walk ---- *)
 
-let rec place_held (state : State.t) ~code ~place ~shape =
+let rec place_held ?(is_consumed = false) (state : State.t) ~code ~place ~shape =
   let at = start_place code state.here in
-  let known = expression state code (Want shape) in
+  let known = if is_consumed then consumed state code (Want shape) else expression state code (Want shape) in
+  fit_checked state ~code ~place ~shape ~at known
+
+(* An array a place reads the items of and keeps no array of (a Set's
+   source, a spread's): written out, no ArrayLit site is kept for it. *)
+and consumed state code want =
+  match code with Array_lit (items, at) -> array_type state ~items ~at ~want ~is_kept:false | _ -> expression state code want
+
+(* A value walked with its place's want, held to the place's type. *)
+and fit_checked (state : State.t) ~code ~place ~shape ~at (known : known) =
   let fitted =
     match (known, shape) with
     | Declared (Instance child), Kava_types.Instance ancestor when Class_table.descends state.classes ~child ~ancestor -> Declared shape
@@ -198,7 +205,13 @@ let rec place_held (state : State.t) ~code ~place ~shape =
 
 and argument_held state ~code ~place ~shape ~is_rest =
   if not is_rest then place_held state ~code ~place ~shape
-  else awaited "a rest parameter's argument"
+  else
+    (* An array passed whole to a rest is refused with the rest's fix; any
+       other value is held as at any typed place. One walk either way. *)
+    let at = start_place code state.here in
+    match expression state code (Want shape) with
+    | Declared (Array_of item) -> State.refused state at (Typing_texts.rest_array_refusal ~text:(spelling code) ~array:(Array_of item) ~place shape)
+    | known -> fit_checked state ~code ~place ~shape ~at known
 
 and free state code = expression state code Free
 
@@ -232,7 +245,7 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
   | Null -> unknown (Named "null") Fits_no_type
   | Undefined -> unknown (Named "undefined") Fits_no_type
   | Name (local, slot, at) -> Typing_reads.name_read state ~local ~slot ~at ~want
-  | Array_lit (items, at) -> array_type state ~items ~at ~want
+  | Array_lit (items, at) -> array_type state ~items ~at ~want ~is_kept:true
   | Object_lit parts -> object_type state ~parts ~want
   | Unary { operator; operand; position; span } ->
     let known = unary state ~operator ~operand ~at:position ~span ~want in
@@ -291,9 +304,11 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
       if State.has_typed_parameter signature && state.in_class = None then State.refused state definition.position Typing_texts.function_taken_refusal;
       State.function_met state definition;
       unknown Unnamed Is_function)
-  | Destructure (pattern, value, _) -> (
+  | Destructure (pattern, value, destructured_at) -> (
     match free state value with
-    | Declared _ -> awaited "a destructuring of a typed value"
+    | Declared shape ->
+      take_apart state ~pattern ~shape ~at:destructured_at ~is_loop_head:false;
+      unknown Unnamed Destructuring
     | _ ->
       pattern_unknown state pattern Given_by_pattern;
       unknown Unnamed Destructuring)
@@ -306,7 +321,13 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     | Want (Map_of (key, value)) when made = "Map" -> Declared (Map_of (key, value))
     | Want (Set_of item) when made = "Set" -> Declared (Set_of item)
     | _ -> unknown (Written code) (Made_untyped (if made = "Map" then Made_map else Made_set)))
-  | New (Name ("Set", Global _, _), [ Single _ ], _) -> awaited "a Set made of an array"
+  | New (Name ("Set", Global _, _), [ Single source ], _) -> (
+    match want with
+    | Want (Set_of item) ->
+      if consumed state source (Want (Array_of item)) = Declared (Array_of item) then Declared (Set_of item) else unknown (Written code) Unproved_instance
+    | _ ->
+      ignore (free state source);
+      unknown (Written code) Unproved_instance)
   | New (callee, arguments, _) ->
     ignore (free state callee);
     elements_walked state arguments;
@@ -317,6 +338,79 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
   | Instance_of (value, _, _, _) ->
     ignore (free state value);
     Plain Boolean
+
+(* A pattern that takes a typed value apart: refused when a part could
+   change in place; its names unknown, but a top-level rest of an array (a
+   fresh copy of the array's type, a Rest site at its name) and, in a
+   loop's head, an item named with a literal default of the item type; a
+   typed instance's method taken out is refused. *)
+and take_apart (state : State.t) ~(pattern : Ast.pattern) ~shape ~at ~is_loop_head =
+  let has_changeable_part : bool =
+    match shape with
+    | Array_of item -> Typing_shapes.is_changeable item
+    | Record fields -> List.exists (fun (_, field) -> Typing_shapes.is_changeable field) fields
+    | _ -> false
+  in
+  if has_changeable_part then State.refused state at (Typing_texts.changeable_parts_refusal shape)
+  else
+    match (shape, pattern) with
+    | Array_of item, Array_pattern (items, rest) -> (
+      List.iter
+        (fun (each : Ast.array_item) ->
+          match each with
+          | Item { pattern = Leaf (To_name (_, slot, name_at)); default = Some default } when is_loop_head && Typing_shapes.is_literal_default default item -> (
+            match slot with
+            | Local { binding = variable; _ } ->
+              State.with_declared state name_at variable;
+              State.bound state variable (Local (Declared item))
+            | _ -> ())
+          | Item { pattern = inner; _ } -> pattern_unknown state inner Taken_apart
+          | Hole -> ())
+        items;
+      match rest with
+      | Some (Leaf (To_name (_, slot, name_at))) ->
+        (match slot with
+         | Local { binding = variable; _ } ->
+           State.with_declared state name_at variable;
+           State.bound state variable (Local (Declared shape))
+         | _ -> ());
+        site_kept state Rest_copy name_at (Declared shape)
+      | Some inner -> pattern_unknown state inner Taken_apart
+      | None -> ())
+    | Instance class_name, Object_pattern (properties, _) -> (
+      match List.find_opt (fun (property : Ast.property_pattern) -> Class_table.inherited_method state.classes ~class_name property.key <> None) properties with
+      | Some property -> State.refused state at (Typing_texts.method_taken_refusal ~key:property.key class_name)
+      | None -> pattern_unknown state pattern Taken_apart)
+    | _ -> pattern_unknown state pattern Taken_apart
+
+(* A pattern writes no place of a typed value: its object's walk, and a
+   refusal when the object is typed. *)
+and pattern_place_held (state : State.t) ~target ~receiver ~key =
+  let here = state.here in
+  let known = free state receiver in
+  Option.iter (fun key -> ignore (free state key)) key;
+  match known with
+  | Declared shape -> State.refused state (start_place receiver here) (Typing_texts.pattern_place_refusal ~written:(Expression_text.target_spelling target) ~target shape)
+  | _ -> ()
+
+(* A record update's spread, `{ ...a, f: v }`: exactly the record type the
+   place wants, no field of it changeable. Gives the fields it wrote. *)
+and record_updated (state : State.t) ~spread ~fields ~at =
+  let known = free state spread in
+  let record = Kava_types.Record fields in
+  let text = spelling spread in
+  (match (known, List.find_opt (fun (_, field) -> Typing_shapes.is_changeable field) fields) with
+   | Declared found, None when found = record -> ()
+   | Declared found, Some (field_name, _) when found = record -> State.refused state at (Typing_texts.shared_field_refusal ~text ~field_name)
+   | Declared found, _ -> State.refused state at (Typing_texts.other_record_refusal ~text found record)
+   | _ ->
+     let said =
+       match Typing_texts.fit_refusal known { text; is_division = is_quotient spread; place = "the record it updates"; shape = record } with
+       | Some why -> why
+       | None -> Typing_texts.unrecorded_text ~text record
+     in
+     State.refused state at (Typing_texts.record_spread_refusal said));
+  Long_lists.map fst fields
 
 and pattern_unknown (state : State.t) pattern why =
   List.iter
@@ -330,7 +424,8 @@ and pattern_unknown (state : State.t) pattern why =
           | `Held shape | `Inferred shape -> State.refused state at (Typing_texts.pattern_write_refusal local shape)
           | _ -> ()))
       | To_name _ -> ()
-      | To_member _ | To_index _ -> awaited "a pattern writing a place")
+      | To_member (receiver, _) -> pattern_place_held state ~target:leaf ~receiver ~key:None
+      | To_index (receiver, key) -> pattern_place_held state ~target:leaf ~receiver ~key:(Some key))
     (pattern_leaves pattern)
 
 and member_read (state : State.t) ~code ~receiver ~key =
@@ -382,7 +477,7 @@ and instance_member (state : State.t) ~receiver ~class_name ~key ~called ~text ~
     State.refused state at (Typing_texts.field_undeclared_refusal ~text:(text ()) ~key class_name);
     unknown (Named (text ())) Refused
 
-and array_type (state : State.t) ~items ~at ~want =
+and array_type (state : State.t) ~items ~at ~want ~is_kept =
   match want with
   | Want (Array_of item) ->
     let place = "this " ^ Typing_shapes.written_name (Array_of item) ^ "'s item" in
@@ -390,10 +485,10 @@ and array_type (state : State.t) ~items ~at ~want =
       (fun (element : Ast.element) ->
         match element with
         | Single value -> place_held state ~code:value ~place ~shape:item
-        | Spread _ -> awaited "a spread into a typed array")
+        | Spread (value, _) -> place_held ~is_consumed:true state ~code:value ~place:"this spread" ~shape:(Array_of item))
       items;
     let known = Declared (Array_of item) in
-    site_kept state Array_literal at known;
+    if is_kept then site_kept state Array_literal at known;
     known
   | _ -> (
     let given = untyped_read state ~values:items ~place:Enclosing_array in
@@ -419,7 +514,7 @@ and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
             let at = start_place property.value state.here in
             ignore (free state property.value);
             State.refused state at (Typing_texts.extra_field_refusal ~key:property.key record))
-        | Object_spread _ when index = 0 -> awaited "a record update"
+        | Object_spread (value, spread_at) when index = 0 -> List.iter (fun field_name -> Hashtbl.replace written field_name ()) (record_updated state ~spread:value ~fields ~at:spread_at)
         | Object_spread (value, spread_at) ->
           ignore (free state value);
           State.refused state spread_at Typing_texts.later_spread_refusal)
@@ -735,8 +830,12 @@ and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declar
       let kind : Trap.integer_operation = if operator = Remainder then Remainder else Overflow in
       (match trap with
        | `Operator -> State.add_trap state ~at ~span:(edits_span span) ~operation:(Integer_trap (kind, integer_type))
-       | `Compound (compound, assigned_at, assigned_span) ->
-         State.add_trap state ~at:assigned_at ~span:assigned_span ~operation:(Integer_trap (Compound compound, integer_type))
+       | `Compound (combined, assigned_at, assigned_span) -> (
+         (* Only `+=`, `-=`, `*=` and `%=` reach an integer's trap: a bitwise
+            operator's answer is made above, and `/=` and `**=` refused. *)
+         match Trap.compound_assignment combined with
+         | Some compound -> State.add_trap state ~at:assigned_at ~span:assigned_span ~operation:(Integer_trap (Compound compound, integer_type))
+         | None -> invalid_arg "Typing_walk.settled: a compound operator with no trap")
        | `Step (step, fixity, stepped_at, stepped_span) ->
          State.add_trap state ~at:stepped_at ~span:stepped_span ~operation:(Integer_trap (Stepped (step, fixity), integer_type))
        | `Untrapped -> ());
@@ -751,7 +850,7 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
     let compound =
       match operator with
       | Combine combined -> (
-        match Trap.compound_assignment combined with Some compound -> Some (combined, compound) | None -> awaited "a compound assignment of a bitwise or power operator")
+        Some (combined, combined))
       | Logically _ -> None
       | Set -> None
     in
@@ -868,7 +967,7 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
   let implied_read () = site_kept state Member_read at (Declared field) in
   match change with
   | `Assigned (Ast.Combine combined, value) -> (
-    let compound = match Trap.compound_assignment combined with Some compound -> compound | None -> awaited "a compound write of a bitwise or power operator" in
+    let compound = combined in
     implied_read ();
     let known =
       binary state ~operator:combined ~left:field_operand ~right:(Code value) ~at ~span ~want:(Want field) ~trap:(`Compound (compound, at, edits_span span))
@@ -975,7 +1074,7 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
       | "Number", Global _ -> Plain Number
       | _ -> unknown (Written code) (Unanswered name)
     end
-  | Member { receiver = Name ("Math", Global _, _); _ } -> awaited "a Math call"
+  | Member { receiver = Name ("Math", Global _, _); key = method_name; _ } -> math_call state ~code ~method_name ~arguments ~at ~span
   | Member { receiver = Name ("Array", Global _, _); key = "isArray"; _ } ->
     elements_walked state arguments;
     Plain Boolean
@@ -988,17 +1087,23 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
     untyped_reached state ~values:arguments ~place:Untyped_destination;
     unknown (Written code) Untyped_callee
 
-and method_call (state : State.t) ~code ~receiver ~method_name ~arguments ~at ~span =
+and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~arguments ~at ~span =
   let here = state.here in
-  let known = free state receiver in
+  let known = match receiver_known with Some known -> known | None -> free state receiver in
   let spelled () = Coercions.receiver_spelled receiver in
   (match known with
    | (Declared Text | Plain Text) when method_name = "localeCompare" -> State.refused state at Coercions.locale_compare_why
    | Declared Text | Plain Text -> ignore (builtin_read state ~builtin:(Of_text method_name) ~arguments ~at ~receiver:(spelled ()))
-   | Plain (Array_of _) -> awaited "a method of an inferred array"
+   | Plain (Array_of item) ->
+     untyped_reached state ~values:arguments ~place:(Untyped_method method_name);
+     let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
+     (match Coercions.arity_fault (Of_array method_name) { argument_count = List.length arguments; has_spread; receiver = spelled () } with
+      | Ok () -> ()
+      | Error why -> State.said_refused state at why);
+     if method_name = "join" && State.is_held_code state then (
+       match Coercions.check_operands Joined [ { evidence = Shaped item; text = (fun () -> spelling code) } ] with Ok () -> () | Error why -> State.coercion_refused state at why)
    | Declared (Array_of _) -> ()
-   | Declared (Map_of _) -> awaited "a typed Map's method"
-   | Declared (Set_of _) -> awaited "a typed Set's method"
+   | Declared (Map_of _) | Declared (Set_of _) -> ()
    | Declared (Instance _) -> ()
    | _ when Class_table.has_typed_member state.classes method_name ->
      untyped_reached state ~values:arguments ~place:(Untyped_method method_name);
@@ -1020,6 +1125,8 @@ and method_call (state : State.t) ~code ~receiver ~method_name ~arguments ~at ~s
      if method_name = "join" then Typing_arguments.operands_coerced state ~site:Joined ~operands:[ (receiver, known) ] ~at);
   match known with
   | Declared (Array_of item) -> array_method state ~code ~item ~method_name ~arguments ~at ~span ~receiver:(spelled ())
+  | Declared (Map_of (key, value)) -> map_method state ~code ~key ~value ~method_name ~arguments ~at ~span
+  | Declared (Set_of item) -> set_method state ~code ~item ~method_name ~arguments ~at
   | Declared (Instance class_name) -> instance_member state ~receiver ~class_name ~key:method_name ~called:(Some arguments) ~text:(fun () -> spelling code) ~here
   | _ -> (
     let answer =
@@ -1036,6 +1143,103 @@ and method_call (state : State.t) ~code ~receiver ~method_name ~arguments ~at ~s
     | None, Unknown { subject; why = Untyped_object_literal } -> unknown subject Untyped_object_literal
     | None, Unknown _ when Typing_shapes.text_method_answer method_name <> None -> unknown (Written code) (Unknown_receiver receiver)
     | _ -> unknown (Written code) (Unlisted_method method_name))
+
+(* A call of `Math`'s: of numbers, a `number`; `min`, `max`, `abs` and the
+   roundings of integers keep their type, the operands met as an
+   operator's are, each literal settled to it; an i32's `abs` traps. *)
+and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element list) ~at ~span =
+  let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
+  (match Coercions.arity_fault (Of_math method_name) { argument_count = List.length arguments; has_spread; receiver = Unspelled } with
+   | Ok () -> ()
+   | Error why -> State.said_refused state at why);
+  let met = ref None and declared_seen = ref false and literals = ref [] and why = ref None in
+  List.iter
+    (fun (argument : Ast.element) ->
+      match argument with
+      | Single value -> (
+        let known = free state value in
+        Typing_arguments.operands_coerced state ~site:(Argument Number) ~operands:[ (value, known) ] ~at:(start_place value at);
+        let shape =
+          match known with
+          | Declared found ->
+            declared_seen := true;
+            Some found
+          | Plain found -> Some found
+          | Literal ->
+            literals := value :: !literals;
+            None
+          | _ ->
+            why := Some Math_on_non_number;
+            None
+        in
+        match (shape, !met) with
+        | Some found, None when Typing_shapes.is_numeric found -> met := Some found
+        | Some found, Some before -> ( match Typing_shapes.meeting_type before found with Some wider -> met := Some wider | None -> why := Some Math_mixed_i64)
+        | Some _, None -> why := Some Math_on_non_number
+        | None, _ -> ())
+      | Spread (value, _) ->
+        ignore (free state value);
+        why := Some Math_on_spread)
+    arguments;
+  let made shape = if !declared_seen then Declared shape else Plain shape in
+  let keeps : bool = List.mem method_name [ "min"; "max"; "abs"; "floor"; "ceil"; "round"; "trunc" ] in
+  match (!why, !met) with
+  | Some why, _ -> unknown (Written code) why
+  | None, Some (Whole integer_type as shape) when keeps ->
+    List.iter (fun literal -> ignore (settle state literal shape)) (List.rev !literals);
+    if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operation:(Integer_trap (Absolute, I32));
+    made shape
+  | None, Some (Whole I64) -> unknown (Written code) (Math_on_i64 method_name)
+  | None, _ -> made Number
+
+(* Each argument held to one type. *)
+and each_held (state : State.t) ~(arguments : Ast.element list) ~shape ~place =
+  List.iter
+    (fun (argument : Ast.element) ->
+      match argument with
+      | Single value -> place_held state ~code:value ~place ~shape
+      | Spread (value, _) ->
+        let at = start_place value state.here in
+        ignore (free state value);
+        State.refused state at (Typing_texts.spread_place_refusal shape))
+    arguments
+
+(* A Map's or a Set's method the rules don't know: its arguments read. *)
+and unknown_collection_method (state : State.t) ~code ~method_name ~arguments ~at ~owner ~known =
+  elements_walked state arguments;
+  State.refused state at (Typing_texts.unknown_collection_method_refusal ~text:(spelling code) ~method_name ~owner ~known);
+  unknown (Written code) Refused
+
+(* A typed Map's method: each key and value held to its type; `get` and
+   `take` trap on a key the Map doesn't hold. The method and the count
+   are read before any argument is walked. *)
+and map_method (state : State.t) ~code ~key ~value ~method_name ~(arguments : Ast.element list) ~at ~span =
+  let map = Kava_types.Map_of (key, value) in
+  let map_name = Typing_shapes.written_name map in
+  let keyed () = each_held state ~arguments:(List.filteri (fun index _ -> index < 1) arguments) ~shape:key ~place:("the " ^ map_name ^ "'s key") in
+  match (method_name, List.length arguments) with
+  | ("get" | "take"), 1 ->
+    keyed ();
+    State.add_trap state ~at ~span ~operation:(Item_trap Missing);
+    Declared value
+  | ("has" | "delete"), 1 ->
+    keyed ();
+    Declared Boolean
+  | "set", 2 ->
+    keyed ();
+    each_held state ~arguments:(List.filteri (fun index _ -> index >= 1) arguments) ~shape:value ~place:("the " ^ map_name ^ "'s value");
+    Declared map
+  | ("keys" | "values"), 0 -> unknown (Written code) (Map_iterator (map, code))
+  | _ -> unknown_collection_method state ~code ~method_name ~arguments ~at ~owner:map ~known:Typing_texts.map_methods_known
+
+(* A typed Set's method: each item held to its type. *)
+and set_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.element list) ~at =
+  let set = Kava_types.Set_of item in
+  match (method_name, List.length arguments) with
+  | ("has" | "delete" | "add"), 1 ->
+    each_held state ~arguments ~shape:item ~place:("the " ^ Typing_shapes.written_name set ^ "'s item");
+    if method_name = "add" then Declared set else Declared Boolean
+  | _ -> unknown_collection_method state ~code ~method_name ~arguments ~at ~owner:set ~known:Typing_texts.set_methods_known
 
 (* kava's conversions: `toI32`, `toI64`, `toNumber`, `divTrunc`,
    `divFloor`, `wrapI32`, `wrapI64` and `indexOfFrom`, at the name's
@@ -1166,7 +1370,10 @@ and array_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.el
 
 and hold_stores (state : State.t) ~item ~(arguments : Ast.element list) =
   let place = "the " ^ Typing_shapes.written_name (Array_of item) ^ "'s item" in
-  List.iter (fun (argument : Ast.element) -> match argument with Single value -> place_held state ~code:value ~place ~shape:item | Spread _ -> awaited "a spread stored") arguments
+  List.iter (fun (argument : Ast.element) -> match argument with
+      | Single value -> place_held state ~code:value ~place ~shape:item
+      | Spread (value, _) -> place_held ~is_consumed:true state ~code:value ~place:"this spread" ~shape:(Array_of item))
+    arguments
 
 (* A sort's comparator typed by its place: its two parameters the items,
    its answer a number (an integer array's own integer type). *)
@@ -1292,7 +1499,10 @@ let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.de
     | None -> ())
   | pattern -> (
     match declarator.init with
-    | Some value -> ( match free state value with Declared _ -> awaited "a typed value taken apart" | _ -> pattern_unknown state pattern Bound_by_pattern)
+    | Some value -> (
+      match free state value with
+      | Declared shape -> take_apart state ~pattern ~shape ~at:declarator.position ~is_loop_head:false
+      | _ -> pattern_unknown state pattern Bound_by_pattern)
     | None -> pattern_unknown state pattern Bound_by_pattern)
 
 let check_return (state : State.t) value =
@@ -1314,7 +1524,20 @@ let check_return (state : State.t) value =
 let iterated_item (state : State.t) (iterable : Ast.expression) : known =
   let is_written_here : bool = match iterable with Array_lit _ -> true | _ -> false in
   match iterable with
-  | Call { callee = Member { key = ("entries" | "keys" | "values"); _ }; arguments = []; _ } -> awaited "a Map's iterator walked"
+  | Call { callee = Member { receiver; key = ("entries" | "keys" | "values") as part; _ }; arguments = []; position; span } -> (
+    (* A Map's iterator walks the Map in place: its receiver is walked
+       once, and read as the call it is when it is no typed Map. *)
+    let object_known, object_end = walked_end state (fun () -> free state receiver) in
+    match (object_known, part) with
+    | Declared (Map_of _), "entries" -> object_known
+    | Declared (Map_of (key, _)), "keys" -> Declared (Array_of key)
+    | Declared (Map_of (_, value)), _ -> Declared (Array_of value)
+    | _ -> (
+      State.move_here state position;
+      here_replayed state object_end;
+      let known = method_call ~receiver_known:object_known state ~code:iterable ~receiver ~method_name:part ~arguments:[] ~at:position ~span:(edits_span span) in
+      site_kept state Call position known;
+      match known with Declared (Set_of item) -> Declared (Array_of item) | Declared Text | Plain Text -> Declared (Array_of Text) | found -> found))
   | _ -> (
     match free state iterable with
     | Declared (Set_of item) -> Declared (Array_of item)
@@ -1379,7 +1602,7 @@ and statement (state : State.t) (code : Ast.statement) =
                                                                   Item { pattern = Leaf (To_name (_, value_slot, value_at)); default = None } ], None) ->
        typed_name state ~slot:key_slot ~at:key_at ~shape:key_type;
        typed_name state ~slot:value_slot ~at:value_at ~shape:value_type
-     | Declared (Array_of _), _ -> awaited "a loop's item taken apart"
+     | Declared (Array_of item), pattern -> take_apart state ~pattern ~shape:item ~at:loop.position ~is_loop_head:true
      | _, pattern ->
        let is_plain_name : bool = match pattern with Leaf (To_name _) -> true | _ -> false in
        let why =

@@ -547,3 +547,36 @@ let item_changed_refusal ~written array =
 let stepped_text (step : Ast.step) (fixity : Ast.fixity) target =
   let operator = match step with Increment -> "++" | Decrement -> "--" in
   match fixity with Prefix -> operator ^ target | Postfix -> target ^ operator
+
+let unknown_collection_method_refusal ~text ~method_name ~owner ~known =
+  "`" ^ text ^ "`: `" ^ method_name ^ "` on a " ^ name owner ^ ", with these arguments, isn't among the methods the type rules know: " ^ known
+
+let map_methods_known = "use `get`, `take`, `set`, `has` or `delete`, or walk `m.keys()` or `m.values()` with `for...of`"
+
+let set_methods_known = "use `add`, `has` or `delete`, or walk it with `for...of`"
+
+let changeable_parts_refusal shape =
+  "a pattern takes a " ^ name shape ^ " apart, and its untyped names could change the parts: read its parts by their typed name instead"
+
+let method_taken_refusal ~key class_name =
+  "`" ^ key ^ "` is a method of class `" ^ class_name ^ "`, whose `this` is typed: taken out as a value it could be called with any other `this`: call it on its instance"
+
+let pattern_place_refusal ~written ~(target : Ast.target) shape =
+  let fix =
+    match (shape, target) with
+    | Kava_types.Array_of _, To_member (_, "length") -> "make a new array: `xs.slice(0, n)`"
+    | Array_of _, To_member _ -> "an array's properties aren't written: write its items by index"
+    | (Map_of _ | Set_of _), _ -> "change it by its methods"
+    | _ -> "write it by `" ^ written ^ " = <a value>`"
+  in
+  "`" ^ written ^ "` is a place of a " ^ name shape ^ ", and a pattern can't hold what it writes to a type: " ^ fix
+
+let shared_field_refusal ~text ~field_name =
+  "a record update of `" ^ text ^ "` would share its field `" ^ field_name ^ "`, which can change, between the two records: build the new record's fields out"
+
+let other_record_refusal ~text found record =
+  "a record update spreads a record of the type it makes: `" ^ text ^ "` is " ^ name found ^ ", not " ^ name record ^ ": spread a " ^ name record ^ ", or write each field out"
+
+let record_spread_refusal said = "a record update spreads a record of the type it makes: " ^ said
+
+let unrecorded_text ~text record = "`" ^ text ^ "` isn't a " ^ name record

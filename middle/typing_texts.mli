@@ -183,3 +183,18 @@ val item_changed_refusal : written:string -> Kava_types.shape -> string
 
 (* A step as written, `++i` or `i++`, its target spelled. *)
 val stepped_text : Ast.step -> Ast.fixity -> string -> string
+
+(* A typed Map's or Set's method the rules don't know, and the ones they do. *)
+val unknown_collection_method_refusal : text:string -> method_name:string -> owner:Kava_types.shape -> known:string -> string
+val map_methods_known : string
+val set_methods_known : string
+
+(* Patterns' and record updates' refusals (take_apart, pattern_place_held,
+   record_updated). *)
+val changeable_parts_refusal : Kava_types.shape -> string
+val method_taken_refusal : key:string -> string -> string
+val pattern_place_refusal : written:string -> target:Ast.target -> Kava_types.shape -> string
+val shared_field_refusal : text:string -> field_name:string -> string
+val other_record_refusal : text:string -> Kava_types.shape -> Kava_types.shape -> string
+val record_spread_refusal : string -> string
+val unrecorded_text : text:string -> Kava_types.shape -> string
