@@ -678,6 +678,28 @@ let () =
     (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    const q: { x: i32 } = p;\n    t = t + q.x;\n  }\n  return t;\n") "";
   scalar "near miss: the same two bindings outside a loop: replaced"
     (sf "  const p: { x: i32 } = { x: n };\n  const q: { x: i32 } = p;\n  return q.x;\n") "f {x} replaced";
+  (* Closures don't compile yet (Lower_refusals and Escapes refuse them),
+     so these build the arrow into an analysed tree by hand: Escapes' facts
+     are the closure-free program's, and the arrow holds its own nodes. *)
+  guarded "an arrow reading `o.x` keeps o allocated; a literal inside an arrow is never replaced" (fun () ->
+      let read, facts, e = analysed "const o: { x: i32 } = { x: 1 };\nconsole.log(o.x);\n" in
+      let arrow position statements : Ast.expression =
+        Function { name = None; parameters = { names = []; binding = Plain }; locals = []; base = Binding.unminted; statements;
+                   captures = true; form = Ordinary; position; number = 0 }
+      in
+      let decided statements =
+        let tree = { read.compilers_tree with statements } in
+        String.trim (Scalar_sites.dump (Scalar_sites.of_program { read with compilers_tree = tree } facts e))
+      in
+      match read.compilers_tree.statements with
+      | [ (Declare _ as declared); (Expression (Call { arguments = [ Single (Member { position; _ } as field) ]; _ }) as printed) ] ->
+          let arrow = arrow position in
+          check_text "the closure-free program: replaced" (decided [ declared; printed ]) "_start {x} replaced";
+          check_text "near miss: an arrow reading `o.x` keeps o allocated"
+            (decided [ declared; printed; Expression (arrow [ Return field ]) ]) "";
+          check_text "near miss: the literal inside an arrow is never replaced"
+            (decided [ Expression (arrow [ declared; printed ]) ]) ""
+      | _ -> raise (Stopped "the plant's tree is not a declaration then a print"));
   scalar "top-level code's own binding: replaced" "const o: { x: i32 } = { x: 1 };\nconsole.log(o.x);\n" "_start {x} replaced";
   scalar "near miss: a top-level binding a function reads (Escapes: into a global)"
     "const o: { x: i32 } = { x: 1 };\nfunction f(): i32 {\n  return o.x;\n}\nconsole.log(f());\n" "";

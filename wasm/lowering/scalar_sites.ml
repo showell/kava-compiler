@@ -29,9 +29,10 @@ type walk = {
   facts : Program_facts.t;
   mutable owner : string;
   mutable depth : int;  (* the loops around the walk's place *)
+  mutable nested : int;  (* the function values around the walk's place, inside its function *)
   sources : source list B.t;
   refused : unit B.t;
-  keys_used : string list B.t;
+  keys_used : (string, unit) Hashtbl.t B.t;  (* each binding's keys its uses name, each once *)
   seen : unit B.t;
   mutable order : Binding.t list;  (* every object binding met, newest first *)
   literals : literal Physical.t;
@@ -42,9 +43,17 @@ let is_object (facts : Program_facts.t) binding : bool =
   match Program_facts.binding_kind facts binding with Some (Value_kind.Object_boxed _) -> true | _ -> false
 
 let noted w b = if not (B.mem w.seen b) then begin B.replace w.seen b (); w.order <- b :: w.order end
-let add_source w b s = noted w b; B.replace w.sources b (s :: Option.value ~default:[] (B.find_opt w.sources b))
+(* Inside a nested function every object binding met is refused: a closure
+   may keep it, and its uses there are no longer the function's own. *)
+let refused_if_nested w b = if w.nested > 0 then B.replace w.refused b ()
+let add_source w b s = noted w b; refused_if_nested w b; B.replace w.sources b (s :: Option.value ~default:[] (B.find_opt w.sources b))
 let refuse w b = noted w b; B.replace w.refused b ()
-let key_used w b k = noted w b; B.replace w.keys_used b (k :: Option.value ~default:[] (B.find_opt w.keys_used b))
+let key_used w b k =
+  noted w b;
+  refused_if_nested w b;
+  match B.find_opt w.keys_used b with
+  | Some keys -> Hashtbl.replace keys k ()
+  | None -> let keys = Hashtbl.create 4 in Hashtbl.replace keys k (); B.replace w.keys_used b keys
 
 let literal_met w (e : expression) ~(is_bound : bool) =
   let l =
@@ -56,7 +65,7 @@ let literal_met w (e : expression) ~(is_bound : bool) =
         w.literal_order <- e :: w.literal_order;
         l
   in
-  if is_bound then l.bound <- l.bound + 1 else l.is_elsewhere <- true
+  if is_bound && w.nested = 0 then l.bound <- l.bound + 1 else l.is_elsewhere <- true
 
 (* Every expression directly inside [e]. *)
 let children (e : expression) : expression list =
@@ -99,19 +108,20 @@ let rec expression w (e : expression) =
       (* An assignment used as a value: its object is a value here. *)
       if is_object w.facts binding then add_source w binding From_other;
       expression w value
+  | Function f -> nested_walk w f.statements
   | _ -> List.iter (expression w) (children e)
 
 and received w receiver key =
   match object_local w receiver with Some b -> key_used w b key | None -> expression w receiver
 
 (* `b = v` or `const b = v`, a whole statement, b of an object kind. *)
-let bound w b (v : expression) =
+and bound w b (v : expression) =
   match v with
   | Object_lit _ -> add_source w b (From_site v); literal_met w v ~is_bound:true; List.iter (expression w) (children v)
   | Name (_, Local { binding = c; _ }, _) when is_object w.facts c -> add_source w b (From_name c); noted w c
   | _ -> add_source w b From_other; expression w v
 
-let rec statement w (s : statement) =
+and statement w (s : statement) =
   let looped walk = w.depth <- w.depth + 1; walk (); w.depth <- w.depth - 1 in
   match s with
   | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) when is_object w.facts binding ->
@@ -126,7 +136,8 @@ let rec statement w (s : statement) =
           | _, Some init -> expression w init
           | _, None -> ())
         declarators
-  | Function_declaration _ | Break _ | Continue _ | Empty -> ()
+  | Function_declaration { definition; _ } -> nested_walk w definition.statements
+  | Break _ | Continue _ | Empty -> ()
   | If (test, yes, no) -> expression w test; statement w yes; statement w no
   | While { test; body; _ } -> looped (fun () -> expression w test; statement w body)
   | For { init; test; update; body; _ } ->
@@ -150,9 +161,15 @@ let rec statement w (s : statement) =
       List.iter (fun (c : case) -> Option.iter (expression w) c.test; List.iter (statement w) c.statements) cases
   | Labelled (_, inner) -> statement w inner
 
+(* A function value's or a nested declaration's body: walked, each object
+   binding it names refused (refused_if_nested, and `expression`'s names). *)
+and nested_walk w statements =
+  w.nested <- w.nested + 1;
+  List.iter (statement w) statements;
+  w.nested <- w.nested - 1
+
 type t = {
   replaced : unit Physical.t;
-  own_reads : unit Physical.t;  (* the replaced literals whose values name their group *)
   replaced_sites : (int, unit) Hashtbl.t;
   of_binding : int B.t;
   decided : (string * string list) list;  (* in written order, for the dump *)
@@ -174,7 +191,7 @@ let rec names_any group (e : expression) : bool =
 
 let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) : t =
   let w =
-    { facts; owner = "_start"; depth = 0; sources = B.create 32; refused = B.create 32; keys_used = B.create 32; seen = B.create 32;
+    { facts; owner = "_start"; depth = 0; nested = 0; sources = B.create 32; refused = B.create 32; keys_used = B.create 32; seen = B.create 32;
       order = []; literals = Physical.create 32; literal_order = [] }
   in
   List.iter
@@ -185,7 +202,8 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
       List.iter (statement w) d.statements)
     facts.function_order;
   w.owner <- "_start";
-  List.iter (statement w) read.compilers_tree.statements;
+  (* `_start`'s top-level declarations were walked above, each its own. *)
+  List.iter (fun (s : statement) -> match s with Function_declaration _ -> () | _ -> statement w s) read.compilers_tree.statements;
   (* The groups: bindings joined by copies. *)
   let parent = B.create 32 in
   let rec root b =
@@ -206,7 +224,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
     w.order;
   let members = B.create 32 in
   List.iter (fun b -> let r = root b in B.replace members r (b :: Option.value ~default:[] (B.find_opt members r))) w.order;
-  let t = { replaced = Physical.create 16; own_reads = Physical.create 4; replaced_sites = Hashtbl.create 16; of_binding = B.create 16; decided = [] } in
+  let t = { replaced = Physical.create 16; replaced_sites = Hashtbl.create 16; of_binding = B.create 16; decided = [] } in
   let decided = ref [] in
   B.iter
     (fun _ group_list ->
@@ -222,14 +240,24 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
           | Some keys, Some n
             when is_local && l.bound = 1 && (not l.is_elsewhere)
                  && (not l.in_loop || List.length group_list = 1)
-                 && List.for_all (fun b -> List.for_all (fun k -> List.mem k keys) (Option.value ~default:[] (B.find_opt w.keys_used b))) group_list ->
+                 && (let written = Hashtbl.create 8 in
+                     List.iter (fun k -> Hashtbl.replace written k ()) keys;
+                     List.for_all
+                       (fun b -> match B.find_opt w.keys_used b with Some used -> Hashtbl.fold (fun k () ok -> ok && Hashtbl.mem written k) used true | None -> true)
+                       group_list) ->
               Physical.replace t.replaced s ();
               Hashtbl.replace t.replaced_sites n ();
               List.iter (fun b -> B.replace t.of_binding b n) group_list;
               let group = B.create 4 in
               List.iter (fun b -> B.replace group b ()) group_list;
-              if List.exists (names_any group) (children s) then Physical.replace t.own_reads s ();
-              decided := (n, (l.owner, List.rev (List.fold_left (fun kept k -> if List.mem k kept then kept else k :: kept) [] keys))) :: !decided
+              (* A literal can't read its own group: one group's one source is S,
+                 so its binding is declared `const b = S` (where kava refuses
+                 a read of b before it is set) or declared as a copy of a
+                 binding that is itself set from S first, so S's values never
+                 meet a value of S's. Its fields are set in place; a read here
+                 would see a half-set object. *)
+              if List.exists (names_any group) (children s) then invalid_arg "Scalar_sites: a replaced literal reads its own group";
+              decided := (n, (l.owner, (let met = Hashtbl.create 8 in List.filter (fun k -> if Hashtbl.mem met k then false else (Hashtbl.replace met k (); true)) keys))) :: !decided
           | _ -> ())
       | _ -> ())
     members;
@@ -238,7 +266,6 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
 let is_replaced t e : bool = Physical.mem t.replaced e
 let is_replaced_site t n : bool = Hashtbl.mem t.replaced_sites n
 let site_of_binding t b = B.find_opt t.of_binding b
-let reads_its_own t e : bool = Physical.mem t.own_reads e
 
 let dump t =
   String.concat "" (Long_lists.map (fun (owner, keys) -> Printf.sprintf "%s {%s} replaced\n" owner (String.concat ", " keys)) t.decided)

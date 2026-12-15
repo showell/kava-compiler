@@ -16,7 +16,8 @@
    parameter, a call's answer, a read, another literal, a conditional).
    Made again: one site's objects share its locals, so S inside a loop is
    replaced only when its group is the one binding (one object live at a
-   time). *)
+   time). A use inside a nested function (an arrow, a declaration) refuses
+   its binding's group, and a literal there is never replaced. *)
 
 type t
 
@@ -34,11 +35,6 @@ val is_replaced_site : t -> int -> bool
 (* The replaced site whose objects the binding holds, by its number; None
    for every other binding. *)
 val site_of_binding : t -> Binding.t -> int option
-
-(* Whether the replaced literal [e]'s field values name a binding of its
-   own group (`p = { x: p.x + 1 }`): its fields are then set through
-   temporaries, after every value is made. *)
-val reads_its_own : t -> Ast.expression -> bool
 
 (* The review aid: one line a replaced literal, `owner {keys}`. *)
 val dump : t -> string

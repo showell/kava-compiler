@@ -1285,32 +1285,22 @@ let printed ctx arguments =
 
 (* `const b = v` or `b = v`, a whole statement, b a replaced literal's
    binding: the literal sets its site's fields, each value in written order
-   (through temporaries, set after every value is made, when a value reads
-   the literal's own bindings); a copy from another of its bindings is
-   nothing. *)
+   (none reads the literal's own group: Scalar_sites holds it); a copy from
+   another of its bindings is nothing. *)
 let scalar_bound ctx binding (v : expression) =
-  match v, scalar_site ctx binding, ctx.shared.frees with
-  | Object_lit parts, Some n, Some frees ->
+  match v, scalar_site ctx binding with
+  | Object_lit parts, Some n ->
       let kind = binding_kind_known ctx binding in
-      let is_through : bool = Scalar_sites.reads_its_own frees.scalars v in
-      let pending =
-        Long_lists.map
-          (fun part ->
-            match part with
-            | Field { key; value = x } ->
-                let l, field = site_field ctx n kind key in
-                known ctx ~kind:field x;
-                if is_through then begin
-                  let t = new_local ctx field in
-                  local_set ctx t;
-                  Some (l, t)
-                end
-                else (local_set ctx l; None)
-            | Object_spread _ -> invalid_arg "Lower: a spread in an object")
-          parts
-      in
-      List.iter (function Some (l, t) -> local_get ctx t; local_set ctx l | None -> ()) pending
-  | Name (_, Local _, _), Some _, _ -> ()
+      List.iter
+        (fun part ->
+          match part with
+          | Field { key; value = x } ->
+              let l, field = site_field ctx n kind key in
+              known ctx ~kind:field x;
+              local_set ctx l
+          | Object_spread _ -> invalid_arg "Lower: a spread in an object")
+        parts
+  | Name (_, Local _, _), Some _ -> ()
   | _ -> invalid_arg "Lower: a replaced object's binding given another value"
 
 (* The binding of a name's slot when it is a replaced literal's. *)
