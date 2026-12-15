@@ -9,8 +9,8 @@
 --   shale scripts/refresh_middle_oracles.shale
 --
 -- It runs only when asked: when kava/roc, the front end, the corpus or the
--- printer has moved and the oracles should follow (gates.shale's middle
--- freshness line says when; the gate fails on a printer committed since).
+-- printer has moved and the oracles should follow (scripts/seed_status.shale
+-- says when; the gate fails on a printer committed since).
 -- It takes a few minutes: a Roc build of kava and of the printers when the
 -- shared build cache holds none of these sources, then four runs for each
 -- program of the corpus.
@@ -121,7 +121,7 @@ const WANT_PROVED = "proved-lines: the kava-proved 1 printer, built by roc-js-in
 -- The files the oracles are written by: all of kava's Roc, the front end
 -- it reads through, the platform kava and the printer run on, and the
 -- pinned Roc. A change to any of them may move an
--- output, so the gates' freshness line watches them.
+-- output, so scripts/seed_status.shale watches them.
 const WATCHED = {"kava/roc", "js/roc", "native/platform", "roc-version"}
 -- The corpus: every `.kava` git tracks under each folder, subfolders
 -- included (docs/MIDDLE.md, section 3). kava/tests/drafts' programs are

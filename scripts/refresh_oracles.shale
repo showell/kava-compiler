@@ -4,7 +4,7 @@
 --
 --   shale scripts/refresh_oracles.shale
 --
--- It runs only when asked (gates.shale says when: "the Roc parser moved"),
+-- It runs only when asked (scripts/seed_status.shale says the Roc moved),
 -- and takes minutes: a Roc build of kava when the shared build cache holds
 -- none of these sources, then a few thousand runs of it.
 --
@@ -60,8 +60,8 @@ const DECLARED = "oracles/front_end/DECLARED"
 const WANT = "kava: roc-js-interpreter's Kava front end, built by its own script"
 -- The files the oracles are written by: the parser's eight, the two
 -- printers, the oracle modes, the blanking, kava's own app (its modes'
--- dispatch) and the pinned Roc. gates.shale reads this list back from the
--- manifest for its freshness line, with SOURCES' folders (the corpus).
+-- dispatch) and the pinned Roc. scripts/seed_status.shale reads this list
+-- back from the manifest, with SOURCES' folders (the corpus).
 const WATCHED = {
   "js/roc/Lexer.roc", "js/roc/NumberText.roc", "js/roc/ParserBasics.roc",
   "js/roc/Parser.roc", "js/roc/ClassDesugaring.roc", "js/roc/ScopeLayout.roc",

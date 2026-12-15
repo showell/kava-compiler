@@ -29,7 +29,7 @@ name its risk doesn't run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the hand reader's facts disagreeing with `kava-reader 1`, or its strip text or refusal with kava's; the hand ownership rules' Found or refusal disagreeing with `kava-found 1`; the bytecode's places disagreeing with BytecodePlaces.roc's; the VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
+| 3. Oracle compare | the port disagreeing with its oracles on any corpus input; an oracle edited and not recounted; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the hand reader's facts disagreeing with `kava-reader 1`, or its strip text or refusal with kava's; the hand ownership rules' Found or refusal disagreeing with `kava-found 1`; the bytecode's places disagreeing with BytecodePlaces.roc's; the VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
 flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
@@ -75,8 +75,8 @@ expectations are the only check. The third is never raised (below).
 every file under `oracles/front_end/inputs` and `oracles/front_end/extra` (its path and bytes;
 so an extra input edited and not refreshed fails too), and the gate fails
 unless that is the `digest` line `scripts/refresh_oracles.shale` wrote into
-`oracles/front_end/MANIFEST`, so an input or oracle edited, added or taken away by
-hand is caught before anything is compared; the files counted must be the
+`oracles/front_end/MANIFEST`, so an input or oracle edited, added or taken away and
+not recounted (scripts/oracle_edit.shale) is caught before anything is compared; the files counted must be the
 manifest's `files` too. Then, for each input under `oracles/front_end/inputs`, the
 OCaml port prints its resolved tree (or the first fault, the lexer's or the
 parser's, with its position), and it is compared byte for byte with the
@@ -254,15 +254,14 @@ by `scripts/refresh_middle_oracles.shale` into `oracles/middle/`
   printer's output; the refresh refuses a printer with uncommitted changes
   (planted: a line added to the printer; failed, naming the refresh). Its
   steps are `KavaProgram.found_of`, the prefix `KavaProgram.read` goes on
-  from, so they have one home in kava; this check holds
-  `KavaProgram.Step`'s tags at the MANIFEST's commit, the order of
-  `found_of`'s `at_step` calls, and the printer's `step_word` to
-  `FOUND_STEPS`, in order (scripts/found_format.shale's
-  `step_words_drift`; checks/compare_found.ml ranks steps by that order;
-  planted: two tags swapped, two `at_step` calls swapped with the union
-  unmoved, a word misspelled, and KavaProgram.roc before `found_of`, with
-  no `Step`; each failed, naming both lists). With no roc-js-interpreter checkout, that part is skipped
-  with a line.
+  from, so they have one home in kava; the refresh holds
+  `KavaProgram.Step`'s tags, the order of `found_of`'s `at_step` calls,
+  and the printer's `step_word` to `FOUND_STEPS`, in order, before it
+  seeds (scripts/found_format.shale's `step_words_drift`;
+  checks/compare_found.ml ranks steps by that order; planted when this
+  gate held it: two tags swapped, two `at_step` calls swapped with the
+  union unmoved, a word misspelled, and KavaProgram.roc before
+  `found_of`, with no `Step`; each failed, naming both lists).
 - *Found agrees with kava strip*: each `.found` refusal, rebuilt as kava's
   line, must be its program's `.strip.refusal` byte for byte, and every
   program kava strips must have a Found (planted: a `kava/tests/refused`
@@ -284,10 +283,16 @@ by `scripts/refresh_middle_oracles.shale` into `oracles/middle/`
   copy edited, a near miss refused, the count misstated, a refusal at
   another step than its first line states, a subfolder in each place;
   each failed, naming the file).
-Its freshness line warns, never fails, when a watched folder (kava/roc,
-js/roc, native/platform, roc-version) or a corpus folder differs between
-the MANIFEST's commit and roc-js-interpreter's local master. Its read
-budget (50,000) holds about 2,500 programs; past that it needs raising.
+It never reads roc-js-interpreter. Its read budget (50,000) holds about
+2,500 programs; past that it needs raising.
+
+Each count the middle, VM and wasm gates hold against a MANIFEST, they
+compare all at once: every count that differs is printed as a
+`MANIFEST-COUNT <manifest> <key> <counted> (MANIFEST says <n>)` line, and
+then the check fails. `scripts/oracle_edit.shale` reads those lines after
+a deliberate edit (oracles/README.md, "Editing an oracle"): it recomputes
+each digest, runs each gate, takes its counts and runs it again until it
+passes, so the counts have one home, the gate.
 
 Then **the VM's oracles** (`scripts/vm_oracles_gate.shale`, about 1 s)
 (docs/VM.md, section 3): js-vm's output and its `--counts` line on both
@@ -338,9 +343,7 @@ written:
   `middle-digest`; once the middle is refreshed alone, a strip that differs
   is a WARN naming the stale copy (planted: a line appended to one of
   oracles/middle's strips; failed, naming the copy here).
-Its freshness lines warn, never fail, when js/roc, roc-version or a source
-differs between the MANIFEST's commit and roc-js-interpreter's local
-master, and when kava/roc (`strips-watched`, the strips' writer) does.
+It never reads roc-js-interpreter.
 
 Its seventh check, **the places printer**: oracles/roc/PlacesDump.roc
 (the app) and BytecodePlaces.roc (the module) are the files the
@@ -409,16 +412,17 @@ The VM gate's last two checks, **the numbers oracle** and **its copies**:
 oracles/vm/numbers/ (`vm-numbers 1`, scripts/refresh_vm_numbers.shale's)
 holds each group its MANIFEST names with its line count, and nothing else;
 oracles/roc/NumberDump.roc is the printer the MANIFEST's `printer` line's
-hash names, and its MANIFEST names the VM MANIFEST's roc-js-interpreter
-commit (so the VM freshness lines cover it); and each piece of its code
-marked as copied (`# copy: <File>.roc after: <anchor>` to `# end copy`:
+hash names, and its MANIFEST names the VM MANIFEST's seed commit. Its
+copies are held when it is seeded: scripts/refresh_vm_numbers.shale
+checks, before it writes, that each piece of the printer's code marked as
+copied (`# copy: <File>.roc after: <anchor>` to `# end copy`:
 BuiltinRules' Math lambdas, Canvas's heading and direction) is
-js/roc/<File>.roc's at that commit in its place, the anchor on one line and
-the piece's lines one after the other within 8 lines of it (trimmed,
-comments left out, `BuiltinRules.` and `Canvas.` taken off), so a change to
-the Roc the printer repeats fails the gate (skipped, saying so, with no
-roc-js-interpreter checkout). Planted when written: `floored + 1.0` made
-`floored + 2.0` in the round piece failed it, naming the piece. Then **the numbers compare**
+js/roc/<File>.roc's in its place, the anchor on one line and the piece's
+lines one after the other within 8 lines of it (trimmed, comments left
+out, `BuiltinRules.` and `Canvas.` taken off), so a change to the Roc the
+printer repeats stops the seed (planted when the gate held it:
+`floored + 1.0` made `floored + 2.0` in the round piece failed it, naming
+the piece). Then **the numbers compare**
 (`checks/compare_numbers.exe`, about 0.4 s), the VM's V1 (docs/VM.md,
 lane 3): each line's call made again from the line's own inputs, by the
 transpiled ValueRules and the library's F64, and the line written again,
@@ -506,19 +510,18 @@ port has); refused by a later layer (the oracle names one of U4's steps,
 KavaRules' claims, ghosts, defaults, math, searches or builtins, which
 the port doesn't run), not compared line by line, but only when the
 port's answer agrees with kava having reached that step (a Found, or a
-refusal at a later step); differs as listed, a program
-`oracles/middle/divergences.txt` names, where the port departs from the
-Roc on purpose (the owner's call, the reason in the list), held to its
-listed refusal line instead of the oracle, and failing when it matches the
-oracle again or gives anything else; and differs, which fails the driver, naming
+refusal at a later step); and differs, which fails the driver, naming
 each program's first differing line, or, for a later-layer program the
 port refuses at an earlier step, both steps. It runs the hand middle:
 Middle.Kava_reader, then Middle.Ownership.parse_blanked,
 Middle.Expects_read_only and Middle.Ownership.found (the hand U3).
 The steps' order is
 scripts/found_format.shale's `FOUND_STEPS`, their one home: gates.shale
-passes it to the driver, and the middle oracles gate holds FoundLines.roc's
-`Step` to it. gates.shale's `FOUND` holds the summary line exactly.
+passes it to the driver, and the middle refresh holds FoundLines.roc's
+`Step` to it before it seeds. Where the port departs from the Roc on
+purpose (the owner's call), the oracle says the port's outcome, edited by
+hand (oracles/README.md, "Editing an oracle"), so the compare holds every
+program to its oracle alike. gates.shale's `FOUND` holds the summary line exactly.
 Planted once each, on the generated U3, before the hand U3 (middle/ownership*.ml) replaced it: the bridge turning every local
 slot Undeclared (failed, programs named with their moves and appends
 lost); the printer
@@ -547,26 +550,23 @@ The resolved oracles are written with the `Core` library only
 (`Parser.program_of(text, Core)` in the Roc; in the port too, through
 `Ast_lines.resolved_lines` and `Front_end.resolved_program`), so
 `Ast.global_names`'s `Canvas` branch has no oracle; test/test_compiler.ml
-checks its slots instead. Covering it would need a new oracle mode in
-roc-js-interpreter, which this repository doesn't change.
+checks its slots instead. Covering it takes an oracle input written here
+with the `Canvas` library, and a front-end compare that reads it.
 
-## The freshness line, not a gate
+## The seed status, not a gate
 
-The oracles are written by roc-js-interpreter's `kava` binary, which needs
-a Roc build, so writing them costs minutes: `scripts/refresh_oracles.shale`
-runs only when asked. `gates.shale` checks cheaply whether it should be:
-it compares the files the oracles depend on (the parser's eight, the two
-printers, KavaPortOracles, KavaOwnership and Edits for the blanking,
-kava's app Kava.roc, and roc-version, the pinned Roc) and the corpus's
-folders, at the commit `oracles/front_end/MANIFEST` names, with the local
-roc-js-interpreter checkout's local `master` branch, as it stands. The
-gates never fetch or merge, and a fetch alone moves `origin/master`, not
-`master`, so the line names the commit it compared. If
-any differ it prints one warning line, "the Roc parser or corpus moved ...
-run scripts/refresh_oracles.shale", and goes on. Without a roc-js-interpreter
-checkout beside this one it says so and goes on. It stays after every
-layer's cutover: the oracles still hold the hand-owned port, and a moved
-Roc parser means the port must follow it by hand.
+The gates never read roc-js-interpreter: every oracle is this
+repository's own (oracles/README.md), and the Roc only seeds a layer or a
+program not yet here. Whether roc-js-interpreter has moved since a layer
+was seeded is `scripts/seed_status.shale`'s, run on demand: for each
+layer's MANIFEST (front end, middle, VM with its strips' writer, wasm) it
+compares the `watched` files and `source` folders at the MANIFEST's
+`commit` with the local roc-js-interpreter checkout's local `master`
+branch, as it stands (it never fetches or merges), and prints one line a
+layer, `ok` or `MOVED`; without a checkout it says so. It fails nothing.
+A move matters only for a layer not yet ported; a ported layer's oracles
+say the OCaml's intended behaviour, and follow the Roc only by a
+deliberate reseed (oracles/README.md, "Seeding").
 
 ## The number divergence report, not a gate
 

@@ -1,7 +1,9 @@
 # The oracles
 
-What roc-js-interpreter's programs print, which the OCaml port is held to
-byte for byte, one folder for each part of the compiler:
+What the OCaml compiler is held to, byte for byte (the wasm backend's
+behaviour), one folder for each part of the compiler. They describe the
+compiler's intended behaviour; roc-js-interpreter's programs seeded them,
+and they are this repository's own:
 
 - `front_end/`: the front end's (the lexer, parser and resolver);
 - `middle/`, with `found-extra/`: the middle layers';
@@ -9,7 +11,8 @@ byte for byte, one folder for each part of the compiler:
 - `wasm/`: the wasm backend's, behaviour rather than bytes;
 - `roc/`: the Roc printers that wrote some of them.
 
-None is edited by hand; each part's refresh script writes it.
+A part's refresh script seeds it; a deliberate edit to an oracle is a
+normal commit (below).
 
 ## The corpus is ours
 
@@ -22,10 +25,37 @@ holds its copy to. The wasm layer has no such folder yet; its first new
 test makes one. Whether roc-js-interpreter has moved since a layer was
 seeded is `scripts/seed_status.shale`'s, run on demand, never by the gates.
 
+## Seeding
+
+roc-js-interpreter is the seed only, for a layer or a program not yet
+here. Every refresh script follows one policy (scripts/seed_policy.shale,
+whose header says how): a layer with no MANIFEST seeds whole; otherwise
+the refresh keeps every program the layer holds, byte for byte, with its
+MANIFEST's lines, and seeds only programs new to the layer. Overwriting
+takes an explicit `reseed=`: the layer's name (`front_end`, `middle`,
+`vm`, `wasm`, `numbers`) writes the whole layer again, and
+`reseed=<path>,<path>` (paths under the layer's programs folder) writes
+those programs again. A refresh refuses uncommitted changes under its
+layer, and recounts with `scripts/oracle_edit.shale` when it has kept
+anything. A MANIFEST's `commit` is the commit the layer was seeded at;
+programs seeded since keep their files and their listing lines.
+
+## Editing an oracle
+
+An oracle that should say what the OCaml does on purpose (the owner's
+call) is edited by hand: its files (a `.found`, a `.proved`, a refusal, a
+program's copy and its stated first line), then
+`shale scripts/oracle_edit.shale`, which recomputes every digest and
+every count the gates check and prints what moved. The commit gives the
+reason. The gates' digests stay strict, so an edit not recounted fails
+them; and an edit that breaks another check (a stated refusal, a format,
+a `.found` that disagrees with its `.strip.refusal`) stops oracle_edit,
+with the gate's words.
+
 ## The front end's oracles (`front_end/`)
 
-What roc-js-interpreter's `kava` binary prints for the parser's corpus.
-Written by `scripts/refresh_oracles.shale`; never edited by hand.
+What the front end prints for the parser's corpus, seeded from
+roc-js-interpreter's `kava` binary by `scripts/refresh_oracles.shale`.
 
 - `front_end/inputs/` mirrors roc-js-interpreter's folders. Each input is a file
   whose name ends in `.js`, and beside it is its oracle, `<input>.tree`:
@@ -55,18 +85,20 @@ Written by `scripts/refresh_oracles.shale`; never edited by hand.
   cannot hold a NUL byte.
 - `front_end/MANIFEST` names the roc-js-interpreter commit and the kava build (its
   build-cache key) that wrote them, the modules they depend on
-  (`watched`, which gates.shale's freshness line reads), the source
-  folders, the counts, the digest of `front_end/inputs/` and `front_end/extra/` (gate 3 checks it, so a
-  hand edit here fails the gates), and each `.kava` program the reader refuses with
+  (`watched`, which scripts/seed_status.shale reads), the source
+  folders, the counts, the digest of `front_end/inputs/` and `front_end/extra/` (gate 3 checks it, so an
+  edit `scripts/oracle_edit.shale` has not recounted fails the gates), and each `.kava` program the reader refuses with
   its refusal (not an input, since it never reaches the parser).
 - `front_end/DECLARED` lists the node kinds and tags the tree printer can print, read from their source, for `scripts/oracle_coverage.shale`.
 
 ## The middle layers' oracles (`middle/`)
 
 The end-to-end proof for the port of kava's middle layers (docs/MIDDLE.md,
-section 3): what kava writes for each Kava program. Written by
-`scripts/refresh_middle_oracles.shale`; never edited by hand; checked by
-`scripts/middle_oracles_gate.shale` (gate 3).
+section 3): what kava writes for each Kava program. Seeded by
+`scripts/refresh_middle_oracles.shale`; checked by
+`scripts/middle_oracles_gate.shale` (gate 3). Where the OCaml departs from
+the Roc on purpose (the owner's call), the oracle says the OCaml's
+outcome, edited by hand, its reason in the commit.
 
 - `middle/programs/` mirrors roc-js-interpreter's folders: each `.kava`
   file git tracks under the corpus folders the MANIFEST's `source` lines
@@ -110,10 +142,10 @@ section 3): what kava writes for each Kava program. Written by
 
 The proof for the port of the bytecode compiler and VM (docs/VM.md,
 section 3): what roc-js-interpreter's js-vm and js-canvas print, and the
-bytecode's places. Written by `scripts/refresh_vm_oracles.shale`; never
-edited by hand (but once: the VM cutover's S8 took the `.dump` and
-`.canvas-dump` files and their MANIFEST lines away, docs/GATES.md);
-checked by `scripts/vm_oracles_gate.shale` (gate 3). Each output is what
+bytecode's places. Seeded by `scripts/refresh_vm_oracles.shale` (the VM
+cutover's S8 took the `.dump` and `.canvas-dump` files and their MANIFEST
+lines away, docs/GATES.md); checked by `scripts/vm_oracles_gate.shale`
+(gate 3). Each output is what
 the command printed, then a line `[exit <code>]`.
 
 - `vm/programs/` mirrors roc-js-interpreter's folders. The console inputs
@@ -150,10 +182,9 @@ the command printed, then a line `[exit <code>]`.
 
 What the OCaml wasm backend is held to (the wasm design's tier P):
 behaviour, not bytes, since the OCaml lowers the typed tree and a module's
-bytes are only the Roc's choices. Written by
+bytes are only the Roc's choices. Seeded by
 `scripts/refresh_wasm_oracles.shale` from roc-js-interpreter's js-to-wasm at
-the MANIFEST's commit; never edited by hand; checked by
-`scripts/wasm_oracles_gate.shale`.
+the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
 
 - `wasm/programs/` mirrors roc-js-interpreter's folders: each typed port
   (kava/tests/wasm/*.kava, with its `.checked.out` where it has one) beside
@@ -186,11 +217,10 @@ the MANIFEST's commit; never edited by hand; checked by
   wasm/programs.shale at the commit (`programs-verdict`), the watched
   files and folders, the sources, wasmtime's and node's versions (for the
   reader), and last `manifest-digest`, git's hash of the lines above it,
-  which the gate checks.
+  which the gate checks. `programs-verdict` records the seed's run; the
+  gate doesn't hold the counts to it, since a deliberate edit moves them.
 - The gate holds one recorded golden (fib-recursive's) to node running its
-  original's strip from `middle/`, and the oracles' counts to the
-  `programs-verdict` line, so the goldens stand on a passing
-  wasm/programs.shale at the same commit.
+  original's strip from `middle/`.
 
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and
