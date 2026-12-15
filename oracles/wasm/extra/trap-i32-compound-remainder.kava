@@ -1,0 +1,8 @@
+// An i32's `%=` by -1 passes; by 0 it traps.
+let x: i32 = 7;
+let z: i32 = -1;
+x %= z;
+console.log(x);
+z = 0;
+x %= z;
+console.log(x);

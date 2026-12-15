@@ -192,19 +192,28 @@ and function_checked facts (f : declared_function) =
   List.iter (statement facts own ~top:false ~at) f.statements;
   if f.captures then refuse "a function a closure captures" at
 
-(* The program's first refusal in written order, then its first trap
-   that can fire (traps come at W4); or Ok. A Kept trap is a conversion
-   that keeps its value (toNumber, an integer widened or to its own
-   type): its operand is a wasm value of its proved kind already, so it
-   can't fire here. W4's census records it. *)
+(* A trap kind Lower_traps doesn't check yet, by name. *)
+let trap_named (trap : Trap.t) =
+  match trap.operation with
+  | Integer_trap ((Divided | Floored), _) -> "divTrunc and divFloor and their traps"
+  | Integer_trap (Wrapped, _) -> "wrapI32"
+  | Integer_trap (Absolute, _) -> "Math.abs of an integer and its trap"
+  | Integer_trap (Powered, _) -> "an integer's `**` and its trap"
+  | Item_trap _ -> "an item's trap (arrays come at W6)"
+  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted), _) | Kept _ ->
+      "a trap the lowering checks (a bug in Lower_traps.is_lowered)"
+
+(* The program's first refusal in written order, then its first trap of
+   a kind Lower_traps doesn't check yet (Lower_traps.is_lowered, the one
+   allow-list); or Ok. *)
 let check (facts : Program_facts.t) (program : program) (traps : Trap.t list) : (unit, refusal) result =
   match
     let own = Program_facts.Binding_table.create 16 in
     List.iter (Program_facts.statement_declarations own) program.statements;
     let own = Program_facts.Binding_table.(let t = create 16 in iter (fun b _ -> replace t b ()) own; t) in
     List.iter (statement facts own ~top:true ~at:None) program.statements;
-    match List.find_opt (fun (trap : Trap.t) -> match trap.operation with Kept _ -> false | _ -> true) traps with
-    | Some trap -> refuse "a trap (traps come at W4)" (Some trap.position)
+    match List.find_opt (fun (trap : Trap.t) -> not (Lower_traps.is_lowered trap.operation)) traps with
+    | Some trap -> refuse (trap_named trap) (Some trap.position)
     | None -> ()
   with
   | () -> Ok ()

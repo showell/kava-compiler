@@ -1,0 +1,7 @@
+// An i64's `*=` to 2^53 - 1's neighbourhood passes; past it traps.
+let x: i64 = 3002399751580330;
+x *= 3;
+console.log(x);
+let y: i64 = 3002399751580331;
+y *= 3;
+console.log(y);

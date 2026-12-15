@@ -28,6 +28,7 @@ type shared = {
   constants : Buffer.t;
   constant_addresses : (string, int) Hashtbl.t;
   runtime_calls : (int, unit) Hashtbl.t;
+  census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
 }
 
 let start_index = 2
@@ -37,9 +38,10 @@ let function_index (shared : shared) binding =
   | Some (order, _) -> start_index + 1 + order
   | None -> invalid_arg "Lower: a call of no top-level function"
 
-let shared_of_facts facts =
+let shared_of_facts facts ~census =
   {
     facts;
+    census;
     runtime_first = start_index + 1 + List.length facts.Program_facts.function_order;
     globals = B.create 16;
     global_kinds = [];
@@ -83,11 +85,29 @@ let runtime_call ctx offset =
 
 let own_routine offset = Runtime.own_offset + offset
 
-let new_local ctx kind =
+let new_typed_local ctx value_type =
   let index = ctx.next_local in
   ctx.next_local <- index + 1;
-  ctx.local_types <- Value_kind.value_type kind :: ctx.local_types;
+  ctx.local_types <- value_type :: ctx.local_types;
   index
+
+let new_local ctx kind = new_typed_local ctx (Value_kind.value_type kind)
+
+(* What Lower_traps' checks need of this function. *)
+let emitter ctx : Lower_traps.emitter =
+  {
+    code = ctx.code;
+    temporary = new_typed_local ctx;
+    text_address = constant_address ctx.shared;
+    trap_index =
+      (fun () ->
+        let index = ctx.shared.runtime_first + own_routine Runtime.trap_routine in
+        Hashtbl.replace ctx.shared.runtime_calls index ();
+        index);
+  }
+
+(* The trap kava proved at [position] that [is_wanted] picks, recorded. *)
+let trap_taken ctx position ~is_wanted outcome = Lower_traps.taken ctx.shared.census position ~is_wanted outcome
 
 let binding_kind_known ctx binding =
   match Program_facts.binding_kind ctx.shared.facts binding with
@@ -165,8 +185,14 @@ let comparison (kind : Value_kind.t) operator : Numeric_op.t =
   | Boolean_i32, Greater -> I32_gt_u | Boolean_i32, Greater_or_equal -> I32_ge_u
   | _ -> invalid_arg "Lower: not a comparison"
 
-(* [left op right] of [kind] on the stack, the right just pushed. *)
-let binary_applied ctx (kind : Value_kind.t) operator =
+(* [left op right] of [kind] on the stack, the right just pushed; an
+   integer operation checked by the trap kava proved at [position] that
+   [is_wanted] picks (its operator's, or its compound assignment's or
+   step's), when there is one. *)
+let binary_applied ctx (kind : Value_kind.t) operator ~position ~is_wanted =
+  match (match kind with I64 -> trap_taken ctx position ~is_wanted Lower_traps.Checked | _ -> None) with
+  | Some trap -> Lower_traps.binary_checked (emitter ctx) ctx.shared.census trap operator
+  | None ->
   match arithmetic kind operator with
   | Some op -> numeric ctx op
   | None -> (
@@ -201,10 +227,17 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       truth ctx kind;
       numeric ctx Numeric_op.I32_eqz;
       Some Value_kind.Boolean_i32
-  | Unary { operator = Negate; operand; _ } -> (
+  | Unary { operator = Negate; operand; position; _ } -> (
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       match kind with
-      | I64 -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.I64
+      | I64 -> (
+          let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Negated, _) -> true | _ -> false in
+          match trap_taken ctx position ~is_wanted Lower_traps.Checked with
+          | Some trap ->
+              known ctx ~kind operand;
+              Lower_traps.negated_checked (emitter ctx) ctx.shared.census trap;
+              Some Value_kind.I64
+          | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.I64)
       | _ -> known ctx ~kind:Value_kind.F64 operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.F64)
   | Unary { operator = Plus; operand; _ } -> value ctx ~hint operand
   | Binary { operator; left; right; _ } when Node_kinds.is_comparison operator ->
@@ -217,11 +250,12 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       known ctx ~kind right;
       numeric ctx (comparison kind operator);
       Some Value_kind.Boolean_i32
-  | Binary { operator; left; right; _ } ->
+  | Binary { operator; left; right; position; _ } ->
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       known ctx ~kind left;
       known ctx ~kind right;
-      binary_applied ctx kind operator;
+      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap ((Overflow | Remainder), _) -> true | _ -> false in
+      binary_applied ctx kind operator ~position ~is_wanted;
       Some kind
   | Logical (operator, left, right) ->
       known ctx ~kind:Value_kind.Boolean_i32 left;
@@ -255,16 +289,25 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
        | I64 -> numeric ctx Numeric_op.I64_trunc_sat_f64_s; Some Value_kind.I64
        | F64 -> Some Value_kind.F64
        | Boolean_i32 -> failwith "kava bug: a Math method's answer is a boolean")
-  (* kava's conversions that keep their value (Lower_refusals refuses the
-     rest by their traps): toNumber of an integer is exact, kava's integers
-     being inside ±(2^53 - 1); toI32 and toI64 of an integer are the same
-     i64. *)
-  | Call { callee = Name ("toNumber", (Global _ | Undeclared), _); arguments = [ Single a ]; _ } ->
+  (* kava's conversions, their traps at the name. toNumber keeps its value
+     (exact: kava's integers are inside ±(2^53 - 1)); so do toI32 and toI64
+     of an integer that fits, the same i64. A narrowing one (Converted) is
+     checked on its value as a double, exact for an integer too. *)
+  | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+      ignore (trap_taken ctx at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) Lower_traps.Kept);
       widened ctx ~kind:Value_kind.F64 a;
       Some Value_kind.F64
-  | Call { callee = Name (("toI32" | "toI64"), (Global _ | Undeclared), _); arguments = [ Single a ]; _ } ->
-      known ctx ~kind:Value_kind.I64 a;
-      Some Value_kind.I64
+  | Call { callee = Name (("toI32" | "toI64"), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
+      let is_converted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Converted, _) -> true | _ -> false in
+      match trap_taken ctx at ~is_wanted:is_converted Lower_traps.Checked with
+      | Some trap ->
+          widened ctx ~kind:Value_kind.F64 a;
+          Lower_traps.converted_checked (emitter ctx) ctx.shared.census trap;
+          Some Value_kind.I64
+      | None ->
+          ignore (trap_taken ctx at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) Lower_traps.Kept);
+          known ctx ~kind:Value_kind.I64 a;
+          Some Value_kind.I64)
   | Call { callee = Name (_, slot, _); arguments; _ } ->
       let binding = slot_binding slot in
       let f =
@@ -353,24 +396,28 @@ let printed ctx arguments =
           runtime_call ctx (own_routine (print_routine kind ~is_last)))
     evaluated
 
-let combined ctx place operator value_expression =
+let combined ctx place operator value_expression ~position ~is_wanted =
   let kind = place_kind place in
   place_read ctx place;
   known ctx ~kind value_expression;
-  binary_applied ctx kind operator;
+  binary_applied ctx kind operator ~position ~is_wanted;
   place_written ctx place
 
 let statement_expression ctx (e : expression) =
   match e with
-  | Assign { target = To_name (_, slot, _); operator; value = right; _ } -> (
+  | Assign { target = To_name (_, slot, _); operator; value = right; position; _ } -> (
       let place = place_of_binding ctx (slot_binding slot) in
       match operator with
       | Set -> known ctx ~kind:(place_kind place) right; place_written ctx place
-      | Combine op -> combined ctx place op right
+      | Combine op ->
+          let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
+          combined ctx place op right ~position ~is_wanted
       | Logically _ -> invalid_arg "Lower: a logical assignment")
-  | Update { target = To_name (_, slot, _); step; _ } ->
+  | Update { target = To_name (_, slot, _); step; position; _ } ->
       let place = place_of_binding ctx (slot_binding slot) in
+      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
       combined ctx place (match step with Increment -> Add | Decrement -> Subtract) (Number (1.0, Lexer.Integer))
+        ~position ~is_wanted
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       printed ctx arguments
   | _ -> (

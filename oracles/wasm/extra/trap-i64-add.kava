@@ -1,0 +1,4 @@
+// An i64's `+` at 2^53 - 1 passes; one past it traps.
+function f(a: i64, b: i64): i64 { return a + b; }
+console.log(f(9007199254740990, 1));
+console.log(f(9007199254740991, 1));

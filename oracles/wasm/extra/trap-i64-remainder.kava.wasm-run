@@ -1,0 +1,3 @@
+0
+kava: i64 remainder by zero: `%` (trap-i64-remainder.kava, line 2, column 44)
+[exit 1]

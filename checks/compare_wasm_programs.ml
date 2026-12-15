@@ -10,7 +10,11 @@
    reason. Kava refusing a program that has a run oracle, and the lowering
    stopping on kava's bug (a Failure: Node_kinds' coverage gate, a kind
    disagreeing), are differences, listed. The manifest's first line is
-   `total <T> refused <R> kava-refused <K> kava-bugs <B>`. Prints the
+   `total <T> refused <R> kava-refused <K> kava-bugs <B> census-differ <C>`.
+   Each compiled program's trap census (Lower_traps) is a line of
+   oracles/wasm/census.txt, held byte for byte so a dropped trap can't
+   pass, and its count is held to the middle oracle's `.proved` trap count
+   where one exists; the totals print as the TRAPS line. Prints the
    refusals' counts by reason. Usage: compare_wasm_programs <oracles/wasm> <out folder>. *)
 
 (* The `.wasm-run` files under [folder], sorted, in one walk. *)
@@ -57,7 +61,11 @@ let () =
       let runs = Long_lists.append programs extra in
       let reasons = Hashtbl.create 16 in
       let manifest = Buffer.create 4096 in
-      let refused = ref 0 and kava_refused = ref 0 and kava_bugs = ref 0 in
+      let refused = ref 0 and kava_refused = ref 0 and kava_bugs = ref 0 and census_differ = ref 0 in
+      let census_lines = Buffer.create 4096 in
+      let total = ref { Wasm_lowering.Lower_traps.traps = 0; checked = 0; kept = 0 } in
+      let middle_programs = Filename.concat (Filename.dirname oracles) "middle/programs" in
+      let programs_prefix = Filename.concat oracles "programs/" in
       List.iteri
         (fun i run ->
           let source = Filename.chop_suffix run ".wasm-run" in
@@ -66,10 +74,30 @@ let () =
           | exception Failure why ->
               incr kava_bugs;
               Printf.printf "DIFFER %s: %s\n" source why
-          | Compiled bytes ->
+          | Compiled { bytes; census; expect_traps } ->
               let name = Printf.sprintf "m%03d.wasm" i in
               Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes);
-              Buffer.add_string manifest (Printf.sprintf "%s\t%s\n" name run)
+              Buffer.add_string manifest (Printf.sprintf "%s\t%s\n" name run);
+              Buffer.add_string census_lines
+                (Printf.sprintf "%s\t%d traps: %d checked, %d kept\n" source census.traps census.checked census.kept);
+              total := { traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept };
+              (* The census tied to typing's own count, the middle oracle's
+                 `.proved` (its traps include the expects'). *)
+              if String.starts_with ~prefix:programs_prefix source then begin
+                let relative = String.sub source (String.length programs_prefix) (String.length source - String.length programs_prefix) in
+                let proved = Filename.concat middle_programs (relative ^ ".proved") in
+                if Sys.file_exists proved then
+                  match
+                    List.find_map
+                      (fun line -> match String.split_on_char '\t' line with [ "traps"; n ] -> int_of_string_opt n | _ -> None)
+                      (file_lines proved)
+                  with
+                  | Some n when n = census.traps + expect_traps -> ()
+                  | held ->
+                      incr census_differ;
+                      Printf.printf "DIFFER %s: the census has %d traps (and %d in expects); its .proved has %s\n" source
+                        census.traps expect_traps (match held with Some n -> string_of_int n | None -> "no count")
+              end
           | Kava_refused why ->
               incr kava_refused;
               Printf.printf "DIFFER %s: kava refused it: %s\n" source why
@@ -80,7 +108,20 @@ let () =
         runs;
       let sorted = List.sort (fun (_, a) (_, b) -> compare b a) (Hashtbl.fold (fun k v l -> (k, v) :: l) reasons []) in
       List.iter (fun (what, n) -> Printf.printf "refused %d: not compiled yet: %s\n" n what) sorted;
+      (* The census held to oracles/wasm/census.txt, byte for byte; the
+         folder gets this run's, to see or to take as the new census. *)
+      let census_text = Buffer.contents census_lines in
+      Out_channel.with_open_bin (Filename.concat output "census.txt") (fun c -> output_string c census_text);
+      let held_census = Filename.concat oracles "census.txt" in
+      let held_text = if Sys.file_exists held_census then In_channel.with_open_bin held_census In_channel.input_all else "" in
+      if held_text <> census_text then begin
+        incr census_differ;
+        Printf.printf "DIFFER oracles/wasm/census.txt: this run's census (%s) is not the held one\n"
+          (Filename.concat output "census.txt")
+      end;
+      Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, 0 elided\n" !total.traps !total.traps
+        !total.checked !total.kept;
       Out_channel.with_open_bin (Filename.concat output "manifest.txt") (fun c ->
-          Printf.fprintf c "total %d refused %d kava-refused %d kava-bugs %d\n%s" (List.length runs) !refused !kava_refused
-            !kava_bugs (Buffer.contents manifest))
+          Printf.fprintf c "total %d refused %d kava-refused %d kava-bugs %d census-differ %d\n%s" (List.length runs) !refused
+            !kava_refused !kava_bugs !census_differ (Buffer.contents manifest))
   | _ -> prerr_endline "usage: compare_wasm_programs <oracles/wasm> <out folder>"; exit 2

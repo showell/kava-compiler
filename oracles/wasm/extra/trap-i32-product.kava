@@ -1,0 +1,4 @@
+// An i32's `*` just under 2^31 passes; one past it traps.
+function f(a: i32, b: i32): i32 { return a * b; }
+console.log(f(46340, 46340));
+console.log(f(46341, 46341));

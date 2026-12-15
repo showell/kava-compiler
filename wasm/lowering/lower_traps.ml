@@ -1,0 +1,207 @@
+(* Each trap at its operation (the wasm design's W4, 2.2's census): the one
+   home of the checks the lowering writes for kava's traps and of the
+   census that records each trap's outcome.
+
+   The census: every Trap.t of the program's traps (Kava_program.read's
+   program_traps) gets exactly one outcome, by its key (its position's
+   offset and its operation). Checked: its check is written at its
+   operation, after its operands. Kept: a conversion that keeps its value
+   (toNumber, an integer widened or to its own type), which lowers to
+   nothing, since its operand is already a wasm value of its proved kind.
+   The design's Moved and Elided have no writer yet. A trap met twice, or
+   left with no outcome, is the lowering's bug (a Failure).
+
+   The checks. Integers are i64 at run time (the design's 3.3) and every
+   operand lies inside its type's range, at most 2^53 - 1 in size
+   (Kava_integers), so a sum, a difference, a negation and an i32's
+   product can't wrap in i64: each is computed, then tested against its
+   type's range. An i64's product can wrap (2^32 * 2^32 is 0 in i64), so
+   its range is tested on the f64 product: a true product past 2^53 - 1 is
+   at least 2^53, a double, and rounding is monotonic, so the f64 product
+   is past 2^53 - 1 exactly when the true one is. A remainder tests its
+   divisor for 0 first. A toI32 or toI64 of a number tests that it is whole
+   and in range, and prints its value. Each check that fails calls the
+   runtime's trap routine with its message (Trap_texts.messages), which
+   writes it to file 2 and exits 1. *)
+
+type outcome = Checked | Kept
+
+type census = {
+  by_offset : (int, Trap.t) Hashtbl.t;  (* every trap, by its position's offset *)
+  outcomes : (int * Trap.operation, outcome) Hashtbl.t;
+  order : Trap.t list;
+  messages : Trap.t -> Trap_texts.messages;
+}
+
+let key (trap : Trap.t) = (trap.position.offset, trap.operation)
+
+let census_of_traps ~messages (traps : Trap.t list) =
+  let by_offset = Hashtbl.create 64 in
+  List.iter (fun (trap : Trap.t) -> Hashtbl.add by_offset trap.position.offset trap) traps;
+  { by_offset; outcomes = Hashtbl.create 64; order = traps; messages }
+
+(* The trap at [position] whose operation [is_wanted] says, recorded as
+   [outcome]; None where kava proved none there. *)
+let taken census (position : Lexer.source_position) ~is_wanted outcome =
+  match List.find_opt (fun (trap : Trap.t) -> is_wanted trap.operation) (Hashtbl.find_all census.by_offset position.offset) with
+  | None -> None
+  | Some trap ->
+      if Hashtbl.mem census.outcomes (key trap) then
+        failwith (Printf.sprintf "lowering bug: a trap at line %d, column %d met twice" position.line position.column);
+      Hashtbl.replace census.outcomes (key trap) outcome;
+      Some trap
+
+(* The census's counts: traps, checked, kept; a trap with no outcome is
+   the lowering's bug. *)
+type counts = { traps : int; checked : int; kept : int }
+
+let counted census =
+  List.fold_left
+    (fun counts (trap : Trap.t) ->
+      match Hashtbl.find_opt census.outcomes (key trap) with
+      | Some Checked -> { counts with traps = counts.traps + 1; checked = counts.checked + 1 }
+      | Some Kept -> { counts with traps = counts.traps + 1; kept = counts.kept + 1 }
+      | None ->
+          failwith
+            (Printf.sprintf "lowering bug: the trap at line %d, column %d has no outcome" trap.position.line trap.position.column))
+    { traps = 0; checked = 0; kept = 0 } census.order
+
+(* What a check needs of the function it is written into. *)
+type emitter = {
+  code : Code.t;
+  temporary : Value_type.t -> int;  (* a fresh local *)
+  text_address : string -> int;  (* a constant's address *)
+  trap_index : unit -> int;  (* the trap routine's function index, marked called *)
+}
+
+let add e instruction = Code.add e.code instruction
+let numeric e op = add e (Wasm_instr.Numeric op)
+let i32_const e n = add e (Wasm_instr.I32_const (Wasm_i32.of_int32 (Int32.of_int n)))
+let local_get e n = add e (Wasm_instr.Local_get (Local_index.of_int n))
+let local_set e n = add e (Wasm_instr.Local_set (Local_index.of_int n))
+let local_tee e n = add e (Wasm_instr.Local_tee (Local_index.of_int n))
+
+(* The trap routine called: its first text, the value (when [value] names
+   an f64 local) and the text after it; it doesn't return. *)
+let trap_called e ~before ~value ~after =
+  i32_const e (e.text_address before);
+  i32_const e (String.length before);
+  (match value with Some local -> local_get e local | None -> add e (Wasm_instr.F64_const 0.0));
+  i32_const e (match value with Some _ -> 1 | None -> 0);
+  i32_const e (if after = "" then 0 else e.text_address after);
+  i32_const e (String.length after);
+  add e (Wasm_instr.Call (Func_index.of_int (e.trap_index ())));
+  add e Wasm_instr.Unreachable
+
+(* Under the i32 on the stack: when true, the trap. *)
+let trapped_when e message =
+  let label = Code.if_ e.code Block_type.Empty in
+  trap_called e ~before:message ~value:None ~after:"";
+  Code.end_ e.code label
+
+let bounds (integer_type : Kava_integers.integer_type) =
+  let range = Kava_integers.range integer_type in
+  (Int64.of_float range.low, Int64.of_float range.high)
+
+let overflow_text census trap =
+  match census.messages trap with
+  | Trap_texts.Overflow_message text -> text
+  | _ -> failwith "lowering bug: an overflow trap with no overflow message"
+
+(* The i64 on the stack tested against [integer_type]'s range, and left. *)
+let range_checked e census trap integer_type =
+  let low, high = bounds integer_type in
+  let x = e.temporary Value_type.I64 in
+  local_tee e x;
+  add e (Wasm_instr.I64_const low);
+  numeric e Numeric_op.I64_lt_s;
+  local_get e x;
+  add e (Wasm_instr.I64_const high);
+  numeric e Numeric_op.I64_gt_s;
+  numeric e Numeric_op.I32_or;
+  trapped_when e (overflow_text census trap);
+  local_get e x
+
+let trap_integer_type (trap : Trap.t) =
+  match trap.operation with
+  | Integer_trap (_, integer_type) -> integer_type
+  | _ -> failwith "lowering bug: an integer check on a trap of no integer type"
+
+(* `a op b` of two i64s on the stack, checked by [trap]: `+`, `-`, `*`, `%`
+   and their compound assignments. *)
+let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
+  let integer_type = trap_integer_type trap in
+  match operator, integer_type with
+  | (Add | Subtract), _ ->
+      numeric e (if operator = Add then Numeric_op.I64_add else Numeric_op.I64_sub);
+      range_checked e census trap integer_type
+  | Multiply, I32 -> numeric e Numeric_op.I64_mul; range_checked e census trap integer_type
+  | Multiply, I64 ->
+      let b = e.temporary Value_type.I64 and a = e.temporary Value_type.I64 in
+      local_set e b;
+      local_set e a;
+      (* The f64 product's size against 2^53 - 1 (the header says why it is exact). *)
+      local_get e a; numeric e Numeric_op.F64_convert_i64_s;
+      local_get e b; numeric e Numeric_op.F64_convert_i64_s;
+      numeric e Numeric_op.F64_mul;
+      numeric e Numeric_op.F64_abs;
+      add e (Wasm_instr.F64_const 9007199254740991.0);
+      numeric e Numeric_op.F64_gt;
+      trapped_when e (overflow_text census trap);
+      local_get e a; local_get e b; numeric e Numeric_op.I64_mul
+  | Remainder, _ ->
+      let zero = match census.messages trap with
+        | Trap_texts.Remainder_messages { zero } -> zero
+        | _ -> failwith "lowering bug: a remainder trap with no remainder message"
+      in
+      let b = e.temporary Value_type.I64 in
+      local_tee e b;
+      numeric e Numeric_op.I64_eqz;
+      trapped_when e zero;
+      local_get e b;
+      numeric e Numeric_op.I64_rem_s
+  | _ -> failwith "lowering bug: a checked operator with no check"
+
+(* `-x` of the i64 on the stack, checked. *)
+let negated_checked e census trap =
+  let x = e.temporary Value_type.I64 in
+  local_set e x;
+  add e (Wasm_instr.I64_const 0L);
+  local_get e x;
+  numeric e Numeric_op.I64_sub;
+  range_checked e census trap (trap_integer_type trap)
+
+(* toI32 or toI64 of the f64 on the stack: whole and in range, else the
+   trap with its value; left as an i64. *)
+let converted_checked e census trap =
+  let before, after = match census.messages trap with
+    | Trap_texts.Conversion_message { before; after } -> (before, after)
+    | _ -> failwith "lowering bug: a conversion trap with no conversion message"
+  in
+  let low, high = bounds (trap_integer_type trap) in
+  let x = e.temporary Value_type.F64 in
+  local_tee e x;
+  local_get e x;
+  numeric e Numeric_op.F64_trunc;
+  numeric e Numeric_op.F64_ne;
+  local_get e x;
+  add e (Wasm_instr.F64_const (Int64.to_float low));
+  numeric e Numeric_op.F64_lt;
+  numeric e Numeric_op.I32_or;
+  local_get e x;
+  add e (Wasm_instr.F64_const (Int64.to_float high));
+  numeric e Numeric_op.F64_gt;
+  numeric e Numeric_op.I32_or;
+  let label = Code.if_ e.code Block_type.Empty in
+  trap_called e ~before ~value:(Some x) ~after;
+  Code.end_ e.code label;
+  local_get e x;
+  numeric e Numeric_op.I64_trunc_f64_s
+
+(* Which kinds the lowering checks, the one allow-list Lower_refusals reads:
+   any other trap refuses its program. *)
+let is_lowered (operation : Trap.operation) : bool =
+  match operation with
+  | Kept _ -> true
+  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted), _) -> true
+  | Integer_trap ((Divided | Floored | Wrapped | Absolute | Powered), _) | Item_trap _ -> false

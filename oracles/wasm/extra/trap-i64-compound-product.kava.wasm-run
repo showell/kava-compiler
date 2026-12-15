@@ -1,0 +1,3 @@
+9007199254740990
+kava: i64 overflow: `*=` (trap-i64-compound-product.kava, line 6, column 3)
+[exit 1]

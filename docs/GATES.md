@@ -576,6 +576,11 @@ program the lowering doesn't compile yet is counted by its "not compiled
 yet" reason; kava refusing a program with a run oracle, or the lowering
 stopping on kava's bug, is a difference. A missing oracle fails it. Its
 line: `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`.
+The trap census (wasm/lowering/lower_traps.ml: one outcome per trap,
+checked or kept) is held too: `oracles/wasm/census.txt` byte for byte, and
+each program's count against its `.proved` trap count; a difference in
+either counts in `d`. Its line: `TRAPS: n of n recorded; c checked, k
+kept; 0 moved, 0 elided`.
 
 Then **the programs compare** (`scripts/programs_compare.shale`, which
 runs `checks/compare_programs.exe` and then node): the old repository's

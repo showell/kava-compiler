@@ -1,0 +1,6 @@
+// An i32's `+=` to 2^31 - 1 passes; one more traps.
+let x: i32 = 2147483640;
+x += 7;
+console.log(x);
+x += 1;
+console.log(x);

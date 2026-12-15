@@ -21,17 +21,21 @@ let zero_of_kind (kind : Value_kind.t) =
   | I64 -> Initial_i64 0L
   | Boolean_i32 -> Initial_i32 (Wasm_i32.of_int32 0l)
 
-let module_of_read (read : Kava_program.read) : (Wasm_module.t, Lower_refusals.refusal) result =
+(* The module, with its trap census's counts (Lower_traps). *)
+let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_traps.counts, Lower_refusals.refusal) result =
   let facts = Program_facts.of_read read in
   match Lower_refusals.check facts read.compilers_tree read.program_traps with
   | Error refusal -> Error refusal
   | Ok () ->
-      let shared = Lower.shared_of_facts facts in
+      let tokens = read.typed.ruled.owned.reader.tokens in
+      let census = Lower_traps.census_of_traps ~messages:(Trap_texts.messages ~file tokens) read.program_traps in
+      let shared = Lower.shared_of_facts facts ~census in
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.map (Lower.top_function shared) facts.function_order in
       let names =
         "_start" :: Long_lists.map (fun (f : Program_facts.top_function) -> f.definition.name) facts.function_order
       in
+      let counts = Lower_traps.counted census in
       let first = shared.runtime_first in
       let area = aligned_8 (Memory_layout.data_start + Buffer.length shared.constants) in
       let calls = Hashtbl.fold (fun index () calls -> index :: calls) shared.runtime_calls [] in
@@ -70,7 +74,7 @@ let module_of_read (read : Kava_program.read) : (Wasm_module.t, Lower_refusals.r
       in
       let constants = Buffer.contents shared.constants in
       Ok
-        { empty with
+        ({ empty with
           types = List.rev !types;
           function_imports = [ import "fd_write" fd_write; import "proc_exit" exit_type ];
           codes = Long_lists.append lowered_codes runtime_codes;
@@ -85,17 +89,21 @@ let module_of_read (read : Kava_program.read) : (Wasm_module.t, Lower_refusals.r
                else [ { data_offset = Wasm_i32.of_int32 (Int32.of_int Memory_layout.data_start); bytes = constants } ])
               [ { data_offset = Wasm_i32.of_int32 (Int32.of_int area);
                   bytes = Runtime.area_bytes ~heap:false ~table_kept:block.flags.number_text_kept } ];
-        }
+        }, counts)
 
-(* What compiling a program's text gives: the module's bytes, kava's
-   refusal (its text), or the lowering's "not compiled yet". *)
-type outcome = Compiled of string | Kava_refused of string | Lowering_refused of Lower_refusals.refusal
+(* What compiling a program's text gives: the module's bytes with its
+   census and the count of the traps inside its expects (which the census
+   doesn't hold: expects aren't compiled), kava's refusal (its text), or
+   the lowering's "not compiled yet". *)
+type compiled_module = { bytes : string; census : Lower_traps.counts; expect_traps : int }
+
+type outcome = Compiled of compiled_module | Kava_refused of string | Lowering_refused of Lower_refusals.refusal
 
 let compiled ~file text =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) ->
       Kava_refused (Printf.sprintf "%s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
   | Ok read -> (
-      match module_of_read read with
-      | Ok m -> Compiled (Encode.module_bytes m)
+      match module_of_read ~file read with
+      | Ok (m, census) -> Compiled { bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps }
       | Error refusal -> Lowering_refused refusal)

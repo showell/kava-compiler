@@ -30,13 +30,15 @@ let () =
   refused "function f(s: string): void { }\nconsole.log(1);"
     "a value that is not a number, an integer or a boolean (strings, arrays and objects come at W5 and on)";
   compiled "const s: number = 1;\nconsole.log(s);";
-  refused "let a: i32 = 1;\na = a + 1;\nconsole.log(a > 0);" "a trap (traps come at W4)";
+  refused "const a: i64 = 7;\nconsole.log(divTrunc(a, 2));" "a call of anything but a top-level function, Math's methods, toNumber, toI32 or toI64";
+  compiled "let a: i32 = 1;\na = a + 1;\nconsole.log(a > 0);";
   compiled "let a: i32 = 1;\nconsole.log(a > 0, a === 1);";
   refused "console.log(Math.round(1.5));" "`Math.round`";
   refused "const a: i64 = -3;\nconsole.log(Math.abs(a), Math.min(a, 1.5));" "Math's methods of an integer (convert it with toNumber first)";
   compiled "const a: i64 = -3;\nconsole.log(Math.abs(toNumber(a)), Math.min(toNumber(a), 1.5));";
   compiled "const a: i32 = -3;\nconst b: i64 = toI64(a);\nconst c: i32 = toI32(a);\nconsole.log(b, c);";
-  refused "const x: number = 2.5;\nconst b: i64 = toI64(x);\nconsole.log(b);" "a trap (traps come at W4)";
+  compiled "const x: number = 2.5;\nconst b: i64 = toI64(x);\nconsole.log(b);";
+  refused "const a: i32 = 7;\nconsole.log(wrapI32(toNumber(a)));" "a call of anything but a top-level function, Math's methods, toNumber, toI32 or toI64";
   compiled "console.log(Math.floor(1.5));";
   compiled "console.log(Math.min(1, 2));";
   refused "console.log(\"a\" + \"b\");" "a string beyond a printed literal (strings come at W5)";

@@ -5,7 +5,7 @@
 // `[exit <n>]`, must equal its `.wasm-run` oracle byte for byte. A wasm
 // trap that is no proc_exit is a difference. Prints each difference, then
 // `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`
-// (d counts kava's refusals and kava's bugs too), and exits 1 on any difference.
+// (d counts kava's refusals, kava's bugs and the census's differences too), and exits 1 on any difference.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -13,8 +13,8 @@ class Exit { constructor(code) { this.code = code; } }
 
 const folder = process.argv[2];
 const [header, ...rows] = readFileSync(join(folder, "manifest.txt"), "utf8").split("\n");
-const [, total, , refused, , kavaRefused, , kavaBugs] = header.split(" ");
-let matched = 0, differ = Number(kavaRefused) + Number(kavaBugs);
+const [, total, , refused, , kavaRefused, , kavaBugs, , censusDiffer] = header.split(" ");
+let matched = 0, differ = Number(kavaRefused) + Number(kavaBugs) + Number(censusDiffer);
 
 for (const row of rows) {
   if (row === "") continue;

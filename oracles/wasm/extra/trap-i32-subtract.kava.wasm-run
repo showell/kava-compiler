@@ -1,0 +1,3 @@
+-2147483648
+kava: i32 overflow: `-` (trap-i32-subtract.kava, line 2, column 44)
+[exit 1]

@@ -10,7 +10,7 @@ let () =
       let text = In_channel.with_open_bin source In_channel.input_all in
       match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) text with
       | exception Failure why -> prerr_endline why; exit 3
-      | Compiled bytes -> Out_channel.with_open_bin output (fun channel -> output_string channel bytes)
+      | Compiled compiled -> Out_channel.with_open_bin output (fun channel -> output_string channel compiled.bytes)
       | Kava_refused why -> prerr_endline ("refused: " ^ why); exit 1
       | Lowering_refused refusal -> prerr_endline (Wasm_lowering.Lower_refusals.text refusal); exit 1)
   | _ -> prerr_endline "usage: kava_to_wasm <file.kava> <out.wasm>"; exit 2

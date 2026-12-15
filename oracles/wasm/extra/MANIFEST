@@ -4,3 +4,17 @@ print-i64-edges.kava
 print-order.kava
 short-circuit.kava
 to-number.kava
+trap-i32-add.kava
+trap-i32-compound-remainder.kava
+trap-i32-compound.kava
+trap-i32-negate.kava
+trap-i32-product.kava
+trap-i32-step.kava
+trap-i32-subtract.kava
+trap-i64-add.kava
+trap-i64-compound-product.kava
+trap-i64-decrement.kava
+trap-i64-product.kava
+trap-i64-remainder.kava
+trap-to-i32.kava
+trap-to-i64.kava

@@ -249,6 +249,18 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   an untracked folder of roc-js-interpreter and takes it away; held by
   `scripts/wasm_runtime_compare.shale`, and the oracle's digest and count
   by `scripts/wasm_runtime_oracle_gate.shale`.
+- `wasm/extra/`: this repository's own wasm programs, each `.kava` beside
+  its `.wasm-run`, listed in its MANIFEST; held by
+  `scripts/wasm_programs_compare.shale`. A run's printed lines are node's,
+  running the program's strip; a trap plant's message, which node can't
+  print, is Trap_texts' words (held by the trap texts check), after the
+  lines node printed before it.
+- `wasm/census.txt`: the trap census, one line per compiled program (its
+  traps, how many checked and how many kept), written by the lowering.
+  It is not an output checked against node: it is held byte for byte, so
+  a trap the lowering drops can't pass as a faster module, and each
+  program's count is held to its `middle/programs` `.proved` trap count.
+  A deliberate change takes the compare's new census by hand.
 
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and
