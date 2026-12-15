@@ -41,3 +41,12 @@
  (modules wasm_validate)
  (libraries wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The wasm runtime's compare (scripts/wasm_runtime_compare.shale): holds
+; wasm/runtime.ml to oracles/wasm/runtime/runtime.txt and writes the
+; block's modules and unit cases for checks/wasm_runtime.mjs.
+(executable
+ (name compare_wasm_runtime)
+ (modules compare_wasm_runtime)
+ (libraries wasm_backend)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

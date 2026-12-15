@@ -5,7 +5,10 @@
 ; Block_type, Memory_access (a load or store, its alignment at most its
 ; natural one), Numeric_op, Wasm_instr (the binary's instructions), Code (the lowering's
 ; builder, its branches by label), Wasm_module (a module's description) and
-; Encode (the binary). Held by test/test_wasm_encode.ml (roc-js-interpreter
+; Encode (the binary); then the runtime block (step W2): Memory_layout,
+; Runtime_routine, Runtime_instr, Runtime (the block's offsets and which
+; routines a module gets), Printing_runtime and Remainder, held by
+; scripts/wasm_runtime_compare.shale. The encoder is held by test/test_wasm_encode.ml (roc-js-interpreter
 ; wasm/roc/Wasm.roc's and Names.roc's expects) and by
 ; scripts/wasm_validate.shale (node's WebAssembly.validate and runs).
 ; Wrapped, so its short names (Code, Encode, Leb) stay inside it. It

@@ -231,6 +231,13 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   gate doesn't hold the counts to it, since a deliberate edit moves them.
 - The gate holds one recorded golden (fib-recursive's) to node running its
   original's strip from `middle/`.
+- `wasm/runtime/runtime.txt`, held byte for byte (the design's tier R):
+  the `wasm-runtime 1` oracle of the runtime block every module links in,
+  printed by `roc/WasmRuntime.roc` (its header says the format) and
+  seeded by `scripts/refresh_wasm_runtime_oracle.shale`, which stages the
+  printer with copies of wasm/roc's runtime modules at the seed commit in
+  an untracked folder of roc-js-interpreter and takes it away; held by
+  `scripts/wasm_runtime_compare.shale`.
 
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and

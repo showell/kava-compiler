@@ -1,0 +1,84 @@
+(* The runtime's memory layout, one home for its addresses and sizes
+   (roc-js-interpreter wasm/roc/Printing.roc's header and constants,
+   Strings.roc's free lists, scratch and cut text). The program's string
+   constants sit from data_start; the runtime's area follows them:
+
+     0   the iovec fd_write reads: an address and a count, two i32s
+     8   the count fd_write answers it wrote, an i32
+     12  " " and "\n", console.log's separators
+     16  32 bytes a printed number's text is written into
+     48  24 bytes NumberText's layout writes digits into, to 72
+     72  the exponent NumberText's shortest leaves, an i32
+     80  "NaN-Infinity-0", the special numbers' texts
+     96  "falsetrue", a boolean's texts
+     112 Schubfach's table, 617 entries of 16 bytes, when numbers are
+         printed or a trap is reached
+
+   then, in a module with a heap, the allocator's free lists, the scratch
+   string, `slice`'s stop text, zeros to 8; the heap starts past it. *)
+
+let data_start = 8
+
+let written_offset = 8
+let space_offset = 12
+let buffer_offset = 16
+let exponent_offset = 72
+let texts_offset = 80
+let booleans_offset = 96
+let table_offset = 112
+
+(* The special numbers' texts, as NumberText lays them out at texts_offset. *)
+let number_texts = "NaN-Infinity-0"
+
+(* Schubfach's table's size in bytes: 617 entries of two 8-byte words. *)
+let table_entries = 617
+let table_bytes_count = table_entries * 16
+
+(* Strings.roc's free lists' table and its scratch string. *)
+let free_lists_bytes = 144
+let scratch_bytes = 48
+
+(* The stop of a `slice` inside a surrogate pair (Strings.roc's cut_text). *)
+let cut_text =
+  "wasm: a string's `slice` inside a surrogate pair isn't compiled yet: "
+  ^ "`slice` compiles cuts on code-point boundaries"
+
+(* The area's bytes before the table (Printing.roc's small_area_bytes). *)
+let small_area_bytes =
+  let b = Buffer.create table_offset in
+  Buffer.add_string b (String.make space_offset '\000');
+  Buffer.add_string b " \n";
+  Buffer.add_string b (String.make (texts_offset - space_offset - 2) '\000');
+  Buffer.add_string b number_texts;
+  Buffer.add_string b "\000\000";
+  Buffer.add_string b "falsetrue";
+  Buffer.add_string b (String.make (table_offset - booleans_offset - 9) '\000');
+  Buffer.contents b
+
+(* The area's length before the heap's tail: the small area, and the table
+   when [numbers]. *)
+let numbered_area_length ~numbers =
+  String.length small_area_bytes + if numbers then table_bytes_count else 0
+
+(* The heap's tail after the numbered area: the free lists, the scratch,
+   the cut text, then zeros to 8. *)
+let heap_tail_bytes =
+  let cut = String.length cut_text in
+  String.make (free_lists_bytes + scratch_bytes) '\000'
+  ^ cut_text
+  ^ String.make ((8 - (cut mod 8)) mod 8) '\000'
+
+(* The area's whole length (Printing.runtime's area_bytes' length). *)
+let area_length ~heap ~numbers =
+  numbered_area_length ~numbers + if heap then String.length heap_tail_bytes else 0
+
+(* The area's bytes, given the table's bytes when [numbers] (NumberTable,
+   W2c); None when the table is asked for and not given. *)
+let area_bytes ~heap ~numbers ~table =
+  match numbers, table with
+  | true, None -> None
+  | _ ->
+      let numbered =
+        if numbers then small_area_bytes ^ Option.get table else small_area_bytes
+      in
+      Some (if heap then numbered ^ heap_tail_bytes else numbered)
