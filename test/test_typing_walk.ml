@@ -199,6 +199,20 @@ let () =
   same_text "near miss: a body may read a top-level const declared below the function"
     (outcome "function f(): i32 {\n  return b + 1;\n}\nconst b: i32 = 2;\nconsole.log(f());\n") "ok"
 
+(* ---- `>>>`: on an i32 it gives an i64; on a number or an i64 it is
+   refused as the other bitwise operators are, naming toI32. ---- *)
+let () =
+  same_text "`>>>` of a number is refused, naming toI32" (outcome "const a: number = 1.5;\nconsole.log(a >>> 0);\n")
+    "kava: type: `a >>> 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 2, column 13)";
+  same_text "near miss: the number converted" (outcome "const a: number = 1.5;\nconsole.log(toI32(a) >>> 0);\n") "ok";
+  same_text "`>>>` of an i64 is refused, naming toI32" (outcome "const n: i64 = 5;\nconsole.log(n >>> 0);\n")
+    "kava: type: `n >>> 0` takes i32s, and its operands are i64: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 2, column 13)";
+  same_text "`>>>` of an i32 gives an i64" (outcome "const a: i32 = 3;\nconst u: i64 = a >>> 0;\nconsole.log(u);\n") "ok";
+  same_text "near miss: so it fits no i32 place"
+    (outcome "const a: i32 = 3;\nconst u: i32 = a >>> 0;\nconsole.log(u);\n")
+    "kava: type: `a >>> 0` is i64, and `u` is i32: an i64 may be past an i32's range: write `toI32(a >>> 0)`, which traps when it is (line 2, column 16)";
+  same_text "near miss: untyped, `>>>` stays JavaScript's" (outcome "const a = 1.5;\nconsole.log(a >>> 0);\n") "ok"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
