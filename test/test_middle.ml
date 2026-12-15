@@ -1622,8 +1622,11 @@ let () =
 let () =
   let word line = Option.value ~default:"(none)" (Strip_refusals.why_word line) in
   let said (verdict : Strip_refusals.verdict) =
-    match verdict with Matched w -> "matched " ^ w | Differs -> "differs" | Later_cost -> "later, cost" | Later_other -> "later, other"
+    match verdict with Matched w -> "matched " ^ w | Differs -> "differs" | Later_cost -> "later, cost" | Later_contracts -> "later, contracts"
   in
+  let refuses line : Strip_refusals.middle = Refuses { line; at_arity = false } in
+  let at_arity line : Strip_refusals.middle = Refuses { line; at_arity = true } in
+  let verdict oracle middle = said (Strip_refusals.verdict ~oracle ~middle) in
   let typed = "kava: type: `x` is declared i32 but given a string (line 2, column 7)\n" in
   same_text "a strip refusal's why opens with its word" (word typed) "type";
   same_text "near miss: a capitalized word is none" (word "kava: Type: x (line 1, column 1)\n") "(none)";
@@ -1631,22 +1634,34 @@ let () =
   same_text "near miss: an empty word is none" (word "kava: : x (line 1, column 1)\n") "(none)";
   same_text "near miss: a line without `kava: ` is none" (word "type: x (line 1, column 1)\n") "(none)";
   same_text "a hyphened word is one word" (word "kava: early-calls: x (line 1, column 1)\n") "early-calls";
-  same_text "a type: refusal the middle makes too matches" (said (Strip_refusals.verdict ~oracle:typed ~middle:(Some typed))) "matched type";
+  (* type: and arity:, named in the summary. *)
+  same_text "a type: refusal the middle makes too matches" (verdict typed (refuses typed)) "matched type";
   same_text "near miss: the middle's line a column off differs"
-    (said (Strip_refusals.verdict ~oracle:typed ~middle:(Some "kava: type: `x` is declared i32 but given a string (line 2, column 8)\n")))
-    "differs";
-  same_text "near miss: the middle reading the program differs" (said (Strip_refusals.verdict ~oracle:typed ~middle:None)) "differs";
+    (verdict typed (refuses "kava: type: `x` is declared i32 but given a string (line 2, column 8)\n")) "differs";
+  same_text "near miss: the middle reading a type: refusal's program differs" (verdict typed Reads) "differs";
   let arity = "kava: arity: `f` takes 2 arguments, given 1 (line 3, column 1)\n" in
-  same_text "an arity: refusal the middle makes too matches" (said (Strip_refusals.verdict ~oracle:arity ~middle:(Some arity))) "matched arity";
-  same_text "near miss: an arity: refusal where the middle refuses at typing differs" (said (Strip_refusals.verdict ~oracle:arity ~middle:(Some typed))) "differs";
-  (* Kava stops at cost before a fault the middle finds at typing. *)
+  same_text "an arity: refusal the middle makes too, at arity, matches" (verdict arity (at_arity arity)) "matched arity";
+  same_text "near miss: an arity: refusal where the middle refuses at typing differs" (verdict arity (refuses typed)) "differs";
+  (* cost:, U6's: kava stops at cost before a fault the middle finds at typing. *)
   let cost = "kava: cost: the loop's bound is not measured (line 4, column 1)\n" in
-  same_text "a cost: refusal is a later layer's, the middle refusing at typing" (said (Strip_refusals.verdict ~oracle:cost ~middle:(Some typed))) "later, cost";
-  same_text "a cost: refusal is a later layer's, the middle reading the program" (said (Strip_refusals.verdict ~oracle:cost ~middle:None)) "later, cost";
-  let unworded = "kava: the contract on `f` does not hold (line 5, column 1)\n" in
-  same_text "a refusal naming no step is a later layer's, even with the middle's line the same"
-    (said (Strip_refusals.verdict ~oracle:unworded ~middle:(Some unworded))) "later, other";
-  same_text "near miss: a `types:` refusal is no `type:` one" (said (Strip_refusals.verdict ~oracle:"kava: types: x (line 1, column 1)\n" ~middle:None)) "later, other"
+  same_text "a cost: refusal is a later layer's, the middle refusing at typing" (verdict cost (refuses typed)) "later, cost";
+  same_text "a cost: refusal is a later layer's, even with the middle's line the same" (verdict cost (refuses cost)) "later, cost";
+  (* A worded refusal of an earlier step (defaults, math, searches,
+     builtins): always compared, the middle passing it or not. *)
+  let defaults = "kava: defaults: `f`'s parameter `a` has a default value (line 1, column 12)\n" in
+  same_text "a defaults: refusal the middle makes too matches, as an earlier step's" (verdict defaults (refuses defaults)) "matched earlier";
+  same_text "near miss: the middle reading a defaults: refusal's program differs" (verdict defaults Reads) "differs";
+  same_text "near miss: a defaults: refusal where the middle refuses at arity differs" (verdict defaults (at_arity arity)) "differs";
+  same_text "near miss: a `types:` refusal is no `type:` one, but compared all the same" (verdict "kava: types: x (line 1, column 1)\n" Reads) "differs";
+  (* An unworded refusal: an earlier step's (found, the tree, claims ...)
+     when the middle refuses before arity, else the contracts'. *)
+  let found = "kava: `xs` is handed to `f` and then read (line 6, column 3)\n" in
+  same_text "an unworded refusal the middle makes too matches, as an earlier step's" (verdict found (refuses found)) "matched earlier";
+  same_text "near miss: an unworded refusal where the middle refuses elsewhere differs" (verdict found (refuses typed)) "differs";
+  let contract = "kava: the contract on `f` does not hold (line 5, column 1)\n" in
+  same_text "an unworded refusal of a program the middle reads is the contracts'" (verdict contract Reads) "later, contracts";
+  same_text "an unworded refusal of a program the middle refuses at arity is the contracts'" (verdict contract (at_arity arity)) "later, contracts";
+  same_text "near miss: the same arity line, not at arity, is compared and differs" (verdict contract (refuses arity)) "differs"
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;

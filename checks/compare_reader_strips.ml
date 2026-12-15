@@ -18,13 +18,15 @@
    - match: the reader's strip text, or its refusal, is the oracle's bytes
      (or is, once the conversions the type rules prove are erased);
    - match, end to end: the reader reads the program, the oracle is a
-     `type:` or `arity:` refusal, and the middle's refusal, read by every
-     step it has (Middle.Kava_program.typed, as compare_proved reads it),
-     is the oracle's line (strip_refusals.ml: why that is sound with cost
-     and contracts left out). Any other line, or none, differs;
-   - later layer: the reader reads the program and the oracle is any other
-     refusal: a `cost:` one (U6), or one whose why names no step (the
-     ownership rules, the rules, the contracts: U3 to U7), never compared.
+     refusal of a step the middle has (`type:`, `arity:`, or the earlier
+     steps': claims to enforced-only), and the middle's refusal, read by
+     every step it has (Middle.Kava_program.typed, as compare_proved reads
+     it), is the oracle's line (strip_refusals.ml: the rule, and why it is
+     sound with cost and the contracts left out). Any other line, or none,
+     differs;
+   - later layer: the reader reads the program and the oracle is a `cost:`
+     refusal (U6), or an unworded one the middle passes (it reads the
+     program or refuses at arity): the contracts' (U7). Never compared.
      Its limit is inherent: a reader that wrongly accepts what kava's
      reader refuses lands here too, since the driver can't tell from such
      a refusal which layer made it; only the later layers' own compares
@@ -91,15 +93,15 @@ let reader_strip ~file text =
   | Invalid_argument why -> Broke ("invalid_arg: " ^ why)
   | Middle.Kava_reader.Crashed why -> Broke ("crash: " ^ why)
 
-(* The middle's refusal line of [text], read by every step it has up to
-   the type rules and the arity rule (Middle.Kava_program.typed, as
-   compare_proved reads it), as a strip refusal prints it; None when it
-   reads the program. *)
-let middle_refusal ~file text =
+(* What the middle makes of [text], read by every step it has up to the
+   type rules and the arity rule (Middle.Kava_program.typed, as
+   compare_proved reads it): its refusal line as a strip refusal prints
+   it, and whether it refuses at arity; or how its run broke. *)
+let middle_outcome ~file text : (Strip_refusals.middle, string) result =
   try
     match Middle.Kava_program.typed ~file text with
-    | Error refusal -> Ok (Some (refusal_line refusal))
-    | Ok _ -> Ok None
+    | Error refusal -> Ok (Refuses { line = refusal_line refusal; at_arity = refusal.rule = Middle.Refusal.Arity })
+    | Ok _ -> Ok Reads
   with e -> Error (Printexc.to_string e)
 
 (* What only a later layer writes in strip mode (the header's list): a
@@ -165,8 +167,8 @@ let () =
     let all = programs folder in
     let matched_text = ref 0 and matched_refusal = ref 0 and conversions = ref 0 in
     let compared = Hashtbl.create 2 in
-    List.iter (fun word -> Hashtbl.replace compared word 0) Strip_refusals.compared_words;
-    let matched = ref 0 and later_cost = ref 0 and later_other = ref 0 and later_edits = ref 0 and differing = ref [] in
+    List.iter (fun word -> Hashtbl.replace compared word 0) (Strip_refusals.named_words @ [ "earlier" ]);
+    let matched = ref 0 and later_cost = ref 0 and later_contracts = ref 0 and later_edits = ref 0 and differing = ref [] in
     let differs path line expected actual = differing := (path, Printf.sprintf "line %d:\n    oracle: %s\n    port:   %s" line expected actual) :: !differing in
     List.iter
       (fun path ->
@@ -183,7 +185,7 @@ let () =
           incr matched;
           incr matched_text
         | Strip _ when oracle_is_refusal -> (
-          match middle_refusal ~file:(Filename.basename path) (read path) with
+          match middle_outcome ~file:(Filename.basename path) (read path) with
           | Error why -> differing := (path, "the middle broke: " ^ why) :: !differing
           | Ok middle -> (
             match Strip_refusals.verdict ~oracle ~middle with
@@ -191,9 +193,9 @@ let () =
               incr matched;
               Hashtbl.replace compared word (1 + Hashtbl.find compared word)
             | Later_cost -> incr later_cost
-            | Later_other -> incr later_other
+            | Later_contracts -> incr later_contracts
             | Differs -> (
-              let got = Option.value ~default:"(the middle reads the program)\n" middle in
+              let got = match middle with Refuses { line; _ } -> line | Reads -> "(the middle reads the program)\n" in
               match Oracle_compare.first_difference oracle got with
               | Some (line, expected, actual) -> differs path line expected actual
               | None -> differs path 1 oracle got)))
@@ -209,10 +211,10 @@ let () =
       all;
     let differing = List.rev !differing in
     Printf.printf
-      "reader strips: %d of %d match (%d strip texts, %d the reader's refusals, %s); %d match once the conversions the type rules prove are erased; %d refused by a later layer, not compared (%d cost:, %d other); %d differ only on lines calling another later layer's strip edits; %d differ\n"
+      "reader strips: %d of %d match (%d strip texts, %d the reader's refusals, %s, %d of the other steps the middle has); %d match once the conversions the type rules prove are erased; %d refused by a later layer, not compared (%d cost:, %d contracts); %d differ only on lines calling another later layer's strip edits; %d differ\n"
       !matched (List.length all) !matched_text !matched_refusal
-      (String.concat ", " (List.map (fun word -> Printf.sprintf "%d %s:" (Hashtbl.find compared word) word) Strip_refusals.compared_words))
-      !conversions (!later_cost + !later_other) !later_cost !later_other !later_edits (List.length differing);
+      (String.concat ", " (List.map (fun word -> Printf.sprintf "%d %s:" (Hashtbl.find compared word) word) Strip_refusals.named_words))
+      (Hashtbl.find compared "earlier") !conversions (!later_cost + !later_contracts) !later_cost !later_contracts !later_edits (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->
