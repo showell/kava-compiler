@@ -78,6 +78,31 @@ let () =
   refused "function f(): void { function g(): void { } g(); }\nf();" "a function declared inside a function";
   compiled "function g(): void { }\nfunction f(): void { g(); }\nf();";
   refused "let x: number = 1;\nconsole.log(x = 2);" "an assignment used as a value";
+  (* Untyped code's operands, of any kind, each refused by name where Lower
+     takes another (never kava's bug), beside its near miss. *)
+  compiled "console.log(indexOfFrom(\"a\", \"b\", 0));\nconsole.log(\"hello\".indexOf(\".\") + 1, \"ab\".length | 0, -\"ab\".length);";
+  refused "console.log(~true);" "`~` of a value that is not an integer";
+  compiled "console.log(~1);";
+  refused "console.log(\"7\" | 0);" "a bitwise operator of a value that is not an integer";
+  refused "console.log(Math.floor(1.5) | 0);" "a bitwise operator of a value that is not an integer";
+  compiled "console.log(7 | 0);";
+  refused "console.log(-true);" "`-` of a value that is not a number or an integer";
+  refused "console.log(+\"3\");" "`+` of a value that is not a number or an integer";
+  refused "console.log(\"3\" - 1);" "arithmetic of a value that is not a number or an integer";
+  refused "console.log(true * true);" "arithmetic of a value that is not a number or an integer";
+  compiled "console.log(\"3\" + 1);";
+  refused "console.log(true && 1);" "`&&` or `||` of values that are not booleans";
+  refused "console.log(true ? \"a\" : 1);" "a conditional whose arms are values of different kinds";
+  compiled "console.log(true ? 2 : 1.5);";
+  refused "console.log(\"abcd\".slice(\"1\", 4));" "the string method `slice` of a value that is not a number or an integer";
+  refused "console.log(\"abc\".charCodeAt(\"1\"));" "the string method `charCodeAt` of a value that is not a number or an integer";
+  refused "console.log(\"abc\".indexOf(1));" "`indexOf` of a value that is not a string";
+  refused "console.log(indexOfFrom(\"abc\", \"b\", \"1\"));" "`indexOfFrom` from a place that is not a number or an integer";
+  refused "console.log(Math.abs(\"3\"));" "`Math.abs` of a value that is not a number or an integer";
+  refused "function sq(n: i32): i32 { return n * n; }\nconsole.log(sq(3, 4));" "a call with more arguments than its function's parameters";
+  compiled "function sq(n: i32): i32 { return n * n; }\nconsole.log(sq(3));";
+  refused "function f() { return 1; }\nconsole.log(f());" "a value returned from a function with no result type";
+  compiled "function f() { return; }\nf();";
   compiled "let x: number = 1;\nx = 2;\nconsole.log(x);";
   compiled "outer: for (let i: number = 0; i < 2; i++) { console.log(i); }";
   refused "const x: i32 = 1;\nblock: { if (x > 0) break block; console.log(x); }" "a label on a statement that is not a loop";
