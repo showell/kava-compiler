@@ -1,7 +1,54 @@
 -- scripts/ocaml_comments.shale: a library (use("./ocaml_comments.shale")),
 -- not a script to run: OCaml text read as OCaml's lexer reads its comments,
--- strings, quoted strings ({|...|}, {id|...|id}) and character literals. scripts/fault_texts.shale and
--- scripts/name_lint.shale share it, so both gates skip the same comments.
+-- strings, quoted strings ({|...|}, {id|...|id}) and character literals. scripts/fault_texts.shale,
+-- scripts/name_lint.shale and scripts/stack_safe_lint.shale share it, so
+-- each gate skips the same comments.
+
+-- The searches here are re_find from a place, never find: find(s, t, from)
+-- is charged for the whole rest of [s] wherever it stops, re_find only up
+-- to its match, so a scan that jumps from place to place stays linear.
+
+-- What a scan stops at outside comments: a string, a character literal, a
+-- quoted string or a comment's start.
+const STOPS_IN_CODE = "[\"'{]|\\(\\*"
+-- What a scan stops at inside a comment: those, a comment's end, and a
+-- newline (each kept, so each line keeps its number).
+const STOPS_IN_COMMENT = "[\"'{\n]|\\(\\*|\\*\\)"
+
+-- The position of [pattern]'s first match in [text] at or after [from]
+-- (1 to #text + 1), or nil.
+function next_match_at(text, pattern, from)
+  local m = re_find(text, pattern, {from = from})
+  if m == nil then return nil end
+  return m.at
+end
+
+-- How many newlines [text] holds from [from] to [last], both included.
+function newline_count(text, from, last)
+  local count = 0
+  if from > #text then return 0 end
+  local at = next_match_at(text, "\n", from)
+  while at ~= nil and at <= last do
+    count = count + 1
+    at = next_match_at(text, "\n", at + 1)
+  end
+  return count
+end
+
+-- The index of the `"` that closes the string starting at [i] of [text]
+-- (a backslash escapes the byte after it), or one past the text's end
+-- (#text + 2 when it ends in a backslash) when none does.
+function string_close(text, i)
+  local n = #text
+  local from = i + 1
+  while from <= n + 1 do
+    local at = next_match_at(text, "[\"\\\\]", from)
+    if at == nil then return n + 1 end
+    if sub(text, at, at) == "\"" then return at end
+    from = at + 2
+  end
+  return from
+end
 
 -- The index of the closing quote of the character literal that starts at
 -- [i] of [text] ('a', '"', '\n', '\\', '\123'), or nil when the `'` there
@@ -25,7 +72,7 @@ function quoted_string_close(text, i)
   if sub(text, i, i) ~= "{" then return nil end
   local m = re_find(sub(text, i, i + 40), "^\\{([a-z_]*)\\|")
   if m == nil then return nil end
-  local close = find(text, "|" .. m.groups[1] .. "}", i + #m.text)
+  local close = next_match_at(text, "\\|" .. m.groups[1] .. "\\}", i + #m.text)
   if close == nil then return #text end
   return close + #m.groups[1] + 1
 end
@@ -41,52 +88,38 @@ function without_comments(text)
   local depth = 0
   local i = 1
   local start = 1
-  -- Outside comments, jump to the next `"`, `'`, `{` or `(*` (code between
-  -- is kept as it is); each next place is found once and kept until passed.
-  local next_quote = 0
-  local next_tick = 0
-  local next_open = 0
-  local next_brace = 0
   while i <= n do
-    if depth == 0 then
-      if next_quote ~= nil and next_quote < i then next_quote = find(text, "\"", i) end
-      if next_tick ~= nil and next_tick < i then next_tick = find(text, "'", i) end
-      if next_open ~= nil and next_open < i then next_open = find(text, "(*", i) end
-      if next_brace ~= nil and next_brace < i then next_brace = find(text, "{", i) end
-      local jump = n + 1
-      if next_quote ~= nil and next_quote < jump then jump = next_quote end
-      if next_tick ~= nil and next_tick < jump then jump = next_tick end
-      if next_open ~= nil and next_open < jump then jump = next_open end
-      if next_brace ~= nil and next_brace < jump then jump = next_brace end
-      i = jump
-    end
+    -- Jump to the next place a branch below can act on; code between is
+    -- kept as it is, a comment's text between holds no newline.
+    local stops = STOPS_IN_CODE
+    if depth > 0 then stops = STOPS_IN_COMMENT end
+    local jump = next_match_at(text, stops, i)
+    if jump == nil then jump = n + 1 end
+    i = jump
     local c = sub(text, i, i)
     local two = sub(text, i, i + 1)
+    local tick_close = nil
+    if c == "'" then tick_close = char_literal_close(text, i) end
+    local brace_close = nil
+    if c == "{" then brace_close = quoted_string_close(text, i) end
     if i > n then
       i = n + 1
     elseif c == "\"" then
-      local j = i + 1
-      while j <= n and sub(text, j, j) ~= "\"" do
-        if sub(text, j, j) == "\\" then j = j + 1 end
-        if depth > 0 and sub(text, j, j) == "\n" then push(kept, "\n") end
-        j = j + 1
-      end
-      i = j + 1
-      if depth > 0 then start = i end
-    elseif char_literal_close(text, i) ~= nil then
-      i = char_literal_close(text, i) + 1
-      if depth > 0 then start = i end
-    elseif quoted_string_close(text, i) ~= nil then
-      local close = quoted_string_close(text, i)
+      local close = string_close(text, i)
       if depth > 0 then
-        local nl = find(text, "\n", i)
-        while nl ~= nil and nl <= close do
-          push(kept, "\n")
-          nl = find(text, "\n", nl + 1)
-        end
-        start = close + 1
+        for k = 1, newline_count(text, i + 1, close) do push(kept, "\n") end
       end
       i = close + 1
+      if depth > 0 then start = i end
+    elseif tick_close ~= nil then
+      i = tick_close + 1
+      if depth > 0 then start = i end
+    elseif brace_close ~= nil then
+      if depth > 0 then
+        for k = 1, newline_count(text, i, brace_close) do push(kept, "\n") end
+        start = brace_close + 1
+      end
+      i = brace_close + 1
     elseif two == "(*" then
       if depth == 0 then push(kept, sub(text, start, i - 1)) end
       depth = depth + 1

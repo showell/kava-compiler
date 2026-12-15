@@ -119,6 +119,10 @@ function main()
       names = names + r.names
       for f in r.found do push(all, f) end
       for k in r.used do used[k] = true end
+      -- Each file's scan makes many short-lived values (each re_find's
+      -- match); collect them before the next file, so the arena holds one
+      -- file's at a time.
+      yield()
     end
   end
   if files == 0 or names == 0 then fail(WHO .. ": read " .. files .. " files and " .. names .. " bindings under " .. join(FOLDERS, "/ and ") .. "/: run it from the repository's root") end

@@ -196,6 +196,10 @@ function main()
           else push(found, path .. ":" .. h.line .. " (in " .. by_line[h.line] .. "): " .. trim(source_lines[h.line])) end
         end
       end
+      -- Each file's scan makes many short-lived values (each re_find's
+      -- match); collect them before the next file, so the arena holds one
+      -- file's at a time.
+      yield()
     end
   end
   if files == 0 then fail(WHO .. ": read no file under " .. join(FOLDERS, "/ and ") .. "/: run it from the repository's root") end
