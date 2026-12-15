@@ -2,7 +2,7 @@
    the ownership rules, the type rules among them (the U4/U5 design's steps
    U4-4, U5-1 and U5-2), with the `kava-proved 1` oracles: every program
    under oracles/middle/programs, read by the hand middle's steps of
-   KavaProgram.read_steps that it has (Middle.Kava_program.typed), and held
+   KavaProgram.read_steps that it has (Middle.Kava_program.read), and held
    to its `<program>.proved` whole: its refusal line, or what typing
    proved, printed by Proved_lines.
 
@@ -21,8 +21,8 @@
    - match, a refusal: the oracle refuses at a step the port has, and the
      port's refusal line is the oracle's, byte for byte;
    - later layer: the oracle refuses at the contracts, and the port passes
-     every step before them (it may refuse at arity, the step after them,
-     which it can't yet order against them);
+     every step before them (it may refuse at arity or expects-cut, the
+     steps after them, which it can't yet order against them);
    - differs: anything else, each named with both lines.
 
    An oracle that is neither a refusal nor a read, as the format writes
@@ -55,9 +55,9 @@ let port_outcome ~file text : (outcome, string) result =
     Refused (Printf.sprintf "refused\t%s\t%d\t%d\t%s" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column refusal.why)
   in
   try
-    match Middle.Kava_program.typed ~file text with
+    match Middle.Kava_program.read ~file text with
     | Error refusal -> Ok (line refusal)
-    | Ok typed -> let reader = typed.ruled.owned.reader in
+    | Ok { typed; _ } -> let reader = typed.ruled.owned.reader in
       let declared_fields =
         if typed.ruled.is_judged then Long_lists.map (fun (field : Middle.Reader_facts.typed_field) -> (Middle.Tokens.get reader.tokens field.name_index).position) reader.typed_fields
         else []

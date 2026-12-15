@@ -33,9 +33,9 @@ let () =
   let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Math; Searches; Builtins; Ownership ] in
   same_text "the eleven found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
     "tokens reader claims ghosts tree expects defaults math searches builtins found";
-  let later = Refusal.[ Handovers; Block_functions; Early_calls; Cost; Enforced_only; Typing; Contracts; Arity ] in
+  let later = Refusal.[ Handovers; Block_functions; Early_calls; Cost; Enforced_only; Typing; Contracts; Arity; Expects_cut ] in
   same_text "the read steps' words, in order, as `kava-proved 1` prints them" (String.concat " " (List.map Refusal.step_word later))
-    "handovers block-functions early-calls cost enforced-only typing contracts arity"
+    "handovers block-functions early-calls cost enforced-only typing contracts arity expects-cut"
 
 (* ---- Edits: Edits.roc's test blocks, then each order rule's near miss ---- *)
 

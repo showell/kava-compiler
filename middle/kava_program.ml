@@ -1,5 +1,6 @@
-(* The steps a program is read by, in KavaProgram.read_steps' order, up to
-   the type rules. *)
+(* The steps a program is read by, in KavaProgram.read_steps' order, through
+   the compilers' reparse; the cost check (U6) and the contracts (U7) are
+   later layers. *)
 
 type owned = {
   reader : Reader_facts.t;
@@ -55,3 +56,32 @@ let typed ~file text =
   (* The contracts (U7) would be here. *)
   let* () = arity_reported ruled in
   Ok { ruled; proved }
+
+type read = { typed : typed; compilers_tree : Resolve.resolved_program; program_traps : Trap.t list; expect_traps : Trap.t list }
+
+(* The compilers' tree (C3): the program reparsed with its expects cut,
+   when it has any; the parse blanks them, so every offset is the typed
+   tree's. A reparse that refuses is named by its own step. *)
+let compilers_tree (reader : Reader_facts.t) tree =
+  if reader.expects = [] then Ok tree
+  else
+    match Ownership.parse_blanked reader Expects_cut with
+    | Ok cut -> Ok cut
+    | Error (refusal : Refusal.t) -> Error { refusal with rule = Expects_cut }
+
+let is_inside_expect (reader : Reader_facts.t) (trap : Trap.t) =
+  List.exists
+    (fun expected ->
+      let span = Reader_facts.expect_span reader expected in
+      span.start <= trap.position.offset && trap.position.offset < span.stop)
+    reader.expects
+
+let read ~file text =
+  let ( let* ) = Result.bind in
+  (* The static cost check (U6) and the contracts (U7) are later layers:
+     [typed] runs neither, and says where each goes. *)
+  let* typed = typed ~file text in
+  let { reader; tree; _ } = typed.ruled.owned in
+  let* compilers_tree = compilers_tree reader tree in
+  let expect_traps, program_traps = List.partition (is_inside_expect reader) typed.proved.traps in
+  Ok { typed; compilers_tree; program_traps; expect_traps }

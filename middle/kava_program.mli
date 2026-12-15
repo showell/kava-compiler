@@ -2,8 +2,8 @@
    home of the steps' order. Roc oracle: KavaProgram.found_of and
    read_steps (kava/roc/KavaProgram.roc), every mode's (`EnforcedOnly`: the
    claims are judged), the claims left to be measured, as the `kava-proved
-   1` printer reads them (U6 writes the static cost check). The type rules
-   (U5) and the contracts (U7) come next; U8 finishes `read`. *)
+   1` printer reads them (U6 writes the static cost check). The contracts
+   (U7) come next; [read] is U8's record. *)
 
 (* A program read up to and including the ownership rules: the bindings
    and each method receiver's kind, which the rules after them read again,
@@ -45,3 +45,15 @@ type typed = { ruled : ruled; proved : Typing.proved }
 (* [ruled]'s steps, then the type rules (Typing.proved_program), then the arity
    step; the contracts (U7) will come between the last two. *)
 val typed : file:string -> string -> (typed, Refusal.t) result
+
+(* A program read through every step: what a backend walks. The static
+   cost check (U6) and the contracts (U7) are later layers, not run yet.
+   [compilers_tree] is the tree the compilers read (C3): the typed tree
+   reparsed with its top-level expects cut, at the typed tree's offsets.
+   [program_traps] and [expect_traps] split [typed.proved.traps], in its
+   order, by whether the trap's position is inside an expect's span. *)
+type read = { typed : typed; compilers_tree : Resolve.resolved_program; program_traps : Trap.t list; expect_traps : Trap.t list }
+
+(* [typed]'s steps, then the compilers' reparse (step `expects-cut`) when
+   the program has expects, then the traps' split. *)
+val read : file:string -> string -> (read, Refusal.t) result
