@@ -4,9 +4,11 @@
    in place, so a loop of appends costs O(the text) in all; text_value.ml
    states the rules that keep every older value reading its own text.
 
-   Positions and lengths are in bytes, but for [length_in_utf16_units]. For ASCII text a byte is a character
-   and a UTF-16 code unit, which is why the VM allows positional reads on
-   ASCII text alone.
+   Positions and lengths are in bytes, but for [length_in_utf16_units] and
+   the UTF-16 positions below, JavaScript's, which the VM's positional
+   reads take on any text. For ASCII text a byte is a character and a
+   UTF-16 code unit, so they cost nothing more; other text is read through
+   a UTF-16 index kept on its bytes (text_value.ml).
 
    Compare texts with [equal] and [compare_bytes], never with OCaml's
    polymorphic comparisons: [=] and [<>] raise Invalid_argument, but
