@@ -1,0 +1,200 @@
+(* The one allow-list of what the lowering compiles (the wasm design's 3.2,
+   M3): each form it lowers has an arm here, and every other form falls to
+   a refusal that names it. Lower trusts this walk: a form it meets that
+   isn't listed is its caller's bug. W3's slice: numbers, integers and
+   booleans in locals, globals and parameters; their operators; if, while,
+   do, for, break and continue; top-level functions and their calls;
+   Math's instruction methods; console.log of those values and of string
+   literals. A program with a trap waits on W4. *)
+
+open Ast
+
+type refusal = { what : string; position : Lexer.source_position option }
+
+exception Refused of refusal
+
+let supported = "W3 compiles numbers, integers, booleans, if, loops, functions, Math's instructions and console.log"
+
+let text r =
+  let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
+  Printf.sprintf "not compiled yet: %s; %s%s" r.what supported place
+
+let refuse what position = raise (Refused { what; position })
+
+let math_methods = [ "floor"; "ceil"; "trunc"; "abs"; "sqrt"; "fround"; "min"; "max" ]
+
+let binary_name = function
+  | Power -> Some "the operator `**`" | Bit_and -> Some "the operator `&`" | Bit_or -> Some "the operator `|`"
+  | Bit_exclusive_or -> Some "the operator `^`" | Shift_left -> Some "the operator `<<`"
+  | Shift_right -> Some "the operator `>>`" | Shift_right_unsigned -> Some "the operator `>>>`"
+  | Add | Subtract | Multiply | Divide | Remainder | Strict_equal | Strict_not_equal | Less | Less_or_equal
+  | Greater | Greater_or_equal -> None
+
+let kind_named facts binding position =
+  match Program_facts.binding_kind facts binding with
+  | Some _ -> ()
+  | None -> refuse "a value that is not a number, an integer or a boolean (strings, arrays and objects come at W5 and on)" position
+
+(* [own] is the current function's bindings; a name is its own, a
+   top-level value, or (as a callee only) a top-level function. *)
+let rec expression facts own ~at (e : expression) =
+  match e with
+  | Number _ | Boolean _ -> ()
+  | Name (("NaN" | "Infinity"), Global _, _) -> ()
+  | Name (name, Global _, position) -> refuse (Printf.sprintf "the global `%s`" name) (Some position)
+  | Name (_, Local { binding; _ }, position) ->
+      if Program_facts.Binding_table.mem facts.Program_facts.functions binding then
+        refuse "a function used as a value" (Some position)
+      else if not (Program_facts.Binding_table.mem own binding || Program_facts.Binding_table.mem facts.top_level binding) then
+        refuse "a closure over an outer function's variable" (Some position)
+      else kind_named facts binding (Some position)
+  | Name (_, (Unresolved | Undeclared), position) -> refuse "an undeclared name" (Some position)
+  | Unary { operator = Not | Negate | Plus; operand; _ } -> expression facts own ~at operand
+  | Unary { operator = Type_of; position; _ } -> refuse "`typeof`" (Some position)
+  | Unary { operator = Bit_not; position; _ } -> refuse "the operator `~`" (Some position)
+  | Binary { operator; left; right; position; _ } -> (
+      match binary_name operator with
+      | Some name -> refuse name (Some position)
+      | None -> expression facts own ~at left; expression facts own ~at right)
+  | Logical (Nullish, _, _) -> refuse "the operator `??`" at
+  | Logical ((And | Or), left, right) ->
+      expression facts own ~at left;
+      expression facts own ~at right;
+      if Node_kinds.natural facts left <> Some Value_kind.Boolean_i32 then refuse "`&&` or `||` of values that are not booleans" at
+  | Conditional (test, yes, no) -> List.iter (expression facts own ~at) [ test; yes; no ]
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ }
+    when Program_facts.Binding_table.mem facts.functions binding ->
+      arguments_checked facts own ~at:(Some position) arguments
+  | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } ->
+      if not (List.mem key math_methods) then refuse (Printf.sprintf "`Math.%s`" key) (Some position);
+      let wanted = if key = "min" || key = "max" then 2 else 1 in
+      if List.length arguments <> wanted then refuse (Printf.sprintf "`Math.%s` of %d arguments" key (List.length arguments)) (Some position);
+      arguments_checked facts own ~at:(Some position) arguments
+  | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; position; _ } ->
+      refuse "console.log used as a value" (Some position)
+  | Call { position; _ } -> refuse "a call of anything but a top-level function or Math's methods" (Some position)
+  | Text _ -> refuse "a string beyond a printed literal (strings come at W5)" at
+  | Template (_, _, _) -> refuse "a template literal (strings come at W5)" at
+  | Null | Undefined -> refuse "null or undefined" at
+  | Array_lit (_, position) -> refuse "an array (arrays come at W6)" (Some position)
+  | Object_lit _ -> refuse "an object (objects come at W6)" at
+  | Assign { position; _ } | Update { position; _ } -> refuse "an assignment used as a value" (Some position)
+  | Member { position; _ } | Optional_member { position; _ } -> refuse "a property read" (Some position)
+  | Index { position; _ } | Optional_index { position; _ } -> refuse "an index read (arrays come at W6)" (Some position)
+  | Optional_call { position; _ } -> refuse "an optional call" (Some position)
+  | Chain _ -> refuse "an optional chain" at
+  | Function f -> refuse "a function value (closures come later)" (Some f.position)
+  | Destructure (_, _, position) -> refuse "a destructuring" (Some position)
+  | New (_, _, position) -> refuse "`new` (classes come at W9)" (Some position)
+  | Instance _ -> refuse "a class instance (classes come at W9)" at
+  | Instance_of (_, _, _, position) -> refuse "`instanceof`" (Some position)
+
+and arguments_checked facts own ~at arguments =
+  List.iter
+    (function
+      | Single e -> expression facts own ~at e
+      | Spread (_, position) -> refuse "a spread argument" (Some position))
+    arguments
+
+(* An expression in a statement's place: also an assignment or a step of a
+   name, and console.log. *)
+let statement_expression facts own ~at (e : expression) =
+  match e with
+  | Assign { target = To_name (_, Local { binding; _ }, _) as target; operator; value; position; _ } -> (
+      (match target with
+       | To_name (name, slot, p) -> expression facts own ~at (Name (name, slot, p))
+       | _ -> ());
+      ignore binding;
+      match operator with
+      | Set -> expression facts own ~at value
+      | Combine op when binary_name op = None && not (Node_kinds.is_comparison op) -> expression facts own ~at value
+      | Combine _ | Logically _ -> refuse "this compound assignment" (Some position))
+  | Assign { position; _ } -> refuse "an assignment to a property or an item" (Some position)
+  | Update { target = To_name (name, slot, p); _ } -> expression facts own ~at (Name (name, slot, p))
+  | Update { position; _ } -> refuse "a step of a property or an item" (Some position)
+  | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; position; _ } ->
+      List.iter
+        (function
+          | Single (Text _) -> ()
+          | Single e ->
+              expression facts own ~at:(Some position) e;
+              if Node_kinds.natural facts e = Some Value_kind.I64 then refuse "printing an i64" (Some position)
+          | Spread (_, p) -> refuse "a spread argument" (Some p))
+        arguments
+  | _ -> expression facts own ~at e
+
+let labels_refused labels at = if labels <> [] then refuse "a labelled loop" at
+
+let rec statement facts own ~top ~at (s : statement) =
+  match s with
+  | Expression e -> statement_expression facts own ~at e
+  | Declare (Self_name, _) -> refuse "a function's own name" at
+  | Declare ((Let | Const), declarators) ->
+      List.iter
+        (fun (d : declarator) ->
+          match d.pattern, d.init with
+          | Leaf (To_name (_, Local { binding; _ }, position)), Some init ->
+              kind_named facts binding (Some position);
+              expression facts own ~at:(Some position) init
+          | Leaf (To_name _), None -> refuse "a declaration with no value" (Some d.position)
+          | _ -> refuse "a destructuring" (Some d.position))
+        declarators
+  | Function_declaration { definition; _ } ->
+      if not top then refuse "a function declared inside a function" (Some definition.position)
+      else function_checked facts definition
+  | If (test, yes, no) ->
+      expression facts own ~at test;
+      statement facts own ~top:false ~at yes;
+      statement facts own ~top:false ~at no
+  | While { test; body; labels; _ } ->
+      labels_refused labels at;
+      expression facts own ~at test;
+      statement facts own ~top:false ~at body
+  | For { labels; init; test; update; body; _ } ->
+      labels_refused labels at;
+      statement facts own ~top:false ~at init;
+      Option.iter (expression facts own ~at) test;
+      Option.iter (statement_expression facts own ~at) update;
+      statement facts own ~top:false ~at body
+  | Block_statement { statements; _ } -> List.iter (statement facts own ~top:false ~at) statements
+  | Return Undefined -> ()
+  | Return e -> expression facts own ~at e
+  | Break None | Continue None | Empty -> ()
+  | Break (Some _) | Continue (Some _) | Labelled _ -> refuse "a label" at
+  | For_of { position; _ } -> refuse "for-of (arrays and strings come at W5 and W6)" (Some position)
+  | Switch _ -> refuse "switch" at
+  | Throw (_, position) -> refuse "throw" (Some position)
+  | Try _ -> refuse "try" at
+
+and function_checked facts (f : declared_function) =
+  let at = Some f.position in
+  if f.form <> Ordinary then refuse "a method or a class's function" at;
+  if f.captures then refuse "a function a closure captures" at;
+  (match f.parameters.binding with Plain -> () | Patterned _ -> refuse "a patterned parameter" at);
+  let own = Program_facts.Binding_table.create 16 in
+  List.iteri (fun i _ -> Program_facts.Binding_table.replace own (Binding.nth f.base i) ()) f.parameters.names;
+  Program_facts.Binding_table.iter
+    (fun binding _ -> Program_facts.Binding_table.replace own binding ())
+    (let t = Program_facts.Binding_table.create 16 in
+     List.iter (Program_facts.statement_declarations t) f.statements;
+     t);
+  List.iteri
+    (fun i (p : parameter_name) -> kind_named facts (Binding.nth f.base i) (Some p.position))
+    f.parameters.names;
+  List.iter (statement facts own ~top:false ~at) f.statements
+
+(* The program's first refusal in written order, then its first trap
+   (traps come at W4); or Ok. *)
+let check (facts : Program_facts.t) (program : program) (traps : Trap.t list) : (unit, refusal) result =
+  match
+    let own = Program_facts.Binding_table.create 16 in
+    List.iter (Program_facts.statement_declarations own) program.statements;
+    let own = Program_facts.Binding_table.(let t = create 16 in iter (fun b _ -> replace t b ()) own; t) in
+    if program.captures then refuse "a top-level variable a closure captures" None;
+    List.iter (statement facts own ~top:true ~at:None) program.statements;
+    match traps with
+    | trap :: _ -> refuse "a trap (traps come at W4)" (Some trap.position)
+    | [] -> ()
+  with
+  | () -> Ok ()
+  | exception Refused r -> Error r

@@ -1,0 +1,11 @@
+; The wasm lowering (the design's W3 and on): a typed kava program
+; (Kava_program.read) to a module. Value_kind gives each value's wasm type
+; from typing's shapes; Lower_refusals is the one allow-list of what is
+; lowered, refusing the rest by name; Function_layout gives each binding
+; its local or global; Lower walks each function's tree into Code;
+; Program_module assembles the module with the runtime block. A library of
+; its own, so wasm_backend keeps depending on no library.
+(library
+ (name wasm_lowering)
+ (libraries wasm_backend middle compiler)
+ (flags (:standard -open Middle -open Wasm_backend -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))
