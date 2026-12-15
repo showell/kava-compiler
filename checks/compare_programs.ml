@@ -117,9 +117,13 @@ let with_arguments ~name arguments text =
   let literal = Printf.sprintf "([\"node\", %S%s])" name (if inner = "" then "" else ", " ^ inner) in
   let key = "process.argv" in
   let is_name_char c : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '$' -> true | _ -> false in
-  let found =
-    List.filter (fun at -> at + String.length key >= String.length text || not (is_name_char text.[at + String.length key])) (places_found text key)
+  (* `process.argv` as a whole name: no name character after it, and no
+     name character or `.` before it (`o.process.argv` is another object's). *)
+  let is_whole at : bool =
+    let after = at + String.length key in
+    (after >= String.length text || not (is_name_char text.[after])) && (at = 0 || not (is_name_char text.[at - 1] || text.[at - 1] = '.'))
   in
+  let found = List.filter is_whole (places_found text key) in
   if found = [] then failwith "the program has arguments but reads no `process.argv`";
   let out = Buffer.create (String.length text + 64) in
   let last =
