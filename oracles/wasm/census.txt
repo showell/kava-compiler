@@ -28,7 +28,7 @@ oracles/wasm/programs/kava/tests/wasm/integer-ops.kava	26 traps: 23 checked, 3 k
 oracles/wasm/programs/kava/tests/wasm/integer-parameters.kava	18 traps: 12 checked, 6 kept
 oracles/wasm/programs/kava/tests/wasm/integer-product.kava	8 traps: 7 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/integer-select.kava	19 traps: 18 checked, 1 kept
-oracles/wasm/programs/kava/tests/wasm/integer-wrap.kava	8 traps: 6 checked, 2 kept
+oracles/wasm/programs/kava/tests/wasm/integer-wrap.kava	8 traps: 4 checked, 4 kept
 oracles/wasm/programs/kava/tests/wasm/loop-invariant.kava	18 traps: 18 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/math-edges.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/number-sweep.kava	20 traps: 17 checked, 3 kept
@@ -169,4 +169,4 @@ oracles/wasm/extra/widen-item-literal.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/widen-items.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/extra/widen-push.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/widen-store.kava	2 traps: 2 checked, 0 kept
-oracles/wasm/extra/wrap-i32-edges.kava	7 traps: 6 checked, 1 kept
+oracles/wasm/extra/wrap-i32-edges.kava	7 traps: 0 checked, 7 kept

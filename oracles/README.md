@@ -270,7 +270,10 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   It is not an output checked against node: it is held byte for byte, so
   a trap the lowering drops can't pass as a faster module, and each
   program's count is held to its `middle/programs` `.proved` trap count.
-  A deliberate change takes the compare's new census by hand.
+  A deliberate change takes the compare's new census by hand. Checked
+  means a check that can fire, written at its operation; kept means a
+  trap that can't fire on a value of its proved kind: a conversion that
+  keeps its value, and wrapI32's, whose wrap is its whole operation.
 - `wasm/refusals.txt`: one line per program with a `.wasm-refusal`
   oracle, its outcome under this lowering (its "not compiled yet" text,
   kava's refusal, or `compiled`), written by the compare and held byte for

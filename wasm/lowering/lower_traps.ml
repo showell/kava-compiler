@@ -260,10 +260,11 @@ let converted_checked e census trap =
   local_get e x;
   numeric e Numeric_op.I64_trunc_f64_s
 
-(* wrapI32's trap, which never fires (Trap_texts' Silent): the wrap is the
-   whole of its operation, written where it stands (Lower's wrapped), so
-   it is recorded Checked there. *)
-let wrapped census trap = recorded census trap Checked
+(* wrapI32's trap, which can't fire on a value of its proved kind
+   (Trap_texts' Silent): Kept, as a conversion that keeps its value is,
+   since Checked means a check that can fire. Recorded where the wrap is
+   written (Lower's wrapI32). *)
+let wrapped census trap = recorded census trap Kept
 
 (* An item's read or store, checked by [trap]: the i64 index in local
    [index] against the length of the array whose boxed value is in local
