@@ -63,30 +63,6 @@ let rank order step =
   let rec go i = function [] -> None | s :: rest -> if s = step then Some i else go (i + 1) rest in
   go 0 order
 
-let refusal_lines (refusal : Middle.Refusal.t) =
-  Printf.sprintf "kava-found 1\nrefused\t%s\t%d\t%d\t%s\n" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column
-    refusal.why
-
-let place_lines ~heading ~item (places : Lexer.source_position list) =
-  let numbered = Long_lists.mapi (fun i (p : Lexer.source_position) -> Printf.sprintf "%s\t%d\t%d\t%d\n" item i p.line p.column) places in
-  Printf.sprintf "%s\t%d\n%s" heading (List.length places) (String.concat "" numbered)
-
-(* FoundLines.roc's found_lines. An append's form is the Roc's: `PlusAssign`
-   for `s += e`, whose name and operator share the target's place, and
-   `Plus` for `s = s + e` (Middle.Ownership_facts.append says why). *)
-let found_lines (found : Middle.Ownership_facts.found) =
-  let append i (a : Middle.Ownership_facts.append) =
-    let form = if a.name.line = a.operator.line && a.name.column = a.operator.column then "PlusAssign" else "Plus" in
-    Printf.sprintf "append\t%d\t%d\t%d\t%d\t%d\t%s\n" i a.name.line a.name.column a.operator.line a.operator.column form
-  in
-  String.concat ""
-    [ "kava-found 1\n";
-      place_lines ~heading:"moves" ~item:"move" found.moves;
-      Printf.sprintf "appends\t%d\n" (List.length found.appends);
-      String.concat "" (Long_lists.mapi append found.appends);
-      place_lines ~heading:"takes" ~item:"take" (Long_lists.map (fun (t : Middle.Ownership_facts.take) -> t.dot) found.takes);
-      place_lines ~heading:"take-calls" ~item:"take-call" (Long_lists.map (fun (t : Middle.Ownership_facts.take) -> t.call) found.takes) ]
-
 (* The handover census's running counts (the header's last part). *)
 type census = {
   mutable programs : int;
@@ -124,16 +100,14 @@ let census_taken path (owned : Middle.Kava_program.owned) =
     census.spends <- census.spends + List.length (List.sort_uniq compare (Long_lists.map (fun (b, line) -> (Binding.to_int b, line)) spends));
     List.iter differ (Handover_census.differences ~reader ~tree:owned.tree.tree ~found ~spends)
 
-(* The hand middle's `kava-found 1` lines of [text], as FoundLines.roc's
-   found_of runs its steps, U4's left out, a Found taken into the census;
-   or how the run broke. *)
+(* The hand middle's `kava-found 1` lines of [text] (Oracle_texts), as
+   FoundLines.roc's found_of runs its steps, U4's left out, a Found taken
+   into the census; or how the run broke. *)
 let port_found_lines ~path ~file text : (string, string) result =
   try
-    match Middle.Kava_program.owned ~file text with
-    | Error refusal -> Ok (refusal_lines refusal)
-    | Ok owned ->
-      census_taken path owned;
-      Ok (found_lines owned.found)
+    let owned = Middle.Kava_program.owned ~file text in
+    (match owned with Ok owned -> census_taken path owned | Error _ -> ());
+    Ok (Oracle_texts.found_of_owned owned)
   with e -> Error (Printexc.to_string e)
 
 (* The step a refusal oracle names, if it is one. *)

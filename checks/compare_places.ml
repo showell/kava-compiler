@@ -27,10 +27,7 @@ let rec inputs ~suffix folder =
 
 (* What the oracle holds of a run: the places and `[exit 0]`, or the refusal
    and `[exit 1]`. *)
-let port_places library text =
-  match Bytecode_places.program_places text library with
-  | Ok printed -> printed ^ "[exit 0]\n"
-  | Error refusal -> refusal ^ "[exit 1]\n"
+let port_places library text = Oracle_texts.places_text (Oracle_texts.places_outcome library text)
 
 let () =
   match Sys.argv with

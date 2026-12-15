@@ -1,6 +1,6 @@
 (* Hand-written. The hand reader's gate (the design's step 4): for every
    program under oracles/middle/programs, the hand reader's facts printed
-   in the `kava-reader 1` grammar (checks/reader_lines.ml) against the
+   in the `kava-reader 1` grammar (Oracle_texts.reader) against the
    program's `.reader` oracle, byte for byte.
 
      compare_reader.exe <oracles/middle/programs>
@@ -30,7 +30,7 @@ let () =
       (fun path ->
         let oracle = read (path ^ ".reader") in
         let got =
-          try Ok (Reader_lines.lines ~file:(Filename.basename path) (read path)) with
+          try Ok (Oracle_texts.reader ~file:(Filename.basename path) (read path)) with
           | Invalid_argument why | Failure why -> Error ("the reader broke: " ^ why)
           | Assert_failure (file, line, _) -> Error (Printf.sprintf "the reader broke: an assertion at %s:%d" file line)
           | Middle.Kava_reader.Crashed why -> Error ("the reader crashed: " ^ why)

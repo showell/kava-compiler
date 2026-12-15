@@ -83,18 +83,12 @@ let read_checked ~file (read : Middle.Kava_program.read) =
 (* The port's outcome, or how its run broke. *)
 
 let port_outcome ~file text : (outcome, string) result =
-  let line (refusal : Middle.Refusal.t) =
-    Refused (Printf.sprintf "refused\t%s\t%d\t%d\t%s" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column refusal.why)
-  in
   try
-    match Middle.Kava_program.read ~file text with
-    | Error refusal -> Ok (line refusal)
-    | Ok ({ typed; _ } as read) -> read_checked ~file read; let reader = typed.ruled.owned.reader in
-      let declared_fields =
-        if typed.ruled.is_judged then Long_lists.map (fun (field : Middle.Reader_facts.typed_field) -> (Middle.Tokens.get reader.tokens field.name_index).position) reader.typed_fields
-        else []
-      in
-      Ok (Read (Proved_lines.lines ~is_judged:typed.ruled.is_judged ~declared_fields typed.proved))
+    let read = Middle.Kava_program.read ~file text in
+    (match read with Ok read -> read_checked ~file read | Error _ -> ());
+    match Oracle_texts.proved_of_read read with
+    | Proved_refused line -> Ok (Refused line)
+    | Proved_read lines -> Ok (Read lines)
   with e -> Error (Printexc.to_string e)
 
 (* The oracle's outcome, by its header and second line; anything else

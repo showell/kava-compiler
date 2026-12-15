@@ -139,21 +139,11 @@ let program_arguments ~races source =
           | Some (_, words) -> "[" ^ String.concat "," (Long_lists.map json_string words) ^ "]"
           | None -> "[]"))
 
-(* The canvas modules, from the MANIFEST's `canvas-module <name> <input>
-   <manifest> <file> <exports> run|boundary` rows: each one's name, its
-   input's path and its exports. *)
-type canvas = { canvas_name : string; input : string; canvas_exports : string list }
+(* The canvas modules, from the MANIFEST's `canvas-module` rows
+   (Oracle_texts.canvas_modules, their one reading). *)
+type canvas = Oracle_texts.canvas = { canvas_name : string; input : string; canvas_exports : string list }
 
-let canvas_modules oracles =
-  List.filter_map
-    (fun line ->
-      match String.split_on_char '\t' line with
-      | [ "canvas-module"; canvas_name; input; _; _; exports; _ ] ->
-          Some
-            { canvas_name; input = Filename.concat (Filename.concat oracles "programs") input;
-              canvas_exports = (if exports = "-" then [] else String.split_on_char ',' exports) }
-      | _ -> None)
-    (file_lines (Filename.concat oracles "MANIFEST"))
+let canvas_modules = Oracle_texts.canvas_modules
 
 (* A plant's header line starting [prefix], among its leading `//` lines:
    the rest of it, trimmed. *)
@@ -230,32 +220,8 @@ let hand_written ~output ~counted name text =
   | Kava_refused why -> stop ("the hand count's program is refused by kava: " ^ why)
   | Lowering_refused refusal -> stop ("the hand count's program is not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)
 
-let type_name (t : Value_type.t) = match t with I32 -> "i32" | I64 -> "i64" | F32 -> "f32" | F64 -> "f64"
-
-(* A module's export section in `.wasm-exports`' form: one export a line,
-   a function with its type, a global with its type and mutability. *)
-let export_lines (m : Wasm_module.t) =
-  let types = Array.of_list m.types and imports = Array.of_list m.function_imports in
-  let codes = Array.of_list m.codes and globals = Array.of_list m.globals in
-  let listed ts = String.concat " " (Long_lists.map type_name ts) in
-  String.concat ""
-    (Long_lists.map
-       (fun (e : Wasm_module.export) ->
-         match e.target with
-         | Function index ->
-             let index = (index :> int) in
-             let type_index =
-               if index < Array.length imports then imports.(index).type_index
-               else codes.(index - Array.length imports).code_type_index
-             in
-             let t = types.((type_index :> int)) in
-             Printf.sprintf "%s func (%s) -> (%s)\n" e.export_name (listed t.parameters) (listed t.results)
-         | Memory _ -> e.export_name ^ " memory\n"
-         | Global index ->
-             let g = globals.((index :> int)) in
-             let value_type = match g.initial_value with Initial_i32 _ -> "i32" | Initial_i64 _ -> "i64" | Initial_f64 _ -> "f64" in
-             Printf.sprintf "%s global %s %s\n" e.export_name value_type (match g.mutability with Mutable -> "var" | Constant -> "const"))
-       m.exports)
+(* A module's export section in `.wasm-exports`' form (Oracle_texts). *)
+let export_lines = Oracle_texts.export_lines
 
 (* The same program built with the poisoned free (Strings_runtime's
    Poisoning; the wasm design's F7), lowered from the plain build's read of

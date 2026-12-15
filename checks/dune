@@ -25,12 +25,24 @@
  (modules strip_refusals)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The port's text of each derived oracle file (oracle_texts.ml, with the
+; printers it names: reader_lines.ml, proved_lines.ml and
+; bytecode_places.ml), the one home of the printers the compares and
+; commands/oracle_print.ml share. Unwrapped, so the compares name its
+; modules as before.
+(library
+ (name oracle_texts)
+ (wrapped false)
+ (modules oracle_texts reader_lines proved_lines bytecode_places)
+ (libraries compiler vm roc middle wasm_backend wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; Its libraries are listed again in browser/compares/dune, the browser
 ; build of three of these compares; change the two together.
 (executables
  (names compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found compare_proved compare_strips)
- (modules compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places bytecode_places compare_reader reader_lines compare_found handover_census compare_proved proved_lines compare_strips)
- (libraries compiler vm roc oracle_compare vm_commands middle tree_invariants strip_refusals)
+ (modules compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found handover_census compare_proved compare_strips)
+ (libraries compiler vm roc oracle_compare vm_commands middle tree_invariants strip_refusals oracle_texts)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The programs compare (scripts/programs_compare.shale): the real programs
@@ -66,7 +78,7 @@
 (executable
  (name compare_wasm_programs)
  (modules compare_wasm_programs)
- (libraries compiler wasm_lowering)
+ (libraries compiler wasm_lowering oracle_texts)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The no-crashes sweep (scripts/wasm_no_crashes.shale): every `.kava`

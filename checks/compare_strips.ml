@@ -37,14 +37,12 @@ type output =
   | Refusal of string (* its refusal line *)
   | Broke of string (* an exception: a failed invariant, overlapping edits *)
 
-(* kava's refusal line (Kava.roc). *)
-let refusal_line (refusal : Middle.Refusal.t) = Printf.sprintf "kava: %s (line %d, column %d)\n" refusal.why refusal.position.line refusal.position.column
-
+(* The middle's strip text or kava's refusal line (Oracle_texts.strip). *)
 let middle_strip ~file text =
   try
-    match Middle.Kava_program.typed ~file text with
-    | Error refusal -> Refusal (refusal_line refusal)
-    | Ok typed -> Strip (Middle.Kava_output.strip typed)
+    match Oracle_texts.strip ~file text with
+    | Strip_refused line -> Refusal line
+    | Strip_text js -> Strip js
   with e -> Broke (Printexc.to_string e)
 
 let () =
