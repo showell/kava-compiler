@@ -577,8 +577,24 @@ MANIFEST's `race-input`): what it
 wrote to files 1 and 2, then `[exit <code>]`, byte for byte the oracle. A
 program the lowering doesn't compile yet is counted by its "not compiled
 yet" reason; kava refusing a program with a run oracle, or the lowering
-stopping on kava's bug, is a difference. A missing oracle fails it. Its
-line: `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`.
+stopping on kava's bug, is a difference. A missing oracle fails it.
+Argument 0 of every run has the length of the Roc's own runs'
+(`checks/wasi_host.mjs`'s `ROC_PLAIN_ARGV0`, 48 bytes; the runtime keeps
+argv[0] on the heap). Its line: `WASM RUNS: r of T run and match; k refused
+not compiled yet; d differ`. The same run holds the pages (W8, the wasm
+design's 2.2): each program with the Roc's `.wasm-counted` has the Roc
+module's memory pages after its run, and ours must be at or below them; a
+program above is named with both figures and counted in the line, not
+failed, so the line rises as W8's frees land. Its line: `PAGES: p of P at
+or below Roc; m above (named)`. Each program is also built with the
+poisoned free (the design's F7; `wasm/strings_runtime.ml`'s `Poisoning`,
+chosen by `Program_module.compiled`'s `free_body`): a freed block is filled
+with 0xFF and never handed out again, so a value read after its free reads
+poison. The poisoned module must print the oracle too. Its line:
+`POISONED: q of Q run and match under the poisoned free`. The runtime
+compare holds the poison itself: a plant there uses a string after its
+free, which the listing free answers stale and the poisoned free answers
+as 2^64 - 1 units.
 The trap census (wasm/lowering/lower_traps.ml: one outcome per trap,
 checked or kept) is held too: `oracles/wasm/census.txt` byte for byte, and
 each program's count against its `.proved` trap count; a difference in
@@ -604,7 +620,10 @@ node. Each answer, and each array passed, must be equal item for item, and
 keep state across frames, is also swept through its stinger window (31 to
 34 s, every 0.25) and resized and back. A plant's call may expect a trap,
 which must be exactly its text. Its line:
-`FRAMES: f of F page calls equal to node over the strip`.
+`FRAMES: f of F page calls equal to node over the strip`. Each page module's
+poisoned build is driven the same; a module with exports frees nothing, so
+no call may differ: `POISONED FRAMES: f of F page calls under the poisoned
+free equal to node over the strip`.
 Then `checks/wasm_counted.mjs` holds the counts (W7). Each program with the
 Roc's count (a `.wasm-counted` under `oracles/wasm/programs/`) is also
 compiled counted by `wasm/counter.ml`, which ports Counter.roc's rule

@@ -25,18 +25,10 @@
 // difference: the line holds how many.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ran } from "./wasi_host.mjs";
+import { ran, ROC_COUNTED_ARGV0 } from "./wasi_host.mjs";
 
-// Argument 0 of every counted run. The Roc's counts were recorded by
-// scripts/refresh_wasm_oracles.shale:475, `node host.mjs <dir>/counted.wasm`
-// with <dir> its fresh_dir("scratch:", "wasm-oracles"), so the Roc's
-// modules got a path like the one below as argv[0]: the scratch mount
-// /tmp/claude-1000, a fresh_dir's six-character suffix, 49 bytes in all.
-// The runtime walks every byte of argv[0] (wasm/arguments_runtime.ml), so
-// its length is counted, and its bytes are not; a string of the same
-// length makes the counts compare. No program prints argv[0].
-const ROC_COUNTED_ARGV0 = "/tmp/claude-1000/wasm-oracles.XXXXXX/counted.wasm";
-if (ROC_COUNTED_ARGV0.length !== 49) throw new Error("ROC_COUNTED_ARGV0 is not the Roc's 49 bytes");
+// Argument 0 of every counted run is the Roc's counted runs' length
+// (checks/wasi_host.mjs's ROC_COUNTED_ARGV0, which says why).
 
 const folder = process.argv[2];
 const [ruleRow, ...rows] = readFileSync(join(folder, "counted.txt"), "utf8").split("\n");

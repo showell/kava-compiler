@@ -30,7 +30,8 @@
    each the four WASI imports, the 42 routines, its memory, the heap's and
    process.argv's globals and the area, each body exported by its name: the
    four body variants at the first point (Strings' reads after the block);
-   the allocator's sequence's; a heap module that frees and one that keeps
+   the allocator's sequence's; the use-after-free plant's two (one
+   listing its frees, one poisoning them); a heap module that frees and one that keeps
    (the arrays' and objects' scenarios); and an arguments module
    (Arguments' routines after the block, Number's text a constant). And
    manifest.txt for checks/wasm_runtime.mjs, whose header lists its kinds. *)
@@ -388,6 +389,23 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
     ];
   ]
 
+(* The use after a free that the poisoned free catches (the wasm design's
+   F7), a plant on a fresh module of each free body: "abcabc" made at the
+   heap's start (its 22 bytes a 32-byte block), freed, then read. Listing's
+   free writes only its list's link into the block's first word, so the
+   read of the units word still answers 6, the silent stale read; the
+   poisoned free filled the block with 0xFF, so the read answers 2^64 - 1
+   units. The next 32-byte allocation takes the listed block again, and
+   under poison never does. *)
+let use_after_free_cases ~area ~file ~(free_body : Strings_runtime.free_body) =
+  let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
+  let answer name args result = Printf.sprintf "call\t%s\t%s\t%s\t\t\t0\t%s" file name args result in
+  let boxed = Int64.to_string (String_layout.boxed_bits heap_start) in
+  [ answer "string_concat" "s1,s1" "\"abcabc\"/6";
+    answer "free" (Printf.sprintf "%d,32" heap_start) "undefined";
+    answer "string_length" ("i" ^ boxed) (match free_body with Listing -> "6" | Poisoning -> "18446744073709552000");
+    answer "allocate" "32" (string_of_int (match free_body with Listing -> heap_start | Poisoning -> heap_start + 32)) ]
+
 let () =
   if Array.length Sys.argv <> 3 then fail_usage ();
   let lines = String.split_on_char '\n' (read_file Sys.argv.(1)) in
@@ -461,7 +479,7 @@ let () =
           saw (body_key ~first ~area ~every_call ~frees offset);
           if Runtime.routine_names.(offset) <> name then
             differ counts (Printf.sprintf "routine %d is %s here, %s in the oracle" offset Runtime.routine_names.(offset) name);
-          let block = Runtime.block ~first ~area ~heap:true ~frees
+          let block = Runtime.block ~first ~area ~heap:true ~frees ~free_body:Strings_runtime.Listing
               ~calls:(variant_calls ~first ~every_call) in
           Buffer.add_string ported (String.concat "\t" (List.filteri (fun i _ -> i < 7) (String.split_on_char '\t' line)) ^ "\t");
           routine_line
@@ -473,7 +491,7 @@ let () =
           let heap = bit (field "heap" heap) and frees = bit (field "frees" frees) in
           let calls = field "calls" calls in
           saw (Printf.sprintf "kept first=%d heap=%b frees=%b calls=%s" first heap frees calls);
-          let block = Runtime.block ~first ~area:0 ~heap ~frees ~calls:(chosen_calls ~first calls) in
+          let block = Runtime.block ~first ~area:0 ~heap ~frees ~free_body:Strings_runtime.Listing ~calls:(chosen_calls ~first calls) in
           let got =
             String.init Runtime.count (fun offset ->
                 match block.routines.(offset) with
@@ -535,7 +553,7 @@ let () =
   let manifest = Buffer.create 4096 in
   List.iter
     (fun (every_call, frees) ->
-      let block = Runtime.block ~first ~area ~heap:true ~frees ~calls:(variant_calls ~first ~every_call) in
+      let block = Runtime.block ~first ~area ~heap:true ~frees ~free_body:Strings_runtime.Listing ~calls:(variant_calls ~first ~every_call) in
       let file = variant_file every_call frees in
       write_file (Filename.concat folder file)
         (Encode.module_bytes (variant_module ~first ~area ~block ()));
@@ -544,17 +562,28 @@ let () =
   (* The allocator's sequence runs on a module of its own, its heap fresh. *)
   let sequence_file = "runtime-sequence.wasm" in
   let sequence_block =
-    Runtime.block ~first ~area ~heap:true ~frees:true ~calls:(variant_calls ~first ~every_call:false) in
+    Runtime.block ~first ~area ~heap:true ~frees:true ~free_body:Strings_runtime.Listing ~calls:(variant_calls ~first ~every_call:false) in
   write_file (Filename.concat folder sequence_file)
     (Encode.module_bytes (variant_module ~first ~area ~block:sequence_block ()));
   Buffer.add_string manifest ("module\t" ^ sequence_file ^ "\n");
+  (* The use-after-free plant's two modules, each fresh: the free a module
+     ships with, and the poisoned one. *)
+  List.iter
+    (fun (free_body : Strings_runtime.free_body) ->
+      let file = match free_body with Listing -> "runtime-freed-listing.wasm" | Poisoning -> "runtime-freed-poisoning.wasm" in
+      let block =
+        Runtime.block ~first ~area ~heap:true ~frees:true ~free_body ~calls:(variant_calls ~first ~every_call:false) in
+      write_file (Filename.concat folder file) (Encode.module_bytes (variant_module ~first ~area ~block ()));
+      Buffer.add_string manifest ("module\t" ^ file ^ "\n");
+      List.iter (fun l -> Buffer.add_string manifest (l ^ "\n")) (use_after_free_cases ~area ~file ~free_body))
+    [ Listing; Poisoning ];
   (* The arrays' and objects' scenarios, on modules that free and that
      keep, each fresh, so a freed block's reuse is known. *)
   List.iter
     (fun frees ->
       let file = Printf.sprintf "runtime-heap-frees%d.wasm" (Bool.to_int frees) in
       let block =
-        Runtime.block ~first ~area ~heap:true ~frees ~calls:(variant_calls ~first ~every_call:false) in
+        Runtime.block ~first ~area ~heap:true ~frees ~free_body:Strings_runtime.Listing ~calls:(variant_calls ~first ~every_call:false) in
       write_file (Filename.concat folder file)
         (Encode.module_bytes (variant_module ~first ~area ~block ()));
       Buffer.add_string manifest (Printf.sprintf "module\t%s\nheap\t%s\t%d\n" file file (Bool.to_int frees)))
@@ -565,7 +594,7 @@ let () =
   let arguments_file = "runtime-arguments.wasm" in
   let number_text_at = Memory_layout.data_start in
   let arguments_block =
-    Runtime.block ~first ~area ~heap:true ~frees:true ~calls:(variant_calls ~first ~every_call:true) in
+    Runtime.block ~first ~area ~heap:true ~frees:true ~free_body:Strings_runtime.Listing ~calls:(variant_calls ~first ~every_call:true) in
   let arguments =
     Runtime.arguments ~first ~uses:{ arguments = true; numbers = true } ~sizes_import:2 ~values_import:3
       ~global:1 ~number_text_at

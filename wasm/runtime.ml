@@ -140,9 +140,10 @@ type t = { routines : Runtime_routine.chosen array; flags : flags; area_length :
 
 (* The block for a module whose first routine is [first], whose area is at
    [area], with a heap or not, its growths freeing or not ([frees], which
-   Arrays' and Objects' bodies read), calling [calls]. Each routine is
-   placed by its named offset. *)
-let block ~first ~area ~heap ~frees ~calls =
+   Arrays' and Objects' bodies read), free's body listing or poisoning
+   ([free_body], Strings_runtime's; tier R holds Listing), calling [calls].
+   Each routine is placed by its named offset. *)
+let block ~first ~area ~heap ~frees ~free_body ~calls =
   let flags = decided_flags ~first ~heap ~calls in
   let own = first + own_offset in
   let printing =
@@ -159,7 +160,7 @@ let block ~first ~area ~heap ~frees ~calls =
       ~scratch:(area + Memory_layout.scratch_offset ~table_kept)
       ~trap:(own + trap_routine)
       ~cut:(area + Memory_layout.cut_offset ~table_kept)
-      ~area ~out_of_memory:(area + Memory_layout.out_of_memory_offset ~table_kept)
+      ~area ~out_of_memory:(area + Memory_layout.out_of_memory_offset ~table_kept) ~free_body
   in
   let strings_routine offset =
     if offset = allocate_routine then Some strings.allocate

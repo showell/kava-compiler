@@ -7,6 +7,20 @@
 // none); and `instance`, to read its exports after the run.
 class Exit { constructor(code) { this.code = code; } }
 
+// Argument 0 of the Roc's own runs, by length. scripts/refresh_wasm_oracles.shale
+// ran each Roc module as `node host.mjs <dir>/module.wasm` (its pages read
+// then) and `node host.mjs <dir>/counted.wasm` (its count), <dir> its
+// fresh_dir("scratch:", "wasm-oracles"): the scratch mount
+// /tmp/claude-1000, a fresh_dir's six-character suffix. The runtime walks
+// every byte of argv[0] and keeps it on the heap (wasm/arguments_runtime.ml),
+// so its length moves both the count and the heap, and its bytes don't; a
+// string of the same length makes our runs compare to the Roc's. No
+// program prints argv[0] or argv[1].
+export const ROC_PLAIN_ARGV0 = "/tmp/claude-1000/wasm-oracles.XXXXXX/module.wasm";
+export const ROC_COUNTED_ARGV0 = "/tmp/claude-1000/wasm-oracles.XXXXXX/counted.wasm";
+if (ROC_PLAIN_ARGV0.length !== 48) throw new Error("ROC_PLAIN_ARGV0 is not the Roc's 48 bytes");
+if (ROC_COUNTED_ARGV0.length !== 49) throw new Error("ROC_COUNTED_ARGV0 is not the Roc's 49 bytes");
+
 export async function ran(bytes, args) {
   const encoder = new TextEncoder();
   const argv = args.map((a) => encoder.encode(a + "\0"));

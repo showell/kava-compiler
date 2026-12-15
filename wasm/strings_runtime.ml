@@ -95,6 +95,32 @@ let free_instructions table =
       num I32_gt_u; Wasm_instr.Select; store_word ];
   ]
 
+(* Which body free gets: the Roc's, which lists the block for allocate to
+   take again (Listing, the only one tier R holds and every module ships
+   with), or the use-after-free check's (Poisoning, built only when the
+   compare asks for it, Program_module.compiled's [free_body]): the block
+   filled with 0xFF, so a value read from it after its free is NaN, a
+   length of 2^64 - 1 or an address past the memory, and never listed, so
+   no later allocation writes over the poison and hides the read. The two
+   share the routine's index, signature and locals. *)
+type free_body = Listing | Poisoning
+
+(* The poisoned free(block, size): every byte of the block 0xFF, eight at a
+   time and then one at a time, its end in local 2; the block is listed
+   nowhere. *)
+let poisoned_free_instructions =
+  let at = 0 and size = 1 and end_local = 2 in
+  instructions [
+    [ local_get at; local_get size; num I32_add; local_set end_local ];
+    [ block; loop; local_get end_local; local_get at; num I32_sub; i32_const 8; num I32_lt_u;
+      Wasm_instr.Br_if 1; local_get at; i64_const (-1L);
+      store Memory_access.I64_store ~align:0 ~offset:0;
+      local_get at; i32_const 8; num I32_add; local_set at; Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
+    [ block; loop; local_get at; local_get end_local; num I32_ge_u; Wasm_instr.Br_if 1;
+      local_get at; i32_const 0xFF; store Memory_access.I32_store8 ~align:0 ~offset:0;
+      local_get at; i32_const 1; num I32_add; local_set at; Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
+  ]
+
 (* floor(at): the floor set to at, a proved loop's mark. *)
 let floor_instructions table = [ i32_const (table + floor_word); local_get 0; store_word ]
 
@@ -414,8 +440,8 @@ let repeat n value_type = List.init n (fun _ -> value_type)
 (* The routines, given where the module puts what they use: the function
    indexes of allocate and concat3 (Runtime's offsets), the heap's global,
    the free lists' table, write_all and number_text, the separators, the
-   scratch string, the trap routine and the cut text. *)
-let routines ~allocate ~concat3 ~heap ~table ~write ~number_text ~space ~newline ~scratch ~trap ~cut ~area ~out_of_memory =
+   scratch string, the trap routine and the cut text; and free's body. *)
+let routines ~allocate ~concat3 ~heap ~table ~write ~number_text ~space ~newline ~scratch ~trap ~cut ~area ~out_of_memory ~free_body =
   let routine parameters results locals body : Runtime_routine.t =
     { signature = { parameters; results }; locals; body }
   in
@@ -431,7 +457,9 @@ let routines ~allocate ~concat3 ~heap ~table ~write ~number_text ~space ~newline
     write = routine [ I64 ] [] [ I32 ] (handed_instructions ~write ~separator:space);
     compare = routine [ I64; I64 ] [ I32 ] (repeat 9 Value_type.I32) compare_instructions;
     concat3 = routine [ I64; I64; I64 ] [ I64 ] (repeat 7 Value_type.I32) (concat3_instructions allocate);
-    free = routine [ I32; I32 ] [] [ I32 ] (free_instructions table);
+    free =
+      routine [ I32; I32 ] [] [ I32 ]
+        (match free_body with Listing -> free_instructions table | Poisoning -> poisoned_free_instructions);
     floor = routine [ I32 ] [] [] (floor_instructions table);
     lists_reset = routine [ I32 ] [] [ I32; I32 ] (lists_reset_instructions table);
     slice = routine [ I64; F64; F64 ] [ I64 ] (List.init 9 (fun i -> if i < 8 then Value_type.I32 else Value_type.F64))

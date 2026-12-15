@@ -9,7 +9,7 @@ let failures = ref 0
 let checks = ref 0
 
 let outcome_exporting exports text =
-  match Program_module.compiled ~file:"plant.kava" ~exports text with
+  match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
@@ -160,7 +160,7 @@ let () =
   (* A module with exports imports fd_write and proc_exit alone, so a
      page's two imports load it; one with none imports all four. *)
   let imports exports =
-    match Program_module.compiled ~file:"plant.kava" ~exports "function v(x: number): void { }\nconsole.log(1);" with
+    match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing "function v(x: number): void { }\nconsole.log(1);" with
     | Compiled { wasm; _ } -> String.concat "," (List.map (fun (i : Wasm_backend.Wasm_module.function_import) -> i.name) wasm.function_imports)
     | _ -> "not compiled"
   in

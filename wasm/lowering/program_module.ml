@@ -31,7 +31,7 @@ let zero_of_kind (kind : Value_kind.t) =
 
 (* The module, with its trap census's counts (Lower_traps) and the exports
    whose integer answer crosses as an f64 (Lower_exports' wrappers). *)
-let module_of_read ~file ~exports (read : Kava_program.read) : (Wasm_module.t * Lower_traps.counts * string list, Lower_refusals.refusal) result =
+let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_module.t * Lower_traps.counts * string list, Lower_refusals.refusal) result =
   let facts = Program_facts.of_read ~exports read in
   let exported = Program_facts.is_exported facts in
   match
@@ -75,7 +75,7 @@ let module_of_read ~file ~exports (read : Kava_program.read) : (Wasm_module.t * 
          view of its buffer's items across calls. *)
       let uses : Arguments_runtime.uses = { arguments = shared.arguments_called; numbers = shared.number_text_at <> None } in
       let heap = uses.arguments || shared.reads_called || List.exists (fun index -> index >= first && index < first + Runtime.own_offset) calls in
-      let block = Runtime.block ~first ~area ~heap ~frees:(not exported) ~calls:(List.sort compare calls) in
+      let block = Runtime.block ~first ~area ~heap ~frees:(not exported) ~free_body ~calls:(List.sort compare calls) in
       (* Each function type interned once, in first-met order. *)
       let type_indexes = Hashtbl.create 16 in
       let types = ref [] in
@@ -169,7 +169,10 @@ let module_of_read ~file ~exports (read : Kava_program.read) : (Wasm_module.t * 
    census and the count of the traps inside its expects (which the census
    doesn't hold: expects aren't compiled), with the module itself (the
    compare reads its export section), kava's refusal (its text), or
-   the lowering's "not compiled yet". *)
+   the lowering's "not compiled yet". [free_body] is the one place a
+   module's free is chosen: Listing for every module a user gets, Poisoning
+   for the compare's second build of the corpus, which must print the same
+   (the wasm design's F7: a use after a free reads 0xFF bytes there). *)
 type compiled_module = {
   wasm : Wasm_module.t;
   bytes : string;
@@ -180,12 +183,12 @@ type compiled_module = {
 
 type outcome = Compiled of compiled_module | Kava_refused of string | Lowering_refused of Lower_refusals.refusal
 
-let compiled ~file ~exports text =
+let compiled ~file ~exports ~free_body text =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) ->
       Kava_refused (Printf.sprintf "%s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
   | Ok read -> (
-      match module_of_read ~file ~exports read with
+      match module_of_read ~file ~exports ~free_body read with
       | Ok (m, census, integer_answers) ->
           Compiled { wasm = m; bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps; integer_answers }
       | Error refusal -> Lowering_refused refusal)

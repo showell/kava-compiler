@@ -24,8 +24,10 @@
 // (Object.is); and `_start`'s output must be what the strip's top level
 // printed. Prints each difference, then
 // `EXPORTS: e of E canvas modules' boundaries equal` (from pages.txt's
-// header) and `FRAMES: f of F page calls equal to node over the strip`,
-// and exits 1 on any difference.
+// header), `FRAMES: f of F page calls equal to node over the strip` and
+// `POISONED FRAMES: ...`, the same calls to each module's poisoned build
+// (pages.txt's sixth field; the wasm design's F7), and exits 1 on any
+// difference.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { format } from "node:util";
@@ -83,7 +85,7 @@ class Exit { constructor(code) { this.code = code; } }
 const folder = process.argv[2];
 const [header, ...rows] = readFileSync(join(folder, "pages.txt"), "utf8").split("\n");
 const [, exportsEqual, , exportsTotal, , differHeld] = header.split(" ");
-let differ = Number(differHeld), calls = 0, matched = 0;
+let differ = Number(differHeld);
 
 // `name func (i64 f64) -> (f64)` lines: each function's parameter and result types.
 function signatures(text) {
@@ -109,13 +111,24 @@ function firstDifference(a, b) {
   return "";
 }
 
+const plain = { calls: 0, matched: 0 }, poisoned = { calls: 0, matched: 0 };
+
 for (const row of rows) {
   if (row === "") continue;
-  const [name, moduleFile, stripFile, callsJson, integerAnswers] = row.split("\t");
+  const [name, moduleFile, stripFile, callsJson, integerAnswers, poisonedFile] = row.split("\t");
   const integers = new Set(integerAnswers.split(","));
   const frames = callsJson === "-" ? PAGES[name]?.() : JSON.parse(callsJson);
   if (!frames) { differ++; console.log(`DIFFER ${name}: no page calls for it`); continue; }
   const types = signatures(readFileSync(join(folder, moduleFile.replace(/\.wasm$/, ".exports")), "utf8"));
+  await drive({ name, moduleFile, stripFile, integers, frames, types }, plain);
+  // Its poisoned build (the wasm design's F7), driven the same: a module
+  // with exports frees nothing, so no call may differ.
+  await drive({ name: `${name} poisoned`, moduleFile: poisonedFile, stripFile, integers, frames, types }, poisoned);
+}
+
+// One module driven as its page drives it, beside a fresh strip, each call
+// counted on [tally].
+async function drive({ name, moduleFile, stripFile, integers, frames, types }, tally) {
 
   // Node's side: the strip's top level, its console captured, then its functions.
   let stripSaid = "";
@@ -147,17 +160,17 @@ for (const row of rows) {
   } catch (error) {
     differ++;
     console.log(`DIFFER ${name}: the module doesn't load with a page's two imports (${error})`);
-    continue;
+    return;
   }
-  calls++;
+  tally.calls++;
   try {
     e._start();
-    if (said === stripSaid) matched++;
+    if (said === stripSaid) tally.matched++;
     else { differ++; console.log(`DIFFER ${name} _start: printed\n${said}--- node over the strip printed\n${stripSaid}`); }
   } catch (error) {
     differ++;
     console.log(`DIFFER ${name} _start: ${error instanceof Exit ? `it exited ${error.code}; a page's _start must return` : error}${said ? "\n" + said : ""}`);
-    continue;
+    return;
   }
   const start = e.heap.value;
   let base = start;
@@ -172,7 +185,7 @@ for (const row of rows) {
     wasmAnswers.push([]); stripAnswers.push([]);
     e.heap.value = frame.keep ? start : base;
     frame.calls.forEach(([fn, args, fill, trap], c) => {
-      calls++;
+      tally.calls++;
       const where = `${name} frame ${f} ${fn}(${args.map((a) => a.ref ? `<frame ${a.ref[0]} call ${a.ref[1]}>` : shown(a)).join(", ")})`;
       const type = types[fn];
       if (!type) { differ++; console.log(`DIFFER ${where}: no such export`); return; }
@@ -187,7 +200,7 @@ for (const row of rows) {
       // (node doesn't check kava's ranges).
       if (trap) {
         try { e[fn](...wasmArgs); } catch (error) {
-          if (error instanceof Exit && error.code === 1 && said === trap + "\n") { matched++; return; }
+          if (error instanceof Exit && error.code === 1 && said === trap + "\n") { tally.matched++; return; }
           differ++; console.log(`DIFFER ${where}: ${error instanceof Exit ? `exited ${error.code} printing ${JSON.stringify(said)}` : error}, not the trap ${JSON.stringify(trap)}`); return;
         }
         differ++; console.log(`DIFFER ${where}: returned, not the trap ${JSON.stringify(trap)}`); return;
@@ -205,7 +218,7 @@ for (const row of rows) {
       const checks = [["its answer", read(got), integers.has(fn) && Object.is(want, -0) ? 0 : want]];
       args.forEach((a, i) => { if (a.ref) checks.push([`its argument ${i}`, Array.from(items(wasmArgs[i])), stripArgs[i]]); });
       const wrong = checks.filter(([, g, w]) => !same(g, w));
-      if (wrong.length === 0 && said === "") matched++;
+      if (wrong.length === 0 && said === "") tally.matched++;
       else {
         differ++;
         for (const [what, g, w] of wrong) console.log(`DIFFER ${where}: ${what} ${shown(g)}, node over the strip ${shown(w)}${firstDifference(g, w)}`);
@@ -217,5 +230,6 @@ for (const row of rows) {
 }
 
 console.log(`EXPORTS: ${exportsEqual} of ${exportsTotal} canvas modules' boundaries equal`);
-console.log(`FRAMES: ${matched} of ${calls} page calls equal to node over the strip`);
+console.log(`FRAMES: ${plain.matched} of ${plain.calls} page calls equal to node over the strip`);
+console.log(`POISONED FRAMES: ${poisoned.matched} of ${poisoned.calls} page calls under the poisoned free equal to node over the strip`);
 process.exit(differ === 0 && exportsEqual === exportsTotal ? 0 : 1);

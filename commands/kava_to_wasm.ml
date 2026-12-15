@@ -17,7 +17,7 @@ let () =
           | _ -> prerr_endline "usage: kava_to_wasm <file.kava> <out.wasm> [exports=a,b]"; exit 2
       in
       let text = In_channel.with_open_bin source In_channel.input_all in
-      match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports text with
+      match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports ~free_body:Wasm_backend.Strings_runtime.Listing text with
       | exception Failure why -> prerr_endline why; exit 3
       | exception Invalid_argument why -> prerr_endline ("kava bug: the lowering met what its refusals let through: " ^ why); exit 3
       | Compiled compiled -> Out_channel.with_open_bin output (fun channel -> output_string channel compiled.bytes)
