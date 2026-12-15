@@ -89,9 +89,8 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
           let own = match operator with Bit_not -> Value_kind.I64 | Negate -> own_arithmetic k | Plus | Not | Type_of -> k in
           operator_kind facts Typing_facts.Unary_operation position ~what:"a unary operation" ~expected ~own)
   | Binary { operator; _ } when is_comparison operator -> Some Value_kind.Boolean_i32
-  | Binary { operator = Add; left; right; position; _ }
-    when natural facts left = Some Value_kind.Text_boxed || natural facts right = Some Value_kind.Text_boxed ->
-      site_kind facts Typing_facts.Binary_operation position ~what:"a string's `+`" ~expected:(Some Value_kind.Text_boxed)
+  | Binary { operator; left; right; position; _ } ->
+      binary_kind facts operator position ~left ~right (lazy (natural facts left)) (lazy (natural facts right))
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (Value_kind.Array_boxed Kava_types.Text)
   | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> Some Value_kind.F64
   | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object_boxed _) -> true | _ -> false) ->
@@ -120,29 +119,6 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
       match natural facts receiver with
       | Some (Value_kind.Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
       | _ -> None)
-  (* A bitwise operation's kind: an integer's, its operands i32s. *)
-  | Binary { operator; left; right; position; _ } when is_bitwise operator -> (
-      match natural facts left, natural facts right with
-      | None, None -> None
-      | _ -> operator_kind facts Typing_facts.Binary_operation position ~what:"a bitwise operation" ~expected:(Some Value_kind.I64) ~own:Value_kind.I64)
-  (* An arithmetic operation's kind: its operands', a number where either
-     is one (kava widens an i32 beside a number), a fractional literal a
-     number (arm_kind: `k + 0.5` is a number's sum). An operation of bare
-     literals alone has none: typing keeps it as a literal. *)
-  | Binary { operator; left; right; position; _ } -> (
-      match natural facts left, natural facts right with
-      | None, None -> None
-      | _ when operator = Divide ->
-          (* `/` answers a number, its integer operands widened (kava refuses
-             it where the answer could need an i64's range: divTrunc). *)
-          operator_kind facts Typing_facts.Binary_operation position ~what:"a division" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
-      | _ -> (
-          match arm_kind facts left, arm_kind facts right with
-          | Some Value_kind.F64, _ | _, Some Value_kind.F64 ->
-              operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
-          | Some k, _ | None, Some k ->
-              operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some k) ~own:(own_arithmetic k)
-          | None, None -> None))
   | Logical _ -> Some Value_kind.Boolean_i32
   | Conditional (_, yes, no) -> (
       match arm_kind facts yes, arm_kind facts no with
@@ -194,13 +170,49 @@ and agreed_items facts items =
         | _ -> None)
     | _ -> None
 
+(* A binary operation's kind (not a comparison's), each operand's natural
+   kind found once: [left_kind] and [right_kind] are lazy, forced where
+   the rule first needs them, since asking an operand again at each
+   question made a chain of n operators cost 3^n. *)
+and binary_kind facts operator position ~left ~right left_kind right_kind =
+  if operator = Add
+     && (Lazy.force left_kind = Some Value_kind.Text_boxed || Lazy.force right_kind = Some Value_kind.Text_boxed)
+  then site_kind facts Typing_facts.Binary_operation position ~what:"a string's `+`" ~expected:(Some Value_kind.Text_boxed)
+  else if is_bitwise operator then
+    (* A bitwise operation's kind: an integer's, its operands i32s. *)
+    match Lazy.force left_kind, Lazy.force right_kind with
+    | None, None -> None
+    | _ -> operator_kind facts Typing_facts.Binary_operation position ~what:"a bitwise operation" ~expected:(Some Value_kind.I64) ~own:Value_kind.I64
+  else
+    (* An arithmetic operation's kind: its operands', a number where either
+       is one (kava widens an i32 beside a number), a fractional literal a
+       number (arm_kind: `k + 0.5` is a number's sum). An operation of bare
+       literals alone has none: typing keeps it as a literal. *)
+    match Lazy.force left_kind, Lazy.force right_kind with
+    | None, None -> None
+    | _ when operator = Divide ->
+        (* `/` answers a number, its integer operands widened (kava refuses
+           it where the answer could need an i64's range: divTrunc). *)
+        operator_kind facts Typing_facts.Binary_operation position ~what:"a division" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
+    | _ -> (
+        match arm_of left left_kind, arm_of right right_kind with
+        | Some Value_kind.F64, _ | _, Some Value_kind.F64 ->
+            operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
+        | Some k, _ | None, Some k ->
+            operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some k) ~own:(own_arithmetic k)
+        | None, None -> None)
+
 (* A conditional's arm's kind: its own, or a number for a fractional
    literal, which no integer holds (`t ? a : 0.5` is a number). *)
-and arm_kind facts (e : expression) =
+and arm_kind facts (e : expression) = arm_of e (lazy (natural facts e))
+
+(* [e]'s arm kind, given its natural kind [k], forced only for a node
+   that is no number literal. *)
+and arm_of (e : expression) (k : Value_kind.t option Lazy.t) =
   match e with
   | Number (f, _) | Unary { operator = Negate | Plus; operand = Number (f, _); _ } ->
       if Float.is_integer f then None else Some Value_kind.F64
-  | _ -> natural facts e
+  | _ -> Lazy.force k
 (* What a comparison or a switch's case compares at, the one home of the
    rule: the two sides' kinds (a bare integer literal takes the other's, a
    fractional one is a number's, arm_kind), one kind where they agree, a
