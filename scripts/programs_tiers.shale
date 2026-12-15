@@ -27,9 +27,6 @@
 -- and copied into oracles/programs-extra/expected/.
 
 const NODE_WANT = "programs-compare: node runs each program's strip text, the reference the expected outputs are held to"
-const PROGRAMS = oracles_programs_extra_list()
-const INPUTS = oracles_programs_extra_inputs()
-const GOLDENS = oracles_vm_goldens()
 -- The most bytes node may print for one program; past it the run stops.
 const NODE_BYTES = 10000000
 
@@ -94,7 +91,7 @@ end
 function compare_tier(who, tier, head, each_time)
   must(run({"dune", "build", "--root", ".", "./" .. checks_dir() .. "/compare_programs.exe"}, {timeout_ms = 300000, tail = 30}))
   local scratch = fresh_dir("scratch:", "programs-compare")
-  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_programs.exe", "--", PROGRAMS, tier, INPUTS, GOLDENS, real(scratch)}, {timeout_ms = 400000, tail = 1000})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_programs.exe", "--", oracles_programs_extra_list(), tier, oracles_programs_extra_inputs(), oracles_vm_goldens(), real(scratch)}, {timeout_ms = 400000, tail = 1000})
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
     fail(who .. ": " .. checks_dir() .. "/compare_programs.exe stopped (above)")
