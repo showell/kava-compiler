@@ -1,7 +1,9 @@
 -- The folders the scripts name, one function per role, and nothing else:
 -- a script spells a folder only by calling its function here, so moving a
 -- folder is one edit on one line. Each returns the path as spelled from the
--- repository's root. Add no logic and no other kind of function.
+-- repository's root, but build_scratch, a Shale mount path (never an argv's).
+-- The _seeding/ ones join their oracle folder's function, so a move stays
+-- one edit. Add no other logic and no other kind of function.
 function build_default() return "_build/default" end
 function benchmark_kava_programs_dir() return "benchmark_kava_programs" end
 function benchmark_races_dir() return "benchmark_races" end
