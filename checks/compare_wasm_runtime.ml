@@ -17,22 +17,23 @@
      remainder and boolean_print;
    - `kept`: Runtime.block's choice of body or stub for its calls, and the
      area's length;
-   - `arguments`, `reads` and `constant` (Arguments' text): their
-     routines.
-   A line whose routine, or whose area's table, this port doesn't have yet
-   is counted not ported, never as a difference. It prints each
-   difference, then
+   - `arguments` and `reads`: their routines, a body or a stub as
+     Arguments' uses choose (Runtime_routine.chosen);
+   - `constant`: Arguments' text, and the address its routines read.
+   Every line the printer writes is expected (expected_keys, from its
+   points, variants, calls, uses and offsets): one missing fails by name.
+   It prints each difference and each missing line, then
 
-     RUNTIME: b of B bodies and s of S stubs byte-identical; p not ported yet; kept m of M; areas a of A
+     RUNTIME: b of B bodies and s of S stubs byte-identical; kept m of M; areas a of A; constants c of C
 
-   and exits 1 on any difference. Into the folder it writes, for each of
-   the four body variants at the first point, a module of the whole block
-   (the four WASI imports, then the 42 routines, a stub with the oracle's
-   signature where this port has no routine yet; memory 0 and its small
-   area; the heap's and process.argv's globals), each ported body exported
-   by its name, and manifest.txt for checks/wasm_runtime.mjs: a `module`
-   line each, and the unit cases (`remainder` held to node's own %, `call`
-   held to what it writes and how it exits). *)
+   and exits 1 on any. Into the folder it writes the modules node runs,
+   each the four WASI imports, the 42 routines, its memory, the heap's and
+   process.argv's globals and the area, each body exported by its name: the
+   four body variants at the first point (Strings' reads after the block);
+   the allocator's sequence's; a heap module that frees and one that keeps
+   (the arrays' and objects' scenarios); and an arguments module
+   (Arguments' routines after the block, Number's text a constant). And
+   manifest.txt for checks/wasm_runtime.mjs, whose header lists its kinds. *)
 
 open Wasm_backend
 open Wasm_module
@@ -66,25 +67,7 @@ let oracle_hex s =
 let type_text : Value_type.t -> string = function
   | I32 -> "i32" | I64 -> "i64" | F32 -> "f32" | F64 -> "f64"
 
-let read_type = function
-  | "i32" -> Value_type.I32 | "i64" -> I64 | "f32" -> F32 | "f64" -> F64
-  | other -> failwith ("compare_wasm_runtime: a type `" ^ other ^ "`")
-
 let types_text types = String.concat "," (Long_lists.map type_text types)
-
-let read_types = function
-  | "" | "-" -> []
-  | text -> Long_lists.map read_type (String.split_on_char ',' text)
-
-(* `(<types>)->(<types>)` read back as a function type. *)
-let read_signature text =
-  match String.index_opt text '>' with
-  | Some arrow when arrow > 0 && text.[arrow - 1] = '-' ->
-      let inner s = String.sub s 1 (String.length s - 2) in
-      let parameters = inner (String.sub text 0 (arrow - 1)) in
-      let results = inner (String.sub text (arrow + 1) (String.length text - arrow - 1)) in
-      ({ parameters = read_types parameters; results = read_types results } : function_type)
-  | _ -> failwith ("compare_wasm_runtime: a signature `" ^ text ^ "`")
 
 (* A routine as the oracle writes it: signature, locals, the body's hex. *)
 let routine_text (routine : Runtime_routine.t) =
@@ -110,10 +93,58 @@ let field name text =
 
 let int_field name text = int_of_string (field name text)
 
+(* An arguments line's `uses=<argv><number>`, two bits. *)
+let read_uses text : Arguments_runtime.uses =
+  if String.length text = 2 then { arguments = bit (String.sub text 0 1); numbers = bit (String.sub text 1 1) }
+  else failwith ("compare_wasm_runtime: `uses=` is two bits, read `" ^ text ^ "`")
+
+(* The places the printer prints at (WasmRuntime.roc's points), the first
+   the one its kept lines use. *)
+let printer_points = [ (4, 128); (7, 4096) ]
+
+let body_key ~first ~area ~every_call ~frees offset =
+  Printf.sprintf "body first=%d area=%d numbers=%b frees=%b %d" first area every_call frees offset
+
+(* Every line the printer writes, by the key the compare marks it seen
+   with: so an entry missing from the oracle fails by name. *)
+let expected_keys =
+  let keys = ref [] in
+  let add key = keys := key :: !keys in
+  add "constant";
+  List.iter (fun heap -> List.iter (fun t -> add (Printf.sprintf "area-bytes heap=%b numbers=%b" heap t)) [ false; true ])
+    [ false; true ];
+  List.iter
+    (fun (first, area) ->
+      List.iter
+        (fun every_call ->
+          List.iter
+            (fun frees -> for offset = 0 to Runtime.count - 1 do add (body_key ~first ~area ~every_call ~frees offset) done)
+            [ false; true ])
+        [ false; true ];
+      List.iter
+        (fun uses -> for index = 0 to Array.length Arguments_runtime.names - 1 do
+                       add (Printf.sprintf "arguments first=%d area=%d uses=%s %d" first area uses index) done)
+        [ "10"; "01"; "11" ];
+      for index = 0 to Array.length String_reads.names - 1 do
+        add (Printf.sprintf "reads first=%d area=%d %d" first area index)
+      done)
+    printer_points;
+  let first = fst (List.hd printer_points) in
+  List.iter
+    (fun heap ->
+      List.iter
+        (fun frees ->
+          for mask = 0 to 255 do
+            let calls = String.init 8 (fun k -> if (mask lsr k) land 1 = 1 then '1' else '0') in
+            add (Printf.sprintf "kept first=%d heap=%b frees=%b calls=%s" first heap frees calls)
+          done)
+        [ false; true ])
+    [ false; true ];
+  List.rev !keys
+
 type counts = {
   mutable bodies : int; mutable same_bodies : int;
   mutable stubs : int; mutable same_stubs : int;
-  mutable not_ported : int;
   mutable kept : int; mutable same_kept : int;
   mutable areas : int; mutable same_areas : int; mutable constants : int; mutable same_constants : int;
   mutable differences : int;
@@ -147,7 +178,7 @@ let variant_calls ~first ~every_call =
    for each offset, this port's routine where it has one; then [after],
    named, each exported (Strings' reads by default, where Arguments'
    routines would be in a module that has none), and [constants]' data. *)
-let variant_module ?after ?(constants = []) ~first ~area ~(block : Runtime.t) ~(signatures : function_type array) () =
+let variant_module ?after ?(constants = []) ~first ~area ~(block : Runtime.t) () =
   let types = ref [] in
   let type_index signature =
     let rec find i = function
@@ -164,12 +195,7 @@ let variant_module ?after ?(constants = []) ~first ~area ~(block : Runtime.t) ~(
     [ import "fd_write" fd_write; import "proc_exit" exit_type;
       import "args_sizes_get" args_type; import "args_get" args_type ]
   in
-  let routine_at offset : Runtime_routine.t =
-    match block.routines.(offset) with
-    | Runtime.Body routine | Runtime.Stub routine -> routine
-    | Runtime.Body_not_ported | Runtime.Stub_not_ported ->
-        { signature = signatures.(offset); locals = []; body = [ Wasm_instr.Unreachable ] }
-  in
+  let routine_at offset = Runtime_routine.module_routine block.routines.(offset) in
   let codes =
     List.init Runtime.count (fun offset ->
         let routine = routine_at offset in
@@ -196,10 +222,10 @@ let variant_module ?after ?(constants = []) ~first ~area ~(block : Runtime.t) ~(
     Long_lists.concat_map Fun.id
       (List.init Runtime.count (fun offset ->
            match block.routines.(offset) with
-           | Runtime.Body _ ->
+           | Runtime_routine.Body _ ->
                [ { export_name = Runtime.routine_names.(offset);
                    target = Function (Func_index.of_int (first + offset)) } ]
-           | Runtime.Stub _ | Runtime.Body_not_ported | Runtime.Stub_not_ported -> []))
+           | Runtime_routine.Stub _ -> []))
   in
   { empty with
     types = !types;
@@ -363,30 +389,38 @@ let () =
   if Array.length Sys.argv <> 3 then fail_usage ();
   let lines = String.split_on_char '\n' (read_file Sys.argv.(1)) in
   let folder = Sys.argv.(2) in
-  let counts = { bodies = 0; same_bodies = 0; stubs = 0; same_stubs = 0; not_ported = 0;
+  let counts = { bodies = 0; same_bodies = 0; stubs = 0; same_stubs = 0;
                  kept = 0; same_kept = 0; areas = 0; same_areas = 0; constants = 0; same_constants = 0;
                  differences = 0 } in
   let points = ref [] in
-  (* Number's text's address, from the constant line. *)
-  let number_text_at = ref 0 in
-  let signatures = Array.make Runtime.count ({ parameters = []; results = [] } : function_type) in
-  let routine_line ~what ~expected (entry : Runtime.entry) =
+  (* Number's text's address, from the constant line, which comes before
+     the arguments lines. *)
+  let number_text_at = ref None in
+  let constant_address () =
+    match !number_text_at with
+    | Some at -> at
+    | None -> failwith "compare_wasm_runtime: no `constant` line before the arguments lines"
+  in
+  let seen = Hashtbl.create 4096 in
+  let saw key =
+    if Hashtbl.mem seen key then differ counts ("a line twice: " ^ key) else Hashtbl.add seen key ()
+  in
+  let routine_line ~what ~expected (entry : Runtime_routine.chosen) =
     let held same = if same then () else differ counts what in
     let text routine = routine_text routine in
     match entry with
-    | Runtime.Body routine ->
+    | Runtime_routine.Body routine ->
         counts.bodies <- counts.bodies + 1;
         let got = text routine in
         held (got = expected);
         if got = expected then counts.same_bodies <- counts.same_bodies + 1
         else print_endline (Printf.sprintf "  oracle %s\n  ocaml  %s" expected got)
-    | Runtime.Stub routine ->
+    | Runtime_routine.Stub routine ->
         counts.stubs <- counts.stubs + 1;
         let got = text routine in
         held (got = expected);
         if got = expected then counts.same_stubs <- counts.same_stubs + 1
         else print_endline (Printf.sprintf "  oracle %s\n  ocaml  %s" expected got)
-    | Runtime.Body_not_ported | Runtime.Stub_not_ported -> counts.not_ported <- counts.not_ported + 1
   in
   List.iter
     (fun line ->
@@ -394,12 +428,14 @@ let () =
       | [ "" ] | [ "wasm-runtime 2" ] -> ()
       | [ "constant"; text; at ] ->
           counts.constants <- counts.constants + 1;
-          number_text_at := int_of_string at;
+          saw "constant";
+          number_text_at := Some (int_of_string at);
           if text = Arguments_runtime.number_text then counts.same_constants <- counts.same_constants + 1
           else differ counts (Printf.sprintf "constant: oracle %S, ocaml %S" text Arguments_runtime.number_text)
       | [ "area-bytes"; heap; numbers; hex ] ->
           counts.areas <- counts.areas + 1;
           let heap = bit (field "heap" heap) and table_kept = bit (field "numbers" numbers) in
+          saw (Printf.sprintf "area-bytes heap=%b numbers=%b" heap table_kept);
           if oracle_hex (Runtime.area_bytes ~heap ~table_kept) = hex then
             counts.same_areas <- counts.same_areas + 1
           else differ counts (Printf.sprintf "area heap=%b table_kept=%b" heap table_kept)
@@ -408,7 +444,7 @@ let () =
           if not (List.mem (first, area) !points) then points := Long_lists.append !points [ (first, area) ];
           let every_call = bit (field "numbers" numbers) and frees = bit (field "frees" frees) in
           let offset = int_of_string offset in
-          signatures.(offset) <- read_signature signature;
+          saw (body_key ~first ~area ~every_call ~frees offset);
           if Runtime.routine_names.(offset) <> name then
             differ counts (Printf.sprintf "routine %d is %s here, %s in the oracle" offset Runtime.routine_names.(offset) name);
           let block = Runtime.block ~first ~area ~heap:true ~frees
@@ -421,12 +457,13 @@ let () =
           let first = int_field "first" first in
           let heap = bit (field "heap" heap) and frees = bit (field "frees" frees) in
           let calls = field "calls" calls in
+          saw (Printf.sprintf "kept first=%d heap=%b frees=%b calls=%s" first heap frees calls);
           let block = Runtime.block ~first ~area:0 ~heap ~frees ~calls:(chosen_calls ~first calls) in
           let got =
             String.init Runtime.count (fun offset ->
                 match block.routines.(offset) with
-                | Runtime.Body _ | Runtime.Body_not_ported -> 'b'
-                | Runtime.Stub _ | Runtime.Stub_not_ported -> 's')
+                | Runtime_routine.Body _ -> 'b'
+                | Runtime_routine.Stub _ -> 's')
           in
           if got = kinds && string_of_int block.area_length = length then
             counts.same_kept <- counts.same_kept + 1
@@ -435,33 +472,40 @@ let () =
                              heap frees calls kinds length got block.area_length)
       | [ "reads"; first; area; index; name; signature; locals; hex ] ->
           let first = int_field "first" first in
-          ignore (int_field "area" area);
+          let area = int_field "area" area in
           let index = int_of_string index in
+          saw (Printf.sprintf "reads first=%d area=%d %d" first area index);
           if String_reads.names.(index) <> name then
             differ counts (Printf.sprintf "read %d is %s here, %s in the oracle" index String_reads.names.(index) name);
           routine_line ~what:(Printf.sprintf "reads first=%d %d %s" first index name)
             ~expected:(String.concat "\t" [ signature; locals; hex ])
-            (Runtime.Body (Runtime.reads ~first).(index))
+            (Runtime_routine.Body (Runtime.reads ~first).(index))
       | [ "arguments"; first; area; uses; index; name; signature; locals; hex ] ->
           let first = int_field "first" first in
-          ignore (int_field "area" area);
-          let uses = field "uses" uses in
-          let uses : Arguments_runtime.uses = { arguments = uses.[0] = '1'; numbers = uses.[1] = '1' } in
+          let area = int_field "area" area in
+          let uses_text = field "uses" uses in
+          let uses = read_uses uses_text in
           let index = int_of_string index in
+          saw (Printf.sprintf "arguments first=%d area=%d uses=%s %d" first area uses_text index);
           if Arguments_runtime.names.(index) <> name then
             differ counts (Printf.sprintf "argument routine %d is %s here, %s in the oracle" index Arguments_runtime.names.(index) name);
           (* The places the printer gives (WasmRuntime.roc): the WASI imports 2
              and 3, process.argv's global 1. *)
           let routines =
             Array.of_list (Runtime.arguments ~first ~uses ~sizes_import:2 ~values_import:3 ~global:1
-                             ~number_text_at:!number_text_at)
+                             ~number_text_at:(constant_address ()))
           in
-          let wanted = if index = Arguments_runtime.array_routine then uses.arguments else uses.numbers in
           routine_line ~what:(Printf.sprintf "arguments first=%d %d %s" first index name)
-            ~expected:(String.concat "\t" [ signature; locals; hex ])
-            (if wanted then Runtime.Body routines.(index) else Runtime.Stub routines.(index))
+            ~expected:(String.concat "\t" [ signature; locals; hex ]) routines.(index)
       | _ -> failwith ("compare_wasm_runtime: a line the format doesn't have: " ^ line))
     lines;
+  List.iter
+    (fun key ->
+      if not (Hashtbl.mem seen key) then begin
+        counts.differences <- counts.differences + 1;
+        print_endline ("MISSING " ^ key)
+      end)
+    expected_keys;
   let first, area = match !points with p :: _ -> p | [] -> failwith "compare_wasm_runtime: no body line" in
   let variant_file every_call frees =
     Printf.sprintf "runtime-numbers%d-frees%d.wasm" (Bool.to_int every_call) (Bool.to_int frees)
@@ -472,7 +516,7 @@ let () =
       let block = Runtime.block ~first ~area ~heap:true ~frees ~calls:(variant_calls ~first ~every_call) in
       let file = variant_file every_call frees in
       write_file (Filename.concat folder file)
-        (Encode.module_bytes (variant_module ~first ~area ~block ~signatures ()));
+        (Encode.module_bytes (variant_module ~first ~area ~block ()));
       Buffer.add_string manifest ("module\t" ^ file ^ "\n"))
     [ (false, false); (false, true); (true, false); (true, true) ];
   (* The allocator's sequence runs on a module of its own, its heap fresh. *)
@@ -480,7 +524,7 @@ let () =
   let sequence_block =
     Runtime.block ~first ~area ~heap:true ~frees:true ~calls:(variant_calls ~first ~every_call:false) in
   write_file (Filename.concat folder sequence_file)
-    (Encode.module_bytes (variant_module ~first ~area ~block:sequence_block ~signatures ()));
+    (Encode.module_bytes (variant_module ~first ~area ~block:sequence_block ()));
   Buffer.add_string manifest ("module\t" ^ sequence_file ^ "\n");
   (* The arrays' and objects' scenarios, on modules that free and that
      keep, each fresh, so a freed block's reuse is known. *)
@@ -490,7 +534,7 @@ let () =
       let block =
         Runtime.block ~first ~area ~heap:true ~frees ~calls:(variant_calls ~first ~every_call:false) in
       write_file (Filename.concat folder file)
-        (Encode.module_bytes (variant_module ~first ~area ~block ~signatures ()));
+        (Encode.module_bytes (variant_module ~first ~area ~block ()));
       Buffer.add_string manifest (Printf.sprintf "module\t%s\nheap\t%s\t%d\n" file file (Bool.to_int frees)))
     [ false; true ];
   (* Arguments' routines after the block, as a module whose program reads
@@ -504,18 +548,11 @@ let () =
     Runtime.arguments ~first ~uses:{ arguments = true; numbers = true } ~sizes_import:2 ~values_import:3
       ~global:1 ~number_text_at
   in
-  let constant =
-    let text = Arguments_runtime.number_text in
-    let b = Buffer.create 128 in
-    Buffer.add_int64_le b (Int64.of_int (String.length text));
-    Buffer.add_int64_le b (Int64.of_int (String.length text));
-    Buffer.add_string b text;
-    Buffer.contents b
-  in
+  let constant = String_layout.laid_out Arguments_runtime.number_text in
   write_file (Filename.concat folder arguments_file)
     (Encode.module_bytes
-       (variant_module ~first ~area ~block:arguments_block ~signatures
-          ~after:(Long_lists.mapi (fun index routine -> (Arguments_runtime.names.(index), routine)) arguments)
+       (variant_module ~first ~area ~block:arguments_block
+          ~after:(Long_lists.mapi (fun index routine -> (Arguments_runtime.names.(index), Runtime_routine.module_routine routine)) arguments)
           ~constants:[ (number_text_at, constant) ] ()));
   Buffer.add_string manifest (Printf.sprintf "module\t%s\narguments\t%s\n" arguments_file arguments_file);
   List.iter (fun l -> Buffer.add_string manifest (l ^ "\n"))
@@ -523,7 +560,7 @@ let () =
        ~sequence_file ~numbers:(oracle_numbers "oracles/vm/numbers"));
   write_file (Filename.concat folder "manifest.txt") (Buffer.contents manifest);
   Printf.printf
-    "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; %d not ported yet; kept %d of %d; areas %d of %d; constants %d of %d\n"
-    counts.same_bodies counts.bodies counts.same_stubs counts.stubs counts.not_ported
+    "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; kept %d of %d; areas %d of %d; constants %d of %d\n"
+    counts.same_bodies counts.bodies counts.same_stubs counts.stubs
     counts.same_kept counts.kept counts.same_areas counts.areas counts.same_constants counts.constants;
   if counts.differences > 0 then exit 1

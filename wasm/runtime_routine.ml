@@ -10,9 +10,19 @@ type t = {
 }
 
 (* A routine no path reaches: its type kept, no locals, its body the one
-   instruction unreachable (Printing.roc's unreachable_routine). Which
-   routines are stubs is Runtime.wanted's decision alone. *)
+   instruction unreachable (Printing.roc's unreachable_routine). *)
 let stub routine = { routine with locals = []; body = [ Wasm_instr.Unreachable ] }
+
+(* A routine as a module gets it: its body, or its stub. *)
+type chosen = Body of t | Stub of t
+
+(* The one home of the stub-or-body choice: [routine] whole when [wanted],
+   else its stub. Runtime.wanted decides it for the block, and
+   Arguments_runtime's uses for its routines. *)
+let chosen ~wanted routine = if wanted then Body routine else Stub (stub routine)
+
+(* The routine a module gets, body or stub. *)
+let module_routine = function Body routine | Stub routine -> routine
 
 (* A routine's locals past its [parameters], from its named locals and
    their types, by index: the one list a routine's names and its locals'

@@ -162,18 +162,17 @@ let number_instructions ~trap ~text_at =
    trap routine, and number_text's constant's address when the program
    calls Number. *)
 let routines ~uses ~allocate ~new_array ~value_push ~sizes_import ~values_import ~global ~trap
-    ~number_text_at : Runtime_routine.t list =
+    ~number_text_at : Runtime_routine.chosen list =
   let array : Runtime_routine.t = {
     signature = { parameters = []; results = [ I64 ] };
     locals = List.init 10 (fun i -> if i < 9 then Value_type.I32 else Value_type.I64);
     body = array_instructions ~allocate ~new_array ~value_push ~sizes_import ~values_import ~global;
   } in
-  let number_signature : Wasm_module.function_type = { parameters = [ I64 ]; results = [ F64 ] } in
-  let number : Runtime_routine.t =
-    if uses.numbers then
-      { signature = number_signature; locals = [ I32; I32; I32; I32; I64; I32 ];
-        body = number_instructions ~trap ~text_at:number_text_at }
-    else { signature = number_signature; locals = []; body = [ Wasm_instr.Unreachable ] }
-  in
+  let number : Runtime_routine.t = {
+    signature = { parameters = [ I64 ]; results = [ F64 ] };
+    locals = [ I32; I32; I32; I32; I64; I32 ];
+    body = number_instructions ~trap ~text_at:number_text_at;
+  } in
   if (not uses.arguments) && not uses.numbers then []
-  else [ (if uses.arguments then array else Runtime_routine.stub array); number ]
+  else
+    [ Runtime_routine.chosen ~wanted:uses.arguments array; Runtime_routine.chosen ~wanted:uses.numbers number ]

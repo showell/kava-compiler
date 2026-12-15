@@ -135,21 +135,13 @@ let wanted ~heap flags offset =
     else if index = print_boolean_routine || index = write_boolean_routine then flags.booleans_printed
     else flags.number_text_kept
 
-(* A routine of the block, as wanted decided it. *)
-type entry =
-  | Body of Runtime_routine.t
-  | Stub of Runtime_routine.t
-  (* A body or a stub whose group is not ported yet (Strings W2b,
-     NumberText W2c, Arrays and Objects W2d). *)
-  | Body_not_ported
-  | Stub_not_ported
-
-type t = { routines : entry array; flags : flags; area_length : int }
+(* The block's routines, each as wanted chose it. *)
+type t = { routines : Runtime_routine.chosen array; flags : flags; area_length : int }
 
 (* The block for a module whose first routine is [first], whose area is at
    [area], with a heap or not, its growths freeing or not ([frees], which
-   Arrays' and Objects' bodies read once they are ported), calling
-   [calls]. Each ported routine is placed by its named offset. *)
+   Arrays' and Objects' bodies read), calling [calls]. Each routine is
+   placed by its named offset. *)
 let block ~first ~area ~heap ~frees ~calls =
   let flags = decided_flags ~first ~heap ~calls in
   let own = first + own_offset in
@@ -242,11 +234,9 @@ let block ~first ~area ~heap ~frees ~calls =
   in
   let routines =
     Array.init count (fun offset ->
-        match ported offset, wanted ~heap flags offset with
-        | Some routine, true -> Body routine
-        | Some routine, false -> Stub (Runtime_routine.stub routine)
-        | None, true -> Body_not_ported
-        | None, false -> Stub_not_ported)
+        match ported offset with
+        | Some routine -> Runtime_routine.chosen ~wanted:(wanted ~heap flags offset) routine
+        | None -> invalid_arg (Printf.sprintf "Runtime.block: no routine at offset %d" offset))
   in
   { routines; flags; area_length = Memory_layout.area_length ~heap ~table_kept:flags.number_text_kept }
 

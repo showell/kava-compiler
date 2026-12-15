@@ -17,6 +17,29 @@ let tag_bits = Int64.shift_left string_tag 48
 (* A string's boxed bits, from its address. *)
 let boxed_bits at = Int64.add tag_bits (Int64.of_int at)
 
+(* The UTF-16 units of UTF-8 [text]: one a character, two past U+FFFF (a
+   lead byte from 0xF0), as StringLayout.roc's code_units counts them. *)
+let code_units text =
+  let units = ref 0 in
+  String.iter
+    (fun c ->
+      let byte = Char.code c in
+      if byte < 0x80 || byte >= 0xC0 then incr units;
+      if byte >= 0xF0 then incr units)
+    text;
+  !units
+
+(* A string constant's bytes as memory holds it (StringLayout.roc's
+   laid_out): its count of bytes, its count of units, its UTF-8 bytes,
+   zeros to 8. *)
+let laid_out text =
+  let b = Buffer.create (text_offset + String.length text + 8) in
+  Buffer.add_int64_le b (Int64.of_int (String.length text));
+  Buffer.add_int64_le b (Int64.of_int (code_units text));
+  Buffer.add_string b text;
+  Buffer.add_string b (String.make ((8 - (String.length text mod 8)) mod 8) '\000');
+  Buffer.contents b
+
 (* UTF-8's lead bytes: below continuation_low a character of 1 byte (one
    unit); a continuation byte below lead_two_bytes; from it a character of
    2 bytes, from lead_three_bytes 3, from lead_four_bytes 4 (2 UTF-16 units,
