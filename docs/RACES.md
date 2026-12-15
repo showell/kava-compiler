@@ -52,4 +52,21 @@ both medians with their spreads; the verdict in words.
 
 ## Verdicts
 
-None yet.
+### nibble, 21,000 rounds: kava-wasm 2.32x slower (2026-12-15)
+
+| contestant | median | min | max | spread |
+|---|---|---|---|---|
+| roc-wasm | 19.01 s | 18.98 s | 19.67 s | 3.7% |
+| kava-wasm | 44.14 s | 44.04 s | 44.91 s | 2.0% |
+
+- **Verdict:** kava-wasm is 2.32x slower than roc-wasm (medians of 3;
+  the gap is far wider than either spread).
+- **Commit:** kava-compiler 255fc04f (branch races, before its merge).
+- **Contestants:** Roc 0.1.0_RC1 (`--opt=speed --target=wasm32`), its
+  sources copied from roc-js-interpreter 13fc2eb6, last changed there at
+  10eacb3d; roc-wasm's module 8488 bytes, kava-wasm's 21027 bytes.
+- **Engine:** node v22.23.2, `--no-liftoff`.
+- **Box, as measured over the 6 timed runs:** steal at most 0.3%, others on
+  core 1 at most 0.0%, load 0.77 to 0.99 (the race's own runs); no other
+  job ran. Peak memory 49.9 MiB and 49.8 MiB. Every run's output matched
+  the oracle.
