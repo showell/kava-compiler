@@ -1,10 +1,10 @@
 kava-reader 1
 file	"type-power-number.kava"
 strip_edits	1
-strip_edits	0	{start=292, end=300, text=""}
+strip_edits	0	{start=310, end=318, text=""}
 checked_edits	2
-checked_edits	0	{start=292, end=300, text=""}
-checked_edits	1	{start=307, end=307, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-power-number.kava, line 3)\");"}
+checked_edits	0	{start=310, end=318, text=""}
+checked_edits	1	{start=325, end=325, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (type-power-number.kava, line 3)\");"}
 body_wraps	0
 uses	4
 uses	0	{name="x", index=1, line=3, column=7, role=Bound, code=Ordinary}

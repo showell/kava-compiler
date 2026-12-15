@@ -14,7 +14,7 @@
  (modules test_middle)
  (deps (glob_files_rec ../oracles/middle/programs/*.kava) ../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js
   ../oracles/middle/programs/benchmark_kava_programs/city.kava.checked.js)
- (libraries compiler middle tree_invariants strip_refusals)
+ (libraries roc compiler middle tree_invariants strip_refusals vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The typing leaves' unit cases (test_typing.ml): the Roc test blocks of

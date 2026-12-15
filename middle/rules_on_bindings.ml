@@ -38,11 +38,11 @@ let math_held (facts : Bindings_facts.t) =
     | Read name, Some library_name ->
       let power_note = if name = "pow" then " (`**` is the integer power)" else "" in
       refused Math found.position
-        (Printf.sprintf "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from lib/math.kava, which gives the same digits on every target%s" name library_name power_note)
+        (Printf.sprintf "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from kava/lib/math.kava, which gives the same digits on every target%s: kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do" name library_name power_note)
     | _ ->
       let what = match found.reading with Read name -> Printf.sprintf "`Math.%s` isn't one of kava's `Math` members" name | Other -> "`Math` is read only as a member, `Math.<name>`" in
       refused Math found.position
-        (Printf.sprintf "math: %s, which are %s: `**` is the integer power, and any other power is a function of your own" what listed))
+        (Printf.sprintf "math: %s, which are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what listed))
 
 let search_calls (facts : Bindings_facts.t) =
   List.filter_map (fun (site : builtin_call) -> match site.callee with Global_named "indexOfFrom" -> Some site.callee_position | _ -> None) facts.builtin_calls
@@ -115,6 +115,7 @@ let arity_held (facts : Bindings_facts.t) kinds =
       | Of_texts -> Coercions.arity_fault (Of_text method_name) called
       | Unknown -> Ok ())
     | Math_named member -> Coercions.arity_fault (Of_math member) given
+    | Global_named name when Builtin_table.is_canvas_host (Of_global name) -> Ok ()
     | Global_named name -> Coercions.arity_fault (Of_global name) given
   in
   let rec sites (listed : builtin_call list) =

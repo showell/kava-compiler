@@ -1,10 +1,10 @@
 kava-reader 1
 file	"type-power-untyped.kava"
 strip_edits	1
-strip_edits	0	{start=284, end=289, text=""}
+strip_edits	0	{start=302, end=307, text=""}
 checked_edits	2
-checked_edits	0	{start=284, end=289, text=""}
-checked_edits	1	{start=294, end=294, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (type-power-untyped.kava, line 3)\");"}
+checked_edits	0	{start=302, end=307, text=""}
+checked_edits	1	{start=312, end=312, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (type-power-untyped.kava, line 3)\");"}
 body_wraps	0
 uses	6
 uses	0	{name="k", index=1, line=3, column=7, role=Bound, code=Ordinary}

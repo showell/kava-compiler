@@ -10,28 +10,33 @@ type argument_rule = Index | Text | Number | Scalar | Convertible | Passed
 type builtin = Of_array of string | Of_text of string | Of_global of string | Of_math of string | Of_object of string
 
 (* Who a row's builtin belongs to: a class's method, or a global function. *)
-type row_owner = Method_of of owner | Global
+type row_owner = Method_of of owner | Global | Canvas_host
 
 (* How a builtin is used: called with its parameters (the signature
    table's), read as a constant (`Math.PI`, `Math.E`), or neither listed. *)
 type usage = Called of argument_rule list | Constant | Unlisted
 
 (* A builtin: its owner and name, its cost measure if the cost table names
-   it, its usage, and how many of its last parameters a call may leave out
-   (`optional`, 0 for nearly every builtin). *)
-type row = { row_owner : row_owner; name : string; measure : measure option; usage : usage; optional : int }
+   it, its usage, how many of its last parameters a call may leave out
+   (`optional`, 0 for nearly every builtin), and the type of what it
+   answers when the row says (`answer`: the canvas host's readings). *)
+type row = { row_owner : row_owner; name : string; measure : measure option; usage : usage; optional : int; answer : Kava_types.shape option }
 
-let row row_owner name measure parameters = { row_owner; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0 }
+let row row_owner name measure parameters =
+  { row_owner; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0; answer = None }
 
 (* A canvas host function the VM provides (vm/builtin_rules.ml's
    canvas_natives; its arguments as vm/canvas.ml reads them), called with
-   [parameters], the last [optional] of which the host defaults. *)
-let canvas ?(optional = 0) name parameters = { row_owner = Global; name; measure = None; usage = Called parameters; optional }
+   [parameters], the last [optional] of which the host defaults, answering
+   [answer]. Its row holds typed code alone: untyped code calls the host as
+   it always has, unchecked here, and the host's own name is no builtin
+   global (`goto.speed = 1` is a program's own business). *)
+let canvas ?(optional = 0) ?answer name parameters = { row_owner = Canvas_host; name; measure = None; usage = Called parameters; optional; answer }
 
 (* A member of `Math` read as a number, costing one. The Roc's signature
    table gives it one Number parameter, as every unnamed `Math` member
    (KavaCoercions.roc:182); a constant is no function. *)
-let constant name = { row_owner = Method_of Math; name; measure = Some One; usage = Constant; optional = 0 }
+let constant name = { row_owner = Method_of Math; name; measure = Some One; usage = Constant; optional = 0; answer = None }
 
 (* The rows: first the cost table's, in its order, one a method's owner
    (KavaCost.builtins lists `includes` once, for Array and String: two rows
@@ -143,9 +148,9 @@ let rows =
     canvas "penUp" [];
     canvas "penDown" [];
     canvas "goto" [ Number; Number ];
-    canvas "mouseX" [];
-    canvas "mouseY" [];
-    canvas "keyIsDown" [ Text ] ]
+    canvas ~answer:Number "mouseX" [];
+    canvas ~answer:Number "mouseY" [];
+    canvas ~answer:Boolean "keyIsDown" [ Text ] ]
 
 (* The rows by (owner, name), each key inserted once. *)
 let by_key =
@@ -178,7 +183,7 @@ let owner_name (owner : owner) = match owner with Array -> "Array" | String -> "
 let builtin_globals =
   let table = Hashtbl.create 32 in
   List.iter
-    (fun r -> match r.row_owner with Method_of owner -> Hashtbl.replace table (owner_name owner) () | Global -> Hashtbl.replace table r.name ())
+    (fun r -> match r.row_owner with Method_of owner -> Hashtbl.replace table (owner_name owner) () | Global -> Hashtbl.replace table r.name () | Canvas_host -> ())
     rows;
   Hashtbl.replace table "console" ();
   table
@@ -189,7 +194,10 @@ let object_members = List.filter_map (fun r -> if r.row_owner = Method_of Object
 
 let row_found builtin =
   let key = match builtin with Of_array name -> (Method_of Array, name) | Of_text name -> (Method_of String, name) | Of_global name -> (Global, name) | Of_math name -> (Method_of Math, name) | Of_object name -> (Method_of Object, name) in
-  Hashtbl.find_opt by_key key
+  match (Hashtbl.find_opt by_key key, builtin) with
+  | Some found, _ -> Some found
+  | None, Of_global name -> Hashtbl.find_opt by_key (Canvas_host, name)
+  | None, _ -> None
 
 let signature builtin =
   match (row_found builtin, builtin) with
@@ -200,5 +208,11 @@ let signature builtin =
   | (Some { usage = Unlisted; _ } | None), _ -> None
 
 let optional_count builtin = match row_found builtin with Some r -> r.optional | None -> 0
+
+let answer builtin = match row_found builtin with Some r -> r.answer | None -> None
+
+let is_canvas_host builtin : bool = match row_found builtin with Some { row_owner = Canvas_host; _ } -> true | Some _ | None -> false
+
+let canvas_host_names = List.filter_map (fun r -> if r.row_owner = Canvas_host then Some r.name else None) rows
 
 let is_constant builtin : bool = match row_found builtin with Some { usage = Constant; _ } -> true | Some { usage = Called _ | Unlisted; _ } | None -> false

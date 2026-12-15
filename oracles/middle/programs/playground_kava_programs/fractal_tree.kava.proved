@@ -1,2 +1,2 @@
 kava-proved 1
-refused	math	12	27	math: `Math.sin` is not in kava: its digits differ between engines; use `math_sin` from lib/math.kava, which gives the same digits on every target
+refused	math	12	27	math: `Math.sin` is not in kava: its digits differ between engines; use `math_sin` from kava/lib/math.kava, which gives the same digits on every target: kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do

@@ -1182,7 +1182,9 @@ and builtin_read ?(skip = 0) (state : State.t) ~(builtin : Builtin_table.builtin
   let count = List.length arguments in
   let held = if not (State.is_held_code state) then `Unheld else match Coercions.parameters builtin count with Ok parameters -> `Listed parameters | Error why -> `Unlisted why in
   let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
-  if skip = 0 then (match Coercions.arity_fault builtin { argument_count = count; has_spread; receiver } with Ok () -> () | Error why -> State.said_refused state at why);
+  (* The canvas host's rows hold typed code alone. *)
+  let is_arity_held : bool = skip = 0 && (State.is_held_code state || not (Builtin_table.is_canvas_host builtin)) in
+  if is_arity_held then (match Coercions.arity_fault builtin { argument_count = count; has_spread; receiver } with Ok () -> () | Error why -> State.said_refused state at why);
   let given =
     Long_lists.mapi
       (fun place_index (argument : Ast.element) ->
@@ -1238,9 +1240,8 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
       match (name, slot) with
       | "String", Global _ -> Plain Text
       | "Number", Global _ -> Plain Number
-      (* The canvas host's readings (vm/vm.ml's Sense natives). *)
-      | ("mouseX" | "mouseY"), (Global _ | Undeclared) -> Plain Number
-      | "keyIsDown", (Global _ | Undeclared) -> Plain Boolean
+      | _, (Global _ | Undeclared) -> (
+        match Builtin_table.answer (Of_global name) with Some shape -> Plain shape | None -> unknown (Written code) (Unanswered name))
       | _ -> unknown (Written code) (Unanswered name)
     end
   | Member { receiver = Name ("Math", Global _, _); key = method_name; _ } -> math_call state ~code ~method_name ~arguments ~at ~span

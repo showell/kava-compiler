@@ -1,10 +1,10 @@
 kava-reader 1
 file	"type-power-fraction.kava"
 strip_edits	1
-strip_edits	0	{start=259, end=264, text=""}
+strip_edits	0	{start=277, end=282, text=""}
 checked_edits	2
-checked_edits	0	{start=259, end=264, text=""}
-checked_edits	1	{start=269, end=269, text=" if (!($kava_is_i32(b))) $kava_fail(\"kava: type b: i32 failed (type-power-fraction.kava, line 3)\");"}
+checked_edits	0	{start=277, end=282, text=""}
+checked_edits	1	{start=287, end=287, text=" if (!($kava_is_i32(b))) $kava_fail(\"kava: type b: i32 failed (type-power-fraction.kava, line 3)\");"}
 body_wraps	0
 uses	4
 uses	0	{name="b", index=1, line=3, column=7, role=Bound, code=Ordinary}

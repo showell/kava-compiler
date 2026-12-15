@@ -67,6 +67,7 @@ let fix site value =
   | Joined, Shaped (Array_of _) -> "but its items are arrays: join each row in a loop, then join the rows' texts"
   | Joined, _ -> "but its items aren't numbers, booleans or strings: build the text in a loop"
   | (Signed | Argument Number), Shaped Text -> "but it is a string: write `Number(s)` of it"
+  | (Signed | Argument Number), Shaped Boolean -> "but it is a boolean: write `b ? 1 : 0` of it"
   | Argument Index, Shaped Number -> "but it is a number, which may hold a fraction: convert it, `toI64(...)`"
   | Argument Index, Shaped found -> Printf.sprintf "but it is %s: pass an i32 or an i64" (Kava_types.spelling found)
   | Argument Text, Shaped found -> Printf.sprintf "but it is %s: pass a string" (Kava_types.spelling found)
@@ -200,6 +201,8 @@ let arity_fix builtin receiver =
   | Of_math "max" -> "compare two at a time, `Math.max(a, Math.max(b, c))`"
   | Of_math "min" -> "compare two at a time, `Math.min(a, Math.min(b, c))`"
   | Of_global "parseInt" -> "pass the text and its radix, `parseInt(s, 10)`"
+  | Of_global "stroke" -> "pass the color, and the width if it isn't 1, `stroke(c, w)`"
+  | Of_global "text" -> "pass the words and the place, and the size if it isn't 16, `text(s, x, y, size)`"
   | Of_array "slice" -> Printf.sprintf "pass both ends, `slice(start, %s.length)`, or copy with `[...%s]`" name name
   | Of_text "slice" -> Printf.sprintf "pass both ends, `slice(start, %s.length)`" name
   | Of_text "split" -> Printf.sprintf "split on the separator alone, and keep the first parts, `%s.split(sep).slice(0, n)`" name
@@ -229,7 +232,10 @@ let count_fault ?(optional = 0) ~named ~wanted ~instead given =
   let noun = if wanted = 1 then "argument" else "arguments" in
   let fewest = wanted - optional in
   let wanted_said =
-    if wanted = 0 then "no arguments" else if optional = 0 then Printf.sprintf "exactly %d %s" wanted noun else Printf.sprintf "%d to %d arguments" fewest wanted
+    if wanted = 0 then "no arguments"
+    else if optional = 0 then Printf.sprintf "exactly %d %s" wanted noun
+    else if optional = 1 then Printf.sprintf "%d or %d arguments" fewest wanted
+    else Printf.sprintf "from %d to %d arguments" fewest wanted
   in
   let said = Printf.sprintf "arity: `%s` takes %s" named wanted_said in
   if given.has_spread then Error (Printf.sprintf "%s, and a spread passes any number: %s" said instead)

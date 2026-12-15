@@ -1077,9 +1077,11 @@ let () =
   same_text "near miss: a literal default, a negative number" (found_of_outcome "const [a = -1] = [1];\nconsole.log(a);\n") "found";
   (* Rules_on_bindings.math_held *)
   let members = "`floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`" in
-  let math what = Printf.sprintf "math: %s, which are %s: `**` is the integer power, and any other power is a function of your own" what members in
+  let math what = Printf.sprintf "math: %s, which are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what members in
   let library name library_name note =
-    Printf.sprintf "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from lib/math.kava, which gives the same digits on every target%s" name library_name note
+    Printf.sprintf
+      "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from kava/lib/math.kava, which gives the same digits on every target%s: kava has no modules yet, so put the library's text in front of the program's, as the canvas scenes' `.program` files do"
+      name library_name note
   in
   same_text "`Math.pow` is refused, naming the library's" (found_of_outcome "console.log(Math.pow(2, 3));\n") ("math 1:13 " ^ library "pow" "math_pow" " (`**` is the integer power)");
   same_text "`Math.sin` is refused, naming the library's" (found_of_outcome "console.log(Math.sin(1));\n") ("math 1:13 " ^ library "sin" "math_sin" "");
@@ -1415,7 +1417,7 @@ let () =
       ("`console.log` written by a template key", "console[`log`] = 1;\n", "builtins 1:1 " ^ over "over `console.log`");
       ("a member of `console` written by a computed key", "const k = \"log\";\nconsole[k] = 1;\n", "builtins 2:1 " ^ over "into `console`");
       ("`console.log` as a destructuring target", "[console.log] = [1];\n", "builtins 1:1 " ^ over "over `console.log`");
-      ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "math 1:1 math: `Math` is read only as a member, `Math.<name>`, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and any other power is a function of your own");
+      ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "math 1:1 math: `Math` is read only as a member, `Math.<name>`, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava");
       ("near miss: a local `Math` object's member written", "function f() {\n  const Math = { floor: 1 };\n  Math.floor = 2;\n  return Math.floor;\n}\nconsole.log(f());\n", "found");
       ("near miss: a local `console` object's member written", "const console = { log: 1 };\nconsole.log = 2;\n", "found");
       ("near miss: an ordinary object's property written", "const o = { floor: 1 };\no.floor = 2;\no[\"keys\"] = 3;\nconsole.log(o);\n", "found") ];
@@ -1913,16 +1915,32 @@ let () =
   same_text "`stroke` leaves its width out" (typed_outcome (typed_call "stroke(s)")) "typed";
   same_text "`text` leaves its size out" (typed_outcome (typed_call "text(s, n, n)")) "typed";
   same_text "`stroke` given three, its exact refusal" (typed_outcome (typed_call "stroke(s, n, n)"))
-    "typing 2:9 arity: `stroke` takes 1 to 2 arguments, and is given 3: pass exactly those";
+    "typing 2:9 arity: `stroke` takes 1 or 2 arguments, and is given 3: pass the color, and the width if it isn't 1, `stroke(c, w)`";
   same_text "a string where `line` takes a number, its exact refusal" (typed_outcome (typed_call "line(n, n, n, s)"))
     "typing 2:17 type: `s` is a built-in's number, which it converts to one, but it is a string: write `Number(s)` of it";
   same_text "`polygon` is refused in typed code, honestly" (typed_outcome (typed_call "polygon([[n, n], [n, n], [n, n]])"))
     "typing 2:10 type: `polygon` takes an array of [x, y] arrays, which the type rules don't type for the canvas host yet: draw the polygon from untyped code, or as lines";
   same_text "`onClick` is refused in typed code, honestly" (typed_outcome (typed_call "onClick(s)"))
     "typing 2:10 type: `onClick` takes a function the canvas host calls later, which typed code can't hand to the host: call `onClick` from untyped code";
-  same_text "near miss: `stroke` of three in untyped code is refused at arity" (step_of (typed_outcome "stroke(\"red\", 1, 2);\n")) "arity";
+  same_text "untyped `stroke` of three is accepted, as before the rows" (typed_outcome "stroke(\"red\", 1, 2);\n") "typed";
   same_text "near miss: `polygon` in untyped code is held as before" (typed_outcome "polygon([[1, 2], [3, 4], [5, 6]]);\n") "typed";
-  same_text "near miss: `stroke` of one in untyped code is held" (typed_outcome "stroke(\"red\");\n") "typed"
+  same_text "near miss: `stroke` of one in untyped code is held" (typed_outcome "stroke(\"red\");\n") "typed";
+  (* Untyped code calls the host as it always has: the rows hold typed code alone. *)
+  same_text "untyped `noFill(1)` is accepted, as the VM runs it" (typed_outcome "noFill(1);\n") "typed";
+  same_text "untyped `background(\"red\", 1)` is accepted, as the VM runs it" (typed_outcome "background(\"red\", 1);\n") "typed";
+  same_text "untyped `goto.speed = 1` is accepted: the host's name is no builtin global" (typed_outcome "goto.speed = 1;\n") "typed";
+  same_text "near miss: typed `noFill(1)` is refused by its arity" (typed_outcome (typed_call "noFill(n)"))
+    "typing 2:9 arity: `noFill` takes no arguments, and is given 1: call it with none";
+  (* The rows are the VM's canvas natives (vm/builtin_rules.ml's
+     canvas_natives), each named once, but for the three typed code can't
+     pass what they take. *)
+  let natives = Roc.Rlist.to_list (Roc.Rlist.map Builtin_rules.canvas_natives Heap.native_name) in
+  let untyped_natives = [ "polygon"; "onClick"; "onCollect" ] in
+  same_text "every canvas native has a row, but the three typed code can't call"
+    (String.concat " " (List.filter (fun name -> not (List.mem name untyped_natives)) natives))
+    (String.concat " " Builtin_table.canvas_host_names);
+  check "every row names a canvas native" (List.for_all (fun name -> List.mem name natives) Builtin_table.canvas_host_names);
+  check "the three untyped natives are natives" (List.for_all (fun name -> List.mem name natives) untyped_natives)
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;

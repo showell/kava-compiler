@@ -298,7 +298,7 @@ let () =
   same_text "a Map's iterator" (Typing_texts.reason (Map_iterator (Map_of (Text, Whole I32), call (member (name "m") "keys") [])))
     "is an iterator of a Map<string, i32>: walk it in place, `for (const k of m.keys())`";
   same_text "the power allow-list" Typing_texts.power_allowed
-    "`**` takes two i32s or two i64s (an integer literal takes the other side's type); any other power needs a function of your own, with no operator";
+    "`**` takes two i32s or two i64s (an integer literal takes the other side's type); a power of numbers is `math_pow(x, y)` from kava/lib/math.kava, with no operator";
   same_text "an operator's verb and compound" (Typing_texts.operator_verb Remainder ^ "|" ^ Typing_texts.operator_verb Less ^ "|" ^ Typing_texts.operator_verb Shift_left ^ "|" ^ Typing_texts.compound_text Shift_right_unsigned)
     "takes the remainder of|compares|combines|>>>="
 

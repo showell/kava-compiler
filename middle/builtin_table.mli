@@ -50,6 +50,19 @@ val signature : builtin -> argument_rule list option
    the host defaults: 1 for the canvas's `stroke` and `text`, else 0. *)
 val optional_count : builtin -> int
 
+(* The type of what a built-in answers, where its row says: the canvas
+   host's readings, `mouseX` and `mouseY` (numbers) and `keyIsDown` (a
+   boolean). *)
+val answer : builtin -> Kava_types.shape option
+
+(* Whether a global is one of the canvas host's functions, whose rows hold
+   typed code alone (the arity rule and the builtins rule pass untyped
+   code's calls by). *)
+val is_canvas_host : builtin -> bool
+
+(* The canvas host functions the table types, in its order. *)
+val canvas_host_names : string list
+
 (* Whether a builtin is a constant, read and never called: `Math.PI` and
    `Math.E`. *)
 val is_constant : builtin -> bool
