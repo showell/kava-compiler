@@ -104,33 +104,39 @@ function manifest_values(name)
   return out
 end
 
--- The MANIFEST's count of `.found` oracles refused at [step].
-function manifest_refused_at(step)
-  for l in lines(read(MANIFEST)) do
+-- The count named [key] in [manifest] (its fields but the last, joined
+-- by tabs: `programs`, `found-refused<tab>tokens`), or nil when no line or
+-- more than one has it.
+function manifest_count(manifest, key)
+  local found = nil
+  local n = 0
+  for l in lines(read(manifest)) do
     local parts = split(l, "\t")
-    if parts[1] == "found-refused" and #parts == 3 and parts[2] == step then return parts[3] end
+    if #parts >= 2 and join(take(parts, #parts - 1), "\t") == key and parse_int(parts[#parts]) ~= nil then
+      found = parts[#parts]
+      n = n + 1
+    end
   end
-  fail(WHO .. ": " .. MANIFEST .. " has no found-refused line for " .. step)
-  return nil
+  if n ~= 1 then return nil end
+  return found
 end
 
--- The MANIFEST's count of `.proved` oracles refused at [step].
-function manifest_proved_refused_at(step)
-  for l in lines(read(MANIFEST)) do
-    local parts = split(l, "\t")
-    if parts[1] == "proved-refused" and #parts == 3 and parts[2] == step then return parts[3] end
+-- Each count of [held] ({key, counted} pairs) against [manifest]'s. Each
+-- that differs is printed as one line, `MANIFEST-COUNT <manifest> <key>
+-- <counted> (MANIFEST says <n>)`, tab-separated, which
+-- scripts/oracle_edit.shale reads to recount after a deliberate edit; then
+-- the check fails. A key with no count line, or several, fails at once.
+function counts_held(manifest, held, label)
+  local differ = 0
+  for h in held do
+    local said = manifest_count(manifest, h[1])
+    if said == nil then fail(WHO .. ": " .. label .. ": " .. manifest .. " has no single count line `" .. h[1] .. "`") end
+    if said ~= tostring(h[2]) then
+      print("MANIFEST-COUNT\t" .. manifest .. "\t" .. h[1] .. "\t" .. h[2] .. "\t(MANIFEST says " .. said .. ")")
+      differ = differ + 1
+    end
   end
-  fail(WHO .. ": " .. MANIFEST .. " has no proved-refused line for " .. step)
-  return nil
-end
-
--- The MANIFEST's count of `.reader` oracles refused at [step].
-function manifest_reader_refused_at(step)
-  for l in lines(read(MANIFEST)) do
-    local parts = split(l, "\t")
-    if parts[1] == "reader-refused" and #parts == 3 and parts[2] == step then return parts[3] end
-  end
-  fail(WHO .. ": " .. MANIFEST .. " has no reader-refused line for " .. step)
+  if differ > 0 then fail(WHO .. ": " .. label .. ": " .. differ .. " counts differ from " .. manifest .. "'s (above); after a deliberate edit, scripts/oracle_edit.shale recounts them") end
   return nil
 end
 
@@ -145,7 +151,7 @@ function check_digest()
     fail(WHO .. ": 3 middle oracle digest: " .. m.groups[1] .. " files under " .. PROGRAMS .. ", but " .. MANIFEST .. " says " .. manifest_value("files"))
   end
   if m.groups[2] ~= manifest_value("digest") then
-    fail(WHO .. ": 3 middle oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away by hand: run scripts/refresh_middle_oracles.shale")
+    fail(WHO .. ": 3 middle oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away and not recounted: a deliberate edit is recounted by scripts/oracle_edit.shale")
   end
   print("ok   3 middle oracle digest: " .. m.groups[1] .. " files as the refresh left them (" .. r.ms .. " ms)")
   return nil
@@ -279,32 +285,20 @@ function check_counts()
   if #missing > 0 then fail(WHO .. ": 3 middle counts: programs without exactly one output a mode: " .. join(take(sort(missing), 5), ", ")) end
   local n = #keys(programs)
   local said = {}
-  if tostring(n) ~= manifest_value("programs") then fail(WHO .. ": 3 middle counts: " .. n .. " programs, but " .. MANIFEST .. " says " .. manifest_value("programs")) end
+  local held = {{"programs", n}}
   for mode in MODES do
-    for kind in {"js", "refusal"} do
-      local name = mode .. "-" .. kind
-      if tostring(counts[name]) ~= manifest_value(name) then
-        fail(WHO .. ": 3 middle counts: " .. counts[name] .. " " .. name .. " outputs, but " .. MANIFEST .. " says " .. manifest_value(name))
-      end
-    end
+    for kind in {"js", "refusal"} do push(held, {mode .. "-" .. kind, counts[mode .. "-" .. kind]}) end
     push(said, mode .. " " .. counts[mode .. "-js"] .. " js, " .. counts[mode .. "-refusal"] .. " refused")
   end
-  if tostring(found) ~= manifest_value("found-found") then fail(WHO .. ": 3 middle counts: " .. found .. " Found oracles, but " .. MANIFEST .. " says " .. manifest_value("found-found")) end
-  for s in FOUND_STEPS do
-    if tostring(refused_at[s]) ~= manifest_refused_at(s) then fail(WHO .. ": 3 middle counts: " .. refused_at[s] .. " oracles refused at " .. s .. ", but " .. MANIFEST .. " says " .. manifest_refused_at(s)) end
-  end
-  if tostring(reader_read) ~= manifest_value("reader-read") then fail(WHO .. ": 3 middle counts: " .. reader_read .. " .reader oracles read, but " .. MANIFEST .. " says " .. manifest_value("reader-read")) end
-  for s in READER_STEPS do
-    if tostring(reader_refused_at[s]) ~= manifest_reader_refused_at(s) then fail(WHO .. ": 3 middle counts: " .. reader_refused_at[s] .. " .reader oracles refused at " .. s .. ", but " .. MANIFEST .. " says " .. manifest_reader_refused_at(s)) end
-  end
-  if tostring(proved_read) ~= manifest_value("proved-read") then fail(WHO .. ": 3 middle counts: " .. proved_read .. " .proved oracles read, but " .. MANIFEST .. " says " .. manifest_value("proved-read")) end
-  if tostring(proved_judged) ~= manifest_value("proved-judged") then fail(WHO .. ": 3 middle counts: " .. proved_judged .. " .proved oracles judged, but " .. MANIFEST .. " says " .. manifest_value("proved-judged")) end
-  for s in FOUND_STEPS do
-    if tostring(proved_refused_at[s]) ~= manifest_proved_refused_at(s) then fail(WHO .. ": 3 middle counts: " .. proved_refused_at[s] .. " .proved oracles refused at " .. s .. ", but " .. MANIFEST .. " says " .. manifest_proved_refused_at(s)) end
-  end
-  for s in READ_STEPS do
-    if tostring(proved_refused_at[s]) ~= manifest_proved_refused_at(s) then fail(WHO .. ": 3 middle counts: " .. proved_refused_at[s] .. " .proved oracles refused at " .. s .. ", but " .. MANIFEST .. " says " .. manifest_proved_refused_at(s)) end
-  end
+  push(held, {"found-found", found})
+  for s in FOUND_STEPS do push(held, {"found-refused\t" .. s, refused_at[s]}) end
+  push(held, {"reader-read", reader_read})
+  for s in READER_STEPS do push(held, {"reader-refused\t" .. s, reader_refused_at[s]}) end
+  push(held, {"proved-read", proved_read})
+  push(held, {"proved-judged", proved_judged})
+  for s in FOUND_STEPS do push(held, {"proved-refused\t" .. s, proved_refused_at[s]}) end
+  for s in READ_STEPS do push(held, {"proved-refused\t" .. s, proved_refused_at[s]}) end
+  counts_held(MANIFEST, held, "3 middle counts")
   push(said, "found " .. found .. ", " .. (#founds - found) .. " refused")
   push(said, "reader " .. reader_read .. ", " .. (#readers - reader_read) .. " refused")
   push(said, "proved " .. proved_read .. " (" .. proved_judged .. " judged), " .. (#proveds - proved_read) .. " refused")
@@ -449,7 +443,7 @@ function check_found_extras(steps)
     if not has_key(names, sub(basename(c), 1, -6)) then push(wrong, c .. ": no program of " .. EXTRAS .. " is its source") end
   end
   local n = #keys(names)
-  if tostring(n) ~= manifest_value("found-extras") then push(wrong, n .. " programs in " .. EXTRAS .. ", but " .. MANIFEST .. " says " .. manifest_value("found-extras")) end
+  counts_held(MANIFEST, {{"found-extras", n}}, "3 middle found extras")
   local founds = 0
   local refused = 0
   local paired = 0

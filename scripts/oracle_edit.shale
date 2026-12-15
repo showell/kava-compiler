@@ -1,0 +1,154 @@
+-- budget: steps=400000000 reads=20000 read_bytes=268435456 arena_bytes=1073741824
+-- scripts/oracle_edit.shale: after a deliberate edit to oracle files (an
+-- oracle changed by hand to the OCaml's intended behaviour, a program's
+-- copy, a new test's files), it recomputes what the gates hold the
+-- oracles to, and prints what moved. From the repository's root:
+--
+--   shale scripts/oracle_edit.shale
+--
+-- The oracles are this repository's own (oracles/README.md): an edit is a
+-- normal commit, its reason in the commit message. The gates stay strict:
+-- each checks a digest of every file and its MANIFEST's counts, so an edit
+-- this script has not recounted still fails them. It takes no arguments
+-- and does every layer, so it can't miss the one an edit touched:
+--
+-- - each layer's digest and file count (checks/oracle_digest.exe, as the
+--   gates run it): the front end's over oracles/front_end/inputs and
+--   oracles/front_end/extra, and its `inputs` (every file under inputs but
+--   the `.tree` oracles, as compare_resolved_trees counts them); the
+--   middle's, the VM's and the wasm's over their `programs`;
+-- - each count the middle, VM and wasm gates hold (their own counts, one
+--   home): it runs each gate script, which prints every count that differs
+--   from its MANIFEST as a `MANIFEST-COUNT` line, takes those counts, and
+--   runs the gate again until it passes (the VM gate's include
+--   oracles/vm/numbers/MANIFEST's line counts);
+-- - the wasm MANIFEST's `manifest-digest`, git's hash of the lines above
+--   it, after its counts.
+--
+-- A gate that still fails, or fails with no count to take, stops it with
+-- the gate's output: the edit breaks another of its checks (a stated
+-- refusal, a format, a refusal that disagrees with its .found). It never
+-- changes a commit, a build key, a printer's hash or a listing line; and it
+-- never runs gates.shale's compares, which say whether the port agrees
+-- with the edited oracles. It needs `dune build` first.
+
+const WHO = "scripts/oracle_edit.shale"
+const FRONT_END = "oracles/front_end/MANIFEST"
+const WASM_MANIFEST = "oracles/wasm/MANIFEST"
+-- Each layer whose gate holds its counts: the gate, and the MANIFEST and
+-- the folder its digest covers.
+const GATED = {
+  {name = "middle", gate = "scripts/middle_oracles_gate.shale", manifest = "oracles/middle/MANIFEST", programs = "oracles/middle/programs"},
+  {name = "vm", gate = "scripts/vm_oracles_gate.shale", manifest = "oracles/vm/MANIFEST", programs = "oracles/vm/programs"},
+  {name = "wasm", gate = "scripts/wasm_oracles_gate.shale", manifest = "oracles/wasm/MANIFEST", programs = "oracles/wasm/programs"},
+}
+-- How many times a gate is run for one layer: once to read its counts,
+-- once to pass, and one more for a count a later check names.
+const ROUNDS = 4
+
+-- [manifest]'s line whose fields but the last are [key] (joined by tabs),
+-- given [value] as its last field; only a line whose value is a count
+-- when [counted]. Gives the move, `<manifest>: <key> <old> -> <new>`, or
+-- nil when it was already so. Exactly one line must match.
+function set_line(manifest, key, value, counted)
+  local out = {}
+  local n = 0
+  local old = nil
+  for l in lines(read(manifest)) do
+    local parts = split(l, "\t")
+    local is_it = #parts >= 2 and join(take(parts, #parts - 1), "\t") == key
+    if is_it and counted and parse_int(parts[#parts]) == nil then is_it = false end
+    if is_it then
+      n = n + 1
+      old = parts[#parts]
+      push(out, key .. "\t" .. value)
+    else
+      push(out, l)
+    end
+  end
+  if n ~= 1 then fail(WHO .. ": " .. manifest .. " has " .. n .. " lines `" .. key .. "`, not one") end
+  if old == tostring(value) then return nil end
+  replace(manifest, join(out, "\n") .. "\n")
+  return manifest .. ": " .. re_replace(key, "\t", " ") .. " " .. old .. " -> " .. value
+end
+
+-- checks/oracle_digest.exe over [folders]: {files, digest}.
+function digest_of(folders)
+  local argv = {"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--"}
+  for f in folders do push(argv, f) end
+  local r = must(run(argv, {timeout_ms = 120000, tail = 5}))
+  local m = re_find(r.out, "files (\\d+) under " .. folders[1] .. "[,;].*digest ([0-9a-f]+)")
+  if m == nil then fail(WHO .. ": oracle_digest gave no digest: " .. r.out) end
+  return {files = m.groups[1], digest = m.groups[2]}
+end
+
+-- The wasm MANIFEST's last line, git's hash of the lines above it.
+function wasm_manifest_digest()
+  local all = lines(trim(read(WASM_MANIFEST)))
+  if re_find(all[#all], "^manifest-digest\t[0-9a-f]+$") == nil then fail(WHO .. ": " .. WASM_MANIFEST .. "'s last line is no manifest-digest") end
+  local body = join(take(all, #all - 1), "\n") .. "\n"
+  local hash = trim(must(run({"git", "hash-object", "--no-filters", "--stdin"}, {stdin = body, timeout_ms = 30000, tail = 2})).out)
+  return set_line(WASM_MANIFEST, "manifest-digest", hash, false)
+end
+
+function moved_into(moves, move)
+  if move ~= nil then push(moves, move) end
+  return nil
+end
+
+function front_end(moves)
+  local d = digest_of({"oracles/front_end/inputs", "oracles/front_end/extra"})
+  local inputs = 0
+  for p in glob("oracles/front_end/inputs/**/*") do
+    if not is_dir(p) and not ends_with(p, ".tree") then inputs = inputs + 1 end
+  end
+  moved_into(moves, set_line(FRONT_END, "files", d.files, true))
+  moved_into(moves, set_line(FRONT_END, "digest", d.digest, false))
+  moved_into(moves, set_line(FRONT_END, "inputs", inputs, true))
+  return nil
+end
+
+-- One gated layer: its digest, then its gate's counts until it passes.
+function gated(layer, moves)
+  local d = digest_of({layer.programs})
+  moved_into(moves, set_line(layer.manifest, "files", d.files, true))
+  moved_into(moves, set_line(layer.manifest, "digest", d.digest, false))
+  for round = 1, ROUNDS do
+    if layer.name == "wasm" then moved_into(moves, wasm_manifest_digest()) end
+    local r = run({"shale", layer.gate}, {timeout_ms = 300000, tail = 200})
+    if r.ended == "exit" and r.code == 0 then return nil end
+    local taken = 0
+    for h in re_lines(r.out, "^MANIFEST-COUNT\t") do
+      local f = split(h.text, "\t")
+      if #f < 5 then fail(WHO .. ": a count line it can't read: " .. h.text) end
+      local key = join(take(last(f, #f - 2), #f - 4), "\t")
+      moved_into(moves, set_line(f[2], key, f[#f - 1], true))
+      taken = taken + 1
+    end
+    if taken == 0 then
+      print(r.out)
+      fail(WHO .. ": " .. layer.gate .. " fails on something other than a count (above): the edit breaks one of its checks")
+    end
+  end
+  fail(WHO .. ": " .. layer.gate .. " still fails after " .. ROUNDS .. " recounts")
+  return nil
+end
+
+function main()
+  must(run({"dune", "build", "--root", ".", "checks/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
+  local moves = {}
+  front_end(moves)
+  for layer in GATED do gated(layer, moves) end
+  local changed = trim(must(run({"git", "status", "--porcelain", "--untracked-files=all", "--", "oracles"}, {timeout_ms = 30000, whole = 4000000})).out)
+  local files = 0
+  if changed ~= "" then files = #lines(changed) end
+  if #moves == 0 then
+    print("oracle_edit: nothing moved; " .. files .. " files under oracles/ differ from the last commit")
+  else
+    for m in moves do print("moved " .. m) end
+    print("oracle_edit: " .. #moves .. " MANIFEST lines moved; " .. files .. " files under oracles/ differ from the last commit; the middle, VM and wasm gates pass")
+  end
+  return nil
+end
+
+main()

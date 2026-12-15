@@ -30,11 +30,11 @@
 --   (a digest) or not (its boundary alone) as its line says;
 -- - golden (M5): one recorded golden held to node: GOLDEN_PORT's
 --   `.wasm-run` is what node prints running its original as kava strips it
---   (oracles/middle's strip, at the same roc-js-interpreter commit), which
---   is what roc-js-interpreter's wasm/programs.shale holds the port's
---   module to; and the MANIFEST's `programs-verdict`, that script's last
---   line at the commit, names as many ports compiled and refused as the
---   oracles hold. oracles/middle at another commit fails: refresh both.
+--   (oracles/middle's strip, seeded at the same commit). oracles/middle
+--   seeded at another commit fails: reseed both. (The MANIFEST's
+--   `programs-verdict`, the seed's verdict, is a record of the seed; the
+--   gate no longer holds the counts to it, since a deliberate edit to a
+--   port's outcome moves them.)
 --
 -- Whether roc-js-interpreter moved since the seed is
 -- scripts/seed_status.shale's, which the gates never run.
@@ -67,6 +67,42 @@ function manifest_values(name)
   return out
 end
 
+-- The count named [key] in [manifest] (its fields but the last, joined
+-- by tabs: `programs`, `found-refused<tab>tokens`), or nil when no line or
+-- more than one has it.
+function manifest_count(manifest, key)
+  local found = nil
+  local n = 0
+  for l in lines(read(manifest)) do
+    local parts = split(l, "\t")
+    if #parts >= 2 and join(take(parts, #parts - 1), "\t") == key and parse_int(parts[#parts]) ~= nil then
+      found = parts[#parts]
+      n = n + 1
+    end
+  end
+  if n ~= 1 then return nil end
+  return found
+end
+
+-- Each count of [held] ({key, counted} pairs) against [manifest]'s. Each
+-- that differs is printed as one line, `MANIFEST-COUNT <manifest> <key>
+-- <counted> (MANIFEST says <n>)`, tab-separated, which
+-- scripts/oracle_edit.shale reads to recount after a deliberate edit; then
+-- the check fails. A key with no count line, or several, fails at once.
+function counts_held(manifest, held, label)
+  local differ = 0
+  for h in held do
+    local said = manifest_count(manifest, h[1])
+    if said == nil then fail(WHO .. ": " .. label .. ": " .. manifest .. " has no single count line `" .. h[1] .. "`") end
+    if said ~= tostring(h[2]) then
+      print("MANIFEST-COUNT\t" .. manifest .. "\t" .. h[1] .. "\t" .. h[2] .. "\t(MANIFEST says " .. said .. ")")
+      differ = differ + 1
+    end
+  end
+  if differ > 0 then fail(WHO .. ": " .. label .. ": " .. differ .. " counts differ from " .. manifest .. "'s (above); after a deliberate edit, scripts/oracle_edit.shale recounts them") end
+  return nil
+end
+
 function check_digest()
   if lines(read(MANIFEST))[1] ~= "kava-wasm-oracles 1" then fail(WHO .. ": 3 wasm: " .. MANIFEST .. " is not `kava-wasm-oracles 1`") end
   local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
@@ -76,13 +112,13 @@ function check_digest()
     fail(WHO .. ": 3 wasm oracle digest failed")
   end
   if m.groups[1] ~= manifest_value("files") then fail(WHO .. ": 3 wasm oracle digest: " .. m.groups[1] .. " files under " .. PROGRAMS .. ", but " .. MANIFEST .. " says " .. manifest_value("files")) end
-  if m.groups[2] ~= manifest_value("digest") then fail(WHO .. ": 3 wasm oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away by hand: run scripts/refresh_wasm_oracles.shale") end
+  if m.groups[2] ~= manifest_value("digest") then fail(WHO .. ": 3 wasm oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away and not recounted: a deliberate edit is recounted by scripts/oracle_edit.shale") end
   local all = lines(trim(read(MANIFEST)))
   local own = re_find(all[#all], "^manifest-digest\t([0-9a-f]+)$")
   if own == nil then fail(WHO .. ": 3 wasm oracle digest: " .. MANIFEST .. "'s last line is no `manifest-digest <hash>`") end
   local body = join(take(all, #all - 1), "\n") .. "\n"
   local hash = trim(must(run({"git", "hash-object", "--no-filters", "--stdin"}, {stdin = body, timeout_ms = 30000, tail = 2})).out)
-  if hash ~= own.group then fail(WHO .. ": 3 wasm oracle digest: " .. MANIFEST .. " differs from the refresh's (its manifest-digest); it was edited by hand: run scripts/refresh_wasm_oracles.shale") end
+  if hash ~= own.group then fail(WHO .. ": 3 wasm oracle digest: " .. MANIFEST .. " differs from the refresh's (its manifest-digest); it was edited and not recounted: a deliberate edit is recounted by scripts/oracle_edit.shale") end
   print("ok   3 wasm oracle digest: " .. m.groups[1] .. " files and " .. MANIFEST .. " as the refresh left them (" .. r.ms .. " ms)")
   return nil
 end
@@ -156,11 +192,8 @@ function check_counts()
   local orphans = {}
   for p in keys(files) do if not has_key(owned, p) then push(orphans, p) end end
   if #orphans > 0 then fail(WHO .. ": 3 wasm counts: files that are no input's or no input's oracle: " .. join(take(sort(orphans), 5), ", ")) end
-  local want = {{"ports-compiled", c.compiled}, {"ports-refused", c.refused}, {"ports", c.compiled + c.refused}, {"checked-out", c.checked},
-    {"traps", c.traps}, {"refused", c.refused_programs}, {"runs", c.runs}, {"refusals", c.refusals}, {"counted", c.counted}, {"exports", c.exports}}
-  for w in want do
-    if tostring(w[2]) ~= manifest_value(w[1]) then fail(WHO .. ": 3 wasm counts: " .. w[2] .. " " .. w[1] .. ", but " .. MANIFEST .. " says " .. manifest_value(w[1])) end
-  end
+  counts_held(MANIFEST, {{"ports-compiled", c.compiled}, {"ports-refused", c.refused}, {"ports", c.compiled + c.refused}, {"checked-out", c.checked},
+    {"traps", c.traps}, {"refused", c.refused_programs}, {"runs", c.runs}, {"refusals", c.refusals}, {"counted", c.counted}, {"exports", c.exports}}, "3 wasm counts")
   print("ok   3 wasm counts: " .. c.inputs .. " inputs (" .. c.compiled .. " ports compiled, " .. c.refused .. " refused, " .. c.traps .. " traps, " .. c.refused_programs .. " refused programs, " .. manifest_value("races") .. " races, " .. c.exports .. " canvas modules); " .. c.runs .. " runs, " .. c.counted .. " counted with pages, " .. c.refusals .. " refusals, " .. c.exports .. " export boundaries, each in its format, as " .. MANIFEST .. " says")
   return nil
 end
@@ -230,7 +263,7 @@ function check_races_and_canvas()
       end
     end
   end
-  if tostring(#races) ~= manifest_value("races") or tostring(#canvas) ~= manifest_value("canvas") then fail(WHO .. ": 3 wasm races: " .. #races .. " race lines and " .. #canvas .. " canvas lines, but " .. MANIFEST .. " says " .. manifest_value("races") .. " and " .. manifest_value("canvas")) end
+  counts_held(MANIFEST, {{"races", #races}, {"canvas", #canvas}}, "3 wasm races")
   local all_canvas = glob(PROGRAMS .. "/canvas/*.kava")
   if #all_canvas ~= #canvas then fail(WHO .. ": 3 wasm canvas: " .. #all_canvas .. " canvas inputs, " .. #canvas .. " named") end
   print("ok   3 wasm races and canvas: " .. #races .. " races, each run to exit 0 and counted, and " .. #canvas .. " canvas modules, each with its export boundary, " .. digests .. " digests run and counted")
@@ -246,15 +279,8 @@ function middle_value(name)
   return nil
 end
 
--- M5: one recorded golden held to node, and the verdict it stands on.
+-- M5: one recorded golden held to node.
 function check_golden()
-  local verdict = manifest_value("programs-verdict")
-  local m = re_find(verdict, "^wasm/programs: ([0-9]+) typed ports .* ([0-9]+) ports came to the refusals they wait on, ([0-9]+) trapped .* and ([0-9]+) programs came to their refusals$")
-  if m == nil then fail(WHO .. ": 3 wasm golden: " .. MANIFEST .. "'s programs-verdict is not wasm/programs.shale's passing line: " .. verdict) end
-  local said = {{"ports-compiled", m.groups[1]}, {"ports-refused", m.groups[2]}, {"traps", m.groups[3]}, {"refused", m.groups[4]}}
-  for s in said do
-    if s[2] ~= manifest_value(s[1]) then fail(WHO .. ": 3 wasm golden: wasm/programs.shale's verdict names " .. s[2] .. " " .. s[1] .. ", the oracles " .. manifest_value(s[1])) end
-  end
   if middle_value("commit") ~= manifest_value("commit") then
     fail(WHO .. ": 3 wasm golden: " .. MIDDLE .. " is at " .. sub(middle_value("commit"), 1, 8) .. ", the wasm oracles at " .. sub(manifest_value("commit"), 1, 8) .. ": the golden is held through the middle's strip at the wasm oracles' commit; refresh both (scripts/refresh_middle_oracles.shale, then scripts/refresh_wasm_oracles.shale)")
   end
@@ -265,7 +291,7 @@ function check_golden()
   local r = run({"node", real(strip)}, {timeout_ms = 60000, whole = 1000000, want = WANT_NODE})
   if r.ended ~= "exit" then fail(WHO .. ": 3 wasm golden: node " .. strip .. " ended " .. r.ended) end
   if r.out .. "[exit " .. r.code .. "]\n" ~= read(golden) then fail(WHO .. ": 3 wasm golden: " .. golden .. " is not what node prints running " .. strip .. ": " .. json_write(sub(r.out, 1, 400))) end
-  print("ok   3 wasm golden: " .. golden .. " is node's run of its original's strip, and the oracles' counts are wasm/programs.shale's passing verdict at " .. sub(manifest_value("commit"), 1, 8))
+  print("ok   3 wasm golden: " .. golden .. " is node's run of its original's strip, oracles/middle's at the same seed, " .. sub(manifest_value("commit"), 1, 8))
   return nil
 end
 

@@ -82,6 +82,42 @@ function manifest_values(name)
   return out
 end
 
+-- The count named [key] in [manifest] (its fields but the last, joined
+-- by tabs: `programs`, `found-refused<tab>tokens`), or nil when no line or
+-- more than one has it.
+function manifest_count(manifest, key)
+  local found = nil
+  local n = 0
+  for l in lines(read(manifest)) do
+    local parts = split(l, "\t")
+    if #parts >= 2 and join(take(parts, #parts - 1), "\t") == key and parse_int(parts[#parts]) ~= nil then
+      found = parts[#parts]
+      n = n + 1
+    end
+  end
+  if n ~= 1 then return nil end
+  return found
+end
+
+-- Each count of [held] ({key, counted} pairs) against [manifest]'s. Each
+-- that differs is printed as one line, `MANIFEST-COUNT <manifest> <key>
+-- <counted> (MANIFEST says <n>)`, tab-separated, which
+-- scripts/oracle_edit.shale reads to recount after a deliberate edit; then
+-- the check fails. A key with no count line, or several, fails at once.
+function counts_held(manifest, held, label)
+  local differ = 0
+  for h in held do
+    local said = manifest_count(manifest, h[1])
+    if said == nil then fail(WHO .. ": " .. label .. ": " .. manifest .. " has no single count line `" .. h[1] .. "`") end
+    if said ~= tostring(h[2]) then
+      print("MANIFEST-COUNT\t" .. manifest .. "\t" .. h[1] .. "\t" .. h[2] .. "\t(MANIFEST says " .. said .. ")")
+      differ = differ + 1
+    end
+  end
+  if differ > 0 then fail(WHO .. ": " .. label .. ": " .. differ .. " counts differ from " .. manifest .. "'s (above); after a deliberate edit, scripts/oracle_edit.shale recounts them") end
+  return nil
+end
+
 function check_digest()
   local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
   local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
@@ -93,7 +129,7 @@ function check_digest()
     fail(WHO .. ": 3 vm oracle digest: " .. m.groups[1] .. " files under " .. PROGRAMS .. ", but " .. MANIFEST .. " says " .. manifest_value("files"))
   end
   if m.groups[2] ~= manifest_value("digest") then
-    fail(WHO .. ": 3 vm oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away by hand: run scripts/refresh_vm_oracles.shale")
+    fail(WHO .. ": 3 vm oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away and not recounted: a deliberate edit is recounted by scripts/oracle_edit.shale")
   end
   print("ok   3 vm oracle digest: " .. m.groups[1] .. " files as the refresh left them (" .. r.ms .. " ms)")
   return nil
@@ -175,12 +211,9 @@ function check_counts()
   for p in keys(files) do if not has_key(owned, p) then push(orphans, p) end end
   if #orphans > 0 then fail(WHO .. ": 3 vm counts: files that are no input's or no input's oracle: " .. join(take(sort(orphans), 5), ", ")) end
   local inputs = #console + #canvas
-  local want = {{"inputs", inputs}, {"out-exit-0", c.exit0}, {"out-exit-1", c.exit1},
+  counts_held(MANIFEST, {{"inputs", inputs}, {"out-exit-0", c.exit0}, {"out-exit-1", c.exit1},
     {"counts", c.counted}, {"counts-none", c.uncounted}, {"logs", c.logs}, {"rails", c.rails},
-    {"places", c.places}, {"canvas-places", c.canvas_places}}
-  for w in want do
-    if tostring(w[2]) ~= manifest_value(w[1]) then fail(WHO .. ": 3 vm counts: " .. w[2] .. " " .. w[1] .. ", but " .. MANIFEST .. " says " .. manifest_value(w[1])) end
-  end
+    {"places", c.places}, {"canvas-places", c.canvas_places}}, "3 vm counts")
   print("ok   3 vm counts: " .. inputs .. " inputs; " .. #console .. " console (" .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.counted .. " counted on both schedules, " .. c.uncounted .. " refused), " .. c.logs .. " canvas logs, " .. c.rails .. " rails, as " .. MANIFEST .. " says")
   print("ok   3 vm places: " .. c.places .. " .places, one for each console input that compiles, and " .. c.canvas_places .. " .canvas-places, one for each canvas input, as " .. MANIFEST .. " says")
   return nil
@@ -248,9 +281,9 @@ function check_playground()
     if not exists(oracle) then push(missing, oracle) end
   end
   if #missing > 0 then fail(WHO .. ": 3 vm playground: no oracle for " .. join(missing, ", ")) end
-  for k in KINDS do
-    if tostring(by[k]) ~= manifest_value("playground-" .. k) then fail(WHO .. ": 3 vm playground: " .. by[k] .. " " .. k .. " programs named, but " .. MANIFEST .. " says " .. manifest_value("playground-" .. k)) end
-  end
+  local held = {}
+  for k in KINDS do push(held, {"playground-" .. k, by[k]}) end
+  counts_held(MANIFEST, held, "3 vm playground")
   print("ok   3 vm playground: " .. #listed .. " programs (" .. by.kava .. " kava, " .. by.console .. " console, " .. by.canvas .. " canvas), each with its oracle")
   return nil
 end
@@ -259,10 +292,11 @@ function check_extras()
   local sources = sort(glob(EXTRA .. "/*.js"))
   local copies = sort(glob(PROGRAMS .. "/vm-extra/*.js"))
   if #sources == 0 then fail(WHO .. ": 3 vm extras: no input under " .. EXTRA) end
-  if tostring(#sources) ~= manifest_value("extras") or #copies ~= #sources then fail(WHO .. ": 3 vm extras: " .. #sources .. " under " .. EXTRA .. ", " .. #copies .. " under " .. PROGRAMS .. "/vm-extra, but " .. MANIFEST .. " says " .. manifest_value("extras") .. ": run scripts/refresh_vm_oracles.shale") end
+  counts_held(MANIFEST, {{"extras", #sources}}, "3 vm extras")
+  if #copies ~= #sources then fail(WHO .. ": 3 vm extras: " .. #sources .. " under " .. EXTRA .. ", but " .. #copies .. " under " .. PROGRAMS .. "/vm-extra: a new extra is seeded by scripts/refresh_vm_oracles.shale, or copied with its oracles written by hand") end
   for p in sources do
     local copy = PROGRAMS .. "/vm-extra/" .. basename(p)
-    if not exists(copy) or read(copy) ~= read(p) then fail(WHO .. ": 3 vm extras: " .. p .. " is not " .. copy .. " byte for byte: run scripts/refresh_vm_oracles.shale") end
+    if not exists(copy) or read(copy) ~= read(p) then fail(WHO .. ": 3 vm extras: " .. p .. " is not " .. copy .. " byte for byte: an edited extra is reseeded (scripts/refresh_vm_oracles.shale reseed=vm-extra/" .. basename(p) .. ") or copied with its oracles edited by hand") end
   end
   print("ok   3 vm extras: " .. #sources .. " inputs of " .. EXTRA .. ", each its copy byte for byte")
   return nil
@@ -347,9 +381,11 @@ function check_numbers()
     local path = NUMBERS .. "/" .. g[2] .. ".txt"
     named[g[2] .. ".txt"] = true
     if not exists(path) then fail(WHO .. ": 3 vm numbers: no " .. path) end
-    if tostring(count_lines(path)) ~= g[3] then fail(WHO .. ": 3 vm numbers: " .. path .. " has " .. count_lines(path) .. " lines, but its MANIFEST says " .. g[3] .. ": run scripts/refresh_vm_numbers.shale") end
     total = total + parse_int(g[3])
   end
+  local held = {}
+  for g in groups do if exists(NUMBERS .. "/" .. g[2] .. ".txt") then push(held, {"lines\t" .. g[2], count_lines(NUMBERS .. "/" .. g[2] .. ".txt")}) end end
+  counts_held(NUMBERS .. "/MANIFEST", held, "3 vm numbers")
   for p in glob(NUMBERS .. "/*") do
     if not has_key(named, basename(p)) then fail(WHO .. ": 3 vm numbers: " .. p .. " is no group's file") end
   end
