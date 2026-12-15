@@ -489,11 +489,13 @@ string in the file is some trap's. A program with no `.checked.js` is
 judged by `checks/strip_refusals.ml`'s rule: a later layer (U6's cost
 check, U7's contracts), the middle's same refusal, or a difference. Then
 each `.wasm-run` under `oracles/wasm/programs` that prints a `kava:` line
-prints one of its program's traps' `Trap_texts.messages`. The held line
-(proposed, not yet in gates.shale): `trap texts: 2814 of 2814 traps'
-strings in 820 programs' checked builds (105 traps print nothing); 208
-programs a later layer; 0 differ`, with `trap runs: 37 of 37 runs that
-trap print one of their traps' messages`. Planted when written: a wrong
+prints one of its program's traps' `Trap_texts.messages`. gates.shale
+holds its lines exactly: `trap texts: 2814 of 2814 traps' strings in 820
+programs' checked builds (105 traps print nothing); 575 programs the port
+refuses alike; 208 programs a later layer; 0 differ` and `trap runs: 37 of
+37 runs that trap print one of their traps' messages`. The corpus's runs
+reach few message kinds, so test/test_middle.ml holds one trap of each
+kind, its messages whole, `(Math).abs` beside `Math.abs`. Planted when written: a wrong
 quoted word (`[ ]`), a wrong message word and a column one past, each
 failed it. Its first run found U5's anchors wrong (every operator at the
 trap's position), fixed at the cause: 1605 differences, and 9 of 37 runs.

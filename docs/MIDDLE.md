@@ -608,8 +608,14 @@ superseded: each unit is written by hand, after docs/MIDDLE_TYPES.md's types.
 6. **U8 and U7.** U8-a, `Kava_program.read` (the compilers' tree, C3, and
    the traps' split), held by compare_proved's `compilers' trees` line and
    its plants: what a backend reads. U8-b, the trap texts (`Trap_texts`:
-   `quoted`, `messages`), held to each `.checked.js` and the wasm trap runs; U7, the contracts, held by the strip refusals and the
-   backends' runs.
+   `quoted`, `messages`), held to each `.checked.js` and the wasm trap
+   runs. Each trap's `anchor.operator` is held there, as the place its
+   message names; `anchor.span` is held by nothing yet. For U9: a store's
+   span is its target's Index node (the U6-U9 design's anchor table), and
+   checked mode's patches are what will hold it. Math.abs is placed at the
+   token before its `.`, as the Roc's checked builds place it: `Math`, or
+   the `)` of `(Math).abs`, where the design's table says `Math`. U7, the
+   contracts, held by the strip refusals and the backends' runs.
    This is where the wasm and x86 lanes can start. (The VM no longer waits
    for it: it runs stripped JavaScript and needs only the front end, so
    by the 12-11 call its lanes, docs/VM.md, come first, and this order

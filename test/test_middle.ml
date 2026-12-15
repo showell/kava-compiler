@@ -1942,12 +1942,20 @@ let () =
   check "every row names a canvas native" (List.for_all (fun name -> List.mem name natives) Builtin_table.canvas_host_names);
   check "the three untyped natives are natives" (List.for_all (fun name -> List.mem name natives) untyped_natives)
 
-(* ---- Trap_texts: the five kinds whose quoted token is not the trap's
-   position, each message whole (the corpus holds them at
+(* ---- Trap_texts: one trap of each kind, each message whole, the five
+   kinds whose quoted token is not the trap's position among them, and
+   `(Math).abs` beside `Math.abs`, placed as the Roc's checked builds place
+   it (the corpus holds the quoted words and places at
    checks/trap_texts_in_checked.ml) ---- *)
 
 let () =
-  let text = "function f(xs: i32[], i: i32): i32 {\n  let n: i32 = 1;\n  n += i;\n  n++;\n  xs[i] = Math.abs(n);\n  return n;\n}\nconsole.log(f([1], 0));\n" in
+  let text =
+    String.concat "\n"
+      [ "function f(xs: i32[], i: i32, m: Map<string, i32>, x: number): i32 {"; "  let n: i32 = 1;"; "  n += i;"; "  n++;"; "  xs[i] = Math.abs(n);";
+        "  const a: i32 = (Math).abs(n);"; "  const b: i32 = n % i;"; "  const c: i32 = divTrunc(n, i);"; "  const d: i32 = n ** i;"; "  const e: i32 = -n;";
+        "  const g: i32 = toI32(x);"; "  const h: i32 = xs[i];"; "  const k: i32 = m.get(\"a\");"; "  const s: i32 = n * i;"; "  const w: i32 = wrapI32(x);";
+        "  return a + b;"; "}"; "console.log(f([1], 0, new Map(), 1.5));"; "" ]
+  in
   match Kava_program.read ~file:"t.kava" text with
   | Error refusal -> check ("the trap texts' program reads: " ^ refusal.why) false
   | Ok read ->
@@ -1963,7 +1971,14 @@ let () =
     same_text "each trap's message, in met order" (String.concat "\n" (List.map (fun trap -> said (Trap_texts.messages ~file:"t.kava" tokens trap)) read.program_traps))
       (String.concat "\n"
          [ "kava: i32 overflow: `+=` (t.kava, line 3, column 5)"; "kava: i32 overflow: `++` (t.kava, line 4, column 4)";
-           "kava: i32 overflow: `Math.abs` (t.kava, line 5, column 11)"; "kava: item stored outside the array: `[]` (t.kava, line 5, column 5)" ])
+           "kava: i32 overflow: `Math.abs` (t.kava, line 5, column 11)"; "kava: item stored outside the array: `[]` (t.kava, line 5, column 5)";
+           "kava: i32 overflow: `Math.abs` (t.kava, line 6, column 23)"; "kava: i32 remainder by zero: `%` (t.kava, line 7, column 20)";
+           "kava: i32 overflow: `divTrunc` (t.kava, line 8, column 18) / kava: i32 division by zero: `divTrunc` (t.kava, line 8, column 18)";
+           "kava: i32 overflow: `**` (t.kava, line 9, column 20) / kava: i32 power with a negative exponent: `**` (t.kava, line 9, column 20)";
+           "kava: i32 overflow: `-` (t.kava, line 10, column 18)"; "kava: toI32 of <value> traps: no i32 holds it (t.kava, line 11, column 18)";
+           "kava: item read outside the array: `[]` (t.kava, line 12, column 20)";
+           "kava: get of a key the Map doesn't hold: `get` (t.kava, line 13, column 20)"; "kava: i32 overflow: `*` (t.kava, line 14, column 20)"; "nothing";
+           "kava: i32 overflow: `+` (t.kava, line 16, column 12)" ])
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;

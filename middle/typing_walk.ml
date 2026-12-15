@@ -1244,7 +1244,7 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
         match Builtin_table.answer (Of_global name) with Some shape -> Plain shape | None -> unknown (Written code) (Unanswered name))
       | _ -> unknown (Written code) (Unanswered name)
     end
-  | Member { receiver = Name ("Math", Global _, math_at); key = method_name; _ } -> math_call state ~code ~method_name ~arguments ~at ~math_at ~span
+  | Member { receiver = Name ("Math", Global _, _); key = method_name; position = dot_at; _ } -> math_call state ~code ~method_name ~arguments ~at ~dot_at ~span
   | Member { receiver = Name ("Array", Global _, _); key = "isArray"; _ } ->
     elements_walked state arguments;
     Plain Boolean
@@ -1319,7 +1319,7 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
    `imul` takes i32s and gives an i32, its literals settled to i32; a
    declared operand of another numeric type is refused as a bitwise
    operator's is, since JavaScript would cut its bits to 32. *)
-and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element list) ~at ~math_at ~span =
+and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element list) ~at ~dot_at ~span =
   let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
   (match Coercions.arity_fault (Of_math method_name) { argument_count = List.length arguments; has_spread; receiver = Unspelled } with
    | Ok () -> ()
@@ -1368,7 +1368,9 @@ and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element lis
     else unknown (Written code) Own_bitwise
   | None, Some (Whole integer_type as shape) when keeps ->
     List.iter (fun literal -> ignore (settle state literal shape)) (List.rev !literals);
-    if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operator:math_at ~operation:(Integer_trap (Absolute, I32));
+    (* Placed at the token before the `.`, as the Roc's checked builds place
+       it: `Math`, or the `)` of `(Math).abs`. *)
+    if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operator:(State.token_before state dot_at) ~operation:(Integer_trap (Absolute, I32));
     made shape
   | None, Some (Whole I64) -> unknown (Written code) (Math_on_i64 method_name)
   | None, _ -> made Number

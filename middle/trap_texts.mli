@@ -8,8 +8,9 @@
    A message is `kava: <said> (<place>)`, its place `<file>, line <n>,
    column <n>`. A trap's words come from its anchor (Trap.anchor): the
    place is [anchor.operator]'s, and the quoted operation is that token's
-   own spelling, but for two kinds: `Math.abs` is the tokens from `Math` to
-   the call's `(`, and an item's read or store quotes `[]`. *)
+   own spelling, but for two kinds, whose words are fixed: Math.abs quotes
+   `Math.abs` however its callee is written (`(Math).abs`), and an item's
+   read or store quotes `[]`. *)
 
 type position = Lexer.source_position
 
