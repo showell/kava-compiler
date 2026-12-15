@@ -1617,6 +1617,37 @@ let () =
   let ratio = parse_words (class_chain 2000) /. parse_words (class_chain 500) in
   check (Printf.sprintf "a class chain parses linearly: words ratio %.2f at 500 against 2000 classes (bound %.1f)" ratio words_ratio_bound) (ratio <= words_ratio_bound)
 
+(* ---- Strip_refusals: the reader strips compare's rule (checks/) ---- *)
+
+let () =
+  let word line = Option.value ~default:"(none)" (Strip_refusals.why_word line) in
+  let said (verdict : Strip_refusals.verdict) =
+    match verdict with Matched w -> "matched " ^ w | Differs -> "differs" | Later_cost -> "later, cost" | Later_other -> "later, other"
+  in
+  let typed = "kava: type: `x` is declared i32 but given a string (line 2, column 7)\n" in
+  same_text "a strip refusal's why opens with its word" (word typed) "type";
+  same_text "near miss: a capitalized word is none" (word "kava: Type: x (line 1, column 1)\n") "(none)";
+  same_text "near miss: two words before the colon are none" (word "kava: a type: x (line 1, column 1)\n") "(none)";
+  same_text "near miss: an empty word is none" (word "kava: : x (line 1, column 1)\n") "(none)";
+  same_text "near miss: a line without `kava: ` is none" (word "type: x (line 1, column 1)\n") "(none)";
+  same_text "a hyphened word is one word" (word "kava: early-calls: x (line 1, column 1)\n") "early-calls";
+  same_text "a type: refusal the middle makes too matches" (said (Strip_refusals.verdict ~oracle:typed ~middle:(Some typed))) "matched type";
+  same_text "near miss: the middle's line a column off differs"
+    (said (Strip_refusals.verdict ~oracle:typed ~middle:(Some "kava: type: `x` is declared i32 but given a string (line 2, column 8)\n")))
+    "differs";
+  same_text "near miss: the middle reading the program differs" (said (Strip_refusals.verdict ~oracle:typed ~middle:None)) "differs";
+  let arity = "kava: arity: `f` takes 2 arguments, given 1 (line 3, column 1)\n" in
+  same_text "an arity: refusal the middle makes too matches" (said (Strip_refusals.verdict ~oracle:arity ~middle:(Some arity))) "matched arity";
+  same_text "near miss: an arity: refusal where the middle refuses at typing differs" (said (Strip_refusals.verdict ~oracle:arity ~middle:(Some typed))) "differs";
+  (* Kava stops at cost before a fault the middle finds at typing. *)
+  let cost = "kava: cost: the loop's bound is not measured (line 4, column 1)\n" in
+  same_text "a cost: refusal is a later layer's, the middle refusing at typing" (said (Strip_refusals.verdict ~oracle:cost ~middle:(Some typed))) "later, cost";
+  same_text "a cost: refusal is a later layer's, the middle reading the program" (said (Strip_refusals.verdict ~oracle:cost ~middle:None)) "later, cost";
+  let unworded = "kava: the contract on `f` does not hold (line 5, column 1)\n" in
+  same_text "a refusal naming no step is a later layer's, even with the middle's line the same"
+    (said (Strip_refusals.verdict ~oracle:unworded ~middle:(Some unworded))) "later, other";
+  same_text "near miss: a `types:` refusal is no `type:` one" (said (Strip_refusals.verdict ~oracle:"kava: types: x (line 1, column 1)\n" ~middle:None)) "later, other"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
