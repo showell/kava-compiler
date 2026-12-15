@@ -1,0 +1,3 @@
+-1073741824
+kava: i32 overflow: `divTrunc` (trap-i32-trunc-overflow.kava, line 2, column 42)
+[exit 1]

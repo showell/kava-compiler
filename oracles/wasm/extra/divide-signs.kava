@@ -1,0 +1,18 @@
+// divTrunc and divFloor on i64 and i32: each pair of signs, exact
+// divisions, a dividend of 0, kava's i64 edges ±(2^53 - 1) and an i32's
+// -2^31. An answer JavaScript gives as -0 is joined into a string, where
+// node writes 0 too: kava's integers have no -0, and i64 holds none.
+function t64(a: i64, b: i64): i64 { return divTrunc(a, b); }
+function f64(a: i64, b: i64): i64 { return divFloor(a, b); }
+function t32(a: i32, b: i32): i32 { return divTrunc(a, b); }
+function f32(a: i32, b: i32): i32 { return divFloor(a, b); }
+console.log(t64(7, 2), t64(-7, 2), t64(7, -2), t64(-7, -2), t64(6, -3), t64(-6, -3));
+console.log(f64(7, 2), f64(-7, 2), f64(7, -2), f64(-7, -2), f64(6, -3), f64(-6, -3));
+console.log(t32(7, 2), t32(-7, 2), t32(7, -2), t32(-7, -2), t32(1, 7), t32(-1, -7));
+console.log(f32(7, 2), f32(-7, 2), f32(7, -2), f32(-7, -2), f32(1, 7), f32(-1, 7));
+console.log(`${t64(-1, 2)} ${t64(0, -3)} ${f64(0, -3)} ${t32(-1, 2)} ${f32(0, -5)} ${f32(1, -7)}`);
+console.log(t64(9007199254740991, 2), t64(-9007199254740991, 2), f64(9007199254740991, 2), f64(-9007199254740991, 2));
+console.log(t64(-9007199254740991, -1), f64(-9007199254740991, -1), t64(9007199254740991, -1), f64(9007199254740991, -1));
+console.log(f64(9007199254740991, 9007199254740991), f64(-9007199254740991, 9007199254740991), f64(1, -9007199254740991), f64(-1, 9007199254740991));
+console.log(f64(9007199254740990, 9007199254740991), f64(-9007199254740990, 9007199254740991), t64(9007199254740991, 3), f64(-9007199254740991, 3));
+console.log(t32(-2147483648, 1), f32(-2147483648, 1), t32(-2147483648, 2), f32(-2147483647, 2), t32(2147483647, -1), f32(2147483647, -2));
