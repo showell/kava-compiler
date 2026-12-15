@@ -563,12 +563,28 @@ in one place (`with_arguments`). The script prints one line,
 step); F fail`, then each failing program and why; it fails nothing
 itself, and gates.shale holds the line exactly. A new program is a line in
 PROGRAMS; with no expected file it fails, and node's output is left in the
-scratch folder it names, to be read by hand and copied in. It costs about
-2 minutes (2026-12-15), nearly all the VM on the scenes' compositions,
-which take no arguments to shrink them: the corner's two digests about
-32 s each, the campfire's digest 16 s, the corner's page 11 s, the
-campfire's raster report 8 s; the middle takes about 1 s for all 41 and
-node about 5 s.
+scratch folder it names, to be read by hand and copied in.
+
+The list's second field puts each program in a tier. The fast tier, 35
+programs, is `scripts/programs_compare.shale`'s, about 11 s, held by
+gates.shale. The slow tier is `scripts/programs_compare_slow.shale`'s, run
+on demand after a change to the VM or to strip mode, with its own line
+(`programs, slow tier: ...`). It holds the six programs whose VM run alone
+takes seconds and that take no arguments to shrink them. Their times on
+2026-12-15 (the check is the middle and the VM, CPU; under 0.3 s of it is
+the middle; node is wall time, its start included):
+
+| program | the check (VM) | node |
+|---|---|---|
+| canvas/corner/digest.program | 34.1 s | 0.45 s |
+| canvas/corner/digest_wasm.program | 34.7 s | 0.64 s |
+| canvas/campfire/digest.program | 15.0 s | 0.34 s |
+| canvas/corner/page.program | 11.5 s | 0.64 s |
+| canvas/campfire/raster_report.program | 9.2 s | 0.27 s |
+| x86/kernels/sum_i32.kava | 4.6 s | 0.10 s |
+
+The gap, 50 to 80 times node on the scenes, is a target for later VM
+speed work.
 
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An

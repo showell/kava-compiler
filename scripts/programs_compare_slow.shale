@@ -1,0 +1,20 @@
+-- scripts/programs_compare_slow.shale: the real programs whose VM run alone
+-- takes seconds, end to end, on demand. From the repository's root:
+--
+--   shale scripts/programs_compare_slow.shale
+--
+-- Run it after any change to the VM (vm/, commands/vm_commands.ml), to
+-- strip mode (middle/kava_output.ml and the edits it writes), or to the
+-- programs it holds. The gates run the fast tier
+-- (scripts/programs_compare.shale); this runs oracles/programs-extra/PROGRAMS'
+-- `slow` ones the same way (scripts/programs_tiers.shale says how): the
+-- canvas scenes' digests, the corner's page, the campfire's raster report
+-- and the x86 sum kernel. It prints one line, `programs, slow tier: N of M
+-- match (...); F fail`, then each failing program, each program's time in
+-- the check and on node, and the total. It fails nothing itself. About
+-- 100 s, nearly all the VM (docs/GATES.md lists each program's VM time
+-- beside node's).
+
+use("./programs_tiers.shale")
+
+compare_tier("scripts/programs_compare_slow.shale", "slow", "programs, slow tier", true)

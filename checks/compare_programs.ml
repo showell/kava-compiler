@@ -11,7 +11,9 @@
      `[exit <code>]`, must be the expected file byte for byte: node's output
      for a console program, the js-canvas log in oracles/vm for a canvas one.
 
-     compare_programs.exe <PROGRAMS> <composition inputs> <goldens.txt> <out folder>
+     compare_programs.exe <PROGRAMS> <fast|slow> <composition inputs> <goldens.txt> <out folder>
+
+   It runs the programs of the tier named (PROGRAMS' second field).
 
    A `.program` source is put together from its pieces, paths under
    <composition inputs>. Node is scripts/programs_compare.shale's to run:
@@ -44,6 +46,7 @@ let places_found text part =
 (* One line of the list. *)
 type listed = {
   source : string;
+  tier : string; (* `fast` or `slow` *)
   kind : [ `Console | `Canvas ];
   refused_at : string option; (* the step that refuses it, or none when accepted *)
   expected : string;
@@ -54,7 +57,8 @@ let listed_programs text =
   let parsed line =
     let fields = List.filter (( <> ) "") (String.split_on_char ' ' line) in
     match fields with
-    | source :: kind :: verdict :: expected :: rest ->
+    | source :: tier :: kind :: verdict :: expected :: rest ->
+      if tier <> "fast" && tier <> "slow" then failwith ("PROGRAMS: no tier `" ^ tier ^ "`: " ^ line);
       let kind = match kind with "console" -> `Console | "canvas" -> `Canvas | other -> failwith ("PROGRAMS: no kind `" ^ other ^ "`: " ^ line) in
       let refused_at =
         if verdict = "accepted" then None
@@ -62,8 +66,8 @@ let listed_programs text =
         else failwith ("PROGRAMS: no verdict `" ^ verdict ^ "`: " ^ line)
       in
       let arguments = match rest with [] -> None | _ -> Some (String.concat " " rest) in
-      { source; kind; refused_at; expected; arguments }
-    | _ -> failwith ("PROGRAMS: `" ^ line ^ "` is not `<source> <kind> <verdict> <expected> [<arguments>]`")
+      { source; tier; kind; refused_at; expected; arguments }
+    | _ -> failwith ("PROGRAMS: `" ^ line ^ "` is not `<source> <tier> <kind> <verdict> <expected> [<arguments>]`")
   in
   String.split_on_char '\n' text
   |> List.filter (fun l -> String.trim l <> "" && not (String.starts_with ~prefix:"#" (String.trim l)))
@@ -201,8 +205,9 @@ let outcome ~inputs ~goldens ~out_folder ~index ~node (p : listed) =
 
 let () =
   match Sys.argv with
-  | [| _; list_path; inputs; goldens_path; out_folder |] ->
+  | [| _; list_path; tier; inputs; goldens_path; out_folder |] ->
     let listed = try listed_programs (read list_path) with Failure why -> prerr_endline why; exit 2 in
+    let listed = List.filter (fun (p : listed) -> p.tier = tier) listed in
     let goldens = read goldens_path in
     List.iteri
       (fun index (p : listed) ->
@@ -214,5 +219,5 @@ let () =
         Printf.printf "program\t%s\t%s\t%s\t%s\t%d\t%d\n%!" p.source kind verdict said (int_of_float ((Sys.time () -. started) *. 1000.)) !middle_ms)
       listed
   | _ ->
-    prerr_endline "usage: compare_programs.exe <PROGRAMS> <composition inputs> <goldens.txt> <out folder>";
+    prerr_endline "usage: compare_programs.exe <PROGRAMS> <fast|slow> <composition inputs> <goldens.txt> <out folder>";
     exit 2
