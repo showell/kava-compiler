@@ -74,7 +74,7 @@ const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals
 -- U8-b's trap texts: each trap's quoted operation and place present in its
 -- program's checked build, and each trapping wasm run printing one of its
 -- traps' messages (checks/trap_texts_in_checked.ml).
-const TRAP_TEXTS = "trap texts: 2814 of 2814 traps' strings in 820 programs' checked builds (105 traps print nothing); 208 programs a later layer; 0 differ"
+const TRAP_TEXTS = "trap texts: 2814 of 2814 traps' strings in 820 programs' checked builds (105 traps print nothing); 575 programs the port refuses alike; 208 programs a later layer; 0 differ"
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
 -- U8's compilers' tree (C3): each program's top-level expects dropped,
 -- checked against the reparse with expects cut, and every function visited.
