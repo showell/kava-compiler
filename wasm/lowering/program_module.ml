@@ -44,7 +44,12 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       let census = Lower_traps.census_of_traps ~messages:(Trap_texts.messages ~file tokens) read.program_traps in
       (* The escape facts only where values are freed: a module with exports
          frees nothing (below). *)
-      let frees = if exported then None else Some (Escapes.of_program read facts) in
+      let frees : Lower.frees option =
+        if exported then None
+        else
+          let escapes = Escapes.of_program read facts in
+          Some { escapes; liveness = Liveness.of_program read facts escapes }
+      in
       let shared = Lower.shared_of_facts facts ~census ~frees in
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.map (Lower.top_function shared) facts.function_order in

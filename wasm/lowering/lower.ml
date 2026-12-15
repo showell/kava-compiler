@@ -20,7 +20,9 @@
    whose value never leaves its function (Escapes: Local or Passed_down)
    keeps its newest value in a site local, from 0, and each `return` and a
    void function's falling end release it (Frees_runtime). `_start`'s are
-   never released at its end: the run ends there.
+   never released at its end: the run ends there. A site whose previous
+   value Liveness.freeable_after lets its statement free (O2) has it
+   released at the statement's end (with_frees).
 
    Arrays and objects (W6): each a NaN-boxed i64 of the runtime's, an
    array's items laid out by its items' type (Item_layout), an object's
@@ -30,6 +32,10 @@
 open Ast
 
 module B = Program_facts.Binding_table
+
+(* The facts the frees read: where each site's value may go, and what is
+   live after each statement. *)
+type frees = { escapes : Escapes.t; liveness : Liveness.t }
 
 (* What the whole module's lowering shares: the facts, the functions'
    indexes, the runtime block's first index, the globals, the text
@@ -49,7 +55,7 @@ type shared = {
   mutable arguments_called : bool;  (* process.argv is read *)
   mutable number_text_at : int option;  (* Number(s) is called: its stop text's address *)
   census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
-  frees : Escapes.t option;  (* the escape facts, in a module that frees; None with exports *)
+  frees : frees option;  (* the escape and liveness facts, in a module that frees; None with exports *)
   frees_called : bool array;  (* each Frees_runtime routine a code calls *)
   released_sites : (string, int * Escapes.form) Hashtbl.t;  (* a function's sites whose value never leaves it (find_all) *)
 }
@@ -92,13 +98,13 @@ let shared_of_facts facts ~census ~frees =
     released_sites =
       (let by_owner = Hashtbl.create 16 in
        Option.iter
-         (fun escapes ->
+         (fun (frees : frees) ->
            List.iteri
              (fun n (s : Escapes.site) ->
                match s.outcome, s.form with
                | (Local | Passed_down), form when form <> Escapes.Grown -> Hashtbl.add by_owner s.owner (n, form)
                | _ -> ())
-             (Escapes.sites escapes))
+             (Escapes.sites frees.escapes))
          frees;
        by_owner);
   }
@@ -146,6 +152,9 @@ type context = {
   mutable loops : loop_labels list;
   result : Value_kind.t option;
   slots : (int, int) Hashtbl.t;  (* a site's number: the local holding its newest value *)
+  previous : (int, int) Hashtbl.t;  (* a site's number: the local its value before its newest waits in to be freed *)
+  mutable freeable_now : int list;  (* the sites whose previous value the statement being lowered may free *)
+  mutable moved : int list;  (* those freed at its end through [previous]: all but an in-place append's *)
   mutable released : (int * Escapes.form) list;  (* the slots each return and a void function's end release *)
 }
 
@@ -488,13 +497,27 @@ let field_stored ctx (kind : Value_kind.t) ~offset =
   in
   add ctx (Wasm_instr.Store (Memory_access.store op ~align ~offset))
 
+(* Site [n]'s slot, or its previous value's local, made on first need. *)
+let local_of table ctx n =
+  match Hashtbl.find_opt table n with
+  | Some l -> l
+  | None -> let l = new_typed_local ctx Value_type.I64 in Hashtbl.replace table n l; l
+
 (* The value of the site [e] just made, on the stack, kept in its slot when
-   it has one (the slot's earlier value left as it is). *)
+   it has one. A site the statement frees the previous value of (O2) first
+   moves its slot's value to its [previous] local, which the statement's
+   end frees and sets to 0: a site that didn't run there leaves 0, which
+   no release frees. *)
 let site_kept ctx (e : expression) =
   match ctx.shared.frees with
   | None -> ()
-  | Some escapes -> (
-      match Escapes.site_index escapes e with
+  | Some frees -> (
+      match Escapes.site_index frees.escapes e with
+      | Some n when List.mem n ctx.moved ->
+          let slot = local_of ctx.slots ctx n in
+          add ctx (Wasm_instr.Local_get (Local_index.of_int slot));
+          add ctx (Wasm_instr.Local_set (Local_index.of_int (local_of ctx.previous ctx n)));
+          add ctx (Wasm_instr.Local_tee (Local_index.of_int slot))
       | Some n -> (
           match Hashtbl.find_opt ctx.slots n with
           | Some slot -> add ctx (Wasm_instr.Local_tee (Local_index.of_int slot))
@@ -1212,10 +1235,47 @@ let statement_expression ctx (e : expression) =
       | Some _ -> add ctx Wasm_instr.Drop
       | None -> ())
 
+(* An expression or declaration statement lowered by [lower] with O2's
+   frees: each site Liveness.freeable_after lets free its previous value
+   moves that value aside when it runs (site_kept), and the statement's end
+   releases it. freeable_after is the one question asked: right after a
+   site, its previous value may still sit in an array being built or on the
+   stack, and only the statement's end has none. *)
+let with_frees ctx (s : statement) lower =
+  match ctx.shared.frees with
+  | None -> lower ()
+  | Some frees ->
+      let freed =
+        List.filter_map
+          (fun (e, is_freeable) ->
+            if not is_freeable then None
+            else
+              match Escapes.site_index frees.escapes e, Escapes.site_at frees.escapes e with
+              | Some n, Some site -> Some (n, site.form)
+              | _ -> None)
+          (Liveness.freeable_after frees.liveness s)
+      in
+      if freed = [] then lower ()
+      else begin
+        ctx.freeable_now <- List.map fst freed;
+        ctx.moved <- ctx.freeable_now;
+        lower ();
+        List.iter
+          (fun (n, form) ->
+            let previous = local_of ctx.previous ctx n in
+            slot_released ctx previous form;
+            add ctx (Wasm_instr.I64_const 0L);
+            local_set ctx previous)
+          freed;
+        ctx.freeable_now <- [];
+        ctx.moved <- []
+      end
+
 let rec statement ctx (s : statement) =
   match s with
-  | Expression e -> statement_expression ctx e
+  | Expression e -> with_frees ctx s (fun () -> statement_expression ctx e)
   | Declare (_, declarators) ->
+      with_frees ctx s @@ fun () ->
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
@@ -1427,7 +1487,7 @@ let finished ctx ~parameters =
 
 let context shared ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result;
-    slots = Hashtbl.create 8; released = [] }
+    slots = Hashtbl.create 8; released = []; previous = Hashtbl.create 8; freeable_now = []; moved = [] }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each
