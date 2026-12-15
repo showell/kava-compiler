@@ -1688,6 +1688,12 @@ let () =
     "function f(a, b) { return a + b; }\nfunction h(n) { return Math.floor((f(n, n)) / ( 2)); }\nconsole.log(h(-7));\n";
   same_text "a proved wrapI32 is ToInt32" (stripped "function h(n: i32): i32 { return wrapI32(n * n); }\nconsole.log(h(70000));\n")
     "function h(n) { return ((n * n) | 0); }\nconsole.log(h(70000));\n";
+  same_text "a trailing comma goes from a division, a wrap and a conversion"
+    (stripped "function h(n: i32, m: i64): i32 { return divTrunc(n, 2,) + wrapI32(n,) + toI32(m,); }\nconsole.log(h(7, 8));\n")
+    "function h(n, m) { return Math.trunc((n) / ( 2)) + ((n) | 0) + (m); }\nconsole.log(h(7, 8));\n";
+  same_text "near miss: a search's trailing comma stays, in JavaScript's own call"
+    (stripped "console.log(indexOfFrom(\"a,b\", \",\", 0,));\n")
+    "console.log((\"a,b\").indexOf( \",\", 0,));\n";
   same_text "a narrowing toI32 and a kept toNumber lose their names"
     (stripped "function h(n: i64): number { return toNumber(toI32(n)); }\nconsole.log(h(7));\n")
     "function h(n) { return ((n)); }\nconsole.log(h(7));\n";
