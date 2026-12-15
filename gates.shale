@@ -413,8 +413,9 @@ end
 -- Gate 1's check that the wasm backend stands on the hand-written layers
 -- alone (the design's 3.2): every dune file under wasm/ names only libraries
 -- in WASM_LIBRARIES, an allow-list, so `roc` (the Roc support library) and
--- `vm` can't come in by a dune edit.
-const WASM_LIBRARIES = {"compiler", "middle"}
+-- `vm` can't come in by a dune edit. `wasm_backend` is wasm/'s own encoder
+-- and runtime, which wasm/lowering builds on.
+const WASM_LIBRARIES = {"compiler", "middle", "wasm_backend"}
 function wasm_library_allowed(name)
   for allowed in WASM_LIBRARIES do if allowed == name then return true end end
   return false
