@@ -26,14 +26,31 @@ let owned_declared ~name ~slot ~(at : Lexer.source_position) ~count ~(init : Ast
     in
     Ownership_names.declared ~name ~slot ~mode ~shape flow
 
-(* The flow knowing a function's parameters' holds, by its binding: the
-   reader's, or shared for each. *)
+(* The parameters the class desugaring put before a function's written
+   ones: a method's or a constructor's `this` (Class_desugaring's
+   with_this), at a Desugared place, which the program never wrote. *)
+let added_parameters (definition : 'name Ast.function_shape) =
+  match definition.parameters.names with { name = "this"; position = { origin = Desugared; _ } } :: _ -> 1 | _ -> 0
+
+(* The one home of "parameter k's hold": the reader's holds and declared
+   types, which are the written parameters', laid over the function's
+   parameters as the tree has them, so the tree's parameter k takes the
+   hold at k. A parameter the desugaring added is shared and untyped; with
+   no fact, every parameter is. *)
+let parameters_held (definition : 'name Ast.function_shape) (fact : Ownership_facts.parameters option) : Ownership_facts.parameters =
+  let added = added_parameters definition in
+  let names = Ast.parameter_names definition.parameters in
+  match fact with
+  | None -> { holds = Long_lists.map shared_hold names; shapes = [] }
+  | Some fact ->
+    let added_names = List.filteri (fun i _ -> i < added) names in
+    { holds = Long_lists.append (Long_lists.map shared_hold added_names) fact.holds;
+      shapes = (if fact.shapes = [] then [] else Long_lists.append (Long_lists.map (fun _ -> None) added_names) fact.shapes) }
+
+(* The flow knowing a function's parameters' holds, by its binding
+   ([parameters_held]'s). *)
 let callee_known ~name ~slot ~(definition : 'name Ast.function_shape) (flow : flow) =
-  let holds =
-    match Ownership_facts.parameters_at (facts flow.walk) definition.position with
-    | Some fact -> fact.holds
-    | None -> Long_lists.map shared_hold (Ast.parameter_names definition.parameters)
-  in
+  let holds = (parameters_held definition (Ownership_facts.parameters_at (facts flow.walk) definition.position)).holds in
   (match Ownership_names.variable slot with Some binding -> add_callee flow.walk binding { name; holds } | None -> ());
   flow
 
@@ -69,8 +86,7 @@ let parameter_binding (definition : 'name Ast.function_shape) number =
     match leaf with Some (Leaf (To_name (_, Local { hops = 0; binding; _ }, _))) -> Some binding | _ -> None)
 
 let parameters_tracked (definition : 'name Ast.function_shape) (fact : Ownership_facts.parameters option) lent_items (flow : flow) : flow =
-  let holds, shapes = match fact with Some fact -> (fact.holds, fact.shapes) | None -> ([], []) in
-  let holds = if holds = [] then Long_lists.map shared_hold (Ast.parameter_names definition.parameters) else holds in
+  let { holds; shapes } : Ownership_facts.parameters = parameters_held definition fact in
   if shapes <> [] && List.compare_lengths shapes holds <> 0 then
     invalid_arg "Ownership_scopes.parameters_tracked: a function's typed parameters and its holds are one list each, of its parameters";
   let owner : owner = In_function definition.number in

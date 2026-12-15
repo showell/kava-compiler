@@ -21,7 +21,13 @@ type take = { dot : Lexer.source_position; call : Lexer.source_position }
    stored or captured there); an owned variable's value has that one name
    and leaves it only at its handovers. A parameter written as a pattern
    holds no variable and has no row. [owner] is the function the variable
-   belongs to, None for the top level. *)
+   belongs to, None for the top level.
+
+   Only what the program marks is here: a value with no `own`, `lent` or
+   `inout` gets no hold and no handover, though most of a program's values
+   are such. A backend that needs escape facts for them (W8's escapes, for
+   unmarked strings and literals; the wasm design's 3.7 and Q3) derives its
+   own, and reads these only for the values they cover. *)
 type held_mode = Owned | Owned_const | In_out | Lent
 
 type held = { binding : Binding.t; name : string; mode : held_mode; owner : Ast.function_number option }
@@ -31,7 +37,9 @@ type held = { binding : Binding.t; name : string; mode : held_mode; owner : Ast.
    destructuring pattern's names; stored into a value (an array literal's
    item, an object literal's field, an assignment to a field or an item, a
    method's `own` argument such as `xs.push(own v)`, a class's methods); a
-   call's `own` argument; or captured by a closure written here.
+   call's `own` argument; handed to console.log (`console.log(own s)`),
+   which keeps nothing, so the value is spent and nothing holds it after
+   the call; or captured by a closure written here.
 
    When each option is None, so a reader treats it as unknown:
    - [Bound None]: the name has no variable of the program's (its slot is
@@ -50,6 +58,7 @@ type into =
   | Unpacked
   | Stored
   | Own_argument of { callee : Binding.t option; number : int }
+  | Printed
   | Captured
 
 (* An owned variable handed over: the variable, its name, where (the name's

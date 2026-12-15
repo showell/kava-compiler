@@ -23,3 +23,12 @@ val parse_blanked : Reader_facts.t -> expects -> (Resolve.resolved_program, Refu
    (Parser_basics.nesting_limit), so no program the parser accepts runs it
    out of stack. *)
 val found : Reader_facts.t -> Resolve.resolved_program -> (Ownership_facts.found, Refusal.t) result
+
+(* [found], with every spend the walk made of an owned variable (Owned or
+   Owned_const), each its variable and line, from the walk's own record of
+   spending (Ownership_paths.spend), kept apart from the handovers it
+   records: the handover census (checks/compare_found.ml) holds the two to
+   each other. A loop's body is walked again, so a spend may be listed more
+   than once. *)
+val found_with_spends :
+  Reader_facts.t -> Resolve.resolved_program -> (Ownership_facts.found * (Binding.t * int) list, Refusal.t) result

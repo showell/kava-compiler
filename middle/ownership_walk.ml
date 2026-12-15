@@ -201,14 +201,15 @@ and pattern_walked name_bound (code : Ast.pattern) (flow : flow) : flow =
     let flow =
       List.fold_left
         (fun flow (item : Ast.array_item) ->
-          match item with Item { pattern; default } -> pattern_walked name_bound pattern (default_walked default flow) | Hole -> flow)
+          match item with Item { pattern; default } -> pattern_walked name_bound pattern (default_walked pattern default flow) | Hole -> flow)
         flow items
     in
     (match rest with Some inner -> pattern_walked name_bound inner flow | None -> flow)
   | Object_pattern (properties, rest) ->
     let flow =
       List.fold_left
-        (fun flow (property : Ast.property_pattern) -> pattern_walked name_bound property.value.pattern (default_walked property.value.default flow))
+        (fun flow (property : Ast.property_pattern) ->
+          pattern_walked name_bound property.value.pattern (default_walked property.value.pattern property.value.default flow))
         flow properties
     in
     (match rest with Some inner -> pattern_walked name_bound inner flow | None -> flow)
@@ -220,7 +221,9 @@ and pattern_declared code flow = pattern_walked name_renewed code flow
    can't take one. *)
 and pattern_assigned code flow = pattern_walked name_assigned code flow
 
-and default_walked default flow = match default with Some tree -> expression tree (Moved Unpacked) flow | None -> flow
+(* A pattern's default, handed to the pattern it defaults: `const [a = s]
+   = []` binds `s` to `a`. *)
+and default_walked pattern default flow = match default with Some tree -> expression tree (Moved (pattern_into pattern)) flow | None -> flow
 
 (* Where a value given to a pattern goes: a name's variable, or a
    destructuring's names. *)
@@ -497,6 +500,7 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
             let handling =
               let into : Ownership_facts.into =
                 match callee with
+                | _ when is_log -> Printed
                 | Member _ | Optional_member _ -> Stored
                 | Name (_, slot, _) -> Own_argument { callee = variable slot; number }
                 | _ -> Own_argument { callee = None; number }

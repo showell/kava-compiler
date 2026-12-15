@@ -27,7 +27,7 @@ let parse_blanked reader expects =
   | Ok resolved -> Ok resolved
   | Error (fault : Lexer.fault) -> Error { Refusal.rule = Parse; why = subset_refusal ^ ": " ^ fault.why; position = fault.position }
 
-let found (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
+let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
   let facts = Ownership_facts.facts reader in
   let walk = Ownership_paths.started facts ~binding_count:resolved.binding_count in
   try
@@ -37,5 +37,7 @@ let found (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
       (* The reader read a function's holds where the parse finds no
          function: kava's bug, not the program's (C4). *)
       invalid_arg (Printf.sprintf "Ownership.found: the parameters' holds at byte %d match no function, a fault of kava's own" offset)
-    | None -> Ok (Ownership_paths.found walk)
+    | None -> Ok (Ownership_paths.found walk, Ownership_paths.owned_spends walk)
   with Ownership_names.Refused refusal -> Error refusal
+
+let found reader resolved = Result.map fst (found_with_spends reader resolved)

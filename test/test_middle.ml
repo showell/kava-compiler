@@ -775,6 +775,7 @@ let handovers_outcome text =
           | Stored -> "Stored"
           | Own_argument { callee; number } ->
             Printf.sprintf "Own_argument %s %d" (match callee with Some b -> id b | None -> "none") number
+          | Printed -> "Printed"
           | Captured -> "Captured"
         in
         Printf.sprintf "held [%s] handovers [%s]"
@@ -815,6 +816,32 @@ let () =
   same_text "a loop's body, walked until its head settles, gives its handover once"
     (handovers_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nconsole.log(t);\n")
     "held [s#0 Owned top] handovers [s 4:7 Bound #1]";
+  (* A method's held parameter is its written one, past the `this` the
+     class desugaring puts first (Ownership_scopes.parameters_held): handed
+     over twice, it is refused. *)
+  same_text "a method's `own` parameter handed over twice is refused"
+    (handovers_outcome
+       "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return y; } }\nconst c = new C();\nown let v = [1];\nconsole.log(c.put(own v));\n")
+    "found: `y` is spent: it was handed over at line 1";
+  same_text "near miss: handed over once, it is the method's Owned hold, stored"
+    (handovers_outcome
+       "class C { constructor() { this.x = [0]; } put(own y) { this.x = y; return 1; } }\nconst c = new C();\nown let v = [1];\nconsole.log(c.put(own v));\n")
+    "held [v#4 Owned top, y#6 Owned function] handovers [y 1:65 Stored, v 4:23 Stored]";
+  (* Not fixed here, reported: a constructor's `own` parameter can't be
+     given one, as the desugared maker forwards its parameters bare. *)
+  same_text "a constructor's `own` parameter is still refused, at the maker's forwarding"
+    (handovers_outcome "class C { constructor(own y) { this.x = y; } }\nown let v = [1];\nconst c = new C(own v);\nconsole.log(c.x);\n")
+    "found: `#construct C` takes its parameter `y`: hand `y` over (`own y`)";
+  same_text "a throw hands it out: Thrown" (handovers_outcome "own let s = [1];\nthrow s;\n") "held [s#0 Owned top] handovers [s 2:7 Thrown]";
+  same_text "near miss: a plain value thrown is no handover" (handovers_outcome "let s = [1];\nthrow s;\n") "held [] handovers []";
+  same_text "a pattern's default is bound to its name: Bound, not Unpacked"
+    (handovers_outcome "own let s = [1];\nconst [a = s] = [];\nconsole.log(a);\n") "held [s#0 Owned top] handovers [s 2:12 Bound #1]";
+  same_text "near miss: given to a nested pattern, it is Unpacked"
+    (handovers_outcome "own let s = [1];\nconst [[a] = s] = [];\nconsole.log(a);\n") "held [s#0 Owned top] handovers [s 2:14 Unpacked]";
+  same_text "handed to console.log, which keeps nothing: Printed"
+    (handovers_outcome "own let s = [1];\nconsole.log(own s);\n") "held [s#0 Owned top] handovers [s 2:17 Printed]";
+  same_text "near miss: lent to console.log, it is no handover"
+    (handovers_outcome "own let s = [1];\nconsole.log(s);\n") "held [s#0 Owned top] handovers []";
   same_text "near miss: two places in the body are two handovers"
     (handovers_outcome
        "own let s = \"a\";\nlet t = \"\";\nlet u = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n  u = s;\n  s = \"c\";\n}\nconsole.log(t, u);\n")

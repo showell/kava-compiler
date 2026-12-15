@@ -13,6 +13,7 @@ type into =
   | Unpacked
   | Stored
   | Own_argument of { callee : Binding.t option; number : int }
+  | Printed
   | Captured
 
 type handover = { binding : Binding.t; name : string; at : Lexer.source_position; into : into }

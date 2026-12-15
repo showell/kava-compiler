@@ -36,16 +36,15 @@
    Then the handover census, over every program the port finds (no
    oracle prints these, so it holds them to what the reader and the oracle
    do say): U3's proved holds and owned handovers (Ownership_facts' held
-   and handovers, which W8's escapes read). Per program,
-   - the holds are the reader's: one row for each `own let` or `own const`
-     and for each named parameter written `own`, `lent` or `inout`;
-   - each handover is of a variable with an Owned or Owned_const row;
-   - each move `kava-found 1` prints (oracle-held) is some handover's place.
-   A program breaking one differs, named. The line counts the handovers by
-   where they go, so a drop in one kind shows:
+   and handovers, which W8's escapes read), held by checks/handover_census.ml's
+   rules to sources the recording code doesn't use: the holds to the
+   resolver's variables, the handovers to the walk's own spends and to the
+   tree's destinations. A program breaking one differs, named. The line
+   counts the handovers by where they go, so a drop in one kind shows:
    `handovers: H in P programs (r returned, t thrown, b bound, u unpacked,
-   s stored, o own arguments, c captured); holds K (owned, owned const,
-   inout, lent); moves M of M at a handover; D differ`. *)
+   s stored, o own arguments, p printed, c captured); holds K (o owned, c
+   owned const, i inout, l lent); S owned spends, each a handover's; D
+   differ`. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
@@ -93,57 +92,37 @@ type census = {
   mutable programs : int;
   into_counts : int array;  (* by [into_index] *)
   hold_counts : int array;  (* by [hold_index] *)
-  mutable moves : int;
-  mutable moves_at_handover : int;
+  mutable spends : int;  (* distinct (variable, line) spends of owned variables *)
   mutable census_differ : (string * string) list;
 }
 
-let into_names = [| "returned"; "thrown"; "bound"; "unpacked"; "stored"; "own arguments"; "captured" |]
+let into_names = [| "returned"; "thrown"; "bound"; "unpacked"; "stored"; "own arguments"; "printed"; "captured" |]
 let hold_names = [| "owned"; "owned const"; "inout"; "lent" |]
 
 let into_index (into : Middle.Ownership_facts.into) =
-  match into with Returned -> 0 | Thrown -> 1 | Bound _ -> 2 | Unpacked -> 3 | Stored -> 4 | Own_argument _ -> 5 | Captured -> 6
+  match into with Returned -> 0 | Thrown -> 1 | Bound _ -> 2 | Unpacked -> 3 | Stored -> 4 | Own_argument _ -> 5 | Printed -> 6 | Captured -> 7
 
 let hold_index (mode : Middle.Ownership_facts.held_mode) = match mode with Owned -> 0 | Owned_const -> 1 | In_out -> 2 | Lent -> 3
 
 let census = {
   programs = 0; into_counts = Array.make (Array.length into_names) 0; hold_counts = Array.make (Array.length hold_names) 0;
-  moves = 0; moves_at_handover = 0; census_differ = [] }
+  spends = 0; census_differ = [] }
 
-(* One found program's holds and handovers counted and held to the
-   header's three rules. *)
+(* One found program's holds and handovers counted and held to
+   Handover_census's rules, its spends from a second walk
+   (Ownership.found_with_spends), which must find what the first did. *)
 let census_taken path (owned : Middle.Kava_program.owned) =
   let found = owned.found and reader = owned.reader in
   census.programs <- census.programs + 1;
   let differ why = census.census_differ <- (path, why) :: census.census_differ in
   List.iter (fun (h : Middle.Ownership_facts.held) -> census.hold_counts.(hold_index h.mode) <- census.hold_counts.(hold_index h.mode) + 1) found.held;
   List.iter (fun (h : Middle.Ownership_facts.handover) -> census.into_counts.(into_index h.into) <- census.into_counts.(into_index h.into) + 1) found.handovers;
-  let written_holds =
-    List.length reader.owned_declared
-    + List.fold_left
-        (fun n (held : Middle.Reader_facts.parameter_holds) ->
-          n + List.length (List.filter (fun (p : Middle.Reader_facts.parameter_hold) -> p.hold <> Shared && p.parameter <> Patterned) held.holds))
-        0 reader.parameter_holds
-  in
-  if written_holds <> List.length found.held then
-    differ (Printf.sprintf "%d holds proved, and the reader read %d `own` declarations and held named parameters" (List.length found.held) written_holds);
-  let owned_ids = Hashtbl.create 16 in
-  List.iter
-    (fun (h : Middle.Ownership_facts.held) -> match h.mode with Owned | Owned_const -> Hashtbl.replace owned_ids (Binding.to_int h.binding) () | In_out | Lent -> ())
-    found.held;
-  List.iter
-    (fun (h : Middle.Ownership_facts.handover) ->
-      if not (Hashtbl.mem owned_ids (Binding.to_int h.binding)) then
-        differ (Printf.sprintf "`%s` is handed over at %d:%d, and no owned hold of it was proved" h.name h.at.line h.at.column))
-    found.handovers;
-  let places = Hashtbl.create 16 in
-  List.iter (fun (h : Middle.Ownership_facts.handover) -> Hashtbl.replace places h.at.offset ()) found.handovers;
-  List.iter
-    (fun (p : Lexer.source_position) ->
-      census.moves <- census.moves + 1;
-      if Hashtbl.mem places p.offset then census.moves_at_handover <- census.moves_at_handover + 1
-      else differ (Printf.sprintf "the move at %d:%d is no handover's place" p.line p.column))
-    found.moves
+  match Middle.Ownership.found_with_spends reader owned.tree with
+  | Error refusal -> differ ("the second walk refused it: " ^ refusal.why)
+  | Ok (again, spends) ->
+    if again <> found then differ "the second walk found other holds or handovers";
+    census.spends <- census.spends + List.length (List.sort_uniq compare (List.map (fun (b, line) -> (Binding.to_int b, line)) spends));
+    List.iter differ (Handover_census.differences ~reader ~tree:owned.tree.tree ~found ~spends)
 
 (* The hand middle's `kava-found 1` lines of [text], as FoundLines.roc's
    found_of runs its steps, U4's left out, a Found taken into the census;
@@ -210,10 +189,10 @@ let () =
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     let census_differ = List.rev census.census_differ in
     let counted names counts = String.concat ", " (Array.to_list (Array.mapi (fun i name -> Printf.sprintf "%d %s" counts.(i) name) names)) in
-    Printf.printf "handovers: %d in %d programs (%s); holds %d (%s); moves %d of %d at a handover; %d differ\n"
+    Printf.printf "handovers: %d in %d programs (%s); holds %d (%s); %d owned spends, each a handover's; %d differ\n"
       (Array.fold_left ( + ) 0 census.into_counts) census.programs (counted into_names census.into_counts)
       (Array.fold_left ( + ) 0 census.hold_counts) (counted hold_names census.hold_counts)
-      census.moves_at_handover census.moves (List.length census_differ);
+      census.spends (List.length census_differ);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) census_differ;
     if differing <> [] || census_differ <> [] then exit 1
   | _ ->

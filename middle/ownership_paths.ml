@@ -307,6 +307,14 @@ let add_append walk (made : Ownership_facts.append) =
 
 let add_take walk take = push walk.gathered.takes take
 
+let owned_spends walk =
+  List.filter_map
+    (fun (spent : tracked) ->
+      match (spent.mode, spent.status) with
+      | (Owned | Owned_const), (Spent line | Maybe_spent line) -> Some (spent.binding, line)
+      | _ -> None)
+    (in_order walk.gathered.spent)
+
 let owner_number owner = match owner with Top_level -> None | In_function number -> Some number
 
 let add_held walk (tracked : tracked) =

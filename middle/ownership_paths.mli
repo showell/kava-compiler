@@ -133,6 +133,10 @@ val add_move : walk -> Lexer.source_position -> unit
 val add_append : walk -> Ownership_facts.append -> unit
 val add_take : walk -> Ownership_facts.take -> unit
 
+(* Every spend of an owned variable (Owned, Owned_const) so far, its
+   variable and line, in order, from [spend]'s own record. *)
+val owned_spends : walk -> (Binding.t * int) list
+
 (* A variable's proved hold (Owned, Owned_const, In_out, Lent_parameter),
    noted once; Plain and Part are no proved hold and are not noted. *)
 val add_held : walk -> tracked -> unit
