@@ -71,6 +71,13 @@ const FOUND = "found: 1603 of 1603 match (1392 Founds, 211 refusals); 0 refused 
 -- compared whole: its tables, signatures and traps (checks/proved_lines.ml).
 -- Held exactly; about 1.2 s.
 const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals); 26 refused by a later layer (contracts); 0 differ"
+-- Gate 3's wasm runtime compare (scripts/wasm_runtime_compare.shale): the
+-- runtime's routines against oracles/wasm/runtime/runtime.txt, the bodies
+-- not ported yet named, never counted as differing; then node validates
+-- the runtime's modules and runs their cases. Held exactly; moves as W2b-W2d
+-- port bodies.
+const WASM_RUNTIME = "RUNTIME: 44 of 44 bodies and 12 of 12 stubs byte-identical; 299 not ported yet; kept 1024 of 1024; areas 2 of 4 (2 not ported yet)"
+const WASM_RUNTIME_RUN = "validated 4 of 4 modules; ran 48 of 48 cases"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
@@ -393,6 +400,22 @@ function wasm_validate()
   print("ok   3 wasm " .. m.text .. " (" .. r.ms .. " ms)")
 end
 
+function wasm_runtime()
+  local o = run({"shale", "scripts/wasm_runtime_oracle_gate.shale"}, {timeout_ms = 60000, tail = 20})
+  if o.ended ~= "exit" or o.code ~= 0 then
+    print(o.out)
+    fail(WHO .. ": 3 wasm runtime oracle gate failed")
+  end
+  print(trim(o.out))
+  local r = run({"shale", "scripts/wasm_runtime_compare.shale"}, {timeout_ms = 300000, tail = 40})
+  local held = r.ended == "exit" and r.code == 0 and contains(r.out, WASM_RUNTIME) and contains(r.out, WASM_RUNTIME_RUN)
+  if not held then
+    print(r.out)
+    fail(WHO .. ": 3 wasm runtime: the compare's lines are not gates.shale's WASM_RUNTIME and WASM_RUNTIME_RUN\n  " .. WASM_RUNTIME .. "\n  " .. WASM_RUNTIME_RUN)
+  end
+  print("ok   3 wasm runtime: " .. WASM_RUNTIME .. "; " .. WASM_RUNTIME_RUN .. " (" .. r.ms .. " ms)")
+end
+
 function main()
   gate("1 build", {"dune", "build"})
   wasm_independent()
@@ -486,6 +509,7 @@ function main()
   numbers()
   vm_end_to_end()
   wasm_validate()
+  wasm_runtime()
   -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
   -- checks/linear_time/): each probe at N and 4N, held by the words the
   -- OCaml runtime allocates (linear 4, quadratic 16; fails past 5), and a
