@@ -3,7 +3,27 @@
 
 type append = { name : Lexer.source_position; operator : Lexer.source_position }
 type take = { dot : Lexer.source_position; call : Lexer.source_position }
-type found = { moves : Lexer.source_position list; appends : append list; takes : take list }
+type held_mode = Owned | Owned_const | In_out | Lent
+type held = { binding : Binding.t; name : string; mode : held_mode; owner : Ast.function_number option }
+
+type into =
+  | Returned
+  | Thrown
+  | Bound of Binding.t option
+  | Unpacked
+  | Stored
+  | Own_argument of { callee : Binding.t option; number : int }
+  | Captured
+
+type handover = { binding : Binding.t; name : string; at : Lexer.source_position; into : into }
+
+type found = {
+  moves : Lexer.source_position list;
+  appends : append list;
+  takes : take list;
+  held : held list;
+  handovers : handover list;
+}
 type parameter_hold = { name : string; hold : Kava_types.hold }
 type owned = { is_fixed : bool; shape : Kava_types.shape option }
 type parameters = { holds : parameter_hold list; shapes : Kava_types.shape option list }

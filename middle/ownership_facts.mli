@@ -14,9 +14,50 @@ type append = { name : Lexer.source_position; operator : Lexer.source_position }
    as kava's method, and its call's place, which the bytecode carries. *)
 type take = { dot : Lexer.source_position; call : Lexer.source_position }
 
+(* A hold the ownership rules proved, by its variable: an `own let` or
+   `own const` local (Owned, Owned_const), or a parameter written `inout`,
+   `lent` or `own` (In_out, Lent, Owned). What each proves: a Lent or In_out
+   parameter's value is never kept by its function (never handed over,
+   stored or captured there); an owned variable's value has that one name
+   and leaves it only at its handovers. A parameter written as a pattern
+   holds no variable and has no row. [owner] is the function the variable
+   belongs to, None for the top level. *)
+type held_mode = Owned | Owned_const | In_out | Lent
+
+type held = { binding : Binding.t; name : string; mode : held_mode; owner : Ast.function_number option }
+
+(* Where a handed-over value goes: returned or thrown out of its function;
+   bound to a name a declaration or an assignment gives it (None for a name
+   the program doesn't declare); into a destructuring pattern's names;
+   stored into a value (an array literal's item, an object literal's field,
+   an assignment to a field or an item, a method's `own` argument such as
+   `xs.push(own v)`, a class's methods); a call's `own` argument, by the
+   callee's binding when it is a name the program declares; or captured by
+   a closure written here. *)
+type into =
+  | Returned
+  | Thrown
+  | Bound of Binding.t option
+  | Unpacked
+  | Stored
+  | Own_argument of { callee : Binding.t option; number : int }
+  | Captured
+
+(* An owned variable handed over: the variable, its name, where (the name's
+   use, or the closure's `function` for a capture), and where it goes. *)
+type handover = { binding : Binding.t; name : string; at : Lexer.source_position; into : into }
+
 (* Where each owned variable was handed over by a hand-over the reader
-   didn't write, each owned append, and each `take`, in the walk's order. *)
-type found = { moves : Lexer.source_position list; appends : append list; takes : take list }
+   didn't write, each owned append, and each `take`, in the walk's order;
+   and the holds proved and the owned variables' handovers, each once, in
+   the order first met. *)
+type found = {
+  moves : Lexer.source_position list;
+  appends : append list;
+  takes : take list;
+  held : held list;
+  handovers : handover list;
+}
 
 (* A parameter's hold. The name of a parameter written as a pattern is ""
    (the Roc's ParameterHold names it so). *)

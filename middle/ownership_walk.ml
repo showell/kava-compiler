@@ -44,7 +44,7 @@ and statement (code : Ast.statement) (flow : flow) : out =
     falling
       (List.fold_left
          (fun flow (declarator : Ast.declarator) ->
-           let flow = match declarator.init with Some tree -> expression tree Moved flow | None -> flow in
+           let flow = match declarator.init with Some tree -> expression tree (Moved (pattern_into declarator.pattern)) flow | None -> flow in
            pattern_declared declarator.pattern flow)
          flow declarators)
   | Function_declaration { definition; _ } -> falling (function_made definition flow None)
@@ -58,8 +58,11 @@ and statement (code : Ast.statement) (flow : flow) : out =
   | For loop -> stepped_loop_out loop flow
   | For_of loop -> item_loop_out loop flow
   | Block_statement inner -> block inner flow
-  | Return tree | Throw (tree, _) ->
-    let _given : flow = expression tree Moved flow in
+  | Return tree ->
+    let _given : flow = expression tree (Moved Returned) flow in
+    { falls = None; jumps = [] }
+  | Throw (tree, _) ->
+    let _given : flow = expression tree (Moved Thrown) flow in
     { falls = None; jumps = [] }
   | Try tried -> try_statement tried flow
   | Switch switched -> switch_statement switched flow
@@ -217,7 +220,12 @@ and pattern_declared code flow = pattern_walked name_renewed code flow
    can't take one. *)
 and pattern_assigned code flow = pattern_walked name_assigned code flow
 
-and default_walked default flow = match default with Some tree -> expression tree Moved flow | None -> flow
+and default_walked default flow = match default with Some tree -> expression tree (Moved Unpacked) flow | None -> flow
+
+(* Where a value given to a pattern goes: a name's variable, or a
+   destructuring's names. *)
+and pattern_into (code : Ast.pattern) : Ownership_facts.into =
+  match code with Leaf (To_name (_, slot, _)) -> Bound (variable slot) | _ -> Unpacked
 
 (* A function made here: its body judged in a walk of its own, and each
    owned variable it captures taken by it, spent here. *)
@@ -248,6 +256,7 @@ and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.v
         (match spent_why held.name held.status with
          | Some why -> refuse definition.position (why ^ ", and the closure here would take it")
          | None -> ());
+        (match held.mode with Owned | Owned_const -> add_handover outer_walk held ~at:definition.position Captured | _ -> ());
         spend after held ~line:definition.position.line
       | _ ->
         capture outer_walk binding;
@@ -324,7 +333,7 @@ and expression (code : Ast.expression) handling (flow : flow) : flow =
    variable. *)
 and part_checked (code : Ast.expression) (mine : Ownership_holds.reaching) handling =
   match handling with
-  | Kept | Moved | Handed -> (
+  | Kept | Moved _ | Handed _ -> (
     match mine.part with
     | Some (reached, reach) -> refuse (Ownership_holds.reach_start code) (Ownership_holds.part_kept reached.root reach)
     | None -> ())
@@ -361,19 +370,19 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
   match code with
   | Name (name, slot, at) ->
     (* `o.k = own v` and `let t = own v` hand `v` over. *)
-    let is_handed : bool = handling = Moved && argument_hold flow.walk at = Owned in
-    name_used ~name ~slot ~at ~handling:(if is_handed then Handed else handling) flow
+    let handling = match handling with Moved into when argument_hold flow.walk at = Owned -> Handed into | _ -> handling in
+    name_used ~name ~slot ~at ~handling flow
   | Template (texts, parts, _) ->
     let part_handling = if List.exists (fun text -> text <> "") texts then Lent else Kept in
     List.fold_left (fun flow part -> expression part part_handling flow) flow parts
-  | Array_lit (items, _) -> elements items Moved flow
+  | Array_lit (items, _) -> elements items (Moved Stored) flow
   | Object_lit parts ->
     List.fold_left
       (fun flow (part : Ast.object_part) ->
         match part with
         | Field { key = "take"; value = Function definition } ->
           refuse definition.position "`take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise"
-        | Field property -> expression property.value Moved flow
+        | Field property -> expression property.value (Moved Stored) flow
         | Object_spread (spread, _) -> spread_walked spread flow)
       flow parts
   | Unary { operand; _ } -> expression operand Lent flow
@@ -393,9 +402,9 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
       Ownership_holds.change_met ~receiver ~change:"this update" ~at:updated_at flow;
       operands receiver Lent key Lent flow)
   | Function definition -> function_made definition flow None
-  | Destructure (pattern, given, _) -> pattern_assigned pattern (expression given Moved flow)
+  | Destructure (pattern, given, _) -> pattern_assigned pattern (expression given (Moved (pattern_into pattern)) flow)
   | New (callee, arguments, _) -> elements arguments Kept (expression callee Lent flow)
-  | Instance (_, methods) -> expression methods Moved flow
+  | Instance (_, methods) -> expression methods (Moved Stored) flow
   | Instance_of (given, class_expression, _, _) -> operands given Lent class_expression Lent flow
   | Number _ | Text _ | Boolean _ | Null | Undefined -> flow
   | Binary _ | Logical _ | Member _ | Optional_member _ | Index _ | Optional_index _ | Chain _ | Call _ | Optional_call _ ->
@@ -415,7 +424,7 @@ and owned_append ~name ~slot ~name_at ~appended_at ~piece ~append flow =
   with_append (name_assigned ~name ~slot ~at:name_at pieced) append
 
 and assignment (target : Ast.target) (operator : Ast.assignment_operator) given (at : Lexer.source_position) (flow : flow) : flow =
-  let given_handling = match operator with Combine _ -> Lent | Set | Logically _ -> Moved in
+  let given_handling = match operator with Combine _ -> Lent | Set | Logically _ -> Moved Stored in
   match target with
   | To_name (name, slot, name_at) -> (
     let owned = owned_variable slot flow in
@@ -425,13 +434,13 @@ and assignment (target : Ast.target) (operator : Ast.assignment_operator) given 
       owned_append ~name ~slot ~name_at ~appended_at ~piece ~append:{ name = appended_at; operator = operator_at } flow
     | Combine Add, _ when owned <> None ->
       owned_append ~name ~slot ~name_at ~appended_at:name_at ~piece:given ~append:{ name = name_at; operator = at } flow
-    | Set, _ -> name_assigned ~name ~slot ~at:name_at (expression given Moved flow)
+    | Set, _ -> name_assigned ~name ~slot ~at:name_at (expression given (Moved (Bound (variable slot))) flow)
     | Combine _, _ ->
       let read = name_used ~name ~slot ~at:name_at ~handling:Lent flow in
       name_assigned ~name ~slot ~at:name_at (expression given Lent read)
     | Logically _, _ ->
       let read = name_used ~name ~slot ~at:name_at ~handling:Test flow in
-      let assigned = name_assigned ~name ~slot ~at:name_at (expression given Moved read) in
+      let assigned = name_assigned ~name ~slot ~at:name_at (expression given (Moved (Bound (variable slot))) read) in
       either read assigned)
   | To_member (receiver, _) ->
     Ownership_holds.change_met ~receiver ~change:"this assignment" ~at flow;
@@ -486,7 +495,13 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
               refuse refused_at why
             in
             let handling =
-              match Ownership_handlings.argument_handling ~tree ~hold ~parameter ~is_log with Ok found -> found | Error why -> refused why
+              let into : Ownership_facts.into =
+                match callee with
+                | Member _ | Optional_member _ -> Stored
+                | Name (_, slot, _) -> Own_argument { callee = variable slot; number }
+                | _ -> Own_argument { callee = None; number }
+              in
+              match Ownership_handlings.argument_handling ~tree ~hold ~parameter ~is_log ~into with Ok found -> found | Error why -> refused why
             in
             (match (hold, tree) with
              | In_out, Name (written, slot, _) -> (

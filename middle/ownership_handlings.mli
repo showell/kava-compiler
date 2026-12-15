@@ -26,9 +26,15 @@ type parameter = { callee : string; name : string; hold : Kava_types.hold }
 val parameter : callee:Ast.expression -> number:int -> Ownership_paths.flow -> parameter option
 
 (* How a call's argument is handled, given its hold and the callee's
-   parameter; or why the rules refuse it. *)
+   parameter; or why the rules refuse it. An argument written `own` is
+   handed [into] where the call takes it. *)
 val argument_handling :
-  tree:Ast.expression -> hold:Kava_types.hold -> parameter:parameter option -> is_log:bool -> (Ownership_names.handling, string) result
+  tree:Ast.expression ->
+  hold:Kava_types.hold ->
+  parameter:parameter option ->
+  is_log:bool ->
+  into:Ownership_facts.into ->
+  (Ownership_names.handling, string) result
 
 (* Variables by their binding ids. *)
 module Id_set : Set.S with type elt = int

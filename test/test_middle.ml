@@ -750,6 +750,51 @@ let ownership_outcome text =
             (String.concat "," (List.map (fun (a : Ownership_facts.append) -> place a.name ^ "+" ^ place a.operator) found.appends))
             (String.concat "," (List.map (fun (t : Ownership_facts.take) -> place t.dot ^ "/" ^ place t.call) found.takes)))))
 
+(* A program's proved holds and its owned variables' handovers, as text:
+   `held [name mode] handovers [name place into]`, a binding by its id. *)
+let handovers_outcome text =
+  match Kava_reader.read ~file:"t.kava" text with
+  | Error refusal -> "reader: " ^ refusal.why
+  | Ok reader -> (
+    match Ownership.parse_blanked reader Expects_as_code with
+    | Error refusal -> "parse: " ^ refusal.why
+    | Ok tree -> (
+      match Ownership.found reader tree with
+      | Error refusal -> "found: " ^ refusal.why
+      | Ok found ->
+        let id binding = "#" ^ string_of_int (Binding.to_int binding) in
+        let mode (m : Ownership_facts.held_mode) = match m with Owned -> "Owned" | Owned_const -> "Owned_const" | In_out -> "In_out" | Lent -> "Lent" in
+        let owner (o : Ast.function_number option) = match o with None -> "top" | Some _ -> "function" in
+        let into (i : Ownership_facts.into) =
+          match i with
+          | Returned -> "Returned"
+          | Thrown -> "Thrown"
+          | Bound (Some b) -> "Bound " ^ id b
+          | Bound None -> "Bound none"
+          | Unpacked -> "Unpacked"
+          | Stored -> "Stored"
+          | Own_argument { callee; number } ->
+            Printf.sprintf "Own_argument %s %d" (match callee with Some b -> id b | None -> "none") number
+          | Captured -> "Captured"
+        in
+        Printf.sprintf "held [%s] handovers [%s]"
+          (String.concat ", "
+             (List.map (fun (h : Ownership_facts.held) -> Printf.sprintf "%s%s %s %s" h.name (id h.binding) (mode h.mode) (owner h.owner)) found.held))
+          (String.concat ", "
+             (List.map (fun (h : Ownership_facts.handover) -> Printf.sprintf "%s %s %s" h.name (place h.at) (into h.into)) found.handovers))))
+
+let () =
+  let plants = [
+    "let t = s", "own let s = \"a\";\nlet t = s;\nconsole.log(t);\n";
+    "f(own s)", "function f(own x) {\n  return x;\n}\nown let s = [1];\nconsole.log(f(own s));\n";
+    "push(own v)", "own const q = [];\nown let v = [\"x\"];\nq.push(own v);\nconsole.log(q.length);\n";
+    "closure", "own let s = [1];\nconst g = () => s.length;\nconsole.log(g());\n";
+    "lent and inout", "function f(lent a, inout b) {\n  b.push(a.length);\n}\nown const a = [1];\nown const b = [];\nf(lent a, inout b);\nconsole.log(b.length);\n";
+    "destructure", "own let s = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n";
+    "loop", "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nconsole.log(t);\n";
+  ] in
+  List.iter (fun (name, text) -> print_endline ("PLANT " ^ name ^ ": " ^ handovers_outcome text)) plants
+
 let () =
   (* Ownership_names: a use after a hand-over, and an owned `const` given a value. *)
   same_text "a use of a variable spent on one way is refused"

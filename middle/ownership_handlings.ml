@@ -54,7 +54,7 @@ let parameter ~(callee : Ast.expression) ~number (flow : Ownership_paths.flow) =
 
 let is_name (tree : Ast.expression) : bool = match tree with Name _ -> true | _ -> false
 
-let argument_handling ~(tree : Ast.expression) ~(hold : Kava_types.hold) ~parameter ~is_log : (Ownership_names.handling, string) result =
+let argument_handling ~(tree : Ast.expression) ~(hold : Kava_types.hold) ~parameter ~is_log ~into : (Ownership_names.handling, string) result =
   let written = match tree with Name (name, _, _) -> name | _ -> "the argument" in
   match (hold, parameter) with
   | In_out, Some held when held.hold <> In_out -> Error (Printf.sprintf "`%s`'s parameter `%s` is not `inout`" held.callee held.name)
@@ -69,7 +69,7 @@ let argument_handling ~(tree : Ast.expression) ~(hold : Kava_types.hold) ~parame
     Error (Printf.sprintf "`%s` takes its parameter `%s`: hand `%s` over (`own %s`)" held.callee held.name written written)
   | Lent, Some held when held.hold = Owned ->
     Error (Printf.sprintf "`%s` takes its parameter `%s`, so a loan won't do: hand `%s` over (`own %s`)" held.callee held.name written written)
-  | Owned, _ -> Ok Handed
+  | Owned, _ -> Ok (Handed into)
   | Lent, _ -> Ok Lent
   | In_out, _ -> Ok Lent_for_change
   | Shared, Some held when held.hold = Lent -> Ok Lent

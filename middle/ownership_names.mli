@@ -5,8 +5,9 @@
 
 (* What the value a name stands for is to the code around it: kept (shared),
    lent (read in place), moved (handed over by the code), handed (written
-   `own`), lent for change (`inout`), or tested. *)
-type handling = Kept | Lent | Moved | Handed | Lent_for_change | Test
+   `own`), lent for change (`inout`), or tested. A move and a hand-over say
+   where the value goes, which an owned variable's handover records. *)
+type handling = Kept | Lent | Moved of Ownership_facts.into | Handed of Ownership_facts.into | Lent_for_change | Test
 
 (* A refusal by the ownership rules, at a place: raised inside the walk and
    caught at its one boundary, Ownership.found. *)

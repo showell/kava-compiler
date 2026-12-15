@@ -3,7 +3,7 @@
 
 open Ownership_paths
 
-type handling = Kept | Lent | Moved | Handed | Lent_for_change | Test
+type handling = Kept | Lent | Moved of Ownership_facts.into | Handed of Ownership_facts.into | Lent_for_change | Test
 
 exception Refused of Refusal.t
 
@@ -32,7 +32,7 @@ let name_used ~name ~slot ~(at : Lexer.source_position) ~handling (flow : flow) 
   | Some binding -> (
     match tracked flow.path binding with
     | None ->
-      if handling = Handed then
+      if (match handling with Handed _ -> true | _ -> false) then
         spend flow { binding; name; mode = Plain; status = Live; owner = walk.function_scope; shape = None } ~line:at.line
       else flow
     | Some held ->
@@ -43,30 +43,33 @@ let name_used ~name ~slot ~(at : Lexer.source_position) ~handling (flow : flow) 
       let loan_refused = "a closure can't take a loan" in
       let closure_hands = named ^ " belongs to the closure that took it, which may run again: it can't be handed over there" in
       match (held.mode, handling) with
-      | Plain, Handed when not is_outer -> spend flow held ~line:at.line
+      | Plain, Handed _ when not is_outer -> spend flow held ~line:at.line
       | Plain, _ -> flow
       | In_out, _ when is_outer -> refused (lent_change ^ ", and " ^ loan_refused)
       | Lent_parameter, _ when is_outer -> refused (named ^ " is lent, and " ^ loan_refused)
-      | In_out, (Moved | Handed) -> refused (lent_change ^ ": it can't be handed over")
+      | In_out, (Moved _ | Handed _) -> refused (lent_change ^ ": it can't be handed over")
       | In_out, Kept -> refused (lent_change ^ ", and this use would share it")
       | In_out, _ -> flow
-      | Lent_parameter, (Moved | Handed) -> refused (named ^ " is lent: it can't be handed over")
+      | Lent_parameter, (Moved _ | Handed _) -> refused (named ^ " is lent: it can't be handed over")
       | Lent_parameter, Lent_for_change -> refused (named ^ " is lent: it can't be lent for change")
       | Lent_parameter, Kept -> refused (named ^ " is lent, and this use would keep it")
       | Lent_parameter, _ -> flow
       | Part container, _ when is_outer -> refused (Printf.sprintf "%s is an item lent by `%s`, and %s" named container.name loan_refused)
-      | Part container, (Kept | Moved | Handed) -> refused (item_kept name container.name)
+      | Part container, (Kept | Moved _ | Handed _) -> refused (item_kept name container.name)
       | Part _, _ -> flow
       | _, Kept -> refused shares
-      | _, (Moved | Handed) when is_outer -> refused closure_hands
+      | _, (Moved _ | Handed _) when is_outer -> refused closure_hands
       | _, _ when is_outer ->
         capture walk binding;
         flow
-      | _, Moved ->
+      | _, Moved into ->
         let spent = spend flow held ~line:at.line in
         add_move walk at;
+        add_handover walk held ~at into;
         spent
-      | _, Handed -> spend flow held ~line:at.line
+      | _, Handed into ->
+        add_handover walk held ~at into;
+        spend flow held ~line:at.line
       | _, _ -> flow)
 
 let name_assigned ~name ~slot ~at (flow : flow) : flow =
@@ -83,7 +86,10 @@ let name_assigned ~name ~slot ~at (flow : flow) : flow =
 
 let declared ~name ~slot ~mode ~shape (flow : flow) : flow =
   match variable slot with
-  | Some binding -> { flow with path = with_tracked flow.path { binding; name; mode; status = Live; owner = flow.walk.function_scope; shape } }
+  | Some binding ->
+    let tracked = { binding; name; mode; status = Live; owner = flow.walk.function_scope; shape } in
+    add_held flow.walk tracked;
+    { flow with path = with_tracked flow.path tracked }
   | None -> flow
 
 let owned_variable slot (flow : flow) =

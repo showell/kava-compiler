@@ -89,7 +89,10 @@ let parameters_tracked (definition : 'name Ast.function_shape) (fact : Ownership
         let path =
           match (mode, parameter_binding definition number) with
           | Plain, _ | _, None -> path
-          | _, Some binding -> with_tracked path { binding; name = held.name; mode; status = Live; owner; shape }
+          | _, Some binding ->
+            let tracked = { binding; name = held.name; mode; status = Live; owner; shape } in
+            add_held flow.walk tracked;
+            with_tracked path tracked
         in
         (number + 1, shapes_left, path))
       (0, shapes, flow.path) holds

@@ -127,10 +127,18 @@ val spent_count : walk -> int
    maybe spent, since a throw may come from anywhere in it. *)
 val caught_path : tried:out -> flow:flow -> spent_before:int -> path
 
-(* The gathered moves, appends and takes, each once. *)
+(* The gathered moves, appends and takes, and the holds and handovers,
+   each once. *)
 val add_move : walk -> Lexer.source_position -> unit
 val add_append : walk -> Ownership_facts.append -> unit
 val add_take : walk -> Ownership_facts.take -> unit
+
+(* A variable's proved hold (Owned, Owned_const, In_out, Lent_parameter),
+   noted once; Plain and Part are no proved hold and are not noted. *)
+val add_held : walk -> tracked -> unit
+
+(* An owned variable handed over at [at], into [into], noted once. *)
+val add_handover : walk -> tracked -> at:Lexer.source_position -> Ownership_facts.into -> unit
 val found : walk -> Ownership_facts.found
 
 (* The functions the program declares, by binding. *)

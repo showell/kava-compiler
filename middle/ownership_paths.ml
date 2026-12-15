@@ -100,6 +100,13 @@ type gathered = {
   appends : Ownership_facts.append appender;
   appended : (int * int, unit) Hashtbl.t;
   takes : Ownership_facts.take appender;
+  (* The holds and the handovers, each once by its key (a loop's body and
+     a closure in it are walked again): a hold by its variable, a handover
+     by its variable and its place. *)
+  held : Ownership_facts.held appender;
+  held_seen : (int, unit) Hashtbl.t;
+  handovers : Ownership_facts.handover appender;
+  handover_seen : (int * int, unit) Hashtbl.t;
   spent : tracked appender;
   callees : (int, callee) Hashtbl.t;
   matched : (int, unit) Hashtbl.t;
@@ -119,7 +126,8 @@ let captured_frame () = { used = appender (); seen = Hashtbl.create 8 }
 
 let started facts ~binding_count =
   let gathered =
-    { facts; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender (); spent = appender ();
+    { facts; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
+      held = appender (); held_seen = Hashtbl.create 16; handovers = appender (); handover_seen = Hashtbl.create 16; spent = appender ();
       callees = Hashtbl.create 16; matched = Hashtbl.create 16; captured_frames = [ captured_frame () ];
       scope_bases = Array.make binding_count None }
   in
@@ -299,9 +307,40 @@ let add_append walk (made : Ownership_facts.append) =
 
 let add_take walk take = push walk.gathered.takes take
 
+let owner_number owner = match owner with Top_level -> None | In_function number -> Some number
+
+let add_held walk (tracked : tracked) =
+  let mode : Ownership_facts.held_mode option =
+    match tracked.mode with
+    | Owned -> Some Owned
+    | Owned_const -> Some Owned_const
+    | In_out -> Some In_out
+    | Lent_parameter -> Some Lent
+    | Plain | Part _ -> None
+  in
+  match mode with
+  | None -> ()
+  | Some mode ->
+    let id = Binding.to_int tracked.binding in
+    if not (Hashtbl.mem walk.gathered.held_seen id) then begin
+      Hashtbl.add walk.gathered.held_seen id ();
+      push walk.gathered.held { binding = tracked.binding; name = tracked.name; mode; owner = owner_number tracked.owner }
+    end
+
+let add_handover walk (tracked : tracked) ~(at : Lexer.source_position) (into : Ownership_facts.into) =
+  (match tracked.mode with
+   | Owned | Owned_const -> ()
+   | Plain | In_out | Lent_parameter | Part _ -> invalid_arg "Ownership_paths.add_handover: only an owned variable is handed over");
+  let key = (Binding.to_int tracked.binding, at.offset) in
+  if not (Hashtbl.mem walk.gathered.handover_seen key) then begin
+    Hashtbl.add walk.gathered.handover_seen key ();
+    push walk.gathered.handovers { binding = tracked.binding; name = tracked.name; at; into }
+  end
+
 let found walk : Ownership_facts.found =
   let takes = in_order walk.gathered.takes in
-  { moves = in_order walk.gathered.moves; appends = in_order walk.gathered.appends; takes }
+  { moves = in_order walk.gathered.moves; appends = in_order walk.gathered.appends; takes; held = in_order walk.gathered.held;
+    handovers = in_order walk.gathered.handovers }
 
 let add_callee walk binding callee = Hashtbl.replace walk.gathered.callees (Binding.to_int binding) callee
 let callee walk binding = Hashtbl.find_opt walk.gathered.callees (Binding.to_int binding)
