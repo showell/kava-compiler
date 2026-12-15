@@ -76,7 +76,7 @@ let layers = [ front_end; middle; vm; wasm ]
 let accepted_paths =
   "a program under oracles/, given from the repository's root: oracles/front_end/inputs/**.js, oracles/middle/programs/**.kava, an input under oracles/vm/programs/ (its .out or .log beside it), or oracles/wasm/programs/**.kava or oracles/wasm/extra/**.kava"
 
-let layer_of path =
+let program_layer path =
   let parts = String.split_on_char '/' path in
   if Filename.is_relative path = false || List.mem ".." parts || List.mem "." parts || List.mem "" parts then None
   else if not (Sys.file_exists path) || Sys.is_directory path then None
@@ -128,7 +128,7 @@ let printed layer kind path =
   | "vm", (".places" | ".canvas-places") ->
     (* A canvas input (its `.log` beside it) is placed on the canvas
        library, a console input on the core one. *)
-    let is_canvas = Sys.file_exists (path ^ ".log") in
+    let is_canvas : bool = Sys.file_exists (path ^ ".log") in
     if is_canvas <> (kind = ".canvas-places") then None
     else (
       match Oracle_texts.places_outcome (if is_canvas then Ast.Canvas else Ast.Core) text with
@@ -167,7 +167,7 @@ let guarded f = try f () with e -> fail_with 3 ("the port broke: " ^ Printexc.to
 let () =
   match Sys.argv with
   | [| _; kind; path |] -> (
-    let layer = match layer_of path with Some l -> l | None -> fail_with 2 (Printf.sprintf "%s is not %s" path accepted_paths) in
+    let layer = match program_layer path with Some l -> l | None -> fail_with 2 (Printf.sprintf "%s is not %s" path accepted_paths) in
     let kinds = layer.printed @ List.map fst layer.unprinted in
     match kind with
     | "files" ->
