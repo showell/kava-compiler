@@ -457,11 +457,14 @@ let power_refusal power_text = "`" ^ power_text ^ "` isn't an integer power: " ^
 
 (* Two types on one operator: two numbers are converted (section 2.2's
    widening); kava has no conversion between any other two types, so their
-   refusal names none (`toI64` of a record would not compile). *)
+   refusal names none (`toI64` of a record would not compile). A boolean
+   beside a number is made one by a choice, [narrow] the boolean. *)
 let mixed_refusal ~text ~operator ~(narrow : string) one other =
   if not (Typing_shapes.is_numeric one || Typing_shapes.is_numeric other) then
     "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other
     ^ ", two types, and an operator takes two values of one type: give both values one type"
+  else if one = Kava_types.Boolean || other = Kava_types.Boolean then
+    "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ ", and a boolean is no number: write `(" ^ narrow ^ " ? 1 : 0)`"
   else
   let convert = if one = Kava_types.Number || other = Kava_types.Number then "toNumber" else "toI64" in
   let is_rounded : bool = (one = Whole I64 || other = Whole I64) && (one = Number || other = Number) in

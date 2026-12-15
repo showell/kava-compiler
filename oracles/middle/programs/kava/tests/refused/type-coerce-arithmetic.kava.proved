@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	13	type: `b * 2` multiplies boolean and number: convert one (`toNumber(2)`)
+refused	typing	3	13	type: `b * 2` multiplies boolean and number, and a boolean is no number: write `(b ? 1 : 0)`

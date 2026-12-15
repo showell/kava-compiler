@@ -417,7 +417,14 @@ let () =
     "kava: type: `p === q` compares { x: i64, y: i64 } and { x: i64 }, two types, and an operator takes two values of one type: give both values one type (line 3, column 13)";
   same_text "near miss: two numbers are still told their conversion"
     (outcome "const a: i64 = 1;\nconst b: number = 2;\nconsole.log(a < b);\n")
-    "kava: type: `a < b` compares i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(a)`) (line 3, column 13)"
+    "kava: type: `a < b` compares i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(a)`) (line 3, column 13)";
+  (* A boolean beside a number: its suggested fix, a choice of 1 or 0, compiles. *)
+  let coerced value = "function f(b: boolean): i64 {\n  const z = " ^ value ^ ";\n  return 1;\n}\nconsole.log(f(true));\n" in
+  same_text "a boolean times a number is told the choice that makes it one" (outcome (coerced "b * 2"))
+    "kava: type: `b * 2` multiplies boolean and number, and a boolean is no number: write `(b ? 1 : 0)` (line 2, column 13)";
+  same_text "near miss: the boolean on the right is the one named" (outcome (coerced "2 * b"))
+    "kava: type: `2 * b` multiplies number and boolean, and a boolean is no number: write `(b ? 1 : 0)` (line 2, column 15)";
+  same_text "near miss: the suggested fix compiles" (outcome (coerced "(b ? 1 : 0) * 2")) "ok"
 
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;

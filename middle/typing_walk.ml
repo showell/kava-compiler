@@ -986,7 +986,12 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
           if compares then Plain Boolean
           else match (left_known, right_known) with Unknown _, _ -> left_known | _, Unknown _ -> right_known | _ -> unknown (Named (text ())) Loose_arithmetic)
         | `Mixed (one, other) ->
-          let narrow = if one = Kava_types.Whole I32 || (one = Whole I64 && other = Number) then left else right in
+          let narrow =
+            if one = Kava_types.Boolean then left
+            else if other = Kava_types.Boolean then right
+            else if one = Kava_types.Whole I32 || (one = Whole I64 && other = Number) then left
+            else right
+          in
           State.refused state (place ()) (Typing_texts.mixed_refusal ~text:(text ()) ~operator ~narrow:(operand_text narrow) one other);
           unknown (Named (text ())) Mixes_types
         | `Settled (shape, loosely_declared) ->
