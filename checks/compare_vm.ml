@@ -82,36 +82,10 @@ let verdict path oracle_path got =
       Some (Printf.sprintf "%s, line %d:\n    oracle: %s\n    port:   %s" oracle_path line expected actual)
     | None -> Some (path ^ ", differs, but no line does (a line break)")
 
-(* goldens.txt's lines: each sample's name, frames, keys and clicks
-   (`-` for no keys), as the refresh reads them. *)
-let parsed_goldens text =
-  String.split_on_char '\n' text
-  |> List.filter (fun l -> String.trim l <> "")
-  |> Long_lists.map (fun l ->
-         match List.filter (( <> ) "") (String.split_on_char ' ' l) with
-         | name :: frames :: rest ->
-           let keys = match rest with k :: _ when k <> "-" -> k | _ -> "" in
-           let clicks = match rest with _ :: c :: _ -> c | _ -> "" in
-           (name, (frames, keys, clicks))
-         | _ -> failwith ("goldens.txt: `" ^ l ^ "` is not `<name> <frames> [<keys>|-] [<clicks>]`"))
-
-(* js-canvas's arguments for a canvas input, as the refresh gave them: a
-   sample's from goldens.txt (the keys when keys or clicks are given, the
-   clicks when they are), a rail's 3 frames alone. *)
-let canvas_arguments goldens path =
-  let name = Filename.remove_extension (Filename.basename path) in
-  let src = read path in
-  if Filename.basename (Filename.dirname path) = "canvas_rails" then [ "3"; src ]
-  else
-    match List.assoc_opt name goldens with
-    | Some (frames, keys, clicks) ->
-      [ frames; src ] @ (if keys <> "" || clicks <> "" then [ keys ] else []) @ if clicks <> "" then [ clicks ] else []
-    | None -> failwith (path ^ " is named in no line of goldens.txt")
-
 let () =
   match Sys.argv with
   | [| _; folder; goldens_path |] ->
-    let goldens = parsed_goldens (read goldens_path) in
+    let goldens = Oracle_compare.parsed_goldens (read goldens_path) in
     let differing = ref [] in
     let note = function None -> 0 | Some detail -> differing := detail :: !differing; 1 in
     let console = inputs ~suffix:".out" folder in
@@ -145,7 +119,7 @@ let () =
     let logs_differ =
       List.fold_left
         (fun differ path ->
-          match captured (fun out -> Vm_commands.js_canvas_main ~out (canvas_arguments goldens path)) with
+          match captured (fun out -> Vm_commands.js_canvas_main ~out (Oracle_compare.canvas_arguments goldens ~path (read path))) with
           | Ok (printed, code) -> differ + note (verdict path (path ^ ".log") (Printf.sprintf "%s[exit %d]\n" printed code))
           | Error raised -> differ + note (Some (path ^ ", the run broke: " ^ raised)))
         0 canvas

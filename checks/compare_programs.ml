@@ -131,23 +131,14 @@ let with_arguments ~name arguments text =
   Buffer.add_string out (String.sub text last (String.length text - last));
   Buffer.contents out
 
-(* goldens.txt's line for [name]: js-canvas's arguments after the program,
-   as checks/compare_vm.ml's canvas_arguments gives them (`-` for no keys;
-   the keys when keys or clicks are given, the clicks when they are). *)
-let canvas_arguments goldens ~name src =
-  let line =
-    List.find_opt
-      (fun l -> match List.filter (( <> ) "") (String.split_on_char ' ' l) with first :: _ -> first = name | [] -> false)
-      (String.split_on_char '\n' goldens)
-  in
-  match line with
-  | None -> failwith (name ^ " is named in no line of goldens.txt")
-  | Some l -> (
-    match List.filter (( <> ) "") (String.split_on_char ' ' l) with
-    | _ :: frames :: [] -> [ frames; src ]
-    | _ :: frames :: keys :: [] -> [ frames; src; (if keys = "-" then "" else keys) ]
-    | _ :: frames :: keys :: clicks :: _ -> [ frames; src; (if keys = "-" then "" else keys); clicks ]
-    | _ -> failwith ("goldens.txt: `" ^ l ^ "` is not `<name> <frames> [<keys>|-] [<clicks>]`"))
+(* The canvas oracle a program's source names: the VM oracles' input of
+   the same path, `oracles/vm/programs/<path>`, whose `.log` is js-canvas's
+   log, and whose name goldens.txt's line is under. *)
+let vm_input source =
+  let middle = "oracles/middle/programs/" in
+  if String.starts_with ~prefix:middle source then
+    "oracles/vm/programs/" ^ String.sub source (String.length middle) (String.length source - String.length middle)
+  else failwith ("a canvas program's source is under oracles/middle/programs, not " ^ source)
 
 (* What a run printed, then `[exit <code>]`. *)
 let printed_with_exit run =
@@ -197,8 +188,9 @@ let outcome ~inputs ~goldens ~out_folder ~index ~node (p : listed) =
         match p.kind with
         | `Console -> printed_with_exit (fun out -> Vm_commands.js_vm_main ~out [ vm_text ])
         | `Canvas ->
-          let goldens_name = Filename.remove_extension name in
-          printed_with_exit (fun out -> Vm_commands.js_canvas_main ~out (canvas_arguments goldens ~name:goldens_name vm_text))
+          let path = vm_input p.source in
+          if p.expected <> path ^ ".log" then failwith ("a canvas program's expected file is " ^ path ^ ".log, not " ^ p.expected);
+          printed_with_exit (fun out -> Vm_commands.js_canvas_main ~out (Oracle_compare.canvas_arguments goldens ~path vm_text))
       in
       let expected = read p.expected in
       if got = expected then "match" else "fail " ^ difference ~what:"vm" expected got
@@ -208,7 +200,7 @@ let () =
   | [| _; list_path; tier; inputs; goldens_path; out_folder |] ->
     let listed = try listed_programs (read list_path) with Failure why -> prerr_endline why; exit 2 in
     let listed = List.filter (fun (p : listed) -> p.tier = tier) listed in
-    let goldens = read goldens_path in
+    let goldens = Oracle_compare.parsed_goldens (read goldens_path) in
     List.iteri
       (fun index (p : listed) ->
         let started = Sys.time () in

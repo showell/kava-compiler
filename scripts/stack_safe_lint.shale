@@ -45,7 +45,6 @@ const REFUSED_NAME = "^(map|mapi|map2|concat|flatten|append|fold_right|fold_righ
 -- "<file> <binding>" -> why the site's list is short. Exact, never patterns.
 function allowed()
   return {
-    ["checks/compare_vm.ml canvas_arguments"] = "js-canvas's arguments for one golden: the frames, the program, and the keys and clicks when given, at most four",
   }
 end
 

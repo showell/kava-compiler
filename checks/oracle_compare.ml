@@ -45,6 +45,35 @@ let first_difference expected got =
   in
   walk 1 expected got
 
+(* oracles/vm/goldens.txt's lines, its one reading: each sample's name,
+   frames, keys and clicks (`-` for no keys), as the VM refresh reads them.
+   checks/compare_vm.ml and checks/compare_programs.ml share it. *)
+let parsed_goldens text =
+  String.split_on_char '\n' text
+  |> List.filter (fun l -> String.trim l <> "")
+  |> List.rev_map (fun l ->
+         match List.filter (( <> ) "") (String.split_on_char ' ' l) with
+         | name :: frames :: rest ->
+           let keys = match rest with k :: _ when k <> "-" -> k | _ -> "" in
+           let clicks = match rest with _ :: c :: _ -> c | _ -> "" in
+           (name, (frames, keys, clicks))
+         | _ -> failwith ("goldens.txt: `" ^ l ^ "` is not `<name> <frames> [<keys>|-] [<clicks>]`"))
+  |> List.rev
+
+(* js-canvas's arguments for the canvas input at [path], whose text is
+   [src], as the refresh gave them: a sample's from [goldens] (the keys
+   when keys or clicks are given, the clicks when they are), a rail's
+   (js/tests/canvas_rails) 3 frames alone. *)
+let canvas_arguments goldens ~path src =
+  let name = Filename.remove_extension (Filename.basename path) in
+  if Filename.basename (Filename.dirname path) = "canvas_rails" then [ "3"; src ]
+  else
+    match List.assoc_opt name goldens with
+    | Some (frames, "", "") -> [ frames; src ]
+    | Some (frames, keys, "") -> [ frames; src; keys ]
+    | Some (frames, keys, clicks) -> [ frames; src; keys; clicks ]
+    | None -> failwith (path ^ " is named in no line of goldens.txt")
+
 (* [what] names the kind in the report (`trees`), [suffix] the oracle's
    (`.tree`), [print] the port's output for a text. *)
 let main ~what ~suffix ~print =
