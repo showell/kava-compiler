@@ -105,6 +105,9 @@ const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 21 n, wo
 const WASM_PAGES = "PAGES: 71 of 80 at or below Roc; 9 above (campfire_digest.kava, queens_digest.kava, array-free.kava, object-heap.kava, owned-again.kava, owned-free.kava, pass-reset.kava, string-owned.kava, string-utf16.kava)"
 const WASM_POISONED = "POISONED: 210 of 210 run and match under the poisoned free"
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 118 of 118 page calls under the poisoned free equal to node over the strip"
+-- Every .kava under oracles/ through the wasm compiler: each program kava
+-- accepts compiles or is refused by name; none crashes (scripts/wasm_no_crashes.shale).
+const WASM_NO_CRASHES = "NO CRASHES: 1422 of 1422 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 118 of 118 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -520,6 +523,15 @@ end
 
 -- Gate 3's whole programs on wasm: compile each, run it under node, and hold
 -- the count line to WASM_RUNS.
+function wasm_no_crashes()
+  local r = run({"shale", "scripts/wasm_no_crashes.shale"}, {timeout_ms = 300000, tail = 40})
+  if r.ended ~= "exit" or r.code ~= 0 or not contains(r.out, WASM_NO_CRASHES) then
+    print(r.out)
+    fail(WHO .. ": 3 wasm no crashes: the sweep no longer prints gates.shale's\n  " .. WASM_NO_CRASHES)
+  end
+  print("ok   3 " .. WASM_NO_CRASHES .. " (" .. r.ms .. " ms)")
+end
+
 function wasm_programs()
   local r = run({"shale", "scripts/wasm_programs_compare.shale"}, {timeout_ms = 300000, tail = 120})
   local m = re_find(r.out, "WASM RUNS: [^\n]*")
@@ -645,6 +657,7 @@ function main()
   wasm_validate()
   wasm_runtime()
   wasm_programs()
+  wasm_no_crashes()
   -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
   -- checks/linear_time/): each probe at N and 4N, held by the words the
   -- OCaml runtime allocates (linear 4, quadratic 16; fails past 5), and a
