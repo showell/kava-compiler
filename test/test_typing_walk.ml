@@ -406,6 +406,19 @@ let () =
   same_text "near miss: at a typed place, the comparison is typing's to refuse" (outcome "const b: boolean = (new Set()) < 3;\nconsole.log(b);\n")
     "kava: type: `new Set()` and `3` are compared, but `new Set()` has no proved type: annotate where it comes from with its type (line 1, column 32)"
 
+(* ---- An operator's two record types are one type in any field order
+   (Kava_types.equal), as at every typed place; two other types it
+   refuses, naming no conversion, since kava has none between them. ---- *)
+let () =
+  let program q_type q_value = "const p: { x: i64, y: i64 } = { x: 1, y: 2 };\nconst q: " ^ q_type ^ " = " ^ q_value ^ ";\nconsole.log(p === q);\n" in
+  same_text "a record compared with its fields in another order is one type" (outcome (program "{ y: i64, x: i64 }" "{ y: 2, x: 1 }")) "ok";
+  same_text "near miss: in the same order, read" (outcome (program "{ x: i64, y: i64 }" "{ x: 1, y: 2 }")) "ok";
+  same_text "near miss: another record is refused, naming no conversion" (outcome (program "{ x: i64 }" "{ x: 1 }"))
+    "kava: type: `p === q` compares { x: i64, y: i64 } and { x: i64 }, two types, and an operator takes two values of one type: give both values one type (line 3, column 13)";
+  same_text "near miss: two numbers are still told their conversion"
+    (outcome "const a: i64 = 1;\nconst b: number = 2;\nconsole.log(a < b);\n")
+    "kava: type: `a < b` compares i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(a)`) (line 3, column 13)"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

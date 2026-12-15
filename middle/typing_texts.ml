@@ -455,7 +455,14 @@ let power_range_refusal ~literal (integer_type : Kava_integers.integer_type) =
 
 let power_refusal power_text = "`" ^ power_text ^ "` isn't an integer power: " ^ power_allowed
 
+(* Two types on one operator: two numbers are converted (section 2.2's
+   widening); kava has no conversion between any other two types, so their
+   refusal names none (`toI64` of a record would not compile). *)
 let mixed_refusal ~text ~operator ~(narrow : string) one other =
+  if not (Typing_shapes.is_numeric one || Typing_shapes.is_numeric other) then
+    "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other
+    ^ ", two types, and an operator takes two values of one type: give both values one type"
+  else
   let convert = if one = Kava_types.Number || other = Kava_types.Number then "toNumber" else "toI64" in
   let is_rounded : bool = (one = Whole I64 || other = Whole I64) && (one = Number || other = Number) in
   let reason = if is_rounded then ", and an i64 can exceed 2^53, where a number may round it" else "" in

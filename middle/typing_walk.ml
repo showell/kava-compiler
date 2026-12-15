@@ -899,7 +899,7 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
         | `Shaped (one, one_declared), `Shaped (other, other_declared) -> (
           match Typing_shapes.meeting_type one other with
           | Some met -> `Settled (met, one_declared || other_declared)
-          | None when one = other -> `Settled (one, one_declared || other_declared)
+          | None when Kava_types.equal one other -> `Settled (one, one_declared || other_declared)
           | None when one_declared || other_declared -> `Mixed (one, other)
           | None -> `Loose)
         | `Shaped (one, declared), `Literally ->
