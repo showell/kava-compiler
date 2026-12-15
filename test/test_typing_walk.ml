@@ -185,6 +185,20 @@ let () =
     "kava: arity: `Math.imul` takes exactly 2 arguments, and is given 1: pass exactly those (line 3, column 25)";
   same_text "near miss: untyped, Math.imul stays JavaScript's" (outcome "const x = 2.5;\nconsole.log(Math.imul(x, 3));\n") "ok"
 
+(* ---- Read before its declaration, inside a function's body: the body's
+   straight line, a block of it included (Typing_reads.name_read). ---- *)
+let () =
+  let body first second = "function f(): i32 {\n  " ^ first ^ "\n  " ^ second ^ "\n  return a;\n}\nconsole.log(f());\n" in
+  same_text "a body's read of a const declared below it is refused"
+    (outcome (body "const a: i32 = b + 1;" "const b: i32 = 2;"))
+    "kava: type: `b` is declared at line 3; JavaScript throws if it's read before then: move the declaration up (line 2, column 18)";
+  same_text "near miss: declared above the read" (outcome (body "const b: i32 = 2;" "const a: i32 = b + 1;")) "ok";
+  same_text "a read in a block of the body, before the body's declaration, is refused"
+    (outcome "function f(): i32 {\n  if (true) {\n    const a: i32 = b + 1;\n    return a;\n  }\n  const b: i32 = 2;\n  return b;\n}\nconsole.log(f());\n")
+    "kava: type: `b` is declared at line 6; JavaScript throws if it's read before then: move the declaration up (line 3, column 20)";
+  same_text "near miss: a body may read a top-level const declared below the function"
+    (outcome "function f(): i32 {\n  return b + 1;\n}\nconst b: i32 = 2;\nconsole.log(f());\n") "ok"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
