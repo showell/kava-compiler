@@ -118,11 +118,32 @@ function front_end(moves)
   return nil
 end
 
+-- [manifest]'s one-value line [name] (tab-separated, two fields), or nil.
+function one_value(manifest, name)
+  for l in lines(read(manifest)) do
+    local parts = split(l, "\t")
+    if #parts == 2 and parts[1] == name then return parts[2] end
+  end
+  return nil
+end
+
+-- The VM's `middle-digest` mirrors the middle's digest. While the VM is at
+-- the middle's own commit (`middle-commit`) they are the same, so it is
+-- recounted with the middle's; once the middle has been refreshed alone
+-- (the staggered policy) the VM's line is the older one's and stays.
+function vm_middle_digest(vm_manifest)
+  local middle = oracles_middle_manifest()
+  local digest = one_value(middle, "digest")
+  if digest == nil or one_value(middle, "commit") ~= one_value(vm_manifest, "middle-commit") then return nil end
+  return set_line(vm_manifest, "middle-digest", digest, false)
+end
+
 -- One gated layer: its digest, then its gate's counts until it passes.
 function gated(layer, moves)
   local d = digest_of({layer.programs})
   moved_into(moves, set_line(layer.manifest, "files", d.files, true))
   moved_into(moves, set_line(layer.manifest, "digest", d.digest, false))
+  if layer.name == "vm" then moved_into(moves, vm_middle_digest(layer.manifest)) end
   for round = 1, ROUNDS do
     if layer.name == "wasm" then moved_into(moves, wasm_manifest_digest()) end
     local r = run({"shale", layer.gate}, {timeout_ms = 300000, tail = 200})
