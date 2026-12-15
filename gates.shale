@@ -91,6 +91,11 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 const WASM_RUNS = "WASM RUNS: 210 of 215 run and match; 5 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
+-- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
+-- each Roc-counted program's count against the Roc module's; the races
+-- reported, not held. Held exactly, so a count moving either way shows.
+const WASM_COUNTED = "COUNTED: 59 of 77 at or below Roc; 0 excepted; 18 above (integer-parameters.kava, object-scalar.kava, integer-ops.kava, fib-remainder.kava, object-heap.kava, array-free.kava, string-walk.kava, object-fields.kava, object-literal.kava, object-functions.kava, string-slice.kava, string-concat.kava, string-slice-beside-pair.kava, string-grow.kava, integer-edges.kava, template-literals.kava, printing.kava, number-text.kava); 80 of 85 Roc-counted programs compiled, 3 races reported"
+const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 21 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 116, 102 of them printing; 1: 263, 228 of them printing; 10: 483, 259 of them printing; 1000: 21335, 321 of them printing), the same on a second run; uncounted, it printed its line alone"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 118 of 118 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -516,7 +521,7 @@ function wasm_programs()
   if f == nil or f.text ~= WASM_REFUSALS then
     fail(WHO .. ": 3 wasm programs: the refusals line is\n  " .. (f == nil and "missing" or f.text) .. "\nwhere gates.shale's WASM_REFUSALS holds\n  " .. WASM_REFUSALS)
   end
-  for held in {WASM_EXPORTS, WASM_FRAMES} do
+  for held in {WASM_EXPORTS, WASM_FRAMES, WASM_COUNTED, WASM_COUNTED_HAND} do
     if not contains(r.out, held) then
       print(r.out)
       fail(WHO .. ": 3 wasm programs: the compare no longer prints gates.shale's\n  " .. held)
