@@ -6,8 +6,8 @@ open Roc
 
 type side = Pad_start | Pad_end
 
-type ascii_trimmed_at_argument = 
-(* port-suspect 2 anonymous-union-type: named for the union ascii_trimmed_at takes as argument (Roc line 338) *)
+type trimmed_at_argument = 
+(* port-suspect 2 anonymous-union-type: named for the union trimmed_at takes as argument (Roc line 338) *)
 Start | End | Both
 
 type text_method_of_limited_unlimited = 
@@ -35,7 +35,7 @@ let is_space_byte (byte : int) : bool =
 
 (* The text with its white space taken off the ends asked for: ASCII text's
    in place; other text's by JavaScript's set (vm/string_to_number.mli). *)
-let ascii_trimmed_at (text : Text_value.t) (ends : ascii_trimmed_at_argument) : Text_value.t =
+let trimmed_at (text : Text_value.t) (ends : trimmed_at_argument) : Text_value.t =
   if not (Text_value.is_ascii text) then
     Text_value.of_string (String_to_number.trimmed_ends (Text_value.to_string text) ~trim_start:(ends <> End) ~trim_end:(ends <> Start))
   else
@@ -195,9 +195,9 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     match Value_rules.at_index (argument 0) count with
     | Ok position -> units_got position (position + 1)
     | Error Value_rules.Out_of_range -> got Heap.Undefined)
-  | "trimStart" -> got (Heap.Text (ascii_trimmed_at text Start))
-  | "trimEnd" -> got (Heap.Text (ascii_trimmed_at text End))
-  | "trim" -> got (Heap.Text (ascii_trimmed_at text Both))
+  | "trimStart" -> got (Heap.Text (trimmed_at text Start))
+  | "trimEnd" -> got (Heap.Text (trimmed_at text End))
+  | "trim" -> got (Heap.Text (trimmed_at text Both))
   | "replace" | "replaceAll" -> (
     match (text_argument 0, text_argument 1) with
     | Some phrase, Some replacement
