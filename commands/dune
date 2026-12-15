@@ -55,3 +55,11 @@
  (modules kava_strip)
  (libraries middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+; oracle_print prints the port's text of one derived oracle file of a
+; program under oracles/ (checks/oracle_texts.ml), for a deliberate
+; oracle edit.
+(executable
+ (name oracle_print)
+ (modules oracle_print)
+ (libraries compiler middle wasm_lowering oracle_texts)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
