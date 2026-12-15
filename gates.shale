@@ -97,12 +97,12 @@ const WASM_RUNS = "WASM RUNS: 211 of 215 run and match; 4 refused not compiled y
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
 -- each Roc-counted program's count against the Roc module's; the races
 -- reported, not held. Held exactly, so a count moving either way shows.
-const WASM_COUNTED = "COUNTED: 59 of 78 at or below Roc; 0 excepted; 19 above (integer-parameters.kava, object-scalar.kava, integer-ops.kava, fib-remainder.kava, object-heap.kava, array-free.kava, string-walk.kava, object-fields.kava, object-literal.kava, object-functions.kava, string-slice.kava, string-concat.kava, string-slice-beside-pair.kava, string-grow.kava, integer-edges.kava, array-join.kava, template-literals.kava, printing.kava, number-text.kava); 81 of 85 Roc-counted programs compiled, 3 races reported"
+const WASM_COUNTED = "COUNTED: 58 of 78 at or below Roc; 0 excepted; 20 above (integer-parameters.kava, integer-ops.kava, fib-remainder.kava, object-heap.kava, array-free.kava, object-scalar.kava, string-walk.kava, string-slice.kava, string-slice-beside-pair.kava, template-literals.kava, string-calls.kava, array-booleans.kava, array-join.kava, string-owned.kava, integer-edges.kava, object-scalar-identity.kava, number-text-joined.kava, array-kinds.kava, printing.kava, number-text.kava); 81 of 85 Roc-counted programs compiled, 3 races reported"
 const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 21 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 116, 102 of them printing; 1: 263, 228 of them printing; 10: 483, 259 of them printing; 1000: 21335, 321 of them printing), the same on a second run; uncounted, it printed its line alone"
 -- W8 L1: memory pages against the Roc's `pages` figures (held exactly,
 -- naming each above), and every program and page run again under the
 -- poisoned free, which fills a freed block and never reuses it.
-const WASM_PAGES = "PAGES: 72 of 81 at or below Roc; 9 above (campfire_digest.kava, queens_digest.kava, array-free.kava, object-heap.kava, owned-again.kava, owned-free.kava, pass-reset.kava, string-owned.kava, string-utf16.kava)"
+const WASM_PAGES = "PAGES: 77 of 81 at or below Roc; 4 above (campfire_digest.kava, array-free.kava, owned-free.kava, string-utf16.kava)"
 const WASM_POISONED = "POISONED: 211 of 211 run and match under the poisoned free"
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 118 of 118 page calls under the poisoned free equal to node over the strip"
 -- Every .kava under oracles/ through the wasm compiler: each program kava
@@ -116,7 +116,7 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refu
 -- W4's trap census (oracles/wasm/census.txt): every trap of every compiled
 -- program checked or kept, none dropped, each program's count its .proved's.
 const WASM_TRAPS = "TRAPS: 1891 of 1891 recorded; 1751 checked, 140 kept; 0 moved, 0 elided"
-const WASM_RUNTIME_RUN = "validated 10 of 10 modules; ran 6622 of 6622 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
+const WASM_RUNTIME_RUN = "validated 12 of 12 modules; ran 6636 of 6636 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
