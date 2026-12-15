@@ -49,7 +49,7 @@ function main()
   for x in sized do push(order, string_pad(x.size) .. "\t" .. x.path) end
   order = sort(order)
   local picks = last(order, LARGEST)
-  push(picks, "0\toracles/front_end/inputs/js/tests/01-hello.js")
+  push(picks, "0\t" .. oracles_front_end_inputs() .. "/js/tests/01-hello.js")
   for line in picks do
     local p = split(line, "\t")[2]
     local text = read(p)
