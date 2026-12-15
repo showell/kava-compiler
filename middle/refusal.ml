@@ -5,7 +5,7 @@ type rule =
   | Tokens | Reader | Claims | Ghosts | Parse | Expects
   | Defaults | Math | Searches | Builtins | Ownership
   | Handovers | Block_functions | Early_calls | Cost | Enforced_only
-  | Typing | Contracts | Arity | Expects_cut
+  | Typing | Contracts | Arity
 
 type t = { rule : rule; why : string; position : Lexer.source_position }
 
@@ -29,4 +29,3 @@ let step_word = function
   | Typing -> "typing"
   | Contracts -> "contracts"
   | Arity -> "arity"
-  | Expects_cut -> "expects-cut"

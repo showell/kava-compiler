@@ -48,12 +48,15 @@ val typed : file:string -> string -> (typed, Refusal.t) result
 
 (* A program read through every step: what a backend walks. The static
    cost check (U6) and the contracts (U7) are later layers, not run yet.
-   [compilers_tree] is the tree the compilers read (C3): the typed tree
-   reparsed with its top-level expects cut, at the typed tree's offsets.
-   [program_traps] and [expect_traps] split [typed.proved.traps], in its
-   order, by whether the trap's position is inside an expect's span. *)
-type read = { typed : typed; compilers_tree : Resolve.resolved_program; program_traps : Trap.t list; expect_traps : Trap.t list }
+   [compilers_tree] is the tree the compilers read (C3, docs/MIDDLE_TYPES.md):
+   the typed tree with its top-level expects dropped, every node left as it
+   was, so its places, bindings and function numbers are the typed
+   tables'. [program_traps] and [expect_traps] split [typed.proved.traps],
+   in its order, by whether the trap's position is inside an expect's span. *)
+type read = { typed : typed; compilers_tree : Ast.program; program_traps : Trap.t list; expect_traps : Trap.t list }
 
-(* [typed]'s steps, then the compilers' reparse (step `expects-cut`) when
-   the program has expects, then the traps' split. *)
+(* [typed]'s steps, then the compilers' tree and the traps' split; or the
+   first refusal, named by its step. An expect the tree can't place (a lone
+   literal, `expect true;`, which the type rules refuse in a judged
+   program) is refused at the expects' step. *)
 val read : file:string -> string -> (read, Refusal.t) result

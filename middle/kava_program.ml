@@ -1,5 +1,5 @@
 (* The steps a program is read by, in KavaProgram.read_steps' order, through
-   the compilers' reparse; the cost check (U6) and the contracts (U7) are
+   the compilers' tree; the cost check (U6) and the contracts (U7) are
    later layers. *)
 
 type owned = {
@@ -57,24 +57,77 @@ let typed ~file text =
   let* () = arity_reported ruled in
   Ok { ruled; proved }
 
-type read = { typed : typed; compilers_tree : Resolve.resolved_program; program_traps : Trap.t list; expect_traps : Trap.t list }
+type read = { typed : typed; compilers_tree : Ast.program; program_traps : Trap.t list; expect_traps : Trap.t list }
 
-(* The compilers' tree (C3): the program reparsed with its expects cut,
-   when it has any; the parse blanks them, so every offset is the typed
-   tree's. A reparse that refuses is named by its own step. *)
-let compilers_tree (reader : Reader_facts.t) tree =
+exception Found
+
+(* A node's own place, for the nodes that carry one. *)
+let expression_place (code : Ast.expression) : Lexer.source_position option =
+  match code with
+  | Name (_, _, at) | Array_lit (_, at) | Destructure (_, _, at) | New (_, _, at) | Instance_of (_, _, _, at) -> Some at
+  | Unary { position; _ } | Binary { position; _ } | Assign { position; _ } | Update { position; _ } | Member { position; _ } | Index { position; _ }
+  | Call { position; _ } | Optional_member { position; _ } | Optional_index { position; _ } | Optional_call { position; _ } ->
+    Some position
+  | Function { position; _ } -> Some position
+  | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Object_lit _ | Logical _ | Conditional _ | Chain _ | Instance _ -> None
+
+let is_inside (span : Edits.span) (at : Lexer.source_position) : bool = span.start <= at.offset && at.offset < span.stop
+
+(* Whether a node of [statements] passes [test]. *)
+let has_node test statements : bool =
+  try
+    Tree_nodes.iter (fun node -> if test node then raise Found) statements;
+    false
+  with Found -> true
+
+(* Whether a top-level statement is an expression statement with a placed
+   node inside one of [spans]. *)
+let is_inside_spans spans (statement : Ast.statement) : bool =
+  match statement with
+  | Expression _ ->
+    has_node
+      (fun node ->
+        match node with
+        | Tree_nodes.An_expression code -> (
+          match expression_place code with Some at -> List.exists (fun span -> is_inside span at) spans | None -> false)
+        | A_statement _ | A_pattern _ -> false)
+      [ statement ]
+  | _ -> false
+
+(* An expect is found in the tree by a placed node inside it, and a lone
+   literal (`expect true;`) has none. The type rules refuse one in a judged
+   program (Typing_texts.unmet_expect_refusal); this refuses it in any
+   other, at the expects' step, with the same words: the first expect none
+   of [dropped] is inside. *)
+let lone_literal_refusal (reader : Reader_facts.t) dropped =
+  List.find_map
+    (fun (expected : Reader_facts.expected) ->
+      if List.exists (is_inside_spans [ Reader_facts.expect_span reader expected ]) dropped then None
+      else Some { Refusal.rule = Expects; why = "an `expect` states a comparison or a call, not a lone literal"; position = (Tokens.get reader.tokens expected.keyword).position })
+    reader.expects
+
+let is_function_node (node : Tree_nodes.node) : bool = match node with An_expression (Function _) | A_statement (Function_declaration _) -> true | _ -> false
+
+(* The compilers' tree (C3, docs/MIDDLE_TYPES.md): the typed tree with its
+   top-level `expect` statements dropped, so every node, binding and
+   function number is the typed tree's; the program block captures only if
+   a function is left in it (the parser counted those inside an expect). An
+   expect is an expression, so it declares no name the rest can read. *)
+let compilers_tree (reader : Reader_facts.t) (tree : Ast.program) =
   if reader.expects = [] then Ok tree
   else
-    match Ownership.parse_blanked reader Expects_cut with
-    | Ok cut -> Ok cut
-    | Error (refusal : Refusal.t) -> Error { refusal with rule = Expects_cut }
+    let expect_spans = Long_lists.map (Reader_facts.expect_span reader) reader.expects in
+    let dropped, statements = List.partition (is_inside_spans expect_spans) tree.statements in
+    if List.length dropped = List.length reader.expects then Ok { tree with statements; captures = tree.captures && has_node is_function_node statements }
+    else
+      match lone_literal_refusal reader dropped with
+      | Some refusal -> Error refusal
+      | None ->
+        invalid_arg
+          (Printf.sprintf "Kava_program.compilers_tree: %d expects, but %d top-level statements are theirs, a fault of kava's own" (List.length reader.expects)
+             (List.length dropped))
 
-let is_inside_expect (reader : Reader_facts.t) (trap : Trap.t) =
-  List.exists
-    (fun expected ->
-      let span = Reader_facts.expect_span reader expected in
-      span.start <= trap.position.offset && trap.position.offset < span.stop)
-    reader.expects
+let is_inside_expect (reader : Reader_facts.t) (trap : Trap.t) : bool = List.exists (fun expected -> is_inside (Reader_facts.expect_span reader expected) trap.position) reader.expects
 
 let read ~file text =
   let ( let* ) = Result.bind in
@@ -82,6 +135,6 @@ let read ~file text =
      [typed] runs neither, and says where each goes. *)
   let* typed = typed ~file text in
   let { reader; tree; _ } = typed.ruled.owned in
-  let* compilers_tree = compilers_tree reader tree in
+  let* compilers_tree = compilers_tree reader tree.tree in
   let expect_traps, program_traps = List.partition (is_inside_expect reader) typed.proved.traps in
   Ok { typed; compilers_tree; program_traps; expect_traps }

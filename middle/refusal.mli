@@ -2,14 +2,12 @@
    Roc oracle: Lexer.Fault and KavaProgram.Step (kava/roc/KavaProgram.roc). *)
 
 (* The rule that refused, in report order. [Parse] is the parse of the
-   blanked text; Arity is judged early and reported after the type rules;
-   [Expects_cut] is the compilers' reparse with the expects cut (C3), the
-   last step. *)
+   blanked text; Arity is judged early and reported last. *)
 type rule =
   | Tokens | Reader | Claims | Ghosts | Parse | Expects
   | Defaults | Math | Searches | Builtins | Ownership
   | Handovers | Block_functions | Early_calls | Cost | Enforced_only
-  | Typing | Contracts | Arity | Expects_cut
+  | Typing | Contracts | Arity
 
 (* [why] is kava's text, byte for byte; [position] is where it points. *)
 type t = { rule : rule; why : string; position : Lexer.source_position }

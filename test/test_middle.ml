@@ -33,9 +33,9 @@ let () =
   let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Math; Searches; Builtins; Ownership ] in
   same_text "the eleven found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
     "tokens reader claims ghosts tree expects defaults math searches builtins found";
-  let later = Refusal.[ Handovers; Block_functions; Early_calls; Cost; Enforced_only; Typing; Contracts; Arity; Expects_cut ] in
+  let later = Refusal.[ Handovers; Block_functions; Early_calls; Cost; Enforced_only; Typing; Contracts; Arity ] in
   same_text "the read steps' words, in order, as `kava-proved 1` prints them" (String.concat " " (List.map Refusal.step_word later))
-    "handovers block-functions early-calls cost enforced-only typing contracts arity expects-cut"
+    "handovers block-functions early-calls cost enforced-only typing contracts arity"
 
 (* ---- Edits: Edits.roc's test blocks, then each order rule's near miss ---- *)
 
@@ -1743,6 +1743,71 @@ let () =
   same_text "a typed edit inside an expect goes with the expect; one beside it stays"
     (stripped "function h(n: i32): i32 { return divTrunc(n, 2); }\nconst nine: i32 = 9;\nexpect divTrunc(nine, 2) === 4;\nconsole.log(divTrunc(nine, 2));\n")
     "function h(n) { return Math.trunc((n) / ( 2)); }\nconst nine = 9;\n\nconsole.log(Math.trunc((nine) / ( 2)));\n"
+
+(* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)
+
+let () =
+  let read text = match Kava_program.read ~file:"plant.kava" text with Ok read -> read | Error (refusal : Refusal.t) -> failwith ("refused: " ^ refusal.why) in
+  let rules_tree (read : Kava_program.read) = read.typed.ruled.owned.tree.tree in
+  (* The rules' tree's statements C3 keeps, by physical equality: each node
+     the rules' tree's own, so every offset, binding and function number. *)
+  let kept (read : Kava_program.read) = List.filter (fun statement -> List.memq statement read.compilers_tree.statements) (rules_tree read).statements in
+  let squares = "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) === 9;\nconsole.log(sq(4));\n" in
+  let with_expect = read squares in
+  (match (rules_tree with_expect).statements with
+   | [ declared; _; logged ] ->
+     check "a top-level expect is dropped from C3, the other statements the rules' own nodes"
+       (match with_expect.compilers_tree.statements with [ first; second ] -> first == declared && second == logged | _ -> false)
+   | _ -> check "the rules' tree holds the expect as a statement" false);
+  check "C3 still captures: a function is left" with_expect.compilers_tree.captures;
+  let without = read "function sq(n: i32): i32 { return n * n; }\nconsole.log(sq(4));\n" in
+  check "near miss: with no expect, C3 is the rules' tree itself" (without.compilers_tree == rules_tree without);
+  check "near miss: a program's every statement is kept" (List.length (kept with_expect) = 2 && List.length (kept without) = 2);
+  (* The traps' split. *)
+  let lines_of traps = String.concat " " (List.map (fun (trap : Trap.t) -> string_of_int trap.position.line) traps) in
+  let split = read "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) + 1 === 10;\nconsole.log(sq(4) + 1);\n" in
+  same_text "a trap inside an expect lands in the expect traps" (lines_of split.expect_traps) "2";
+  same_text "near miss: the same trap beside the expect, and the function's, are the program's" (lines_of split.program_traps) "1 3";
+  same_text "the split keeps every trap, in typing's order" (lines_of (List.filter (fun trap -> List.memq trap split.program_traps || List.memq trap split.expect_traps) split.typed.proved.traps)) "1 2 3";
+  same_text "near miss: a program with no expect has no expect traps" (lines_of without.expect_traps) "";
+  (* An arrow function inside an expect: gone from C3, every other function
+     at its place with its number, so the typed tables' places still hold. *)
+  let functions (statements : Ast.statement list) =
+    let found = ref [] in
+    Tree_nodes.iter
+      (fun node -> match node with An_expression (Function definition) -> found := Printf.sprintf "%d@%d" definition.number definition.position.offset :: !found | _ -> ())
+      statements;
+    String.concat " " (List.sort compare !found)
+  in
+  let arrow = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(xs.map((y) => y)[0]);\n" in
+  same_text "the rules' tree holds both arrows" (functions (rules_tree arrow).statements) "0@35 1@69";
+  same_text "an arrow inside an expect is absent from C3; the one beside it keeps its place and number" (functions arrow.compilers_tree.statements) "1@69";
+  check "C3 captures: the arrow beside the expect is left" arrow.compilers_tree.captures;
+  let arrow_only = read "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(xs[0]);\n" in
+  check "the rules' tree captures: the parser counted the expect's arrow" (rules_tree arrow_only).captures;
+  check "near miss: C3 doesn't capture when the only function was the expect's" (not arrow_only.compilers_tree.captures);
+  (* A name bound only inside an expect: JavaScript gives the code outside
+     no binding of it, with the expect or without, so dropping it changes
+     no slot. *)
+  let slot_text (slot : Ast.slot) = match slot with Local _ -> "local" | Global _ -> "global" | Undeclared -> "undeclared" | Unresolved -> "unresolved" in
+  let logged_slot (read : Kava_program.read) =
+    match List.rev read.compilers_tree.statements with
+    | Expression (Call { arguments = [ Single (Unary { operand = Name ("x", slot, _); _ }) ]; _ }) :: _ -> slot_text slot
+    | _ -> "no such statement"
+  in
+  let outcome text = match Kava_program.read ~file:"plant.kava" text with Ok read -> logged_slot read | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in
+  same_text "a name bound only inside an expect is no binding outside it"
+    (outcome "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(typeof x);\n") "undeclared";
+  same_text "near miss: the name declared beside the expect is a local"
+    (outcome "const xs = [1, 2];\nconst x = 3;\nexpect xs.every((x) => x > 0);\nconsole.log(typeof x);\n") "local";
+  (* An expect is found in the tree by a placed node, which a lone literal
+     lacks: refused, as the type rules refuse it in a judged program. *)
+  same_text "an untyped program's lone-literal expect is refused at the expects' step"
+    (match Kava_program.read ~file:"plant.kava" "const x = 1;\nexpect true;\nconsole.log(typeof x);\n" with
+     | Ok _ -> "read"
+     | Error refusal -> Printf.sprintf "%s %d:%d %s" (Refusal.step_word refusal.rule) refusal.position.line refusal.position.column refusal.why)
+    "expects 2:1 an `expect` states a comparison or a call, not a lone literal";
+  same_text "near miss: a comparison of literals is placed, so read" (outcome "const x = 1;\nexpect 1 === 1;\nconsole.log(typeof x);\n") "local"
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
