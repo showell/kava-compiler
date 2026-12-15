@@ -88,7 +88,7 @@ const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the 
 const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identical; kept 1024 of 1024; areas 4 of 4; constants 1 of 1"
 -- W3 onward: whole kava programs lowered to wasm, run under node, each held
 -- byte for byte to its .wasm-run oracle; the rest refused "not compiled yet".
-const WASM_RUNS = "WASM RUNS: 180 of 194 run and match; 14 refused not compiled yet; 0 differ"
+const WASM_RUNS = "WASM RUNS: 188 of 202 run and match; 14 refused not compiled yet; 0 differ"
 -- Every program the Roc refused, compiled and its outcome held to
 -- oracles/wasm/refusals.txt, so a crash there fails.
 const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refused not compiled yet, 6 refused by kava, 0 compiled"
