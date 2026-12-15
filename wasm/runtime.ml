@@ -27,8 +27,21 @@ let count = own_offset + own_count
 
 (* Strings.roc's routines, by offset from the block's first. *)
 let allocate_routine = 0
+let concat_routine = 1
+let equal_routine = 2
+let length_routine = 3
 let number_joined_routine = 4
+let print_routine = 5
+let write_routine = 6
+let compare_routine = 7
+let concat3_routine = 8
+let free_routine = 9
+let floor_routine = 10
+let lists_reset_routine = 11
 let slice_routine = 12
+
+(* The global holding the heap's next free address. *)
+let heap_global = 0
 
 (* Printing.roc's own routines, by offset from own_offset. *)
 let write_all_routine = 0
@@ -119,8 +132,35 @@ let block ~first ~area ~heap ~frees ~calls =
     Printing_runtime.routines ~area ~write_all:(own + write_all_routine)
       ~number_text:(own + number_text_routine)
   in
+  let numbered = Memory_layout.numbered_area_length ~table_kept:flags.number_text_kept in
+  let strings =
+    Strings_runtime.routines ~allocate:(first + allocate_routine) ~concat3:(first + concat3_routine)
+      ~heap:heap_global ~table:(area + numbered) ~write:(own + write_all_routine)
+      ~number_text:(own + number_text_routine) ~space:(area + Memory_layout.space_offset)
+      ~newline:(area + Memory_layout.space_offset + 1)
+      ~scratch:(area + numbered + Memory_layout.free_lists_bytes)
+      ~trap:(own + trap_routine)
+      ~cut:(area + numbered + Memory_layout.free_lists_bytes + Memory_layout.scratch_bytes)
+  in
+  let strings_routine offset =
+    if offset = allocate_routine then Some strings.allocate
+    else if offset = concat_routine then Some strings.concat
+    else if offset = equal_routine then Some strings.equal
+    else if offset = length_routine then Some strings.length
+    else if offset = number_joined_routine then Some strings.number_joined
+    else if offset = print_routine then Some strings.print
+    else if offset = write_routine then Some strings.write
+    else if offset = compare_routine then Some strings.compare
+    else if offset = concat3_routine then Some strings.concat3
+    else if offset = free_routine then Some strings.free
+    else if offset = floor_routine then Some strings.floor
+    else if offset = lists_reset_routine then Some strings.lists_reset
+    else if offset = slice_routine then Some strings.slice
+    else None
+  in
   let ported offset =
-    if offset < own_offset then None
+    if offset < strings_count then strings_routine offset
+    else if offset < own_offset then None
     else
       let index = offset - own_offset in
       if index = write_all_routine then Some printing.write_all
