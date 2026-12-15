@@ -84,6 +84,9 @@ let () =
   refused "const e = new Error(\"x\");\nconsole.log(1);" "`new` (classes come at W9)";
   refused "console.log(Math.PI);" "a property read";
   compiled "const xs: number[] = [1];\nconsole.log(xs[0]);";
+  refused "const z: number = 1;\nconst e = [];\ne.push(z);\nconsole.log(e.length);"
+    "`e` has no type kava proves: type it (`e: T[]`, T the type its items hold)";
+  compiled "const z: number = 1;\nconst e: number[] = [];\ne.push(z);\nconsole.log(e.length);";
   compiled "const xs: i32[] = [1];\nxs[1] = 2;\nfor (const x of xs) console.log(x);";
   refused "console.log(null);" "null or undefined";
   refused "try { console.log(1); } catch (e) { }" "try";

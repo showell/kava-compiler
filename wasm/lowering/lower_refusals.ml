@@ -6,8 +6,13 @@
    do, for, break and continue; top-level functions and their calls;
    Math's instruction methods; console.log of those values and of string
    literals; kava's conversions that keep their value (toNumber, and
-   toI32 or toI64 of an integer that fits). A program with a trap that can
-   fire waits on W4. *)
+   toI32 or toI64 of an integer that fits). W4 added the traps' checks,
+   W5 strings. W6: arrays of every kind of value (literals with a typed
+   place, or whose items name their type; index reads and stores; length,
+   push and a string[]'s join; for-of) and objects (literals, field reads,
+   writes and steps); printing either, another method of an array, and an
+   empty `[]` with no type kava proves ("type it", the design's 3.5) are
+   refused by name. *)
 
 open Ast
 
@@ -262,6 +267,12 @@ let rec statement facts own ~top ~at (s : statement) =
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
+          | Leaf (To_name (name, Local _, position)), Some (Array_lit ([], _) as init)
+            when Node_kinds.natural facts init = None ->
+              (* The wasm design's 3.5 (b): the language decides what is typed,
+                 and an empty `[]` with no typed place has no item type. *)
+              refuse (Printf.sprintf "`%s` has no type kava proves: type it (`%s: T[]`, T the type its items hold)" name name)
+                (Some position)
           | Leaf (To_name (_, Local { binding; _ }, position)), Some init ->
               expression facts own ~at:(Some position) init;
               kind_named facts binding (Some position)

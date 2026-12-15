@@ -15,7 +15,12 @@
    Strings (W5): a string is the runtime's (String_layout), a NaN-boxed
    i64; a module that uses one gets the heap. W5's modules never free: the
    frees are W8's (the design's 3.7), so the heap only grows, by design,
-   not a leak. *)
+   not a leak.
+
+   Arrays and objects (W6): each a NaN-boxed i64 of the runtime's, an
+   array's items laid out by its items' type (Item_layout), an object's
+   entries in its field set's order (Record_layout); see their sections
+   below. *)
 
 open Ast
 

@@ -1,4 +1,5 @@
 array-edges.kava
+array-empty-typed.kava
 array-loops-nested.kava
 array-store-order.kava
 array-strings-nested.kava
