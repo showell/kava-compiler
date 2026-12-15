@@ -72,7 +72,8 @@ type holder = Named of Binding.t | Iterated of Lexer.source_position
 (* Every holder that may reach [e]'s site's value: a binding of its class
    or of any class whose fields hold it (its containers, theirs and on
    up), and a for-of iterating one of those; none for a node that is no
-   site. The one question L3's frees may ask of the classes. *)
+   site. L3 never asks this alone: Liveness.freeable_after asks it with
+   the site's escape and the holders live after its statement. *)
 val holders : t -> Ast.expression -> holder list
 
 (* The review aid, not held: one line a site, `owner form place -> outcome`. *)

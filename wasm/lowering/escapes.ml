@@ -16,13 +16,15 @@
    Then, once at the end:
    - global and unknown marks flow down the fields (what a global holds
      is held by a global), each class marked at most twice;
-   - for each function, its boundary: what its return class holds and
-     what its parameters' classes hold, each a walk down the fields from
-     there (the boundary's type, not the program);
+   - each function's boundary as roles on classes: its return class, its
+     parameters, the arguments it passes, keyed by (class, function);
    - a site made in function f escapes when its class is under a global
-     (Into_global), under f's return class (Returned), under one of f's
-     parameters (Into_heap), or met an unknown call. Otherwise it is
-     Passed_down when it is under an argument f passes, else Local.
+     (Into_global), or it or a class holding it plays f's return role
+     (Returned) or a parameter's (Into_heap), or it met an unknown call.
+     Otherwise it is Passed_down when it or a class holding it is an
+     argument f passes, else Local. Each site walks up its containers
+     once; no function walks down its boundary, so a record many
+     functions share costs once a field.
 
    Why f's own boundary is enough: a value made in f outlives f only by
    being reachable from what f hands back (its result), from what its
@@ -138,6 +140,8 @@ type state = {
   size : Ints.t;
   flags : Ints.t;
   mutable fields : (string * int) list array;  (* a root's contents classes, by field *)
+  field_index : (int * string, int) Hashtbl.t;  (* (root, field): its class, a lookup in constant time *)
+  field_count : Ints.t;  (* a root's count of fields *)
   mutable units : unit_facts array;
   function_units : int Program_facts.Binding_table.t;  (* a top-level function's binding: its unit *)
   bindings : (int, int * Binding.t) Hashtbl.t;  (* a binding: its node, and the binding *)
@@ -161,6 +165,7 @@ let fresh st flags =
   Ints.push st.parent n;
   Ints.push st.size 1;
   Ints.push st.flags flags;
+  Ints.push st.field_count 0;
   if n >= Array.length st.fields then begin
     let bigger = Array.make (2 * n + 64) [] in
     Array.blit st.fields 0 bigger 0 (Array.length st.fields);
@@ -188,16 +193,21 @@ let union st a b =
         pending := rest;
         let ra = find st a and rb = find st b in
         if ra <> rb then begin
-          let big, small = if st.size.items.(ra) >= st.size.items.(rb) then ra, rb else rb, ra in
+          (* The lighter class (members and fields) joins the heavier, so a
+             member or a field moves a logarithmic number of times. *)
+          let weight r = st.size.items.(r) + st.field_count.items.(r) in
+          let big, small = if weight ra >= weight rb then ra, rb else rb, ra in
           st.parent.items.(small) <- big;
           st.size.items.(big) <- st.size.items.(big) + st.size.items.(small);
           st.flags.items.(big) <- st.flags.items.(big) lor st.flags.items.(small);
-          (* The smaller class's fields move to the bigger, each once. *)
           List.iter
             (fun (key, c) ->
-              match List.assoc_opt key st.fields.(big) with
+              match Hashtbl.find_opt st.field_index (big, key) with
               | Some held -> pending := (held, c) :: !pending
-              | None -> st.fields.(big) <- (key, c) :: st.fields.(big))
+              | None ->
+                  st.fields.(big) <- (key, c) :: st.fields.(big);
+                  st.field_count.items.(big) <- st.field_count.items.(big) + 1;
+                  Hashtbl.replace st.field_index (big, key) c)
             st.fields.(small);
           st.fields.(small) <- []
         end
@@ -206,11 +216,13 @@ let union st a b =
 (* [n]'s field [key]'s class, made on first need. *)
 let contents_class st n ~key =
   let r = find st n in
-  match List.assoc_opt key st.fields.(r) with
+  match Hashtbl.find_opt st.field_index (r, key) with
   | Some c -> find st c
   | None ->
       let c = fresh st 0 in
       st.fields.(r) <- (key, c) :: st.fields.(r);
+      st.field_count.items.(r) <- st.field_count.items.(r) + 1;
+      Hashtbl.replace st.field_index (r, key) c;
       c
 
 let mark st n flag =
@@ -568,29 +580,13 @@ type t = {
   called : (string, string list) Hashtbl.t;
 }
 
-(* Marks [stamp] with [mark] on every class under [roots], through the
-   fields, each once. *)
-let marked_under st stamp mark roots =
-  let pending = ref roots in
-  while !pending <> [] do
-    match !pending with
-    | [] -> ()
-    | r :: rest ->
-        pending := rest;
-        let r = find st r in
-        if stamp.(r) <> mark then begin
-          stamp.(r) <- mark;
-          pending := List.rev_append (List.rev_map snd st.fields.(r)) !pending
-        end
-  done
-
 let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
   let functions = Array.of_list facts.function_order in
   let function_units = Program_facts.Binding_table.create 16 in
   Program_facts.Binding_table.iter (fun binding (order, _) -> Program_facts.Binding_table.replace function_units binding (order + 1)) facts.functions;
   let found = read.typed.ruled.owned.found in
   let st =
-    { facts; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; units = [||]; function_units;
+    { facts; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
       bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64; near = None; lent = Program_facts.Binding_table.create 8;
       owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = [] }
@@ -642,80 +638,134 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
     (fun binding () -> match Hashtbl.find_opt st.bindings (Binding.to_int binding) with Some (n, _) -> mark st n flag_top | None -> ())
     st.read_by_functions;
   flowed_down st;
-  (* Each function's boundary, and its sites' outcomes. *)
-  let nodes = st.parent.length in
-  let under_return = Array.make nodes (-1) and under_parameter = Array.make nodes (-1) and under_argument = Array.make nodes (-1) in
-  let made = Array.of_list (List.rev st.made) in
-  let sites_by_unit = Array.make (Array.length units) [] in
-  Array.iteri (fun n m -> sites_by_unit.(m.made_unit) <- n :: sites_by_unit.(m.made_unit)) made;
-  let outcomes = Array.make (Array.length made) Local in
-  let kept_parameters = Hashtbl.create 16 in
-  (* By parameter: which parameter's walk reached a class first in this
-     function, and whether a second one did. *)
-  let first_parameter = Array.make nodes (-1) and owner_of_first = Array.make nodes (-1) and is_shared = Array.make nodes false in
-  Array.iteri
-    (fun u (f : unit_facts) ->
-      marked_under st under_return u [ f.return_node ];
-      marked_under st under_parameter u (Array.fold_left (fun acc node -> match node with Some n -> n :: acc | None -> acc) [] f.parameter_nodes);
-      marked_under st under_argument u f.passed;
-      (* A parameter is kept when its class is under the return class, a
-         global, an unknown call, or another parameter's. *)
-      Array.iteri
-        (fun number node ->
-          match node with
-          | None -> ()
-          | Some n ->
-              let pending = ref [ n ] in
-              let seen = Hashtbl.create 8 in
-              while !pending <> [] do
-                match !pending with
-                | [] -> ()
-                | r :: rest ->
-                    pending := rest;
-                    let r = find st r in
-                    if not (Hashtbl.mem seen r) then begin
-                      Hashtbl.replace seen r ();
-                      if owner_of_first.(r) <> u then begin owner_of_first.(r) <- u; first_parameter.(r) <- number; is_shared.(r) <- false end
-                      else if first_parameter.(r) <> number then is_shared.(r) <- true;
-                      pending := List.rev_append (List.rev_map snd st.fields.(r)) !pending
-                    end
-              done)
-        f.parameter_nodes;
-      Hashtbl.replace kept_parameters f.name
-        (Array.map
-           (fun node ->
-             match node with
-             | None -> false
-             | Some n ->
-                 let r = find st n in
-                 under_return.(r) = u || is_shared.(r) || st.flags.items.(r) land (flag_top lor flag_under_global lor flag_unknown) <> 0)
-           f.parameter_nodes);
-      List.iter
-        (fun number ->
-          let m = made.(number) in
-          let r = find st m.made_node in
-          let flags = st.flags.items.(r) in
-          let reasons =
-            List.concat_map (fun (is_reason, reason) -> if is_reason then [ reason ] else [])
-              [ (under_return.(r) = u, Returned);
-                (flags land (flag_top lor flag_under_global) <> 0, Into_global);
-                (under_parameter.(r) = u, Into_heap);
-                (flags land flag_unknown <> 0, Unknown_call) ]
-          in
-          outcomes.(number) <- (if reasons <> [] then Escapes reasons else if under_argument.(r) = u then Passed_down else Local))
-        sites_by_unit.(u))
-    units;
-  let all =
-    Array.mapi
-      (fun n m -> { form = m.made_form; owner = units.(m.made_unit).name; position = m.made_position; near = m.made_near; keys = m.made_keys; outcome = outcomes.(n) })
-      made
-  in
-  let members = Hashtbl.create 256 in
-  Hashtbl.iter (fun _ (n, binding) -> Hashtbl.add members (find st n) binding) st.bindings;
+  (* Each function's boundary: the roles a class plays for a function (its
+     return class, a parameter, an argument it passes), by (root, function),
+     so a lookup costs the same however many functions share the class. A
+     site's class is read against its own function's roles on it and on
+     each class holding it (its containers, theirs and on up): one walk up
+     a site, never a walk down from each function, so a record shared by
+     many functions is read once a field, not once a function. *)
   let parents = Hashtbl.create 256 in
   for n = 0 to st.parent.length - 1 do
     if find st n = n then List.iter (fun (_, c) -> Hashtbl.add parents (find st c) n) st.fields.(n)
   done;
+  let roles = Hashtbl.create 256 in
+  Array.iteri
+    (fun u (f : unit_facts) ->
+      Hashtbl.add roles (find st f.return_node, u) (-1);
+      Array.iteri (fun number node -> Option.iter (fun n -> Hashtbl.add roles (find st n, u) number) node) f.parameter_nodes;
+      List.iter (fun n -> Hashtbl.add roles (find st n, u) (-2)) f.passed)
+    units;
+  (* The containment graph's strongly connected components (a class may
+     hold itself, `o.self = o`), Tarjan's without recursion, once. *)
+  let component = Hashtbl.create 256 in
+  let component_members = Hashtbl.create 256 in
+  let () =
+    let index = Hashtbl.create 256 and low = Hashtbl.create 256 and on_stack = Hashtbl.create 256 in
+    let stack = ref [] and next = ref 0 and count = ref 0 in
+    let visit root =
+      let enter v =
+        Hashtbl.replace index v !next; Hashtbl.replace low v !next; incr next;
+        stack := v :: !stack; Hashtbl.replace on_stack v ()
+      in
+      enter root;
+      let frames = ref [ (root, ref (Hashtbl.find_all parents root)) ] in
+      while !frames <> [] do
+        match !frames with
+        | [] -> ()
+        | (v, rest) :: outer -> (
+            match !rest with
+            | w :: more ->
+                rest := more;
+                if not (Hashtbl.mem index w) then begin enter w; frames := (w, ref (Hashtbl.find_all parents w)) :: !frames end
+                else if Hashtbl.mem on_stack w then Hashtbl.replace low v (min (Hashtbl.find low v) (Hashtbl.find index w))
+            | [] ->
+                frames := outer;
+                (match outer with (u, _) :: _ -> Hashtbl.replace low u (min (Hashtbl.find low u) (Hashtbl.find low v)) | [] -> ());
+                if Hashtbl.find low v = Hashtbl.find index v then begin
+                  let c = !count in
+                  incr count;
+                  let rec pop () =
+                    match !stack with
+                    | w :: below ->
+                        stack := below; Hashtbl.remove on_stack w;
+                        Hashtbl.replace component w c; Hashtbl.add component_members c w;
+                        if w <> v then pop ()
+                    | [] -> ()
+                  in
+                  pop ()
+                end)
+      done
+    in
+    for n = 0 to st.parent.length - 1 do if find st n = n && not (Hashtbl.mem index n) then visit n done
+  in
+  (* The roles function [u] gives a component or any holding it: kept per
+     (component, function) once found, parents first, without recursion.
+     Each is a short sorted list (the return, the arguments, the
+     parameters' numbers). *)
+  let above = Hashtbl.create 256 in
+  let roles_above r u =
+    let start = Hashtbl.find component (find st r) in
+    let pending = ref [ (start, false) ] in
+    while !pending <> [] do
+      match !pending with
+      | [] -> ()
+      | (c, is_ready) :: rest ->
+          pending := rest;
+          if not (Hashtbl.mem above (c, u)) then begin
+            let holding =
+              List.sort_uniq compare
+                (List.concat_map (fun m -> List.filter_map (fun p -> let pc = Hashtbl.find component p in if pc = c then None else Some pc) (Hashtbl.find_all parents m)) (Hashtbl.find_all component_members c))
+            in
+            if is_ready then begin
+              let own = List.concat_map (fun m -> Hashtbl.find_all roles (m, u)) (Hashtbl.find_all component_members c) in
+              let inherited = List.concat_map (fun pc -> Hashtbl.find above (pc, u)) holding in
+              Hashtbl.replace above (c, u) (List.sort_uniq compare (List.rev_append own inherited))
+            end
+            else pending := List.rev_append (List.rev_map (fun pc -> (pc, false)) holding) ((c, true) :: rest)
+          end
+    done;
+    Hashtbl.find above (start, u)
+  in
+  let made = Array.of_list (List.rev st.made) in
+  let outcome_of_site (m : made) =
+    let r = find st m.made_node in
+    let flags = st.flags.items.(r) in
+    let above = roles_above r m.made_unit in
+    let is_returned : bool = m.made_unit > 0 && List.mem (-1) above in
+    let is_global : bool = flags land (flag_top lor flag_under_global) <> 0 in
+    let is_in_parameter : bool = List.exists (fun role -> role >= 0) above in
+    let is_unknown : bool = flags land flag_unknown <> 0 in
+    let reasons =
+      List.filter_map (fun (is_reason, reason) -> if is_reason then Some reason else None)
+        [ (is_returned, Returned); (is_global, Into_global); (is_in_parameter, Into_heap); (is_unknown, Unknown_call) ]
+    in
+    if reasons <> [] then Escapes reasons else if List.mem (-2) above then Passed_down else Local
+  in
+  (* A parameter is kept when its class, or one holding it, is its
+     function's return class or another of its parameters, or a global's,
+     or met an unknown call. *)
+  let kept_parameters = Hashtbl.create 16 in
+  Array.iteri
+    (fun u (f : unit_facts) ->
+      Hashtbl.replace kept_parameters f.name
+        (Array.mapi
+           (fun number node ->
+             match node with
+             | None -> false
+             | Some n ->
+                 let r = find st n in
+                 st.flags.items.(r) land (flag_top lor flag_under_global lor flag_unknown) <> 0
+                 || List.exists (fun role -> role = -1 || (role >= 0 && role <> number)) (roles_above r u))
+           f.parameter_nodes))
+    units;
+  let all =
+    Array.map
+      (fun m -> { form = m.made_form; owner = units.(m.made_unit).name; position = m.made_position; near = m.made_near; keys = m.made_keys; outcome = outcome_of_site m })
+      made
+  in
+  let members = Hashtbl.create 256 in
+  Hashtbl.iter (fun _ (n, binding) -> Hashtbl.add members (find st n) binding) st.bindings;
   let iterated = Hashtbl.create 16 in
   List.iter (fun (at, r) -> Hashtbl.add iterated (find st r) at) st.iterations;
   let site_roots = Array.map (fun m -> find st m.made_node) made in
@@ -752,8 +802,8 @@ let callees t name = Option.value ~default:[] (Hashtbl.find_opt t.called name)
 
 (* Every holder that may reach [e]'s site's value: a binding of its class
    or of any class holding it, field by field (its containers, theirs,
-   and on up), and a for-of iterating one of those. The one question L3's
-   frees may ask. *)
+   and on up), and a for-of iterating one of those. Liveness.freeable_after
+   reads it; L3 asks that, never this alone. *)
 let holders t e =
   match site_number t e with
   | None -> []

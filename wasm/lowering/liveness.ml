@@ -63,6 +63,7 @@ type walk = {
   summaries : (Bits.t * Bits.t) option Statements.t;  (* a loop's (H0, H1), or None: no summary *)
   mutable iterating : Lexer.source_position list;  (* the for-ofs whose bodies enclose the walk: each holds its iterable *)
   mutable lowest : int;  (* the shallowest target a jump reached, while a loop's body is walked *)
+  after : Escapes.holder list Statements.t;  (* an expression's or a declaration's statement: the holders live after it *)
 }
 
 let gen_binding w binding live =
@@ -73,23 +74,26 @@ let gen w (e : expression) live = match e with Name (_, Local { binding; _ }, _)
 let killed w binding live =
   match Program_facts.Binding_table.find_opt w.index binding with Some i -> Bits.remove live i | None -> live
 
+(* The holders [live] names, with the enclosing for-ofs' hidden iterables:
+   only the set bits, a word at a time. *)
+let live_holders w live =
+  let found = ref (List.rev_map (fun at -> Escapes.Iterated at) w.iterating) in
+  Array.iteri
+    (fun word bits ->
+      let rest = ref bits in
+      while !rest <> 0 do
+        let low = !rest land (- !rest) in
+        let rec bit_index b k = if b = 1 then k else bit_index (b lsr 1) (k + 1) in
+        found := Escapes.Named w.bindings.(word * 63 + bit_index low 0) :: !found;
+        rest := !rest lxor low
+      done)
+    live;
+  !found
+
 let answer w ~recording (e : expression) live =
   if recording then
     match Escapes.site_index w.escapes e with
-    | Some n ->
-        let found = ref (List.rev_map (fun at -> Escapes.Iterated at) w.iterating) in
-        (* Only the set bits, a word at a time. *)
-        Array.iteri
-          (fun word bits ->
-            let rest = ref bits in
-            while !rest <> 0 do
-              let low = !rest land (- !rest) in
-              let rec bit_index b k = if b = 1 then k else bit_index (b lsr 1) (k + 1) in
-              found := Escapes.Named w.bindings.(word * 63 + bit_index low 0) :: !found;
-              rest := !rest lxor low
-            done)
-          live;
-        w.answers.(n) <- Some !found
+    | Some n -> w.answers.(n) <- Some (live_holders w live)
     | None -> ()
 
 (* The live set before [e], given [live] after it. *)
@@ -139,6 +143,9 @@ let jump_target targets ~is_continue (label : label option) =
 let next_depth targets = match targets with t :: _ -> t.depth + 1 | [] -> 0
 
 let rec stmt w ~recording targets (s : statement) live =
+  (match s with
+   | (Expression _ | Declare _) when recording -> Statements.replace w.after s (live_holders w live)
+   | _ -> ());
   match s with
   | Expression e -> expr w ~recording e live
   | Declare (_, declarators) ->
@@ -246,7 +253,12 @@ and loop w ~recording targets (s : statement) live =
   | For_of { iterable; _ } -> expr w ~recording iterable at_head
   | _ -> at_head
 
-type t = { escapes : Escapes.t; answers : Escapes.holder list option array; names : string Program_facts.Binding_table.t }
+type t = {
+  escapes : Escapes.t;
+  answers : Escapes.holder list option array;
+  names : string Program_facts.Binding_table.t;
+  after : Escapes.holder list Statements.t;
+}
 
 let rec declared add (s : statement) =
   match s with
@@ -267,6 +279,7 @@ let rec declared add (s : statement) =
 let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) : t =
   let answers = Array.make (List.length (Escapes.sites escapes)) None in
   let names = Program_facts.Binding_table.create 64 in
+  let after = Statements.create 256 in
   let walked ~parameters statements =
     let index = Program_facts.Binding_table.create 32 in
     let order = ref [] in
@@ -282,7 +295,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
     List.iter (fun (binding, name) -> add binding name) parameters;
     List.iter (declared add) statements;
     let bindings = Array.of_list (List.rev !order) in
-    let w = { facts; escapes; index; count = Array.length bindings; answers; bindings; summaries = Statements.create 16; iterating = []; lowest = max_int } in
+    let w = { facts; escapes; index; count = Array.length bindings; answers; bindings; summaries = Statements.create 16; iterating = []; lowest = max_int; after } in
     ignore (statements_before w ~recording:true [] statements (Bits.empty w.count))
   in
   List.iter
@@ -291,9 +304,85 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
       walked ~parameters:(Long_lists.mapi (fun i (p : parameter_name) -> (Binding.nth d.base i, p.name)) d.parameters.names) d.statements)
     facts.function_order;
   walked ~parameters:[] read.compilers_tree.statements;
-  { escapes; answers; names }
+  { escapes; answers; names; after }
 
+(* The holders live just after a site: for the plants and the dump only.
+   L3 asks freeable_after, never this. *)
 let live_after t e = match Escapes.site_index t.escapes e with Some n -> t.answers.(n) | None -> None
+
+(* An expression's subexpressions, in evaluation order. *)
+let subexpressions (e : expression) : expression list =
+  let elements items = List.rev (List.fold_left (fun acc el -> match el with Single x | Spread (x, _) -> x :: acc) [] items) in
+  match e with
+  | Name _ | Number _ | Boolean _ | Text _ | Null | Undefined | Function _ | New _ | Instance _ | Destructure _ -> []
+  | Assign { target = To_name _; value; _ } -> [ value ]
+  | Assign { target = To_member (receiver, _); value; _ } -> [ receiver; value ]
+  | Assign { target = To_index { receiver; key; _ }; value; _ } -> [ receiver; key; value ]
+  | Update { target = To_member (receiver, _); _ } -> [ receiver ]
+  | Update _ -> []
+  | Conditional (a, b, c) -> [ a; b; c ]
+  | Logical (_, a, b) | Binary { left = a; right = b; _ } -> [ a; b ]
+  | Unary { operand; _ } -> [ operand ]
+  | Template (_, items, _) -> items
+  | Member { receiver; _ } | Optional_member { receiver; _ } -> [ receiver ]
+  | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
+  | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
+  | Array_lit (items, _) -> elements items
+  | Object_lit parts -> List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)
+  | Chain inner -> [ inner ]
+  | Instance_of (a, b, _, _) -> [ a; b ]
+
+(* THE ONE QUESTION L3's loop frees (O2) may ask: for each allocation site
+   in [statement]'s own expressions, whether the value that site made on
+   its previous run may be freed at the END of [statement]. It takes the
+   statement, never a site: right after a site, a previous value may still
+   sit in an array being built or on the stack as an earlier operand
+   (`const row = [cur, "c" + i]`, `cur = pick(cur, "c" + i)`), and only
+   the statement's end has none of those. A site answers true only when
+   both hold:
+   - its value never escapes its function (Escapes: Local or Passed_down;
+     a global, a return, a parameter's contents or an unknown call keeps
+     it, and liveness sees none of those: a global a callee reads, say);
+   - no holder that may reach its value (Escapes.holders: the bindings of
+     its class and of the classes holding it, and for-ofs iterating one)
+     is live after the statement, but the binding the statement writes
+     when the site is its whole value (`x = site`, `const x = site`,
+     `x += ...`), which holds the new value then, not the previous one.
+   A push's growth answers false (the runtime frees what it leaves). An
+   expression or declaration statement only; any other answers []. *)
+let freeable_after t (statement : statement) : (expression * bool) list =
+  match Statements.find_opt t.after statement with
+  | None -> []
+  | Some live ->
+      let target, whole =
+        match statement with
+        | Declare (_, [ { pattern = Leaf (To_name (_, Local { binding; _ }, _)); init = Some value; _ } ]) -> (Some binding, Some value)
+        | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> (Some binding, Some value)
+        | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; _ } as appended) -> (Some binding, Some appended)
+        | _ -> (None, None)
+      in
+      let roots = match statement with Expression e -> [ e ] | Declare (_, ds) -> List.filter_map (fun (d : declarator) -> d.init) ds | _ -> [] in
+      let found = ref [] in
+      let pending = ref roots in
+      while !pending <> [] do
+        match !pending with
+        | [] -> ()
+        | e :: rest ->
+            pending := List.rev_append (List.rev (subexpressions e)) rest;
+            (match Escapes.site_at t.escapes e with
+             | None -> ()
+             | Some site ->
+                 let is_whole : bool = match whole with Some v -> v == e | None -> false in
+                 let is_kept_here : bool = match site.outcome with Local | Passed_down -> false | Escapes _ -> true in
+                 let is_held : bool =
+                   List.exists
+                     (fun (h : Escapes.holder) ->
+                       List.mem h live && not (is_whole && match h, target with Named b, Some x -> Binding.compare b x = 0 | _ -> false))
+                     (Escapes.holders t.escapes e)
+                 in
+                 found := (e, site.form <> Grown && (not is_kept_here) && not is_held) :: !found)
+      done;
+      List.rev !found
 
 (* The review aid beside Escapes.dump: each site's live bindings, by name. *)
 let dump t =

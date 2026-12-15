@@ -156,6 +156,28 @@ let holder_names ?(nth = 0) text ~owner form =
       in
       String.concat " " (List.sort_uniq compare (List.map name holders))
 
+(* Liveness.freeable_after's answer for [owner]'s [nth] site of [form],
+   asked of each expression and declaration statement in turn. *)
+let freeable ?(nth = 0) text ~owner form =
+  let read, facts, e = analysed text in
+  let l = Liveness.of_program read facts e in
+  let answers = ref [] in
+  let rec walk (s : Ast.statement) =
+    List.iter
+      (fun (x, ok) -> match Escapes.site_at e x with Some site when site.owner = owner && site.form = form -> answers := ok :: !answers | _ -> ())
+      (Liveness.freeable_after l s);
+    match s with
+    | If (_, a, b) -> walk a; walk b
+    | While { body; _ } | For_of { body; _ } -> walk body
+    | For { init; body; _ } -> walk init; walk body
+    | Block_statement { statements; _ } -> List.iter walk statements
+    | Switch { cases; _ } -> List.iter (fun (c : Ast.case) -> List.iter walk c.statements) cases
+    | Function_declaration { definition; _ } -> List.iter walk definition.statements
+    | _ -> ()
+  in
+  List.iter walk read.compilers_tree.statements;
+  match List.nth_opt (List.rev !answers) nth with Some true -> "freeable" | Some false -> "kept" | None -> "no site"
+
 let refusal_of text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
@@ -229,6 +251,17 @@ let linked_chain n =
 let linked_ring n =
   repeat n (fun i -> Printf.sprintf "function f%d(a: string[], b: string[], k: number): void { if (k <= 0) { b.push(a[0]); return; } f%d(b, a, k - 1); }\n" i ((i + 1) mod n))
   ^ "function g(t: string): i64 { const out: string[] = []; f0([t + \"!\"], out, 5); return out.length; }\nconsole.log(g(\"a\"));\n"
+
+(* The third review's wide shared record: n fields, read by h, passed by
+   n functions g0.. to h. *)
+let wide n =
+  let fields = String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: string" i)) in
+  let reads = String.concat "" (List.init n (fun i -> Printf.sprintf "  t = t + toNumber(r.f%d.length);\n" i)) in
+  Printf.sprintf "type R = { %s };\nfunction h(r: R): number {\n  let t: number = 0;\n%s  return t;\n}\n%sconst o: R = { %s };\nlet u: number = 0;\n%sconsole.log(u);\n"
+    fields reads
+    (repeat n (fun i -> Printf.sprintf "function g%d(r: R): number { return h(r); }\n" i))
+    (String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: \"a\"" i)))
+    (repeat n (fun i -> Printf.sprintf "u = u + g%d(o);\n" i))
 
 let appends n = "function f(): string {\n  let s: string = \"\";\n" ^ repeat n (fun i -> Printf.sprintf "  s += \"%d\";\n" i) ^ "  return s;\n}\nconsole.log(f());\n"
 
@@ -407,6 +440,24 @@ let () =
   check_text "s/c: `t ||= s` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nconsole.log(f(1));") "this compound assignment";
   check_text "s/e: toString is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nconsole.log(f(1));")
     "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom)";
+  (* The third review: O2's question answered at the end of the statement,
+     with "never escapes" inside it. *)
+  let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; i++) {\n    %s\n    console.log(cur);\n  }\n  return 0;\n}\nconsole.log(f(3));"
+      (if operand then "const row: string[] = [cur, \"c\" + i];\n    cur = row[1];\n    console.log(row[0]);" else "const c: string = \"c\" + i;\n    cur = c;")
+  in
+  check_text "c4: the previous value sits in the array the statement builds (row lives on): kept" (freeable (c4 true) ~owner:"f" Text_joined) "kept";
+  check_text "c4 near miss: a plain declaration of the site: freeable after it" (freeable (c4 false) ~owner:"f" Text_joined) "freeable";
+  let c1 operand = Printf.sprintf "function pick(a: string, b: string): string { console.log(a); return b; }\nfunction f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; i++) {\n    cur = %s;\n  }\n  return 0;\n}\nconsole.log(f(3));"
+      (if operand then "pick(cur, \"c\" + i)" else "\"c\" + i")
+  in
+  check_text "c1: the previous value is an earlier operand, and cur, not the site's whole target, reads it again: kept" (freeable (c1 true) ~owner:"f" Text_joined) "kept";
+  check_text "c1 near miss: `cur = \"c\" + i`, the site its whole value: freeable" (freeable (c1 false) ~owner:"f" Text_joined) "freeable";
+  let b8 to_global = Printf.sprintf "let G: string = \"\";\nfunction show(): void { console.log(G); }\nlet s: string = \"\";\nfor (let i: number = 0; i < 3; i++) {\n  s = \"a\" + i;\n  %s\n}\nshow();\nconsole.log(s);"
+      (if to_global then "if (i === 0) { G = s; }" else "console.log(s);")
+  in
+  check_text "b8: a global a callee reads holds it, which liveness can't see: kept" (freeable (b8 true) ~owner:"_start" Text_joined) "kept";
+  check_text "b8 near miss: no global holds it: freeable" (freeable (b8 false) ~owner:"_start" Text_joined) "freeable";
+  check_text "a push's growth is never asked to free" (freeable "function f(n: number): i64 {\n  const keep: string[] = [];\n  for (let i: number = 0; i < n; i++) {\n    keep.push(\"x\" + i);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" ~owner:"f" Grown) "kept";
   (* (e)-(h): what may hold a site's value includes its containers and a
      for-of's hidden iterable. *)
   let kept_in_loop pushed = Printf.sprintf "function f(n: number): i64 {\n  const keep: %s = [];\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"x\" + i;\n    keep.push(%s);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" (if pushed then "string[]" else "i64[]") (if pushed then "s" else "s.length") in
@@ -430,5 +481,6 @@ let () =
   grows "nested contents" nested_contents 6;
   grows "linked parameters down a call chain" linked_chain 40;
   grows "linked parameters round a ring" linked_ring 40;
+  grows "a wide record shared by many functions" wide 5;
   Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
