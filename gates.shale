@@ -76,7 +76,7 @@ const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals
 -- traps' messages (checks/trap_texts_in_checked.ml).
 const TRAP_TEXTS = "trap texts: 2815 of 2815 traps' strings in 820 programs' checked builds (105 traps print nothing); 575 programs the port refuses alike; 208 programs a later layer; 0 differ"
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
-const PLANT_TRAPS = "plant traps: 18 of 18 plants that trap print a line in kava's trap form, its operation the source's at its place"
+const PLANT_TRAPS = "plant traps: 22 of 22 plants that trap print a line in kava's trap form, its operation the source's at its place"
 -- U8's compilers' tree (C3): each program's top-level expects dropped,
 -- checked against the reparse with expects cut, and every function visited.
 const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the reparse's statements by start; 1026 programs' functions all visited; 0 differ"
@@ -88,10 +88,10 @@ const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the 
 const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identical; kept 1024 of 1024; areas 4 of 4; constants 1 of 1"
 -- W3 onward: whole kava programs lowered to wasm, run under node, each held
 -- byte for byte to its .wasm-run oracle; the rest refused "not compiled yet".
-const WASM_RUNS = "WASM RUNS: 76 of 155 run and match; 79 refused not compiled yet; 0 differ"
+const WASM_RUNS = "WASM RUNS: 92 of 162 run and match; 70 refused not compiled yet; 0 differ"
 -- W4's trap census (oracles/wasm/census.txt): every trap of every compiled
 -- program checked or kept, none dropped, each program's count its .proved's.
-const WASM_TRAPS = "TRAPS: 234 of 234 recorded; 198 checked, 36 kept; 0 moved, 0 elided"
+const WASM_TRAPS = "TRAPS: 294 of 294 recorded; 258 checked, 36 kept; 0 moved, 0 elided"
 const WASM_RUNTIME_RUN = "validated 8 of 8 modules; ran 6614 of 6614 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
