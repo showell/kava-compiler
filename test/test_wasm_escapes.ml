@@ -209,22 +209,26 @@ let least_seconds f =
   in
   List.fold_left Float.min infinity (List.init 7 (fun _ -> once ()))
 
-(* The two analyses' CPU time. *)
-let seconds text =
+(* The front end and typing's CPU time on [text], one run, and the two
+   analyses' (least_seconds), as a pair: one read of the text serves both. *)
+let front_and_seconds text =
+  let start = Sys.time () in
   let read, facts, _ = analysed text in
-  least_seconds (fun () ->
+  let front = Sys.time () -. start in
+  (front, least_seconds (fun () ->
       let e = Escapes.of_program read facts in
-      ignore (Liveness.of_program read facts e))
+      ignore (Liveness.of_program read facts e)))
 
 let grows name make n =
   let small = words (make n) and large = words (make (8 * n)) in
   let ratio = large /. small in
   (* Time from 8x to 64x: at 1x the runs are too short to measure. *)
-  let time_ratio = seconds (make (64 * n)) /. Float.max 1e-6 (seconds (make (8 * n))) in
+  let front_large, large_seconds = front_and_seconds (make (64 * n)) in
+  let front_small, small_seconds = front_and_seconds (make (8 * n)) in
+  let time_ratio = large_seconds /. Float.max 1e-6 small_seconds in
   (* The front end and typing at the same sizes, a yardstick for the box's
      own growth in time (caches), printed, not held. *)
-  let front text = let start = Sys.time () in ignore (analysed text); Sys.time () -. start in
-  let yardstick = front (make (64 * n)) /. Float.max 1e-6 (front (make (8 * n))) in
+  let yardstick = front_large /. Float.max 1e-6 front_small in
   Printf.printf "%s: words at 8x / at 1x: %.2f; time at 64x / at 8x: %.2f (the front end's: %.2f)\n" name ratio time_ratio yardstick;
   check (Printf.sprintf "%s grows linearly (words at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0);
   check (Printf.sprintf "%s grows linearly in time (at 64x / at 8x: %.2f; linear 8, quadratic 64, bound 28: caches cost the box up to 2.5 times linear here)" name time_ratio) (time_ratio < 28.0)
