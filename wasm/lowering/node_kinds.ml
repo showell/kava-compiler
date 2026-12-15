@@ -4,9 +4,10 @@
    shape at its site. An arithmetic operator's result is its operands'
    kind and a comparison's a boolean, which is also what typing proves:
    in a judged program the site's shape must agree, and a site typing has
-   no shape for is kava's bug (the coverage gate), never a refusal, but for
-   the integer operators typing leaves as JavaScript's own (site_kind). An
-   unjudged program has no tables, so its operations take the rule alone.
+   no shape for is kava's bug (the coverage gate), never a refusal, but an
+   operator's, which is JavaScript's own (operator_kind). An
+   unjudged program has no tables, so its operations take the rule alone,
+   its operators JavaScript's own.
    A number literal, and an operation of literals alone (`2 * 3`, `-1`),
    has no kind of its own: typing keeps it as a literal (Known.Literal,
    which keys no site; Typing_state.add_operation_shape) and it takes its
@@ -36,19 +37,12 @@ let is_bitwise operator : bool =
 (* The kind at [site]. In a judged program, typing's shape there, which
    must agree with the rule's [expected] when the rule knows one (a node
    of bare literals it doesn't); else kava's bug. In an unjudged program,
-   the rule's, a number where it knows none. One site of a judged program
-   is untyped by typing's own rule: an operator over integers no type
-   declares (a builtin's answer, `s.indexOf(t) + 1`, in untyped code),
-   which typing leaves as JavaScript's own arithmetic and keeps no shape
-   for (Typing_walk.settled: Builtin_arithmetic, Own_bitwise). It takes the
-   rule's kind, as in an unjudged program; any other site with no shape
-   is still kava's bug. *)
+   the rule's, a number where it knows none. *)
 let site_kind (facts : Program_facts.t) operation position ~what ~expected =
   if not facts.is_judged then (match expected with Some k -> Some k | None -> Some Value_kind.F64)
   else
     let site : Typing_facts.site = { operation; position } in
     match Typing_facts.Site_map.find_opt site facts.typing.operation_shapes with
-    | None when (operation = Typing_facts.Binary_operation || operation = Unary_operation) && expected = Some Value_kind.I64 -> expected
     | None -> kava_bug what position
     | Some shape -> (
         let proved = Value_kind.of_shape shape in
@@ -58,6 +52,26 @@ let site_kind (facts : Program_facts.t) operation position ~what ~expected =
                         what position.line position.column)
         | _ -> proved)
 
+(* An operator's kind at [site], where untyped code means JavaScript's
+   own arithmetic: [own], a number's for arithmetic (an integer operand,
+   a builtin's answer, widened exactly), so every answer is node's (`%
+   0` NaN, `/`, past 2^53), and an integer's for a bitwise operator,
+   whose answer is an i32 in JavaScript too. Untyped code is an unjudged
+   program's, or a judged program's operator typing keeps no shape for:
+   one over integers no type declares (a builtin's answer, `s.indexOf(t)
+   + 1` or `/ 2`, in untyped code), which typing leaves as JavaScript's
+   own (Typing_walk.settled: Builtin_arithmetic, Own_bitwise). Since such
+   a site is always lowered as JavaScript's own, whether typing left it on
+   purpose or by a gap needs no record of typing's: either way the answer
+   is node's. A site typing has a shape for takes it (site_kind). *)
+let operator_kind (facts : Program_facts.t) operation position ~what ~expected ~(own : Value_kind.t) =
+  let is_untyped : bool = (not facts.is_judged) || not (Typing_facts.Site_map.mem { operation; position } facts.typing.operation_shapes) in
+  if is_untyped then Some own else site_kind facts operation position ~what ~expected
+
+(* JavaScript's own kind for an arithmetic answer the rule gives as [k]:
+   a number for a number or an integer. *)
+let own_arithmetic (k : Value_kind.t) : Value_kind.t = match k with I64 -> F64 | k -> k
+
 let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option =
   match e with
   | Number _ -> None
@@ -66,10 +80,14 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
   | Name (("NaN" | "Infinity"), Global _, _) -> Some Value_kind.F64
   | Name (_, Local { binding; _ }, _) -> Program_facts.binding_kind facts binding
   | Unary { operator = Not; _ } -> Some Value_kind.Boolean_i32
-  | Unary { operand; position; _ } -> (
+  | Unary { operator; operand; position } -> (
       match natural facts operand with
       | None -> None
-      | expected -> site_kind facts Typing_facts.Unary_operation position ~what:"a unary operation" ~expected)
+      | Some k as expected ->
+          (* `-` of an integer is JavaScript's number (`-0`); `+` keeps its
+             value; `~` answers an i32. *)
+          let own = match operator with Bit_not -> Value_kind.I64 | Negate -> own_arithmetic k | Plus | Not | Type_of -> k in
+          operator_kind facts Typing_facts.Unary_operation position ~what:"a unary operation" ~expected ~own)
   | Binary { operator; _ } when is_comparison operator -> Some Value_kind.Boolean_i32
   | Binary { operator = Add; left; right; position; _ }
     when natural facts left = Some Value_kind.Text_boxed || natural facts right = Some Value_kind.Text_boxed ->
@@ -106,7 +124,7 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
   | Binary { operator; left; right; position; _ } when is_bitwise operator -> (
       match natural facts left, natural facts right with
       | None, None -> None
-      | _ -> site_kind facts Typing_facts.Binary_operation position ~what:"a bitwise operation" ~expected:(Some Value_kind.I64))
+      | _ -> operator_kind facts Typing_facts.Binary_operation position ~what:"a bitwise operation" ~expected:(Some Value_kind.I64) ~own:Value_kind.I64)
   (* An arithmetic operation's kind: its operands', a number where either
      is one (kava widens an i32 beside a number), a fractional literal a
      number (arm_kind: `k + 0.5` is a number's sum). An operation of bare
@@ -117,12 +135,13 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
       | _ when operator = Divide ->
           (* `/` answers a number, its integer operands widened (kava refuses
              it where the answer could need an i64's range: divTrunc). *)
-          site_kind facts Typing_facts.Binary_operation position ~what:"a division" ~expected:(Some Value_kind.F64)
+          operator_kind facts Typing_facts.Binary_operation position ~what:"a division" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
       | _ -> (
           match arm_kind facts left, arm_kind facts right with
           | Some Value_kind.F64, _ | _, Some Value_kind.F64 ->
-              site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.F64)
-          | Some k, _ | None, Some k -> site_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some k)
+              operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
+          | Some k, _ | None, Some k ->
+              operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some k) ~own:(own_arithmetic k)
           | None, None -> None))
   | Logical _ -> Some Value_kind.Boolean_i32
   | Conditional (_, yes, no) -> (

@@ -670,8 +670,8 @@ accepts must compile or be refused by name ("not compiled yet: ..."); the
 lowering stopping on kava's bug (kava_to_wasm's exit 3) or any other
 exception is a crash, listed with its program and grouped by cause, and
 fails it. Planted once: the untyped string-search copies, before the
-lowering took the rule's kind for an integer operator typing leaves as
-JavaScript's own, crashed it (9 crashes, 4 causes, at the sweep's first
+lowering took an operator typing keeps no shape for as JavaScript's own
+(Node_kinds.operator_kind), crashed it (9 crashes, 4 causes, at the sweep's first
 run). Its line: `NO CRASHES: n of n programs kava accepts compile or are
 refused by name`.
 

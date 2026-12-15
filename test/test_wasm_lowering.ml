@@ -81,6 +81,27 @@ let () =
   (* Untyped code's operands, of any kind, each refused by name where Lower
      takes another (never kava's bug), beside its near miss. *)
   compiled "console.log(indexOfFrom(\"a\", \"b\", 0));\nconsole.log(\"hello\".indexOf(\".\") + 1, \"ab\".length | 0, -\"ab\".length);";
+  (* Untyped arithmetic on a builtin's answer is JavaScript's own, a number
+     (Node_kinds.operator_kind), in an unjudged program and in a judged
+     one's untyped code; `| 0` an integer. *)
+  let natural_kind text =
+    match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+    | Error why -> why
+    | Ok (read, facts, _) -> (
+        match List.rev read.compilers_tree.statements with
+        | Ast.Expression (Call { arguments; _ }) :: _ ->
+            String.concat ","
+              (List.filter_map
+                 (function
+                   | Ast.Single e -> Some (match Node_kinds.natural facts e with Some Value_kind.F64 -> "f64" | Some I64 -> "i64" | Some _ -> "other" | None -> "none")
+                   | Spread _ -> None)
+                 arguments)
+        | _ -> "no console.log")
+  in
+  let own_line = "console.log(\"ab\".length % 0, \"ab\".indexOf(\"x\") / 2, \"ab\".length * 1e300, -\"ab\".indexOf(\"a\"), \"ab\".length | 0);" in
+  check_value "untyped arithmetic, unjudged" (natural_kind own_line) "f64,f64,f64,f64,i64";
+  check_value "untyped arithmetic, judged" (natural_kind ("console.log(indexOfFrom(\"a\", \"b\", 0));\n" ^ own_line)) "f64,f64,f64,f64,i64";
+  check_value "typed arithmetic keeps its integer" (natural_kind "console.log(indexOfFrom(\"a\", \"b\", 0));\nconst s: string = \"ab\";\nconsole.log(s.length % 2);") "i64";
   refused "console.log(~true);" "`~` of a value that is not an integer";
   compiled "console.log(~1);";
   refused "console.log(\"7\" | 0);" "a bitwise operator of a value that is not an integer";
