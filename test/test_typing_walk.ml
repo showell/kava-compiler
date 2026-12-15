@@ -2,7 +2,8 @@
    case beside its near miss, run through the hand middle's steps up to
    and including typing (Kava_program.typed). A refusal's expected text is
    the Roc's, byte for byte, as roc-js-interpreter's `kava strip` printed it
-   for the same program. The growth cases hold the walk's allocation at
+   for the same program, or, for a rule kava made its own, kava's own text.
+   The growth cases hold the walk's allocation at
    500 and 2000 terms, linear 4, quadratic 16, failing past 8. It prints
    `TYPING WALK: N of N cases`. *)
 
@@ -450,7 +451,22 @@ let () =
   same_text "near miss: in untyped code, the comparison is JavaScript's" (outcome "console.log(\"1\" === 1);\nlet t = \"\";\nt = 1;\nconsole.log(t);\n") "ok";
   same_text "a string literal's length is a typed i64" (outcome (typed "  console.log(\"abc\".length + 0.5);\n"))
     "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(\"abc\".length)`) (line 2, column 20)";
-  same_text "near miss: in untyped code, its length is JavaScript's" (outcome "console.log(\"abc\".length + 0.5);\n") "ok"
+  same_text "near miss: in untyped code, its length is JavaScript's" (outcome "console.log(\"abc\".length + 0.5);\n") "ok";
+  same_text "a string literal ordered against a number is refused" (outcome (typed "  console.log(\"a\" < n);\n"))
+    "kava: type: `\"a\" < n` compares string and i64: convert one (`String(n)`) (line 2, column 19)";
+  same_text "near miss: the fix, the number converted, compiles" (outcome (typed "  console.log(\"a\" < String(n));\n")) "ok";
+  same_text "a string literal subtracted is refused, naming no conversion" (outcome (typed "  console.log(\"a\" - 1);\n"))
+    "kava: type: `\"a\" - 1` subtracts string and number, two types, and an operator takes two values of one type: give both values one type (line 2, column 19)";
+  same_text "near miss: a string literal plus a number concatenates" (outcome (typed "  console.log(\"a\" + n);\n")) "ok";
+  same_text "a string literal passed to an i64 parameter is refused"
+    (outcome "function h(a: i64): i64 {\n  return a;\n}\nconsole.log(h(\"a\"));\n")
+    "kava: type: `\"a\"` is string, and `h`'s parameter `a` is i64: type `h`'s parameter `a` as `string` (line 4, column 14)";
+  same_text "a string literal's length divided is refused, as a typed string's is" (outcome (typed "  console.log(\"ab\".length / 2);\n"))
+    "kava: type: `\"ab\".length / 2` divides i64s, and its answer is a fraction: write `divTrunc(\"ab\".length, 2)`, or convert both (`toNumber`) (line 2, column 19)";
+  check "a string literal's length times a big literal is read, and its overflow trap is recorded"
+    (outcome (typed "  console.log(\"ab\".length * 3000000000);\n") = "ok"
+     && List.exists (fun (trap : Trap.t) -> match trap.operation with Integer_trap (Overflow, I64) -> trap.position.line = 2 | _ -> false)
+          (traps (typed "  console.log(\"ab\".length * 3000000000);\n")))
 
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
