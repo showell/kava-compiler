@@ -167,6 +167,7 @@ let middle_ms = ref 0
 (* One program's outcome; [node] is called with its strip's path when
    node is to run it. *)
 let outcome ~inputs ~goldens ~out_folder ~index ~node (p : listed) =
+  middle_ms := 0;
   let name = Filename.basename p.source in
   let text = if Filename.check_suffix p.source ".program" then composed_text ~inputs p.source else read p.source in
   let started = Sys.time () in
