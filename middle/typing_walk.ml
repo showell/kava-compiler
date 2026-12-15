@@ -58,25 +58,17 @@ let rec plain_chain (code : Ast.expression) : Ast.expression =
 let method_receiver (code : Ast.expression) =
   match code with Call { callee = Member { receiver = Name (name, _, _); _ }; _ } -> Some name | _ -> None
 
-(* Whether [code] is a written string's builtin answer: a method of a string
-   or template literal, or its `.length`. Its integer type is the builtin
-   table's, and no local holds it that a program could type, so in typed
-   code an operation classifies it as declared, as a typed string's answer
-   is (a row and a trap, and the same mixed-type and division refusals),
-   never left as JavaScript's own. Narrow on purpose: typing the literal itself
-   (`"ab"` read as a typed string) would also type string-literal operands
-   in comparisons (`"1" === 1` refused) and in local inference (`let text =
-   ""` typed), a separate language decision. *)
-let is_literal_text_answer (code : Ast.expression) : bool =
-  match code with
-  | Call { callee = Member { receiver = Text _ | Template _; _ }; _ } | Member { receiver = Text _ | Template _; _ } -> true
-  | _ -> false
+(* A string or template literal's type: in typed code it is a `string`, as
+   a typed string is, so a local it starts infers `string`, a comparison
+   with a number is refused, and its methods' answers are typed; in untyped
+   code it stays JavaScript's own. *)
+let text_literal (state : State.t) : known = if State.is_typed_code state then Declared Text else Plain Text
 
 (* The answer of a method of an array written with no typed place whose
    items agree on one scalar type kava proves (Typing_reads.agreed_item):
    the type it answers for an array of that item, as a typed array's
-   (array_method). Narrow on purpose, as is_literal_text_answer: the
-   literal itself stays untyped in comparisons and local inference. *)
+   (array_method). Narrow on purpose: the literal itself stays untyped in
+   comparisons and local inference. *)
 let literal_array_answer method_name : Kava_types.shape option =
   match method_name with
   | "join" -> Some Text
@@ -85,7 +77,7 @@ let literal_array_answer method_name : Kava_types.shape option =
   | _ -> None
 
 (* Whether [code] is such a method's answer: classified in typed code as a
-   typed array's answer is, as a string literal's is (is_literal_text_answer). *)
+   typed array's answer is. *)
 let is_literal_array_answer (code : Ast.expression) : bool =
   match code with Call { callee = Member { receiver = Array_lit _; key; _ }; _ } -> literal_array_answer key <> None | _ -> false
 
@@ -294,7 +286,7 @@ and elements_walked state (items : Ast.element list) = List.iter (fun (item : As
 and expression (state : State.t) (code : Ast.expression) (want : want) : known =
   match code with
   | Number (value, spelling) -> Typing_reads.literal state ~value ~spelling ~want
-  | Text _ -> Plain Text
+  | Text _ -> text_literal state
   | Template (_, parts, _) ->
     let here = state.here in
     List.iter
@@ -302,7 +294,7 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
         let known = free state part in
         Typing_arguments.operands_coerced state ~site:Slot ~operands:[ (part, known) ] ~at:(start_place part here))
       parts;
-    Plain Text
+    text_literal state
   | Boolean _ -> Plain Boolean
   | Null -> unknown (Named "null") Fits_no_type
   | Undefined -> unknown (Named "undefined") Fits_no_type
@@ -860,15 +852,15 @@ and operand_settled (state : State.t) (operand : operand) shape =
 
 and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~at ~span ~want ~trap =
   State.move_here state at;
-  (* A string literal's integer answer is classified as declared here, with
-     the operands, so every rule after (mixed types, integer division, the
-     trap) treats it as a typed string's answer (is_literal_text_answer);
-     an agreed array literal's method's likewise (is_literal_array_answer). *)
+  (* An agreed array literal's method's integer answer is classified as
+     declared here, with the operands, so every rule after (mixed types,
+     integer division, the trap) treats it as a typed array's answer
+     (is_literal_array_answer). *)
   let classified operand (known : known) : known =
     match known with
     | Plain shape
       when Typing_shapes.is_integer shape && State.is_typed_code state
-           && Option.fold ~none:false ~some:(fun code -> is_literal_text_answer code || is_literal_array_answer code) (operand_code operand) ->
+           && Option.fold ~none:false ~some:is_literal_array_answer (operand_code operand) ->
       Declared shape
     | _ -> known
   in
@@ -989,6 +981,8 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
           let narrow =
             if one = Kava_types.Boolean then left
             else if other = Kava_types.Boolean then right
+            else if one = Kava_types.Text then right
+            else if other = Kava_types.Text then left
             else if one = Kava_types.Whole I32 || (one = Whole I64 && other = Number) then left
             else right
           in

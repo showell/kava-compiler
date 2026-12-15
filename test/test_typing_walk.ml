@@ -426,6 +426,32 @@ let () =
     "kava: type: `2 * b` multiplies number and boolean, and a boolean is no number: write `(b ? 1 : 0)` (line 2, column 15)";
   same_text "near miss: the suggested fix compiles" (outcome (coerced "(b ? 1 : 0) * 2")) "ok"
 
+(* ---- A string or template literal in typed code is a `string`: a local
+   it starts infers string, and a comparison with a number is refused,
+   beside the fix that converts one side; in untyped code it stays
+   JavaScript's. ---- *)
+let () =
+  let typed body = "function f(n: i64): i64 {\n" ^ body ^ "  return n;\n}\nconsole.log(f(1));\n" in
+  same_text "a local a string literal starts infers string" (outcome (typed "  let t = \"\";\n  t = 1;\n"))
+    "kava: type: `1` is an integer literal, and `t` is string, the type its declaration at line 2 gave it: write the value to a local of its own (line 3, column 3)";
+  same_text "near miss: a string written to it is read" (outcome (typed "  let t = \"\";\n  t = \"a\";\n")) "ok";
+  same_text "a local a template literal starts infers string" (outcome (typed "  let t = `a${n}`;\n  t = 1;\n"))
+    "kava: type: `1` is an integer literal, and `t` is string, the type its declaration at line 2 gave it: write the value to a local of its own (line 3, column 3)";
+  same_text "a string literal compared with a number is refused" (outcome (typed "  console.log(\"1\" === 1);\n"))
+    "kava: type: `\"1\" === 1` compares string and number: convert one (`String(1)`) (line 2, column 19)";
+  same_text "near miss: the fix, one side converted, compiles" (outcome (typed "  console.log(\"1\" === String(1));\n")) "ok";
+  same_text "near miss: the number on the left is the one converted" (outcome (typed "  console.log(n !== \"1\");\n"))
+    "kava: type: `n !== \"1\"` compares i64 and string: convert one (`String(n)`) (line 2, column 15)";
+  same_text "near miss: that fix compiles" (outcome (typed "  console.log(String(n) !== \"1\");\n")) "ok";
+  same_text "near miss: in arithmetic a string and a number name no conversion" (outcome (typed "  console.log(\"1\" * n);\n"))
+    "kava: type: `\"1\" * n` multiplies string and i64, two types, and an operator takes two values of one type: give both values one type (line 2, column 19)";
+  same_text "a template literal compared with a number is refused" (outcome (typed "  console.log(`${n}` !== 1);\n"))
+    "kava: type: `a template !== 1` compares string and number: convert one (`String(1)`) (line 2, column 22)";
+  same_text "near miss: in untyped code, the comparison is JavaScript's" (outcome "console.log(\"1\" === 1);\nlet t = \"\";\nt = 1;\nconsole.log(t);\n") "ok";
+  same_text "a string literal's length is a typed i64" (outcome (typed "  console.log(\"abc\".length + 0.5);\n"))
+    "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(\"abc\".length)`) (line 2, column 20)";
+  same_text "near miss: in untyped code, its length is JavaScript's" (outcome "console.log(\"abc\".length + 0.5);\n") "ok"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
