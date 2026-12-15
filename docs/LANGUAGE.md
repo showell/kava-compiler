@@ -484,7 +484,20 @@ A local named `globalThis`, `Reflect` or `Function` is refused too, since a read
 
 **kava's builtins rule.** **[Status: Built]** kava uses JavaScript's name for a builtin whenever JavaScript's meaning, narrowed by kava's types, is exact on every target, and invents a name only where JavaScript has no exact named spelling: `Math.imul` on `i32`s (section 2.3) rather than a name of kava's, and `wrapI32`, `divTrunc` and `toI32` where JavaScript has only an operator or a pattern. Two kinds of refusal follow from it. A soundness refusal, one that keeps a program's types true, stays for as long as a program needs it. A coverage refusal, a builtin refused only because kava hasn't taken it on yet, goes once that builtin is pure and exact on every target. A builtin that can fail waits for Result (section 3, "Errors and traps").
 
-**[Status: Planned]** A wider `Math`: the trigonometric functions, `exp` and `log`, `Math.pow` on numbers, all the constants, and `clz32` on `i32`s. Each awaits a design pass on one fdlibm port for each backend, so that every target agrees with node bit for bit.
+**Trigonometry, `exp`, `log` and powers of numbers are a library's, lib/math.kava, not `Math`'s.** **[Status: Built]** `Math.sin` and its kin are not exact on every target: engines compute them with different libraries (one browser's V8 with glibc's, V8's own main line with llvm-libc's), and their last digits differ. kava's own library, written in kava with numbers alone, gives the same digits on the VM, on wasm and in any browser, and wasm imports no math from its host. So each of these `Math` functions is refused, and the refusal names the library's function: ``math: `Math.sin` is not in kava: its digits differ between engines; use `math_sin` from lib/math.kava, which gives the same digits on every target`` (`Math.pow`'s adds that `**` is the integer power). The pairs' one home is `Rules_on_bindings.math_library_names` (`refused/math-pow.kava`, `test/test_middle.ml`):
+
+| `Math` | lib/math.kava |
+|---|---|
+| `Math.sin` | `math_sin` |
+| `Math.cos` | `math_cos` |
+| `Math.tan` | `math_tan` |
+| `Math.atan` | `math_atan` |
+| `Math.atan2` | `math_atan2` |
+| `Math.exp` | `math_exp` |
+| `Math.log` | `math_log` |
+| `Math.pow` | `math_pow` |
+
+A `Math` function the library lacks (`hypot`, `asin`, `clz32`, ...) is refused as no member, below. kava has no modules yet: a program takes the library by putting its text in front of its own, as the canvas scenes do (oracles/programs-extra/inputs/canvas/*/*.program). The library is typed, so a value passed to it must be typed too; and the type rules don't know the canvas host's functions (`stroke`, `line`, ...) yet, so a canvas playground program can't call the library yet. **[Status: Planned]**
 
 **`Math` is an allow-list too.** **[Status: Built]** `Math` is read only as a member, `Math.<name>`, and only these: `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul` and the constants `PI` and `E` (Rules_on_bindings.math_held, `refused/math-*.kava`). `Math.PI` and `Math.E` are numbers: a call of one is refused, ``arity: `Math.E` is a number, not a function: read it as `Math.E`, with no call`` (Builtin_table's `Constant` rows; `test/test_middle.ml`), by the arity rule in a program the type rules don't judge, and by the type rules, through the same text (`Coercions.parameters`), in one they do.
 
