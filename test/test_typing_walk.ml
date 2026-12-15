@@ -54,16 +54,22 @@ let () =
 let () =
   let program literal = functions [ "g" ] ^ "const x: i32 = g(" ^ literal ^ ");\nconsole.log(x);\n" in
   same_text "a literal in a call in a declarator is refused at the call" (outcome (program "3000000000")) ("kava: type: " ^ i32_past ^ " (line 4, column 17)");
-  same_text "near miss: in range, read" (outcome (program "2000000000")) "ok"
+  same_text "near miss: in range, read" (outcome (program "2000000000")) "ok";
+  same_text "near miss: the literal out of the call is refused at its declarator"
+    (outcome (functions [ "g" ] ^ "const x: i32 = 3000000000;\nconsole.log(g(x));\n")) ("kava: type: " ^ i32_past ^ " (line 4, column 7)")
 
 (* ---- settle's `here`: a literal settled after its sibling's walk. ---- *)
 let () =
   let left literal = functions [ "f"; "g" ] ^ "const n: i32 = 1;\nconst x: i32 = " ^ literal ^ " + f(g(n));\nconsole.log(x);\n" in
   same_text "a left literal is refused where the right operand's last call left `here`" (outcome (left "3000000000")) ("kava: type: " ^ i32_past ^ " (line 8, column 32)");
   same_text "near miss: in range, read" (outcome (left "2000000000")) "ok";
+  same_text "near miss: a sibling with no call leaves `here` at the operator"
+    (outcome (functions [ "f"; "g" ] ^ "const n: i32 = 1;\nconst x: i32 = 3000000000 + n;\nconsole.log(x);\n")) ("kava: type: " ^ i32_past ^ " (line 8, column 27)");
   let right literal = functions [ "h" ] ^ "const n: i32 = 1;\nconst y: i32 = h(n + " ^ literal ^ ");\nconsole.log(y);\n" in
   same_text "a right literal inside a call is refused at its operator" (outcome (right "3000000000")) ("kava: type: " ^ i32_past ^ " (line 5, column 20)");
-  same_text "near miss: in range, read" (outcome (right "2000000000")) "ok"
+  same_text "near miss: in range, read" (outcome (right "2000000000")) "ok";
+  same_text "near miss: the literal out of the call, settled after it, is refused at the call's `(`"
+    (outcome (functions [ "h" ] ^ "const n: i32 = 1;\nconst y: i32 = h(n) + 3000000000;\nconsole.log(y);\n")) ("kava: type: " ^ i32_past ^ " (line 5, column 17)")
 
 (* ---- settle's `here` in a ternary: its test's walk replayed, or none. ---- *)
 let () =
