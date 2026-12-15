@@ -56,7 +56,5 @@ val typed : file:string -> string -> (typed, Refusal.t) result
 type read = { typed : typed; compilers_tree : Ast.program; program_traps : Trap.t list; expect_traps : Trap.t list }
 
 (* [typed]'s steps, then the compilers' tree and the traps' split; or the
-   first refusal, named by its step. An expect the tree can't place (a lone
-   literal, `expect true;`, which the type rules refuse in a judged
-   program) is refused at the expects' step. *)
+   first refusal, named by its step. *)
 val read : file:string -> string -> (read, Refusal.t) result

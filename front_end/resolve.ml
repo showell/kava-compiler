@@ -17,7 +17,7 @@ module Places = Map.Make (String)
    it (F8), and the count its binding ids lie below (F7). resolve.mli makes
    it private, so [program] alone makes one, and the printer takes nothing
    else. *)
-type resolved_program = { tree : Ast.program; classes : Class_desugaring.class_table; binding_count : int }
+type resolved_program = { tree : Ast.program; classes : Class_desugaring.class_table; binding_count : int; statement_starts : int list; function_count : int }
 
 (* A scope Resolve entered: its names' indexes, and its base (F7). *)
 type frame = { places : int Places.t; base : Binding.t }
@@ -233,4 +233,5 @@ and target (scopes : scopes) (assigned : Ast.target) : Ast.target =
 let program (parsed : Parser.parsed_program) (library : Ast.library) : resolved_program =
   let next_base = ref Binding.first in
   let tree = block { frames = []; globals = frame (Ast.global_names library); next_base } parsed.tree in
-  { tree; classes = parsed.classes; binding_count = Binding.to_int !next_base }
+  if List.compare_lengths parsed.statement_starts tree.statements <> 0 then invalid_arg "Resolve.program: a start for each top-level statement";
+  { tree; classes = parsed.classes; binding_count = Binding.to_int !next_base; statement_starts = parsed.statement_starts; function_count = parsed.function_count }

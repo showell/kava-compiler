@@ -48,6 +48,38 @@ let rank order step =
    line, or read, by its lines after the header. *)
 type outcome = Refused of string | Read of string
 
+(* The corpus's checks of what `read` adds, each a count, no oracle:
+   - each program with expects: C3's top-level statements start where the
+     reparse with the expects cut (Ownership.parse_blanked, Expects_cut)
+     starts its own, so C3 is the program less exactly its expects;
+   - each program read: the functions Tree_nodes visits number the
+     parser's function count, as C3's `captures` reads them. *)
+let with_expects = ref 0 and functions_held = ref 0 and read_faults = ref []
+
+(* The starts of the rules' statements C3 kept: a subsequence, by
+   physical equality, in one pass. *)
+let kept_starts (resolved : Resolve.resolved_program) (kept : Ast.statement list) =
+  let rec go starts statements kept found =
+    match (starts, statements, kept) with
+    | start :: starts, statement :: statements, next :: kept_left when statement == next -> go starts statements kept_left (start :: found)
+    | _ :: starts, _ :: statements, kept -> go starts statements kept found
+    | _ -> List.rev found
+  in
+  go resolved.statement_starts resolved.tree.statements kept []
+
+let read_checked ~file (read : Middle.Kava_program.read) =
+  let owned = read.typed.ruled.owned in
+  let count = ref 0 in
+  Middle.Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) owned.tree.tree.statements;
+  if !count = owned.tree.function_count then incr functions_held
+  else read_faults := (file, Printf.sprintf "Tree_nodes visits %d functions, the parser numbered %d" !count owned.tree.function_count) :: !read_faults;
+  if owned.reader.expects <> [] then
+    match Middle.Ownership.parse_blanked owned.reader Expects_cut with
+    | Error (refusal : Middle.Refusal.t) -> read_faults := (file, "the reparse with the expects cut refuses: " ^ refusal.why) :: !read_faults
+    | Ok cut ->
+      if kept_starts owned.tree read.compilers_tree.statements = cut.statement_starts && List.length read.compilers_tree.statements = List.length cut.tree.statements then incr with_expects
+      else read_faults := (file, "C3's statements are not the reparse's") :: !read_faults
+
 (* The port's outcome, or how its run broke. *)
 
 let port_outcome ~file text : (outcome, string) result =
@@ -57,7 +89,7 @@ let port_outcome ~file text : (outcome, string) result =
   try
     match Middle.Kava_program.read ~file text with
     | Error refusal -> Ok (line refusal)
-    | Ok { typed; _ } -> let reader = typed.ruled.owned.reader in
+    | Ok ({ typed; _ } as read) -> read_checked ~file read; let reader = typed.ruled.owned.reader in
       let declared_fields =
         if typed.ruled.is_judged then Long_lists.map (fun (field : Middle.Reader_facts.typed_field) -> (Middle.Tokens.get reader.tokens field.name_index).position) reader.typed_fields
         else []
@@ -127,7 +159,11 @@ let () =
     Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d refused by a later layer (%s); %d differ\n"
       (!reads + !refusals) (List.length all) !reads !refusals !later_layer (String.concat ", " later_steps) (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
-    if differing <> [] then exit 1
+    let read_faults = List.rev !read_faults in
+    Printf.printf "compilers' trees: %d programs with expects, each C3 the reparse's statements by start; %d programs' functions all visited; %d differ\n"
+      !with_expects !functions_held (List.length read_faults);
+    List.iteri (fun i (file, detail) -> if i < 10 then Printf.printf "  %s, %s\n" file detail) read_faults;
+    if differing <> [] || read_faults <> [] then exit 1
   | _ ->
     Printf.eprintf "usage: %s <oracles/middle/programs> <steps, comma separated>\n" Sys.argv.(0);
     exit 2

@@ -61,18 +61,6 @@ type read = { typed : typed; compilers_tree : Ast.program; program_traps : Trap.
 
 exception Found
 
-(* A node's own place, for the nodes that carry one. *)
-let expression_place (code : Ast.expression) : Lexer.source_position option =
-  match code with
-  | Name (_, _, at) | Array_lit (_, at) | Destructure (_, _, at) | New (_, _, at) | Instance_of (_, _, _, at) -> Some at
-  | Unary { position; _ } | Binary { position; _ } | Assign { position; _ } | Update { position; _ } | Member { position; _ } | Index { position; _ }
-  | Call { position; _ } | Optional_member { position; _ } | Optional_index { position; _ } | Optional_call { position; _ } ->
-    Some position
-  | Function { position; _ } -> Some position
-  | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Object_lit _ | Logical _ | Conditional _ | Chain _ | Instance _ -> None
-
-let is_inside (span : Edits.span) (at : Lexer.source_position) : bool = span.start <= at.offset && at.offset < span.stop
-
 (* Whether a node of [statements] passes [test]. *)
 let has_node test statements : bool =
   try
@@ -80,54 +68,53 @@ let has_node test statements : bool =
     false
   with Found -> true
 
-(* Whether a top-level statement is an expression statement with a placed
-   node inside one of [spans]. *)
-let is_inside_spans spans (statement : Ast.statement) : bool =
-  match statement with
-  | Expression _ ->
-    has_node
-      (fun node ->
-        match node with
-        | Tree_nodes.An_expression code -> (
-          match expression_place code with Some at -> List.exists (fun span -> is_inside span at) spans | None -> false)
-        | A_statement _ | A_pattern _ -> false)
-      [ statement ]
-  | _ -> false
-
-(* An expect is found in the tree by a placed node inside it, and a lone
-   literal (`expect true;`) has none. The type rules refuse one in a judged
-   program (Typing_texts.unmet_expect_refusal); this refuses it in any
-   other, at the expects' step, with the same words: the first expect none
-   of [dropped] is inside. *)
-let lone_literal_refusal (reader : Reader_facts.t) dropped =
-  List.find_map
-    (fun (expected : Reader_facts.expected) ->
-      if List.exists (is_inside_spans [ Reader_facts.expect_span reader expected ]) dropped then None
-      else Some { Refusal.rule = Expects; why = "an `expect` states a comparison or a call, not a lone literal"; position = (Tokens.get reader.tokens expected.keyword).position })
-    reader.expects
-
 let is_function_node (node : Tree_nodes.node) : bool = match node with An_expression (Function _) | A_statement (Function_declaration _) -> true | _ -> false
+
+(* The top-level statements that start outside every one of [spans], and
+   how many start inside one: one pass, as the starts and the spans are
+   both in source order. An `expect` is blanked to its expression in the
+   rules' text, so its statement starts inside its span. *)
+let outside_spans (spans : Edits.span list) starts statements =
+  let rec go spans starts statements kept dropped =
+    match (starts, statements) with
+    | [], [] -> (List.rev kept, dropped)
+    | start :: starts_left, statement :: statements_left -> (
+      match spans with
+      | (span : Edits.span) :: spans_left when span.stop <= start -> go spans_left starts statements kept dropped
+      | (span : Edits.span) :: _ when span.start <= start -> go spans starts_left statements_left kept (dropped + 1)
+      | _ -> go spans starts_left statements_left (statement :: kept) dropped)
+    | _ -> invalid_arg "Kava_program.outside_spans: a start for each statement"
+  in
+  go spans starts statements [] 0
 
 (* The compilers' tree (C3, docs/MIDDLE_TYPES.md): the typed tree with its
    top-level `expect` statements dropped, so every node, binding and
    function number is the typed tree's; the program block captures only if
    a function is left in it (the parser counted those inside an expect). An
    expect is an expression, so it declares no name the rest can read. *)
-let compilers_tree (reader : Reader_facts.t) (tree : Ast.program) =
-  if reader.expects = [] then Ok tree
+let compilers_tree (reader : Reader_facts.t) (resolved : Resolve.resolved_program) : Ast.program =
+  let tree = resolved.tree in
+  if reader.expects = [] then tree
   else
-    let expect_spans = Long_lists.map (Reader_facts.expect_span reader) reader.expects in
-    let dropped, statements = List.partition (is_inside_spans expect_spans) tree.statements in
-    if List.length dropped = List.length reader.expects then Ok { tree with statements; captures = tree.captures && has_node is_function_node statements }
-    else
-      match lone_literal_refusal reader dropped with
-      | Some refusal -> Error refusal
-      | None ->
-        invalid_arg
-          (Printf.sprintf "Kava_program.compilers_tree: %d expects, but %d top-level statements are theirs, a fault of kava's own" (List.length reader.expects)
-             (List.length dropped))
+    let spans = Long_lists.map (Reader_facts.expect_span reader) reader.expects in
+    let statements, dropped = outside_spans spans resolved.statement_starts tree.statements in
+    if dropped <> List.length reader.expects then
+      invalid_arg
+        (Printf.sprintf "Kava_program.compilers_tree: %d expects, but %d top-level statements start inside one, a fault of kava's own" (List.length reader.expects) dropped);
+    { tree with statements; captures = tree.captures && has_node is_function_node statements }
 
-let is_inside_expect (reader : Reader_facts.t) (trap : Trap.t) : bool = List.exists (fun expected -> is_inside (Reader_facts.expect_span reader expected) trap.position) reader.expects
+(* Whether [offset] is inside one of [spans], which are in source order
+   and apart: a binary search. *)
+let is_inside_any (spans : Edits.span array) offset : bool =
+  let rec search low high =
+    (* The spans below [low] end at or before [offset]; those from [high] start after it. *)
+    if low >= high then false
+    else
+      let middle = (low + high) / 2 in
+      let span = spans.(middle) in
+      if offset < span.start then search low middle else if offset >= span.stop then search (middle + 1) high else true
+  in
+  search 0 (Array.length spans)
 
 let read ~file text =
   let ( let* ) = Result.bind in
@@ -135,6 +122,6 @@ let read ~file text =
      [typed] runs neither, and says where each goes. *)
   let* typed = typed ~file text in
   let { reader; tree; _ } = typed.ruled.owned in
-  let* compilers_tree = compilers_tree reader tree.tree in
-  let expect_traps, program_traps = List.partition (is_inside_expect reader) typed.proved.traps in
-  Ok { typed; compilers_tree; program_traps; expect_traps }
+  let spans = Array.of_list (Long_lists.map (Reader_facts.expect_span reader) reader.expects) in
+  let expect_traps, program_traps = List.partition (fun (trap : Trap.t) -> is_inside_any spans trap.position.offset) typed.proved.traps in
+  Ok { typed; compilers_tree = compilers_tree reader tree; program_traps; expect_traps }

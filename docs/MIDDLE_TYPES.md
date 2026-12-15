@@ -379,7 +379,7 @@ The parallel `takes` and `take_calls` lists become one list. `Append.form`
 has no reader and is dropped. `moves` is read by checked mode alone, so it
 moves to `output`.
 
-## U8 traps and their texts (against `kava-read 1` and checked mode; PROVISIONAL)
+## U8 traps and their texts (against checked mode; PROVISIONAL)
 
 ```ocaml
 type arithmetic = Operation | Negated | Compound of Ast.binary_operator

@@ -1139,16 +1139,25 @@ and catch_clause parser : Ast.catch_clause * state =
     in
     (clause, after)
 
-(* A parsed program: its tree, and beside it the class table (F8). *)
-type parsed_program = { tree : Ast.program; classes : Class_desugaring.class_table }
+(* A parsed program: its tree, and beside it the class table (F8), each
+   top-level statement's start and the count of functions numbered. *)
+type parsed_program = { tree : Ast.program; classes : Class_desugaring.class_table; statement_starts : int list; function_count : int }
 
-(* The program: statements to the end, scoped as a block's, and the class
-   table its classes filled. *)
+(* The program: statements to the end, scoped as a block's, each with the
+   byte offset of its first token, and the class table its classes filled. *)
 let program parser : parsed_program =
-  (* The end closes the program, so its refusal is never made. *)
-  let statements, ended = statements_until parser ~closes:is_end ~unended:"a program that never ends" in
+  let rec more parser started =
+    if is_end parser then (List.rev started, parser)
+    else
+      let start = (current_token parser).position.offset in
+      let each, after = statement parser in
+      more after ((start, each) :: started)
+  in
+  let started, ended = more parser [] in
+  let statements = Long_lists.map snd started in
   let names = or_fault (Scope_layout.scope_names [] statements) in
-  { tree = { statements = statements; scope = Some (Ast.parsed_scope names); captures = capture_since ended 0 }; classes = ended.class_table }
+  { tree = { statements = statements; scope = Some (Ast.parsed_scope names); captures = capture_since ended 0 }; classes = ended.class_table;
+    statement_starts = Long_lists.map fst started; function_count = ended.next_number }
 
 (* The text's tree before ScopeLayout's slots are resolved, with its class
    table, or the first fault: the lexer's, a class named twice, or the

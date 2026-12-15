@@ -1800,14 +1800,56 @@ let () =
     (outcome "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(typeof x);\n") "undeclared";
   same_text "near miss: the name declared beside the expect is a local"
     (outcome "const xs = [1, 2];\nconst x = 3;\nexpect xs.every((x) => x > 0);\nconsole.log(typeof x);\n") "local";
-  (* An expect is found in the tree by a placed node, which a lone literal
-     lacks: refused, as the type rules refuse it in a judged program. *)
-  same_text "an untyped program's lone-literal expect is refused at the expects' step"
-    (match Kava_program.read ~file:"plant.kava" "const x = 1;\nexpect true;\nconsole.log(typeof x);\n" with
-     | Ok _ -> "read"
-     | Error refusal -> Printf.sprintf "%s %d:%d %s" (Refusal.step_word refusal.rule) refusal.position.line refusal.position.column refusal.why)
-    "expects 2:1 an `expect` states a comparison or a call, not a lone literal";
-  same_text "near miss: a comparison of literals is placed, so read" (outcome "const x = 1;\nexpect 1 === 1;\nconsole.log(typeof x);\n") "local"
+  (* An expect is found by where its statement starts, whatever it holds. *)
+  let statement_count text = string_of_int (List.length (read text).compilers_tree.statements) in
+  same_text "an untyped program's lone-literal expect is dropped" (statement_count "const x = 1;\nexpect true;\nconsole.log(typeof x);\n") "2";
+  same_text "near miss: a lone literal outside an expect is kept" (statement_count "const x = 1;\ntrue;\nconsole.log(typeof x);\n") "3";
+  (* A statement starting at an expect's span's stop is the program's. *)
+  same_text "a statement starting right after an expect's `;` is kept"
+    (match (read "const a = 1;\nexpect a === 1;console.log(a);\n").compilers_tree.statements with [ Declare _; Expression (Call _) ] -> "kept" | _ -> "lost")
+    "kept";
+  same_text "near miss: the expect before it is dropped, with a space or none"
+    (statement_count "const a = 1;\nexpect a === 1; console.log(a);\n") "2"
+
+(* ---- Tree_nodes: every function is visited, wherever it is written ---- *)
+
+let () =
+  let visited text =
+    match Front_end.resolved_program text Ast.Core with
+    | Error _ -> "no parse"
+    | Ok resolved ->
+      let count = ref 0 in
+      Tree_nodes.iter (fun node -> match node with An_expression (Function _) | A_statement (Function_declaration _) -> incr count | _ -> ()) resolved.tree.statements;
+      Printf.sprintf "%d of %d" !count resolved.function_count
+  in
+  same_text "a function in a template's part" (visited "console.log(`a${(() => 1)()}b`);\n") "1 of 1";
+  same_text "a function in a for loop's update" (visited "for (let i = 0; i < 2; i = (() => i + 1)()) {}\n") "1 of 1";
+  same_text "a function in a parameter pattern's default" (visited "function f({ g = () => 1 }) { return g(); }\nconsole.log(f({}));\n") "2 of 2";
+  same_text "near miss: a function in a plain call's argument" (visited "console.log((() => 1)());\n") "1 of 1"
+
+(* ---- Kava_program.read's time grows with the program, not its square ---- *)
+
+let () =
+  (* An untyped program: the type rules' walk meets each expect against
+     every span (Typing_walk.expect_held), a square of its own, so a typed
+     one would hide this step's growth behind it. *)
+  let program n = "const a = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
+  let seconds n =
+    let text = program n in
+    let once () =
+      let started = Sys.time () in
+      (match Kava_program.read ~file:"t.kava" text with Ok read -> ignore (List.length read.expect_traps) | Error _ -> ());
+      Sys.time () -. started
+    in
+    List.nth (List.sort compare [ once (); once (); once () ]) 1
+  in
+  (match Kava_program.read ~file:"t.kava" (program 3) with
+   | Ok read -> same_text "the growth program's expects are dropped" (string_of_int (List.length read.compilers_tree.statements)) "2"
+   | Error refusal -> same_text "the growth program reads" refusal.why "");
+  let small = seconds 8_000 and large = seconds 32_000 in
+  let ratio = large /. Float.max small 0.001 in
+  if ratio >= 8.0 then Printf.printf "read at 32000 expects against 8000: median ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
+  check "read at 32,000 expects takes under 8 times its time at 8,000 (a square would be 16)" (ratio < 8.0)
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
