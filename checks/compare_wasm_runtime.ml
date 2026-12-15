@@ -299,8 +299,16 @@ let () =
           else
             differ counts (Printf.sprintf "kept heap=%b frees=%b calls=%s: oracle %s %s, ocaml %s %d"
                              heap frees calls kinds length got block.area_length)
-      | "arguments" :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: []
-      | "reads" :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: [] ->
+      | [ "reads"; first; area; index; name; signature; locals; hex ] ->
+          let first = int_field "first" first in
+          ignore (int_field "area" area);
+          let index = int_of_string index in
+          if String_reads.names.(index) <> name then
+            differ counts (Printf.sprintf "read %d is %s here, %s in the oracle" index String_reads.names.(index) name);
+          routine_line ~what:(Printf.sprintf "reads first=%d %d %s" first index name)
+            ~expected:(String.concat "\t" [ signature; locals; hex ])
+            (Runtime.Body (Runtime.reads ~first).(index))
+      | "arguments" :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: [] ->
           counts.not_ported <- counts.not_ported + 1
       | _ -> failwith ("compare_wasm_runtime: a line the format doesn't have: " ^ line))
     lines;

@@ -181,3 +181,7 @@ let block ~first ~area ~heap ~frees ~calls =
         | None, false -> Stub_not_ported)
   in
   { routines; flags; area_length = Memory_layout.area_length ~heap ~table_kept:flags.number_text_kept }
+
+(* Strings.roc's reads, the group a module gets last (after Arguments'
+   routines), only where its codes call one, given the block's first. *)
+let reads ~first = String_reads.routines ~allocate:(first + allocate_routine)
