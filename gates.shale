@@ -38,7 +38,7 @@ use("./scripts/found_format.shale")
 use("./scripts/proved_format.shale")
 
 const WHO = "gates.shale"
-const MANIFEST = "oracles/front_end/MANIFEST"
+const MANIFEST = oracles_front_end_manifest()
 const COVERAGE = arg("coverage", false)
 -- Gate 3's end-to-end compare of the middle's written unit, U1+U2
 -- (checks/compare_reader_strips.ml): its summary line, held exactly. Every
@@ -157,17 +157,17 @@ end
 -- manifest's, so no input or oracle was edited, added or taken away by
 -- hand, and no extra input was changed without a refresh.
 function check_digest()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", "oracles/front_end/inputs", "oracles/front_end/extra"}, {timeout_ms = 120000, tail = 5})
-  local m = re_find(r.out, "files (\\d+) under oracles/front_end/inputs, (\\d+) under oracles/front_end/extra; digest ([0-9a-f]+)")
+  local r = run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", oracles_front_end_inputs(), oracles_front_end_extra()}, {timeout_ms = 120000, tail = 5})
+  local m = re_find(r.out, "files (\\d+) under " .. oracles_front_end_inputs() .. ", (\\d+) under " .. oracles_front_end_extra() .. "; digest ([0-9a-f]+)")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 oracle digest failed")
   end
   if m.groups[1] ~= manifest_value("files") then
-    fail(WHO .. ": 3 oracle digest: " .. m.groups[1] .. " files under oracles/front_end/inputs, but " .. MANIFEST .. " says " .. manifest_value("files"))
+    fail(WHO .. ": 3 oracle digest: " .. m.groups[1] .. " files under " .. oracles_front_end_inputs() .. ", but " .. MANIFEST .. " says " .. manifest_value("files"))
   end
   if m.groups[3] ~= manifest_value("digest") then
-    fail(WHO .. ": 3 oracle digest: oracles/front_end/inputs or oracles/front_end/extra differs from the refresh's (" .. MANIFEST .. "'s digest); an oracle was edited by hand without recounting, or an extra input changed: run scripts/oracle_edit.shale")
+    fail(WHO .. ": 3 oracle digest: " .. oracles_front_end_inputs() .. " or " .. oracles_front_end_extra() .. " differs from the refresh's (" .. MANIFEST .. "'s digest); an oracle was edited by hand without recounting, or an extra input changed: run scripts/oracle_edit.shale")
   end
   print("ok   3 oracle digest: " .. m.groups[1] .. " oracle files and " .. m.groups[2] .. " extra inputs as the refresh left them (" .. r.ms .. " ms)")
   return nil
@@ -177,7 +177,7 @@ end
 -- and the inputs compared are as many as the manifest's `inputs` line says.
 function compare_oracle(what, driver, bound_ms)
   local expected = parse_int(manifest_value("inputs"))
-  local r = run({"dune", "exec", "--root", ".", "--no-build", driver, "--", "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 10})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", driver, "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, what .. ": (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -204,8 +204,8 @@ end
 -- its own (docs/GATES.md).
 function oracle_gate()
   check_digest()
-  compare_oracle("resolved trees", "checks/compare_resolved_trees.exe", COMPARE_BOUND_MS)
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/check_token_invariants.exe", "--", "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 10})
+  compare_oracle("resolved trees", checks_dir() .. "/compare_resolved_trees.exe", COMPARE_BOUND_MS)
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/check_token_invariants.exe", "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, "token invariants: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -214,14 +214,14 @@ function oracle_gate()
   print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
   -- The facts the front end adds for the middle (docs/MIDDLE_TYPES.md), held on
   -- every input's tree (checks/check_tree_invariants.ml).
-  local t = run({"dune", "exec", "--root", ".", "--no-build", "checks/check_tree_invariants.exe", "--", "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 10})
+  local t = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/check_tree_invariants.exe", "--", oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local tm = re_find(t.out, "tree invariants: [^\n]*")
   if t.code ~= 0 or tm == nil then
     print(t.out)
     fail(WHO .. ": 3 tree invariants failed")
   end
   print("ok   3 " .. tm.text .. " (" .. t.ms .. " ms)")
-  local f = run({"dune", "exec", "--root", ".", "--no-build", "checks/fuzz_cuts.exe", "--", tostring(CUT_EVERY), "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 10})
+  local f = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/fuzz_cuts.exe", "--", tostring(CUT_EVERY), oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 10})
   local fm = re_find(f.out, "cut fuzz: [^\n]*")
   if f.code ~= 0 or fm == nil then
     print(f.out)
@@ -234,7 +234,7 @@ end
 -- Gate 3's compare of U2: the hand reader's facts against the
 -- `kava-reader 1` oracles (READER).
 function reader()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_reader.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "reader: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -249,7 +249,7 @@ end
 
 -- Gate 3's trap texts (U8-b): TRAP_TEXTS and TRAP_RUNS, held exactly.
 function trap_texts()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/trap_texts_in_checked.exe", "--", "oracles/middle/programs", "oracles/wasm/programs"}, {timeout_ms = 120000, tail = 40})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/trap_texts_in_checked.exe", "--", oracles_middle_programs(), oracles_wasm_programs()}, {timeout_ms = 120000, tail = 40})
   local t = re_find(r.out, "trap texts: [^\n]*")
   local u = re_find(r.out, "trap runs: [^\n]*")
   if r.ended ~= "exit" or r.code ~= 0 or t == nil or u == nil then
@@ -272,7 +272,7 @@ function proved_rules()
   local steps = {}
   for s in FOUND_STEPS do push(steps, s) end
   for s in READ_STEPS do push(steps, s) end
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_proved.exe", "--", "oracles/middle/programs", join(steps, ",")}, {timeout_ms = 120000, tail = 40})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_proved.exe", "--", oracles_middle_programs(), join(steps, ",")}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "proved rules: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -292,7 +292,7 @@ end
 
 function found()
   -- The steps' order from their one home (scripts/found_format.shale).
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_found.exe", "--", "oracles/middle/programs", join(FOUND_STEPS, ",")}, {timeout_ms = 120000, tail = 40})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_found.exe", "--", oracles_middle_programs(), join(FOUND_STEPS, ",")}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "found: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -317,19 +317,19 @@ end
 -- match, and they must be as many as oracles/vm/MANIFEST's `places` and
 -- `canvas-places`. About 0.2 s.
 function places()
-  local manifest = read("oracles/vm/MANIFEST")
+  local manifest = read(oracles_vm_manifest())
   local console = re_find(manifest, "\nplaces\t(\\d+)\n")
   local canvas = re_find(manifest, "\ncanvas-places\t(\\d+)\n")
-  if console == nil or canvas == nil then fail(WHO .. ": 3 vm places: oracles/vm/MANIFEST has no places or canvas-places line") end
+  if console == nil or canvas == nil then fail(WHO .. ": 3 vm places: " .. oracles_vm_manifest() .. " has no places or canvas-places line") end
   local expected = parse_int(console.groups[1]) + parse_int(canvas.groups[1])
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_places.exe", "--", "oracles/vm/programs"}, {timeout_ms = 120000, tail = 40})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_places.exe", "--", oracles_vm_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "vm places: (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 vm places failed: the port's bytecode places differ from BytecodePlaces.roc's (above)")
   end
-  if parse_int(m.groups[2]) ~= expected then fail(WHO .. ": 3 vm places: " .. m.groups[2] .. " inputs compared, where oracles/vm/MANIFEST has " .. expected) end
-  print("ok   3 vm places " .. m.groups[1] .. " of " .. m.groups[2] .. " match (every compiled input's .places and .canvas-places, as oracles/vm/MANIFEST counts them; " .. r.ms .. " ms)")
+  if parse_int(m.groups[2]) ~= expected then fail(WHO .. ": 3 vm places: " .. m.groups[2] .. " inputs compared, where " .. oracles_vm_manifest() .. " has " .. expected) end
+  print("ok   3 vm places " .. m.groups[1] .. " of " .. m.groups[2] .. " match (every compiled input's .places and .canvas-places, as " .. oracles_vm_manifest() .. " counts them; " .. r.ms .. " ms)")
   return nil
 end
 
@@ -340,18 +340,18 @@ end
 -- numbers MANIFEST's lines. About 0.4 s.
 function numbers()
   local expected = 0
-  for l in lines(read("oracles/vm/numbers/MANIFEST")) do
+  for l in lines(read(oracles_vm_numbers_manifest())) do
     local parts = split(l, "\t")
     if parts[1] == "lines" then expected = expected + parse_int(parts[3]) end
   end
-  if expected == 0 then fail(WHO .. ": 3 vm numbers: oracles/vm/numbers/MANIFEST counts no line") end
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_numbers.exe", "--", "oracles/vm/numbers"}, {timeout_ms = 120000, tail = 60})
+  if expected == 0 then fail(WHO .. ": 3 vm numbers: " .. oracles_vm_numbers_manifest() .. " counts no line") end
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_numbers.exe", "--", oracles_vm_numbers()}, {timeout_ms = 120000, tail = 60})
   local m = re_find(r.out, "numbers: (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 vm numbers failed: the port's V1 differs from Roc's (above)")
   end
-  if parse_int(m.groups[2]) ~= expected then fail(WHO .. ": 3 vm numbers: " .. m.groups[2] .. " lines compared, where oracles/vm/numbers/MANIFEST has " .. expected) end
+  if parse_int(m.groups[2]) ~= expected then fail(WHO .. ": 3 vm numbers: " .. m.groups[2] .. " lines compared, where " .. oracles_vm_numbers_manifest() .. " has " .. expected) end
   print("ok   3 vm numbers: " .. m.groups[1] .. " of " .. m.groups[2] .. " match (" .. r.ms .. " ms)")
   return nil
 end
@@ -363,17 +363,17 @@ end
 -- input's `.log`; each kind N of N, as many as oracles/vm/MANIFEST counts,
 -- within VM_COMPARE_BOUND_MS. About 10 to 18 s.
 function vm_end_to_end()
-  local manifest = read("oracles/vm/MANIFEST")
+  local manifest = read(oracles_vm_manifest())
   local wanted = {}
   for name in {"out-exit-0", "out-exit-1", "counts", "counts-none", "logs", "rails"} do
     local m = re_find(manifest, "\n" .. name .. "\t(\\d+)\n")
-    if m == nil then fail(WHO .. ": 3 vm end to end: oracles/vm/MANIFEST has no " .. name .. " line") end
+    if m == nil then fail(WHO .. ": 3 vm end to end: " .. oracles_vm_manifest() .. " has no " .. name .. " line") end
     wanted[name] = parse_int(m.groups[1])
   end
   local console = wanted["out-exit-0"] + wanted["out-exit-1"]
-  if wanted["counts"] + wanted["counts-none"] ~= console then fail(WHO .. ": 3 vm end to end: oracles/vm/MANIFEST counts " .. console .. " outs but " .. (wanted["counts"] + wanted["counts-none"]) .. " counts") end
+  if wanted["counts"] + wanted["counts-none"] ~= console then fail(WHO .. ": 3 vm end to end: " .. oracles_vm_manifest() .. " counts " .. console .. " outs but " .. (wanted["counts"] + wanted["counts-none"]) .. " counts") end
   local expected = {{kind = "vm out", n = console}, {kind = "vm counts", n = console}, {kind = "vm every counts", n = console}, {kind = "vm logs", n = wanted["logs"] + wanted["rails"]}}
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_vm.exe", "--", "oracles/vm/programs", "oracles/vm/goldens.txt"}, {timeout_ms = 120000, tail = 60})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_vm.exe", "--", oracles_vm_programs(), oracles_vm_goldens()}, {timeout_ms = 120000, tail = 60})
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
     fail(WHO .. ": 3 vm end to end failed: the port's VM differs from js-vm's or js-canvas's (above)")
@@ -385,7 +385,7 @@ function vm_end_to_end()
       print(r.out)
       fail(WHO .. ": 3 vm end to end: no `" .. e.kind .. "` line")
     end
-    if parse_int(m.groups[2]) ~= e.n or m.groups[1] ~= m.groups[2] then fail(WHO .. ": 3 vm end to end: " .. m.text .. ", where oracles/vm/MANIFEST has " .. e.n) end
+    if parse_int(m.groups[2]) ~= e.n or m.groups[1] ~= m.groups[2] then fail(WHO .. ": 3 vm end to end: " .. m.text .. ", where " .. oracles_vm_manifest() .. " has " .. e.n) end
     push(said, e.kind .. " " .. m.groups[1] .. " of " .. m.groups[2])
   end
   if r.ms > VM_COMPARE_BOUND_MS then fail(WHO .. ": 3 vm end to end: took " .. r.ms .. " ms, past the bound of " .. VM_COMPARE_BOUND_MS .. " ms (gates.shale's bounds)") end
@@ -401,7 +401,7 @@ end
 -- exactly.
 const STRIP = "strip: 820 of 820 strip texts match; 574 of 782 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 0 differ"
 function strips()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_strips.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "strip: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -432,7 +432,7 @@ function programs()
 end
 
 function reader_strips()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_reader_strips.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader_strips.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "reader strips: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
