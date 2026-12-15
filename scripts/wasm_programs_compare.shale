@@ -11,11 +11,16 @@
 -- module's output and exit held byte for byte. Then node runs
 -- checks/wasm_pages.mjs on the same folder: each module with exports
 -- driven as its page drives it, every call held to node over the strip.
+-- Then node runs checks/wasm_counted.mjs on it: each program with a Roc
+-- count run counted, its count held at or below the Roc's (but for
+-- oracles/wasm/count_exceptions.txt's rows), the races reported, and the
+-- hand count of a loop held exactly.
 -- It prints the held lines,
 -- `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`,
 -- `EXPORTS: e of E canvas modules' boundaries equal` and
--- `FRAMES: f of F page calls equal to node over the strip`, and fails on
--- any difference.
+-- `FRAMES: f of F page calls equal to node over the strip`,
+-- `COUNTED: c of n at or below Roc; x excepted (named); m above (named); ...`
+-- and `COUNTED HAND: ...`, and fails on any difference.
 
 const WHO = "scripts/wasm_programs_compare.shale"
 const NODE_WANT = "wasm-programs: node runs the compiled kava modules"
@@ -30,7 +35,10 @@ function main()
   print(trim(r.out))
   local pages = run({"node", "checks/wasm_pages.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
   print(trim(pages.out))
+  local counts = run({"node", "checks/wasm_counted.mjs", real(folder)}, {timeout_ms = 300000, tail = 120, want = NODE_WANT})
+  print(trim(counts.out))
   if r.code ~= 0 then fail(WHO .. ": a module's run differs from its oracle (above)") end
+  if counts.code ~= 0 then fail(WHO .. ": a counted module differs (above)") end
   if pages.code ~= 0 then fail(WHO .. ": a page's module differs from node over its strip (above)") end
   return nil
 end

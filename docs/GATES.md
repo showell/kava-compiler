@@ -605,6 +605,25 @@ keep state across frames, is also swept through its stinger window (31 to
 34 s, every 0.25) and resized and back. A plant's call may expect a trap,
 which must be exactly its text. Its line:
 `FRAMES: f of F page calls equal to node over the strip`.
+Then `checks/wasm_counted.mjs` holds the counts (W7). Each program with the
+Roc's count (a `.wasm-counted` under `oracles/wasm/programs/`) is also
+compiled counted by `wasm/counter.ml`, which ports Counter.roc's rule
+exactly: at each block's start, an exported i64 global `counted` gains the
+block's static instruction count. Counter.roc's expects are its unit tests
+(`test/test_wasm_counter.ml`). The counted module must print its
+`.wasm-run` byte for byte, and its count must be at or below the Roc
+module's, unless `oracles/wasm/count_exceptions.txt` names the program, an
+optimization and its measured time gain (the wasm design's Q6). A stale
+exception is a difference. A program above is named and counted in the
+line rather than failing it, so the held line falls as W8 on land. The
+races' counts are reported, not held, since their sizes are small. The
+hand count is wasm/counted.shale's, ported: a loop of n trips counts
+exactly the constants worked out by hand in `compare_wasm_programs.ml`, plus
+the printing's cost, measured, the same on a second run, with the
+uncounted module printing the same. Every count, ours against the Roc's,
+goes to the folder's `counted-table.txt`. Its lines: `COUNTED: c of n at or
+below Roc; x excepted (named); m above (named); k of K Roc-counted programs
+compiled, r races reported` and `COUNTED HAND: ...`.
 
 Then **the programs compare** (`scripts/programs_compare.shale`, which
 runs `checks/compare_programs.exe` and then node): the old repository's

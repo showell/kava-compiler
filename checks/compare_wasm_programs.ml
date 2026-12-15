@@ -27,7 +27,14 @@
    line, is held to its `.wasm-exports` byte for byte (the EXPORTS line);
    each module with exports is written with its strip (kava's strip mode,
    node's side) and named in pages.txt, for checks/wasm_pages.mjs to drive
-   both as the page does and hold each call's answer equal. Usage:
+   both as the page does and hold each call's answer equal.
+
+   Counts (W7): every program with a Roc count (`.wasm-counted`, under
+   programs/) is also written counted (wasm/counter.ml, Counter.roc's rule)
+   and named in counted.txt, for checks/wasm_counted.mjs to run and hold
+   at or below the Roc's count, but for oracles/wasm/count_exceptions.txt's
+   rows; the races' counts are reported apart, not held. counted.txt also
+   carries the hand count (below), wasm/counted.shale's ported. Usage:
    compare_wasm_programs <oracles/wasm> <out folder>. *)
 
 open Wasm_backend
@@ -167,6 +174,60 @@ let program_exports canvases source =
       | Some names -> List.filter (( <> ) "") (Long_lists.map String.trim (String.split_on_char ',' names))
       | None -> [])
 
+(* The hand count, roc-js-interpreter wasm/counted.shale's ported: LOOP at
+   each of [hand_trips] counted, held to [hand_once] + [hand_per_trip] n
+   plus what printing n costs, measured as `console.log(n);`'s count less
+   its `_start`'s own [hand_print_main] (f64.const n, local.set, local.get,
+   call). LOOP's `i` is a top-level binding, so a global (global 2), and
+   its `i++` traps past 2^31 - 1; the lowering makes its `_start`
+
+     i64.const 0, global.set 2, block, loop                         entry, 4
+     global.get 2, i64.const n, i64.lt_s, i32.eqz, br_if 1           test, 5
+     block, global.get 2, i64.const 1, i64.add, local.tee 0,
+       i64.const -2^31, i64.lt_s, local.get 0, i64.const 2^31 - 1,
+       i64.gt_s, i32.or, if                                          step, 12
+     (the trap's arguments and call, unreachable; end), which a loop in
+       range never runs
+     local.get 0, global.set 2, end                         the if's end, 3
+     br 0                                                 the block's end, 1
+     end, end                    the loop's and the block's, each one, never run
+     global.get 2, f64.convert_i64_s, local.set 1, local.get 1,
+       call print_number                                             exit, 5
+
+   Counter's blocks start after the `loop`, the `br_if`, each `if`, the
+   `unreachable`, each `end` and the `br`. The test runs n + 1 times; the
+   step, the if's end and the `br` n times; the loop is left only by the
+   `br_if`, whose label is the outer block's. So n trips run 4 + 5 (n + 1)
+   + 16 n + 5, that is 14 + 21 n. The Roc's module of the same program runs
+   18 + 21 n (counted.shale), its `i` a local and its main ending in a
+   `return`. These constants are the lowering's code for this loop: a
+   change to wasm/lowering that changes that code changes them, worked out
+   again here by hand. *)
+let hand_loop = "let i: i32 = 0; while (i < TRIPS) { i++; } console.log(i);"
+let hand_once = 14
+let hand_per_trip = 21
+let hand_print_main = 4
+let hand_trips = [ 0; 1; 10; 1000 ]
+
+(* [hand_loop] with [trips] for TRIPS. *)
+let hand_source trips =
+  let marker = "TRIPS" in
+  match substring_at hand_loop marker with
+  | Some at ->
+      String.sub hand_loop 0 at ^ string_of_int trips
+      ^ String.sub hand_loop (at + String.length marker) (String.length hand_loop - at - String.length marker)
+  | None -> failwith "hand_loop has no TRIPS"
+
+(* The module of [text], counted when [counted], written to [output]/[name];
+   or a stop. *)
+let hand_written ~output ~counted name text =
+  match Wasm_lowering.Program_module.compiled ~file:"loop.kava" ~exports:[] text with
+  | Compiled compiled ->
+      let bytes = if counted then Encode.module_bytes (Counter.counted_module compiled.wasm) else compiled.bytes in
+      Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes)
+  | Kava_refused why -> stop ("the hand count's program is refused by kava: " ^ why)
+  | Lowering_refused refusal -> stop ("the hand count's program is not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)
+
 let type_name (t : Value_type.t) = match t with I32 -> "i32" | I64 -> "i64" | F32 -> "f32" | F64 -> "f64"
 
 (* A module's export section in `.wasm-exports`' form: one export a line,
@@ -252,6 +313,7 @@ let () =
       let manifest = Buffer.create 4096 in
       let refused = ref 0 and kava_refused = ref 0 and kava_bugs = ref 0 and census_differ = ref 0 in
       let census_lines = Buffer.create 4096 in
+      let counted_rows = Buffer.create 4096 in
       let lacked_seen = ref [] in
       let total = ref { Wasm_lowering.Lower_traps.traps = 0; checked = 0; kept = 0 } in
       let expected_traps = ref 0 in
@@ -282,6 +344,21 @@ let () =
               let name = Printf.sprintf "m%03d.wasm" i in
               Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes);
               Buffer.add_string manifest (Printf.sprintf "%s\t%s\t%s\n" name run (program_arguments ~races source));
+              (* A program with the Roc's count is written counted too. *)
+              let counted_oracle = source ^ ".wasm-counted" in
+              if Sys.file_exists counted_oracle then begin
+                let counted_name = Printf.sprintf "c%03d.wasm" i in
+                Out_channel.with_open_bin (Filename.concat output counted_name) (fun c ->
+                    output_string c (Encode.module_bytes (Counter.counted_module compiled.wasm)));
+                let kind = if List.exists (fun (path, _) -> Filename.check_suffix source ("/" ^ path)) races then "race" else "program" in
+                let program =
+                  if String.starts_with ~prefix:programs_prefix source then
+                    String.sub source (String.length programs_prefix) (String.length source - String.length programs_prefix)
+                  else source
+                in
+                Buffer.add_string counted_rows
+                  (Printf.sprintf "%s\t%s\t%s\t%s\t%s\t%s\n" kind counted_name program counted_oracle run (program_arguments ~races source))
+              end;
               Buffer.add_string census_lines
                 (Printf.sprintf "%s\t%d traps: %d checked, %d kept\n" source census.traps census.checked census.kept);
               total := { traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept };
@@ -412,6 +489,22 @@ let () =
         canvases;
       Out_channel.with_open_bin (Filename.concat output "pages.txt") (fun c ->
           Printf.fprintf c "exports %d of %d differ %d\n%s" !exports_equal (List.length canvases) !pages_differ (Buffer.contents pages));
+      (* The hand count's modules: LOOP counted (twice run) and plain, and
+         `console.log(n);` counted, at each trip count. *)
+      List.iter
+        (fun trips ->
+          let loop_name = Printf.sprintf "hand-loop-%d.wasm" trips and plain_name = Printf.sprintf "hand-plain-%d.wasm" trips in
+          let print_name = Printf.sprintf "hand-print-%d.wasm" trips in
+          hand_written ~output ~counted:true loop_name (hand_source trips);
+          hand_written ~output ~counted:false plain_name (hand_source trips);
+          hand_written ~output ~counted:true print_name (Printf.sprintf "console.log(%d);" trips);
+          Buffer.add_string counted_rows (Printf.sprintf "hand\t%d\t%s\t%s\t%s\n" trips loop_name plain_name print_name))
+        hand_trips;
+      Out_channel.with_open_bin (Filename.concat output "counted.txt") (fun c ->
+          Printf.fprintf c "rule\t%d\t%d\t%d\t%s\t%d\n%s" hand_once hand_per_trip hand_print_main
+            (Filename.concat oracles "count_exceptions.txt")
+            (List.length (files_under ~suffix:".wasm-counted" (Filename.concat oracles "programs")))
+            (Buffer.contents counted_rows));
       Out_channel.with_open_bin (Filename.concat output "manifest.txt") (fun c ->
           Printf.fprintf c "total %d refused %d kava-refused %d kava-bugs %d census-differ %d\n%s" (List.length runs) !refused
             !kava_refused !kava_bugs !census_differ (Buffer.contents manifest))
