@@ -44,3 +44,14 @@ let ruled ~file text =
   Ok { owned; is_judged = Judged.is_judged reader }
 
 let arity_reported (ruled : ruled) = if ruled.is_judged then Ok () else Rules_on_bindings.arity_held ruled.owned.bindings ruled.owned.kinds
+
+type typed = { ruled : ruled; proved : Typing.proved }
+
+let typed ~file text =
+  let ( let* ) = Result.bind in
+  let* ruled = ruled ~file text in
+  let { reader; tree; bindings; _ } = ruled.owned in
+  let* proved = Typing.proved_program reader tree ~written_methods:bindings.written_methods in
+  (* The contracts (U7) would be here. *)
+  let* () = arity_reported ruled in
+  Ok { ruled; proved }

@@ -239,8 +239,12 @@ let untyped_place_text = function
   | Function_value holder -> "`" ^ holder ^ "` is a function value, which Kava can't type yet"
   | Joined { other; operator; fix = _ } -> "it meets `" ^ Expression_text.spelling other ^ "` at `" ^ join_operator_text operator ^ "` with no type in common"
 
+let reserved_name_refusal name = "type: `" ^ name ^ "` is kava's own conversion: a program may not declare it: rename it"
+
 let power_allowed =
   "`**` takes two i32s or two i64s (an integer literal takes the other side's type); " ^ "any other power needs a function of your own, with no operator"
+
+let unjudged_power_refusal = "type: this `**` isn't an integer power, since a program with no types holds no i32 or i64: " ^ power_allowed
 
 let operator_verb : Ast.binary_operator -> string = function
   | Add -> "adds"

@@ -57,6 +57,14 @@ val fraction_why : string
 (* What a refused `**` says it takes (KavaTypingSyntax.power_allowed). *)
 val power_allowed : string
 
+(* The refusal of a program that declares one of kava's conversions' names
+   (KavaTyping.found_in's first check). *)
+val reserved_name_refusal : string -> string
+
+(* The refusal of a `**` in a program the type rules don't judge, which
+   holds no integer (KavaTyping.found_in's second check). *)
+val unjudged_power_refusal : string
+
 (* A comparator's name in a message (KavaTypingSyntax.comparator_name). *)
 val comparator_name : string
 

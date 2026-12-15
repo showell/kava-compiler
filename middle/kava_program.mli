@@ -38,3 +38,10 @@ val ruled : file:string -> string -> (ruled, Refusal.t) result
    after them. A judged program's calls are typing's, so this passes it;
    any other is held to Rules_on_bindings.arity_held. *)
 val arity_reported : ruled -> (unit, Refusal.t) result
+
+(* A program read through the type rules: what they proved. *)
+type typed = { ruled : ruled; proved : Typing.proved }
+
+(* [ruled]'s steps, then the type rules (Typing.proved_program), then the arity
+   step; the contracts (U7) will come between the last two. *)
+val typed : file:string -> string -> (typed, Refusal.t) result
