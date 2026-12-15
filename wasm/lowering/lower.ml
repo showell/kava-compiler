@@ -1291,24 +1291,23 @@ and inlined_call ctx (plan : Inlining.plan) arguments =
   let result = match f.signature with Some { result = Some shape; _ } -> Value_kind.of_shape shape | _ -> None in
   let parameter_kind i = if i < Array.length kinds then kinds.(i) else None in
   let bound =
-    List.concat
-      (List.mapi
-         (fun i ((argument : element), (planned : Inlining.argument)) ->
-           let parameter = Binding.nth d.base i in
-           match parameter_kind i, argument with
-           | Some kind, Single a -> (
-               let alias =
-                 match planned with
-                 | Aliased b when scalar_site ctx b = None && not (B.mem ctx.constants b) -> (
-                     match B.find_opt ctx.locals b with Some (index, k) when Value_kind.equal k kind -> Some index | _ -> None)
-                 | _ -> None
-               in
-               match planned, alias with
-               | Constant literal, _ -> [ (parameter, kind, `Constant literal) ]
-               | _, Some index -> [ (parameter, kind, `Local index) ]
-               | _, None -> known ctx ~kind a; [ (parameter, kind, `Fresh) ])
-           | _ -> invalid_arg "Lower: an argument with no parameter kind")
-         (List.combine arguments plan.arguments))
+    Long_lists.mapi
+      (fun i ((argument : element), (planned : Inlining.argument)) ->
+        let parameter = Binding.nth d.base i in
+        match parameter_kind i, argument with
+        | Some kind, Single a -> (
+            let alias =
+              match planned with
+              | Aliased b when scalar_site ctx b = None && not (B.mem ctx.constants b) -> (
+                  match B.find_opt ctx.locals b with Some (index, k) when Value_kind.equal k kind -> Some index | _ -> None)
+              | _ -> None
+            in
+            match planned, alias with
+            | Constant literal, _ -> (parameter, kind, `Constant literal)
+            | _, Some index -> (parameter, kind, `Local index)
+            | _, None -> known ctx ~kind a; (parameter, kind, `Fresh))
+        | _ -> invalid_arg "Lower: an argument with no parameter kind")
+      (Long_lists.combine arguments plan.arguments)
   in
   (* Bound only now, every argument evaluated: an argument's own copy of
      this function (`g(a, g(a, b))`) binds the same parameters again. *)
