@@ -1,9 +1,10 @@
 // exports: echo,negated,narrow,counted
-// export-calls-json: [{"calls": [["echo", [0]], ["echo", [9007199254740991]], ["echo", [-9007199254740991]], ["negated", [-1]], ["negated", [0]], ["narrow", [2147483647, -2147483648]], ["counted", [9007199254740990]]]}]
+// export-calls-json: [{"calls": [["echo", [0]], ["echo", [9007199254740991]], ["echo", [-9007199254740991]], ["negated", [-1]], ["negated", [0]], ["narrow", [2147483647, -2147483648]], ["counted", [9007199254740990]], ["narrow", [2147483648, 0], null, "kava: i32 overflow: `a` (exports-integers.kava, line 10, column 17)"], ["narrow", [0, -2147483649], null, "kava: i32 overflow: `b` (exports-integers.kava, line 10, column 25)"]]}]
 // The export boundary's integers: an i64 or i32 parameter crosses as an
 // i64 (a BigInt from the page), and an integer result as an f64, converted
 // at the export, exactly at kava's edges, +-(2^53 - 1). `_start` prints and
-// returns, as a page's must.
+// returns, as a page's must. An i32 parameter is checked on entry: 2^31
+// and -2^31 - 1 trap with kava's i32 overflow text at the parameter.
 function echo(a: i64): i64 { return a; }
 function negated(a: i64): i64 { return -a; }
 function narrow(a: i32, b: i32): i64 { return toI64(a) + toI64(b); }

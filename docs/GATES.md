@@ -600,7 +600,10 @@ no catch, and sets `heap` back before each frame. The call sequence is
 ported from the Roc's canvas/campfire/wasm_convention.js and
 canvas/queens/queens_wasm.js. The same calls go to the module's strip under
 node. Each answer, and each array passed, must be equal item for item, and
-`_start` must print what the strip's top level printed. Its line:
+`_start` must print what the strip's top level printed. A scene, which may
+keep state across frames, is also swept through its stinger window (31 to
+34 s, every 0.25) and resized and back. A plant's call may expect a trap,
+which must be exactly its text. Its line:
 `FRAMES: f of F page calls equal to node over the strip`.
 
 Then **the programs compare** (`scripts/programs_compare.shale`, which

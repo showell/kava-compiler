@@ -31,15 +31,30 @@ import { join } from "node:path";
 import { format } from "node:util";
 
 // The canvas pages' calls, by the MANIFEST's canvas-module name: frames of
-// [export, arguments, fill?], an argument {ref: [frame, call]} an earlier
+// [export, arguments, fill?, trap?], an argument {ref: [frame, call]} an earlier
 // call's answer. A frame with `keep` starts the heap from `_start`'s mark,
 // and its answers stay for every later frame.
 const at = (frame, call) => ({ ref: [frame, call] });
+// A scene's page: kava_page_check.mjs's times at 320 by 180; then, since a
+// scene may keep state across frames (corner's HELD and NEXT, the picture a
+// stinger holds and the next one filled a slice a frame), a dense sweep
+// through the stinger window (31 to 34 s, every 0.25) at 160 by 90, and a
+// resize to 96 by 54 and back inside it, a new buffer each time; last the
+// program's own 1 by 1.
 function scene() {
-  const frames = [{ keep: true, calls: [["buffer", [320, 180]]] }];
-  for (const t of [0, 12, 33.3]) frames.push({ calls: [["draw", [t, at(0, 0), 320, 180]]] });
-  frames.push({ keep: true, calls: [["buffer", [1, 1]]] });
-  frames.push({ calls: [["draw", [0, at(4, 0), 1, 1]]] });
+  const frames = [];
+  const sized = (w, h, times) => {
+    const made = frames.length;
+    frames.push({ keep: true, calls: [["buffer", [w, h]]] });
+    for (const t of times) frames.push({ calls: [["draw", [t, at(made, 0), w, h]]] });
+  };
+  const sweep = [];
+  for (let t = 31; t <= 34; t += 0.25) sweep.push(t);
+  sized(320, 180, [0, 12, 33.3]);
+  sized(160, 90, sweep);
+  sized(96, 54, [32, 32.5, 33]);
+  sized(160, 90, [33.25, 33.5, 33.75]);
+  sized(1, 1, [0]);
   return frames;
 }
 // The raster's stream: each polygon as k, r, g, b, a, add, then its k
@@ -156,7 +171,7 @@ for (const row of rows) {
   frames.forEach((frame, f) => {
     wasmAnswers.push([]); stripAnswers.push([]);
     e.heap.value = frame.keep ? start : base;
-    frame.calls.forEach(([fn, args, fill], c) => {
+    frame.calls.forEach(([fn, args, fill, trap], c) => {
       calls++;
       const where = `${name} frame ${f} ${fn}(${args.map((a) => a.ref ? `<frame ${a.ref[0]} call ${a.ref[1]}>` : shown(a)).join(", ")})`;
       const type = types[fn];
@@ -167,6 +182,16 @@ for (const row of rows) {
       const stripArgs = args.map((a) => a.ref ? stripAnswers[a.ref[0]][a.ref[1]] : value(a));
       let got;
       said = "";
+      // A call a plant expects to trap (its fourth item, the trap's text):
+      // the module exits 1 having printed it, and the strip isn't called
+      // (node doesn't check kava's ranges).
+      if (trap) {
+        try { e[fn](...wasmArgs); } catch (error) {
+          if (error instanceof Exit && error.code === 1 && said === trap + "\n") { matched++; return; }
+          differ++; console.log(`DIFFER ${where}: ${error instanceof Exit ? `exited ${error.code} printing ${JSON.stringify(said)}` : error}, not the trap ${JSON.stringify(trap)}`); return;
+        }
+        differ++; console.log(`DIFFER ${where}: returned, not the trap ${JSON.stringify(trap)}`); return;
+      }
       try { got = e[fn](...wasmArgs); } catch (error) {
         differ++; console.log(`DIFFER ${where}: ${error instanceof Exit ? `exited ${error.code}: ${said}` : error}`); return;
       }

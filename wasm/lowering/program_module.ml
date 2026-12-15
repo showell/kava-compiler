@@ -45,8 +45,16 @@ let module_of_read ~file ~exports (read : Kava_program.read) : (Wasm_module.t * 
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.map (Lower.top_function shared) facts.function_order in
       let names =
-        "_start" :: Long_lists.map (fun (f : Program_facts.top_function) -> f.definition.name) facts.function_order
+        Lower_exports.start_name :: Long_lists.map (fun (f : Program_facts.top_function) -> f.definition.name) facts.function_order
       in
+      (* The boundary's wrappers, after every other code: lowered here,
+         before the constants and the runtime's calls are read, since an i32
+         parameter's check adds its text and calls the trap routine. *)
+      let first_wrapper =
+        shared.runtime_first + Runtime.count + Lower.arguments_count
+        + (if shared.reads_called then Array.length String_reads.names else 0)
+      in
+      let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
       let counts = Lower_traps.counted census in
       let first = shared.runtime_first in
       let area = aligned_8 (Memory_layout.data_start + Buffer.length shared.constants) in
@@ -122,11 +130,8 @@ let module_of_read ~file ~exports (read : Kava_program.read) : (Wasm_module.t * 
                    body = Array.of_list routine.body; code_name = Some String_reads.names.(index) })
                (Runtime.reads ~first))
       in
-      let first_wrapper =
-        shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes
-        + List.length read_codes
-      in
-      let boundary = Lower_exports.boundary facts ~start_index:shared.start_index ~functions ~first_wrapper in
+      if first_wrapper <> shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes + List.length read_codes
+      then failwith "lowering bug: the export wrappers' first index is not past every other code";
       let wrapper_codes =
         Long_lists.map
           (fun (name, (lowered : Lower.lowered)) ->
@@ -151,25 +156,14 @@ let module_of_read ~file ~exports (read : Kava_program.read) : (Wasm_module.t * 
             { mutability = Mutable; initial_value = heap_start }
             :: { mutability = Mutable; initial_value = Initial_i64 0L }
             :: program_globals;
-          exports =
-            Long_lists.append
-              [ { export_name = "main"; target = Function (Func_index.of_int shared.start_index) };
-                { export_name = "_start"; target = Function (Func_index.of_int shared.start_index) };
-                { export_name = "memory"; target = Memory (Memory_index.of_int 0) } ]
-              (if not exported then []
-               else
-                 Long_lists.append
-                   (Long_lists.map
-                      (fun (name, index) -> { export_name = name; target = Function (Func_index.of_int index) })
-                      boundary.named)
-                   [ { export_name = "heap"; target = Global (Global_index.of_int 0) } ]);
+          exports = Lower_exports.section ~start_index:shared.start_index boundary;
           data_segments =
             Long_lists.append
               (if constants = "" then []
                else [ { data_offset = Wasm_i32.of_int32 (Int32.of_int Memory_layout.data_start); bytes = constants } ])
               [ { data_offset = Wasm_i32.of_int32 (Int32.of_int area);
                   bytes = Runtime.area_bytes ~heap ~table_kept:block.flags.number_text_kept } ];
-        }, counts, Long_lists.map fst boundary.wrappers)
+        }, counts, boundary.integer_answers)
 
 (* What compiling a program's text gives: the module's bytes with its
    census and the count of the traps inside its expects (which the census

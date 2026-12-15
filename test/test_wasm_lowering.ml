@@ -140,10 +140,19 @@ let () =
   exporting [ "f"; "f" ] f "the export `f`, named twice";
   exporting [ "main" ] f "the export `main`, a name the module's own exports take";
   exporting [ "heap" ] f "the export `heap`, a name the module's own exports take";
-  exporting [ "s" ] "function s(): string { return \"a\"; }\nconsole.log(1);"
-    "a string or a boolean crossing the export `s` (a page passes and reads numbers, integers and arrays)";
-  exporting [ "b" ] "function b(x: boolean): number { return 1; }\nconsole.log(1);"
-    "a string or a boolean crossing the export `b` (a page passes and reads numbers, integers and arrays)";
+  let crossing what name = Printf.sprintf "%s crossing the export `%s` (a page passes and reads numbers, integers and arrays of number or i32)" what name in
+  exporting [ "s" ] "function s(): string { return \"a\"; }\nconsole.log(1);" (crossing "a string" "s");
+  exporting [ "b" ] "function b(x: boolean): number { return 1; }\nconsole.log(1);" (crossing "a boolean" "b");
+  (* An array crosses only with its items doubles, read in place as a
+     Float64Array: a boolean[]'s bytes, an i64[]'s words and an array of
+     values are refused, and an object; number[] and i32[] are the near
+     misses. *)
+  exporting [ "v" ] "function v(x: number): boolean[] { return [true]; }\nconsole.log(1);" (crossing "an array of boolean" "v");
+  exporting [ "v" ] "function v(xs: i64[]): number { return 1; }\nconsole.log(1);" (crossing "an array of i64" "v");
+  exporting [ "v" ] "function v(xs: string[]): number { return 1; }\nconsole.log(1);" (crossing "an array of string" "v");
+  exporting [ "v" ] "type P = { a: number };\nfunction v(p: P): number { return p.a; }\nconsole.log(1);" (crossing "an object" "v");
+  exporting [ "v" ] "type P = { a: number };\nfunction v(x: number): P { return { a: x }; }\nconsole.log(1);" (crossing "an object" "v");
+  exporting [ "v" ] "function v(xs: i32[]): number[] { return [1]; }\nconsole.log(1);" "compiled";
   exporting [ "v" ] "function v(x: number): void { }\nconsole.log(1);" "compiled";
   let argv = "function v(x: number): void { }\nconst args: string[] = process.argv;\nconsole.log(args.length);" in
   exporting [ "v" ] argv "process.argv in a module with exports (a page passes no arguments)";

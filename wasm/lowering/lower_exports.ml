@@ -1,34 +1,70 @@
 (* The export boundary (the wasm design's 2.2, F2 and D15): the top-level
    functions a page calls, each exported under its own name, as the Roc's
    js-to-wasm `exports=` does (wasm/README.md there, "The browser's calling
-   convention"). The one home of what crosses it:
+   convention"). The one home of the module's export section and of what
+   crosses it:
 
    - a parameter: an integer (i32 or i64) as an i64, a number as an f64,
-     an array or an object as its NaN-boxed i64, whose low 32 bits are its
-     record's address (the page reads an array's items in place);
-   - a result: a number as an f64, an array or an object boxed, and an
-     integer converted to an f64 at the export (D15; exact, since kava's
-     integers are within +-(2^53 - 1)), so an integer answer crosses as the
-     Roc's did: its function stays as Lower made it, and the export names
-     a wrapper, appended after every other code so no index moves, that
-     calls it and converts;
-   - a string or a boolean is refused by name: no page passes or reads one
-     (no export answers a string, the Roc's README holds).
+     an array as its NaN-boxed i64, whose low 32 bits are its record's
+     address. An i32 parameter is range-checked on entry: the page's BigInt
+     can be any i64, and past i32's range the call traps with kava's i32
+     overflow text, at the parameter's place;
+   - a result: a number as an f64, an array boxed, and an integer converted
+     to an f64 at the export (D15; exact, since kava's integers are within
+     +-(2^53 - 1)), as the Roc's did;
+   - an array only of number or i32 items, whose items are doubles (Item_layout's
+     Doubles and Integer_doubles), since the page reads them in place as a
+     Float64Array. Every other array (a boolean[]'s bytes, an i64[]'s words,
+     an array of values), an object, a string and a boolean are refused by
+     name: no page passes or reads one.
 
-   With any export, global 0, the heap's next address, is exported too, as
-   `heap`, which the page sets back before each call. *)
+   Where a function's own signature isn't its boundary (an i32 parameter, an
+   integer result), its function stays as Lower made it, and the export
+   names a wrapper, appended after every other code so no index moves, that
+   checks, calls it and converts.
+
+   The module's own exports come first: `main` and `_start` (one
+   function), `memory`; then each name the caller gave and, with any,
+   `heap` (global 0, the heap's next address).
+
+   The page's contract, which the lowering doesn't yet check. The page
+   calls `_start` once, reads `heap`, makes its buffer once a size, and
+   before each frame sets `heap` back to just past the buffer (to `_start`'s
+   mark for a new size). So:
+   - anything a page keeps across frames must be allocated by `_start`
+     (the program's top level, as corner's HELD and its fonts are, warmed
+     by the program's own calls) or by the call that makes the page's
+     buffer;
+   - a value an export allocates during a frame and stores in a global (a
+     top-level binding, or an array or object `_start` made) is lost at the
+     page's next heap reset: its bytes are handed out again;
+   - W8's escape facts are where this becomes a compile-time refusal (an
+     export's allocation that escapes into a global). Until then the page
+     convention is the programmer's to keep. *)
 
 type refusal = Lower_refusals.refusal
 
 let refuse what position = raise (Lower_refusals.Refused { what; position })
 
-(* The names the module's own exports take (Program_module). *)
-let reserved = [ "main"; "_start"; "memory"; "heap" ]
+(* The module's own exports' names, the one home of them: Program_module's
+   export section reads these, and no caller's export may take one. *)
+let main_name = "main"
+let start_name = "_start"
+let memory_name = "memory"
+let heap_name = "heap"
+let reserved = [ main_name; start_name; memory_name; heap_name ]
 
-let crosses (kind : Value_kind.t) =
+(* Whether [kind] crosses the boundary; or the refusal's words for it. *)
+let crossing (kind : Value_kind.t) =
   match kind with
-  | I64 | F64 | Array_boxed _ | Object_boxed _ -> true
-  | Boolean_i32 | Text_boxed -> false
+  | I64 | F64 -> Ok ()
+  | Array_boxed item -> (
+      match Item_layout.of_item item with
+      | Some (Doubles | Integer_doubles) -> Ok ()
+      | _ -> Error (Printf.sprintf "an array of %s" (Kava_types.spelling item)))
+  | Object_boxed _ -> Error "an object"
+  | Boolean_i32 -> Error "a boolean"
+  | Text_boxed -> Error "a string"
 
 (* The export [name]'s function: its order among the top-level functions
    and itself. *)
@@ -39,8 +75,12 @@ let function_named (facts : Program_facts.t) name =
   in
   find 0 facts.function_order
 
-let boundary_refused name position =
-  refuse (Printf.sprintf "a string or a boolean crossing the export `%s` (a page passes and reads numbers, integers and arrays)" name) position
+let boundary_refused name what position =
+  refuse
+    (Printf.sprintf "%s crossing the export `%s` (a page passes and reads numbers, integers and arrays of number or i32)" what name)
+    position
+
+let result_shape (f : Program_facts.top_function) = match f.signature with Some { result; _ } -> result | None -> None
 
 (* Each export names a top-level function, once, whose parameters and
    result cross the boundary; or the first refusal. *)
@@ -54,26 +94,52 @@ let check (facts : Program_facts.t) : (unit, refusal) result =
         | None -> refuse (Printf.sprintf "the export `%s`, which names no top-level function" name) None
         | Some (_, f) ->
             let position = Some f.definition.position in
+            let crosses kind = match kind with Some kind -> crossing kind | None -> Error "a value of no kind" in
             List.iter
-              (function Some kind when crosses kind -> () | _ -> boundary_refused name position)
+              (fun kind -> match crosses kind with Ok () -> () | Error what -> boundary_refused name what position)
               (Program_facts.parameter_kinds f);
-            (match f.signature with
-             | Some { result = None; _ } -> ()
-             | Some { result = Some shape; _ } -> (
-                 match Value_kind.of_shape shape with Some kind when crosses kind -> () | _ -> boundary_refused name position)
-             | None -> boundary_refused name position))
+            if f.signature = None then boundary_refused name "a function of no signature" position;
+            match result_shape f with
+            | None -> ()
+            | Some shape -> (match crosses (Value_kind.of_shape shape) with Ok () -> () | Error what -> boundary_refused name what position))
       facts.exports
   with
   | () -> Ok ()
   | exception Lower_refusals.Refused r -> Error r
 
-(* What the module exports past `main`, `_start` and `memory`: each name
-   with the function index it names, and the wrappers that convert an
-   integer result, numbered from [first_wrapper] in order. [functions] is
-   Lower's top-level functions, in written order. *)
-type boundary = { named : (string * int) list; wrappers : (string * Lower.lowered) list }
+(* What the module exports past its own: each name with the function index
+   it names, and the wrappers, numbered from [first_wrapper] in order.
+   [functions] is Lower's top-level functions, in written order. *)
+type boundary = {
+  named : (string * int) list;
+  wrappers : (string * Lower.lowered) list;
+  integer_answers : string list;  (* the exports whose integer answer crosses as an f64 *)
+}
 
-let boundary (facts : Program_facts.t) ~start_index ~(functions : Lower.lowered list) ~first_wrapper =
+let i32_message ~file (p : Typing_facts.parameter) =
+  Printf.sprintf "kava: i32 overflow: `%s` (%s)" p.name (Trap_texts.place_text ~file p.position)
+
+(* The wrapper of the function at [index]: each i32 parameter range-checked
+   in order, then the call, then an integer answer converted. *)
+let wrapper shared ~file ~index ~(lowered : Lower.lowered) ~(f : Program_facts.top_function) ~integer_result =
+  let ctx = Lower.context shared ~result:None ~next_local:(List.length lowered.parameters) in
+  let e = Lower.emitter ctx in
+  let parameters = match f.signature with Some s -> s.parameters | None -> [] in
+  List.iteri
+    (fun i (p : Typing_facts.parameter) ->
+      if p.shape = Some (Kava_types.Whole Kava_integers.I32) then begin
+        Lower_traps.local_get e i;
+        Lower_traps.range_checked_with e (i32_message ~file p) Kava_integers.I32;
+        Lower_traps.add e Wasm_instr.Drop
+      end)
+    parameters;
+  List.iteri (fun i _ -> Lower_traps.local_get e i) lowered.parameters;
+  Lower_traps.add e (Wasm_instr.Call (Func_index.of_int index));
+  if integer_result then Lower_traps.numeric e Numeric_op.F64_convert_i64_s;
+  let made = Lower.finished ctx ~parameters:lowered.parameters in
+  { made with results = (if integer_result then [ Value_type.F64 ] else lowered.results) }
+
+let boundary shared ~file (facts : Program_facts.t) ~start_index ~(functions : Lower.lowered list) ~first_wrapper =
   let functions = Array.of_list functions in
   let named, wrappers, _ =
     List.fold_left
@@ -84,20 +150,37 @@ let boundary (facts : Program_facts.t) ~start_index ~(functions : Lower.lowered 
             let index = start_index + 1 + order in
             let lowered = functions.(order) in
             let integer_result =
-              match f.signature with
-              | Some { result = Some shape; _ } -> Value_kind.of_shape shape = Some Value_kind.I64
-              | _ -> false
+              match result_shape f with Some shape -> Value_kind.of_shape shape = Some Value_kind.I64 | None -> false
             in
-            if integer_result then
-              let body =
-                Array.of_list
-                  (Long_lists.append
-                     (Long_lists.mapi (fun i _ -> Wasm_instr.Local_get (Local_index.of_int i)) lowered.parameters)
-                     [ Wasm_instr.Call (Func_index.of_int index); Wasm_instr.Numeric Numeric_op.F64_convert_i64_s ])
-              in
-              let wrapper : Lower.lowered = { parameters = lowered.parameters; results = [ Value_type.F64 ]; locals = []; body } in
-              ((name, next) :: named, (name, wrapper) :: wrappers, next + 1)
+            let i32_parameter =
+              match f.signature with
+              | Some s -> List.exists (fun (p : Typing_facts.parameter) -> p.shape = Some (Kava_types.Whole Kava_integers.I32)) s.parameters
+              | None -> false
+            in
+            if integer_result || i32_parameter then
+              ((name, next) :: named, (name, wrapper shared ~file ~index ~lowered ~f ~integer_result) :: wrappers, next + 1)
             else ((name, index) :: named, wrappers, next))
       ([], [], first_wrapper) facts.exports
   in
-  { named = List.rev named; wrappers = List.rev wrappers }
+  let integer_answers =
+    List.filter
+      (fun name ->
+        match function_named facts name with
+        | Some (_, f) -> (match result_shape f with Some shape -> Value_kind.of_shape shape = Some Value_kind.I64 | None -> false)
+        | None -> false)
+      facts.exports
+  in
+  { named = List.rev named; wrappers = List.rev wrappers; integer_answers }
+
+(* The module's export section, as the Roc's js-to-wasm ordered it. *)
+let section ~start_index (boundary : boundary) : Wasm_module.export list =
+  let start = Wasm_module.Function (Func_index.of_int start_index) in
+  Long_lists.append
+    [ { Wasm_module.export_name = main_name; target = start };
+      { export_name = start_name; target = start };
+      { export_name = memory_name; target = Memory (Memory_index.of_int 0) } ]
+    (if boundary.named = [] then []
+     else
+       Long_lists.append
+         (Long_lists.map (fun (name, index) -> { Wasm_module.export_name = name; target = Function (Func_index.of_int index) }) boundary.named)
+         [ { export_name = heap_name; target = Global (Global_index.of_int 0) } ])

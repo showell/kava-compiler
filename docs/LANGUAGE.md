@@ -570,6 +570,16 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 **[Status: Decided]** The compiled targets, x86 and wasm, compile only typed Kava: a program that leaves out a type either of them would need is refused, and the refusal can name the target and the type to write. The VM runs every Kava program, typed or not; strip and checked modes run it under node. The wasm oracles (`oracles/wasm/`) compile each program from its typed port. **[Status: Decided]** wasm's memory will come from ownership, with frees the compiler places, and it will have no tracing collector.
 
+### Pages: a wasm module's exports
+
+**[Status: Built]** A browser page can call a wasm module's exported top-level functions each frame (`kava_to_wasm <file> <out> exports=a,b`). wasm/lowering/lower_exports.ml is the one home of the boundary. A number crosses as a double. An integer crosses as an i64 going in and as a double coming out. An i32 parameter is range-checked on entry, and one outside i32's range traps with kava's i32 overflow text at the parameter. An array crosses only when its items are `number` or `i32`, which are doubles a page reads in place. A string, a boolean, an object, or any other array is refused by name. A module with exports imports only fd_write and proc_exit, refuses process.argv, and frees nothing.
+
+**[Status: Built, not enforced]** The page calls `_start` once, makes its buffer once a size, and sets the heap back to just past that buffer before each frame. So:
+
+- Anything a page keeps across frames must be allocated by `_start` (the program's top level, warmed by the program's own calls of its exports) or by the call that makes the page's buffer.
+- A value an export allocates during a frame and then stores in a global (a top-level binding, or an array or object `_start` made) is lost at the page's next heap reset, because its bytes are handed out again.
+- **[Status: Planned]** W8's escape facts are where this becomes a compile-time refusal: an export's allocation that escapes into a global. Until then the page convention is the programmer's to keep.
+
 ### Claims pull in their callees
 
 **[Status: Decided]** A function with a cost claim needs a cost claim on every function it calls, or the call is to a builtin the cost table prices; the refusal names the callee to claim. A claim is optional where a porter writes it, and once written it pulls in the functions beneath it, as a type pulls in every path its value takes (section 1, rule 2). The oracles hold the older rule instead, which reads an unclaimed helper's walks and holds them to the caller's claim (section 2.11), and which this replaces. **[Status: Planned]** Ownership holds and contracts are to follow it in the same spirit; their rules aren't designed yet.
