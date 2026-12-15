@@ -515,7 +515,7 @@ let () =
   write_file (Filename.concat folder arguments_file)
     (Encode.module_bytes
        (variant_module ~first ~area ~block:arguments_block ~signatures
-          ~after:(List.mapi (fun index routine -> (Arguments_runtime.names.(index), routine)) arguments)
+          ~after:(Long_lists.mapi (fun index routine -> (Arguments_runtime.names.(index), routine)) arguments)
           ~constants:[ (number_text_at, constant) ] ()));
   Buffer.add_string manifest (Printf.sprintf "module\t%s\narguments\t%s\n" arguments_file arguments_file);
   List.iter (fun l -> Buffer.add_string manifest (l ^ "\n"))
