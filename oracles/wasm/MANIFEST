@@ -1,8 +1,8 @@
 kava-wasm-oracles 1
-commit	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
+commit	13fc2eb6e5129bdf383930293d0ee8503452a124
 branch	master
-js-to-wasm	3926fce8cf605e74
-kava	0a68d8e64cb962cb
+js-to-wasm	e18562312f1e1cdc
+kava	d1180a42998739e8
 files	509
 digest	db33b9b1d74796179cde65cba945ac73
 ports	82
@@ -46,4 +46,4 @@ source	canvas
 source	kava/lib
 wasmtime-version	wasmtime 51.0.0 (32656dc48 2026-11-20)
 node-version	v22.23.2
-manifest-digest	b7be1b438e46a36f0cefbc9d6a372d137abf982e
+manifest-digest	60b19fa12f387960df2525313eb92bfc3b52f815

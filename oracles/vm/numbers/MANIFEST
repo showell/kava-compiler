@@ -1,5 +1,5 @@
 kava-vm-numbers 1
-commit	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
+commit	13fc2eb6e5129bdf383930293d0ee8503452a124
 number-dump	e4c8d5de741000dd
 printer	oracles/roc/NumberDump.roc	1df8365954b5e4330ccace7fc0189569b8b007bf
 lines	arithmetic	11520
