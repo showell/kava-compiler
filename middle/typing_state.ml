@@ -47,7 +47,6 @@ type t = {
   mutable in_class : string option;
   mutable declared : (position * Binding.t) list;  (* newest first *)
   mutable facts : Typing_facts.t;
-  mutable signature_order : (int * position) list;  (* each function's number and position, newest first *)
   mutable pending : position Bindings.t;
   mutable deferred : deferred list;  (* newest first *)
   mutable bodies_met : int;
@@ -61,7 +60,7 @@ let start ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~wri
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
     literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
-    signature_order = []; pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
+    pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
     free_ends = Hashtbl.create 16; test_ends = [] }
 
 let variable_binding state variable = match Hashtbl.find_opt state.bindings variable with Some binding -> binding | None -> Local Unassigned

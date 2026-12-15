@@ -4,10 +4,6 @@
 open Known
 module State = Typing_state
 
-let part_named (state : State.t) ~variable ~at ~(known : known) =
-  State.with_declared state at variable;
-  State.bound state variable (Local known)
-
 (* An item read `xs[i]`: a typed array of scalars read at an integer gives
    its item, with a bounds trap. *)
 let item_read (state : State.t) ~code ~(object_known : known) ~key ~(key_known : known) ~at ~span =

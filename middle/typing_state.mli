@@ -1,0 +1,109 @@
+(* The typing walk's state and its operations (Roc oracle:
+   KavaTypingSweep): one mutable record, never forked. Its output tables
+   are insert-only (Typing_facts' adders refuse a key twice); its working
+   tables (the bindings, the literal locals) may be replaced. Each body's
+   findings are one stream, newest first, a deferred body a slot. *)
+
+type position = Lexer.source_position
+exception Walk_awaited of string
+type binding =
+    Typed of Kava_types.shape
+  | Local of Known.known
+  | Parameter
+  | Callable of Typing_shapes.function_types
+type role = Comparator_role | Written_role
+type frame = {
+  function_name : Known.function_name;
+  role : role;
+  result : Typing_shapes.result_type;
+}
+type finding =
+    Fault of Refusal.t
+  | Coercion_fault of Refusal.t
+  | Trap_met of Trap.t
+  | Body of int
+  | Given of Binding.t
+type literal_widest =
+    Meets of Kava_types.shape
+  | Apart of Kava_types.shape * Kava_types.shape
+type literal_given = {
+  local_name : string;
+  text : string;
+  at : position;
+  first : Kava_types.shape;
+  widest : literal_widest;
+}
+type deferred = {
+  number : int;
+  definition : Ast.function_definition;
+  frames : frame list;
+  here : position;
+  in_class : string option;
+}
+module Bindings : Map.S with type key = Binding.t
+type t = {
+  classes : Class_table.t;
+  typed_names : (int, Kava_types.shape) Hashtbl.t;
+  signatures : (int, Typing_shapes.function_types) Hashtbl.t;
+  expect_spans : Edits.span list;
+  is_typed_program : bool;
+  written_methods : Bindings_facts.Names.t;
+  power_literals : (int, string * string) Hashtbl.t;
+  bindings : (Binding.t, binding) Hashtbl.t;
+  placed : (int, Typing_shapes.function_types) Hashtbl.t;
+  declared_places : (Binding.t, position) Hashtbl.t;
+  bodies : (int, finding list) Hashtbl.t;
+  literal_given : (Binding.t, literal_given) Hashtbl.t;
+  closure_makers : (Binding.t, unit) Hashtbl.t;
+  expects_met : (int, unit) Hashtbl.t;
+  mutable frames : frame list;
+  mutable findings : finding list;
+  mutable here : position;
+  mutable here_moves : int;
+  mutable in_class : string option;
+  mutable declared : (position * Binding.t) list;
+  mutable facts : Typing_facts.t;
+  mutable pending : position Bindings.t;
+  mutable deferred : deferred list;
+  mutable bodies_met : int;
+  mutable literal_target : Binding.t option;
+  free_ends : (int, position) Hashtbl.t;
+  mutable test_ends : (Ast.expression * position) list;
+}
+val start :
+  classes:Class_table.t ->
+  typed_names:(int, Kava_types.shape) Hashtbl.t ->
+  signatures:(int, Typing_shapes.function_types) Hashtbl.t ->
+  expect_spans:Edits.span list ->
+  is_typed_program:bool ->
+  written_methods:Bindings_facts.Names.t ->
+  power_literals:(int, string * string) Hashtbl.t -> t
+val variable_binding : t -> Binding.t -> binding
+val bound : t -> Binding.t -> binding -> unit
+val with_declared : t -> position -> Binding.t -> unit
+val refused : t -> Lexer.source_position -> string -> unit
+val said_refused : t -> Lexer.source_position -> string -> unit
+val coercion_refused : t -> Lexer.source_position -> string -> unit
+val add_trap :
+  t ->
+  at:Trap.position ->
+  span:Edits.span -> operation:Trap.operation -> unit
+val add_operation_shape :
+  t ->
+  Typing_facts.operation ->
+  Typing_facts.position -> Known.known -> unit
+val signature_at : t -> position -> Typing_shapes.function_types
+val is_typed_code : t -> bool
+val is_held_code : t -> bool
+val has_typed_parameter : Typing_shapes.function_types -> bool
+val is_typed_class : t -> string -> bool
+val constructor_types : t -> string -> Typing_shapes.function_types
+val write_rule :
+  binding ->
+  [> `Free
+   | `Held of Kava_types.shape
+   | `Inferred of Kava_types.shape
+   | `Starts_as_literal
+   | `Unwritable ]
+val function_met : t -> Ast.function_definition -> unit
+val move_here : t -> position -> unit

@@ -1419,7 +1419,6 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
   in
   let result = match signature.result with Typed_result shape -> Some shape | Void_result | Untyped_result -> None in
   state.facts <- Typing_facts.signature_added state.facts definition.number { name = definition.name; position = definition.position; parameters = proofs; result };
-  state.signature_order <- (definition.number, definition.position) :: state.signature_order;
   state.frames <- { function_name; role = (match placed with Some _ -> Comparator_role | None -> Written_role); result = signature.result } :: state.frames;
   statements state definition.statements;
   (match signature.result with
