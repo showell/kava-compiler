@@ -9,7 +9,9 @@
    (toNumber, an integer widened or to its own type), which lowers to
    nothing, since its operand is already a wasm value of its proved kind.
    The design's Moved and Elided have no writer yet. A trap met twice, or
-   left with no outcome, is the lowering's bug (a Failure).
+   left with no outcome, is the lowering's bug (a Failure); a copy of an
+   inlined function meets its traps again, and each copy's outcome must be
+   its function's (recorded).
 
    The checks. Integers are i64 at run time (the design's 3.3) and every
    operand lies inside its type's range, at most 2^53 - 1 in size
@@ -34,6 +36,8 @@ type census = {
   outcomes : (int * Trap.operation, outcome) Hashtbl.t;
   order : Trap.t list;
   messages : Trap.t -> Trap_texts.messages;
+  mutable copying : int;  (* how many inlined copies (Inlining) are being lowered around the walk now *)
+  copied : (int * Trap.operation, outcome) Hashtbl.t;  (* each trap a copy met, with the outcome its copy wrote *)
 }
 
 let key (trap : Trap.t) = (trap.position.offset, trap.operation)
@@ -41,7 +45,7 @@ let key (trap : Trap.t) = (trap.position.offset, trap.operation)
 let census_of_traps ~messages (traps : Trap.t list) =
   let by_offset = Hashtbl.create 64 in
   List.iter (fun (trap : Trap.t) -> Hashtbl.add by_offset trap.position.offset trap) traps;
-  { by_offset; outcomes = Hashtbl.create 64; order = traps; messages }
+  { by_offset; outcomes = Hashtbl.create 64; order = traps; messages; copying = 0; copied = Hashtbl.create 16 }
 
 (* The trap kava proved at [position] whose operation [is_wanted] says;
    None where there is none. Finding records nothing: an outcome is
@@ -50,10 +54,25 @@ let census_of_traps ~messages (traps : Trap.t list) =
 let found census (position : Lexer.source_position) ~is_wanted =
   List.find_opt (fun (trap : Trap.t) -> is_wanted trap.operation) (Hashtbl.find_all census.by_offset position.offset)
 
+(* A trap's outcome, recorded where its check is written. Inside an
+   inlined copy (copying above 0) the callee's traps are met again: each
+   copy's outcome goes to [copied], never to the census, and counted
+   holds it to the original's. *)
 let recorded census (trap : Trap.t) outcome =
-  if Hashtbl.mem census.outcomes (key trap) then
-    failwith (Printf.sprintf "lowering bug: a trap at line %d, column %d met twice" trap.position.line trap.position.column);
-  Hashtbl.replace census.outcomes (key trap) outcome
+  if census.copying > 0 then begin
+    (match Hashtbl.find_opt census.copied (key trap) with
+     | Some earlier when earlier <> outcome ->
+         failwith (Printf.sprintf "lowering bug: copies of the trap at line %d, column %d wrote two outcomes" trap.position.line trap.position.column)
+     | _ -> ());
+    Hashtbl.replace census.copied (key trap) outcome
+  end
+  else if Hashtbl.mem census.outcomes (key trap) then
+    failwith (Printf.sprintf "lowering bug: a trap at line %d, column %d met twice" trap.position.line trap.position.column)
+  else Hashtbl.replace census.outcomes (key trap) outcome
+
+(* Around an inlined copy's body (Lower.inlined_call). *)
+let copy_entered census = census.copying <- census.copying + 1
+let copy_left census = census.copying <- census.copying - 1
 
 (* A conversion that keeps its value: nothing is written, and it is
    recorded here, where that nothing is. *)
@@ -65,6 +84,12 @@ let kept census trap = recorded census trap Kept
 type counts = { traps : int; checked : int; kept : int }
 
 let counted census =
+  Hashtbl.iter
+    (fun ((offset, _) as k) outcome ->
+      if Hashtbl.find_opt census.outcomes k <> Some outcome then
+        let line = match Hashtbl.find_opt census.by_offset offset with Some (trap : Trap.t) -> trap.position.line | None -> 0 in
+        failwith (Printf.sprintf "lowering bug: an inlined copy of the trap on line %d wrote an outcome its function didn't" line))
+    census.copied;
   List.fold_left
     (fun counts (trap : Trap.t) ->
       match Hashtbl.find_opt census.outcomes (key trap) with
