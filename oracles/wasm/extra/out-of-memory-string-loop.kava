@@ -1,8 +1,7 @@
-// A string built a piece at a time past what wasm32's memory holds stops
-// with kava's out-of-memory message (the runtime's bump; about 54,600 of
-// these passes fit today). Node runs it to the end, printing 200000: this
-// run is held as the stop until W8, whose frees and in-place append should
-// turn it into that run.
+// A string built a piece at a time, 100,000 passes of `s = s + "ab"`: it
+// ran out of wasm32's memory before W8 (about 54,600 passes fit), and runs
+// to node's 200000 since W8's frees and in-place append (`s` is `_start`'s
+// own, and each pass appends into its block, doubling it when full).
 let s: string = "";
 for (let i: i32 = 0; i < 100000; i++) s = s + "ab";
 console.log(s.length);
