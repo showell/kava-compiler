@@ -195,7 +195,7 @@ and binary_kind facts operator position ~left ~right left_kind right_kind =
            it where the answer could need an i64's range: divTrunc). *)
         operator_kind facts Typing_facts.Binary_operation position ~what:"a division" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
     | _ -> (
-        match arm_of left left_kind, arm_of right right_kind with
+        match arm_kind_from_natural left left_kind, arm_kind_from_natural right right_kind with
         | Some Value_kind.F64, _ | _, Some Value_kind.F64 ->
             operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
         | Some k, _ | None, Some k ->
@@ -204,11 +204,11 @@ and binary_kind facts operator position ~left ~right left_kind right_kind =
 
 (* A conditional's arm's kind: its own, or a number for a fractional
    literal, which no integer holds (`t ? a : 0.5` is a number). *)
-and arm_kind facts (e : expression) = arm_of e (lazy (natural facts e))
+and arm_kind facts (e : expression) = arm_kind_from_natural e (lazy (natural facts e))
 
 (* [e]'s arm kind, given its natural kind [k], forced only for a node
    that is no number literal. *)
-and arm_of (e : expression) (k : Value_kind.t option Lazy.t) =
+and arm_kind_from_natural (e : expression) (k : Value_kind.t option Lazy.t) =
   match e with
   | Number (f, _) | Unary { operator = Negate | Plus; operand = Number (f, _); _ } ->
       if Float.is_integer f then None else Some Value_kind.F64
