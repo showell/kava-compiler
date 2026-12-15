@@ -96,6 +96,12 @@ const WASM_RUNS = "WASM RUNS: 210 of 215 run and match; 5 refused not compiled y
 -- reported, not held. Held exactly, so a count moving either way shows.
 const WASM_COUNTED = "COUNTED: 59 of 77 at or below Roc; 0 excepted; 18 above (integer-parameters.kava, object-scalar.kava, integer-ops.kava, fib-remainder.kava, object-heap.kava, array-free.kava, string-walk.kava, object-fields.kava, object-literal.kava, object-functions.kava, string-slice.kava, string-concat.kava, string-slice-beside-pair.kava, string-grow.kava, integer-edges.kava, template-literals.kava, printing.kava, number-text.kava); 80 of 85 Roc-counted programs compiled, 3 races reported"
 const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 21 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 116, 102 of them printing; 1: 263, 228 of them printing; 10: 483, 259 of them printing; 1000: 21335, 321 of them printing), the same on a second run; uncounted, it printed its line alone"
+-- W8 L1: memory pages against the Roc's `pages` figures (held exactly,
+-- naming each above), and every program and page run again under the
+-- poisoned free, which fills a freed block and never reuses it.
+const WASM_PAGES = "PAGES: 71 of 80 at or below Roc; 9 above (campfire_digest.kava, queens_digest.kava, array-free.kava, object-heap.kava, owned-again.kava, owned-free.kava, pass-reset.kava, string-owned.kava, string-utf16.kava)"
+const WASM_POISONED = "POISONED: 210 of 210 run and match under the poisoned free"
+const WASM_POISONED_FRAMES = "POISONED FRAMES: 118 of 118 page calls under the poisoned free equal to node over the strip"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 118 of 118 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -104,7 +110,7 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refu
 -- W4's trap census (oracles/wasm/census.txt): every trap of every compiled
 -- program checked or kept, none dropped, each program's count its .proved's.
 const WASM_TRAPS = "TRAPS: 1890 of 1890 recorded; 1750 checked, 140 kept; 0 moved, 0 elided"
-const WASM_RUNTIME_RUN = "validated 8 of 8 modules; ran 6614 of 6614 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
+const WASM_RUNTIME_RUN = "validated 10 of 10 modules; ran 6622 of 6622 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
@@ -521,7 +527,7 @@ function wasm_programs()
   if f == nil or f.text ~= WASM_REFUSALS then
     fail(WHO .. ": 3 wasm programs: the refusals line is\n  " .. (f == nil and "missing" or f.text) .. "\nwhere gates.shale's WASM_REFUSALS holds\n  " .. WASM_REFUSALS)
   end
-  for held in {WASM_EXPORTS, WASM_FRAMES, WASM_COUNTED, WASM_COUNTED_HAND} do
+  for held in {WASM_EXPORTS, WASM_FRAMES, WASM_COUNTED, WASM_COUNTED_HAND, WASM_PAGES, WASM_POISONED, WASM_POISONED_FRAMES} do
     if not contains(r.out, held) then
       print(r.out)
       fail(WHO .. ": 3 wasm programs: the compare no longer prints gates.shale's\n  " .. held)
