@@ -257,6 +257,13 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   checks/trap_texts_in_checked.ml holds it without Trap_texts: in kava's
   trap form, its file the plant's, its quoted operation (or conversion)
   the source's own text at its line and column (`plant traps: ...`).
+  One plant is held as a stop node doesn't make: out-of-memory-string-loop,
+  the runtime's out-of-memory message, until W8's frees make it a run.
+- `wasm/runtime/oracle/runtime.txt` departs from the seed in one place, on
+  purpose: the allocator's bump stops with kava's out-of-memory message
+  (and its text in the area) where the seed's wrapped its i32 or hit
+  `unreachable`; checks/compare_wasm_runtime.exe writes the port's version
+  of the file (runtime.ocaml.txt) for such a change.
 - `wasm/census.txt`: the trap census, one line per compiled program (its
   traps, how many checked and how many kept), written by the lowering.
   It is not an output checked against node: it is held byte for byte, so

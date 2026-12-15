@@ -65,6 +65,12 @@ let cut_text =
   "wasm: a string's `slice` inside a surrogate pair isn't compiled yet: "
   ^ "`slice` compiles cuts on code-point boundaries"
 
+(* The stop of an allocation the memory can't hold: the heap's next address
+   would pass wasm32's 4 GiB, or the engine refused more pages. Ours, not
+   the seed's (whose bump wrapped its i32 or hit `unreachable`): kava's
+   trap form, to file 2 with its newline. *)
+let out_of_memory_text = "kava: out of memory: the heap can't grow past what wasm32's memory holds\n"
+
 (* The area's bytes before the table (Printing.roc's small_area_bytes). *)
 let small_area_bytes =
   let b = Buffer.create table_offset in
@@ -88,13 +94,14 @@ let free_lists_offset ~table_kept = numbered_area_length ~table_kept
 let scratch_offset ~table_kept = free_lists_offset ~table_kept + free_lists_bytes
 let cut_offset ~table_kept = scratch_offset ~table_kept + scratch_bytes
 
+let padded_to_8 text = text ^ String.make ((8 - (String.length text mod 8)) mod 8) '\000'
+
+let out_of_memory_offset ~table_kept = cut_offset ~table_kept + String.length (padded_to_8 cut_text)
+
 (* The heap's tail after the numbered area: the free lists, the scratch,
-   the cut text, then zeros to 8. *)
+   the cut text and the out-of-memory text, each padded with zeros to 8. *)
 let heap_tail_bytes =
-  let cut = String.length cut_text in
-  String.make (free_lists_bytes + scratch_bytes) '\000'
-  ^ cut_text
-  ^ String.make ((8 - (cut mod 8)) mod 8) '\000'
+  String.make (free_lists_bytes + scratch_bytes) '\000' ^ padded_to_8 cut_text ^ padded_to_8 out_of_memory_text
 
 (* The area's whole length (Printing.runtime's area_bytes' length). *)
 let area_length ~heap ~table_kept =

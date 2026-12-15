@@ -1,6 +1,8 @@
 conditional-mixed.kava
+for-of-written.kava
 literal-answer-arithmetic.kava
 literal-fold.kava
+out-of-memory-string-loop.kava
 print-i64-edges.kava
 print-order.kava
 short-circuit.kava

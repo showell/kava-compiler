@@ -78,6 +78,17 @@ let () =
   refused "for (let i: number = 0; i < 2; i++) { inner: for (;;) { break inner; } }" "a labelled loop";
   refused "const f = (x: number): number => x;\nconsole.log(1);" "a function value (closures come later)";
   compiled "const s: string = \"ab\";\nfor (const c of s) console.log(c);";
+  (* A string literal's integer answer is refused as a typed string's is,
+     the same words but for the operand's spelling. *)
+  check "const z: number = 1;\nconsole.log(\"abc\".length + 0.5);"
+    "kava refused: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(\"abc\".length)`) (line 2, column 18)";
+  check "const s: string = \"abc\";\nconsole.log(s.length + 0.5);"
+    "kava refused: type: `s.length + 0.5` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(s.length)`) (line 2, column 13)";
+  check "const z: number = 1;\nconsole.log(\"abcd\".indexOf(\"d\") / 2);"
+    "kava refused: type: `\"abcd\".indexOf(\"d\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(\"abcd\".indexOf(\"d\"), 2)`, or convert both (`toNumber`) (line 2, column 19)";
+  check "const s: string = \"abcd\";\nconsole.log(s.indexOf(\"d\") / 2);"
+    "kava refused: type: `s.indexOf(\"d\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(s.indexOf(\"d\"), 2)`, or convert both (`toNumber`) (line 2, column 13)";
+  compiled "function f(): void { console.log(\"abc\".length + 1); }\nf();";
   (* An i64 prints through f64, exactly at kava's edges. *)
   compiled "const a: i64 = 9007199254740991;\nconst b: i64 = -9007199254740991;\nconsole.log(a, b);";
   Printf.printf "WASM LOWERING: %d of %d cases\n" (!checks - !failures) !checks;

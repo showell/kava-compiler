@@ -1,0 +1,2 @@
+kava: out of memory: the heap can't grow past what wasm32's memory holds
+[exit 1]

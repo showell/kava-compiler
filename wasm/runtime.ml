@@ -159,6 +159,7 @@ let block ~first ~area ~heap ~frees ~calls =
       ~scratch:(area + Memory_layout.scratch_offset ~table_kept)
       ~trap:(own + trap_routine)
       ~cut:(area + Memory_layout.cut_offset ~table_kept)
+      ~area ~out_of_memory:(area + Memory_layout.out_of_memory_offset ~table_kept)
   in
   let strings_routine offset =
     if offset = allocate_routine then Some strings.allocate

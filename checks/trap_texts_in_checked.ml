@@ -183,7 +183,10 @@ let trap_runs folder =
 let plant_line_fault ~file ~source line =
   let fault why = Some (why ^ ": " ^ line) in
   let prefix = "kava: " in
-  if not (String.starts_with ~prefix line && String.ends_with ~suffix:")" line) then fault "not `kava: ... (place)`"
+  (* The runtime's out-of-memory stop (Memory_layout.out_of_memory_text): a
+     stop of the heap, not of an operation, so it has no place. *)
+  if line ^ "\n" = Wasm_backend.Memory_layout.out_of_memory_text then None
+  else if not (String.starts_with ~prefix line && String.ends_with ~suffix:")" line) then fault "not `kava: ... (place)`"
   else
     match String.rindex_opt line '(' with
     | None -> fault "no place"

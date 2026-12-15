@@ -72,7 +72,7 @@ let () =
           let source = Filename.chop_suffix run ".wasm-run" in
           let text = In_channel.with_open_bin source In_channel.input_all in
           match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) text with
-          | exception Failure why ->
+          | exception (Failure why | Invalid_argument why) ->
               incr kava_bugs;
               Printf.printf "DIFFER %s: %s\n" source why
           | Compiled { bytes; census; expect_traps } ->

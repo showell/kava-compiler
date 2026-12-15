@@ -61,8 +61,9 @@ let method_receiver (code : Ast.expression) =
 (* Whether [code] is a written string's builtin answer: a method of a string
    or template literal, or its `.length`. Its integer type is the builtin
    table's, and no local holds it that a program could type, so in typed
-   code its arithmetic is held as declared (a row and a trap), never left
-   as JavaScript's own. Narrow on purpose: typing the literal itself
+   code an operation classifies it as declared, as a typed string's answer
+   is (a row and a trap, and the same mixed-type and division refusals),
+   never left as JavaScript's own. Narrow on purpose: typing the literal itself
    (`"ab"` read as a typed string) would also type string-literal operands
    in comparisons (`"1" === 1` refused) and in local inference (`let text =
    ""` typed), a separate language decision. *)
@@ -836,8 +837,19 @@ and operand_settled (state : State.t) (operand : operand) shape =
 
 and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~at ~span ~want ~trap =
   State.move_here state at;
-  let left_known = operand_walked state left in
-  let right_known = operand_walked state right in
+  (* A string literal's integer answer is classified as declared here, with
+     the operands, so every rule after (mixed types, integer division, the
+     trap) treats it as a typed string's answer (is_literal_text_answer). *)
+  let classified operand (known : known) : known =
+    match known with
+    | Plain shape
+      when Typing_shapes.is_integer shape && State.is_typed_code state
+           && Option.fold ~none:false ~some:is_literal_text_answer (operand_code operand) ->
+      Declared shape
+    | _ -> known
+  in
+  let left_known = classified left (operand_walked state left) in
+  let right_known = classified right (operand_walked state right) in
   let text () = operand_text left ^ " " ^ Expression_text.operator_spelling operator ^ " " ^ operand_text right in
   let compares = is_comparison operator in
   let place () = operand_place left at in
@@ -981,9 +993,7 @@ and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declar
     State.refused state (place ()) (Typing_texts.integer_division_refusal ~text:(text ()) ~left:(operand_text left) ~right:(operand_text right) shape);
     Declared Number
   end
-  else if Typing_shapes.is_integer shape && not is_declared
-          && not (State.is_typed_code state && (Option.fold ~none:false ~some:is_literal_text_answer (operand_code left)
-                                                 || Option.fold ~none:false ~some:is_literal_text_answer (operand_code right))) then
+  else if Typing_shapes.is_integer shape && not is_declared then
     let receiver operand = Option.bind (operand_code operand) method_receiver in
     let root = match receiver left with Some name -> Some name | None -> receiver right in
     unknown (Named (text ())) (Builtin_arithmetic root)

@@ -639,10 +639,12 @@ let rec statement ctx (s : statement) =
       add ctx Wasm_instr.Return
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; _ } ->
       (* A string's characters by code point (String_reads' character): a
-         byte place from 0 to its count of bytes, each step past the
-         character's own count of bytes. *)
+         byte place from 0 to its count of bytes, moved past the
+         character's own count of bytes before the body runs, so a body
+         that writes the loop's name can't move it. *)
       known ctx ~kind:Value_kind.Text_boxed iterable;
-      let s = new_local ctx Value_kind.Text_boxed and place = new_local ctx Value_kind.Boolean_i32 in
+      let s = new_local ctx Value_kind.Text_boxed and place = new_typed_local ctx Value_type.I32 in
+      let character = new_local ctx Value_kind.Text_boxed in
       local_set ctx s;
       let target = place_of_binding ctx (slot_binding slot) in
       let exit_label = Code.block ctx.code Block_type.Empty in
@@ -654,17 +656,18 @@ let rec statement ctx (s : statement) =
       Code.br_if ctx.code exit_label;
       local_get ctx s; local_get ctx place;
       read_call ctx String_reads.character_routine;
+      add ctx (Wasm_instr.Local_tee (Local_index.of_int character));
       place_written ctx target;
+      local_get ctx place;
+      local_get ctx character; numeric ctx Numeric_op.I32_wrap_i64;
+      add ctx (Wasm_instr.Load (Memory_access.load Memory_access.I32_load ~align:2 ~offset:String_layout.bytes_offset));
+      numeric ctx Numeric_op.I32_add;
+      local_set ctx place;
       let continue_label = Code.block ctx.code Block_type.Empty in
       ctx.loops <- { exit_label; continue_label } :: ctx.loops;
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;
-      local_get ctx place;
-      place_read ctx target; numeric ctx Numeric_op.I32_wrap_i64;
-      add ctx (Wasm_instr.Load (Memory_access.load Memory_access.I32_load ~align:2 ~offset:String_layout.bytes_offset));
-      numeric ctx Numeric_op.I32_add;
-      local_set ctx place;
       Code.br ctx.code top;
       Code.end_ ctx.code top;
       Code.end_ ctx.code exit_label

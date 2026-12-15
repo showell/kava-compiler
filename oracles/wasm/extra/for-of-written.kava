@@ -1,0 +1,7 @@
+// A for-of whose body writes its name: the walk's place is taken before
+// the body runs, so the written name moves nothing.
+const t: string = "a😀bc";
+for (let ch of t) {
+  ch = ch + "zz";
+  console.log(ch);
+}

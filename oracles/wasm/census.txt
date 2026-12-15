@@ -44,8 +44,10 @@ oracles/wasm/programs/wasm/tests/traps/select-product.kava	1 traps: 1 checked, 0
 oracles/wasm/programs/wasm/tests/traps/slice-inside-pair.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/wasm/tests/traps/to-i32.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/conditional-mixed.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/for-of-written.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/literal-answer-arithmetic.kava	5 traps: 5 checked, 0 kept
 oracles/wasm/extra/literal-fold.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/out-of-memory-string-loop.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/print-i64-edges.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/print-order.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/short-circuit.kava	0 traps: 0 checked, 0 kept

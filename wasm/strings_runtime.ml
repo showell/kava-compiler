@@ -116,12 +116,29 @@ let lists_reset_instructions table =
     [ high; local_get mark; i32_const 1; num I32_sub; store_word ];
   ]
 
+(* The out-of-memory stop: Memory_layout.out_of_memory_text to file 2, then
+   proc_exit(1) (import 1). It reuses bump's locals 0 and 1 (the text and
+   its length) and 3 (the count each write answers), as the stop ends the
+   routine. *)
+let out_of_memory_instructions ~area ~out_of_memory =
+  instructions [
+    [ i32_const out_of_memory; local_set 0;
+      i32_const (String.length Memory_layout.out_of_memory_text); local_set 1 ];
+    Printing_runtime.file_written ~area ~file:2 ~wrote:3;
+    [ i32_const 1; call 1; Wasm_instr.Unreachable ];
+  ]
+
 (* bump(n): the heap's next free address, moved past n bytes and up to a
    multiple of 8; past the memory's end the memory grows by the pages
    lacked or by its own size, whichever is more (under growth_cap), and
-   falls back to the pages lacked; a refused growth traps. *)
-let bump_instructions heap =
+   falls back to the pages lacked. Where the seed's bump trapped
+   (`unreachable`) on a refused growth and let the i32 add wrap past
+   4 GiB, ours stops with kava's out-of-memory message: an end below the
+   start is the wrap. A deliberate departure from the seed, held by our
+   runtime.txt. *)
+let bump_instructions ~area ~out_of_memory heap =
   let count = 0 and start = 1 and end_local = 2 and lacking = 3 and doubled = 4 in
+  let stop = out_of_memory_instructions ~area ~out_of_memory in
   let memory_end = [ Wasm_instr.Memory_size; i32_const page_bits; num I32_shl ] in
   let refused = [ i32_const (-1); num I32_eq ] in
   let bigger first second =
@@ -130,7 +147,10 @@ let bump_instructions heap =
   in
   instructions [
     [ global_get heap; local_tee start; local_get count; num I32_add ];
-    [ i32_const 7; num I32_add; i32_const (-8); num I32_and; local_tee end_local; global_set heap ];
+    [ i32_const 7; num I32_add; i32_const (-8); num I32_and; local_tee end_local;
+      local_get start; num I32_lt_u; if_ ];
+    stop;
+    [ Wasm_instr.End; local_get end_local; global_set heap ];
     [ local_get end_local ];
     memory_end;
     [ num I32_gt_u; if_; local_get end_local ];
@@ -144,7 +164,9 @@ let bump_instructions heap =
     refused;
     [ if_; local_get lacking; Wasm_instr.Memory_grow ];
     refused;
-    [ if_; Wasm_instr.Unreachable; Wasm_instr.End; Wasm_instr.End; Wasm_instr.End ];
+    [ if_ ];
+    stop;
+    [ Wasm_instr.End; Wasm_instr.End; Wasm_instr.End ];
     [ local_get start ];
   ]
 
@@ -393,13 +415,13 @@ let repeat n value_type = List.init n (fun _ -> value_type)
    indexes of allocate and concat3 (Runtime's offsets), the heap's global,
    the free lists' table, write_all and number_text, the separators, the
    scratch string, the trap routine and the cut text. *)
-let routines ~allocate ~concat3 ~heap ~table ~write ~number_text ~space ~newline ~scratch ~trap ~cut =
+let routines ~allocate ~concat3 ~heap ~table ~write ~number_text ~space ~newline ~scratch ~trap ~cut ~area ~out_of_memory =
   let routine parameters results locals body : Runtime_routine.t =
     { signature = { parameters; results }; locals; body }
   in
   {
     allocate = routine [ I32 ] [ I32 ] (repeat 6 Value_type.I32)
-        (instructions [ taken_instructions table; bump_instructions heap ]);
+        (instructions [ taken_instructions table; bump_instructions ~area ~out_of_memory heap ]);
     concat = routine [ I64; I64 ] [ I64 ] (repeat 5 Value_type.I32) (concat_instructions allocate);
     equal = routine [ I64; I64 ] [ I32 ] (repeat 4 Value_type.I32) equal_instructions;
     length = routine [ I64 ] [ F64 ] [] length_instructions;

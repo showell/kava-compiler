@@ -20,7 +20,7 @@ copied	native/platform/roc_abi.h	23119bdee8b2ae6cdd4d32709cf49fb3ed8dcafb
 copied	native/platform/string_routines.c	f052a6fe607a50a93cae0109cdf158532faf33de
 lines	runtime	1384
 files	1
-digest	564a896e96221950e06f3a2ef19c5a87
+digest	f8047359d206fc7ecbf20ddc7d6281bd
 watched	wasm/roc
 watched	native/platform
 watched	roc-version

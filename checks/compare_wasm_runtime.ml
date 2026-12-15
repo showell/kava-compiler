@@ -346,20 +346,23 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
       (Long_lists.append number_edges numbers);
   ] in
   (* The allocator in order, on its own module, so each address is known:
-     the heap starts at 552, past the area. *)
+     the heap starts past the area (at 632 with the out-of-memory text, 552
+     in the seed's layout without it), each address counted from there. *)
+  let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
+  let at k = string_of_int (heap_start + k) in
   let sequence = [
-    answer sequence_file "allocate" "16" "552";
-    answer sequence_file "allocate" "16" "568";
-    answer sequence_file "free" "552,16" "undefined";
-    answer sequence_file "allocate" "16" "552";
-    answer sequence_file "free" "568,32" "undefined";
-    answer sequence_file "allocate" "17" "568";
-    answer sequence_file "allocate" "16" "584";
+    answer sequence_file "allocate" "16" (at 0);
+    answer sequence_file "allocate" "16" (at 16);
+    answer sequence_file "free" (at 0 ^ ",16") "undefined";
+    answer sequence_file "allocate" "16" (at 0);
+    answer sequence_file "free" (at 16 ^ ",32") "undefined";
+    answer sequence_file "allocate" "17" (at 16);
+    answer sequence_file "allocate" "16" (at 32);
     answer sequence_file "floor" "1000" "undefined";
-    answer sequence_file "free" "584,16" "undefined";
-    answer sequence_file "allocate" "16" "600";
+    answer sequence_file "free" (at 32 ^ ",16") "undefined";
+    answer sequence_file "allocate" "16" (at 48);
     answer sequence_file "lists_reset" "1000" "undefined";
-    answer sequence_file "allocate" "200000" "616";
+    answer sequence_file "allocate" "200000" (at 64);
     Printf.sprintf "pages\t%s\t4" sequence_file;
     js sequence_file "string_concat" "s1,s2";
     js sequence_file "string_concat" "s10,s10";
@@ -392,6 +395,11 @@ let () =
   let counts = { bodies = 0; same_bodies = 0; stubs = 0; same_stubs = 0;
                  kept = 0; same_kept = 0; areas = 0; same_areas = 0; constants = 0; same_constants = 0;
                  differences = 0 } in
+  (* The oracle as the port prints it: each line with the port's fields in
+     place of the oracle's, written to the folder as runtime.ocaml.txt, so a
+     deliberate change to the runtime is taken into the oracle by hand. *)
+  let ported = Buffer.create 65536 in
+  let port_line fields = Buffer.add_string ported (String.concat "\t" fields); Buffer.add_char ported '\n' in
   let points = ref [] in
   (* Number's text's address, from the constant line, which comes before
      the arguments lines. *)
@@ -408,6 +416,8 @@ let () =
   let routine_line ~what ~expected (entry : Runtime_routine.chosen) =
     let held same = if same then () else differ counts what in
     let text routine = routine_text routine in
+    Buffer.add_string ported (text (Runtime_routine.module_routine entry));
+    Buffer.add_char ported '\n';
     match entry with
     | Runtime_routine.Body routine ->
         counts.bodies <- counts.bodies + 1;
@@ -425,8 +435,10 @@ let () =
   List.iter
     (fun line ->
       match String.split_on_char '\t' line with
-      | [ "" ] | [ "wasm-runtime 2" ] -> ()
+      | [ "" ] -> ()
+      | [ "wasm-runtime 2" ] -> port_line [ "wasm-runtime 2" ]
       | [ "constant"; text; at ] ->
+          port_line [ "constant"; text; at ];
           counts.constants <- counts.constants + 1;
           saw "constant";
           number_text_at := Some (int_of_string at);
@@ -436,6 +448,8 @@ let () =
           counts.areas <- counts.areas + 1;
           let heap = bit (field "heap" heap) and table_kept = bit (field "numbers" numbers) in
           saw (Printf.sprintf "area-bytes heap=%b numbers=%b" heap table_kept);
+          port_line [ "area-bytes"; List.nth (String.split_on_char '\t' line) 1; List.nth (String.split_on_char '\t' line) 2;
+                      oracle_hex (Runtime.area_bytes ~heap ~table_kept) ];
           if oracle_hex (Runtime.area_bytes ~heap ~table_kept) = hex then
             counts.same_areas <- counts.same_areas + 1
           else differ counts (Printf.sprintf "area heap=%b table_kept=%b" heap table_kept)
@@ -449,6 +463,7 @@ let () =
             differ counts (Printf.sprintf "routine %d is %s here, %s in the oracle" offset Runtime.routine_names.(offset) name);
           let block = Runtime.block ~first ~area ~heap:true ~frees
               ~calls:(variant_calls ~first ~every_call) in
+          Buffer.add_string ported (String.concat "\t" (List.filteri (fun i _ -> i < 7) (String.split_on_char '\t' line)) ^ "\t");
           routine_line
             ~what:(Printf.sprintf "body first=%d area=%d numbers=%b frees=%b %d %s" first area every_call frees offset name)
             ~expected:(String.concat "\t" [ signature; locals; hex ]) block.routines.(offset)
@@ -465,6 +480,10 @@ let () =
                 | Runtime_routine.Body _ -> 'b'
                 | Runtime_routine.Stub _ -> 's')
           in
+          (match String.split_on_char '\t' line with
+           | prefix0 :: prefix1 :: prefix2 :: prefix3 :: prefix4 :: _ ->
+               port_line [ prefix0; prefix1; prefix2; prefix3; prefix4; got; string_of_int block.area_length ]
+           | _ -> ());
           if got = kinds && string_of_int block.area_length = length then
             counts.same_kept <- counts.same_kept + 1
           else
@@ -475,6 +494,7 @@ let () =
           let area = int_field "area" area in
           let index = int_of_string index in
           saw (Printf.sprintf "reads first=%d area=%d %d" first area index);
+          Buffer.add_string ported (String.concat "\t" (List.filteri (fun i _ -> i < 5) (String.split_on_char '\t' line)) ^ "\t");
           if String_reads.names.(index) <> name then
             differ counts (Printf.sprintf "read %d is %s here, %s in the oracle" index String_reads.names.(index) name);
           routine_line ~what:(Printf.sprintf "reads first=%d %d %s" first index name)
@@ -487,6 +507,7 @@ let () =
           let uses = read_uses uses_text in
           let index = int_of_string index in
           saw (Printf.sprintf "arguments first=%d area=%d uses=%s %d" first area uses_text index);
+          Buffer.add_string ported (String.concat "\t" (List.filteri (fun i _ -> i < 6) (String.split_on_char '\t' line)) ^ "\t");
           if Arguments_runtime.names.(index) <> name then
             differ counts (Printf.sprintf "argument routine %d is %s here, %s in the oracle" index Arguments_runtime.names.(index) name);
           (* The places the printer gives (WasmRuntime.roc): the WASI imports 2
@@ -506,6 +527,7 @@ let () =
         print_endline ("MISSING " ^ key)
       end)
     expected_keys;
+  write_file (Filename.concat folder "runtime.ocaml.txt") (Buffer.contents ported);
   let first, area = match !points with p :: _ -> p | [] -> failwith "compare_wasm_runtime: no body line" in
   let variant_file every_call frees =
     Printf.sprintf "runtime-numbers%d-frees%d.wasm" (Bool.to_int every_call) (Bool.to_int frees)
