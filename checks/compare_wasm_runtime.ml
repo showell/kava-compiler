@@ -174,6 +174,20 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
         { code_type_index = type_index routine.signature; locals = routine.locals;
           body = Array.of_list routine.body; code_name = Some Runtime.routine_names.(offset) })
   in
+  (* Strings' reads after the block, where Arguments' routines would be in
+     a module that has none. *)
+  let reads = Runtime.reads ~first in
+  let read_codes =
+    List.init (Array.length reads) (fun index ->
+        let routine = reads.(index) in
+        { code_type_index = type_index routine.signature; locals = routine.locals;
+          body = Array.of_list routine.body; code_name = Some String_reads.names.(index) })
+  in
+  let read_exports =
+    List.init (Array.length reads) (fun index ->
+        { export_name = String_reads.names.(index);
+          target = Function (Func_index.of_int (first + Runtime.count + index)) })
+  in
   let exports =
     Long_lists.concat_map Fun.id
       (List.init Runtime.count (fun offset ->
@@ -186,13 +200,21 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
   { empty with
     types = !types;
     function_imports = imports;
-    codes;
+    codes = Long_lists.append codes read_codes;
     memories = [ Limits.memory ~min_pages:1 ];
-    globals = [ { mutability = Mutable; initial_value = Initial_i32 (Wasm_i32.of_int32 0l) };
+    (* The heap starts past the area, as a module's does. *)
+    globals = [ { mutability = Mutable;
+                  initial_value = Initial_i32 (Wasm_i32.of_int32 (Int32.of_int (area + block.area_length))) };
                 { mutability = Mutable; initial_value = Initial_i64 0L } ];
-    exports = { export_name = "memory"; target = Memory (Memory_index.of_int 0) } :: exports;
+    exports =
+      { export_name = "memory"; target = Memory (Memory_index.of_int 0) }
+      :: Long_lists.append exports read_exports;
+    (* The area as a module with a heap has it, its table zeros until
+       NumberTable is ported (W2c): no case here prints a number. *)
     data_segments = [ { data_offset = Wasm_i32.of_int32 (Int32.of_int area);
-                        bytes = Memory_layout.small_area_bytes } ];
+                        bytes = Option.get (Memory_layout.area_bytes ~heap:true
+                                              ~table_kept:block.flags.number_text_kept
+                                              ~table:(Some (String.make Memory_layout.table_bytes_count '\000'))) } ];
   }
 
 (* The unit cases node runs (checks/wasm_runtime.mjs): the remainder held
@@ -215,9 +237,46 @@ let unit_cases ~area ~file ~every_call_file =
   ] in
   let texts = area + Memory_layout.booleans_offset in
   let call f name args out err exit = Printf.sprintf "call\t%s\t%s\t%s\t%s\t%s\t%d" f name args out err exit in
-  Long_lists.append
-  (Long_lists.map (fun xy -> Printf.sprintf "remainder\t%s\tremainder\t%s" file xy) remainders)
-  [
+  (* A call held to its answer too; sK is checks/wasm_runtime.mjs's text K
+     boxed, a string answer is written "<text>"/<units>. *)
+  let answer f name args result = Printf.sprintf "call\t%s\t%s\t%s\t\t\t0\t%s" f name args result in
+  let long = String.make 1000 'x' in
+  let strings = [
+    answer file "string_length" "s0" "0"; answer file "string_length" "s2" "4";
+    answer file "string_length" "s10" "1000";
+    answer file "string_equal" "s1,s1" "1"; answer file "string_equal" "s1,s3" "0";
+    answer file "string_equal" "s0,s0" "1"; answer file "string_equal" "s1,s6" "0";
+    answer file "string_compare" "s1,s3" "-1"; answer file "string_compare" "s3,s1" "1";
+    answer file "string_compare" "s5,s4" "-1"; answer file "string_compare" "s4,s5" "1";
+    answer file "string_compare" "s6,s1" "-1"; answer file "string_compare" "s0,s1" "-1";
+    answer file "string_compare" "s1,s1" "0";
+    answer file "string_concat" "s1,s2" "\"abcé😀b\"/7"; answer file "string_concat" "s0,s0" "\"\"/0";
+    answer file "string_concat" "s10,s10" (Printf.sprintf "\"%s%s\"/2000" long long);
+    answer file "string_concat3" "s1,i0,s8" "\"abcb\"/4";
+    answer every_call_file "string_slice" "s1,-2,Infinity" "\"bc\"/2";
+    answer every_call_file "string_slice" "s1,NaN,1" "\"a\"/1";
+    answer every_call_file "string_slice" "s1,2,1" "\"\"/0";
+    answer every_call_file "string_slice" "s2,1,3" "\"😀\"/2";
+    answer every_call_file "string_slice" "s2,0,10" "\"é😀b\"/4";
+    answer every_call_file "string_slice" "s2,2,2" "\"\"/0";
+    call every_call_file "string_slice" "s2,2,3" "" (Memory_layout.cut_text ^ "\\n") 1;
+    call file "string_print" "s2" "é😀b\\n" "" 0;
+    call file "string_write" "s1" "abc " "" 0;
+    answer file "string_char_code_at" "s1,1" "98"; answer file "string_char_code_at" "s2,1" "55357";
+    answer file "string_char_code_at" "s2,2" "56832"; answer file "string_char_code_at" "s2,3" "98";
+    answer file "string_char_code_at" "s2,4" "NaN"; answer file "string_char_code_at" "s2,-1" "NaN";
+    answer file "string_char_code_at" "s2,NaN" "233"; answer file "string_char_code_at" "s1,1.9" "98";
+    answer file "string_char_code_at" "s0,0" "NaN";
+    answer file "string_index_of" "s2,s8,0" "3"; answer file "string_index_of" "s1,s0,5" "3";
+    answer file "string_index_of" "s1,s11,0" "-1"; answer file "string_index_of" "s7,s9,3" "5";
+    answer file "string_index_of" "s2,s8,2" "3"; answer file "string_index_of" "s2,s5,0" "1";
+    answer file "string_index_of" "s0,s0,0" "0"; answer file "string_index_of" "s1,s7,0" "-1";
+    answer file "string_character" "s2,0" "\"é\"/1"; answer file "string_character" "s2,2" "\"😀\"/2";
+    answer file "string_character" "s2,6" "\"b\"/1";
+  ] in
+  Long_lists.concat_map Fun.id [
+    Long_lists.map (fun xy -> Printf.sprintf "remainder\t%s\tremainder\t%s" file xy) remainders;
+    [
     call file "boolean_print" "0" "false\\n" "" 0;
     call file "boolean_print" "1" "true\\n" "" 0;
     call file "boolean_write" "1" "true " "" 0;
@@ -225,8 +284,12 @@ let unit_cases ~area ~file ~every_call_file =
     call file "write_all" (Printf.sprintf "%d,1" texts) "f" "" 0;
     call every_call_file "number_print" "-0" "-0\\n" "" 0;
     call every_call_file "number_write" "-0" "-0 " "" 0;
+    ];
+    strings;
+    [
     call every_call_file "trap" (Printf.sprintf "%d,5,0,0,0,0" texts) "" "false\\n" 1;
     call every_call_file "trap" (Printf.sprintf "%d,4,0,0,%d,5" (texts + 5) texts) "" "true\\n" 1;
+    ];
   ]
 
 let () =
