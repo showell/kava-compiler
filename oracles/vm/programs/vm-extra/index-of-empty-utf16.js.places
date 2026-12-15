@@ -1,0 +1,34 @@
+code 0 (main): form Ordinary
+declaration 0 5:7
+declaration 1 6:7
+declaration 2 7:10
+2  MakeArray 6:15
+5  Unary 7:14
+9  GetProperty 7:24
+11  Binary 7:32
+12  Binary 7:20
+15  MethodLookup 7:52
+17  MethodLookup 7:62
+20  CallMethod 7:62
+21  CallMethod 7:52
+23  UpdateLocal 7:37
+27  MethodLookup 8:12
+29  MethodLookup 8:23
+31  CallMethod 8:23
+32  CallMethod 8:12
+35  MethodLookup 9:12
+37  MethodLookup 9:23
+40  CallMethod 9:23
+42  MethodLookup 9:42
+45  CallMethod 9:42
+47  MethodLookup 9:61
+50  CallMethod 9:61
+52  MethodLookup 9:80
+55  CallMethod 9:80
+57  MethodLookup 9:102
+60  CallMethod 9:102
+62  MethodLookup 9:129
+65  CallMethod 9:129
+66  CallMethod 9:12
+frame none
+[exit 0]

@@ -165,8 +165,13 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
   | "indexOf" -> (
     match text_argument 0 with
     | Some phrase ->
-      let from_byte = Text_value.byte_at_or_after_unit text (clamped_index (argument 1) count) in
-      got (Heap.Number (index_number text (Text_value.byte_index_from text ~phrase ~from_byte)))
+      let from = clamped_index (argument 1) count in
+      (* The empty phrase is found where the search starts, a pair's low
+         half too. *)
+      if Text_value.is_empty phrase then got (Heap.Number (float_of_int from))
+      else
+        let from_byte = Text_value.byte_at_or_after_unit text from in
+        got (Heap.Number (index_number text (Text_value.byte_index_from text ~phrase ~from_byte)))
     | None -> refused "unsupported: `indexOf` of anything but a string")
   | "lastIndexOf" -> (
     match (text_argument 0, Builtin_arguments.count arguments) with
