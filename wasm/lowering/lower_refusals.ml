@@ -112,6 +112,7 @@ let rec expression facts own ~at (e : expression) =
       expression facts own ~at:(Some position) s;
       if Node_kinds.natural facts s <> Some Value_kind.Text_boxed then refuse "`Number` of anything but a string" (Some position)
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> ()
+  | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> ()
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
       let item = lowered_items facts receiver ~what:"" (Some member_at) in

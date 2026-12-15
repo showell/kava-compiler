@@ -48,7 +48,12 @@ let stop why = prerr_endline ("compare_wasm_programs: " ^ why); exit 1
    allow-list; any other program with no `.proved` is a difference. *)
 let programs_middle_lacks =
   [ (* The squares race's wasm contestant; middle copies benchmark_races/squares, whose program is examples.kava. *)
-    "races/squares_race.kava" ]
+    "races/squares_race.kava";
+    (* The canvas digests, each assembled from its scene's parts (the MANIFEST's canvas-module
+       rows); middle holds the parts (canvas/queens/queens.kava, ...), not the assembled program. *)
+    "canvas/campfire_digest.kava";
+    "canvas/corner_digest.kava";
+    "canvas/queens_digest.kava" ]
 
 (* Where [needle] first starts in [s], or None. *)
 let substring_at s needle =
@@ -71,9 +76,17 @@ let json_string s =
   Buffer.add_char b '"';
   Buffer.contents b
 
-(* A program's arguments, as the JSON list checks/wasm_programs.mjs reads:
-   its own `// arguments-json: [...]` line (an argument with a space), or
-   its own `// arguments: a b` line (words), or its untyped twin's (a
+(* The words of [s], split on any whitespace, as the Roc's
+   wasm/programs.shale splits an `// arguments:` line. *)
+let words_of_text s =
+  let spaced = String.map (fun c -> match c with '\t' | '\n' | '\r' | '\011' | '\012' -> ' ' | c -> c) s in
+  List.filter (( <> ) "") (String.split_on_char ' ' spaced)
+
+(* A program's arguments, as the JSON list checks/wasm_programs.mjs reads,
+   from its first two lines alone (the Roc's rule; a comment further down
+   is the program's own): its `// arguments-json: [...]` line (an argument
+   with a space), or its `// arguments: a b` line (words split on any
+   whitespace), or its untyped twin's (a
    kava/tests/wasm port's original under wasm/tests, which keeps the line),
    or the MANIFEST's `race-input` for it; else none. *)
 let program_arguments ~races source =
@@ -82,13 +95,13 @@ let program_arguments ~races source =
     else
       List.find_map
         (fun line ->
-          match String.starts_with ~prefix:"// arguments-json: " line, String.starts_with ~prefix:"// arguments: " line with
-          | true, _ -> Some (String.sub line 19 (String.length line - 19))
+          match String.starts_with ~prefix:"// arguments-json:" line, String.starts_with ~prefix:"// arguments:" line with
+          | true, _ -> Some (String.trim (String.sub line 18 (String.length line - 18)))
           | _, true ->
-              let words = List.filter (( <> ) "") (String.split_on_char ' ' (String.sub line 14 (String.length line - 14))) in
+              let words = words_of_text (String.sub line 13 (String.length line - 13)) in
               Some ("[" ^ String.concat "," (Long_lists.map json_string words) ^ "]")
           | _ -> None)
-        (file_lines path)
+        (List.filteri (fun i _ -> i < 2) (file_lines path))
   in
   let twin =
     let marker = "/kava/tests/wasm/" in
@@ -143,6 +156,7 @@ let () =
       let manifest = Buffer.create 4096 in
       let refused = ref 0 and kava_refused = ref 0 and kava_bugs = ref 0 and census_differ = ref 0 in
       let census_lines = Buffer.create 4096 in
+      let lacked_seen = ref [] in
       let total = ref { Wasm_lowering.Lower_traps.traps = 0; checked = 0; kept = 0 } in
       let expected_traps = ref 0 in
       let middle_programs = Filename.concat (Filename.dirname oracles) "middle/programs" in
@@ -174,8 +188,10 @@ let () =
                 else None
               in
               let expected =
-                if relative_to_programs <> None && not (List.mem (Option.get relative_to_programs) programs_middle_lacks) then begin
-                  let relative = String.sub source (String.length programs_prefix) (String.length source - String.length programs_prefix) in
+                match relative_to_programs with
+                | Some relative when List.mem relative programs_middle_lacks -> lacked_seen := relative :: !lacked_seen; census.traps
+                | None -> census.traps
+                | Some relative -> begin
                   let proved = Filename.concat middle_programs (relative ^ ".proved") in
                   let held =
                     if not (Sys.file_exists proved) then None
@@ -191,7 +207,6 @@ let () =
                       Printf.printf "DIFFER %s: no `.proved` trap count at %s\n" source proved;
                       census.traps
                 end
-                else census.traps
               in
               expected_traps := !expected_traps + expected;
               let recorded = census.checked + census.kept in
@@ -221,6 +236,15 @@ let () =
         Printf.printf "DIFFER oracles/wasm/census.txt: this run's census (%s) is not the held one\n"
           (Filename.concat output "census.txt")
       end;
+      (* Each entry of programs_middle_lacks names a program compiled here:
+         an entry that names none is stale, a difference. *)
+      List.iter
+        (fun relative ->
+          if not (List.mem relative !lacked_seen) then begin
+            incr census_differ;
+            Printf.printf "DIFFER programs_middle_lacks: %s names no compiled program\n" relative
+          end)
+        programs_middle_lacks;
       (* The `.wasm-refusal` programs: each compiled, its outcome held. *)
       let refusal_lines = Buffer.create 4096 in
       let lowering_refused = ref 0 and kava_refused_too = ref 0 and compiled_too = ref 0 in

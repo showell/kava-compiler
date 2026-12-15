@@ -1,0 +1,8 @@
+// Math.PI and Math.E, the doubles JavaScript's are, and `/` of integers,
+// which answers a number; held to node.
+console.log(Math.PI, Math.E, Math.PI * 2, Math.E * Math.E, -Math.PI, Math.PI === 3.141592653589793);
+const n: i32 = 7;
+const m: i64 = -9007199254740991;
+console.log((n - 1) / 2, n / 2, n / 0, -n / 0, 0 / n, toNumber(m) / 3);
+const ratio: number = n / 4;
+console.log(ratio, Math.floor(ratio * Math.PI));

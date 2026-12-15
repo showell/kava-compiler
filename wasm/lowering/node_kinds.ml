@@ -67,6 +67,7 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
     when natural facts left = Some Value_kind.Text_boxed || natural facts right = Some Value_kind.Text_boxed ->
       site_kind facts Typing_facts.Binary_operation position ~what:"a string's `+`" ~expected:(Some Value_kind.Text_boxed)
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (Value_kind.Array_boxed Kava_types.Text)
+  | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> Some Value_kind.F64
   | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object_boxed _) -> true | _ -> false) ->
       site_kind facts Typing_facts.Member_read position ~what:"a field read" ~expected:None
   | Member { key = "length"; position; _ } ->
@@ -102,9 +103,13 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
      is one (kava widens an i32 beside a number), a fractional literal a
      number (arm_kind: `k + 0.5` is a number's sum). An operation of bare
      literals alone has none: typing keeps it as a literal. *)
-  | Binary { left; right; position; _ } -> (
+  | Binary { operator; left; right; position; _ } -> (
       match natural facts left, natural facts right with
       | None, None -> None
+      | _ when operator = Divide ->
+          (* `/` answers a number, its integer operands widened (kava refuses
+             it where the answer could need an i64's range: divTrunc). *)
+          site_kind facts Typing_facts.Binary_operation position ~what:"a division" ~expected:(Some Value_kind.F64)
       | _ -> (
           match arm_kind facts left, arm_kind facts right with
           | Some Value_kind.F64, _ | _, Some Value_kind.F64 ->

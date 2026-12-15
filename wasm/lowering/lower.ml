@@ -497,6 +497,10 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
           | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.I64)
       | _ -> known ctx ~kind:Value_kind.F64 operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.F64)
   | Unary { operator = Plus; operand; _ } -> value ctx ~hint operand
+  (* Math's constants, the doubles JavaScript's are, bit for bit. *)
+  | Member { receiver = Name ("Math", Global _, _); key = ("PI" | "E") as key; _ } ->
+      add ctx (Wasm_instr.F64_const (if key = "PI" then 0x1.921fb54442d18p+1 else 0x1.5bf0a8b145769p+1));
+      Some Value_kind.F64
   (* process.argv: the runtime's array of strings (Arguments_runtime),
      made at its first read and kept in its global: WASI's argument 0
      twice, then the program's own, as node gives them. *)

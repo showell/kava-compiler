@@ -2,9 +2,9 @@
    text: process.argv, made from WASI's args_sizes_get and args_get, and
    Number(s) of a string. Arguments.roc's two routines, ported line for
    line from roc-js-interpreter's wasm/roc/Arguments.roc and held byte for
-   byte by runtime.txt. A module gets them only when its program uses them:
-   both when it uses either, the one it can't call a stub; else none, so a
-   module that uses neither is what it was before them.
+   byte by runtime.txt. Every module gets both, just past the runtime block
+   (Program_module), each its body where the program uses it and a stub
+   where it doesn't, so every index is one fixed fact.
 
    process.argv is an array of strings made once, at the first call of
    array, and kept in a global: items 0 and 1 are both WASI's argument 0
@@ -155,8 +155,9 @@ let number_instructions ~trap ~text_at =
       Wasm_instr.Select; num F64_mul ];
   ]
 
-(* The routines a module gets after Printing's: both when its program uses
-   either, the one it can't call a stub, else none. Given what it uses and
+(* The two routines after Printing's: both when [uses] names either, the
+   one it doesn't name a stub, else none (Program_module asks for both and
+   makes each a stub where its program doesn't use it). Given what it uses and
    where the module puts what they call: allocate, Arrays' new and
    value_push, the two imports, the global array keeps its array in, the
    trap routine, and number_text's constant's address when the program

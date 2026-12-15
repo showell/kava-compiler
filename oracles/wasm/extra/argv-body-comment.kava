@@ -1,0 +1,7 @@
+// process.argv where the program's own comment, below its first two
+// lines, reads like an arguments line: it is the program's, not its
+// arguments (the Roc's rule reads lines 1 and 2 alone).
+// arguments-free.
+// arguments: ignored words here
+const args: string[] = process.argv;
+console.log(args.length);

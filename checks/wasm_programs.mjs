@@ -1,7 +1,7 @@
 // The wasm programs' compare, its running half (scripts/wasm_programs_compare.shale
 // runs it): the folder checks/compare_wasm_programs.ml wrote. Each module in
 // its manifest.txt is run by `_start` under a WASI host of fd_write (files 1
-// and 2), proc_exit, args_sizes_get and args_get (argument 0 the module's
+// and 2), proc_exit, args_sizes_get and args_get (argument 0 the program's
 // file name, then the program's own, the manifest row's third field, a JSON
 // list of strings); what it wrote to file 1, then file 2, then
 // `[exit <n>]`, must equal its `.wasm-run` oracle byte for byte. A wasm
@@ -22,7 +22,9 @@ for (const row of rows) {
   if (row === "") continue;
   const [file, oracle, argumentsJson] = row.split("\t");
   const encoder = new TextEncoder();
-  const argv = [file, ...JSON.parse(argumentsJson ?? "[]")].map((a) => encoder.encode(a + "\0"));
+  // Argument 0, which the runtime gives as argv[0] and argv[1]: the program's file name.
+  const program = oracle.split("/").pop().replace(/\.wasm-run$/, "");
+  const argv = [program, ...JSON.parse(argumentsJson ?? "[]")].map((a) => encoder.encode(a + "\0"));
   const expected = readFileSync(oracle, "utf8");
   const decoder = new TextDecoder();
   const written = { 1: [], 2: [] };
