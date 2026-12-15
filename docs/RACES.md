@@ -77,6 +77,60 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### nibble, 21,000 rounds: kava-wasm 76% slower (2026-12-15, after W9's inliner)
+
+| contestant | median | min | max | spread |
+|---|---|---|---|---|
+| roc-wasm | 20.19 s | 19.43 s | 20.28 s | 4.2% |
+| kava-wasm | 35.57 s | 35.39 s | 38.79 s | 9.6% |
+
+- **Verdict:** kava-wasm is 76% slower than roc-wasm (medians of 3; the
+  gap is far wider than either spread). At the first verdict it was 2.32x
+  slower; W9 inlines `step` and `f`, nibble's hot calls.
+- **Commit:** kava-compiler 33033c0d (merged fast-forward, so the hash is master's).
+- **Contestants:** as the first verdict's; roc-wasm's module 8488 bytes,
+  kava-wasm's 21618 bytes.
+- **Engine:** node v22.23.2, `--no-liftoff`.
+- **Box, as measured over the 6 timed runs:** steal at most 0.8%, others on
+  core 1 at most 0.0%, load 1.02 to 1.13; no other job ran. Peak memory
+  50.0 MiB for both. Every run's output matched the oracle.
+
+### fib, F(740,000): kava-wasm 2.92x slower (2026-12-15)
+
+| contestant | median | min | max | spread |
+|---|---|---|---|---|
+| roc-wasm | 65.37 s | 60.11 s | 68.46 s | 12.8% |
+| kava-wasm | 190.74 s | 182.29 s | 204.03 s | 11.4% |
+
+- **Verdict:** kava-wasm is 2.92x slower than roc-wasm (medians of 3; the
+  gap is far wider than either spread). fib's first verdict.
+- **Commit:** kava-compiler 33033c0d.
+- **Contestants:** as nibble's; roc-wasm's module 19371 bytes, kava-wasm's
+  24533 bytes.
+- **Engine:** node v22.23.2, `--no-liftoff`.
+- **Box, as measured over the 6 timed runs:** steal at most 1.1%, others on
+  core 1 at most 0.0%, load 1.00 to 1.04; no other job ran. Peak memory
+  52.7 MiB and 52.4 MiB. Every run's output matched the oracle (sha256).
+
+### squares, 400 maps: kava-wasm 100% slower (2026-12-15)
+
+| contestant | median | min | max | spread |
+|---|---|---|---|---|
+| roc-wasm | 8.45 s | 8.36 s | 9.95 s | 18.9% |
+| kava-wasm | 16.87 s | 16.17 s | 17.32 s | 6.8% |
+
+- **Verdict:** kava-wasm is 100% slower than roc-wasm (medians of 3; the
+  gap is far wider than either spread), just under 2x. squares' first
+  verdict; W9 inlines nothing in it (its module is byte for byte the one
+  before W9).
+- **Commit:** kava-compiler 33033c0d; the arguments `400 200 40 20261203`.
+- **Contestants:** as nibble's; roc-wasm's module 7759 bytes, kava-wasm's
+  23221 bytes.
+- **Engine:** node v22.23.2, `--no-liftoff`.
+- **Box, as measured over the 6 timed runs:** steal at most 0.5%, others on
+  core 1 at most 0.0%, load 0.98 to 1.07; no other job ran. Peak memory
+  50.1 MiB and 50.0 MiB. Every run's output matched the oracle.
+
 ### nibble, 21,000 rounds: kava-wasm 2.32x slower (2026-12-15)
 
 | contestant | median | min | max | spread |
