@@ -1975,12 +1975,15 @@ let () =
   same_text "near miss: a negated literal with no context has none (LANGUAGE.md: literals alone agree on no type)"
     (unary_rows "const n: number = 2;\nconsole.log(-1, n);\n") ""
 
-(* ---- Kava_program.typed's time grows with the program, not its square ---- *)
+(* ---- Kava_program.typed's words and time grow with the program, not its square ---- *)
 
 let () =
   (* The twin of read's growth: a typed program, so the type rules' walk
      meets each expect (Typing_walk.expect_held) and finds its span. *)
   let program n = "const a: number = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
+  (* The least CPU time of five runs: load on the box only adds time, so
+     the least run is the one closest to the work's own cost (the median of
+     three once read 7.5 under load, past the bound). *)
   let seconds n =
     let text = program n in
     let once () =
@@ -1988,16 +1991,31 @@ let () =
       (match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error _ -> ());
       Sys.time () -. started
     in
-    List.nth (List.sort compare [ once (); once (); once () ]) 1
+    List.fold_left Float.min infinity (List.init 5 (fun _ -> once ()))
+  in
+  let words n =
+    let text = program n in
+    Gc.full_major ();
+    let before = Gc.allocated_bytes () in
+    (match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error _ -> ());
+    (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
   in
   same_text "the typed growth program types" (match Kava_program.typed ~file:"t.kava" (program 3) with Ok _ -> "typed" | Error refusal -> refusal.why) "typed";
+  (* Words hold what typing allocates: linear 4, quadratic 16; it measured
+     4.02. They can't see the hazard this check was written for, a square
+     search over the expects that allocates nothing (planted again, it read
+     4.02 too), so time holds that, the least of five: the linear walk
+     measured 3.6 to 4.6, with the box loaded or not, and the planted
+     search 8.3. The bound is 6, not read's 8: at these sizes the walk's
+     linear work still dominates. At 4,000 against 16,000 the planted
+     search read only 6.1 to 7.2, too near the bound, so the sizes stay. *)
+  let word_ratio = words 32_000 /. Float.max (words 8_000) 1.0 in
+  if word_ratio >= 6.0 then Printf.printf "typed at 32000 expects against 8000: words ratio %.2f\n" word_ratio;
+  check "typed at 32,000 expects allocates under 6 times its words at 8,000 (linear 4, quadratic 16)" (word_ratio < 6.0);
   let small = seconds 8_000 and large = seconds 32_000 in
   let ratio = large /. Float.max small 0.001 in
-  (* The bound is 6, not read's 8: at these sizes the walk's linear work
-     still dominates, so a square search over the expects measured 7.5,
-     and the linear walk 3.9. *)
-  if ratio >= 6.0 then Printf.printf "typed at 32000 expects against 8000: median ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
-  check "typed at 32,000 expects takes under 6 times its time at 8,000 (a square search measured 7.5)" (ratio < 6.0)
+  if ratio >= 6.0 then Printf.printf "typed at 32000 expects against 8000: least-of-5 ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
+  check "typed at 32,000 expects takes under 6 times its time at 8,000, least of five (a square search measured 8.3)" (ratio < 6.0)
 
 (* ---- The canvas host's functions in typed code (Builtin_table's
    `canvas` rows): each called right is typed, beside its near misses, a
