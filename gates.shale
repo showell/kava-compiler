@@ -80,6 +80,9 @@ const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the 
 -- the runtime's modules and runs their cases. Held exactly; moves as W2b-W2d
 -- port bodies.
 const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identical; kept 1024 of 1024; areas 4 of 4; constants 1 of 1"
+-- W3 onward: whole kava programs lowered to wasm, run under node, each held
+-- byte for byte to its .wasm-run oracle; the rest refused "not compiled yet".
+const WASM_RUNS = "WASM RUNS: 4 of 125 run and match; 121 refused not compiled yet; 0 differ"
 const WASM_RUNTIME_RUN = "validated 8 of 8 modules; ran 6614 of 6614 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
@@ -460,6 +463,21 @@ function wasm_runtime()
   print("ok   3 wasm runtime: " .. WASM_RUNTIME .. "; " .. WASM_RUNTIME_RUN .. " (" .. r.ms .. " ms)")
 end
 
+-- Gate 3's whole programs on wasm: compile each, run it under node, and hold
+-- the count line to WASM_RUNS.
+function wasm_programs()
+  local r = run({"shale", "scripts/wasm_programs_compare.shale"}, {timeout_ms = 300000, tail = 40})
+  local m = re_find(r.out, "WASM RUNS: [^\n]*")
+  if r.ended ~= "exit" or r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 wasm programs failed: a compiled program differs from its .wasm-run (above)")
+  end
+  if m.text ~= WASM_RUNS then
+    fail(WHO .. ": 3 wasm programs: the compare now says\n  " .. m.text .. "\nwhere gates.shale's WASM_RUNS holds\n  " .. WASM_RUNS)
+  end
+  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+end
+
 function main()
   gate("1 build", {"dune", "build"})
   wasm_independent()
@@ -556,6 +574,7 @@ function main()
   vm_end_to_end()
   wasm_validate()
   wasm_runtime()
+  wasm_programs()
   -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
   -- checks/linear_time/): each probe at N and 4N, held by the words the
   -- OCaml runtime allocates (linear 4, quadratic 16; fails past 5), and a
