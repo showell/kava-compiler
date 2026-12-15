@@ -16,6 +16,12 @@ let i64_const n = Wasm_instr.I64_const n
 let f64_const x = Wasm_instr.F64_const x
 let num op = Wasm_instr.Numeric op
 
+(* The parts' instructions in order, one list: the Roc's `.concat` chains,
+   walked without the stack (List.rev_append and fold_left are tail
+   recursive, where (@) recurses once per item). *)
+let instructions parts =
+  List.rev (List.fold_left (fun reversed part -> List.rev_append part reversed) [] parts)
+
 let block = Wasm_instr.Block Block_type.Empty
 let loop = Wasm_instr.Loop Block_type.Empty
 let if_ = Wasm_instr.If Block_type.Empty

@@ -70,11 +70,11 @@ let read_type = function
   | "i32" -> Value_type.I32 | "i64" -> I64 | "f32" -> F32 | "f64" -> F64
   | other -> failwith ("compare_wasm_runtime: a type `" ^ other ^ "`")
 
-let types_text types = String.concat "," (List.map type_text types)
+let types_text types = String.concat "," (Long_lists.map type_text types)
 
 let read_types = function
   | "" | "-" -> []
-  | text -> List.map read_type (String.split_on_char ',' text)
+  | text -> Long_lists.map read_type (String.split_on_char ',' text)
 
 (* `(<types>)->(<types>)` read back as a function type. *)
 let read_signature text =
@@ -149,7 +149,7 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
   let types = ref [] in
   let type_index signature =
     let rec find i = function
-      | [] -> types := !types @ [ signature ]; i
+      | [] -> types := Long_lists.append !types [ signature ]; i
       | s :: rest -> if s = signature then i else find (i + 1) rest
     in
     Type_index.of_int (find 0 !types)
@@ -175,7 +175,7 @@ let variant_module ~first ~area ~(block : Runtime.t) ~(signatures : function_typ
           body = Array.of_list routine.body; code_name = Some Runtime.routine_names.(offset) })
   in
   let exports =
-    List.concat
+    Long_lists.concat_map Fun.id
       (List.init Runtime.count (fun offset ->
            match block.routines.(offset) with
            | Runtime.Body _ ->
@@ -215,8 +215,9 @@ let unit_cases ~area ~file ~every_call_file =
   ] in
   let texts = area + Memory_layout.booleans_offset in
   let call f name args out err exit = Printf.sprintf "call\t%s\t%s\t%s\t%s\t%s\t%d" f name args out err exit in
-  List.map (fun xy -> Printf.sprintf "remainder\t%s\tremainder\t%s" file xy) remainders
-  @ [
+  Long_lists.append
+  (Long_lists.map (fun xy -> Printf.sprintf "remainder\t%s\tremainder\t%s" file xy) remainders)
+  [
     call file "boolean_print" "0" "false\\n" "" 0;
     call file "boolean_print" "1" "true\\n" "" 0;
     call file "boolean_write" "1" "true " "" 0;
@@ -270,7 +271,7 @@ let () =
                else differ counts (Printf.sprintf "area heap=%b table_kept=%b" heap table_kept))
       | [ "body"; first; area; numbers; frees; offset; name; signature; locals; hex ] ->
           let first = int_field "first" first and area = int_field "area" area in
-          if not (List.mem (first, area) !points) then points := !points @ [ (first, area) ];
+          if not (List.mem (first, area) !points) then points := Long_lists.append !points [ (first, area) ];
           let every_call = bit (field "numbers" numbers) and frees = bit (field "frees" frees) in
           let offset = int_of_string offset in
           signatures.(offset) <- read_signature signature;

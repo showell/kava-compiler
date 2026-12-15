@@ -20,25 +20,29 @@ let file_written ~area ~file ~wrote =
   let address = 0 and count = 1 in
   let iovec = i32_const area in
   let written = i32_const (area + Memory_layout.written_offset) in
-  [ block; loop; local_get count; num I32_eqz; Wasm_instr.Br_if 1 ]
-  @ [ iovec; local_get address; i32_store_word ]
-  @ [ i32_const (area + Memory_layout.iovec_count_offset); local_get count; i32_store_word ]
-  @ [ i32_const file; iovec; i32_const 1; written; call 0 ]
-  @ [ if_; Wasm_instr.Unreachable; Wasm_instr.End ]
-  @ [ written; i32_load_word; local_set wrote ]
-  @ [ local_get address; local_get wrote; num I32_add; local_set address ]
-  @ [ local_get count; local_get wrote; num I32_sub; local_set count;
-      Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ]
+  instructions [
+    [ block; loop; local_get count; num I32_eqz; Wasm_instr.Br_if 1 ];
+    [ iovec; local_get address; i32_store_word ];
+    [ i32_const (area + Memory_layout.iovec_count_offset); local_get count; i32_store_word ];
+    [ i32_const file; iovec; i32_const 1; written; call 0 ];
+    [ if_; Wasm_instr.Unreachable; Wasm_instr.End ];
+    [ written; i32_load_word; local_set wrote ];
+    [ local_get address; local_get wrote; num I32_add; local_set address ];
+    [ local_get count; local_get wrote; num I32_sub; local_set count;
+      Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
+  ]
 
 (* A number printed, then its separator: -0 as `-0`, any other by
    number_text into the area's buffer. *)
 let number_printed_instructions ~write_all ~number_text ~area ~separator =
   let buffer = i32_const (area + Memory_layout.buffer_offset) in
   let minus_zero = i32_const (area + Memory_layout.minus_zero_offset) in
-  [ local_get 0; num I64_reinterpret_f64; i64_const Int64.min_int; num I64_eq; if_ ]
-  @ [ minus_zero; i32_const 2; call write_all; Wasm_instr.Else ]
-  @ [ buffer; local_get 0; buffer; call number_text; call write_all; Wasm_instr.End ]
-  @ [ i32_const separator; i32_const 1; call write_all ]
+  instructions [
+    [ local_get 0; num I64_reinterpret_f64; i64_const Int64.min_int; num I64_eq; if_ ];
+    [ minus_zero; i32_const 2; call write_all; Wasm_instr.Else ];
+    [ buffer; local_get 0; buffer; call number_text; call write_all; Wasm_instr.End ];
+    [ i32_const separator; i32_const 1; call write_all ];
+  ]
 
 (* A boolean printed, then its separator. A boolean's i32 is 0 or 1, so
    "falsetrue" gives its text: false from the start, 5 bytes, or true 5
@@ -55,15 +59,17 @@ let boolean_printed_instructions ~write_all ~area ~separator =
 let trap_instructions ~area ~number_text =
   let buffer = i32_const (area + Memory_layout.buffer_offset) in
   let written = file_written ~area ~file:2 ~wrote:6 in
-  written
-  @ [ local_get 3; if_; buffer; local_get 2; buffer; call number_text; local_set 1; local_set 0 ]
-  @ written
-  @ [ local_get 4; local_set 0; local_get 5; local_set 1 ]
-  @ written
-  @ [ Wasm_instr.End ]
-  @ [ i32_const (area + Memory_layout.space_offset + 1); local_set 0; i32_const 1; local_set 1 ]
-  @ written
-  @ [ i32_const 1; call 1; Wasm_instr.Unreachable ]
+  instructions [
+    written;
+    [ local_get 3; if_; buffer; local_get 2; buffer; call number_text; local_set 1; local_set 0 ];
+    written;
+    [ local_get 4; local_set 0; local_get 5; local_set 1 ];
+    written;
+    [ Wasm_instr.End ];
+    [ i32_const (area + Memory_layout.space_offset + 1); local_set 0; i32_const 1; local_set 1 ];
+    written;
+    [ i32_const 1; call 1; Wasm_instr.Unreachable ];
+  ]
 
 (* Printing.roc's own routines that this module writes, by name; Runtime
    places each at its offset (the remainder is Remainder's, and

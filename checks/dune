@@ -48,5 +48,5 @@
 (executable
  (name compare_wasm_runtime)
  (modules compare_wasm_runtime)
- (libraries wasm_backend)
+ (libraries compiler wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
