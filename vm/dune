@@ -4,8 +4,9 @@
 ; layer by layer"), and node_globals.ml, moved by hand. Written by hand
 ; since, each with an .mli: text_value (a string's value), run_status (how
 ; a run stands, and the one refusal exception), heap_store (the cells and
-; the free list), builtin_arguments (a builtin's arguments) and
-; machine.mli over Machine. The bytecode
+; the free list), builtin_arguments (a builtin's arguments),
+; string_to_number (`Number(s)`'s reading of a text) and machine.mli over
+; Machine. The bytecode
 ; printer, a sixteenth, retired with the bytecode oracle at the cutover's
 ; S8. They read the hand Ast alone. The name lint (scripts/name_lint.shale) does not read
 ; this folder yet: its renames are the improvement pass's.

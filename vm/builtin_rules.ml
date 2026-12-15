@@ -291,6 +291,16 @@ let evaluated_2 = (Builtin_arguments.number_at arguments 1) in
 | Heap.String_of -> ((match (Value_rules.text_of ((machine : Value_rules.machine).store) (Builtin_arguments.at arguments 0)) with
 | Ok (phrase) -> (({ machine = machine; value = Heap.Text ((Text_value.of_string (phrase))) } : Value_rules.got))
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site)))))))))
+(* Number() is 0; Number(s) is StringToNumber (vm/string_to_number.mli). An
+   object's number calls its valueOf or toString, which the VM doesn't. *)
+| Heap.Number_of when not (Builtin_arguments.is_given arguments 0) -> (({ machine = machine; value = Heap.Number (0.0) } : Value_rules.got))
+| Heap.Number_of -> ((match (Builtin_arguments.at arguments 0) with
+| Heap.Number (x) -> (({ machine = machine; value = Heap.Number (x) } : Value_rules.got))
+| Heap.Text (text) -> (({ machine = machine; value = Heap.Number ((String_to_number.of_text ((Text_value.to_string (text))))) } : Value_rules.got))
+| Heap.Boolean (b) -> (({ machine = machine; value = Heap.Number ((if b then 1.0 else 0.0)) } : Value_rules.got))
+| Heap.Null -> (({ machine = machine; value = Heap.Number (0.0) } : Value_rules.got))
+| Heap.Undefined -> (({ machine = machine; value = Heap.Number (Float.nan) } : Value_rules.got))
+| Heap.Reference (_) -> ((Value_rules.fault_got (machine) (("unsupported: Number of an object" ^ ((Value_rules.line_note (site)))))))))
 | Heap.From_char_code -> (begin
 let bytes = ref (Rlist.empty) in
 let ok = ref (true) in
@@ -393,7 +403,7 @@ let array = (Value_rules.alloc (!s) (Heap.Namespace ("Array", Heap.Properties.of
 s := (array : Value_rules.got).machine;
 let is_integer = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Is_integer, Heap.Properties.created ()))) in
 s := (is_integer : Value_rules.got).machine;
-let number = (Value_rules.alloc (!s) (Heap.Namespace ("Number", Heap.Properties.of_list (Rlist.of_list [ ({ key = "isInteger"; value = (is_integer : Value_rules.got).value } : Heap.property); ({ key = "MAX_SAFE_INTEGER"; value = Heap.Number (9007199254740991.0) } : Heap.property) ])))) in
+let number = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Number_of, Heap.Properties.of_list (Rlist.of_list [ ({ key = "isInteger"; value = (is_integer : Value_rules.got).value } : Heap.property); ({ key = "MAX_SAFE_INTEGER"; value = Heap.Number (9007199254740991.0) } : Heap.property) ])))) in
 s := (number : Value_rules.got).machine;
 let made' = ref ((let evaluated_7 = ({ name = "NaN"; value = Heap.Number ((F64.div_by (0.0) (0.0))) } : globals_name_value) in
 let evaluated_8 = ({ name = "Infinity"; value = Heap.Number ((F64.div_by (1.0) (0.0))) } : globals_name_value) in

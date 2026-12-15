@@ -331,8 +331,9 @@ let added_text_value (store : Heap_store.t) (subject : Heap.value) : (Text_value
 let builtin_constructor (store : Heap_store.t) (subject : Heap.value) : Rstr.t option =
 (match subject with
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
-| Heap.Namespace (name, _) when (Rlist.contains ~eq:Rstr.is_eq ((Rlist.of_list [ "Object"; "Array"; "Number" ])) (name)) -> (Some (name))
+| Heap.Namespace (name, _) when (Rlist.contains ~eq:Rstr.is_eq ((Rlist.of_list [ "Object"; "Array" ])) (name)) -> (Some (name))
 | Heap.Builtin (Heap.String_of, _) -> (Some ("String"))
+| Heap.Builtin (Heap.Number_of, _) -> (Some ("Number"))
 | _ -> (None)))
 | _ -> (None))
 
