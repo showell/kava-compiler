@@ -7,9 +7,10 @@
 -- and its routines to oracles/wasm/runtime/oracle/runtime.txt and writes the
 -- block's modules and their unit cases into a fresh scratch folder; then
 -- node runs checks/wasm_runtime.mjs on it: each module validated and
--- instantiated, each case run. It prints the compare's `RUNTIME:` line and
--- node's `validated V of M modules; ran C of K cases`, or each failure and
--- fails.
+-- instantiated, each case run (the header of checks/wasm_runtime.mjs lists
+-- its kinds). It prints the compare's `RUNTIME:` line and node's `validated
+-- V of M modules; ran C of K cases; swept N of N numbers; stepped S of S
+-- heap steps`, or each failure and fails.
 
 const WHO = "scripts/wasm_runtime_compare.shale"
 const NODE_WANT = "wasm-runtime: node validates and runs the wasm runtime's modules"

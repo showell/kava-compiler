@@ -7,6 +7,9 @@
 //   call <file> <export> <args> <stdout> <stderr> <exit> [<answer>]
 //   js <file> <export> <args>                      held to JavaScript's own
 //   pages <file> <n>                               the memory's pages now
+//   sweep <file>                                   number_text over the generated numbers (sweep)
+//   heap <file> <0|1>                              the arrays' and objects' scenario (heapScenario), the module keeping or freeing
+//   arguments <file>                               process.argv and Number of text (argumentsScenario)
 //
 // A `js` case's expectation is computed here, by the string operation its
 // export names (EXPECTED below), on the same texts: what it returns and
@@ -22,8 +25,11 @@
 // it writes to files 1 and 2 (`\n` a line break); its exit is 0 for a
 // return, or proc_exit's code. The WASI host here: fd_write writes at most
 // 3 bytes a call (so write_all's loop over a short write runs), proc_exit
-// throws, the argument calls answer 0. Prints each failure, then
-// `validated V of M modules; ran C of K cases`, and exits 1 on any failure.
+// throws, and args_sizes_get and args_get hand over ARGS. A sweep, a heap
+// and an arguments case each count as one case, their numbers and steps
+// counted apart. Prints each failure, then `validated V of M modules; ran
+// C of K cases; swept N of N numbers; stepped S of S heap steps`, and
+// exits 1 on any failure.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -40,7 +46,8 @@ let out = { 1: [], 2: [] };
 // The texts the cases name as s0, s1, ...: empty, ASCII, a 2-byte and a
 // 4-byte character (a surrogate pair), U+E000, the longest (1000 bytes).
 const TEXTS = ["", "abc", "é😀b", "abd", "\uE000", "😀", "ab", "abcabc", "b", "c", "x".repeat(1000), "d",
-  "  42 ", "-0", "+7", "0", "123456789012345", "\t\n 9\r", "-123456789012345", "007"];
+  "  42 ", "-0", "+7", "0", "123456789012345", "\t\n 9\r", "-123456789012345", "007",
+  "1234567890123456", "1.5", "+", "abc", "\u00A07"];
 const TEXTS_AT = 32768;
 const TAG = 0xFFFAn << 48n;
 
@@ -107,14 +114,14 @@ const EXPECTED = {
 // Where number_text writes in its cases: just past the texts, 8-aligned,
 // with GUARD_BYTES of GUARD after the most it may write (25 bytes), so a
 // write past its count shows.
-const WRITE_AT = Math.ceil(TEXTS_END / 8) * 8;
+const WRITE_AT = Math.ceil(TEXTS_END / 8) * 8 + 8;
 const MOST_WRITTEN = 25;
 const GUARD = 0xA5;
 const GUARD_BYTES = 8;
 const WRITES_TEXT = new Set(["number_text"]);
 
 function guarded() {
-  new Uint8Array(memory.buffer, WRITE_AT, MOST_WRITTEN + GUARD_BYTES).fill(GUARD);
+  new Uint8Array(memory.buffer, WRITE_AT - GUARD_BYTES, GUARD_BYTES + MOST_WRITTEN + GUARD_BYTES).fill(GUARD);
 }
 
 // The text number_text wrote, quoted, or why it is wrong: a count past the
@@ -122,7 +129,9 @@ function guarded() {
 function writtenText(count) {
   const bytes = new Uint8Array(memory.buffer, WRITE_AT, MOST_WRITTEN + GUARD_BYTES);
   if (count > MOST_WRITTEN) return `(a count of ${count})`;
-  if (bytes[count] !== GUARD) return `(a byte past its ${count} changed)`;
+  for (let k = count; k < MOST_WRITTEN + GUARD_BYTES; k++) if (bytes[k] !== GUARD) return `(a byte past its ${count} changed, at ${k})`;
+  const below = new Uint8Array(memory.buffer, WRITE_AT - GUARD_BYTES, GUARD_BYTES);
+  if (!below.every((b) => b === GUARD)) return "(a byte below its start changed)";
   return `"${new TextDecoder().decode(bytes.subarray(0, count))}"`;
 }
 
@@ -221,11 +230,20 @@ function heapScenario(ex, freeing) {
     s.check(codeAt(record - 8) === L.code, `${L.name}: new's header code ${codeAt(record - 8)}`);
     s.check(word32(record) === 0 && Number(word(record + 8)) * (1 << L.shift) >= 32, `${L.name}: new's length and room`);
     const mirror = [];
+    // The capacity node expects: new's 32 bytes of items, then at each
+    // push onto a full record twice its items' bytes and the header, up to
+    // a power of two, less the header.
+    let capacity = 32 >> L.shift;
+    s.check(Number(word(record + 8)) === capacity, `${L.name}: new's capacity`);
     for (let i = 0; i < 70; i++) {
       const x = L.value(i);
+      if (mirror.length >= capacity) {
+        const asked = (capacity << (L.shift + 1)) + 8;
+        capacity = ((1 << (32 - Math.clz32(asked - 1))) - 8) >> L.shift;
+      }
       mirror.push(x);
       s.check(L.push(array, x) === mirror.length, `${L.name}: push ${i} answers the length`);
-      s.check(Number(word(record + 8)) >= mirror.length, `${L.name}: capacity at least the length after ${i}`);
+      s.check(Number(word(record + 8)) === capacity, `${L.name}: capacity ${word(record + 8)} after push ${i}, node expects ${capacity}`);
     }
     const items = word32(record + 16);
     s.check(items !== record + 24 && codeAt(items - 8) === L.grown, `${L.name}: grown items' block kind ${codeAt(items - 8)}`);
@@ -236,8 +254,16 @@ function heapScenario(ex, freeing) {
     const y = L.value(3);
     mirror[5] = y;
     s.check(same(L.store(array, 5, y), y) && same(L.item(array, 5), y), `${L.name}: store inside`);
+    // Guards past the length, then the store at the length (a push), then
+    // every item again and the guards: a store writes its item alone.
+    const stride = 1 << L.shift;
+    const guardFrom = word32(record + 16) + (mirror.length + 1) * stride;
+    const guardTo = word32(record + 16) + Number(word(record + 8)) * stride;
+    new Uint8Array(memory.buffer, guardFrom, Math.max(0, guardTo - guardFrom)).fill(GUARD);
     mirror.push(y);
     s.check(same(L.store(array, mirror.length - 1, y), y) && word32(record) === mirror.length, `${L.name}: store at the length pushes`);
+    s.check(mirror.every((x, j) => same(L.item(array, j), x)), `${L.name}: every item reads back after the stores`);
+    s.check(new Uint8Array(memory.buffer, guardFrom, Math.max(0, guardTo - guardFrom)).every((b) => b === GUARD), `${L.name}: the bytes past the length are untouched`);
     s.traps(() => L.store(array, mirror.length + 1, y), `${L.name}: store past the length`);
   }
   // new with items asked: the record's room the items' bytes, at least 32.
@@ -300,6 +326,9 @@ function heapScenario(ex, freeing) {
   return s;
 }
 
+// The text Number stops with (Arguments.roc's number_text), held here.
+const NUMBER_STOP = "wasm: `Number` of text other than a sign and up to 15 digits is not compiled yet";
+
 // process.argv against node's own shape (the path twice, then the
 // arguments), its second call the same array; Number of text against
 // JavaScript's Number, the forms it compiles.
@@ -320,6 +349,18 @@ function argumentsScenario(ex) {
     if (k < 0) { s.check(false, `Number's text ${JSON.stringify(text)} isn't among TEXTS`); continue; }
     const got = ex.number_of_text(TAG | BigInt(places[k]));
     s.check(Object.is(got, Number(text)), `Number(${JSON.stringify(text)}): ${got}`);
+  }
+  // The texts Number stops on, through the trap routine (the deliberate
+  // divergence: node reads some, and gives NaN for the rest): 16 digits, a
+  // point, a sign alone, letters, and a non-breaking space, which
+  // JavaScript trims and the runtime doesn't.
+  for (const text of ["1234567890123456", "1.5", "+", "abc", "\u00A07"]) {
+    const k = TEXTS.indexOf(text);
+    out = { 1: [], 2: [] };
+    let code = 0;
+    try { ex.number_of_text(TAG | BigInt(places[k])); } catch (e) { if (e instanceof Exit) code = e.code; else code = -1; }
+    const stderr = new TextDecoder().decode(new Uint8Array(out[2]));
+    s.check(code === 1 && stderr === NUMBER_STOP + "\n", `Number(${JSON.stringify(text)}) stops: exit ${code}, wrote ${JSON.stringify(stderr)}`);
   }
   return s;
 }
