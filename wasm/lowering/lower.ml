@@ -13,9 +13,14 @@
    context's kind (a hint): an integer context's literal is an i64.const.
 
    Strings (W5): a string is the runtime's (String_layout), a NaN-boxed
-   i64; a module that uses one gets the heap. No value is freed: those
-   frees are W8's (the design's 3.7). Only an array's or an object's
+   i64; a module that uses one gets the heap. An array's or an object's
    growth frees the block it leaves (Program_module).
+
+   Frees (W8's L3), in a module with no exports only: each allocation site
+   whose value never leaves its function (Escapes: Local or Passed_down)
+   keeps its newest value in a site local, from 0, and each `return` and a
+   void function's falling end release it (Frees_runtime). `_start`'s are
+   never released at its end: the run ends there.
 
    Arrays and objects (W6): each a NaN-boxed i64 of the runtime's, an
    array's items laid out by its items' type (Item_layout), an object's
@@ -44,6 +49,9 @@ type shared = {
   mutable arguments_called : bool;  (* process.argv is read *)
   mutable number_text_at : int option;  (* Number(s) is called: its stop text's address *)
   census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
+  frees : Escapes.t option;  (* the escape facts, in a module that frees; None with exports *)
+  frees_called : bool array;  (* each Frees_runtime routine a code calls *)
+  released_sites : (string, int * Escapes.form) Hashtbl.t;  (* a function's sites whose value never leaves it (find_all) *)
 }
 
 (* The module's fixed indexes (Program_module's header): the imports
@@ -62,7 +70,7 @@ let function_index (shared : shared) binding =
   | Some (order, _) -> shared.start_index + 1 + order
   | None -> invalid_arg "Lower: a call of no top-level function"
 
-let shared_of_facts facts ~census =
+let shared_of_facts facts ~census ~frees =
   let start_index = Module_imports.start_index ~exported:(Program_facts.is_exported facts) in
   {
     facts;
@@ -79,6 +87,20 @@ let shared_of_facts facts ~census =
     reads_called = false;
     arguments_called = false;
     number_text_at = None;
+    frees;
+    frees_called = Array.make Frees_runtime.count false;
+    released_sites =
+      (let by_owner = Hashtbl.create 16 in
+       Option.iter
+         (fun escapes ->
+           List.iteri
+             (fun n (s : Escapes.site) ->
+               match s.outcome, s.form with
+               | (Local | Passed_down), form when form <> Escapes.Grown -> Hashtbl.add by_owner s.owner (n, form)
+               | _ -> ())
+             (Escapes.sites escapes))
+         frees;
+       by_owner);
   }
 
 (* A text's address among the constants, from Memory_layout.data_start,
@@ -123,6 +145,8 @@ type context = {
   mutable local_types : Value_type.t list;  (* reversed, past the parameters *)
   mutable loops : loop_labels list;
   result : Value_kind.t option;
+  slots : (int, int) Hashtbl.t;  (* a site's number: the local holding its newest value *)
+  mutable released : (int * Escapes.form) list;  (* the slots each return and a void function's end release *)
 }
 
 let add ctx instruction = Code.add ctx.code instruction
@@ -136,11 +160,18 @@ let runtime_call ctx offset =
 
 let own_routine offset = Runtime.own_offset + offset
 
+(* The frees' group (Frees_runtime), just past Arguments', in every module. *)
+let frees_first shared = shared.runtime_first + Runtime.count + arguments_count
+
+let frees_call ctx index =
+  ctx.shared.frees_called.(index) <- true;
+  add ctx (Wasm_instr.Call (Func_index.of_int (frees_first ctx.shared + index)))
+
 (* A String_reads routine (charCodeAt, indexOf, a for-of's character): its
-   group follows the runtime block, in a module whose codes call one. *)
+   group follows the frees', in a module whose codes call one. *)
 let read_call ctx index =
   ctx.shared.reads_called <- true;
-  add ctx (Wasm_instr.Call (Func_index.of_int (ctx.shared.runtime_first + Runtime.count + arguments_count + index)))
+  add ctx (Wasm_instr.Call (Func_index.of_int (frees_first ctx.shared + Frees_runtime.count + index)))
 
 (* An Arguments routine (process.argv's array, Number of a string), in its
    group just past the block. *)
@@ -457,9 +488,40 @@ let field_stored ctx (kind : Value_kind.t) ~offset =
   in
   add ctx (Wasm_instr.Store (Memory_access.store op ~align ~offset))
 
+(* The value of the site [e] just made, on the stack, kept in its slot when
+   it has one (the slot's earlier value left as it is). *)
+let site_kept ctx (e : expression) =
+  match ctx.shared.frees with
+  | None -> ()
+  | Some escapes -> (
+      match Escapes.site_index escapes e with
+      | Some n -> (
+          match Hashtbl.find_opt ctx.slots n with
+          | Some slot -> add ctx (Wasm_instr.Local_tee (Local_index.of_int slot))
+          | None -> ())
+      | None -> ())
+
+(* The value in [slot], made by a site of [form], released. *)
+let slot_released ctx slot (form : Escapes.form) =
+  local_get ctx slot;
+  numeric ctx Numeric_op.I32_wrap_i64;
+  match form with
+  | Text_joined | Text_appended | Templated | Sliced | Joined -> frees_call ctx Frees_runtime.release_text_routine
+  | Array_literal -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
+  | Object_literal -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
+  | Grown -> invalid_arg "Lower: a push's growth released"
+
+(* Each slot released, before a `return` or a void function's end. *)
+let slots_released ctx = List.iter (fun (slot, form) -> slot_released ctx slot form) ctx.released
+
 (* Lowers [e], leaving its value; its kind, or None for a void call. A
    bare literal takes [hint]. *)
 let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
+  let kind = lowered ctx ~hint e in
+  site_kept ctx e;
+  kind
+
+and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
   let facts = ctx.shared.facts in
   match e with
   | Number (f, _) -> (
@@ -1110,7 +1172,7 @@ let printed ctx arguments =
           runtime_call ctx (print_routine kind ~is_last))
     evaluated
 
-let combined ctx place operator value_expression ~position ~is_wanted =
+let combined ctx place operator value_expression ~site ~position ~is_wanted =
   let kind = place_kind place in
   if kind = Value_kind.Text_boxed then begin
     (* `s += e`: s read first, then e, joined. *)
@@ -1118,6 +1180,7 @@ let combined ctx place operator value_expression ~position ~is_wanted =
     let a = piece_made ctx Value_kind.Text_boxed in
     let b = piece ctx value_expression in
     pieces_joined ctx a b ~after:"";
+    Option.iter (site_kept ctx) site;
     place_written ctx place
   end
   else begin
@@ -1135,13 +1198,13 @@ let statement_expression ctx (e : expression) =
       | Set -> known ctx ~kind:(place_kind place) right; place_written ctx place
       | Combine op ->
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
-          combined ctx place op right ~position ~is_wanted
+          combined ctx place op right ~site:(Some e) ~position ~is_wanted
       | Logically _ -> invalid_arg "Lower: a logical assignment")
   | Update { target = To_name (_, slot, _); step; position; _ } ->
       let place = place_of_binding ctx (slot_binding slot) in
       let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
       combined ctx place (match step with Increment -> Add | Decrement -> Subtract) (Number (1.0, Lexer.Integer))
-        ~position ~is_wanted
+        ~site:None ~position ~is_wanted
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       printed ctx arguments
   | _ -> (
@@ -1177,11 +1240,12 @@ let rec statement ctx (s : statement) =
       statement ctx init;
       loop ctx ~labels ~test_first:test ~body ~update ~test_after:None
   | Block_statement { statements; _ } -> List.iter (statement ctx) statements
-  | Return Undefined -> add ctx Wasm_instr.Return
+  | Return Undefined -> slots_released ctx; add ctx Wasm_instr.Return
   | Return e ->
       (match ctx.result with
        | Some kind -> known ctx ~kind e
        | None -> invalid_arg "Lower: a value returned from a void function");
+      slots_released ctx;
       add ctx Wasm_instr.Return
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ }
     when (match Node_kinds.natural ctx.shared.facts iterable with Some (Array_boxed _) -> true | _ -> false) ->
@@ -1353,7 +1417,7 @@ type lowered = {
 }
 
 let finished ctx ~parameters =
-  if ctx.result <> None then add ctx Wasm_instr.Unreachable;
+  if ctx.result <> None then add ctx Wasm_instr.Unreachable else slots_released ctx;
   {
     parameters;
     results = (match ctx.result with Some k -> [ Value_kind.value_type k ] | None -> []);
@@ -1362,7 +1426,20 @@ let finished ctx ~parameters =
   }
 
 let context shared ~result ~next_local =
-  { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result }
+  { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result;
+    slots = Hashtbl.create 8; released = [] }
+
+(* A function's slots, made before its body is lowered (a `return` met
+   before a site, in a loop, still releases it): one i64 local for each
+   site of [owner]'s whose value never leaves it, Local or Passed_down,
+   but a push's growth, whose runtime frees what it leaves. *)
+let slots_made ctx ~owner =
+  List.iter
+    (fun (n, form) ->
+      let slot = new_typed_local ctx Value_type.I64 in
+      Hashtbl.replace ctx.slots n slot;
+      ctx.released <- (slot, form) :: ctx.released)
+    (List.rev (Hashtbl.find_all ctx.shared.released_sites owner))
 
 let start shared (program : program) =
   let ctx = context shared ~result:None ~next_local:0 in
@@ -1374,6 +1451,7 @@ let top_function shared (f : Program_facts.top_function) =
   let kinds = Array.of_list (Program_facts.parameter_kinds f) in
   let result = match f.signature with Some { result = Some shape; _ } -> Value_kind.of_shape shape | _ -> None in
   let ctx = context shared ~result ~next_local:(List.length definition.parameters.names) in
+  slots_made ctx ~owner:definition.name;
   let parameters =
     Long_lists.mapi
       (fun i _ ->

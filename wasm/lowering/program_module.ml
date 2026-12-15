@@ -10,8 +10,9 @@
    unused import costs a few bytes); `_start` is the function just past
    them, the top-level functions follow in written order, then
    Runtime.count routines from the block's first, then Arguments' two
-   (each a stub where unused), then String_reads' group where a code calls
-   one, then Lower_exports' wrappers. Memory 0 holds the text constants
+   (each a stub where unused), then the frees' group (Frees_runtime, each
+   a stub where unused), then String_reads' group where a code calls one,
+   then Lower_exports' wrappers. Memory 0 holds the text constants
    from Memory_layout.data_start, then the runtime's area, 8-aligned.
    Global 0 is the heap's next address (the runtime's), global 1
    process.argv's array once made, the program's top-level bindings from
@@ -41,7 +42,10 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
   | Ok () ->
       let tokens = read.typed.ruled.owned.reader.tokens in
       let census = Lower_traps.census_of_traps ~messages:(Trap_texts.messages ~file tokens) read.program_traps in
-      let shared = Lower.shared_of_facts facts ~census in
+      (* The escape facts only where values are freed: a module with exports
+         frees nothing (below). *)
+      let frees = if exported then None else Some (Escapes.of_program read facts) in
+      let shared = Lower.shared_of_facts facts ~census ~frees in
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.map (Lower.top_function shared) facts.function_order in
       let names =
@@ -51,7 +55,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
          before the constants and the runtime's calls are read, since an i32
          parameter's check adds its text and calls the trap routine. *)
       let first_wrapper =
-        shared.runtime_first + Runtime.count + Lower.arguments_count
+        Lower.frees_first shared + Frees_runtime.count
         + (if shared.reads_called then Array.length String_reads.names else 0)
       in
       let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
@@ -61,12 +65,11 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       let calls = Hashtbl.fold (fun index () calls -> index :: calls) shared.runtime_calls [] in
       (* A module that calls a string, array or object routine has the
          heap: Strings' routines, the free lists and the scratch string in
-         the area, the heap's global from the area's end. The program's
-         values are never freed (the frees are W8's, the design's 3.7), so
-         the heap only grows, but in a module with no exports an array's or
-         an object's growth frees the block it leaves, as the Roc's does
-         (the W6 plan's Q1): the runtime's own fact, which no value
-         outlives. A module with exports frees nothing (the Roc's
+         the area, the heap's global from the area's end. In a module with
+         no exports, an array's or an object's growth frees the block it
+         leaves, as the Roc's does (the W6 plan's Q1), and the program's
+         values are released where Lower proves them dead (Escapes, the
+         design's 3.7). A module with exports frees nothing (the Roc's
          Lower.roc:454): the free lists live in the runtime's area, below
          the heap mark the page sets back to before each call, so a block
          freed during a call would sit on a list above the mark, the next
@@ -119,7 +122,18 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           (Runtime.arguments ~first ~uses:{ arguments = true; numbers = true } ~sizes_import:Module_imports.sizes_import ~values_import:Module_imports.values_import
              ~global:Lower.arguments_global ~number_text_at:(Option.value ~default:0 shared.number_text_at))
       in
-      (* String_reads' group, after Arguments', only where a code calls one. *)
+      (* The frees' group (Frees_runtime), after Arguments', in every
+         module: each its body where a code calls it, else its stub. *)
+      let frees_codes =
+        Array.to_list
+          (Array.mapi
+             (fun index routine ->
+               let routine = Runtime_routine.module_routine (Runtime_routine.chosen ~wanted:shared.frees_called.(index) routine) in
+               { code_type_index = type_index routine.signature; locals = routine.locals;
+                 body = Array.of_list routine.body; code_name = Some Frees_runtime.names.(index) })
+             (Frees_runtime.routines ~free:(first + Runtime.free_routine)))
+      in
+      (* String_reads' group, after the frees', only where a code calls one. *)
       let read_codes =
         if not shared.reads_called then []
         else
@@ -130,7 +144,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                    body = Array.of_list routine.body; code_name = Some String_reads.names.(index) })
                (Runtime.reads ~first))
       in
-      if first_wrapper <> shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes + List.length read_codes
+      if first_wrapper <> shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes + List.length frees_codes + List.length read_codes
       then failwith "lowering bug: the export wrappers' first index is not past every other code";
       let wrapper_codes =
         Long_lists.map
@@ -150,7 +164,8 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           function_imports;
           codes =
             Long_lists.append lowered_codes
-              (Long_lists.append runtime_codes (Long_lists.append arguments_codes (Long_lists.append read_codes wrapper_codes)));
+              (Long_lists.append runtime_codes
+                 (Long_lists.append arguments_codes (Long_lists.append frees_codes (Long_lists.append read_codes wrapper_codes))));
           memories = [ Limits.memory ~min_pages:1 ];
           globals =
             { mutability = Mutable; initial_value = heap_start }
