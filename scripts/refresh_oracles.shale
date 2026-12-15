@@ -36,7 +36,23 @@
 --   (declared_lines),
 --   which scripts/oracle_coverage.shale reads.
 
+-- Seed-only (oracles/README.md, "Seeding"; scripts/seed_policy.shale): the
+-- oracles are this repository's own, so a run keeps every one of the
+-- layer's inputs (under oracles/front_end/inputs; a `.kava` program's are its path, `kava/tests/a.kava`)
+-- already here, byte for byte, with its MANIFEST's lines, and seeds only
+-- new ones; a layer with no MANIFEST seeds whole. `reseed=front_end` writes
+-- the whole layer again; `reseed=<path>,<path>` writes those again. It
+-- refuses uncommitted changes under the layer, and still runs the Roc
+-- over everything; what it keeps is put back after, and
+-- scripts/oracle_edit.shale recounts.
+
+use("./seed_policy.shale")
+
 const WHO = "scripts/refresh_oracles.shale"
+const SEED = {layer = "front_end", programs = "oracles/front_end/inputs", manifest = "oracles/front_end/MANIFEST",
+  others = {"oracles/front_end/MANIFEST", "oracles/front_end/DECLARED"},
+  listings = {{key = "refusal", field = 2}, {key = "one-text", field = 2}},
+  listing_counts = {{count = "refused", listing = "refusal"}, {count = "one-text", listing = "one-text"}}}
 const SOURCE = "repos:roc-js-interpreter"
 const OUT = "oracles/front_end/inputs"
 const MANIFEST = "oracles/front_end/MANIFEST"
@@ -180,6 +196,7 @@ function main()
   local dirty = git_out(dirty_args)
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
   local commit = git_out({"rev-parse", "HEAD"})
+  local plan = seed_plan(SEED, arg("reseed", ""), WHO)
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
 
   local stdin = "app=kava/roc/Kava.roc\nname=kava\nmode=dev\n"
@@ -247,6 +264,7 @@ function main()
   replace(MANIFEST, join(m, "\n") .. "\n")
   replace(DECLARED, join(declared_lines(), "\n") .. "\n")
   print("refresh_oracles: " .. inputs .. " inputs, " .. #refusals .. " .kava programs refused by the reader, " .. files .. " files under " .. OUT .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. key)
+  seed_settled(plan, WHO)
   return nil
 end
 

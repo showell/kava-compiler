@@ -92,11 +92,25 @@
 -- watched files and the source folders, and EXTRAS (`source-extra`) and
 -- its count of programs (`found-extras`), which the gate holds the copies to.
 
+-- Seed-only (oracles/README.md, "Seeding"; scripts/seed_policy.shale): the
+-- oracles are this repository's own, so a run keeps every one of the
+-- layer's programs (paths under oracles/middle/programs, `kava/tests/a.kava`, `found-extra/b.kava`)
+-- already here, byte for byte, with its MANIFEST's lines, and seeds only
+-- new ones; a layer with no MANIFEST seeds whole. `reseed=middle` writes
+-- the whole layer again; `reseed=<path>,<path>` writes those again. It
+-- refuses uncommitted changes under the layer, and still runs the Roc
+-- over everything; what it keeps is put back after, and
+-- scripts/oracle_edit.shale recounts.
+
+use("./seed_policy.shale")
+
 use("./found_format.shale")
 use("./reader_format.shale")
 use("./proved_format.shale")
 
 const WHO = "scripts/refresh_middle_oracles.shale"
+const SEED = {layer = "middle", programs = "oracles/middle/programs", manifest = "oracles/middle/MANIFEST",
+  others = {"oracles/middle/MANIFEST"}, listings = {}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
 const PROGRAMS = "oracles/middle/programs"
 const MANIFEST = "oracles/middle/MANIFEST"
@@ -276,6 +290,7 @@ function main()
   if proved_drift ~= "" then fail(WHO .. ": the proved printer's steps are not FOUND_STEPS and READ_STEPS: " .. proved_drift) end
 
   local commit = git_out({"rev-parse", "HEAD"})
+  local plan = seed_plan(SEED, arg("reseed", ""), WHO)
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
 
   local kava = built("kava/roc/Kava.roc", "kava")
@@ -350,6 +365,7 @@ function main()
   push(said, "reader " .. tally.reader_read .. ", " .. (programs - tally.reader_read) .. " refused")
   push(said, "proved " .. tally.proved_read .. " (" .. tally.proved_judged .. " judged), " .. (programs - tally.proved_read) .. " refused")
   print("refresh_middle_oracles: " .. programs .. " programs, " .. extras .. " of them " .. EXTRAS .. "'s (" .. join(said, "; ") .. "), " .. files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. kava.key .. ", found-lines " .. printer.key .. ", reader-lines " .. reader_printer.key .. ", proved-lines " .. proved_printer.key)
+  seed_settled(plan, WHO)
   return nil
 end
 

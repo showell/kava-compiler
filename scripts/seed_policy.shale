@@ -1,0 +1,198 @@
+-- scripts/seed_policy.shale: the seed-only policy every refresh script
+-- follows (oracles/README.md, "Seeding"), one home for it. A library: a
+-- refresh `use`s it and calls seed_plan before it writes and seed_settled
+-- after.
+--
+-- The oracles are this repository's own; roc-js-interpreter only seeds
+-- them. So a refresh keeps every program the layer already holds, byte for
+-- byte, with its MANIFEST's lines, and seeds only programs new to the
+-- layer, unless `reseed=` names them:
+--
+-- - the layer has no MANIFEST: it is new, and seeds whole;
+-- - `reseed=<layer>` (the layer's name, SEED.layer): the whole layer is
+--   written again, as the Roc has it now;
+-- - `reseed=<path>,<path>`: those programs (paths under the layer's
+--   programs folder, the program's own path) are written again, and every
+--   other program is kept;
+-- - no `reseed=`: every program is kept; new programs seed.
+--
+-- How: the refresh writes as it always has; seed_settled then puts back,
+-- from the last commit, every file of a program it keeps (and the layer's
+-- other files: its MANIFEST, goldens, DECLARED), takes away any file the
+-- run added to such a program, keeps the files of new and named programs,
+-- and merges the MANIFEST's listing lines (a playground program, a race, a
+-- reader refusal) for those into the committed MANIFEST. Then
+-- scripts/oracle_edit.shale recounts the digests and counts. seed_plan
+-- refuses uncommitted changes under the layer, since the last commit is
+-- what it keeps.
+--
+-- A program's files are grouped by their path up to the program's own
+-- `.kava` or `.js` (`kava/tests/a.kava.strip.js` is `kava/tests/a.kava`'s,
+-- `js/tests/b.js.out` is `js/tests/b.js`'s); a wasm port's `.checked.out`
+-- is its `.kava`'s; any other file (a numbers group, `math.txt`) is its
+-- own program, named without its extension (`math`).
+--
+-- A layer's spec, a refresh's SEED const: {layer, programs (its folder),
+-- manifest, others (its files outside programs, the manifest among them),
+-- listings ({key, field}: the MANIFEST lines that name a program, and the
+-- field that does), listing_counts ({count, listing}: a count line that is
+-- the number of a listing's lines)}.
+
+-- The program [rel] (a path under a layer's programs folder) belongs to.
+function seed_key(rel)
+  local best = nil
+  for ext in {".kava", ".js"} do
+    local at = find(rel, ext)
+    while at ~= nil do
+      local after = sub(rel, at + #ext, at + #ext)
+      if after == "" or after == "." then
+        if best == nil or at + #ext - 1 < best then best = at + #ext - 1 end
+        break
+      end
+      at = find(rel, ext, at + 1)
+    end
+  end
+  if best ~= nil then return sub(rel, 1, best) end
+  if ends_with(rel, ".checked.out") then return sub(rel, 1, #rel - #".checked.out") .. ".kava" end
+  return re_replace(rel, "\\.[^./]*$", "")
+end
+
+function seed_git(args, where)
+  local argv = {"git"}
+  for a in args do push(argv, a) end
+  local r = run(argv, {timeout_ms = 60000, whole = 16000000})
+  if r.code ~= 0 then fail(where .. ": git " .. join(args, " ") .. " failed: " .. trim(r.out)) end
+  return r.out
+end
+
+-- The layer's paths, for git: its programs folder and its other files.
+function seed_paths(spec)
+  local paths = {spec.programs}
+  for o in spec.others do push(paths, o) end
+  return paths
+end
+
+-- Whether a MANIFEST line is one of [spec]'s listing lines; its program, or nil.
+function seed_listed(spec, line)
+  local parts = split(line, "\t")
+  for l in spec.listings do
+    if parts[1] == l.key and #parts >= l.field and parse_int(parts[l.field]) == nil then return seed_key(parts[l.field]) end
+  end
+  return nil
+end
+
+-- Before a refresh writes: what it may write. Fails on uncommitted
+-- changes under the layer and on a `reseed=` naming no program the layer
+-- holds.
+function seed_plan(spec, reseed, where)
+  if not exists(spec.manifest) then
+    print("seed: " .. spec.layer .. " has no MANIFEST, so the whole layer seeds")
+    return {mode = "new", spec = spec}
+  end
+  local status_args = {"status", "--porcelain", "--untracked-files=all", "--"}
+  for p in seed_paths(spec) do push(status_args, p) end
+  local dirty = trim(seed_git(status_args, where))
+  if dirty ~= "" then fail(where .. ": the " .. spec.layer .. " oracles have uncommitted changes; the seed keeps what is committed, so commit them (scripts/oracle_edit.shale) or take them away first:\n" .. join(take(lines(dirty), 10), "\n")) end
+  if reseed == spec.layer then
+    print("seed: reseed=" .. reseed .. ": the whole " .. spec.layer .. " layer is written again")
+    return {mode = "layer", spec = spec}
+  end
+  local existing = {}
+  for p in lines(seed_git({"ls-files", "--", spec.programs}, where)) do
+    if p ~= "" and not has_item(spec.others, p) then existing[seed_key(sub(p, #spec.programs + 2))] = true end
+  end
+  for l in lines(read(spec.manifest)) do
+    local key = seed_listed(spec, l)
+    if key ~= nil then existing[key] = true end
+  end
+  local named = {}
+  if reseed ~= "" then
+    for n in split(reseed, ",") do
+      local key = seed_key(trim(n))
+      if not has_key(existing, key) then fail(where .. ": reseed= names " .. n .. ", which is no program the " .. spec.layer .. " layer holds (" .. spec.programs .. "); a new program seeds without reseed=, and reseed=" .. spec.layer .. " is the whole layer") end
+      named[key] = true
+    end
+  end
+  print("seed: " .. #keys(existing) .. " programs of the " .. spec.layer .. " layer are kept as committed, but " .. #keys(named) .. " named by reseed=; new programs seed")
+  return {mode = "programs", spec = spec, existing = existing, named = named}
+end
+
+-- After a refresh wrote: keeps what [plan] keeps (above), merges the
+-- listing lines, and recounts with scripts/oracle_edit.shale.
+function seed_settled(plan, where)
+  if plan.mode ~= "programs" then return nil end
+  local spec = plan.spec
+  local fresh = read(spec.manifest)
+  local status_args = {"status", "--porcelain", "--untracked-files=all", "--"}
+  for p in seed_paths(spec) do push(status_args, p) end
+  local restore = {}
+  local added = {}
+  local reseeded = {}
+  local taken = 0
+  for l in lines(seed_git(status_args, where)) do
+    if l == "" then continue end
+    local code = sub(l, 1, 2)
+    local path = sub(l, 4)
+    if has_item(spec.others, path) then
+      if code ~= "??" then push(restore, path) else remove(path) end
+      continue
+    end
+    local key = seed_key(sub(path, #spec.programs + 2))
+    if has_key(plan.named, key) then
+      reseeded[key] = true
+    elseif has_key(plan.existing, key) then
+      if code == "??" then
+        remove(path)
+        taken = taken + 1
+      else
+        push(restore, path)
+      end
+    else
+      added[key] = true
+    end
+  end
+  local i = 1
+  while i <= #restore do
+    local args = {"checkout", "HEAD", "--"}
+    for k = i, i + 199 do if k <= #restore then push(args, restore[k]) end end
+    seed_git(args, where)
+    i = i + 200
+  end
+  -- The committed MANIFEST, with the listing lines of named programs taken
+  -- from this run, and those of new ones added.
+  local kept = {}
+  local tail = {}
+  for l in lines(trim(read(spec.manifest))) do
+    local key = seed_listed(spec, l)
+    if starts_with(l, "manifest-digest\t") then
+      push(tail, l)
+    elseif key == nil or not has_key(plan.named, key) then
+      push(kept, l)
+    end
+  end
+  for l in lines(trim(fresh)) do
+    local key = seed_listed(spec, l)
+    if key ~= nil and (has_key(plan.named, key) or not has_key(plan.existing, key)) then
+      push(kept, l)
+      if not has_key(plan.named, key) then added[key] = true end
+    end
+  end
+  for c in spec.listing_counts do
+    local n = 0
+    for l in kept do
+      local parts = split(l, "\t")
+      if parts[1] == c.listing and parse_int(parts[#parts]) == nil then n = n + 1 end
+    end
+    for k = 1, #kept do
+      local parts = split(kept[k], "\t")
+      if #parts == 2 and parts[1] == c.count and parse_int(parts[2]) ~= nil then kept[k] = c.count .. "\t" .. n end
+    end
+  end
+  for l in tail do push(kept, l) end
+  replace(spec.manifest, join(kept, "\n") .. "\n")
+  print("seed: " .. #restore .. " files of kept programs put back as committed, " .. taken .. " this run added to them taken away; " .. #keys(added) .. " new programs seeded; " .. #keys(reseeded) .. " of " .. #keys(plan.named) .. " named programs written again")
+  local r = run({"shale", "scripts/oracle_edit.shale"}, {timeout_ms = 600000, tail = 60})
+  print(r.out)
+  if r.ended ~= "exit" or r.code ~= 0 then fail(where .. ": scripts/oracle_edit.shale could not recount the " .. spec.layer .. " layer (above)") end
+  return nil
+end

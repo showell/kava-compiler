@@ -22,7 +22,21 @@
 -- build's key, the printer's hash, each group's line count, the watched
 -- files. scripts/refresh_vm_oracles.shale leaves this folder alone.
 
+-- Seed-only (oracles/README.md, "Seeding"; scripts/seed_policy.shale): the
+-- oracles are this repository's own, so a run keeps every one of the
+-- layer's groups (`math`)
+-- already here, byte for byte, with its MANIFEST's lines, and seeds only
+-- new ones; a layer with no MANIFEST seeds whole. `reseed=numbers` writes
+-- the whole layer again; `reseed=<path>,<path>` writes those again. It
+-- refuses uncommitted changes under the layer, and still runs the Roc
+-- over everything; what it keeps is put back after, and
+-- scripts/oracle_edit.shale recounts.
+
+use("./seed_policy.shale")
+
 const WHO = "scripts/refresh_vm_numbers.shale"
+const SEED = {layer = "numbers", programs = "oracles/vm/numbers", manifest = "oracles/vm/numbers/MANIFEST",
+  others = {"oracles/vm/numbers/MANIFEST"}, listings = {{key = "lines", field = 2}}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
 const ROOT = "oracles/vm/numbers"
 const PRINTER = "oracles/roc/NumberDump.roc"
@@ -151,6 +165,7 @@ function main()
   if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first:\n" .. printer_dirty) end
   check_number_copies()
   local commit = git_out({"rev-parse", "HEAD"})
+  local plan = seed_plan(SEED, arg("reseed", ""), WHO)
   local printer = staged_build()
   local hash = trim(must(run({"git", "hash-object", "--no-filters", PRINTER}, {timeout_ms = 10000, tail = 2})).out)
   if is_dir(ROOT) then remove_tree(ROOT) end
@@ -170,6 +185,7 @@ function main()
   for w in WATCHED do push(m, "watched\t" .. w) end
   create(ROOT .. "/MANIFEST", join(m, "\n") .. "\n")
   print("refresh_vm_numbers: " .. join(said, ", ") .. " lines under " .. ROOT .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
+  seed_settled(plan, WHO)
   return nil
 end
 

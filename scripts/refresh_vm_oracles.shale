@@ -71,7 +71,22 @@
 -- holds them. (The bytecode oracle, js-dump's `.dump`, and its printer
 -- retired at the VM cutover's S8; docs/GATES.md says what only it held.)
 
+-- Seed-only (oracles/README.md, "Seeding"; scripts/seed_policy.shale): the
+-- oracles are this repository's own, so a run keeps every one of the
+-- layer's inputs (paths under oracles/vm/programs, `js/tests/a.js`, `vm-extra/b.js`)
+-- already here, byte for byte, with its MANIFEST's lines, and seeds only
+-- new ones; a layer with no MANIFEST seeds whole. `reseed=vm` writes
+-- the whole layer again; `reseed=<path>,<path>` writes those again. It
+-- refuses uncommitted changes under the layer, and still runs the Roc
+-- over everything; what it keeps is put back after, and
+-- scripts/oracle_edit.shale recounts.
+
+use("./seed_policy.shale")
+
 const WHO = "scripts/refresh_vm_oracles.shale"
+const SEED = {layer = "vm", programs = "oracles/vm/programs", manifest = "oracles/vm/MANIFEST",
+  others = {"oracles/vm/MANIFEST", "oracles/vm/goldens.txt"},
+  listings = {{key = "playground", field = 3}}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
 const ROOT = "oracles/vm"
 const PROGRAMS = "oracles/vm/programs"
@@ -186,6 +201,7 @@ function main()
   local dirty = git_out(dirty_args)
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
   local commit = git_out({"rev-parse", "HEAD"})
+  local plan = seed_plan(SEED, arg("reseed", ""), WHO)
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
   local middle_commit = nil
   local middle_digest = nil
@@ -341,6 +357,7 @@ function main()
   for s in SOURCES do push(m, "source\t" .. s) end
   create(MANIFEST, join(m, "\n") .. "\n")
   print("refresh_vm_oracles: " .. c.inputs .. " inputs (" .. (c.exit0 + c.exit1) .. " console: " .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.counted .. " counted on both schedules, " .. c.uncounted .. " refused; " .. c.logs .. " canvas logs, each its golden; " .. c.places .. " places and " .. c.canvas_places .. " canvas places; " .. c.rails .. " rails), " .. c.files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
+  seed_settled(plan, WHO)
   return nil
 end
 
