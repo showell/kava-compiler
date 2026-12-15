@@ -56,7 +56,7 @@ const BUILTINS = [
 
 // What KavaScript adds to JavaScript, for a reader curious about what is
 // coming: this build doesn't check or run it yet (KAVA_COMING).
-// roc-js-interpreter's kava/LANGUAGE.md has it whole.
+// docs/LANGUAGE.md has it whole.
 const KAVA_COMING = "Coming: this build doesn't run KavaScript yet. Its checker and strip are being ported to OCaml, and land with the middle's last step (U9); until then a program whose first line starts \"// Kava:\" is refused. What the language adds:";
 const KAVASCRIPT = [
   ["i32, i64, number, string, boolean", "the scalar types; i32 and i64 are whole numbers that trap on overflow, an exact widening happens by itself, and any other conversion is written by name: toI32, toI64, toNumber"],

@@ -37,6 +37,9 @@ deleted on 2026-12-14 and are in git history (docs/PLAN.md).
   roc-js-interpreter checkout; `scripts/oracle_coverage.shale` reports
   which token and node kinds they reach.
 - `docs/PLAN.md`: the plan for the port. `docs/GATES.md`: the gates.
+- `docs/LANGUAGE.md`: the reference for Kava as a language: what a program
+  may write, what the compiler proves, what each refusal asks for, and
+  whether each rule is built here, held by the oracles, or decided.
 
 ## Building
 
