@@ -1,4 +1,6 @@
-(* Which heap-kind locals are live just after each allocation site (the
+(* Which holders are live just after each allocation site: the heap-kind
+   locals, and each enclosing for-of's hidden iterable, live through its
+   whole body whatever its name holds later (the
    wasm design's 5.2, F11; W8's L2): facts only, which L3's frees read (a
    site's previous value may be freed only when no other binding of its
    class is live there). One entry, of_program; one question, live_after.
@@ -56,9 +58,10 @@ type walk = {
   escapes : Escapes.t;
   index : int Program_facts.Binding_table.t;  (* the function's heap-kind bindings *)
   count : int;
-  answers : Binding.t list option array;  (* by site number *)
+  answers : Escapes.holder list option array;  (* by site number *)
   bindings : Binding.t array;
   summaries : (Bits.t * Bits.t) option Statements.t;  (* a loop's (H0, H1), or None: no summary *)
+  mutable iterating : Lexer.source_position list;  (* the for-ofs whose bodies enclose the walk: each holds its iterable *)
   mutable lowest : int;  (* the shallowest target a jump reached, while a loop's body is walked *)
 }
 
@@ -74,8 +77,8 @@ let answer w ~recording (e : expression) live =
   if recording then
     match Escapes.site_index w.escapes e with
     | Some n ->
-        let found = ref [] in
-        for i = w.count - 1 downto 0 do if Bits.mem live i then found := w.bindings.(i) :: !found done;
+        let found = ref (List.rev_map (fun at -> Escapes.Iterated at) w.iterating) in
+        for i = w.count - 1 downto 0 do if Bits.mem live i then found := Escapes.Named w.bindings.(i) :: !found done;
         w.answers.(n) <- Some !found
     | None -> ()
 
@@ -186,9 +189,12 @@ and head_given w ~recording targets (s : statement) ~head ~exit =
       let frame = { labels; is_loop = true; exit; continue_at = at_update; depth } in
       let body_live = stmt w ~recording (frame :: targets) body at_update in
       (match test with Some t -> expr w ~recording t (Bits.union exit body_live) | None -> body_live)
-  | For_of { labels; pattern; body; _ } ->
+  | For_of { labels; pattern; body; position; _ } ->
       let frame = { labels; is_loop = true; exit; continue_at = head; depth } in
+      let enclosing = w.iterating in
+      w.iterating <- position :: enclosing;
       let body_live = stmt w ~recording (frame :: targets) body head in
+      w.iterating <- enclosing;
       let body_live = match pattern with Leaf (To_name (_, Local { binding; _ }, _)) -> killed w binding body_live | _ -> body_live in
       Bits.union exit body_live
   | _ -> invalid_arg "Liveness: not a loop"
@@ -226,7 +232,7 @@ and loop w ~recording targets (s : statement) live =
   | For_of { iterable; _ } -> expr w ~recording iterable at_head
   | _ -> at_head
 
-type t = { escapes : Escapes.t; answers : Binding.t list option array; names : string Program_facts.Binding_table.t }
+type t = { escapes : Escapes.t; answers : Escapes.holder list option array; names : string Program_facts.Binding_table.t }
 
 let rec declared add (s : statement) =
   match s with
@@ -262,7 +268,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
     List.iter (fun (binding, name) -> add binding name) parameters;
     List.iter (declared add) statements;
     let bindings = Array.of_list (List.rev !order) in
-    let w = { facts; escapes; index; count = Array.length bindings; answers; bindings; summaries = Statements.create 16; lowest = max_int } in
+    let w = { facts; escapes; index; count = Array.length bindings; answers; bindings; summaries = Statements.create 16; iterating = []; lowest = max_int } in
     ignore (statements_before w ~recording:true [] statements (Bits.empty w.count))
   in
   List.iter
@@ -282,7 +288,15 @@ let dump t =
     (fun n (s : Escapes.site) ->
       let live =
         match t.answers.(n) with
-        | Some bindings -> String.concat ", " (List.rev (List.rev_map (fun x -> Option.value ~default:"?" (Program_facts.Binding_table.find_opt t.names x)) bindings))
+        | Some holders ->
+            String.concat ", "
+              (List.rev
+                 (List.rev_map
+                    (fun (h : Escapes.holder) ->
+                      match h with
+                      | Named x -> Option.value ~default:"?" (Program_facts.Binding_table.find_opt t.names x)
+                      | Iterated at -> Printf.sprintf "the for-of at %d:%d" at.line at.column)
+                    holders))
         | None -> "(not reached)"
       in
       Buffer.add_string b (Printf.sprintf "%s %s: live after: %s\n" s.owner (Escapes.form_text s.form) live))

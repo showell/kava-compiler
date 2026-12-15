@@ -69,9 +69,15 @@ val kept : t -> string -> int -> bool
 (* The top-level functions [name] calls (`_start` for top-level code). *)
 val callees : t -> string -> string list
 
-(* The bindings in [e]'s site's class, the values it may share (L3's
-   frees and liveness read them); none for a node that is no site. *)
-val class_bindings : t -> Ast.expression -> Binding.t list
+(* What may hold a value: a binding, or a for-of's hidden iterable (by the
+   for-of's place), which the loop holds whatever its name holds later. *)
+type holder = Named of Binding.t | Iterated of Lexer.source_position
+
+(* Every holder that may reach [e]'s site's value: a binding of its class
+   or of any class whose fields hold it (its containers, theirs and on
+   up), and a for-of iterating one of those; none for a node that is no
+   site. The one question L3's frees may ask of the classes. *)
+val holders : t -> Ast.expression -> holder list
 
 (* The review aid, not held: one line a site, `owner form place -> outcome`. *)
 val dump : t -> string

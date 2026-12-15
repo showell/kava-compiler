@@ -91,11 +91,14 @@ let live_names ?(nth = 0) text ~owner form =
   List.iter walk_statement read.compilers_tree.statements;
   match !found with
   | None -> "no site"
-  | Some bindings ->
+  | Some holders ->
       (* Each binding's name, through its declaration's place and text. *)
       let names =
         List.map
-          (fun b ->
+          (fun (h : Escapes.holder) ->
+            match h with
+            | Iterated _ -> "(for-of)"
+            | Named b ->
             match Program_facts.Binding_table.find_opt facts.declarations b with
             | Some (p : Lexer.source_position) ->
                 let rest = String.sub text p.offset (String.length text - p.offset) in
@@ -103,9 +106,55 @@ let live_names ?(nth = 0) text ~owner form =
                 while !stop < String.length rest && (match rest.[!stop] with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' -> true | _ -> false) do incr stop done;
                 String.sub rest 0 !stop
             | None -> "?")
-          bindings
+          holders
       in
       String.concat " " (List.sort compare names)
+
+(* The names of the holders that may reach [owner]'s [nth] site of [form]
+   (Escapes.holders), sorted. *)
+let holder_names ?(nth = 0) text ~owner form =
+  let read, facts, e = analysed text in
+  let seen = ref 0 and found = ref None in
+  let rec walk_expression (x : Ast.expression) =
+    (match Escapes.site_at e x with
+     | Some s when s.owner = owner && s.form = form -> if !seen = nth then found := Some (Escapes.holders e x); incr seen
+     | _ -> ());
+    match x with
+    | Binary { left; right; _ } -> walk_expression left; walk_expression right
+    | Assign { value; _ } -> walk_expression value
+    | Call { arguments; callee; _ } -> walk_expression callee; List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) arguments
+    | Member { receiver; _ } -> walk_expression receiver
+    | Array_lit (items, _) -> List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) items
+    | Object_lit parts -> List.iter (function Ast.Field { value; _ } | Object_spread (value, _) -> walk_expression value) parts
+    | _ -> ()
+  and walk_statement (s : Ast.statement) =
+    match s with
+    | Expression x -> walk_expression x
+    | Declare (_, ds) -> List.iter (fun (d : Ast.declarator) -> Option.iter walk_expression d.init) ds
+    | Return x -> walk_expression x
+    | If (c, a, b) -> walk_expression c; walk_statement a; walk_statement b
+    | While { body; _ } | For_of { body; _ } -> walk_statement body
+    | For { init; body; update; _ } -> walk_statement init; Option.iter walk_expression update; walk_statement body
+    | Block_statement { statements; _ } -> List.iter walk_statement statements
+    | Function_declaration { definition; _ } -> List.iter walk_statement definition.statements
+    | _ -> ()
+  in
+  List.iter walk_statement read.compilers_tree.statements;
+  match !found with
+  | None -> "no site"
+  | Some holders ->
+      let name (h : Escapes.holder) =
+        match h with
+        | Iterated _ -> "(for-of)"
+        | Named b -> (
+            match Program_facts.Binding_table.find_opt facts.declarations b with
+            | Some (p : Lexer.source_position) ->
+                let stop = ref p.offset in
+                while !stop < String.length text && (match text.[!stop] with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' -> true | _ -> false) do incr stop done;
+                String.sub text p.offset (!stop - p.offset)
+            | None -> "?")
+      in
+      String.concat " " (List.sort_uniq compare (List.map name holders))
 
 let refusal_of text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
@@ -146,6 +195,11 @@ let nested n =
   "function f(): number {\n  let t: number = 0;\n"
   ^ repeat n (fun i -> Printf.sprintf "for (let i%d: number = 0; i%d < 2; i%d++) {\nconst a%d: number[] = [i%d];\nt = t + a%d[0];\n" i i i i i i)
   ^ repeat n (fun _ -> "}\n") ^ "  return t;\n}\nconsole.log(f());\n"
+
+let nested_contents n =
+  let shape = "number" ^ String.concat "" (List.init n (fun _ -> "[]")) in
+  let literal = String.make n '[' ^ "1" ^ String.make n ']' in
+  Printf.sprintf "function g(x: %s): %s { return x; }\nfunction f(): i64 { const a: %s = %s; return g(a).length; }\nconsole.log(f());\n" shape shape shape literal
 
 let appends n = "function f(): string {\n  let s: string = \"\";\n" ^ repeat n (fun i -> Printf.sprintf "  s += \"%d\";\n" i) ^ "  return s;\n}\nconsole.log(f());\n"
 
@@ -241,10 +295,54 @@ let () =
     (page ~exports:[ "draw" ]
        "type W = { xs: number[] };\nconst G: number[] = [1];\nfunction draw(t: number): number { const w: W = { xs: G }; return w.xs[0] + t; }\nconsole.log(draw(1));")
     "kept";
+  (* The review's holes. (a)-(d): a callee's use of a parameter's contents
+     comes back to the caller's argument's contents. *)
+  let callee_contents callee use =
+    Printf.sprintf "%s\nfunction f(t: string): i64 { const s: string = t + \"!\"; return %s; }\nconsole.log(f(\"a\"));" callee use
+  in
+  plant "(a) a callee returning its parameter's item keeps it"
+    (callee_contents "function first(xs: string[]): string { return xs[0]; }" "first([s]).length") ~owner:"f" Text_joined "kept by first's parameter 0";
+  plant "(a) near miss: a callee reading its parameter's item keeps nothing"
+    (callee_contents "function first(xs: string[]): i64 { return xs[0].length; }" "first([s])") ~owner:"f" Text_joined "local";
+  plant "(b) a callee pushing its parameter's item into another parameter keeps it"
+    "function mv(a: string[], b: string[]): void { b.push(a[0]); }\nfunction f(out: string[], t: string): void { const s: string = t + \"!\"; mv([s], out); }\nconst G: string[] = [];\nf(G, \"a\");\nconsole.log(G[0]);"
+    ~owner:"f" Text_joined "kept by mv's parameter 0";
+  plant "(b) near miss: pushing a new string made of it keeps nothing"
+    "function mv(a: string[], b: string[]): void { b.push(a[0] + \"?\"); }\nfunction f(out: string[], t: string): void { const s: string = t + \"!\"; mv([s], out); }\nconst G: string[] = [];\nf(G, \"a\");\nconsole.log(G[0]);"
+    ~owner:"f" Text_joined "local";
+  plant "(c) a callee wrapping its parameter's item in a returned object keeps it"
+    ("type B = { k: string };\n" ^ callee_contents "function wrap(xs: string[]): B { return { k: xs[0] }; }" "wrap([s]).k.length") ~owner:"f" Text_joined "kept by wrap's parameter 0";
+  plant "(c) near miss: wrapping a constant keeps nothing"
+    ("type B = { k: string };\n" ^ callee_contents "function wrap(xs: string[]): B { return { k: \"c\" }; }" "wrap([s]).k.length") ~owner:"f" Text_joined "local";
+  plant "(d) a callee writing its parameter's item to a global keeps it there"
+    ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0]; return 0; }" "save([s])") ~owner:"f" Text_joined "into a global, kept by save's parameter 0";
+  plant "(d) near miss: writing a new string keeps nothing of it"
+    ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0] + \"?\"; return 0; }" "save([s])") ~owner:"f" Text_joined "local";
+  check_text "kava refuses writing an inout parameter, so escapes' mark for it is only a guard"
+    (refusal_of "function reset(inout xs: number[]): void { xs = [7, 8]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());")
+    "kava refused: `xs` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place (line 1, column 44)";
+  plant "near miss: a value only read into an inout parameter's item is local"
+    "function reset(inout xs: number[]): void { const ys: number[] = [7, 8]; xs[0] = ys[0]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());" ~owner:"reset" Array_literal "local";
+  (* (e)-(h): what may hold a site's value includes its containers and a
+     for-of's hidden iterable. *)
+  let kept_in_loop pushed = Printf.sprintf "function f(n: number): i64 {\n  const keep: %s = [];\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"x\" + i;\n    keep.push(%s);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" (if pushed then "string[]" else "i64[]") (if pushed then "s" else "s.length") in
+  check_text "(e) `keep.push(s)` in a loop: keep holds s's site" (holder_names (kept_in_loop true) ~owner:"f" Text_joined) "keep s";
+  check_text "(e) near miss: `keep.push(s.length)`: s alone" (holder_names (kept_in_loop false) ~owner:"f" Text_joined) "s";
+  let last_v wrapped = Printf.sprintf "type P = { v: number[] };\nfunction f(n: number): number {\n  let last: P = { v: [0] };\n  for (let i: number = 0; i < n; i++) {\n    const cur: number[] = [i];\n    last = { v: %s };\n  }\n  return last.v[0];\n}\nconsole.log(f(3));" (if wrapped then "cur" else "[cur[0]]") in
+  check_text "(f) `last = { v: cur }`: last holds cur's site" (holder_names ~nth:1 (last_v true) ~owner:"f" Array_literal) "cur last";
+  check_text "(f) near miss: `last = { v: [cur[0]] }`: cur alone" (holder_names ~nth:1 (last_v false) ~owner:"f" Array_literal) "cur";
+  let append_after pushed = Printf.sprintf "function f(n: number): i64 {\n  const arr: string[] = [];\n  let s: string = \"a\" + n;\n  for (let i: number = 0; i < n; i++) {\n    arr.push(%s);\n    s += \"c\";\n  }\n  return arr[0].length;\n}\nconsole.log(f(3));" (if pushed then "s" else "s + \"\"") in
+  check_text "(g) `arr.push(s); s += \"c\"`: arr holds the appended string" (holder_names (append_after true) ~owner:"f" Text_appended) "arr s";
+  check_text "(g) near miss: `arr.push(s + \"\")`: s alone" (holder_names (append_after false) ~owner:"f" Text_appended) "s";
+  let for_of reassigned = Printf.sprintf "function f(n: number): number {\n  let xs: number[] = [0, 0];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    %s {\n      xs = [x + 1, x + 2];\n      t = t + x;\n    }\n  }\n  return t;\n}\nconsole.log(f(3));" (if reassigned then "for (const x of xs)" else "for (let x: number = 0; x < 2; x++)") in
+  check_text "(h) a for-of whose iterable is reassigned inside it: its hidden iterable is live (xs, the target, is not)" (live_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of)";
+  check_text "(h) near miss: a counted loop has no hidden iterable" (live_names ~nth:1 (for_of false) ~owner:"f" Array_literal) "";
+  check_text "(h) the hidden iterable may hold the site's value" (holder_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of) xs";
   (* Growth. *)
   grows "a call chain" call_chain 40;
   grows "a recursive ring" ring 40;
   grows "nested loops" nested 6;
   grows "`s +=` sites" appends 100;
+  grows "nested contents" nested_contents 6;
   Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -20,9 +20,14 @@
       this function didn't make (Into_heap), so a value pushed onto a
       parameter's array escapes while the parameter stays not kept.
    3. Summaries, callee first over Tarjan's components, a worklist inside
-      one: a parameter whose class is marked is Kept, once, and each
-      argument passed to it is marked Kept_by_callee, which may make its
-      own function's parameter Kept in turn.
+      one. A parameter's summary is the paths of field keys below it (the
+      empty path, itself) whose class its function keeps: returned,
+      written to a global, passed on to a keeper, or shared with another
+      parameter's, a call result's or a global's field closure. At each
+      call, the caller's class along each path of the argument (and all
+      below it) is marked Kept_by_callee, which may add paths to the
+      caller's own parameters' summaries in turn; each (parameter, path)
+      is added once.
    4. Globals: from each class holding a top-level binding, a value
       reaches what its fields hold, the parameters it is passed to, the
       results of calls to a function returning it, and (when it is kept
@@ -91,7 +96,6 @@ let flag_into_heap = 32
 let flag_into_global = 64
 (* The contents of a value some caller keeps (step 3's Kept_by_callee). *)
 let flag_kept_inside = 128
-let kept_marks = flag_returned lor flag_top lor flag_unknown lor flag_into_heap lor flag_into_global lor flag_kept_inside
 
 (* A growable array of ints. *)
 module Ints = struct
@@ -168,7 +172,8 @@ type state = {
   owned : unit Program_facts.Binding_table.t;  (* `own` variables and parameters *)
   handovers : (int * int, Ownership_facts.handover) Hashtbl.t;  (* (binding, its name's offset) *)
   met : (int * int, unit) Hashtbl.t;
-  mutable lent_arguments : (Binding.t * int * int) list;  (* a lent name passed: (binding, callee unit, number) *)
+  mutable lent_arguments : (Binding.t * int * int) list;
+  mutable iterations : (Lexer.source_position * int) list;  (* each for-of's place and its iterable's node *)  (* a lent name passed: (binding, callee unit, number) *)
 }
 
 (* ---- Union-find. ---- *)
@@ -365,6 +370,8 @@ let rec value st u (e : expression) : int option =
       let v = value st u right in
       let is_top_target : bool = Program_facts.Binding_table.mem facts.top_level binding in
       direct st right Use_bound ~callee:0 ~number:0 ~is_top_target;
+      (* An `inout` parameter written hands the value to its caller. *)
+      if Program_facts.Binding_table.mem st.lent binding then Option.iter (fun v -> mark st v flag_returned) v;
       match binding_node st u binding, v with
       | Some x, Some v -> union st x v; Some x
       | x, _ -> x)
@@ -373,7 +380,9 @@ let rec value st u (e : expression) : int option =
       st.near <- Some position;
       ignore (value st u right);
       let x = Option.get (binding_node st u binding) in
-      union st x (site st u Text_appended ~position:(Some position) e ~keys:[]);
+      let made = site st u Text_appended ~position:(Some position) e ~keys:[] in
+      if Program_facts.Binding_table.mem st.lent binding then mark st made flag_returned;
+      union st x made;
       Some x
   | Assign { target = To_name (_, Local { binding; _ }, _); value = right; _ } ->
       ignore (value st u right);
@@ -527,9 +536,12 @@ let rec statement st u (s : statement) =
       Option.iter (fun e -> ignore (value st u e)) test;
       Option.iter (fun e -> ignore (value st u e)) update;
       statement st u body
-  | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, position)); iterable; body; _ } ->
+  | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, position)); iterable; body; position = at; _ } ->
       st.near <- Some position;
-      (match value st u iterable, binding_node st u binding with
+      let r = value st u iterable in
+      (* The loop holds its iterable, hidden, whatever its name holds later. *)
+      Option.iter (fun r -> st.iterations <- (at, r) :: st.iterations) r;
+      (match r, binding_node st u binding with
        | Some r, Some x -> union st x (if Node_kinds.natural st.facts iterable = Some Value_kind.Text_boxed then r else contents_class st r ~key:"")
        | _ -> ());
       statement st u body
@@ -620,11 +632,16 @@ let components (units : unit_facts array) =
   done;
   List.rev !found
 
+type holder = Named of Binding.t | Iterated of Lexer.source_position
+
 type t = {
   all : site array;
   at_place : (int * int, int) Hashtbl.t;
   at_object : int Physical.t;
-  site_classes : Binding.t list array;
+  site_roots : int array;  (* each site's class *)
+  members : (int, Binding.t) Hashtbl.t;  (* a class's bindings, each a binding (find_all) *)
+  parents : (int, int) Hashtbl.t;  (* a class's containers: the classes with a field holding it (find_all) *)
+  iterated : (int, Lexer.source_position) Hashtbl.t;  (* a class's for-ofs iterating it (find_all) *)
   kept_parameters : (string, bool array) Hashtbl.t;
   called : (string, string list) Hashtbl.t;
 }
@@ -650,7 +667,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
       positioned = Hashtbl.create 256; objects = Physical.create 64;
       edge_from = Ints.create (); edge_caller = Ints.create (); edge_callee = Ints.create (); edge_number = Ints.create ();
       results = []; near = None; lent = Program_facts.Binding_table.create 8; owned = Program_facts.Binding_table.create 8;
-      handovers = Hashtbl.create 16; met = Hashtbl.create 16; lent_arguments = [] }
+      handovers = Hashtbl.create 16; met = Hashtbl.create 16; lent_arguments = []; iterations = [] }
   in
   List.iter
     (fun (h : Ownership_facts.held) ->
@@ -709,67 +726,134 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
     (fun u (facts : unit_facts) ->
       Array.iteri (fun number node -> Option.iter (fun n -> push_table root_parameters (find st n) (u, number)) node) facts.parameter_nodes)
     units;
-  let kept = Array.map (fun (f : unit_facts) -> Array.make (Array.length f.parameter_nodes) false) units in
+  let nodes = st.parent.length in
+  (* Origins: a parameter's, a call result's or a top-level binding's
+     class holds a value its function didn't make. A class two origins'
+     field closures reach is shared (`b.push(a[0])` shares a's items with
+     b's), and so is everything below it: each class is visited at most
+     twice. *)
+  let origin = Array.make nodes (-1) and shared = Array.make nodes false in
+  let spread = Queue.create () in
+  let seed r o = Queue.add (r, o) spread in
+  let next_origin = ref 0 in
+  let fresh_origin () = incr next_origin; !next_origin in
+  Array.iter (fun (f : unit_facts) -> Array.iter (fun node -> Option.iter (fun n -> seed (find st n) (fresh_origin ())) node) f.parameter_nodes) units;
+  List.iter (fun (n, _) -> seed (find st n) (fresh_origin ())) st.results;
+  Hashtbl.iter (fun _ (n, _) -> let r = find st n in if st.flags.items.(r) land flag_top <> 0 then seed r (fresh_origin ())) st.bindings;
+  while not (Queue.is_empty spread) do
+    let r, o = Queue.pop spread in
+    let below o = List.iter (fun (_, c) -> Queue.add (find st c, o) spread) st.fields.(r) in
+    if shared.(r) then ()
+    else if o = -2 || (origin.(r) >= 0 && origin.(r) <> o) then begin shared.(r) <- true; below (-2) end
+    else if origin.(r) < 0 then begin origin.(r) <- o; below o end
+  done;
+  (* Each parameter's field closure: each class below it once, with the
+     first path of field keys that reaches it. *)
+  let closures = Hashtbl.create 64 and reverse = Hashtbl.create 256 in
+  Array.iteri
+    (fun u (f : unit_facts) ->
+      Array.iteri
+        (fun number node ->
+          match node with
+          | None -> ()
+          | Some n ->
+              let seen = Hashtbl.create 8 in
+              let found = ref [] in
+              let pending = Queue.create () in
+              Queue.add (find st n, []) pending;
+              while not (Queue.is_empty pending) do
+                let r, path = Queue.pop pending in
+                if not (Hashtbl.mem seen r) then begin
+                  Hashtbl.replace seen r ();
+                  found := (r, List.rev path) :: !found;
+                  push_table reverse r (u, number, List.rev path);
+                  List.iter (fun (key, c) -> Queue.add (find st c, key :: path) pending) st.fields.(r)
+                end
+              done;
+              Hashtbl.replace closures (u, number) (List.rev !found))
+        f.parameter_nodes)
+    units;
+  (* A parameter's summary: the paths below it (the empty path, the
+     parameter itself) whose class its function keeps, each with whether
+     a global holds it. A `lent` or `inout` parameter itself is never kept
+     (kava's proof); what its function copies out of it is derived. *)
+  let summary = Hashtbl.create 64 and summed = Hashtbl.create 64 in
   let keepers = Hashtbl.create 64 in
   let is_lent_parameter u number : bool =
     u > 0 && Program_facts.Binding_table.mem st.lent (Binding.nth functions.(u - 1).definition.base number)
   in
-  let is_marked root : bool = st.flags.items.(root) land kept_marks <> 0 || Hashtbl.mem keepers root in
+  let is_escaping r : bool =
+    st.flags.items.(r) land (flag_returned lor flag_top lor flag_into_global lor flag_unknown lor flag_kept_inside) <> 0
+    || Hashtbl.mem keepers r || shared.(r)
+  in
+  let is_global r : bool = st.flags.items.(r) land (flag_top lor flag_into_global) <> 0 in
+  let work = Queue.create () in
+  let add u number path ~global =
+    if not (path = [] && is_lent_parameter u number) then
+      match Hashtbl.find_opt summed (u, number, path) with
+      | Some was_global when was_global || not global -> ()
+      | _ ->
+          Hashtbl.replace summed (u, number, path) global;
+          push_table summary (u, number) (path, global);
+          Queue.add (u, number, path, global) work
+  in
+  (* The caller's class below argument [e] along [path], when it has one. *)
+  let followed e path =
+    List.fold_left
+      (fun at key -> match at with Some r -> Option.map (find st) (List.assoc_opt key st.fields.(r)) | None -> None)
+      (Some (edge_root e)) path
+  in
+  (* A caller's class kept by a callee, and everything below it: each class
+     marked once (twice, when a global's mark comes later), each mark a
+     change to its function's parameters' summaries. *)
+  let kept_down d0 ~callee ~number ~global =
+    let below = ref [ d0 ] in
+    while !below <> [] do
+      match !below with
+      | [] -> ()
+      | d :: rest ->
+          below := rest;
+          let wanted = flag_kept_inside lor (if global then flag_into_global else 0) in
+          if st.flags.items.(d) land wanted <> wanted then begin
+            st.flags.items.(d) <- st.flags.items.(d) lor wanted;
+            push_table keepers d (callee, number);
+            List.iter (fun (u, i, path) -> add u i path ~global:(is_global d)) (table_list reverse d);
+            below := List.rev_append (List.rev_map (fun (_, c) -> find st c) st.fields.(d)) !below
+          end
+    done
+  in
+  let applied e (path, global) =
+    match followed e path with
+    | Some d -> kept_down d ~callee:st.edge_callee.items.(e) ~number:st.edge_number.items.(e) ~global
+    | None -> ()
+  in
   List.iter
     (fun component ->
       let inside = Hashtbl.create 8 in
       List.iter (fun u -> Hashtbl.replace inside u ()) component;
-      let work = Queue.create () in
-      let keep u number =
-        if (not kept.(u).(number)) && not (is_lent_parameter u number) then begin
-          kept.(u).(number) <- true;
-          Queue.add (u, number) work
-        end
-      in
-      (* An argument kept: its class, and everything it holds, field by field
-         (each root once), each a parameter of its caller kept in turn. *)
-      let mark_argument e =
-        let caller = st.edge_caller.items.(e) in
-        let kept_here root =
-          if Hashtbl.mem inside caller then
-            List.iter (fun (u, number) -> if u = caller then keep u number) (table_list root_parameters root)
-        in
-        let root = edge_root e in
-        push_table keepers root (st.edge_callee.items.(e), st.edge_number.items.(e));
-        kept_here root;
-        let below = ref (List.rev_map snd st.fields.(root)) in
-        while !below <> [] do
-          match !below with
-          | [] -> ()
-          | c :: rest ->
-              below := rest;
-              let d = find st c in
-              if st.flags.items.(d) land flag_kept_inside = 0 then begin
-                st.flags.items.(d) <- st.flags.items.(d) lor flag_kept_inside;
-                push_table keepers d (st.edge_callee.items.(e), st.edge_number.items.(e));
-                kept_here d;
-                below := List.rev_append (List.rev_map snd st.fields.(d)) !below
-              end
-        done
-      in
       (* Arguments to callees already summed up. *)
       List.iter
         (fun u ->
           List.iter
             (fun e ->
               let callee = st.edge_callee.items.(e) in
-              if (not (Hashtbl.mem inside callee)) && kept.(callee).(st.edge_number.items.(e)) then mark_argument e)
+              if not (Hashtbl.mem inside callee) then List.iter (applied e) (table_list summary (callee, st.edge_number.items.(e))))
             (table_list edges_by_caller u))
         component;
+      (* What the walk marked in each parameter's closure. *)
       List.iter
         (fun u ->
-          Array.iteri (fun number node -> match node with Some n -> if is_marked (find st n) then keep u number | None -> ()) units.(u).parameter_nodes)
+          Array.iteri
+            (fun number _ ->
+              List.iter (fun (r, path) -> if is_escaping r then add u number path ~global:(is_global r)) (table_list closures (u, number)))
+            units.(u).parameter_nodes)
         component;
       while not (Queue.is_empty work) do
-        let u, number = Queue.pop work in
-        List.iter (fun e -> if Hashtbl.mem inside st.edge_caller.items.(e) then mark_argument e) (table_list edges_into (u, number))
+        let u, number, path, global = Queue.pop work in
+        List.iter (fun e -> if Hashtbl.mem inside st.edge_caller.items.(e) then applied e (path, global)) (table_list edges_into (u, number))
       done)
     (components units);
+  let kept = Array.mapi (fun u (f : unit_facts) -> Array.init (Array.length f.parameter_nodes) (fun i -> Hashtbl.mem summed (u, i, []))) units in
   (* A lent name passed to a parameter its callee keeps. *)
   List.iter
     (fun (binding, callee, number) ->
@@ -841,16 +925,20 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
         { form = m.made_form; owner = units.(m.made_unit).name; position = m.made_position; near = m.made_near; keys = m.made_keys; outcome })
       made
   in
-  let class_members = Hashtbl.create 256 in
-  Hashtbl.iter (fun _ (n, binding) -> push_table class_members (find st n) binding) st.bindings;
-  let site_classes =
-    Array.map (fun m -> List.sort_uniq Binding.compare (table_list class_members (find st m.made_node))) made
-  in
+  let members = Hashtbl.create 256 in
+  Hashtbl.iter (fun _ (n, binding) -> Hashtbl.add members (find st n) binding) st.bindings;
+  let parents = Hashtbl.create 256 in
+  for n = 0 to st.parent.length - 1 do
+    if find st n = n then List.iter (fun (_, c) -> Hashtbl.add parents (find st c) n) st.fields.(n)
+  done;
+  let iterated = Hashtbl.create 16 in
+  List.iter (fun (at, r) -> Hashtbl.add iterated (find st r) at) st.iterations;
+  let site_roots = Array.map (fun m -> find st m.made_node) made in
   let kept_parameters = Hashtbl.create 16 in
   Array.iteri (fun u (f : unit_facts) -> Hashtbl.replace kept_parameters f.name kept.(u)) units;
   let called = Hashtbl.create 16 in
   Array.iter (fun (f : unit_facts) -> Hashtbl.replace called f.name (List.rev_map (fun c -> units.(c).name) f.unit_callees)) units;
-  { all; at_place = st.positioned; at_object = st.objects; site_classes; kept_parameters; called }
+  { all; at_place = st.positioned; at_object = st.objects; site_roots; members; parents; iterated; kept_parameters; called }
 
 (* ---- Queries. ---- *)
 
@@ -878,7 +966,30 @@ let kept t name number =
   | _ -> invalid_arg (Printf.sprintf "Escapes.kept: no parameter %d of `%s`" number name)
 
 let callees t name = table_list t.called name
-let class_bindings t e = match site_number t e with Some n -> t.site_classes.(n) | None -> []
+(* Every holder that may reach [e]'s site's value: a binding of its class
+   or of any class holding it, field by field (its containers, theirs,
+   and on up), and a for-of iterating one of those. The one question L3's
+   frees may ask. *)
+let holders t e =
+  match site_number t e with
+  | None -> []
+  | Some n ->
+      let seen = Hashtbl.create 8 in
+      let found = ref [] in
+      let pending = ref [ t.site_roots.(n) ] in
+      while !pending <> [] do
+        match !pending with
+        | [] -> ()
+        | r :: rest ->
+            pending := rest;
+            if not (Hashtbl.mem seen r) then begin
+              Hashtbl.replace seen r ();
+              List.iter (fun b -> found := Named b :: !found) (Hashtbl.find_all t.members r);
+              List.iter (fun at -> found := Iterated at :: !found) (Hashtbl.find_all t.iterated r);
+              pending := List.rev_append (Hashtbl.find_all t.parents r) !pending
+            end
+      done;
+      List.sort_uniq compare !found
 
 let outcome_text = function
   | Local -> "local"
