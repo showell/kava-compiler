@@ -264,6 +264,30 @@ let () =
     (ruled_outcome (repeated calls ~between:"" (fun _ -> "console.log(Math.floor(1));\n") ^ "console.log(Math.floor());\n"))
     (Printf.sprintf "arity %d:23 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those" (calls + 1))
 
+(* ---- The type rules' walk ---- *)
+
+(* A program read through the type rules: its refusal, or `typed`. *)
+let typed_outcome text =
+  match Kava_program.typed ~file:"t.kava" text with
+  | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  | Ok _ -> "typed"
+
+let () =
+  let terms = size_of 100_000 in
+  held_text (Printf.sprintf "a %d-term typed sum is typed whole" terms)
+    (typed_outcome (linked ~start:"const a: i32 = 1;\nconst x: i32 = a" ~link:" + a" ~finish:";\nconsole.log(x);\n" terms)) "typed";
+  held_text (Printf.sprintf "a %d-term sum of integer literals is settled whole" terms)
+    (typed_outcome (linked ~start:"const x: i64 = 1" ~link:" + 1" ~finish:";\nconsole.log(x);\n" terms)) "typed";
+  let links = size_of 100_000 in
+  held_text (Printf.sprintf "a %d-link `.slice(0, 1)` chain of a typed array is typed whole" links)
+    (typed_outcome (linked ~start:"const a: i32[] = [1];\nconst b: i32[] = a" ~link:".slice(0, 1)" ~finish:";\nconsole.log(b);\n" links)) "typed";
+  let items = size_of 100_000 in
+  held_text (Printf.sprintf "a %d-item typed array literal is typed whole" items)
+    (typed_outcome ("const a: i32[] = [" ^ repeated items ~between:", " (fun _ -> "1") ^ "];\nconsole.log(a);\n")) "typed";
+  let lines = size_of 60_000 in
+  held_text (Printf.sprintf "%d typed declarations are typed whole" lines)
+    (typed_outcome (repeated lines ~between:"" (fun n -> Printf.sprintf "let a%d: i32 = %d;\n" n n))) "typed"
+
 (* ---- F6's span check, on chains of literals no position places ---- *)
 
 let () =

@@ -14,18 +14,21 @@ module State = Typing_state
 let spelling = Expression_text.spelling
 
 (* Where an expression starts, if the tree places it. *)
-let rec first_place (code : Ast.expression) : Lexer.source_position option =
-  let within inner at = match first_place inner with Some place -> Some place | None -> Some at in
-  match code with
-  | Name (_, _, at) -> Some at
-  | Binary { left; position; _ } -> within left position
-  | Unary { position; _ } | Assign { position; _ } | Update { position; _ } -> Some position
-  | Member { receiver; position; _ } | Index { receiver; position; _ } -> within receiver position
-  | Call { callee; position; _ } -> within callee position
-  | Logical (_, left, _) -> first_place left
-  | Conditional (test, _, _) -> first_place test
-  | New (_, _, at) -> Some at
-  | _ -> None
+(* Where an expression starts, if the tree places it: down its left spine
+   by a loop, each node's own place the fallback for what is under it. *)
+let first_place (code : Ast.expression) : Lexer.source_position option =
+  let rec down (code : Ast.expression) fallback =
+    match code with
+    | Name (_, _, at) | New (_, _, at) -> Some at
+    | Unary { position; _ } | Assign { position; _ } | Update { position; _ } -> Some position
+    | Binary { left; position; _ } -> down left (Some position)
+    | Member { receiver; position; _ } | Index { receiver; position; _ } -> down receiver (Some position)
+    | Call { callee; position; _ } -> down callee (Some position)
+    | Logical (_, left, _) -> down left fallback
+    | Conditional (test, _, _) -> down test fallback
+    | _ -> fallback
+  in
+  down code None
 
 let start_place code fallback = match first_place code with Some place -> place | None -> fallback
 
@@ -145,12 +148,14 @@ type operand =
   | Code of Ast.expression
   | Walked of { text : string Lazy.t; place : Lexer.source_position; read : want -> known; walk_end : Lexer.source_position option }
   | Step_one
+  | Code_walked of { code : Ast.expression; known : known; walk_end : Lexer.source_position option }  (* code walked already, down a spine *)
 
-let operand_text = function Code code -> spelling code | Walked { text; _ } -> Lazy.force text | Step_one -> "1"
+let operand_text = function Code code | Code_walked { code; _ } -> spelling code | Walked { text; _ } -> Lazy.force text | Step_one -> "1"
 
-let operand_place operand fallback = match operand with Code code -> start_place code fallback | Walked { place; _ } -> place | Step_one -> fallback
+let operand_place operand fallback =
+  match operand with Code code | Code_walked { code; _ } -> start_place code fallback | Walked { place; _ } -> place | Step_one -> fallback
 
-let operand_code = function Code code -> Some code | Walked _ | Step_one -> None
+let operand_code = function Code code | Code_walked { code; _ } -> Some code | Walked _ | Step_one -> None
 
 (* A local a write reads: its name read where the operation reads it. *)
 let name_operand (state : Typing_state.t) ~local ~slot ~name_at =
@@ -159,6 +164,16 @@ let name_operand (state : Typing_state.t) ~local ~slot ~name_at =
 (* A field a write reads: where its object starts, and where the object's
    walk left [here]. *)
 type field_read = { place : Lexer.source_position; walk_end : Lexer.source_position option }
+
+(* Whether a call's callee is a method of its receiver's value, which the
+   walk reads after the receiver: not `Math`'s, `Array.isArray` or the
+   builtins that read their arguments alone. *)
+let is_method_callee (receiver : Ast.expression) key : bool =
+  match receiver with
+  | Name ("Math", Global _, _) -> false
+  | Name ("Array", Global _, _) when key = "isArray" -> false
+  | Name (("console" | "JSON" | "String" | "Number"), Global _, _) -> false
+  | _ -> true
 
 let site_kept state operation position known = State.add_operation_shape state operation position known
 
@@ -252,10 +267,8 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     if known = Literal then Hashtbl.replace state.free_ends position.offset state.here;
     site_kept state Unary_operation position known;
     known
-  | Binary { operator; left; right; position; span } ->
-    let known = binary state ~operator ~left:(Code left) ~right:(Code right) ~at:position ~span ~want ~trap:`Operator in
-    if known = Literal then Hashtbl.replace state.free_ends position.offset state.here;
-    known
+  | Binary _ | Member _ | Index _ -> spine state code want
+  | Call { callee = Member { receiver; key; _ }; _ } when is_method_callee receiver key -> spine state code want
   | Logical (logical, left, right) ->
     let left_known = expression state left want in
     let right_known = expression state right want in
@@ -271,22 +284,6 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     known
   | Assign { target; operator; value; position; span; _ } -> assignment_type state ~target ~operator ~value ~at:position ~span
   | Update { target; step; fixity; position; span; _ } -> update state ~target ~step ~fixity ~at:position ~span
-  | Member { receiver; key; position; _ } ->
-    let known = member_read state ~code ~receiver ~key in
-    site_kept state Member_read position known;
-    known
-  | Index { receiver; key; position; span } ->
-    let here = state.here in
-    let object_known = free state receiver in
-    (match object_known with
-     | Declared (Array_of item) when not (Typing_shapes.is_read_by_index item) ->
-       State.refused state (start_place receiver here) (Typing_texts.shared_item_refusal ~text:(spelling code) (Array_of item))
-     | _ -> ());
-    let key_known = free state key in
-    Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at:position;
-    let known = Typing_reads.item_read state ~code ~object_known ~key ~key_known ~at:position ~span:(edits_span span) in
-    site_kept state Index_read position known;
-    known
   | Call { callee; arguments; position; span } ->
     let known = call_type state ~code ~callee ~arguments ~at:position ~span:(edits_span span) in
     site_kept state Call position known;
@@ -338,6 +335,60 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
   | Instance_of (value, _, _, _) ->
     ignore (free state value);
     Plain Boolean
+
+(* A left spine walked by a loop, never by the stack: a chain of operators,
+   members, items and method calls is walked down to its foot, then each
+   node's work after its left part is done on the way back up, in the
+   order the recursive walk does it. A node records what the recursive
+   walk reads before its left part: [here], and the moves so far, so the
+   operation knows where its left part's walk left [here]. *)
+and spine (state : State.t) (code : Ast.expression) (want : want) : known =
+  let rec descend (code : Ast.expression) want frames =
+    match code with
+    | Binary { left; position; _ } ->
+      State.move_here state position;
+      descend left Free ((code, want, state.here_moves, state.here) :: frames)
+    | Member { receiver; _ } | Index { receiver; _ } -> descend receiver Free ((code, want, state.here_moves, state.here) :: frames)
+    | Call { callee = Member { receiver; key; _ }; position; _ } when is_method_callee receiver key ->
+      State.move_here state position;
+      descend receiver Free ((code, want, state.here_moves, state.here) :: frames)
+    | foot -> (expression state foot want, frames)
+  in
+  let foot_known, frames = descend code want [] in
+  List.fold_left
+    (fun (left_known : known) ((node : Ast.expression), want, moves, here) ->
+      let walk_end = if state.here_moves > moves then Some state.here else None in
+      match node with
+      | Binary { operator; left; right; position; span } ->
+        let known =
+          binary state ~operator ~left:(Code_walked { code = left; known = left_known; walk_end }) ~right:(Code right) ~at:position ~span ~want ~trap:`Operator
+        in
+        if known = Literal then Hashtbl.replace state.free_ends position.offset state.here;
+        known
+      | Member { receiver; key; position; _ } ->
+        let known = member_known state ~code:node ~receiver ~key ~here left_known in
+        site_kept state Member_read position known;
+        known
+      | Index { receiver; key; position; span } ->
+        let known = index_known state ~code:node ~receiver ~key ~at:position ~span ~here left_known in
+        site_kept state Index_read position known;
+        known
+      | Call { callee = Member { receiver; key; _ }; arguments; position; span } ->
+        let known = method_call ~receiver_known:left_known ~here state ~code:node ~receiver ~method_name:key ~arguments ~at:position ~span:(edits_span span) in
+        site_kept state Call position known;
+        known
+      | _ -> invalid_arg "Typing_walk.spine: a frame of no spine node")
+    foot_known frames
+
+(* An item read, its array walked. *)
+and index_known (state : State.t) ~code ~receiver ~key ~at ~span ~here (object_known : known) =
+  (match object_known with
+   | Declared (Array_of item) when not (Typing_shapes.is_read_by_index item) ->
+     State.refused state (start_place receiver here) (Typing_texts.shared_item_refusal ~text:(spelling code) (Array_of item))
+   | _ -> ());
+  let key_known = free state key in
+  Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
+  Typing_reads.item_read state ~code ~object_known ~key ~key_known ~at ~span:(edits_span span)
 
 (* A pattern that takes a typed value apart: refused when a part could
    change in place; its names unknown, but a top-level rest of an array (a
@@ -428,9 +479,7 @@ and pattern_unknown (state : State.t) pattern why =
       | To_index (receiver, key) -> pattern_place_held state ~target:leaf ~receiver ~key:(Some key))
     (pattern_leaves pattern)
 
-and member_read (state : State.t) ~code ~receiver ~key =
-  let here = state.here in
-  let known = free state receiver in
+and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
   match (known, key) with
   | Declared Text, "length" -> Declared (Whole I64)
   | Plain Text, "length" -> Plain (Whole I64)
@@ -583,15 +632,30 @@ and settle (state : State.t) (code : Ast.expression) shape : known =
     in
     site_kept state Unary_operation position known;
     known
-  | Binary { operator; left; right; position; span } ->
-    State.move_here state position;
-    here_replayed state (free_end state left);
-    here_replayed state (free_end state right);
-    ignore (settle state left shape);
-    ignore (settle state right shape);
-    let known = settled state ~operator ~left:(Code left) ~right:(Code right) ~at:position ~span ~shape ~is_declared:true ~trap:`Operator in
-    site_kept state Binary_operation position known;
-    known
+  | Binary _ ->
+    (* A left-deep chain by a loop: down the spine, each operator's place
+       and its operands' free ends; then back up, each right operand
+       settled and the operator's answer made. *)
+    let rec descend (code : Ast.expression) frames =
+      match code with
+      | Binary { left; right; position; _ } ->
+        State.move_here state position;
+        here_replayed state (free_end state left);
+        here_replayed state (free_end state right);
+        descend left (code :: frames)
+      | foot -> (settle state foot shape, frames)
+    in
+    let foot_known, frames = descend code [] in
+    List.fold_left
+      (fun _ (node : Ast.expression) ->
+        match node with
+        | Binary { operator; left; right; position; span } ->
+          ignore (settle state right shape);
+          let known = settled state ~operator ~left:(Code left) ~right:(Code right) ~at:position ~span ~shape ~is_declared:true ~trap:`Operator in
+          site_kept state Binary_operation position known;
+          known
+        | _ -> invalid_arg "Typing_walk.settle: a frame of no operator")
+      foot_known frames
   | Logical (_, left, right) ->
     ignore (settle state left shape);
     ignore (settle state right shape);
@@ -664,11 +728,14 @@ and operand_walked (state : State.t) (operand : operand) : known =
     here_replayed state walk_end;
     read Free
   | Step_one -> Literal
+  | Code_walked { known; walk_end; _ } ->
+    here_replayed state walk_end;
+    known
 
 (* A literal operand typed [shape] once its sibling decides. *)
 and operand_settled (state : State.t) (operand : operand) shape =
   match operand with
-  | Code code -> ignore (settle state code shape)
+  | Code code | Code_walked { code; _ } -> ignore (settle state code shape)
   | Step_one -> ignore (Typing_reads.literal state ~value:1.0 ~spelling:Integer ~want:(Want shape))
   (* A local that starts as a literal, read again as the literal it holds. *)
   | Walked { read; _ } -> ignore (read (Want shape))
@@ -1087,8 +1154,8 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
     untyped_reached state ~values:arguments ~place:Untyped_destination;
     unknown (Written code) Untyped_callee
 
-and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~arguments ~at ~span =
-  let here = state.here in
+and method_call ?receiver_known ?here (state : State.t) ~code ~receiver ~method_name ~arguments ~at ~span =
+  let here = match here with Some here -> here | None -> state.here in
   let known = match receiver_known with Some known -> known | None -> free state receiver in
   let spelled () = Coercions.receiver_spelled receiver in
   (match known with
