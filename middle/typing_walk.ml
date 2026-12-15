@@ -1225,7 +1225,10 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
 
 (* A call of `Math`'s: of numbers, a `number`; `min`, `max`, `abs` and the
    roundings of integers keep their type, the operands met as an
-   operator's are, each literal settled to it; an i32's `abs` traps. *)
+   operator's are, each literal settled to it; an i32's `abs` traps.
+   `imul` takes i32s and gives an i32, its literals settled to i32; a
+   declared operand of another numeric type is refused as a bitwise
+   operator's is, since JavaScript would cut its bits to 32. *)
 and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element list) ~at ~span =
   let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
   (match Coercions.arity_fault (Of_math method_name) { argument_count = List.length arguments; has_spread; receiver = Unspelled } with
@@ -1264,6 +1267,15 @@ and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element lis
   let keeps : bool = List.mem method_name [ "min"; "max"; "abs"; "floor"; "ceil"; "round"; "trunc" ] in
   match (!why, !met) with
   | Some why, _ -> unknown (Written code) why
+  | None, (None | Some (Whole I32)) when method_name = "imul" ->
+    List.iter (fun literal -> ignore (settle state literal (Whole I32))) (List.rev !literals);
+    made (Whole I32)
+  | None, Some shape when method_name = "imul" ->
+    if !declared_seen then begin
+      State.refused state at (Typing_texts.bitwise_refusal ~text:(spelling code) shape);
+      Declared (Whole I32)
+    end
+    else unknown (Written code) Own_bitwise
   | None, Some (Whole integer_type as shape) when keeps ->
     List.iter (fun literal -> ignore (settle state literal shape)) (List.rev !literals);
     if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operation:(Integer_trap (Absolute, I32));

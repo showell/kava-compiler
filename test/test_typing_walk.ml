@@ -163,6 +163,28 @@ let () =
   let small = place_steps (held 500) and large = place_steps (held 2000) in
   check (Printf.sprintf "near miss: arguments held find their places, linearly (%d at 500, %d at 2000)" small large) (small > 0 && large > small && large <= 8 * small)
 
+(* ---- `Math.imul`: two i32s, an i32, its literals settled to i32. ---- *)
+let () =
+  let program declared call = declared ^ "const p: i32 = " ^ call ^ ";\nconsole.log(p);\n" in
+  let i32s = "const a: i32 = 65536;\nconst b: i32 = 32768;\n" in
+  same_text "two i32s give an i32" (outcome (program i32s "Math.imul(a, b)")) "ok";
+  same_text "integer literals settle to i32" (outcome (program i32s "Math.imul(a, -3)")) "ok";
+  (* A refusal in the call is placed at its `(`, as any call's argument is. *)
+  same_text "a literal past i32's range is refused" (outcome (program i32s "Math.imul(a, 3000000000)")) ("kava: type: " ^ i32_past ^ " (line 3, column 25)");
+  same_text "near miss: a number argument converted"
+    (outcome (program (i32s ^ "const x: number = 2;\n") "Math.imul(toI32(x), b)")) "ok";
+  same_text "a number argument is refused, naming toI32"
+    (outcome (program (i32s ^ "const x: number = 2;\n") "Math.imul(x, b)"))
+    "kava: type: `Math.imul(x, b)` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 4, column 25)";
+  same_text "near miss: an i64 argument converted"
+    (outcome (program (i32s ^ "const n: i64 = 5;\n") "Math.imul(toI32(n), b)")) "ok";
+  same_text "an i64 argument is refused, naming toI32"
+    (outcome (program (i32s ^ "const n: i64 = 5;\n") "Math.imul(n, b)"))
+    "kava: type: `Math.imul(n, b)` takes i32s, and its operands are i64: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 4, column 25)";
+  same_text "one argument is refused" (outcome (program i32s "Math.imul(a)"))
+    "kava: arity: `Math.imul` takes exactly 2 arguments, and is given 1: pass exactly those (line 3, column 25)";
+  same_text "near miss: untyped, Math.imul stays JavaScript's" (outcome "const x = 2.5;\nconsole.log(Math.imul(x, 3));\n") "ok"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
