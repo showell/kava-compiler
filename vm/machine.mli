@@ -152,6 +152,9 @@ val with_collection_heard : machine -> Canvas.sweep -> machine
 val live_count : machine -> int
 val collections : machine -> int
 
+(* The cells the builtins took before the first step. *)
+val start_up_cells : machine -> int
+
 (* Events and the turtle *)
 
 val events : machine -> Events.queue

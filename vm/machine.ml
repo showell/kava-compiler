@@ -52,6 +52,11 @@ type machine = {
   mutable pc : int;
   mutable base : int;
   builtins : Heap.value Rlist.t;
+  (* The cells the builtins took before the first step, all live for the
+     whole run (the builtins are roots, their properties unwritable). The
+     doubling schedule counts the program's cells alone, so a new builtin
+     moves no program's collections. *)
+  start_up_cells : int;
   mutable collecting : collecting;
   mutable status : Run_status.t;
   mutable steps : int;
@@ -388,7 +393,8 @@ let allocated (machine : machine) (cell : Heap.cell) : machine =
 let is_collection_due (machine : machine) : bool =
   match machine.collecting.due with
   | Doubling_at threshold ->
-    Heap_store.is_free_list_empty machine.store && U64.is_gte (Heap_store.cells_issued machine.store) threshold
+    Heap_store.is_free_list_empty machine.store
+    && U64.is_gte (U64.minus (Heap_store.cells_issued machine.store) machine.start_up_cells) threshold
   | Every_allocation_since mark -> Heap_store.is_allocated_since machine.store mark
 
 let with_collection_heard (machine : machine) (heard : Canvas.sweep) : machine =
@@ -444,7 +450,7 @@ let collected (machine : machine) : collected =
   in
   let due =
     match machine.collecting.due with
-    | Doubling_at _ -> Doubling_at (U64.max Collector.least_threshold (U64.times 2 live))
+    | Doubling_at _ -> Doubling_at (U64.max Collector.least_threshold (U64.times 2 (U64.minus live machine.start_up_cells)))
     | Every_allocation_since _ -> Every_allocation_since (Heap_store.allocation_mark swept)
   in
   let collecting = ({ due; collections = U64.plus machine.collecting.collections 1 } : collecting) in
@@ -614,7 +620,7 @@ let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : in
     frame_codes = Array.make frames_start_capacity 0; frame_pcs = Array.make frames_start_capacity 0;
     frame_bases = Array.make frames_start_capacity 0; frame_results = Array.make frames_start_capacity 0; depth = 0;
     handlers = Array.make handlers_start_capacity no_handler; handler_count = 0;
-    events = Events.at_start; code = main; pc = 0; base = 0; builtins; collecting = { due; collections = 0 };
+    events = Events.at_start; code = main; pc = 0; base = 0; builtins; start_up_cells = Heap_store.cells_issued store; collecting = { due; collections = 0 };
     status = Run_status.running; steps = 0; effects = 0; budget = { step_limit; effect_limit; budgeted = The_program };
     turtle = Canvas.turtle_start }
 
@@ -663,6 +669,7 @@ let resumed_for_events (machine : machine) : machine =
 
 let steps (machine : machine) : int = machine.steps
 let collections (machine : machine) : int = machine.collecting.collections
+let start_up_cells (machine : machine) : int = machine.start_up_cells
 
 let budgeted_for (machine : machine) (budgeted : budgeted) : machine =
   machine.budget <- { machine.budget with budgeted };

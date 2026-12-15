@@ -1316,7 +1316,7 @@ let run_effect (host : Canvas.host) (program : Bytecode.program) (settings : set
 begin
 let started = (started_machine program settings) in
 (* Read before the first step: the machine is mutated as it runs. *)
-let start_up_cells = (Heap_store.cells_issued ((Machine.store started))) in
+let start_up_cells = (Machine.start_up_cells started) in
 let start_up_live = (Machine.live_count started) in
 let ({ machine = begun; program = _; _ } : session) = (start_effect_from (host) (program) (settings) (started)) in
 let ended = (drained_effect (host) (program) (begun)) in

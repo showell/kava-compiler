@@ -2,37 +2,34 @@ background #faf8f4
 noStroke
 log checksum 44844; the collections are heard once the program ends
 frame 0 0
-log collected: 1024 cells, 129 live
+log collected: 1088 cells, 130 live
 fill seagreen
-rect 12 334.6484375 16 45.3515625
-log collected: 1025 cells, 179 live
+rect 12 336.9852941176471 16 43.01470588235294
+log collected: 1088 cells, 179 live
 fill seagreen
-rect 34 317.13170731707316 16 62.86829268292683
-log collected: 1026 cells, 229 live
+rect 34 320.7720588235294 16 59.22794117647059
+log collected: 1089 cells, 229 live
 fill seagreen
-rect 56 299.64912280701753 16 80.35087719298245
-log collected: 1027 cells, 279 live
+rect 56 304.297520661157 16 75.70247933884298
+log collected: 1090 cells, 279 live
 fill seagreen
-rect 78 282.2005842259007 16 97.79941577409932
-log collected: 1028 cells, 304 live
+rect 78 287.8532110091743 16 92.14678899082568
+log collected: 1091 cells, 329 live
 fill seagreen
-rect 100 273.5408560311284 16 106.4591439688716
-log collected: 1029 cells, 333 live
+rect 100 271.4390467461045 16 108.5609532538955
+log collected: 1092 cells, 374 live
 fill seagreen
-rect 122 263.4985422740525 16 116.50145772594752
-log collected: 1029 cells, 379 live
+rect 122 256.7032967032967 16 123.2967032967033
+log collected: 1092 cells, 383 live
 fill seagreen
-rect 144 247.40524781341108 16 132.59475218658892
-log collected: 1030 cells, 384 live
+rect 144 253.73626373626377 16 126.26373626373625
+log collected: 1093 cells, 429 live
 fill seagreen
-rect 166 245.7864077669903 16 134.2135922330097
-log collected: 1030 cells, 431 live
+rect 166 238.70082342177494 16 141.29917657822506
+log collected: 1094 cells, 469 live
 fill seagreen
-rect 188 229.35922330097085 16 150.64077669902915
-log collected: 1031 cells, 479 live
+rect 188 225.66727605118828 16 154.33272394881172
+log collected: 1094 cells, 481 live
 fill seagreen
-rect 210 212.74490785645006 16 167.25509214354994
-log collected: 1032 cells, 479 live
-fill seagreen
-rect 232 212.90697674418604 16 167.09302325581396
+rect 210 221.71846435100548 16 158.28153564899452
 [exit 0]

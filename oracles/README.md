@@ -166,7 +166,10 @@ the command printed, then a line `[exit <code>]`.
   schedule and collecting at every allocation: `js-vm start-up: cells <n>
   live <n>`, what the builtins take before the first step, then the
   program's own `js-vm: steps <n> cells <n> live <n> collections <n>`, so a
-  new builtin moves only the first; `none` for a program that never runs)
+  new builtin moves only the first; `none` for a program that never runs;
+  our doubling schedule counts the program's cells alone and the Roc's
+  every cell, so a newly seeded doubling-schedule counts line may differ
+  from our VM, and checks/compare_vm.ml is what catches it)
   and, for a program that compiles, `.places` (the bytecode's
   places: `roc/BytecodePlaces.roc`, run by the places printer,
   `roc/PlacesDump.roc`; docs/GATES.md, "The places oracle and its
