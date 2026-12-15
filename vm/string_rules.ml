@@ -14,7 +14,9 @@ type text_method_of_limited_unlimited =
 (* port-suspect 2 anonymous-union-type: named for the union text_method_of builds (Roc line 214) *)
 int option
 
-let positional_methods : Rstr.t Rlist.t = (Rlist.of_list [ "charAt"; "charCodeAt"; "slice"; "substring"; "indexOf"; "lastIndexOf"; "at"; "toUpperCase"; "toLowerCase"; "trim"; "trimStart"; "trimEnd" ])
+(* The methods the VM runs on ASCII text alone: JavaScript's case mapping
+   of other text is Unicode's, which the VM doesn't have. *)
+let ascii_only_methods : Rstr.t Rlist.t = (Rlist.of_list [ "toUpperCase"; "toLowerCase" ])
 
 let is_empty_text_first (arguments : Builtin_arguments.t) : bool =
 (match (Builtin_arguments.text_at arguments 0) with
@@ -31,8 +33,12 @@ let numbered_arguments (name : Rstr.t) : int Rlist.t =
 let is_space_byte (byte : int) : bool =
   byte = 32 (* ' ' *) || byte = 9 (* '\t' *) || byte = 10 (* '\n' *) || byte = 13 (* '\r' *) || byte = 11 || byte = 12
 
-(* The text with its ASCII spaces taken off the ends asked for. *)
+(* The text with its white space taken off the ends asked for: ASCII text's
+   in place; other text's by JavaScript's set (vm/string_to_number.mli). *)
 let ascii_trimmed_at (text : Text_value.t) (ends : ascii_trimmed_at_argument) : Text_value.t =
+  if not (Text_value.is_ascii text) then
+    Text_value.of_string (String_to_number.trimmed_ends (Text_value.to_string text) ~trim_start:(ends <> End) ~trim_end:(ends <> Start))
+  else
   let length = Text_value.length_in_bytes text in
   let rec first_kept i = if ends <> End && i < length && is_space_byte (Text_value.byte_at text i) then first_kept (i + 1) else i in
   let start = first_kept 0 in
@@ -55,15 +61,9 @@ else (begin
 end)))))
 | _ -> (0))
 
-(* The bytes from [start_byte] up to [end_byte], or the empty text when
-   the end is not past the start. *)
-let sliced (text : Text_value.t) ~(start_byte : int) ~(end_byte : int) : Heap.value =
-  if end_byte > start_byte then Heap.Text (Text_value.sub text ~start_byte ~length_in_bytes:(end_byte - start_byte))
-  else Heap.Text Text_value.empty
-
-(* A byte index found, as JavaScript's number: the index, or -1. *)
-let index_number (found : int option) : float =
-  match found with Some byte_index -> float_of_int byte_index | None -> -1.0
+(* A byte index found, as JavaScript's number: its UTF-16 index, or -1. *)
+let index_number (text : Text_value.t) (found : int option) : float =
+  match found with Some byte_index -> float_of_int (Text_value.unit_of_byte text byte_index) | None -> -1.0
 
 let text_padded (machine : Value_rules.machine) (text_value : Text_value.t) (arguments : Builtin_arguments.t) (side : side) (site : Lexer.source_position) : Value_rules.got =
 begin
@@ -119,7 +119,8 @@ let text_replaced_once (text : Rstr.t) (phrase : Rstr.t) (replacement : Rstr.t) 
 let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
   let text_argument position = Builtin_arguments.text_at arguments position in
   let argument position = Builtin_arguments.at arguments position in
-  let count = Text_value.length_in_bytes text in
+  (* Positions are UTF-16 units, JavaScript's (Text_value's unit index). *)
+  let count = Text_value.length_in_utf16_units text in
   let place_of given =
     match given with
     | Heap.Number x ->
@@ -131,6 +132,10 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
   let got value : Value_rules.got = { machine; value } in
   let refused why = Value_rules.fault_got machine (why ^ Value_rules.line_note site) in
   let made (s : Rstr.t) = got (Heap.Text (Text_value.of_string s)) in
+  let units_got first last =
+    if last <= first then got (Heap.Text Text_value.empty)
+    else match Value_rules.units_sliced text ~first ~last with Ok value -> got value | Error why -> refused why
+  in
   let flat = Text_value.to_string in
   match name with
   | "charAt" -> (
@@ -141,12 +146,10 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     | None -> got (Heap.Text Text_value.empty))
   | "charCodeAt" -> (
     match place_of (argument 0) with
-    | Some position when position < count -> got (Heap.Number (float_of_int (Text_value.byte_at text position)))
+    | Some position when position < count -> got (Heap.Number (float_of_int (Text_value.code_unit_at text position)))
     | _ -> got (Heap.Number (F64.div_by 0.0 0.0)))
   | "slice" ->
-    let start_byte = Value_rules.relative_index (argument 0) count 0 in
-    let end_byte = Value_rules.relative_index (argument 1) count count in
-    got (sliced text ~start_byte ~end_byte)
+    units_got (Value_rules.relative_index (argument 0) count 0) (Value_rules.relative_index (argument 1) count count)
   | "substring" ->
     let clamp subject otherwise =
       match subject with
@@ -158,21 +161,21 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     in
     let one_end = clamp (argument 0) 0 in
     let other_end = clamp (argument 1) count in
-    got (sliced text ~start_byte:(min one_end other_end) ~end_byte:(max one_end other_end))
+    units_got (min one_end other_end) (max one_end other_end)
   | "indexOf" -> (
     match text_argument 0 with
     | Some phrase ->
-      let from_byte = clamped_index (argument 1) count in
-      got (Heap.Number (index_number (Text_value.byte_index_from text ~phrase ~from_byte)))
+      let from_byte = Text_value.byte_at_or_after_unit text (clamped_index (argument 1) count) in
+      got (Heap.Number (index_number text (Text_value.byte_index_from text ~phrase ~from_byte)))
     | None -> refused "unsupported: `indexOf` of anything but a string")
   | "lastIndexOf" -> (
     match (text_argument 0, Builtin_arguments.count arguments) with
-    | Some phrase, 1 -> got (Heap.Number (index_number (Text_value.last_byte_index text ~phrase)))
+    | Some phrase, 1 -> got (Heap.Number (index_number text (Text_value.last_byte_index text ~phrase)))
     | _ -> refused "unsupported: `lastIndexOf` of anything but a string, or from a position")
   | "includes" -> (
     match text_argument 0 with
     | Some phrase ->
-      let from_byte = clamped_index (argument 1) count in
+      let from_byte = Text_value.byte_at_or_after_unit text (clamped_index (argument 1) count) in
       got (Heap.Boolean (Text_value.byte_index_from text ~phrase ~from_byte <> None))
     | None -> refused "unsupported: `includes` of anything but a string")
   | "startsWith" -> (
@@ -185,7 +188,7 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     | _ -> refused "unsupported: `endsWith` of anything but a string, or to a position")
   | "at" -> (
     match Value_rules.at_index (argument 0) count with
-    | Ok position -> got (sliced text ~start_byte:position ~end_byte:(position + 1))
+    | Ok position -> units_got position (position + 1)
     | Error Value_rules.Out_of_range -> got Heap.Undefined)
   | "trimStart" -> got (Heap.Text (ascii_trimmed_at text Start))
   | "trimEnd" -> got (Heap.Text (ascii_trimmed_at text End))
@@ -243,10 +246,11 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
   | _ -> refused ("unsupported: the string method `" ^ name ^ "`")
 
 let text_method (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
-  if Rlist.contains ~eq:Rstr.is_eq positional_methods name && not (Text_value.is_ascii text) then
+  if Rlist.contains ~eq:Rstr.is_eq ascii_only_methods name && not (Text_value.is_ascii text) then
     Value_rules.fault_got machine ("unsupported: `" ^ name ^ "` on a string with non-ASCII text" ^ Value_rules.line_note site)
-  else if Rstr.is_eq name "split" && is_empty_text_first arguments && not (Text_value.is_ascii text) then
-    Value_rules.fault_got machine ("unsupported: `split` into characters of a string with non-ASCII text" ^ Value_rules.line_note site)
+  else if Rstr.is_eq name "split" && is_empty_text_first arguments && Text_value.has_pairs text then
+    (* Into units, JavaScript would split a pair into its two halves. *)
+    Value_rules.fault_got machine ("unsupported: `split` into characters of a string with a character past U+FFFF" ^ Value_rules.line_note site)
   else
     match Value_rules.numbered_places arguments (numbered_arguments name) with
     | Some numbered -> text_method_of machine text name numbered site

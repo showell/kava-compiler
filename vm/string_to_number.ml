@@ -18,16 +18,15 @@ let space_width (s : string) (i : int) : int =
   | 0xEF when byte 1 = 0xBB && byte 2 = 0xBF -> 3
   | _ -> 0
 
-(* [s] without its leading and trailing white space. *)
-let trimmed (s : string) : string =
+let trimmed_ends (s : string) ~(trim_start : bool) ~(trim_end : bool) : string =
   let start = ref 0 in
-  let stepping = ref true in
+  let stepping = ref trim_start in
   while !stepping do
     let w = space_width s !start in
     if w = 0 then stepping := false else start := !start + w
   done;
   let stop = ref (String.length s) in
-  stepping := true;
+  stepping := trim_end;
   while !stepping do
     (* The white space ending at [stop], if any: each is 1 to 3 bytes. *)
     let ending w = !stop - w >= !start && space_width s (!stop - w) = w in
@@ -114,7 +113,7 @@ let is_prefixed_integer (s : string) : bool =
   String.length s > 1 && s.[0] = '0' && (match s.[1] with 'x' | 'X' | 'o' | 'O' | 'b' | 'B' -> true | _ -> false)
 
 let of_text (text : string) : float =
-  let s = trimmed text in
+  let s = trimmed_ends text ~trim_start:true ~trim_end:true in
   let n = String.length s in
   if n = 0 then 0.0
   else

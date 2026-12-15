@@ -15,3 +15,8 @@
    and anything else is NaN (`12px`, `1_000`, `0x`, `+0x1`, `infinity`). *)
 
 val of_text : string -> float
+
+(* The text without the white space above at the ends asked for: the one
+   home of JavaScript's set, which `trim`, `trimStart` and `trimEnd` take
+   off too. *)
+val trimmed_ends : string -> trim_start:bool -> trim_end:bool -> string

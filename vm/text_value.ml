@@ -39,7 +39,12 @@ type body = Literal of string | Stored of store
 (* [no_comparison] is a function, first, so polymorphic [=] and [<>] raise
    Invalid_argument instead of comparing a store's spare bytes (the .mli
    says what it does not catch). *)
-type t = { no_comparison : unit -> unit; body : body; length : int; is_ascii : bool; utf16_length : int }
+(* [unit_starts] is the UTF-16 index of a non-ASCII text, built at its
+   first positional read and kept: for each code unit, the byte where its
+   character starts (the two units of a character past U+FFFF share one),
+   then the byte length. Empty until built; an ASCII text never builds it,
+   its units being its bytes. *)
+type t = { no_comparison : unit -> unit; body : body; length : int; is_ascii : bool; utf16_length : int; mutable unit_starts : int array }
 [@@warning "-69"]
 
 let no_comparison () = ()
@@ -56,7 +61,7 @@ let of_string (s : string) : t =
       if byte land 0xC0 = 0x80 then decr units else if byte >= 0xF0 then incr units
     end
   done;
-  { no_comparison; body = Literal s; length = String.length s; is_ascii = !is_ascii; utf16_length = !units }
+  { no_comparison; body = Literal s; length = String.length s; is_ascii = !is_ascii; utf16_length = !units; unit_starts = [||] }
 
 let empty : t = of_string ""
 
@@ -107,17 +112,17 @@ let appended (t : t) (piece : t) : t =
     | Stored st when st.used = t.length && total <= Bytes.length st.bytes ->
       blit_into piece st.bytes t.length;
       st.used <- total;
-      { no_comparison; body = Stored st; length = total; is_ascii; utf16_length }
+      { no_comparison; body = Stored st; length = total; is_ascii; utf16_length; unit_starts = [||] }
     | Stored st when st.used = t.length ->
       let grown = Bytes.create (max total (2 * Bytes.length st.bytes)) in
       Bytes.blit st.bytes 0 grown 0 t.length;
       blit_into piece grown t.length;
-      { no_comparison; body = Stored { bytes = grown; used = total }; length = total; is_ascii; utf16_length }
+      { no_comparison; body = Stored { bytes = grown; used = total }; length = total; is_ascii; utf16_length; unit_starts = [||] }
     | _ ->
       let bytes = Bytes.create total in
       blit_into t bytes 0;
       blit_into piece bytes t.length;
-      { no_comparison; body = Stored { bytes; used = total }; length = total; is_ascii; utf16_length }
+      { no_comparison; body = Stored { bytes; used = total }; length = total; is_ascii; utf16_length; unit_starts = [||] }
 
 (* Whether [a] and [b] hold the same bytes on [0, length) from [a_start]
    and [b_start]. *)
@@ -163,7 +168,7 @@ let sub (t : t) ~(start_byte : int) ~(length_in_bytes : int) : t =
       | Literal s -> String.sub s start_byte length_in_bytes
       | Stored st -> Bytes.sub_string st.bytes start_byte length_in_bytes
     in
-    if t.is_ascii then { no_comparison; body = Literal s; length = length_in_bytes; is_ascii = true; utf16_length = length_in_bytes } else of_string s
+    if t.is_ascii then { no_comparison; body = Literal s; length = length_in_bytes; is_ascii = true; utf16_length = length_in_bytes; unit_starts = [||] } else of_string s
 
 let byte_index_from (t : t) ~(phrase : t) ~(from_byte : int) : int option =
   let last_start = t.length - phrase.length in
@@ -194,3 +199,79 @@ let characters (t : t) : t Roc.Rlist.t =
       from (i + width) (sub t ~start_byte:i ~length_in_bytes:width :: so_far)
   in
   Roc.Rlist.of_list (from 0 [])
+(* The text's UTF-16 index (the type's [unit_starts]), built once: O(the
+   text) the first time, O(1) after. *)
+let unit_starts (t : t) : int array =
+  if Array.length t.unit_starts > 0 then t.unit_starts
+  else begin
+    let starts = Array.make (t.utf16_length + 1) t.length in
+    let unit = ref 0 and i = ref 0 in
+    while !i < t.length do
+      let width = width_of_lead (unsafe_byte t !i) in
+      starts.(!unit) <- !i;
+      incr unit;
+      if width = 4 then begin
+        starts.(!unit) <- !i;
+        incr unit
+      end;
+      i := !i + width
+    done;
+    t.unit_starts <- starts;
+    starts
+  end
+
+(* Whether unit [unit] is the second half of a character past U+FFFF. *)
+let is_low_half (starts : int array) (unit : int) : bool = unit > 0 && starts.(unit - 1) = starts.(unit)
+
+let code_unit_at (t : t) (unit : int) : int =
+  if unit < 0 || unit >= t.utf16_length then invalid_arg "Text_value.code_unit_at: outside the text"
+  else if t.is_ascii then unsafe_byte t unit
+  else
+    let starts = unit_starts t in
+    let at = starts.(unit) in
+    let lead = unsafe_byte t at in
+    let next k = unsafe_byte t (at + k) land 0x3F in
+    match width_of_lead lead with
+    | 1 -> lead
+    | 2 -> ((lead land 0x1F) lsl 6) lor next 1
+    | 3 -> ((lead land 0x0F) lsl 12) lor (next 1 lsl 6) lor next 2
+    | _ ->
+      let above = (((lead land 0x07) lsl 18) lor (next 1 lsl 12) lor (next 2 lsl 6) lor next 3) - 0x10000 in
+      if is_low_half starts unit then 0xDC00 lor (above land 0x3FF) else 0xD800 lor (above lsr 10)
+
+let byte_of_unit (t : t) (unit : int) : int option =
+  if unit < 0 || unit > t.utf16_length then invalid_arg "Text_value.byte_of_unit: outside the text"
+  else if t.is_ascii then Some unit
+  else
+    let starts = unit_starts t in
+    if is_low_half starts unit then None else Some starts.(unit)
+
+let byte_at_or_after_unit (t : t) (unit : int) : int =
+  if unit < 0 || unit > t.utf16_length then invalid_arg "Text_value.byte_at_or_after_unit: outside the text"
+  else if t.is_ascii then unit
+  else
+    let starts = unit_starts t in
+    if is_low_half starts unit then starts.(unit + 1) else starts.(unit)
+
+let unit_of_byte (t : t) (byte_index : int) : int =
+  if byte_index < 0 || byte_index > t.length then invalid_arg "Text_value.unit_of_byte: outside the text"
+  else if t.is_ascii then byte_index
+  else
+    (* The first unit whose character starts at or after the byte: the
+       starts never decrease, so a binary search. *)
+    let starts = unit_starts t in
+    let low = ref 0 and high = ref t.utf16_length in
+    while !low < !high do
+      let middle = (!low + !high) / 2 in
+      if starts.(middle) < byte_index then low := middle + 1 else high := middle
+    done;
+    !low
+
+(* Each character is one unit but one past U+FFFF (a 4-byte lead), so the
+   units outnumber the characters exactly when there is one. *)
+let has_pairs (t : t) : bool =
+  let characters = ref 0 in
+  for i = 0 to t.length - 1 do
+    if not (is_continuation_byte (unsafe_byte t i)) then incr characters
+  done;
+  !characters <> t.utf16_length

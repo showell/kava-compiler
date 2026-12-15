@@ -76,3 +76,29 @@ val ends_with : t -> suffix:t -> bool
 (* The text's characters, each its whole UTF-8 sequence (1 to 4 bytes), in
    order. *)
 val characters : t -> t Roc.Rlist.t
+
+(* UTF-16 positions, JavaScript's, on any text. A unit index runs from 0 to
+   [length_in_utf16_units]. For ASCII text a unit is a byte and these are
+   O(1) with nothing kept; for other text the first call builds the text's
+   UTF-16 index (O(the text), one int a unit, kept beside it) and later
+   calls are O(1) ([unit_of_byte] O(log n)). So a loop over a text's units
+   costs O(the text) in all. *)
+
+(* The UTF-16 code unit at a unit index: a character's code, or for a
+   character past U+FFFF, its high or its low surrogate (0xD800 to 0xDFFF),
+   as charCodeAt gives. Invalid_argument outside [0, units). *)
+val code_unit_at : t -> int -> int
+
+(* The byte where a cut at a unit index falls ([0, units], the end too), or
+   None when it falls between the two halves of a character past U+FFFF. *)
+val byte_of_unit : t -> int -> int option
+
+(* The byte of the first character starting at or after a unit index:
+   [byte_of_unit]'s, or past the character when the index is a low half. *)
+val byte_at_or_after_unit : t -> int -> int
+
+(* The unit index of a byte where a character starts (or the length). *)
+val unit_of_byte : t -> int -> int
+
+(* Whether the text holds a character past U+FFFF (two units). O(the text). *)
+val has_pairs : t -> bool

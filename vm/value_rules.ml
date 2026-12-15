@@ -709,14 +709,27 @@ else (begin
 ({ machine = machine; value = Heap.Undefined } : got)
 end))
 
-(* The one-character text at a byte position of ASCII text, or undefined
-   past its end; non-ASCII text is refused. *)
+(* Why a unit of a character past U+FFFF can't be read or cut alone: its
+   half would be a lone surrogate, which the VM's UTF-8 texts can't hold. *)
+let lone_surrogate_why : Rstr.t = "unsupported: half of a character past U+FFFF (a lone surrogate)"
+
+(* The text from UTF-16 unit [first] up to [last], or a refusal when either
+   cut falls between a pair's halves; [first] <= [last], both in range. *)
+let units_sliced (text : Text_value.t) ~(first : int) ~(last : int) : (Heap.value, Rstr.t) result =
+  match (Text_value.byte_of_unit text first, Text_value.byte_of_unit text last) with
+  | Some start_byte, Some end_byte ->
+    if end_byte <= start_byte then Ok (Heap.Text Text_value.empty)
+    else Ok (Heap.Text (Text_value.sub text ~start_byte ~length_in_bytes:(end_byte - start_byte)))
+  | _ -> Error lone_surrogate_why
+
+(* The one-unit text at a UTF-16 position, or undefined past its end; half
+   of a character past U+FFFF is refused. *)
 let char_at (machine : machine) (text : Text_value.t) (position : int) (site : Lexer.source_position) : got =
-if not (Text_value.is_ascii text) then
-  fault_got machine ("unsupported: indexing a string with non-ASCII text" ^ line_note site)
-else if position < Text_value.length_in_bytes text then
-  { machine; value = Heap.Text (Text_value.of_ascii_byte (Text_value.byte_at text position)) }
-else { machine; value = Heap.Undefined }
+if position >= Text_value.length_in_utf16_units text then { machine; value = Heap.Undefined }
+else
+  match units_sliced text ~first:position ~last:(position + 1) with
+  | Ok value -> { machine; value }
+  | Error why -> fault_got machine (why ^ line_note site)
 
 let collection_name (collection : collection) : Rstr.t =
 (match collection with
