@@ -192,7 +192,10 @@ let add ctx instruction = Code.add ctx.code instruction
 
 (* Inside an inlined copy the frees' facts answer nothing: Inlining
    refuses a function that owns a site or holds a proved loop. One that
-   answers there is a bug, stopped here, at each of the four lookups. *)
+   answers there is a bug, stopped here, at each of the five lookups:
+   site_kept and appended_site (Escapes.site_index), scalar_site
+   (Scalar_sites.site_of_binding), with_frees (Liveness.freeable_after)
+   and pass_marked (Pass_reset.is_proved). *)
 let copy_answered ctx what (answered : bool) =
   match ctx.return_to with
   | Copy_end _ when answered -> invalid_arg ("Lower: " ^ what ^ " answered inside an inlined copy")
