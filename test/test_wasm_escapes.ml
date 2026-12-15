@@ -224,6 +224,23 @@ let grows name make n =
   check (Printf.sprintf "%s grows linearly (words at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0);
   check (Printf.sprintf "%s grows linearly in time (at 64x / at 8x: %.2f; linear 8, quadratic 64, bound 28: caches cost the box up to 2.5 times linear here)" name time_ratio) (time_ratio < 28.0)
 
+(* The lowering's words after kava's read (Program_facts, its refusals and
+   the module), at 1x and 8x: a record's layout read once per fields list
+   (Record_layout) and its kind compared by identity (Value_kind.equal),
+   where each use of a wide record had cost its width, or its width
+   squared. *)
+let lowering_words text =
+  let read, _, _ = analysed text in
+  Gc.full_major ();
+  let before = Gc.allocated_bytes () in
+  ignore (Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~free_body:Listing read);
+  (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
+
+let lowering_grows name make n =
+  let ratio = lowering_words (make (8 * n)) /. lowering_words (make n) in
+  Printf.printf "%s, lowered: words at 8x / at 1x: %.2f\n" name ratio;
+  check (Printf.sprintf "%s is lowered in linear words (at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0)
+
 let repeat n f = String.concat "" (List.init n f)
 
 let call_chain n =
@@ -482,5 +499,6 @@ let () =
   grows "linked parameters down a call chain" linked_chain 40;
   grows "linked parameters round a ring" linked_ring 40;
   grows "a wide record shared by many functions" wide 5;
+  lowering_grows "a wide record shared by many functions" wide 40;
   Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

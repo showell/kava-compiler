@@ -28,9 +28,12 @@ let value_type = function
   | Boolean_i32 -> Value_type.I32
 
 (* Whether two kinds are one: an array's or an object's by kava's equality
-   of its shape, which takes a record's fields in any order. *)
+   of its shape, which takes a record's fields in any order. One record's
+   fields list (typing hands a named type's one value to its every use) is
+   equal to itself at no cost; spelling it would cost its width at each
+   value of the type the lowering meets. *)
 let equal a b =
   match a, b with
   | Array_boxed x, Array_boxed y -> Kava_types.equal x y
-  | Object_boxed x, Object_boxed y -> Kava_types.equal (Record x) (Record y)
+  | Object_boxed x, Object_boxed y -> x == y || Kava_types.equal (Record x) (Record y)
   | (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _), _ -> a = b

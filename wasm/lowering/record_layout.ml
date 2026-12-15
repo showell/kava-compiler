@@ -13,27 +13,85 @@
    (the design's 3.9) and stores each at its field's entry. A key written
    twice keeps its first place. *)
 
-type t = (string, string list) Hashtbl.t
+(* Linear in the program, by construction: typing hands one record type to
+   many places (a type alias's every use is the one value), so each fields
+   list is read once, by its physical identity, and its set's key is
+   interned to an int; a place costs a lookup, not a pass over its fields.
+   A copy of a list (one typing built twice) is read again, correctly. *)
+
+(* A record's fields list, by its physical identity: Hashtbl.hash reads a
+   bounded part of it, so a lookup costs the same for any width. *)
+module Fields_table = Hashtbl.Make (struct
+  type t = (string * Kava_types.shape) list
+  let equal = ( == )
+  let hash = Hashtbl.hash
+end)
+
+(* A field set's entry order, with each name's index in it. *)
+type layout = { order : string list; indexes : (string, int) Hashtbl.t }
+
+(* A fields list as typing proved it: its names once, its set's id, and
+   every record inside it as (names, set), itself first, outer before
+   inner, in written order. *)
+type met = { names : string list; set : int; inside : (string list * int) list }
+
+type t = {
+  sets : (string, int) Hashtbl.t;  (* each field set's key to its id *)
+  layouts : (int, layout) Hashtbl.t;  (* each field set's id to its layout *)
+  met : met Fields_table.t;  (* each fields list typing proved *)
+}
 
 (* A field set's key: its names, sorted, each once. *)
 let key names = String.concat "\000" (List.sort_uniq compare names)
 
 (* A record's names in written order, each once, its first place kept. *)
 let names_once (fields : (string * Kava_types.shape) list) =
-  List.rev
-    (List.fold_left (fun seen (name, _) -> if List.mem name seen then seen else name :: seen) [] fields)
+  let seen = Hashtbl.create (List.length fields) in
+  List.filter_map (fun (name, _) -> if Hashtbl.mem seen name then None else (Hashtbl.replace seen name (); Some name)) fields
 
-let rec records_found offset (shape : Kava_types.shape) found =
+let ordered_layout order =
+  let indexes = Hashtbl.create (List.length order) in
+  List.iteri (fun i name -> Hashtbl.replace indexes name i) order;
+  { order; indexes }
+
+(* The records inside [shape], outer before inner, in written order: each
+   fields list is read once, by its identity. *)
+let rec records_inside sets met (shape : Kava_types.shape) : (string list * int) list =
   match shape with
-  | Record fields ->
-      List.fold_left (fun found (_, field) -> records_found offset field found) ((offset, names_once fields) :: found) fields
-  | Array_of item | Set_of item -> records_found offset item found
-  | Map_of (k, v) -> records_found offset v (records_found offset k found)
-  | Number | Whole _ | Text | Boolean | Big | Instance _ -> found
+  | Record fields -> (fields_met sets met fields).inside
+  | Array_of item | Set_of item -> records_inside sets met item
+  | Map_of (k, v) -> Long_lists.append (records_inside sets met k) (records_inside sets met v)
+  | Number | Whole _ | Text | Boolean | Big | Instance _ -> []
+
+(* The fields list's names, set and records inside. *)
+and fields_met sets met fields =
+  match Fields_table.find_opt met fields with
+  | Some m -> m
+  | None ->
+      let names = names_once fields in
+      let k = key names in
+      let set =
+        match Hashtbl.find_opt sets k with
+        | Some set -> set
+        | None -> let set = Hashtbl.length sets in Hashtbl.replace sets k set; set
+      in
+      let inner = List.concat_map (fun (_, field) -> records_inside sets met field) fields in
+      let m = { names; set; inside = (names, set) :: inner } in
+      Fields_table.replace met fields m;
+      m
 
 let of_typing (typing : Typing_facts.t) : t =
-  let found = ref [] in
-  let add (position : Lexer.source_position) shape = found := records_found position.offset shape !found in
+  let sets = Hashtbl.create 16 and met = Fields_table.create 16 in
+  (* Each set's first place, by byte offset; at one offset the first met. *)
+  let first : (int, int * string list) Hashtbl.t = Hashtbl.create 16 in
+  let add (position : Lexer.source_position) shape =
+    List.iter
+      (fun (names, set) ->
+        match Hashtbl.find_opt first set with
+        | Some (offset, _) when offset <= position.offset -> ()
+        | _ -> Hashtbl.replace first set (position.offset, names))
+      (records_inside sets met shape)
+  in
   Typing_facts.Position_map.iter add typing.binding_shapes;
   Typing_facts.Site_map.iter (fun (site : Typing_facts.site) shape -> add site.position shape) typing.operation_shapes;
   Typing_facts.Function_map.iter
@@ -41,23 +99,26 @@ let of_typing (typing : Typing_facts.t) : t =
       List.iter (fun (p : Typing_facts.parameter) -> Option.iter (add p.position) p.shape) signature.parameters;
       Option.iter (add signature.position) signature.result)
     typing.signatures;
-  let orders = Hashtbl.create 16 in
-  List.iter
-    (fun (_, names) -> let k = key names in if not (Hashtbl.mem orders k) then Hashtbl.replace orders k names)
-    (List.stable_sort (fun (a, _) (b, _) -> compare a b) (List.rev !found));
-  orders
+  let layouts = Hashtbl.create 16 in
+  Hashtbl.iter (fun set (_, order) -> Hashtbl.replace layouts set (ordered_layout order)) first;
+  { sets; layouts; met }
+
+(* The layout of the record [fields]' set: a list typing proved is looked up
+   by its identity; any other is read here. *)
+let layout_of_fields (layouts : t) (fields : (string * Kava_types.shape) list) =
+  match Fields_table.find_opt layouts.met fields with
+  | Some m -> Hashtbl.find layouts.layouts m.set
+  | None -> (
+      let names = names_once fields in
+      match Hashtbl.find_opt layouts.sets (key names) with
+      | Some set -> Hashtbl.find layouts.layouts set
+      | None -> ordered_layout names)
 
 (* The order of the record [fields]' set. *)
-let order (layouts : t) (fields : (string * Kava_types.shape) list) =
-  let names = names_once fields in
-  match Hashtbl.find_opt layouts (key names) with
-  | Some order -> order
-  | None -> names
+let order (layouts : t) fields = (layout_of_fields layouts fields).order
 
 (* The entry index of [field] in [fields]' record. *)
 let index layouts fields field =
-  let rec find i = function
-    | [] -> invalid_arg ("Record_layout: no field " ^ field)
-    | name :: rest -> if name = field then i else find (i + 1) rest
-  in
-  find 0 (order layouts fields)
+  match Hashtbl.find_opt (layout_of_fields layouts fields).indexes field with
+  | Some i -> i
+  | None -> invalid_arg ("Record_layout: no field " ^ field)
