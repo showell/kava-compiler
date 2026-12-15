@@ -563,7 +563,12 @@ in one place (`with_arguments`). The script prints one line,
 step); F fail`, then each failing program and why; it fails nothing
 itself, and gates.shale holds the line exactly. A new program is a line in
 PROGRAMS; with no expected file it fails, and node's output is left in the
-scratch folder it names, to be read by hand and copied in.
+scratch folder it names, to be read by hand and copied in. It costs about
+2 minutes (2026-12-15), nearly all the VM on the scenes' compositions,
+which take no arguments to shrink them: the corner's two digests about
+32 s each, the campfire's digest 16 s, the corner's page 11 s, the
+campfire's raster report 8 s; the middle takes about 1 s for all 41 and
+node about 5 s.
 
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An

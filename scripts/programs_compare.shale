@@ -19,6 +19,11 @@
 -- check can't run. A program with no expected file fails, and node's
 -- output is left in the scratch folder it names, to be read by hand and
 -- copied into oracles/programs-extra/expected/.
+--
+-- Cost: about 2 minutes on the 2-core box (2026-12-15), nearly all of it
+-- the VM on the canvas scenes' compositions (the corner's digests about
+-- 32 s each, the campfire's digest 16 s, the corner's page 11 s); the
+-- middle takes about 1 s for all 41, node about 5 s.
 
 const WHO = "scripts/programs_compare.shale"
 const NODE_WANT = "programs-compare: node runs each program's strip text, the reference the expected outputs are held to"
@@ -62,7 +67,7 @@ function main()
   must(run({"dune", "build", "--root", ".", "./checks/compare_programs.exe"}, {timeout_ms = 300000, tail = 30}))
   local scratch = fresh_dir("scratch:", "programs-compare")
   local folder = real(scratch)
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_programs.exe", "--", PROGRAMS, INPUTS, GOLDENS, folder}, {timeout_ms = 120000, tail = 1000})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_programs.exe", "--", PROGRAMS, INPUTS, GOLDENS, folder}, {timeout_ms = 400000, tail = 1000})
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
     fail(WHO .. ": checks/compare_programs.exe stopped (above)")

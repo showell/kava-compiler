@@ -21,7 +21,8 @@
 
    It prints, tab separated, one `program` line a program, with its kind,
    its listed verdict, its outcome (`match`, `refused <step>` or
-   `fail <why>`) and the CPU milliseconds it took, and the `node` lines. It exits 0 whatever the outcomes, which the
+   `fail <why>`), the CPU milliseconds it took and the middle's share of
+   them, and the `node` lines. It exits 0 whatever the outcomes, which the
    script counts; 2 when the list or its arguments can't be read. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
@@ -95,8 +96,8 @@ let composed_text ~inputs manifest =
   if lines = [] then failwith (manifest ^ " names no file");
   String.concat "" (Long_lists.map piece lines)
 
-(* [text] with every `process.argv` replaced by an array literal: the
-   program's name, then [arguments] (a JSON array's text, which is a
+(* [text] with every `process.argv` replaced by an array literal: `node`
+   and the program's name, as node's own argv starts, then [arguments] (a JSON array's text, which is a
    JavaScript array literal's too). The VM has no process arguments (vm/
    defines no `process`), so this is how it runs a program that reads
    them; node is given them as its own. The one place the text is changed. *)
@@ -107,7 +108,7 @@ let with_arguments ~name arguments text =
     if n < 2 || t.[0] <> '[' || t.[n - 1] <> ']' then failwith ("arguments `" ^ arguments ^ "` are no JSON array")
     else String.trim (String.sub t 1 (n - 2))
   in
-  let literal = Printf.sprintf "([%S%s])" name (if inner = "" then "" else ", " ^ inner) in
+  let literal = Printf.sprintf "([\"node\", %S%s])" name (if inner = "" then "" else ", " ^ inner) in
   let key = "process.argv" in
   let is_name_char c : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '$' -> true | _ -> false in
   let found =
@@ -157,12 +158,18 @@ let difference ~what expected got =
   | Some (line, e, g) -> Printf.sprintf "%s: line %d: expected `%s`, got `%s`" what line e g
   | None -> what ^ ": the bytes differ, no line does"
 
+(* The CPU milliseconds the middle took on the last program read. *)
+let middle_ms = ref 0
+
 (* One program's outcome; [node] is called with its strip's path when
    node is to run it. *)
 let outcome ~inputs ~goldens ~out_folder ~index ~node (p : listed) =
   let name = Filename.basename p.source in
   let text = if Filename.check_suffix p.source ".program" then composed_text ~inputs p.source else read p.source in
-  match (Middle.Kava_program.typed ~file:name text, p.refused_at) with
+  let started = Sys.time () in
+  let read_program = Middle.Kava_program.typed ~file:name text in
+  middle_ms := int_of_float ((Sys.time () -. started) *. 1000.);
+  match (read_program, p.refused_at) with
   | Error (r : Middle.Refusal.t), Some step ->
     let line = Printf.sprintf "kava: %s (line %d, column %d)\n" r.why r.position.line r.position.column in
     let said = Middle.Refusal.step_word r.rule in
@@ -204,7 +211,7 @@ let () =
         let said = try outcome ~inputs ~goldens ~out_folder ~index ~node p with e -> "fail raised " ^ one_line (Printexc.to_string e) in
         let kind = match p.kind with `Console -> "console" | `Canvas -> "canvas" in
         let verdict = match p.refused_at with None -> "accepted" | Some step -> "refused:" ^ step in
-        Printf.printf "program\t%s\t%s\t%s\t%s\t%d\n%!" p.source kind verdict said (int_of_float ((Sys.time () -. started) *. 1000.)))
+        Printf.printf "program\t%s\t%s\t%s\t%s\t%d\t%d\n%!" p.source kind verdict said (int_of_float ((Sys.time () -. started) *. 1000.)) !middle_ms)
       listed
   | _ ->
     prerr_endline "usage: compare_programs.exe <PROGRAMS> <composition inputs> <goldens.txt> <out folder>";
