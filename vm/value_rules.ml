@@ -787,12 +787,8 @@ end))
 end)))))
 | Heap.Text (text) -> (begin
 (if (Rstr.is_eq (key) ("length")) then (begin
-(if (Text_value.is_ascii (text)) then (begin
-({ machine = machine; value = Heap.Number ((U64.to_f64 ((Text_value.length_in_bytes (text))))) } : got)
-end)
-else (begin
-(fault_got (machine) (("unsupported: the length of a string with non-ASCII text" ^ ((line_note (site))))))
-end))
+(* JavaScript's length, in UTF-16 code units, kept beside the text. *)
+({ machine = machine; value = Heap.Number ((float_of_int ((Text_value.length_in_utf16_units (text))))) } : got)
 end)
 else (begin
 (match (Inspect.index_of_key (key)) with

@@ -4,7 +4,7 @@
    in place, so a loop of appends costs O(the text) in all; text_value.ml
    states the rules that keep every older value reading its own text.
 
-   Positions and lengths are in bytes. For ASCII text a byte is a character
+   Positions and lengths are in bytes, but for [length_in_utf16_units]. For ASCII text a byte is a character
    and a UTF-16 code unit, which is why the VM allows positional reads on
    ASCII text alone.
 
@@ -32,6 +32,11 @@ val to_string : t -> string
 
 val length_in_bytes : t -> int
 val is_ascii : t -> bool
+
+(* JavaScript's `length`: the text's UTF-16 code units, one a character and
+   two for a character past U+FFFF. Kept beside the text, found in the scan
+   that makes it, so O(1). *)
+val length_in_utf16_units : t -> int
 val is_empty : t -> bool
 
 (* The byte (0 to 255) at a byte index; Invalid_argument outside

@@ -7,6 +7,12 @@
    values can share, each one a prefix of it with a length of its own. The
    rules that keep every value reading its own text:
 
+   Beside them is the text's length in UTF-16 code units, JavaScript's
+   `length`, found in the same scan: one unit for each character, two for
+   one past U+FFFF (a 4-byte sequence). It is kept, not found again at each
+   `length`, so a loop that reads `s.length` costs no scan a turn; an
+   append adds the two lengths, so it costs nothing more.
+
    1. A byte of a store, once written, is never written again: writes go
       only to [used, used + |piece|), and [used] only grows.
    2. Every value on a store is a prefix of it: [length <= used], and
@@ -33,17 +39,24 @@ type body = Literal of string | Stored of store
 (* [no_comparison] is a function, first, so polymorphic [=] and [<>] raise
    Invalid_argument instead of comparing a store's spare bytes (the .mli
    says what it does not catch). *)
-type t = { no_comparison : unit -> unit; body : body; length : int; is_ascii : bool }
+type t = { no_comparison : unit -> unit; body : body; length : int; is_ascii : bool; utf16_length : int }
 [@@warning "-69"]
 
 let no_comparison () = ()
 
-let is_ascii_string (s : string) : bool =
-  let rec from i = i >= String.length s || (Char.code (String.unsafe_get s i) < 128 && from (i + 1)) in
-  from 0
-
+(* One scan of valid UTF-8 [s]: whether every byte is ASCII, and its
+   UTF-16 length: its bytes, less each continuation byte (10xxxxxx), plus
+   one for each 4-byte lead (11110xxx), whose character is two units. *)
 let of_string (s : string) : t =
-  { no_comparison; body = Literal s; length = String.length s; is_ascii = is_ascii_string s }
+  let units = ref (String.length s) and is_ascii = ref true in
+  for i = 0 to String.length s - 1 do
+    let byte = Char.code (String.unsafe_get s i) in
+    if byte >= 0x80 then begin
+      is_ascii := false;
+      if byte land 0xC0 = 0x80 then decr units else if byte >= 0xF0 then incr units
+    end
+  done;
+  { no_comparison; body = Literal s; length = String.length s; is_ascii = !is_ascii; utf16_length = !units }
 
 let empty : t = of_string ""
 
@@ -62,6 +75,8 @@ let to_string (t : t) : string =
 let length_in_bytes (t : t) : int = t.length
 
 let is_ascii (t : t) : bool = t.is_ascii
+
+let length_in_utf16_units (t : t) : int = t.utf16_length
 
 let is_empty (t : t) : bool = t.length = 0
 
@@ -87,21 +102,22 @@ let appended (t : t) (piece : t) : t =
   else
     let total = t.length + piece.length in
     let is_ascii = t.is_ascii && piece.is_ascii in
+    let utf16_length = t.utf16_length + piece.utf16_length in
     match t.body with
     | Stored st when st.used = t.length && total <= Bytes.length st.bytes ->
       blit_into piece st.bytes t.length;
       st.used <- total;
-      { no_comparison; body = Stored st; length = total; is_ascii }
+      { no_comparison; body = Stored st; length = total; is_ascii; utf16_length }
     | Stored st when st.used = t.length ->
       let grown = Bytes.create (max total (2 * Bytes.length st.bytes)) in
       Bytes.blit st.bytes 0 grown 0 t.length;
       blit_into piece grown t.length;
-      { no_comparison; body = Stored { bytes = grown; used = total }; length = total; is_ascii }
+      { no_comparison; body = Stored { bytes = grown; used = total }; length = total; is_ascii; utf16_length }
     | _ ->
       let bytes = Bytes.create total in
       blit_into t bytes 0;
       blit_into piece bytes t.length;
-      { no_comparison; body = Stored { bytes; used = total }; length = total; is_ascii }
+      { no_comparison; body = Stored { bytes; used = total }; length = total; is_ascii; utf16_length }
 
 (* Whether [a] and [b] hold the same bytes on [0, length) from [a_start]
    and [b_start]. *)
@@ -147,7 +163,7 @@ let sub (t : t) ~(start_byte : int) ~(length_in_bytes : int) : t =
       | Literal s -> String.sub s start_byte length_in_bytes
       | Stored st -> Bytes.sub_string st.bytes start_byte length_in_bytes
     in
-    if t.is_ascii then { no_comparison; body = Literal s; length = length_in_bytes; is_ascii = true } else of_string s
+    if t.is_ascii then { no_comparison; body = Literal s; length = length_in_bytes; is_ascii = true; utf16_length = length_in_bytes } else of_string s
 
 let byte_index_from (t : t) ~(phrase : t) ~(from_byte : int) : int option =
   let last_start = t.length - phrase.length in
