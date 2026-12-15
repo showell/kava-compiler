@@ -12,17 +12,23 @@
    First, a reader that breaks (a Crash, an Invalid_argument, or two of its
    strip edits overlapping) differs, whatever the oracle says: a break is
    never put in a kind below. The reader is only the first of the middle's
-   layers, so every other program falls in one of four kinds, every one
+   layers, so every other program falls in one of five kinds, every one
    counted:
 
    - match: the reader's strip text, or its refusal, is the oracle's bytes
      (or is, once the conversions the type rules prove are erased);
-   - later layer: the reader reads the program and the oracle is a refusal,
-     which a layer after the reader makes (ownership, the rules, typing,
-     cost: U3 to U6), never compared. Its limit is inherent: a reader that
-     wrongly accepts what kava's reader refuses lands here too, since the
-     driver can't tell from the oracle's refusal which layer made it; only the later layers' own compares,
-     as they are written, can tell the two apart;
+   - match, end to end: the reader reads the program, the oracle is a
+     `type:` or `arity:` refusal, and the middle's refusal, read by every
+     step it has (Middle.Kava_program.typed, as compare_proved reads it),
+     is the oracle's line (strip_refusals.ml: why that is sound with cost
+     and contracts left out). Any other line, or none, differs;
+   - later layer: the reader reads the program and the oracle is any other
+     refusal: a `cost:` one (U6), or one whose why names no step (the
+     ownership rules, the rules, the contracts: U3 to U7), never compared.
+     Its limit is inherent: a reader that wrongly accepts what kava's
+     reader refuses lands here too, since the driver can't tell from such
+     a refusal which layer made it; only the later layers' own compares
+     can tell the two apart;
    - later edits: the reader's strip text differs from the oracle's only on
      lines where it calls what only a later layer writes in strip mode: one
      of kava's own functions (KavaTypingShapes.reserved: the conversions and
@@ -84,6 +90,17 @@ let reader_strip ~file text =
   with
   | Invalid_argument why -> Broke ("invalid_arg: " ^ why)
   | Middle.Kava_reader.Crashed why -> Broke ("crash: " ^ why)
+
+(* The middle's refusal line of [text], read by every step it has up to
+   the type rules and the arity rule (Middle.Kava_program.typed, as
+   compare_proved reads it), as a strip refusal prints it; None when it
+   reads the program. *)
+let middle_refusal ~file text =
+  try
+    match Middle.Kava_program.typed ~file text with
+    | Error refusal -> Ok (Some (refusal_line refusal))
+    | Ok _ -> Ok None
+  with e -> Error (Printexc.to_string e)
 
 (* What only a later layer writes in strip mode (the header's list): a
    call of each of kava's own functions, from their one home, and `.take(`. *)
@@ -147,7 +164,9 @@ let () =
   | [| _; folder |] ->
     let all = programs folder in
     let matched_text = ref 0 and matched_refusal = ref 0 and conversions = ref 0 in
-    let matched = ref 0 and later_layer = ref 0 and later_edits = ref 0 and differing = ref [] in
+    let compared = Hashtbl.create 2 in
+    List.iter (fun word -> Hashtbl.replace compared word 0) Strip_refusals.compared_words;
+    let matched = ref 0 and later_cost = ref 0 and later_other = ref 0 and later_edits = ref 0 and differing = ref [] in
     let differs path line expected actual = differing := (path, Printf.sprintf "line %d:\n    oracle: %s\n    port:   %s" line expected actual) :: !differing in
     List.iter
       (fun path ->
@@ -163,7 +182,21 @@ let () =
         | Strip got when got = oracle ->
           incr matched;
           incr matched_text
-        | Strip _ when oracle_is_refusal -> incr later_layer
+        | Strip _ when oracle_is_refusal -> (
+          match middle_refusal ~file:(Filename.basename path) (read path) with
+          | Error why -> differing := (path, "the middle broke: " ^ why) :: !differing
+          | Ok middle -> (
+            match Strip_refusals.verdict ~oracle ~middle with
+            | Matched word ->
+              incr matched;
+              Hashtbl.replace compared word (1 + Hashtbl.find compared word)
+            | Later_cost -> incr later_cost
+            | Later_other -> incr later_other
+            | Differs -> (
+              let got = Option.value ~default:"(the middle reads the program)\n" middle in
+              match Oracle_compare.first_difference oracle got with
+              | Some (line, expected, actual) -> differs path line expected actual
+              | None -> differs path 1 oracle got)))
         | Strip got when conversions_erased got = oracle -> incr conversions
         | Strip got -> (
           match stray_difference ~got ~oracle with
@@ -176,8 +209,10 @@ let () =
       all;
     let differing = List.rev !differing in
     Printf.printf
-      "reader strips: %d of %d match (%d strip texts, %d refusals); %d match once the conversions the type rules prove are erased; %d refused by a later layer, not compared; %d differ only on lines calling another later layer's strip edits; %d differ\n"
-      !matched (List.length all) !matched_text !matched_refusal !conversions !later_layer !later_edits (List.length differing);
+      "reader strips: %d of %d match (%d strip texts, %d the reader's refusals, %s); %d match once the conversions the type rules prove are erased; %d refused by a later layer, not compared (%d cost:, %d other); %d differ only on lines calling another later layer's strip edits; %d differ\n"
+      !matched (List.length all) !matched_text !matched_refusal
+      (String.concat ", " (List.map (fun word -> Printf.sprintf "%d %s:" (Hashtbl.find compared word) word) Strip_refusals.compared_words))
+      !conversions (!later_cost + !later_other) !later_cost !later_other !later_edits (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->

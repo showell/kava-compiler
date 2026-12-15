@@ -480,10 +480,17 @@ A reader that breaks (a Crash, an Invalid_argument, two of its edits
 overlapping) differs before any kind is chosen. The reader is the middle's
 first layer, so the driver puts each other program in one kind, every one
 counted: a match; a match once the conversions the type
-rules prove are erased (U5 writes those); refused by a later layer (the
-oracle refuses what the reader reads: U3 to U6), not compared, and by its
+rules prove are erased (U5 writes those); a match end to end, a `type:` or
+`arity:` refusal the reader passes, held byte for byte to the middle's own
+refusal (`Middle.Kava_program.typed`, every step it has; strip mode's cost
+check and the contracts are left out, which is sound since kava passed
+both before refusing at the reader, typing or arity:
+`checks/strip_refusals.ml` states the rule, and test/test_middle.ml holds
+it); refused by a later layer (the oracle's refusal is a `cost:` one, U6,
+which may stop kava before a fault the middle finds at typing, or one
+whose why names no step: U3 to U7), not compared, and by its
 nature unable to catch a reader that wrongly accepts what kava's reader
-refuses (the driver can't tell from a refusal which layer made it; the later
+refuses (the driver can't tell from such a refusal which layer made it; the later
 layers' compares will); differs only
 on lines calling a later layer's other strip edits (a division, a wrap,
 kava's search or `.take(`, which only U3 and U5 write, plus the

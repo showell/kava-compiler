@@ -55,7 +55,7 @@ const COVERAGE = arg("coverage", false)
 -- roc-js-interpreter b7b17a31: 20 programs added, one taken away
 -- (1579 to 1598), every one compared and 0 differ.
 const READER = "reader: 1603 of 1603 match (1546 read, 57 refused); 0 differ"
-const READER_STRIPS = "reader strips: 758 of 1603 match (701 strip texts, 57 refusals); 37 match once the conversions the type rules prove are erased; 726 refused by a later layer, not compared; 82 differ only on lines calling another later layer's strip edits; 0 differ"
+const READER_STRIPS = "reader strips: 1108 of 1603 match (701 strip texts, 57 the reader's refusals, 313 type:, 37 arity:); 37 match once the conversions the type rules prove are erased; 376 refused by a later layer, not compared (194 cost:, 182 other); 82 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's compare of the middle's unit U3, the ownership rules
 -- (checks/compare_found.ml): its summary line against the `kava-found 1`
 -- oracles, held exactly, as READER_STRIPS is: a program moving between
