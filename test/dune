@@ -142,7 +142,7 @@
  (name test_wasm_inlining)
  (modules test_wasm_inlining)
  (deps ../benchmark_kava_programs/nibble_machine.kava)
- (libraries wasm_lowering)
+ (libraries wasm_lowering wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and

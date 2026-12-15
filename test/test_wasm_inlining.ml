@@ -2,6 +2,7 @@
    its near miss, held exactly; then the lowering's copies (below). Its
    line: `WASM INLINING: N of N cases`. *)
 
+open Wasm_backend
 open Wasm_lowering
 
 let failures = ref 0
@@ -36,6 +37,52 @@ let summed ~terms ~negated =
   let sum = String.concat " + " (List.init terms (fun _ -> "a")) in
   Printf.sprintf "function g(a: number): number { return %s; }\nconsole.log(g(1));" (if negated then "-(" ^ sum ^ ")" else sum)
 
+(* The module of a plant, or what stopped it. *)
+let compiled ?(exports = []) text =
+  match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing text with
+  | Compiled c -> Ok c
+  | Kava_refused why -> Error ("kava refused: " ^ why)
+  | Lowering_refused r -> Error r.what
+
+(* How many calls of [callee] [caller]'s code makes, by the codes' names
+   (`_start` first, its index just past the imports). *)
+let calls ?(exports = []) text ~caller ~callee =
+  match compiled ~exports text with
+  | Error why -> "stopped: " ^ why
+  | Ok c ->
+      let first = Module_imports.start_index ~exported:(exports <> []) in
+      let named name = List.find_opt (fun (code : Wasm_module.code) -> code.code_name = Some name) c.wasm.codes in
+      let index name =
+        let rec at i = function
+          | [] -> None
+          | (code : Wasm_module.code) :: rest -> if code.code_name = Some name then Some (first + i) else at (i + 1) rest
+        in
+        at 0 c.wasm.codes
+      in
+      match named caller, index callee with
+      | Some code, Some target ->
+          let n = Array.fold_left (fun n (i : Wasm_instr.t) -> match i with Call f when (f :> int) = target -> n + 1 | _ -> n) 0 code.body in
+          Printf.sprintf "%d calls" n
+      | _ -> "no such code"
+
+let calls_held ?exports what text ~caller ~callee expected = check_text what (calls ?exports text ~caller ~callee) expected
+
+(* A plant's census counts, compiled. *)
+let census text =
+  match compiled text with
+  | Error why -> "stopped: " ^ why
+  | Ok c -> Printf.sprintf "%d traps, %d checked, %d kept" c.census.traps c.census.checked c.census.kept
+
+(* How many of [owner]'s sites Scalar_sites replaces. *)
+let replaced text ~owner =
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  | Error why -> "stopped: " ^ why
+  | Ok (read, facts, escapes) ->
+      let scalars = Scalar_sites.of_program read facts escapes in
+      let n = ref 0 in
+      List.iteri (fun i (s : Escapes.site) -> if s.owner = owner && Scalar_sites.is_replaced_site scalars i then incr n) (Escapes.sites escapes);
+      Printf.sprintf "%d replaced" !n
+
 let read_file path = In_channel.with_open_bin path In_channel.input_all
 
 let () =
@@ -69,5 +116,24 @@ let () =
   (* The race this was made for: step and f inlined, main owning sites. *)
   verdict "nibble" (read_file "../benchmark_kava_programs/nibble_machine.kava")
     "step: inlined (49 nodes); f: inlined (77 nodes); main: owns an allocation site (181 nodes)";
+  (* The copies: no call left where the verdict is inlined, the call kept
+     beside it where it is not. *)
+  let names = "function add(a: i64, b: i64): i64 { return a + b; }\nfunction fib(n: i64): i64 { if (n < 2) return n; return fib(n - 1) + fib(n - 2); }\nfunction main(): void { console.log(add(1, 2), fib(5)); }\nmain();" in
+  calls_held "an inlined call is a copy" names ~caller:"main" ~callee:"add" "0 calls";
+  calls_held "a recursive call stays a call" names ~caller:"main" ~callee:"fib" "1 calls";
+  let site = "function greet(s: string): string { return s + \"!\"; }\nfunction main(): void { console.log(greet(\"a\")); }\nmain();" in
+  calls_held "a site's function stays a call" site ~caller:"main" ~callee:"greet" "1 calls";
+  let exported = "function greet(s: string): string { return s + \"!\"; }\nfunction total(): i64 { return greet(\"a\").length; }" in
+  calls_held ~exports:[ "total" ] "the same, with exports, is a copy" exported ~caller:"total" ~callee:"greet" "0 calls";
+  (* A replaced object (Scalar_sites) passed to a copy, beside an object
+     only read where it is made. *)
+  let scalar = "type P = { x: i64, y: i64 };\nfunction sum(p: P): i64 { return p.x + p.y; }\nfunction main(): void { const p: P = { x: 1, y: 2 }; console.log(sum(p)); }\nmain();" in
+  let read_here = "type P = { x: i64, y: i64 };\nfunction main(): void { const p: P = { x: 1, y: 2 }; console.log(p.x + p.y); }\nmain();" in
+  check_text "an object read only where it is made is replaced" (replaced read_here ~owner:"main") "1 replaced";
+  check_text "the same object passed to a copy is not" (replaced scalar ~owner:"main") "0 replaced";
+  calls_held "and its callee is a copy" scalar ~caller:"main" ~callee:"sum" "0 calls";
+  (* The census: a trap in a function copied twice is one trap, checked
+     once, as without copies. *)
+  check_text "a trap copied twice is one trap, checked once" (census "function half(a: i64, b: i64): i64 { return divTrunc(a, b); }\nfunction main(): void { console.log(half(9, 2), half(8, 2)); }\nmain();") "1 traps, 1 checked, 0 kept";
   Printf.printf "WASM INLINING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

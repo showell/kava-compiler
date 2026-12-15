@@ -34,6 +34,11 @@
    bindings' uses read and write them (scalar_bound, scalar_field). Its site
    takes no slot, no free and no append.
 
+   Inlined calls (W9): a call Inlining plans as a copy is lowered by
+   inlined_call, the callee's own nodes walked again inside the caller
+   (its returns to the copy's end, return_to); the callee is still lowered
+   as itself too.
+
    Arrays and objects (W6): each a NaN-boxed i64 of the runtime's, an
    array's items laid out by its items' type (Item_layout), an object's
    entries in its field set's order (Record_layout); see their sections
@@ -68,6 +73,7 @@ type shared = {
   frees : frees option;  (* the escape and liveness facts, in a module that frees; None with exports *)
   frees_called : bool array;  (* each Frees_runtime routine a code calls *)
   released_sites : (string, int * Escapes.form) Hashtbl.t;  (* a function's sites whose value never leaves it (find_all) *)
+  inlining : Inlining.t;  (* which calls are written as copies (Inlining's decision) *)
 }
 
 (* The module's fixed indexes (Program_module's header): the imports
@@ -86,7 +92,7 @@ let function_index (shared : shared) binding =
   | Some (order, _) -> shared.start_index + 1 + order
   | None -> invalid_arg "Lower: a call of no top-level function"
 
-let shared_of_facts facts ~census ~frees =
+let shared_of_facts facts ~census ~frees ~inlining =
   let start_index = Module_imports.start_index ~exported:(Program_facts.is_exported facts) in
   {
     facts;
@@ -104,6 +110,7 @@ let shared_of_facts facts ~census ~frees =
     arguments_called = false;
     number_text_at = None;
     frees;
+    inlining;
     frees_called = Array.make Frees_runtime.count false;
     released_sites =
       (let by_owner = Hashtbl.create 16 in
@@ -155,6 +162,12 @@ let string_constant_bits shared text = String_layout.boxed_bits (string_constant
    `continue l`. *)
 type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t option; labels : int list }
 
+(* Where a `return` goes: out of the function (the floor put back, its
+   slots released), or, inside an inlined copy (inlined_call), to the
+   copy's end at the copy's result kind: a br out of its block, or nothing
+   when it is the copy's last statement (Inlining's Falls_through). *)
+type return_to = Function_end | Copy_end of { exit : Code.Label.t option; kind : Value_kind.t option }
+
 type context = {
   shared : shared;
   code : Code.t;
@@ -171,9 +184,18 @@ type context = {
   mutable moved : int list;  (* those freed at its end through [previous]: all but an in-place append's *)
   mutable released : (int * Escapes.form) list;  (* the slots each return and a void function's end release *)
   fields : (int * string, int) Hashtbl.t;  (* a replaced site's number and key: its field's local (Scalar_sites) *)
+  mutable return_to : return_to;
 }
 
 let add ctx instruction = Code.add ctx.code instruction
+
+(* Inside an inlined copy the frees' facts answer nothing: Inlining
+   refuses a function that owns a site or holds a proved loop. One that
+   answers there is a bug, stopped here, at each of the four lookups. *)
+let copy_answered ctx what (answered : bool) =
+  match ctx.return_to with
+  | Copy_end _ when answered -> invalid_arg ("Lower: " ^ what ^ " answered inside an inlined copy")
+  | _ -> ()
 let numeric ctx op = add ctx (Wasm_instr.Numeric op)
 let i32_const ctx n = add ctx (Wasm_instr.I32_const (Wasm_i32.of_int32 (Int32.of_int n)))
 
@@ -532,7 +554,9 @@ let site_kept ctx (e : expression) =
   match ctx.shared.frees with
   | None -> ()
   | Some frees -> (
-      match Escapes.site_index frees.escapes e with
+      let site = Escapes.site_index frees.escapes e in
+      copy_answered ctx "Escapes.site_index" (site <> None);
+      match site with
       | Some n when List.mem n ctx.moved ->
           let slot = site_local ctx.slots ctx n in
           add ctx (Wasm_instr.Local_get (Local_index.of_int slot));
@@ -563,7 +587,12 @@ let slots_released ctx = List.iter (fun (slot, form) -> slot_released ctx slot f
 
 (* The replaced site whose objects [binding] holds, or None. *)
 let scalar_site ctx binding =
-  match ctx.shared.frees with Some frees -> Scalar_sites.site_of_binding frees.scalars binding | None -> None
+  match ctx.shared.frees with
+  | Some frees ->
+      let site = Scalar_sites.site_of_binding frees.scalars binding in
+      copy_answered ctx "Scalar_sites.site_of_binding" (site <> None);
+      site
+  | None -> None
 
 (* [receiver]'s replaced site and its binding, when it names a replaced
    literal's binding. *)
@@ -586,6 +615,11 @@ let scalar_field ctx receiver key =
   match scalar_receiver ctx receiver with
   | Some (n, binding) -> site_field ctx n (binding_kind_known ctx binding) key
   | None -> invalid_arg "Lower: a field of no replaced object"
+
+(* The statement walk (below, after the expressions it calls), for an
+   inlined copy's body, an expression's one way into it: set once, at this
+   module's start, after statement is defined. *)
+let copy_statement : (context -> statement -> unit) ref = ref (fun _ _ -> invalid_arg "Lower: copy_statement read before it is set")
 
 (* Lowers [e], leaving its value; its kind, or None for a void call. A
    bare literal takes [hint]. *)
@@ -988,8 +1022,11 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       match trap_found ctx at ~is_wanted with
       | Some trap -> Lower_traps.divided_checked (emitter ctx) ctx.shared.census trap; Some Value_kind.I64
       | None -> failwith "kava bug: a division with no trap proved")
-  | Call { callee = Name (_, slot, _); arguments; _ } ->
+  | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
+      match Inlining.plan ctx.shared.inlining binding arguments with
+      | Some plan -> inlined_call ctx plan arguments
+      | None ->
       let f =
         match B.find_opt facts.functions binding with
         | Some (_, f) -> f
@@ -1003,7 +1040,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
           | _ -> invalid_arg "Lower: an argument with no parameter kind")
         arguments;
       add ctx (Wasm_instr.Call (Func_index.of_int (function_index ctx.shared binding)));
-      Program_facts.result_kind facts binding
+      Program_facts.result_kind facts binding)
   | _ -> invalid_arg "Lower: an expression Lower_refusals refuses"
 
 (* Math.round of the f64 on the stack, as JavaScript rounds: halves toward
@@ -1228,6 +1265,71 @@ and templated ctx parts expressions =
         expressions rest;
       local_get ctx acc
 
+(* A call Inlining planned as a copy (Inlining's header): the arguments in
+   source order, each Fresh one at its parameter's kind as a call passes
+   it, set into a new local, last first; an Aliased one's parameter reads
+   the caller's local of its kind itself (else it is Fresh after all, as
+   for a global or a replaced object). Then the callee's body, its
+   `return`s going to the copy's end (return_to): in a block with the
+   result's type for Block, ended by Unreachable where a result is owed
+   (as finished ends a function); or straight through for Falls_through.
+   Around the body, the caller's loops are hidden (a copy's break can't
+   reach them) and the census copies (Lower_traps.copy_entered). *)
+and inlined_call ctx (plan : Inlining.plan) arguments =
+  let f = plan.copy.callee in
+  let d = f.definition in
+  let kinds = Array.of_list (Program_facts.parameter_kinds f) in
+  let result = match f.signature with Some { result = Some shape; _ } -> Value_kind.of_shape shape | _ -> None in
+  let parameter_kind i = if i < Array.length kinds then kinds.(i) else None in
+  let bound =
+    List.concat
+      (List.mapi
+         (fun i ((argument : element), (planned : Inlining.argument)) ->
+           let parameter = Binding.nth d.base i in
+           match parameter_kind i, argument with
+           | Some kind, Single a -> (
+               let alias =
+                 match planned with
+                 | Aliased b when scalar_site ctx b = None -> (
+                     match B.find_opt ctx.locals b with Some (index, k) when Value_kind.equal k kind -> Some index | _ -> None)
+                 | _ -> None
+               in
+               match alias with
+               | Some index -> [ (parameter, kind, Some index) ]
+               | None -> known ctx ~kind a; [ (parameter, kind, None) ])
+           | _ -> invalid_arg "Lower: an argument with no parameter kind")
+         (List.combine arguments plan.arguments))
+  in
+  (* Bound only now, every argument evaluated: an argument's own copy of
+     this function (`g(a, g(a, b))`) binds the same parameters again. *)
+  List.iter
+    (fun (parameter, kind, alias) ->
+      match alias with
+      | Some index -> B.replace ctx.locals parameter (index, kind)
+      | None ->
+          let l = new_local ctx kind in
+          local_set ctx l;
+          B.replace ctx.locals parameter (l, kind))
+    (List.rev bound);
+  let loops = ctx.loops and return_to = ctx.return_to in
+  ctx.loops <- [];
+  Lower_traps.copy_entered ctx.shared.census;
+  (match plan.copy.exit with
+   | Falls_through ->
+       ctx.return_to <- Copy_end { exit = None; kind = result };
+       List.iter (!copy_statement ctx) d.statements
+   | Block ->
+       let block_type = match result with Some k -> Block_type.Value (Value_kind.value_type k) | None -> Block_type.Empty in
+       let exit = Code.block ctx.code block_type in
+       ctx.return_to <- Copy_end { exit = Some exit; kind = result };
+       List.iter (!copy_statement ctx) d.statements;
+       if result <> None then add ctx Wasm_instr.Unreachable;
+       Code.end_ ctx.code exit);
+  Lower_traps.copy_left ctx.shared.census;
+  ctx.loops <- loops;
+  ctx.return_to <- return_to;
+  result
+
 (* The routine that prints a value of [kind], its offset from the block's
    first. *)
 let print_routine (kind : Value_kind.t) ~is_last =
@@ -1349,7 +1451,9 @@ let appended_site ctx (e : expression) =
   | Some frees -> (
       match appended_shape ctx.shared.facts e with
       | Some (site, right) -> (
-          match Escapes.site_index frees.escapes site with
+          let n = Escapes.site_index frees.escapes site in
+          copy_answered ctx "Escapes.site_index" (n <> None);
+          match n with
           | Some n when List.mem n ctx.freeable_now -> Some (n, right)
           | _ -> None)
       | None -> None)
@@ -1401,6 +1505,8 @@ let with_frees ctx (s : statement) lower =
   match ctx.shared.frees with
   | None -> lower ()
   | Some frees ->
+      let freeable = Liveness.freeable_after frees.liveness s in
+      copy_answered ctx "Liveness.freeable_after" (freeable <> []);
       let freed =
         List.filter_map
           (fun (e, is_freeable) ->
@@ -1410,7 +1516,7 @@ let with_frees ctx (s : statement) lower =
               | Some n, Some site when not (Pass_reset.is_in_proved_loop frees.passes n || Scalar_sites.is_replaced_site frees.scalars n) ->
                   Some (n, site.form)
               | _ -> None)
-          (Liveness.freeable_after frees.liveness s)
+          freeable
       in
       if freed = [] then lower ()
       else begin
@@ -1434,7 +1540,7 @@ let with_frees ctx (s : statement) lower =
    block, into a local; None for a loop not proved. *)
 let pass_marked ctx (loop : statement) =
   match ctx.shared.frees with
-  | Some frees when Pass_reset.is_proved frees.passes loop ->
+  | Some frees when (let proved = Pass_reset.is_proved frees.passes loop in copy_answered ctx "Pass_reset.is_proved" proved; proved) ->
       frees_call ctx Frees_runtime.pass_mark_routine;
       let m = new_typed_local ctx Value_type.I64 in
       local_set ctx m;
@@ -1489,14 +1595,18 @@ let rec statement ctx (s : statement) =
       statement ctx init;
       loop ctx s ~labels ~test_first:test ~body ~update ~test_after:None
   | Block_statement { statements; _ } -> List.iter (statement ctx) statements
-  | Return Undefined -> floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
-  | Return e ->
-      (match ctx.result with
+  | Return Undefined -> (
+      match ctx.return_to with
+      | Function_end -> floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
+      | Copy_end { exit; _ } -> Option.iter (Code.br ctx.code) exit)
+  | Return e -> (
+      let result = match ctx.return_to with Function_end -> ctx.result | Copy_end { kind; _ } -> kind in
+      (match result with
        | Some kind -> known ctx ~kind e
        | None -> invalid_arg "Lower: a value returned from a void function");
-      floor_restored ctx;
-      slots_released ctx;
-      add ctx Wasm_instr.Return
+      match ctx.return_to with
+      | Function_end -> floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
+      | Copy_end { exit; _ } -> Option.iter (Code.br ctx.code) exit)
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ }
     when (match Node_kinds.natural ctx.shared.facts iterable with Some (Array_boxed _) -> true | _ -> false) ->
       (* An array's items by a counted loop: an i32 place from 0, below the
@@ -1663,6 +1773,8 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
   Code.end_ ctx.code exit_label;
   pass_exited ctx mark
 
+let () = copy_statement := statement
+
 (* A function's lowered body: its parameters' kinds, its result's, its
    locals past the parameters, and its instructions. *)
 type lowered = {
@@ -1683,7 +1795,8 @@ let finished ctx ~parameters =
 
 let context shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
-    slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [] }
+    slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
+    return_to = Function_end }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each
