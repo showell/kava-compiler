@@ -44,7 +44,7 @@ let why_word line =
 type proved = Proved_reads | Proved_refuses of { step : string; line : string }
 
 (* [text], a `kava-proved 1` oracle, read; None for anything else. *)
-let proved_of text =
+let proved_outcome text =
   match String.split_on_char '\n' text with
   | "kava-proved 1" :: second :: _ -> (
     match String.split_on_char '\t' second with

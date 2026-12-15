@@ -1627,7 +1627,7 @@ let () =
   same_text "near miss: an empty word is none" (word "kava: : x (line 1, column 1)\n") "(none)";
   same_text "near miss: a line without `kava: ` is none" (word "cost: x (line 1, column 1)\n") "(none)";
   let proved text =
-    match Strip_refusals.proved_of text with
+    match Strip_refusals.proved_outcome text with
     | Some Proved_reads -> "reads"
     | Some (Proved_refuses { step; line }) -> step ^ " " ^ line
     | None -> "none"

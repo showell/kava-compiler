@@ -184,7 +184,7 @@ let () =
           incr matched_text
         | Strip _ when oracle_is_refusal -> (
           let proved =
-            match Strip_refusals.proved_of (read (path ^ ".proved")) with
+            match Strip_refusals.proved_outcome (read (path ^ ".proved")) with
             | Some proved -> proved
             | None ->
               Printf.printf "reader strips: %s.proved is no `kava-proved 1` oracle: neither a refusal nor a `judged` line after its header\n" path;
