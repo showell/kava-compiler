@@ -184,6 +184,10 @@ let plan t ~in_start ~(is_constant : Binding.t -> bool) binding (arguments : ele
               match argument with
               | Single ((Number _ | Boolean _ | Text _) as literal) when i < Array.length copy.written && not copy.written.(i) -> Constant literal
               | Single (Name (_, Local { binding = b; _ }, _)) when i < Array.length copy.written && not copy.written.(i) && is_aliasable i b ->
+                  (* No compiled program reaches the Fresh here: Lower_refusals
+                     refuses an assignment or a step used as a value ("an
+                     assignment used as a value"), so no argument writes a
+                     local. It stays as the guard for when those are lowered. *)
                   let later_writes = written_bindings (Long_lists.map (fun (e : element) -> match e with Single x | Spread (x, _) -> Expression x) later) in
                   if B.mem later_writes b then Fresh else Aliased b
               | _ -> Fresh
