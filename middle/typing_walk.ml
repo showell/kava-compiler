@@ -72,6 +72,23 @@ let is_literal_text_answer (code : Ast.expression) : bool =
   | Call { callee = Member { receiver = Text _ | Template _; _ }; _ } | Member { receiver = Text _ | Template _; _ } -> true
   | _ -> false
 
+(* The answer of a method of an array written with no typed place whose
+   items agree on one scalar type kava proves (Typing_reads.agreed_item):
+   the type it answers for an array of that item, as a typed array's
+   (array_method). Narrow on purpose, as is_literal_text_answer: the
+   literal itself stays untyped in comparisons and local inference. *)
+let literal_array_answer method_name : Kava_types.shape option =
+  match method_name with
+  | "join" -> Some Text
+  | "includes" -> Some Boolean
+  | "indexOf" | "lastIndexOf" -> Some (Whole I64)
+  | _ -> None
+
+(* Whether [code] is such a method's answer: classified in typed code as a
+   typed array's answer is, as a string literal's is (is_literal_text_answer). *)
+let is_literal_array_answer (code : Ast.expression) : bool =
+  match code with Call { callee = Member { receiver = Array_lit _; key; _ }; _ } -> literal_array_answer key <> None | _ -> false
+
 let pattern_leaves (pattern : Ast.pattern) =
   let rec add leaves (pattern : Ast.pattern) =
     match pattern with
@@ -845,12 +862,13 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
   State.move_here state at;
   (* A string literal's integer answer is classified as declared here, with
      the operands, so every rule after (mixed types, integer division, the
-     trap) treats it as a typed string's answer (is_literal_text_answer). *)
+     trap) treats it as a typed string's answer (is_literal_text_answer);
+     an agreed array literal's method's likewise (is_literal_array_answer). *)
   let classified operand (known : known) : known =
     match known with
     | Plain shape
       when Typing_shapes.is_integer shape && State.is_typed_code state
-           && Option.fold ~none:false ~some:is_literal_text_answer (operand_code operand) ->
+           && Option.fold ~none:false ~some:(fun code -> is_literal_text_answer code || is_literal_array_answer code) (operand_code operand) ->
       Declared shape
     | _ -> known
   in
@@ -1332,6 +1350,14 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
     let answer =
       match known with
       | Declared Text | Plain Text -> Typing_shapes.text_method_answer method_name
+      | Plain (Array_of item) -> (
+        (* An agreed array literal's: its `[` keeps the array's shape, as a
+           typed place's does (array_type), so a backend lowers it. *)
+        match (receiver, literal_array_answer method_name) with
+        | Array_lit (_, bracket_at), (Some _ as answer) ->
+          site_kept state Array_literal bracket_at (Plain (Array_of item));
+          answer
+        | _ -> if method_name = "toString" then Some Kava_types.Text else None)
       | (Declared _ | Plain _) when method_name = "toString" -> Some Kava_types.Text
       | _ -> None
     in

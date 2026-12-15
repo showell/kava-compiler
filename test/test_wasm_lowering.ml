@@ -38,7 +38,8 @@ let () =
   (* Each refusal, then its near miss. *)
   compiled "function f(s: string[]): void { }\nconsole.log(1);";
   compiled "const s: string[] = [\"a\", \"b\"];\nconsole.log(s.join(\", \"));";
-  refused "const z: number = 1;\nconsole.log([\"a\", \"b\"].join(\", \"), z);" "a method of an array written with no typed place";
+  compiled "const z: number = 1;\nconsole.log([\"a\", \"b\"].join(\", \"), z);";
+  refused "const z: number = 1;\nconsole.log([\"a\", \"b\"].push(\"c\"), z);" "a method of an array written with no typed place";
   compiled "const b: boolean = [\"a\", \"b\"] === [\"a\"];\nconsole.log(b);";
   compiled "const s: i64[][] = [[1], []];\nfor (const row of s) row.push(2);\nconsole.log(s.length);";
   compiled "function f(s: number[]): void { }\nconsole.log(1);";

@@ -7,6 +7,7 @@ oracles/wasm/programs/kava/tests/wasm/array-arguments.kava	8 traps: 7 checked, 1
 oracles/wasm/programs/kava/tests/wasm/array-booleans.kava	15 traps: 15 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/array-bytes.kava	27 traps: 26 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/array-free.kava	10 traps: 4 checked, 6 kept
+oracles/wasm/programs/kava/tests/wasm/array-join.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/array-kinds.kava	6 traps: 5 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/array-literal.kava	18 traps: 18 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/array-nested.kava	22 traps: 22 checked, 0 kept
