@@ -333,6 +333,10 @@ and term st stop =
   | Name (("own" | "lent" | "inout") as word) when is_held -> S.refuse st ("`" ^ word ^ "` goes before a parameter or a call's argument")
   | Name word when Reader_holds.is_held_opener st word -> S.refuse st (Reader_holds.held_opener_fault word next.kind)
   | Name word when Reader_words.is_keyword word -> S.advance st
+  (* `new Set<i64>(...)`: refused at its `<`, as the parser refuses it. *)
+  | Name _ when (S.previous_token st).kind = Name "new" && next.kind = Punct "<" ->
+    S.advance st;
+    S.refuse st (Shared_refusal.refusal_text New_type_arguments)
   | Name word ->
     Reader_uses.name_met st word;
     S.advance st

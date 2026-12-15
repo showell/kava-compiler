@@ -689,6 +689,10 @@ and primary parser : Ast.expression * state =
   | Name "new" -> (
     if is_punct after "." then refuse_here after "unsupported: `new.target`";
     let callee, after_callee = nested after new_callee in
+    (* `new Set<i64>(...)` would be read as JavaScript reads it, the
+       comparisons `(new Set < i64) > (...)`: a type argument is refused at
+       its `<`, and the comparison is still written `(new Set()) < x`. *)
+    (match callee with Ast.Name _ when is_punct after_callee "<" -> refuse_here after_callee (Shared_refusal.refusal_text New_type_arguments) | _ -> ());
     let given, after_given = if is_punct after_callee "(" then arguments after_callee else ([], after_callee) in
     match callee with
     | Ast.Name (name, _, _) when is_class_name after_callee name -> (Ast.Call { callee; arguments = given; position = site; span = node_span parser after_given }, after_given)

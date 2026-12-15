@@ -339,6 +339,11 @@ let () =
   check_outcome "extends of a class declared in a block that has ended" "{ class A {} } class B extends A {}" ("1:32 " ^ out_of_scope);
   check_outcome "extends of a class declared earlier in the same scope" "function f() { class A {} class B extends A {} }" "parsed";
   check_outcome "extends of a class declared earlier in an enclosing scope" "class A {} function f() { class B extends A {} }" "parsed";
+  (* A type argument on `new` (the port's own refusal), at its `<`. *)
+  let type_argument = "a type argument on `new` isn't read: declare the binding's type instead, `const s: Set<i64> = new Set([...])`" in
+  check_outcome "a type argument on new" "const s = new Set<i64>([1]);" ("1:18 " ^ type_argument);
+  check_outcome "new's instance compared, in parentheses" "const b = (new Set) < 3;" "parsed";
+  check_outcome "new's instance compared, after its arguments" "const b = new Set() < 3;" "parsed";
   check_outcome "a function as an if's lone body" "if (x) function f() {}" "1:8 unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)";
   check_outcome "a function in an if's block" "if (x) { function f() {} }" "parsed";
   check_outcome "loose equality" "x == y;" "1:3 unsupported: loose equality, use `===` or `!==` (`==`)";

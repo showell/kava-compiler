@@ -7,11 +7,13 @@
      class's computed method name has its own text, Class_desugaring's);
    - Private_names: `#` starting an expression or after `.` (a class's
      `#` member has its own text);
-   - Colon_expected: an object literal's or pattern's property.
+   - Colon_expected: an object literal's or pattern's property;
+   - New_type_arguments: a `<` right after `new Name`, in the parser
+     and in kava's reader (middle/reader_grammar.ml), which reads first.
    The module's name says less than this (not every site is a property);
    it is held for the owner. *)
 
-type t = Accessors | Generators | Computed_names | Private_names | Colon_expected
+type t = Accessors | Generators | Computed_names | Private_names | Colon_expected | New_type_arguments
 
 let refusal_text (refusal : t) =
   match refusal with
@@ -20,3 +22,4 @@ let refusal_text (refusal : t) =
   | Computed_names -> "unsupported: computed property names"
   | Private_names -> "unsupported: private names"
   | Colon_expected -> "expected `:` after a property's name"
+  | New_type_arguments -> "a type argument on `new` isn't read: declare the binding's type instead, `const s: Set<i64> = new Set([...])`"

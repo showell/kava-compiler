@@ -365,6 +365,21 @@ let () =
   same_text "near miss: the Set made empty, each item converted and added, is read"
     (outcome "const xs: i32[] = [1];\nconst s: Set<i64> = new Set();\nfor (const x of xs) {\n  s.add(toI64(x));\n}\nconsole.log(s.size);\n") "ok"
 
+(* ---- A type argument on `new`: refused at its `<` by kava's reader, which
+   reads first, where JavaScript would read comparisons; the parser's own
+   refusal is planted in test_compiler.ml. ---- *)
+let () =
+  let text = "a type argument on `new` isn't read: declare the binding's type instead, `const s: Set<i64> = new Set([...])`" in
+  same_text "the refusal's text" (Shared_refusal.refusal_text New_type_arguments) text;
+  let refused column = "kava: " ^ text ^ " (line 1, column " ^ column ^ ")" in
+  same_text "a Set's type argument on `new` is refused" (outcome "const s = new Set<i64>([\"a\"]);\nconsole.log(s.has(1));\n") (refused "18");
+  same_text "a Map's type arguments on `new` are refused" (outcome "const m = new Map<string, i64>();\nm.set(\"a\", \"b\");\nconsole.log(m.size);\n") (refused "18");
+  same_text "a type argument at a typed place is refused" (outcome "const s: Set<i64> = new Set<i64>([1]);\nconsole.log(s.size);\n") (refused "28");
+  same_text "near miss: the fix, the binding's type declared, is read" (outcome "const s: Set<i64> = new Set([1, 2]);\nconsole.log(s.has(1));\n") "ok";
+  same_text "near miss: the comparison in parentheses is read as JavaScript reads it" (outcome "const b = (new Set()) < 3;\nconsole.log(b);\n") "ok";
+  same_text "near miss: at a typed place, the comparison is typing's to refuse" (outcome "const b: boolean = (new Set()) < 3;\nconsole.log(b);\n")
+    "kava: type: `new Set()` and `3` are compared, but `new Set()` has no proved type: annotate where it comes from with its type (line 1, column 32)"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

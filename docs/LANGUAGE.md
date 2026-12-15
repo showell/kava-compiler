@@ -460,6 +460,7 @@ Strip and checked modes erase every expect, its line kept, so a program prints e
 |---|---|---|
 | a labelled `continue`, `continue outer` | it jumps back across loops, so every loop's optimizations (a value's register, a hoisted computation) would have to allow for one more way back in. `break` out of the inner loop instead; if the outer loop's body goes on after it, set a flag before the `break` and test it there with a plain `continue`. A labelled `break` is a plain forward exit, and stays (middle/reader_grammar.ml) | `refused/continue-labelled-for.kava`, `refused/continue-labelled-for-of.kava`; `kava/tests/jumps.kava` holds the near misses and the fix |
 | a `function name(...)` declared inside a block | JavaScript outside strict mode lets its name reach past the block, while every pass binds it to the block. Declare it at the top of a function or the program, or bind it with `const` (Rules_on_bindings.block_functions_held) | `refused/function-in-block.kava` |
+| a type argument on `new`, `new Set<i64>(xs)` | JavaScript reads it as the comparisons `(new Set < i64) > (xs)`, so the value would be a boolean, not a Set, and `new Map<K, V>()` would not parse. Kava reads no type argument on `new`: declare the binding's type instead, `const s: Set<i64> = new Set([...])`. The refusal is at the `<`, by kava's reader and by the parser, so the VM refuses it in a `.js` file too; the comparison is still written `(new Set()) < x` (Shared_refusal.New_type_arguments) | `test/test_typing_walk.ml`, beside its near misses |
 
 ### 2.19 Builtins are fixed
 
