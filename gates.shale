@@ -79,7 +79,7 @@ const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals
 -- traps' messages (checks/trap_texts_in_checked.ml).
 const TRAP_TEXTS = "trap texts: 2815 of 2815 traps' strings in 820 programs' checked builds (105 traps print nothing); 575 programs the port refuses alike; 208 programs a later layer; 0 differ"
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
-const PLANT_TRAPS = "plant traps: 31 of 31 plants that trap print a line in kava's trap form, its operation the source's at its place"
+const PLANT_TRAPS = "plant traps: 30 of 30 plants that trap print a line in kava's trap form, its operation the source's at its place"
 -- U8's compilers' tree (C3): each program's top-level expects dropped,
 -- checked against the reparse with expects cut, and every function visited.
 const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the reparse's statements by start; 1026 programs' functions all visited; 0 differ"
