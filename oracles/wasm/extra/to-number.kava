@@ -1,0 +1,5 @@
+// toNumber of an i64 is exact (kava's integers are inside ±(2^53 - 1)): Math's methods of it, and the edges.
+const a: i64 = -3;
+const edge: i64 = 9007199254740991;
+console.log(Math.abs(toNumber(a)), Math.min(toNumber(a), 1.5), Math.floor(toNumber(a)));
+console.log(toNumber(edge), toNumber(edge) - 1, -toNumber(edge));

@@ -255,6 +255,16 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
        | I64 -> numeric ctx Numeric_op.I64_trunc_sat_f64_s; Some Value_kind.I64
        | F64 -> Some Value_kind.F64
        | Boolean_i32 -> failwith "kava bug: a Math method's answer is a boolean")
+  (* kava's conversions that keep their value (Lower_refusals refuses the
+     rest by their traps): toNumber of an integer is exact, kava's integers
+     being inside ±(2^53 - 1); toI32 and toI64 of an integer are the same
+     i64. *)
+  | Call { callee = Name ("toNumber", (Global _ | Undeclared), _); arguments = [ Single a ]; _ } ->
+      widened ctx ~kind:Value_kind.F64 a;
+      Some Value_kind.F64
+  | Call { callee = Name (("toI32" | "toI64"), (Global _ | Undeclared), _); arguments = [ Single a ]; _ } ->
+      known ctx ~kind:Value_kind.I64 a;
+      Some Value_kind.I64
   | Call { callee = Name (_, slot, _); arguments; _ } ->
       let binding = slot_binding slot in
       let f =

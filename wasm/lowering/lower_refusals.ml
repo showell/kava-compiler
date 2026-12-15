@@ -5,7 +5,9 @@
    booleans in locals, globals and parameters; their operators; if, while,
    do, for, break and continue; top-level functions and their calls;
    Math's instruction methods; console.log of those values and of string
-   literals. A program with a trap waits on W4. *)
+   literals; kava's conversions that keep their value (toNumber, and
+   toI32 or toI64 of an integer that fits). A program with a trap that can
+   fire waits on W4. *)
 
 open Ast
 
@@ -79,7 +81,9 @@ let rec expression facts own ~at (e : expression) =
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; position; _ } ->
       refuse "console.log used as a value" (Some position)
-  | Call { position; _ } -> refuse "a call of anything but a top-level function or Math's methods" (Some position)
+  | Call { callee = Name (("toNumber" | "toI32" | "toI64"), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
+      expression facts own ~at:(Some position) a
+  | Call { position; _ } -> refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32 or toI64" (Some position)
   | Text _ -> refuse "a string beyond a printed literal (strings come at W5)" at
   | Template (_, _, _) -> refuse "a template literal (strings come at W5)" at
   | Null | Undefined -> refuse "null or undefined" at
@@ -189,16 +193,19 @@ and function_checked facts (f : declared_function) =
   if f.captures then refuse "a function a closure captures" at
 
 (* The program's first refusal in written order, then its first trap
-   (traps come at W4); or Ok. *)
+   that can fire (traps come at W4); or Ok. A Kept trap is a conversion
+   that keeps its value (toNumber, an integer widened or to its own
+   type): its operand is a wasm value of its proved kind already, so it
+   can't fire here. W4's census records it. *)
 let check (facts : Program_facts.t) (program : program) (traps : Trap.t list) : (unit, refusal) result =
   match
     let own = Program_facts.Binding_table.create 16 in
     List.iter (Program_facts.statement_declarations own) program.statements;
     let own = Program_facts.Binding_table.(let t = create 16 in iter (fun b _ -> replace t b ()) own; t) in
     List.iter (statement facts own ~top:true ~at:None) program.statements;
-    match traps with
-    | trap :: _ -> refuse "a trap (traps come at W4)" (Some trap.position)
-    | [] -> ()
+    match List.find_opt (fun (trap : Trap.t) -> match trap.operation with Kept _ -> false | _ -> true) traps with
+    | Some trap -> refuse "a trap (traps come at W4)" (Some trap.position)
+    | None -> ()
   with
   | () -> Ok ()
   | exception Refused r -> Error r

@@ -72,6 +72,8 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
       let expected =
         match callee with
         | Member { receiver = Name ("Math", Global _, _); _ } -> None  (* a number, or an integer of an integer *)
+        | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.F64
+        | Name (("toI32" | "toI64"), (Global _ | Undeclared), _) -> Some Value_kind.I64
         | Name (_, Local { binding; _ }, _) -> Program_facts.result_kind facts binding
         | _ -> None
       in

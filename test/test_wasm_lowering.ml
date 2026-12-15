@@ -34,7 +34,9 @@ let () =
   compiled "let a: i32 = 1;\nconsole.log(a > 0, a === 1);";
   refused "console.log(Math.round(1.5));" "`Math.round`";
   refused "const a: i64 = -3;\nconsole.log(Math.abs(a), Math.min(a, 1.5));" "Math's methods of an integer (convert it with toNumber first)";
-  compiled "const a: number = -3;\nconsole.log(Math.abs(a), Math.min(a, 1.5));";
+  compiled "const a: i64 = -3;\nconsole.log(Math.abs(toNumber(a)), Math.min(toNumber(a), 1.5));";
+  compiled "const a: i32 = -3;\nconst b: i64 = toI64(a);\nconst c: i32 = toI32(a);\nconsole.log(b, c);";
+  refused "const x: number = 2.5;\nconst b: i64 = toI64(x);\nconsole.log(b);" "a trap (traps come at W4)";
   compiled "console.log(Math.floor(1.5));";
   compiled "console.log(Math.min(1, 2));";
   refused "console.log(\"a\" + \"b\");" "a string beyond a printed literal (strings come at W5)";
@@ -57,7 +59,7 @@ let () =
   refused "let i: number = 0;\nwhile (i < 3) { i++; switch (i) { case 1: break; } }" "switch";
   refused "const o = { a: 1 };\nconsole.log(o.a);" "an object (objects come at W6)";
   refused "const xs: number[] = [1];\nconsole.log(1);" "an array (arrays come at W6)";
-  refused "console.log(Number(\"1\"));" "a call of anything but a top-level function or Math's methods";
+  refused "console.log(Number(\"1\"));" "a call of anything but a top-level function, Math's methods, toNumber, toI32 or toI64";
   refused "console.log(Object);" "the global `Object`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nconsole.log(1);" "`new` (classes come at W9)";

@@ -3,3 +3,4 @@ literal-fold.kava
 print-i64-edges.kava
 print-order.kava
 short-circuit.kava
+to-number.kava
