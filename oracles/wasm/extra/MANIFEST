@@ -14,7 +14,10 @@ trap-i32-subtract.kava
 trap-i64-add.kava
 trap-i64-compound-product.kava
 trap-i64-decrement.kava
+trap-i64-product-edge.kava
 trap-i64-product.kava
 trap-i64-remainder.kava
+trap-to-i32-low.kava
 trap-to-i32.kava
+trap-to-i64-low.kava
 trap-to-i64.kava

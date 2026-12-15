@@ -40,19 +40,25 @@ let census_of_traps ~messages (traps : Trap.t list) =
   List.iter (fun (trap : Trap.t) -> Hashtbl.add by_offset trap.position.offset trap) traps;
   { by_offset; outcomes = Hashtbl.create 64; order = traps; messages }
 
-(* The trap at [position] whose operation [is_wanted] says, recorded as
-   [outcome]; None where kava proved none there. *)
-let taken census (position : Lexer.source_position) ~is_wanted outcome =
-  match List.find_opt (fun (trap : Trap.t) -> is_wanted trap.operation) (Hashtbl.find_all census.by_offset position.offset) with
-  | None -> None
-  | Some trap ->
-      if Hashtbl.mem census.outcomes (key trap) then
-        failwith (Printf.sprintf "lowering bug: a trap at line %d, column %d met twice" position.line position.column);
-      Hashtbl.replace census.outcomes (key trap) outcome;
-      Some trap
+(* The trap kava proved at [position] whose operation [is_wanted] says;
+   None where there is none. Finding records nothing: an outcome is
+   recorded only where its check is written (below), so a check found and
+   then not written leaves its trap with no outcome. *)
+let found census (position : Lexer.source_position) ~is_wanted =
+  List.find_opt (fun (trap : Trap.t) -> is_wanted trap.operation) (Hashtbl.find_all census.by_offset position.offset)
 
-(* The census's counts: traps, checked, kept; a trap with no outcome is
-   the lowering's bug. *)
+let recorded census (trap : Trap.t) outcome =
+  if Hashtbl.mem census.outcomes (key trap) then
+    failwith (Printf.sprintf "lowering bug: a trap at line %d, column %d met twice" trap.position.line trap.position.column);
+  Hashtbl.replace census.outcomes (key trap) outcome
+
+(* A conversion that keeps its value: nothing is written, and it is
+   recorded here, where that nothing is. *)
+let kept census trap = recorded census trap Kept
+
+(* The census's counts: the program's traps, and how many were checked and
+   kept. A trap with neither is a gap the compare shows (recorded below
+   traps), never hidden. *)
 type counts = { traps : int; checked : int; kept : int }
 
 let counted census =
@@ -61,9 +67,7 @@ let counted census =
       match Hashtbl.find_opt census.outcomes (key trap) with
       | Some Checked -> { counts with traps = counts.traps + 1; checked = counts.checked + 1 }
       | Some Kept -> { counts with traps = counts.traps + 1; kept = counts.kept + 1 }
-      | None ->
-          failwith
-            (Printf.sprintf "lowering bug: the trap at line %d, column %d has no outcome" trap.position.line trap.position.column))
+      | None -> { counts with traps = counts.traps + 1 })
     { traps = 0; checked = 0; kept = 0 } census.order
 
 (* What a check needs of the function it is written into. *)
@@ -130,6 +134,7 @@ let trap_integer_type (trap : Trap.t) =
 (* `a op b` of two i64s on the stack, checked by [trap]: `+`, `-`, `*`, `%`
    and their compound assignments. *)
 let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
+  recorded census trap Checked;
   let integer_type = trap_integer_type trap in
   match operator, integer_type with
   | (Add | Subtract), _ ->
@@ -145,7 +150,7 @@ let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
       local_get e b; numeric e Numeric_op.F64_convert_i64_s;
       numeric e Numeric_op.F64_mul;
       numeric e Numeric_op.F64_abs;
-      add e (Wasm_instr.F64_const 9007199254740991.0);
+      add e (Wasm_instr.F64_const Kava_integers.safe_integer_range.high);
       numeric e Numeric_op.F64_gt;
       trapped_when e (overflow_text census trap);
       local_get e a; local_get e b; numeric e Numeric_op.I64_mul
@@ -164,6 +169,7 @@ let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
 
 (* `-x` of the i64 on the stack, checked. *)
 let negated_checked e census trap =
+  recorded census trap Checked;
   let x = e.temporary Value_type.I64 in
   local_set e x;
   add e (Wasm_instr.I64_const 0L);
@@ -174,6 +180,7 @@ let negated_checked e census trap =
 (* toI32 or toI64 of the f64 on the stack: whole and in range, else the
    trap with its value; left as an i64. *)
 let converted_checked e census trap =
+  recorded census trap Checked;
   let before, after = match census.messages trap with
     | Trap_texts.Conversion_message { before; after } -> (before, after)
     | _ -> failwith "lowering bug: a conversion trap with no conversion message"

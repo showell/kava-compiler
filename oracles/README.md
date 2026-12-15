@@ -253,8 +253,10 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   its `.wasm-run`, listed in its MANIFEST; held by
   `scripts/wasm_programs_compare.shale`. A run's printed lines are node's,
   running the program's strip; a trap plant's message, which node can't
-  print, is Trap_texts' words (held by the trap texts check), after the
-  lines node printed before it.
+  print, follows the lines node printed before it, and
+  checks/trap_texts_in_checked.ml holds it without Trap_texts: in kava's
+  trap form, its file the plant's, its quoted operation (or conversion)
+  the source's own text at its line and column (`plant traps: ...`).
 - `wasm/census.txt`: the trap census, one line per compiled program (its
   traps, how many checked and how many kept), written by the lowering.
   It is not an output checked against node: it is held byte for byte, so

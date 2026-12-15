@@ -107,7 +107,12 @@ let emitter ctx : Lower_traps.emitter =
   }
 
 (* The trap kava proved at [position] that [is_wanted] picks, recorded. *)
-let trap_taken ctx position ~is_wanted outcome = Lower_traps.taken ctx.shared.census position ~is_wanted outcome
+let trap_found ctx position ~is_wanted = Lower_traps.found ctx.shared.census position ~is_wanted
+
+let kept_recorded ctx position =
+  match trap_found ctx position ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
+  | Some trap -> Lower_traps.kept ctx.shared.census trap
+  | None -> ()
 
 let binding_kind_known ctx binding =
   match Program_facts.binding_kind ctx.shared.facts binding with
@@ -190,7 +195,7 @@ let comparison (kind : Value_kind.t) operator : Numeric_op.t =
    [is_wanted] picks (its operator's, or its compound assignment's or
    step's), when there is one. *)
 let binary_applied ctx (kind : Value_kind.t) operator ~position ~is_wanted =
-  match (match kind with I64 -> trap_taken ctx position ~is_wanted Lower_traps.Checked | _ -> None) with
+  match (match kind with I64 -> trap_found ctx position ~is_wanted | _ -> None) with
   | Some trap -> Lower_traps.binary_checked (emitter ctx) ctx.shared.census trap operator
   | None ->
   match arithmetic kind operator with
@@ -232,7 +237,7 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       match kind with
       | I64 -> (
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Negated, _) -> true | _ -> false in
-          match trap_taken ctx position ~is_wanted Lower_traps.Checked with
+          match trap_found ctx position ~is_wanted with
           | Some trap ->
               known ctx ~kind operand;
               Lower_traps.negated_checked (emitter ctx) ctx.shared.census trap;
@@ -294,18 +299,18 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
      of an integer that fits, the same i64. A narrowing one (Converted) is
      checked on its value as a double, exact for an integer too. *)
   | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
-      ignore (trap_taken ctx at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) Lower_traps.Kept);
+      kept_recorded ctx at;
       widened ctx ~kind:Value_kind.F64 a;
       Some Value_kind.F64
   | Call { callee = Name (("toI32" | "toI64"), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
       let is_converted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Converted, _) -> true | _ -> false in
-      match trap_taken ctx at ~is_wanted:is_converted Lower_traps.Checked with
+      match trap_found ctx at ~is_wanted:is_converted with
       | Some trap ->
           widened ctx ~kind:Value_kind.F64 a;
           Lower_traps.converted_checked (emitter ctx) ctx.shared.census trap;
           Some Value_kind.I64
       | None ->
-          ignore (trap_taken ctx at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) Lower_traps.Kept);
+          kept_recorded ctx at;
           known ctx ~kind:Value_kind.I64 a;
           Some Value_kind.I64)
   | Call { callee = Name (_, slot, _); arguments; _ } ->

@@ -64,6 +64,7 @@ let () =
       let refused = ref 0 and kava_refused = ref 0 and kava_bugs = ref 0 and census_differ = ref 0 in
       let census_lines = Buffer.create 4096 in
       let total = ref { Wasm_lowering.Lower_traps.traps = 0; checked = 0; kept = 0 } in
+      let expected_traps = ref 0 in
       let middle_programs = Filename.concat (Filename.dirname oracles) "middle/programs" in
       let programs_prefix = Filename.concat oracles "programs/" in
       List.iteri
@@ -81,22 +82,37 @@ let () =
               Buffer.add_string census_lines
                 (Printf.sprintf "%s\t%d traps: %d checked, %d kept\n" source census.traps census.checked census.kept);
               total := { traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept };
-              (* The census tied to typing's own count, the middle oracle's
-                 `.proved` (its traps include the expects'). *)
-              if String.starts_with ~prefix:programs_prefix source then begin
-                let relative = String.sub source (String.length programs_prefix) (String.length source - String.length programs_prefix) in
-                let proved = Filename.concat middle_programs (relative ^ ".proved") in
-                if Sys.file_exists proved then
-                  match
-                    List.find_map
-                      (fun line -> match String.split_on_char '\t' line with [ "traps"; n ] -> int_of_string_opt n | _ -> None)
-                      (file_lines proved)
-                  with
-                  | Some n when n = census.traps + expect_traps -> ()
-                  | held ->
+              (* The traps the census should hold: for a corpus program, the
+                 middle oracle's `.proved` count less its expects' (an
+                 oracle independent of this run; one missing is a
+                 difference); for an extra plant, which has no `.proved`,
+                 typing's own list. Every one must have an outcome. *)
+              let expected =
+                if String.starts_with ~prefix:programs_prefix source then begin
+                  let relative = String.sub source (String.length programs_prefix) (String.length source - String.length programs_prefix) in
+                  let proved = Filename.concat middle_programs (relative ^ ".proved") in
+                  let held =
+                    if not (Sys.file_exists proved) then None
+                    else
+                      List.find_map
+                        (fun line -> match String.split_on_char '\t' line with [ "traps"; n ] -> int_of_string_opt n | _ -> None)
+                        (file_lines proved)
+                  in
+                  match held with
+                  | Some n -> n - expect_traps
+                  | None ->
                       incr census_differ;
-                      Printf.printf "DIFFER %s: the census has %d traps (and %d in expects); its .proved has %s\n" source
-                        census.traps expect_traps (match held with Some n -> string_of_int n | None -> "no count")
+                      Printf.printf "DIFFER %s: no `.proved` trap count at %s\n" source proved;
+                      census.traps
+                end
+                else census.traps
+              in
+              expected_traps := !expected_traps + expected;
+              let recorded = census.checked + census.kept in
+              if expected <> census.traps || recorded <> expected then begin
+                incr census_differ;
+                Printf.printf "DIFFER %s: %d of %d traps recorded (%d checked, %d kept); typing gave the lowering %d\n" source
+                  recorded expected census.checked census.kept census.traps
               end
           | Kava_refused why ->
               incr kava_refused;
@@ -119,8 +135,8 @@ let () =
         Printf.printf "DIFFER oracles/wasm/census.txt: this run's census (%s) is not the held one\n"
           (Filename.concat output "census.txt")
       end;
-      Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, 0 elided\n" !total.traps !total.traps
-        !total.checked !total.kept;
+      Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, 0 elided\n" (!total.checked + !total.kept)
+        !expected_traps !total.checked !total.kept;
       Out_channel.with_open_bin (Filename.concat output "manifest.txt") (fun c ->
           Printf.fprintf c "total %d refused %d kava-refused %d kava-bugs %d census-differ %d\n%s" (List.length runs) !refused
             !kava_refused !kava_bugs !census_differ (Buffer.contents manifest))

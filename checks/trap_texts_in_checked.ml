@@ -20,7 +20,10 @@
      (Trap_texts.messages), a conversion's as its text before the value and
      its text after.
 
-   It prints `trap texts: ...` and `trap runs: ...`, then the first
+   - The plants' trap lines (plant_traps, below): oracles/wasm/extra's,
+     read without Trap_texts.
+
+   It prints `trap texts: ...`, `trap runs: ...` and `plant traps: ...`, then the first
    differences, and exits 1 when any program differs. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
@@ -168,13 +171,80 @@ let trap_runs folder =
     (programs folder);
   Printf.sprintf "trap runs: %d of %d runs that trap print one of their traps' messages" !held !runs
 
+(* The plants' trap lines, read without Trap_texts: each `kava: ` line a
+   `.wasm-run` under oracles/wasm/extra prints is in the form the checked
+   builds' helpers print, `kava: <i32|i64> <overflow|remainder by
+   zero|division by zero>: `<op>` (<file>, line <l>, column <c>)` or
+   `kava: <toI32|toI64> of <value> traps: no <i32|i64> holds it (<place>)`,
+   its file the plant's, and its quoted operation (or conversion) the
+   source's own text at that line and column. So a plant's expected trap
+   line is held by the program's text, not by the words the lowering
+   emits. *)
+let plant_line_fault ~file ~source line =
+  let fault why = Some (why ^ ": " ^ line) in
+  let prefix = "kava: " in
+  if not (String.starts_with ~prefix line && String.ends_with ~suffix:")" line) then fault "not `kava: ... (place)`"
+  else
+    match String.rindex_opt line '(' with
+    | None -> fault "no place"
+    | Some open_at -> (
+        let place = String.sub line (open_at + 1) (String.length line - open_at - 2) in
+        let head = String.sub line (String.length prefix) (open_at - String.length prefix - 1) in
+        match (try Some (Scanf.sscanf place "%s@, line %d, column %d%!" (fun f l c -> (f, l, c))) with Scanf.Scan_failure _ | Failure _ | End_of_file -> None) with
+        | None -> fault "a place not `<file>, line <l>, column <c>`"
+        | Some (placed_file, l, c) ->
+            let source_lines = Array.of_list (String.split_on_char '\n' source) in
+            let at_place text =
+              l >= 1 && l <= Array.length source_lines
+              && (let row = source_lines.(l - 1) in
+                  c >= 1 && c - 1 + String.length text <= String.length row && String.sub row (c - 1) (String.length text) = text)
+            in
+            if placed_file <> file then fault "another file's place"
+            else
+              let words = String.split_on_char ' ' head in
+              match words with
+              | [ ("toI32" | "toI64") as conversion; "of"; value; "traps:"; "no"; held; "holds"; "it" ] ->
+                  if Float.of_string_opt value = None then fault "a value that is no number"
+                  else if held <> (if conversion = "toI32" then "i32" else "i64") then fault "the wrong type for its conversion"
+                  else if not (at_place conversion) then fault "its conversion isn't at its place"
+                  else None
+              | ("i32" | "i64") :: _ -> (
+                  match String.index_opt head '`' with
+                  | None -> fault "no quoted operation"
+                  | Some tick ->
+                      let said = String.sub head 4 (tick - 4) in
+                      let quoted = String.sub head tick (String.length head - tick) in
+                      let op = if String.length quoted >= 3 && quoted.[String.length quoted - 1] = '`' then String.sub quoted 1 (String.length quoted - 2) else "" in
+                      if not (List.mem said [ "overflow: "; "remainder by zero: "; "division by zero: " ]) then fault "an unknown trap's words"
+                      else if op = "" then fault "an empty quoted operation"
+                      else if not (at_place op) then fault "its quoted operation isn't at its place"
+                      else None)
+              | _ -> fault "neither an integer's trap nor a conversion's")
+
+let plant_traps folder =
+  let plants = ref 0 and held = ref 0 in
+  if Sys.file_exists folder then
+    List.iter
+      (fun path ->
+        let run = path ^ ".wasm-run" in
+        if Sys.file_exists run then
+          let printed = List.filter (String.starts_with ~prefix:"kava: ") (String.split_on_char '\n' (read run)) in
+          if printed <> [] then begin
+            incr plants;
+            let faults = List.filter_map (plant_line_fault ~file:(Filename.basename path) ~source:(read path)) printed in
+            if faults = [] then incr held else differ path (String.concat " / " faults)
+          end)
+      (programs folder);
+  Printf.sprintf "plant traps: %d of %d plants that trap print a line in kava's trap form, its operation the source's at its place" !held !plants
+
 let () =
   match Sys.argv with
   | [| _; checked_folder; runs_folder |] ->
     let texts = checked_builds checked_folder in
     let runs = trap_runs runs_folder in
+    let plants = plant_traps (Filename.concat (Filename.dirname runs_folder) "extra") in
     let differing = List.rev !differing in
-    Printf.printf "%s; %d differ\n%s\n" texts (List.length differing) runs;
+    Printf.printf "%s; %d differ\n%s\n%s\n" texts (List.length differing) runs plants;
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->

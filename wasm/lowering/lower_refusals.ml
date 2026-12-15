@@ -192,7 +192,12 @@ and function_checked facts (f : declared_function) =
   List.iter (statement facts own ~top:false ~at) f.statements;
   if f.captures then refuse "a function a closure captures" at
 
-(* A trap kind Lower_traps doesn't check yet, by name. *)
+(* A trap kind Lower_traps doesn't check yet, by name. No text here can be
+   reached today: each kind's operation is refused earlier, by its own form
+   (divTrunc, divFloor and wrapI32 as calls, `**` as an operator, Math.abs
+   of an integer as Math of an integer, an item's trap as an array), and
+   the walk's refusals come before the traps'. They stay as the allow-list's
+   other side, for when those forms are lowered. *)
 let trap_named (trap : Trap.t) =
   match trap.operation with
   | Integer_trap ((Divided | Floored), _) -> "divTrunc and divFloor and their traps"

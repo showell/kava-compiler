@@ -44,7 +44,10 @@ oracles/wasm/extra/trap-i32-subtract.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-i64-add.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-i64-compound-product.kava	2 traps: 2 checked, 0 kept
 oracles/wasm/extra/trap-i64-decrement.kava	2 traps: 2 checked, 0 kept
+oracles/wasm/extra/trap-i64-product-edge.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-i64-product.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-i64-remainder.kava	1 traps: 1 checked, 0 kept
+oracles/wasm/extra/trap-to-i32-low.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-to-i32.kava	1 traps: 1 checked, 0 kept
+oracles/wasm/extra/trap-to-i64-low.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/trap-to-i64.kava	1 traps: 1 checked, 0 kept
