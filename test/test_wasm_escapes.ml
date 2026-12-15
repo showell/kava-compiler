@@ -197,19 +197,24 @@ let words text =
   ignore (Liveness.of_program read facts e);
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
-(* The two analyses' CPU time, the median of five runs of ten. *)
-let seconds text =
-  let read, facts, _ = analysed text in
+(* The least CPU time of seven runs of ten of [f]: load on the box only
+   adds time to a run, so the least run is the one closest to the work's
+   own cost, where a median moves with a burst of load (the wide record's
+   ratio read 28.3 once under load, past its bound of 28). *)
+let least_seconds f =
   let once () =
     let start = Sys.time () in
-    for _ = 1 to 10 do
-      let e = Escapes.of_program read facts in
-      ignore (Liveness.of_program read facts e)
-    done;
+    for _ = 1 to 10 do f () done;
     Sys.time () -. start
   in
-  let runs = List.sort compare (List.init 5 (fun _ -> once ())) in
-  List.nth runs 2
+  List.fold_left Float.min infinity (List.init 7 (fun _ -> once ()))
+
+(* The two analyses' CPU time. *)
+let seconds text =
+  let read, facts, _ = analysed text in
+  least_seconds (fun () ->
+      let e = Escapes.of_program read facts in
+      ignore (Liveness.of_program read facts e))
 
 let grows name make n =
   let small = words (make n) and large = words (make (8 * n)) in
@@ -236,10 +241,21 @@ let lowering_words text =
   ignore (Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~free_body:Listing read);
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
-let lowering_grows name make n =
+(* Lower_refusals' check allocates nothing a node, so its growth is held
+   by time: each object's kind was read field by field at every use of it
+   (Value_kind.of_shape, is_lowered_kind), now once per fields list. *)
+let refusals_seconds text =
+  let read, facts, _ = analysed text in
+  least_seconds (fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
+
+(* Words from n to 8n, at an n past the runtime block's fixed words; time
+   from 8 t to 64 t, at a t whose runs are long enough to measure. *)
+let lowering_grows name make ~n ~t =
   let ratio = lowering_words (make (8 * n)) /. lowering_words (make n) in
-  Printf.printf "%s, lowered: words at 8x / at 1x: %.2f\n" name ratio;
-  check (Printf.sprintf "%s is lowered in linear words (at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0)
+  let time_ratio = refusals_seconds (make (64 * t)) /. Float.max 1e-6 (refusals_seconds (make (8 * t))) in
+  Printf.printf "%s, lowered: words at 8x / at 1x: %.2f; refusals' time at 64x / at 8x: %.2f\n" name ratio time_ratio;
+  check (Printf.sprintf "%s is lowered in linear words (at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0);
+  check (Printf.sprintf "%s is checked for refusals in linear time (at 64x / at 8x: %.2f; linear 8, quadratic 64, bound 28)" name time_ratio) (time_ratio < 28.0)
 
 let repeat n f = String.concat "" (List.init n f)
 
@@ -499,6 +515,6 @@ let () =
   grows "linked parameters down a call chain" linked_chain 40;
   grows "linked parameters round a ring" linked_ring 40;
   grows "a wide record shared by many functions" wide 5;
-  lowering_grows "a wide record shared by many functions" wide 40;
+  lowering_grows "a wide record shared by many functions" wide ~n:40 ~t:5;
   Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

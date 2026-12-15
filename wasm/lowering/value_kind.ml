@@ -11,6 +11,19 @@
 
 type t = F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed of Kava_types.shape | Object_boxed of (string * Kava_types.shape) list
 
+(* A record's fields list, by its physical identity, held weakly: typing
+   hands a named type's one value to its every use, so whether every field
+   has a kind is read once per list, not once per use (a width-n record
+   used n times cost n^2). A memo of this pure answer, invisible to every
+   caller; Hashtbl.hash reads a bounded part of the list. *)
+module Fields_memo = Ephemeron.K1.Make (struct
+  type t = (string * Kava_types.shape) list
+  let equal = ( == )
+  let hash = Hashtbl.hash
+end)
+
+let fields_kinded : bool Fields_memo.t = Fields_memo.create 16
+
 let rec of_shape (shape : Kava_types.shape) : t option =
   match shape with
   | Number -> Some F64
@@ -19,7 +32,15 @@ let rec of_shape (shape : Kava_types.shape) : t option =
   | Text -> Some Text_boxed
   | Array_of item -> Option.map (fun _ -> Array_boxed item) (of_shape item)
   | Record fields ->
-      if List.for_all (fun (_, field) -> of_shape field <> None) fields then Some (Object_boxed fields) else None
+      let kinded =
+        match Fields_memo.find_opt fields_kinded fields with
+        | Some kinded -> kinded
+        | None ->
+            let kinded = List.for_all (fun (_, field) -> of_shape field <> None) fields in
+            Fields_memo.replace fields_kinded fields kinded;
+            kinded
+      in
+      if kinded then Some (Object_boxed fields) else None
   | Big | Instance _ | Map_of _ | Set_of _ -> None
 
 let value_type = function

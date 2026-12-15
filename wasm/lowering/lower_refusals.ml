@@ -36,11 +36,21 @@ let binary_name = function
 
 (* Whether a kind's values are lowered: an array's only where its items
    have a layout (Item_layout). *)
+(* An object's answer is read once per fields list (Value_kind.Fields_memo's
+   reason): a width-n record used n times cost n^2. *)
+let fields_lowered : bool Value_kind.Fields_memo.t = Value_kind.Fields_memo.create 16
+
 let rec is_lowered_kind (kind : Value_kind.t) : bool =
   let is_lowered_shape shape : bool = match Value_kind.of_shape shape with Some k -> is_lowered_kind k | None -> false in
   match kind with
   | Array_boxed item -> Item_layout.of_item item <> None && is_lowered_shape item
-  | Object_boxed fields -> List.for_all (fun (_, field) -> is_lowered_shape field) fields
+  | Object_boxed fields -> (
+      match Value_kind.Fields_memo.find_opt fields_lowered fields with
+      | Some lowered -> lowered
+      | None ->
+          let lowered = List.for_all (fun (_, field) -> is_lowered_shape field) fields in
+          Value_kind.Fields_memo.replace fields_lowered fields lowered;
+          lowered)
   | F64 | I64 | Boolean_i32 | Text_boxed -> true
 
 let array_kind_refused position =
