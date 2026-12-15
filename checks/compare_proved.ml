@@ -66,7 +66,12 @@ let port_outcome ~file text : (port, string) result =
   try
     match Middle.Kava_program.typed ~file text with
     | Error refusal -> Ok (Outcome (line refusal))
-    | Ok typed -> Ok (Outcome (Read (Proved_lines.lines ~is_judged:typed.ruled.is_judged typed.proved)))
+    | Ok typed -> let reader = typed.ruled.owned.reader in
+      let declared_fields =
+        if typed.ruled.is_judged then Long_lists.map (fun (field : Middle.Reader_facts.typed_field) -> (Middle.Tokens.get reader.tokens field.name_index).position) reader.typed_fields
+        else []
+      in
+      Ok (Outcome (Read (Proved_lines.lines ~is_judged:typed.ruled.is_judged ~declared_fields typed.proved)))
   with
   | Middle.Typing.Walk_awaited form -> Ok (Awaiting form)
   | e -> Error (Printexc.to_string e)

@@ -152,3 +152,23 @@ val void_return_refusal : Known.function_name -> string
 val result_place : Known.function_name -> string
 val expect_refusal : text:string -> Known.known -> string
 val unmet_expect_refusal : string
+
+(* The conversions' refusals (KavaTypingExpressions.conversion_type). *)
+val wrap_i64_refusal : string
+val two_values_refusal : string -> string
+val integer_quotient_refusal : text:string -> Known.known -> string
+val one_value_refusal : string -> string
+val conversion_value_refusal : said:string -> string -> string
+val numberless_text : string -> string
+val wrap_value_refusal : string -> string
+
+(* A typed array's methods' refusals (array_method, comparator_placed,
+   callbacks_held). *)
+val items_handed_refusal : text:string -> Kava_types.shape -> string
+val comparator_unseen_refusal : text:string -> Kava_types.shape -> string
+val concat_scalar_refusal : text:string -> argument:string -> string
+val unknown_array_method_refusal : string -> Kava_types.shape -> string
+val comparator_parameters_refusal : string
+val array_slot_refusal : parameter:string option -> Kava_types.shape -> string
+val rest_slot_refusal : Kava_types.shape -> string
+val callback_placed_refusal : string -> Kava_types.shape -> string

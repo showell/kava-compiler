@@ -75,12 +75,17 @@ let section out heading item items =
   Printf.bprintf out "%s\t%d\n" heading (List.length items);
   List.iteri (fun index text -> Printf.bprintf out "%s\t%d\t%s\n" item index text) items
 
-let lines ~is_judged (proved : Typing.proved) =
+let lines ~is_judged ~(declared_fields : Lexer.source_position list) (proved : Typing.proved) =
   let facts = proved.typing in
   let out = Buffer.create 1024 in
   Printf.bprintf out "judged\t%s\n" (Reader_lines.bool_text is_judged);
   section out "traps" "trap" (Long_lists.map trap_text proved.traps);
-  section out "declared-fields" "declared-field" (match facts.first_declared_field with Some position -> [ place position ] | None -> []);
+  (* Every declared field, as the oracle lists them: the reader's, since
+     typing keeps only the first, its one reader's (D7). *)
+  (match (declared_fields, facts.first_declared_field) with
+   | first :: _, Some kept when first.offset <> kept.offset -> invalid_arg "proved_lines: typing's first declared field is not the reader's"
+   | _ -> ());
+  section out "declared-fields" "declared-field" (Long_lists.map place declared_fields);
   let bindings = List.stable_sort (fun (one, _) (other, _) -> by_place one other) (Typing_facts.Position_map.bindings facts.binding_shapes) in
   section out "bindings" "binding" (Long_lists.map (fun (position, shape) -> place position ^ "\t" ^ Reader_lines.shape_text shape) bindings);
   let expressions =

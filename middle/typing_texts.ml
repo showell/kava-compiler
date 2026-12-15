@@ -488,3 +488,42 @@ let result_place function_name = match function_name with Anonymous -> "the func
 let expect_refusal ~text known = "an `expect` states a boolean, and `" ^ text ^ "` is " ^ known_text known ^ ": compare it (`===`)"
 
 let unmet_expect_refusal = "type: an `expect` states a comparison or a call, not a lone literal"
+let wrap_i64_refusal =
+  "`wrapI64` is refused: an i64 here holds at most ±(2^53 - 1), so 64-bit wrapping isn't defined for it: use `wrapI32`, or check the value's range explicitly"
+
+let two_values_refusal conversion = "`" ^ conversion ^ "` takes two values, `" ^ conversion ^ "(a, b)`"
+
+let integer_quotient_refusal ~text known = "`" ^ text ^ "` divides two i32s or two i64s, and " ^ known_text known ^ " isn't one: write `Math.floor(a / b)` on numbers"
+
+let one_value_refusal conversion = "`" ^ conversion ^ "` takes one value: `" ^ conversion ^ "(x)`"
+
+let conversion_value_refusal ~said conversion = said ^ ": `" ^ conversion ^ "` takes an i32, an i64 or a number"
+
+let numberless_text text = "`" ^ text ^ "` is no number"
+
+let wrap_value_refusal text = "`" ^ text ^ "` is no number: `wrapI32` takes an i32, an i64 or a number"
+
+let items_handed_refusal ~text array =
+  "`" ^ text ^ "` hands the items of a " ^ name array ^ " to untyped code, which could change them: loop with `for (const item of ...)`, where each item keeps its type"
+
+let comparator_unseen_refusal ~text array =
+  "`" ^ text ^ "` hands the items of a " ^ name array
+  ^ " to a comparator the rules don't see, which could change them: write the comparator at the call, `(a, b) => compare(a, b)`, where `a` and `b` take the items' type"
+
+let concat_scalar_refusal ~text ~argument =
+  "`" ^ text ^ "`: `concat` joins two arrays, and `" ^ argument ^ "` is no array: push one value with `push(v)`, or pass an array, `xs.concat([v])`"
+
+let unknown_array_method_refusal method_name array =
+  "`" ^ method_name ^ "` on a " ^ name array ^ " isn't among the methods the type rules know: use `push`, `pop`, `includes`, `indexOf`, `join`, `slice` or `filter`, or a loop"
+
+let comparator_parameters_refusal = "a comparator takes exactly two plain parameters, the two items it compares: write `(a, b) => ...`, and read the items' parts inside it"
+
+let array_slot_refusal ~parameter array =
+  let named = match parameter with Some parameter -> "`" ^ parameter ^ "`" | None -> "the parameter there" in
+  named ^ " would be the " ^ name array ^ " itself, which untyped code could change: name the array"
+
+let rest_slot_refusal array =
+  "a rest parameter would take the " ^ name array ^ " itself, which untyped code could change: name each parameter, and the array by its own name"
+
+let callback_placed_refusal method_name array =
+  "`" ^ method_name ^ "`'s callback on a " ^ name array ^ " must be written in place, so its parameters can be held: write `." ^ method_name ^ "((item) => ...)`"
