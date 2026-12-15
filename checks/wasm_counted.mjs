@@ -27,6 +27,17 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ran } from "./wasi_host.mjs";
 
+// Argument 0 of every counted run. The Roc's counts were recorded by
+// scripts/refresh_wasm_oracles.shale:475, `node host.mjs <dir>/counted.wasm`
+// with <dir> its fresh_dir("scratch:", "wasm-oracles"), so the Roc's
+// modules got a path like the one below as argv[0]: the scratch mount
+// /tmp/claude-1000, a fresh_dir's six-character suffix, 49 bytes in all.
+// The runtime walks every byte of argv[0] (wasm/arguments_runtime.ml), so
+// its length is counted, and its bytes are not; a string of the same
+// length makes the counts compare. No program prints argv[0].
+const ROC_COUNTED_ARGV0 = "/tmp/claude-1000/wasm-oracles.XXXXXX/counted.wasm";
+if (ROC_COUNTED_ARGV0.length !== 49) throw new Error("ROC_COUNTED_ARGV0 is not the Roc's 49 bytes");
+
 const folder = process.argv[2];
 const [ruleRow, ...rows] = readFileSync(join(folder, "counted.txt"), "utf8").split("\n");
 const [, once, perTrip, printMain, exceptionsPath, rocCounted] = ruleRow.split("\t");
@@ -64,9 +75,9 @@ for (const row of rows) {
   if (fields[0] === "hand") {
     const [, trips, loop, plain, print] = fields;
     const n = BigInt(trips);
-    const printed = await counted(join(folder, print), ["loop.kava"], `${trips}\n[exit 0]\n`, `hand console.log(${trips})`);
-    const first = await counted(join(folder, loop), ["loop.kava"], `${trips}\n[exit 0]\n`, `hand loop of ${trips}`);
-    const second = await counted(join(folder, loop), ["loop.kava"], `${trips}\n[exit 0]\n`, `hand loop of ${trips}, again`);
+    const printed = await counted(join(folder, print), [ROC_COUNTED_ARGV0], `${trips}\n[exit 0]\n`, `hand console.log(${trips})`);
+    const first = await counted(join(folder, loop), [ROC_COUNTED_ARGV0], `${trips}\n[exit 0]\n`, `hand loop of ${trips}`);
+    const second = await counted(join(folder, loop), [ROC_COUNTED_ARGV0], `${trips}\n[exit 0]\n`, `hand loop of ${trips}, again`);
     const plainRun = await ran(readFileSync(join(folder, plain)), ["loop.kava"]);
     if (plainRun.got !== `${trips}\n[exit 0]\n` || plainRun.crash !== "") difference(`hand loop of ${trips}, uncounted, printed ${JSON.stringify(plainRun.got)}`);
     if ("counted" in plainRun.instance.exports) difference(`hand loop of ${trips}, uncounted, exports \`counted\``);
@@ -79,10 +90,9 @@ for (const row of rows) {
     continue;
   }
   const [kind, file, program, countedOracle, runOracle, argumentsJson] = fields;
-  const name = program.split("/").pop();
   const rocText = readFileSync(countedOracle, "utf8");
   const roc = BigInt(/^counted ([0-9]+)\n/.exec(rocText)[1]);
-  const ours = await counted(join(folder, file), [name, ...JSON.parse(argumentsJson)], readFileSync(runOracle, "utf8"), program);
+  const ours = await counted(join(folder, file), [ROC_COUNTED_ARGV0, ...JSON.parse(argumentsJson)], readFileSync(runOracle, "utf8"), program);
   if (ours === null) continue;
   table.push(`${program}\t${ours}\t${roc}\t${ratio(ours, roc)}\n`);
   if (kind === "race") { races.push({ program, ours, roc }); continue; }
