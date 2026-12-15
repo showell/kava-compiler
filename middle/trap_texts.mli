@@ -35,7 +35,7 @@ val place_text : file:string -> position -> string
    keeping conversion prints nothing. *)
 type messages =
   | Overflow_message of string  (* an operation, a negation, `+=`, `-=`, `*=`, `++`, `--`, `Math.abs` *)
-  | Remainder_message of string  (* `%` and `%=`: a zero divisor *)
+  | Remainder_messages of { zero : string }  (* `%` and `%=`: a zero divisor *)
   | Division_messages of { overflow : string; zero : string }  (* divTrunc, divFloor *)
   | Power_messages of { overflow : string; negative : string }  (* `**` *)
   | Conversion_message of { before : string; after : string }  (* toI32, toI64 *)

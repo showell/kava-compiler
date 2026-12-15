@@ -33,7 +33,7 @@ let place_text ~file (position : position) = Printf.sprintf "%s, line %d, column
 
 type messages =
   | Overflow_message of string
-  | Remainder_message of string
+  | Remainder_messages of { zero : string }
   | Division_messages of { overflow : string; zero : string }
   | Power_messages of { overflow : string; negative : string }
   | Conversion_message of { before : string; after : string }
@@ -50,7 +50,7 @@ let messages ~file tokens (trap : Trap.t) =
     let named what = said (Kava_types.spelling (Whole integer_type) ^ " " ^ what) in
     match operation with
     | Overflow | Negated | Stepped _ | Absolute | Compound (Add_assign | Subtract_assign | Multiply_assign) -> Overflow_message (named "overflow")
-    | Remainder | Compound Remainder_assign -> Remainder_message (named "remainder by zero")
+    | Remainder | Compound Remainder_assign -> Remainder_messages { zero = named "remainder by zero" }
     | Divided | Floored -> Division_messages { overflow = named "overflow"; zero = named "division by zero" }
     | Powered -> Power_messages { overflow = named "overflow"; negative = named "power with a negative exponent" }
     | Converted ->

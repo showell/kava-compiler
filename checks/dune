@@ -68,3 +68,12 @@
  (modules compare_wasm_programs)
  (libraries compiler wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The trap texts' check (checks/trap_texts_in_checked.ml): Trap_texts'
+; strings held to each program's .checked.js, both ways, and its messages
+; to the wasm oracles' runs that trap.
+(executable
+ (name trap_texts_in_checked)
+ (modules trap_texts_in_checked)
+ (libraries compiler middle)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

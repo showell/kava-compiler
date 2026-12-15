@@ -1,0 +1,173 @@
+(* Hand-written, not generated. The trap texts' check (U8-b): the words
+   Middle.Trap_texts gives each trap, held to oracles we already own, both
+   ways, with no new oracle file.
+
+     trap_texts_in_checked.exe <oracles/middle/programs> <oracles/wasm/programs>
+
+   - The checked builds. A `.checked.js` passes each trap's quoted operation
+     and place to its helper as two JavaScript strings, `"`+`", "f.kava,
+     line 6, column 10"`, and a conversion's place alone. For every program
+     with a `.checked.js`, each trap outside its expects
+     (Kava_program.read's [program_traps]) has its strings there, written
+     by Check_texts.string_literal; and every such string there, a place in
+     the program's file with a line and a column, with or without a quoted
+     operation before it, is some trap's. A program with no `.checked.js`
+     that the port reads is a later layer when checked mode refused it at
+     the static cost check (U6, its refusal `kava: cost: ...`) or its
+     `.proved` refuses at the contracts (U7); any other differs.
+   - The trap runs. Each `.wasm-run` under the wasm oracles that prints a
+     `kava: ` line prints one of its program's traps' messages
+     (Trap_texts.messages), a conversion's as its text before the value and
+     its text after.
+
+   It prints `trap texts: ...` and `trap runs: ...`, then the first
+   differences, and exits 1 when any program differs. *)
+
+let read path = In_channel.with_open_bin path In_channel.input_all
+
+let rec programs folder =
+  Sys.readdir folder |> Array.to_list |> List.sort compare
+  |> List.concat_map (fun name ->
+         let path = Filename.concat folder name in
+         if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
+
+let differing = ref []
+let differ path detail = differing := (path, detail) :: !differing
+
+(* What a trap's patch passes in a checked build: its quoted operation and
+   place, its place alone (a conversion), or nothing (a wrapping or keeping
+   conversion). *)
+type passed = Quoted_and_place of string | Place_alone of string | Nothing_passed
+
+let passed ~file tokens (trap : Middle.Trap.t) =
+  let quoted = Middle.Trap_texts.quoted tokens trap in
+  let place = Middle.Check_texts.string_literal (Middle.Trap_texts.place_text ~file quoted.place) in
+  match Middle.Trap_texts.messages ~file tokens trap with
+  | No_message -> Nothing_passed
+  | Conversion_message _ -> Place_alone place
+  | Overflow_message _ | Remainder_messages _ | Division_messages _ | Power_messages _ | Outside_message _ | Missing_message _ ->
+    Quoted_and_place (Middle.Check_texts.string_literal (Middle.Trap_texts.quoted_text quoted) ^ ", " ^ place)
+
+let is_digits text = text <> "" && String.for_all (fun c -> c >= '0' && c <= '9') text
+
+(* Whether [literal] is a place string, `"<file>, line <n>, column <n>"`. *)
+let is_place ~file literal =
+  let prefix = "\"" ^ file ^ ", line " in
+  String.starts_with ~prefix literal
+  && String.ends_with ~suffix:"\"" literal
+  &&
+  let rest = String.sub literal (String.length prefix) (String.length literal - String.length prefix - 1) in
+  match String.split_on_char ',' rest with [ line; column ] -> is_digits line && String.starts_with ~prefix:" column " column && is_digits (String.sub column 8 (String.length column - 8)) | _ -> false
+
+(* Every place string in a checked build, each with the quoted operation
+   before it when one is: `"`x`", ` just before the place. *)
+let strings_passed ~file js =
+  let opening = "\"" ^ file ^ ", line " in
+  let found = ref [] in
+  let rec scan from =
+    match String.index_from_opt js from '"' with
+    | None -> ()
+    | Some at when at + String.length opening <= String.length js && String.sub js at (String.length opening) = opening -> (
+      match String.index_from_opt js (at + 1) '"' with
+      | None -> ()
+      | Some close ->
+        let literal = String.sub js at (close - at + 1) in
+        (if is_place ~file literal then
+           let before = if at >= 4 then String.sub js (at - 4) 4 else "" in
+           let quoted =
+             if before = "`\", " then
+               match String.rindex_from_opt js (at - 4) '"' with
+               | Some start when start < at - 4 && js.[start + 1] = '`' -> Some (String.sub js start (at - 2 - start))
+               | _ -> None
+             else None
+           in
+           found := (match quoted with Some quoted -> Quoted_and_place (quoted ^ ", " ^ literal) | None -> Place_alone literal) :: !found);
+        scan (close + 1))
+    | Some at -> scan (at + 1)
+  in
+  scan 0;
+  List.sort_uniq compare !found
+
+let passed_text = function Quoted_and_place text | Place_alone text -> text | Nothing_passed -> "nothing"
+
+(* The `.proved` oracle's refusal step, or "" for a read. *)
+let proved_step path =
+  match String.split_on_char '\n' (read (path ^ ".proved")) with
+  | _ :: second :: _ -> ( match String.split_on_char '\t' second with "refused" :: step :: _ -> step | _ -> "")
+  | _ -> ""
+
+let checked_builds folder =
+  let held = ref 0 and with_texts = ref 0 and no_text = ref 0 and checked_programs = ref 0 and later_layer = ref 0 in
+  List.iter
+    (fun path ->
+      let file = Filename.basename path in
+      let checked = path ^ ".checked.js" in
+      match (try Ok (Middle.Kava_program.read ~file (read path)) with e -> Error (Printexc.to_string e)) with
+      | Error why -> differ path ("the read broke: " ^ why)
+      | Ok (Error (refusal : Middle.Refusal.t)) -> if Sys.file_exists checked then differ path ("the port refuses what checked mode built: " ^ refusal.why)
+      | Ok (Ok _) when not (Sys.file_exists checked) ->
+        let refusal = read (path ^ ".checked.refusal") in
+        if String.starts_with ~prefix:"kava: cost: " refusal || proved_step path = "contracts" then incr later_layer
+        else differ path ("the port reads a program checked mode refused: " ^ String.trim refusal)
+      | Ok (Ok program) ->
+        incr checked_programs;
+        let tokens = program.typed.ruled.owned.reader.tokens in
+        let wanted = Long_lists.map (passed ~file tokens) program.program_traps in
+        let found = strings_passed ~file (read checked) in
+        List.iter
+          (fun want ->
+            match want with
+            | Nothing_passed -> incr no_text
+            | _ ->
+              incr with_texts;
+              if List.mem want found then incr held else differ path ("a trap's strings are not in its .checked.js: " ^ passed_text want))
+          wanted;
+        List.iter (fun got -> if not (List.mem got wanted) then differ path ("its .checked.js passes strings no trap gives: " ^ passed_text got)) found)
+    (programs folder);
+  Printf.sprintf "trap texts: %d of %d traps' strings in %d programs' checked builds (%d traps print nothing); %d programs a later layer" !held !with_texts
+    !checked_programs !no_text !later_layer
+
+(* Whether a printed line is one of [messages]. *)
+let is_message line (messages : Middle.Trap_texts.messages) =
+  match messages with
+  | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text -> line = text
+  | Division_messages { overflow; zero } -> line = overflow || line = zero
+  | Power_messages { overflow; negative } -> line = overflow || line = negative
+  | Conversion_message { before; after } ->
+    String.length line > String.length before + String.length after && String.starts_with ~prefix:before line && String.ends_with ~suffix:after line
+  | No_message -> false
+
+let trap_runs folder =
+  let runs = ref 0 and held = ref 0 in
+  List.iter
+    (fun path ->
+      let run = path ^ ".wasm-run" in
+      if Sys.file_exists run then
+        let printed = List.filter (String.starts_with ~prefix:"kava: ") (String.split_on_char '\n' (read run)) in
+        if printed <> [] then begin
+          incr runs;
+          let file = Filename.basename path in
+          match (try Ok (Middle.Kava_program.read ~file (read path)) with e -> Error (Printexc.to_string e)) with
+          | Error why -> differ path ("the read broke: " ^ why)
+          | Ok (Error (refusal : Middle.Refusal.t)) -> differ path ("the port refuses a program whose run traps: " ^ refusal.why)
+          | Ok (Ok program) ->
+            let tokens = program.typed.ruled.owned.reader.tokens in
+            let messages = Long_lists.map (Middle.Trap_texts.messages ~file tokens) program.program_traps in
+            let unsaid = List.filter (fun line -> not (List.exists (is_message line) messages)) printed in
+            if unsaid = [] then incr held else differ path ("its run prints no trap's message: " ^ String.concat " / " unsaid)
+        end)
+    (programs folder);
+  Printf.sprintf "trap runs: %d of %d runs that trap print one of their traps' messages" !held !runs
+
+let () =
+  match Sys.argv with
+  | [| _; checked_folder; runs_folder |] ->
+    let texts = checked_builds checked_folder in
+    let runs = trap_runs runs_folder in
+    let differing = List.rev !differing in
+    Printf.printf "%s; %d differ\n%s\n" texts (List.length differing) runs;
+    List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
+    if differing <> [] then exit 1
+  | _ ->
+    Printf.eprintf "usage: %s <oracles/middle/programs> <oracles/wasm/programs>\n" Sys.argv.(0);
+    exit 2
