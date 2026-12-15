@@ -38,7 +38,7 @@ function profile_side(who, module, given, want, dir, race)
   local prof_dir = dir .. "/profile-" .. who .. "-" .. race
   mkdir(prof_dir)
   for p in glob(prof_dir .. "/*.cpuprofile") do remove(p) end
-  local r = run(profiled_argv(module, given, prof_dir), {timeout_ms = TIMEOUT_MS, whole = 4000000, want = WANT_NODE})
+  local r = run(profiled_argv(module, given, prof_dir), {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_node()})
   if r.ended ~= "exit" or r.code ~= 0 then fail(WHO_PROFILE .. ": " .. who .. " ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
   local verdict = checked(r.out, want)
   if not starts_with(verdict, "matched") then fail(WHO_PROFILE .. ": " .. who .. ": " .. verdict) end
@@ -46,21 +46,21 @@ function profile_side(who, module, given, want, dir, race)
   if #made ~= 1 then fail(WHO_PROFILE .. ": " .. #made .. " profiles under " .. prof_dir .. ", not one") end
   print("")
   print(who .. ": output " .. verdict .. "; " .. r.ms .. " ms under the profiler (not a timing); profile " .. real(made[1]))
-  print(must(run({"node", real("benchmark_races/summarize_wasm_cpu_profile.mjs"), real(made[1])}, {timeout_ms = 60000, tail = 30, want = WANT_SUMMARY})).out)
+  print(must(run({"node", real(benchmark_races_dir() .. "/summarize_wasm_cpu_profile.mjs"), real(made[1])}, {timeout_ms = 60000, tail = 30, want = WANT_SUMMARY})).out)
 end
 
 function main()
   local race = arg("race", "")
-  if not has_key(RACES, race) then fail(WHO_PROFILE .. ": race=" .. race .. " is not one of " .. join(sort(keys(RACES)), ", ")) end
+  if not has_key(races(), race) then fail(WHO_PROFILE .. ": race=" .. race .. " is not one of " .. join(sort(keys(races())), ", ")) end
   local size = arg("size", "small")
   if size ~= "small" and size ~= "full" then fail(WHO_PROFILE .. ": size=" .. size .. " is not small or full") end
-  local given = RACES[race].small
-  if size == "full" then given = RACES[race].full end
+  local given = races()[race].small
+  if size == "full" then given = races()[race].full end
   local dir = race_dir()
   local roc = roc_module(race, dir)
   local kava = kava_module(race, dir)
   local want = oracle(race, given)
-  local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = WANT_NODE})).out)
+  local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
   print("profile of race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; node " .. node .. " " .. join(NODE_FLAGS, " ") .. " --cpu-prof-interval=" .. SAMPLE_US)
   print("profiling is not a timing: no pinning, no timing lock, no verdict; the profiler's cost is in every figure")
   profile_side("roc-wasm", roc, given, want, dir, race)

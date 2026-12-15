@@ -72,8 +72,9 @@ takes its text as arguments, which can hold neither; their hand-written
 expectations are the only check. The third is never raised (below).
 
 **3. Oracle compare.** First the digest: `checks/oracle_digest.exe` hashes
-every file under `oracles/front_end/inputs` and `oracles/front_end/extra` (its path and bytes;
-so an extra input edited and not refreshed fails too), and the gate fails
+every file under `oracles/front_end/inputs` and `oracles/front_end/extra` (its path relative to its folder, and bytes;
+so an extra input edited and not refreshed fails too, and a moved folder changes no digest; the scripts name each
+folder only through `.shale/prelude.shale`), and the gate fails
 unless that is the `digest` line `scripts/refresh_oracles.shale` wrote into
 `oracles/front_end/MANIFEST`, so an input or oracle edited, added or taken away and
 not recounted (scripts/oracle_edit.shale) is caught before anything is compared; the files counted must be the

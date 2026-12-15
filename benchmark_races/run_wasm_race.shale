@@ -36,7 +36,7 @@ const ROUNDS = 3
 
 -- One run of contestant `c`, pinned: stops unless it exited 0 and matched.
 function raced(c, want, guard)
-  local r = pinned_run(c.argv, race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 4000000, want = WANT_NODE, label = c.who, guard = guard})
+  local r = pinned_run(c.argv, race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_node(), label = c.who, guard = guard})
   if r.ended ~= "exit" or r.code ~= 0 then fail(WHO_RACE .. ": " .. c.who .. " ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
   r.verdict = checked(r.out, want)
   if not starts_with(r.verdict, "matched") then fail(WHO_RACE .. ": " .. c.who .. ": " .. r.verdict) end
@@ -45,10 +45,10 @@ end
 
 function main()
   local race = arg("race", "")
-  if not has_key(RACES, race) then fail(WHO_RACE .. ": race=" .. race .. " is not one of " .. join(sort(keys(RACES)), ", ")) end
+  if not has_key(races(), race) then fail(WHO_RACE .. ": race=" .. race .. " is not one of " .. join(sort(keys(races())), ", ")) end
   local small = arg("small", false)
-  local given = RACES[race].full
-  if small then given = RACES[race].small end
+  local given = races()[race].full
+  if small then given = races()[race].small end
   local dir = race_dir()
   local contestants = {
     {who = "roc-wasm", argv = contestant_argv(roc_module(race, dir), given)},
@@ -59,7 +59,7 @@ function main()
   local dirty = trim(must(run({"git", "status", "--porcelain"}, {timeout_ms = 10000, whole = 100000})).out)
   local commit = head
   if dirty ~= "" then commit = commit .. " (with uncommitted changes)" end
-  local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = WANT_NODE})).out)
+  local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
   print("race " .. race .. ", given `" .. join(given, " ") .. "`; kava-compiler " .. commit .. "; Roc " .. ROC_PIN .. "; node " .. node .. " " .. join(NODE_FLAGS, " ")
     .. "; roc-wasm's module " .. stat(dir .. "/roc-" .. race .. ".wasm").size .. " bytes, kava-wasm's " .. stat(dir .. "/kava-" .. race .. ".wasm").size .. " bytes")
   print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))

@@ -8,17 +8,25 @@ const WHO = "benchmark_races/wasm_race_contestants.shale"
 const ROC_PIN = "0.1.0_RC1"
 const NODE_FLAGS = {"--no-liftoff"}
 const TIMEOUT_MS = 600000
-const WANT_NODE = "race: node runs a race's wasm module, a contestant, under benchmark_races/wasm_race_host.mjs"
-const WANT_VERIFY = "race: node runs benchmark_races/verify_fibonacci_with_bigint.js, BigInt's answer, the fib race's oracle (untimed)"
+function want_node()
+  return "race: node runs a race's wasm module, a contestant, under " .. benchmark_races_dir() .. "/wasm_race_host.mjs"
+end
+function want_verify()
+  return "race: node runs " .. benchmark_races_dir() .. "/verify_fibonacci_with_bigint.js, BigInt's answer, the fib race's oracle (untimed)"
+end
 const WANT_ROC = "race: the pinned Roc builds a race's Roc contestant for wasm32"
-const PLATFORM = "benchmark_roc_programs/wasm_platform"
+function roc_platform()
+  return benchmark_roc_programs_dir() .. "/wasm_platform"
+end
 -- The races: the kava contestant's copy and its corpus original, the Roc
 -- app, and the arguments at each size.
-const RACES = {
-  nibble = {kava = "benchmark_kava_programs/nibble_machine.kava", corpus = "oracles/middle/programs/benchmark_kava_programs/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, small = {"300"}},
-  fib = {kava = "benchmark_kava_programs/fibonacci_bignum.kava", corpus = "oracles/middle/programs/benchmark_kava_programs/fibonacci_bignum.kava", roc = "fibonacci_bignum_wasm.roc", full = {"740000"}, small = {"100000"}},
-  squares = {kava = "benchmark_kava_programs/squares_race.kava", corpus = "oracles/wasm/programs/races/squares_race.kava", roc = "squares_race_wasm.roc", full = {"400", "200", "40", "20261203"}, small = {"20", "200", "40", "20261203"}},
-}
+function races()
+  return {
+    nibble = {kava = benchmark_kava_programs_dir() .. "/nibble_machine.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, small = {"300"}},
+    fib = {kava = benchmark_kava_programs_dir() .. "/fibonacci_bignum.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/fibonacci_bignum.kava", roc = "fibonacci_bignum_wasm.roc", full = {"740000"}, small = {"100000"}},
+    squares = {kava = benchmark_kava_programs_dir() .. "/squares_race.kava", corpus = oracles_wasm_programs() .. "/races/squares_race.kava", roc = "squares_race_wasm.roc", full = {"400", "200", "40", "20261203"}, small = {"20", "200", "40", "20261203"}},
+  }
+end
 -- The nibble race's oracle: f is 1 at this many of the 16,384 points, each
 -- round (the C's cross-check, as roc-js-interpreter's
 -- benchmark_races/run_nibble_race.shale holds it).
@@ -51,16 +59,16 @@ end
 -- The Roc contestant's module, built: host.c by clang to the object the
 -- platform links, then the app's release build for wasm32. Its path.
 function roc_module(race, dir)
-  local targets = PLATFORM .. "/targets/wasm32"
+  local targets = roc_platform() .. "/targets/wasm32"
   mkdir(targets)
   if exists(targets .. "/host.wasm") then remove(targets .. "/host.wasm") end
   -- Bulk memory makes host.c's memcpy a memory.copy, not an import.
   must(run({"clang", "--target=wasm32-unknown-unknown", "-mbulk-memory", "-O2", "-std=c11", "-Wall", "-Wextra", "-Werror",
-    "-c", PLATFORM .. "/host.c", "-o", targets .. "/host.wasm"}, {timeout_ms = 120000, tail = 20, nice = 19}))
+    "-c", roc_platform() .. "/host.c", "-o", targets .. "/host.wasm"}, {timeout_ms = 120000, tail = 20, nice = 19}))
   local out = dir .. "/roc-" .. race .. ".wasm"
   if exists(out) then remove(out) end
-  must(run({pinned_roc(), "build", "--opt=speed", "--target=wasm32", "--output=" .. real(dir) .. "/roc-" .. race .. ".wasm", RACES[race].roc},
-    {timeout_ms = 1800000, tail = 30, nice = 19, cwd = "benchmark_roc_programs", want = WANT_ROC}))
+  must(run({pinned_roc(), "build", "--opt=speed", "--target=wasm32", "--output=" .. real(dir) .. "/roc-" .. race .. ".wasm", races()[race].roc},
+    {timeout_ms = 1800000, tail = 30, nice = 19, cwd = benchmark_roc_programs_dir(), want = WANT_ROC}))
   if not exists(out) then fail(WHO .. ": the Roc build wrote no " .. out) end
   return out
 end
@@ -68,12 +76,12 @@ end
 -- Our contestant's module, compiled by commands/kava_to_wasm.exe from the
 -- race's copy, which must be its corpus original byte for byte. Its path.
 function kava_module(race, dir)
-  local r = RACES[race]
+  local r = races()[race]
   if read(r.kava) ~= read(r.corpus) then fail(WHO .. ": " .. r.kava .. " is not " .. r.corpus .. " byte for byte: copy the corpus's over the race's, in a commit that says why") end
-  must(run({"dune", "build", "--root", ".", "./commands/kava_to_wasm.exe"}, {timeout_ms = 600000, tail = 30, nice = 19}))
+  must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/kava_to_wasm.exe"}, {timeout_ms = 600000, tail = 30, nice = 19}))
   local out = dir .. "/kava-" .. race .. ".wasm"
   if exists(out) then remove(out) end
-  must(run({"dune", "exec", "--root", ".", "--no-build", "commands/kava_to_wasm.exe", "--", r.kava, real(dir) .. "/kava-" .. race .. ".wasm"}, {timeout_ms = 120000, tail = 30, nice = 19}))
+  must(run({"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_wasm.exe", "--", r.kava, real(dir) .. "/kava-" .. race .. ".wasm"}, {timeout_ms = 120000, tail = 30, nice = 19}))
   return out
 end
 
@@ -81,7 +89,7 @@ end
 function contestant_argv(module, given)
   local out = {"node"}
   for f in NODE_FLAGS do push(out, f) end
-  push(out, real("benchmark_races/wasm_race_host.mjs"))
+  push(out, real(benchmark_races_dir() .. "/wasm_race_host.mjs"))
   push(out, real(module))
   for a in given do push(out, a) end
   return out
@@ -100,7 +108,7 @@ function oracle(race, given)
     return {text = "f is 1 at " .. NIBBLE_POINTS_WHERE_F_IS_1 .. " of 16384 points\n" .. n .. " rounds, " .. (n * NIBBLE_POINTS_WHERE_F_IS_1) .. " points where f is 1 in all\nPASS\n"}
   elseif race == "fib" then
     if has_key(FIB_HASHES, given[1]) then return {hash = FIB_HASHES[given[1]]} end
-    return {text = must(run({"node", real("benchmark_races/verify_fibonacci_with_bigint.js"), given[1]}, {timeout_ms = TIMEOUT_MS, whole = 4000000, want = WANT_VERIFY, nice = 19})).out}
+    return {text = must(run({"node", real(benchmark_races_dir() .. "/verify_fibonacci_with_bigint.js"), given[1]}, {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_verify(), nice = 19})).out}
   end
   if not has_key(SQUARES_TOTALS, given[1]) then fail(WHO .. ": no squares total for " .. given[1] .. " maps") end
   return {text = given[1] .. " maps of 200 by 200 at 40% trees: " .. SQUARES_TOTALS[given[1]] .. " squares\n"}
