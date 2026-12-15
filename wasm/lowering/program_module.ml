@@ -3,18 +3,21 @@
    and each top-level function, then the runtime block after them, as
    Runtime numbers it.
 
-   The module: imports wasi_snapshot_preview1's fd_write (function 0),
-   proc_exit (1), args_sizes_get (2) and args_get (3), all four in every
-   module, so every index is one fixed fact (no pre-pass, no renumbering;
-   an unused import costs a few bytes); `_start` is function 4
-   (Lower.start_index), the top-level functions follow in written order,
-   then Runtime.count routines from the block's first, then Arguments'
-   two (each a stub where unused), then String_reads' group where a code
-   calls one. Memory 0 holds the text constants from
-   Memory_layout.data_start, then the runtime's area, 8-aligned. Global 0
-   is the heap's next address (the runtime's), global 1 process.argv's
-   array once made, the program's top-level bindings from 2. Exports:
-   `_start` and `memory`. *)
+   The module: imports wasi_snapshot_preview1's functions as
+   Module_imports gives them (fd_write and proc_exit, then args_sizes_get
+   and args_get in a module with no exports), so every index is one fixed
+   fact of whether the module has exports (no pre-pass, no renumbering; an
+   unused import costs a few bytes); `_start` is the function just past
+   them, the top-level functions follow in written order, then
+   Runtime.count routines from the block's first, then Arguments' two
+   (each a stub where unused), then String_reads' group where a code calls
+   one, then Lower_exports' wrappers. Memory 0 holds the text constants
+   from Memory_layout.data_start, then the runtime's area, 8-aligned.
+   Global 0 is the heap's next address (the runtime's), global 1
+   process.argv's array once made, the program's top-level bindings from
+   2. Exports: `main` and `_start` (one function), `memory`, then each
+   name the caller gave (Lower_exports) and `heap` (global 0), as the
+   Roc's js-to-wasm exports them. *)
 
 open Wasm_module
 
@@ -26,10 +29,14 @@ let zero_of_kind (kind : Value_kind.t) =
   | I64 | Text_boxed | Array_boxed _ | Object_boxed _ -> Initial_i64 0L
   | Boolean_i32 -> Initial_i32 (Wasm_i32.of_int32 0l)
 
-(* The module, with its trap census's counts (Lower_traps). *)
-let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_traps.counts, Lower_refusals.refusal) result =
-  let facts = Program_facts.of_read read in
-  match Lower_refusals.check facts read.compilers_tree read.program_traps with
+(* The module, with its trap census's counts (Lower_traps) and the exports
+   whose integer answer crosses as an f64 (Lower_exports' wrappers). *)
+let module_of_read ~file ~exports (read : Kava_program.read) : (Wasm_module.t * Lower_traps.counts * string list, Lower_refusals.refusal) result =
+  let facts = Program_facts.of_read ~exports read in
+  let exported = Program_facts.is_exported facts in
+  match
+    Result.bind (Lower_refusals.check facts read.compilers_tree read.program_traps) (fun () -> Lower_exports.check facts)
+  with
   | Error refusal -> Error refusal
   | Ok () ->
       let tokens = read.typed.ruled.owned.reader.tokens in
@@ -48,13 +55,19 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
          heap: Strings' routines, the free lists and the scratch string in
          the area, the heap's global from the area's end. The program's
          values are never freed (the frees are W8's, the design's 3.7), so
-         the heap only grows, but an array's or an object's growth frees
-         the block it leaves, as the Roc's does in a module with no
-         exports (the W6 plan's Q1): the runtime's own fact, which no
-         value outlives. *)
+         the heap only grows, but in a module with no exports an array's or
+         an object's growth frees the block it leaves, as the Roc's does
+         (the W6 plan's Q1): the runtime's own fact, which no value
+         outlives. A module with exports frees nothing (the Roc's
+         Lower.roc:454): the free lists live in the runtime's area, below
+         the heap mark the page sets back to before each call, so a block
+         freed during a call would sit on a list above the mark, the next
+         call's bump would hand out its bytes, and the list would hand them
+         out again: two live values in one block. The page also keeps a
+         view of its buffer's items across calls. *)
       let uses : Arguments_runtime.uses = { arguments = shared.arguments_called; numbers = shared.number_text_at <> None } in
       let heap = uses.arguments || shared.reads_called || List.exists (fun index -> index >= first && index < first + Runtime.own_offset) calls in
-      let block = Runtime.block ~first ~area ~heap ~frees:true ~calls:(List.sort compare calls) in
+      let block = Runtime.block ~first ~area ~heap ~frees:(not exported) ~calls:(List.sort compare calls) in
       (* Each function type interned once, in first-met order. *)
       let type_indexes = Hashtbl.create 16 in
       let types = ref [] in
@@ -67,10 +80,11 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
             types := signature :: !types;
             Type_index.of_int index
       in
-      let fd_write = type_index { parameters = [ I32; I32; I32; I32 ]; results = [ I32 ] } in
-      let exit_type = type_index { parameters = [ I32 ]; results = [] } in
-      let args_type = type_index { parameters = [ I32; I32 ]; results = [ I32 ] } in
-      let import name type_index = { module_name = "wasi_snapshot_preview1"; name; type_index } in
+      let function_imports =
+        Long_lists.map
+          (fun (i : Module_imports.import) -> { module_name = "wasi_snapshot_preview1"; name = i.name; type_index = type_index i.signature })
+          (Module_imports.imports ~exported)
+      in
       let lowered_codes =
         Long_lists.map
           (fun ((lowered : Lower.lowered), name) ->
@@ -94,7 +108,7 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
             let routine = Runtime_routine.module_routine (Runtime_routine.chosen ~wanted routine) in
             { code_type_index = type_index routine.signature; locals = routine.locals;
               body = Array.of_list routine.body; code_name = Some Arguments_runtime.names.(index) })
-          (Runtime.arguments ~first ~uses:{ arguments = true; numbers = true } ~sizes_import:2 ~values_import:3
+          (Runtime.arguments ~first ~uses:{ arguments = true; numbers = true } ~sizes_import:Module_imports.sizes_import ~values_import:Module_imports.values_import
              ~global:Lower.arguments_global ~number_text_at:(Option.value ~default:0 shared.number_text_at))
       in
       (* String_reads' group, after Arguments', only where a code calls one. *)
@@ -108,6 +122,18 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
                    body = Array.of_list routine.body; code_name = Some String_reads.names.(index) })
                (Runtime.reads ~first))
       in
+      let first_wrapper =
+        shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes
+        + List.length read_codes
+      in
+      let boundary = Lower_exports.boundary facts ~start_index:shared.start_index ~functions ~first_wrapper in
+      let wrapper_codes =
+        Long_lists.map
+          (fun (name, (lowered : Lower.lowered)) ->
+            { code_type_index = type_index { parameters = lowered.parameters; results = lowered.results };
+              locals = lowered.locals; body = lowered.body; code_name = Some (name ^ "_exported") })
+          boundary.wrappers
+      in
       let heap_start = Initial_i32 (Wasm_i32.of_int32 (Int32.of_int (area + block.area_length))) in
       let program_globals =
         Long_lists.map (fun kind -> { mutability = Mutable; initial_value = zero_of_kind kind }) (List.rev shared.global_kinds)
@@ -116,39 +142,56 @@ let module_of_read ~file (read : Kava_program.read) : (Wasm_module.t * Lower_tra
       Ok
         ({ empty with
           types = List.rev !types;
-          function_imports =
-            [ import "fd_write" fd_write; import "proc_exit" exit_type; import "args_sizes_get" args_type;
-              import "args_get" args_type ];
-          codes = Long_lists.append lowered_codes (Long_lists.append runtime_codes (Long_lists.append arguments_codes read_codes));
+          function_imports;
+          codes =
+            Long_lists.append lowered_codes
+              (Long_lists.append runtime_codes (Long_lists.append arguments_codes (Long_lists.append read_codes wrapper_codes)));
           memories = [ Limits.memory ~min_pages:1 ];
           globals =
             { mutability = Mutable; initial_value = heap_start }
             :: { mutability = Mutable; initial_value = Initial_i64 0L }
             :: program_globals;
           exports =
-            [ { export_name = "_start"; target = Function (Func_index.of_int Lower.start_index) };
-              { export_name = "memory"; target = Memory (Memory_index.of_int 0) } ];
+            Long_lists.append
+              [ { export_name = "main"; target = Function (Func_index.of_int shared.start_index) };
+                { export_name = "_start"; target = Function (Func_index.of_int shared.start_index) };
+                { export_name = "memory"; target = Memory (Memory_index.of_int 0) } ]
+              (if not exported then []
+               else
+                 Long_lists.append
+                   (Long_lists.map
+                      (fun (name, index) -> { export_name = name; target = Function (Func_index.of_int index) })
+                      boundary.named)
+                   [ { export_name = "heap"; target = Global (Global_index.of_int 0) } ]);
           data_segments =
             Long_lists.append
               (if constants = "" then []
                else [ { data_offset = Wasm_i32.of_int32 (Int32.of_int Memory_layout.data_start); bytes = constants } ])
               [ { data_offset = Wasm_i32.of_int32 (Int32.of_int area);
                   bytes = Runtime.area_bytes ~heap ~table_kept:block.flags.number_text_kept } ];
-        }, counts)
+        }, counts, Long_lists.map fst boundary.wrappers)
 
 (* What compiling a program's text gives: the module's bytes with its
    census and the count of the traps inside its expects (which the census
-   doesn't hold: expects aren't compiled), kava's refusal (its text), or
+   doesn't hold: expects aren't compiled), with the module itself (the
+   compare reads its export section), kava's refusal (its text), or
    the lowering's "not compiled yet". *)
-type compiled_module = { bytes : string; census : Lower_traps.counts; expect_traps : int }
+type compiled_module = {
+  wasm : Wasm_module.t;
+  bytes : string;
+  census : Lower_traps.counts;
+  expect_traps : int;
+  integer_answers : string list;  (* the exports whose integer answer crosses as an f64 *)
+}
 
 type outcome = Compiled of compiled_module | Kava_refused of string | Lowering_refused of Lower_refusals.refusal
 
-let compiled ~file text =
+let compiled ~file ~exports text =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) ->
       Kava_refused (Printf.sprintf "%s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
   | Ok read -> (
-      match module_of_read ~file read with
-      | Ok (m, census) -> Compiled { bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps }
+      match module_of_read ~file ~exports read with
+      | Ok (m, census, integer_answers) ->
+          Compiled { wasm = m; bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps; integer_answers }
       | Error refusal -> Lowering_refused refusal)

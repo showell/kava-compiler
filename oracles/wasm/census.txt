@@ -136,6 +136,9 @@ oracles/wasm/extra/compare-widened.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/conditional-mixed.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/divide-signs.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/extra/equal-i32-fraction.kava	0 traps: 0 checked, 0 kept
+oracles/wasm/extra/exports-arrays.kava	5 traps: 4 checked, 1 kept
+oracles/wasm/extra/exports-integers.kava	5 traps: 3 checked, 2 kept
+oracles/wasm/extra/exports-numbers.kava	1 traps: 0 checked, 1 kept
 oracles/wasm/extra/for-of-written.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/literal-answer-arithmetic.kava	5 traps: 5 checked, 0 kept
 oracles/wasm/extra/literal-fold.kava	0 traps: 0 checked, 0 kept

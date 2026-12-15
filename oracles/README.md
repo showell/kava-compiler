@@ -260,6 +260,11 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   checks/trap_texts_in_checked.ml holds it without Trap_texts: in kava's
   trap form, its file the plant's, its quoted operation (or conversion)
   the source's own text at its line and column (`plant traps: ...`).
+  A plant with exports names them in a leading `// exports: a,b` line and
+  its page's calls in a `// export-calls-json:` line (frames of calls,
+  with an earlier answer written `{"ref": [frame, call]}`, and a number JSON
+  can't write given as its text, such as `"NaN"`). checks/wasm_pages.mjs
+  drives those calls against node over the strip.
   One plant is held as a stop node doesn't make: out-of-memory-string-loop,
   the runtime's out-of-memory message, until W8's frees make it a run.
 - `wasm/runtime/oracle/runtime.txt` departs from the seed in one place, on

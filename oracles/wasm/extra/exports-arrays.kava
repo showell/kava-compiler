@@ -1,0 +1,32 @@
+// exports: made,grown,total,churn
+// export-calls-json: [{"keep": true, "calls": [["made", [3]], ["grown", [{"ref": [0, 0]}, 100]]]}, {"calls": [["total", [{"ref": [0, 0]}]]]}, {"calls": [["churn", [5]]]}, {"calls": [["churn", [9]]]}, {"calls": [["churn", [40]]]}, {"calls": [["churn", [40]]]}, {"calls": [["churn", [7]]]}, {"calls": [["made", [6]]]}, {"calls": [["total", [{"ref": [0, 0]}]]]}]
+// The export boundary's arrays: one a call made, kept below the heap's
+// mark and passed back to later calls, grown inside a call (its items
+// move), and calls whose arrays grow and are dropped as the page sets the
+// heap back. A module with exports frees nothing: a block a growth left
+// would sit on a free list above the mark, and the next call would hand
+// out its bytes twice.
+function made(n: i64): number[] {
+	const a: number[] = [];
+	for (let i: i64 = 0; i < n; i++) a.push(toNumber(i) + 0.5);
+	return a;
+}
+function grown(a: number[], k: i64): i64 {
+	for (let i: i64 = 0; i < k; i++) a.push(-1);
+	return a.length;
+}
+function total(a: number[]): number {
+	let s: number = 0;
+	for (const x of a) s += x;
+	return s;
+}
+function churn(n: i64): number {
+	const a: number[] = made(n);
+	const b: number[] = made(n);
+	grown(a, n * 3);
+	const c: number[] = made(n);
+	grown(b, n * 5);
+	grown(c, n);
+	return total(a) * 1000000 + total(b) * 1000 + total(c);
+}
+console.log(total(made(4)), churn(3));

@@ -111,7 +111,9 @@ let rec expression facts own ~at (e : expression) =
   | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; position; _ } ->
       expression facts own ~at:(Some position) s;
       if Node_kinds.natural facts s <> Some Value_kind.Text_boxed then refuse "`Number` of anything but a string" (Some position)
-  | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> ()
+  | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; position; _ } ->
+      (* A page supplies no arguments, nor the imports that read them (Module_imports). *)
+      if Program_facts.is_exported facts then refuse "process.argv in a module with exports (a page passes no arguments)" (Some position)
   | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> ()
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->

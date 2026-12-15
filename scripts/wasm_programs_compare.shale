@@ -8,9 +8,14 @@
 -- program with a `.wasm-run` oracle under oracles/wasm/programs and
 -- oracles/wasm/extra into a fresh scratch folder (a refusal counted by its
 -- reason, printed), then node runs checks/wasm_programs.mjs on it: each
--- module's output and exit held byte for byte. It prints the held line,
+-- module's output and exit held byte for byte. Then node runs
+-- checks/wasm_pages.mjs on the same folder: each module with exports
+-- driven as its page drives it, every call held to node over the strip.
+-- It prints the held lines,
 -- `WASM RUNS: r of T run and match; k refused not compiled yet; d differ`,
--- and fails on any difference.
+-- `EXPORTS: e of E canvas modules' boundaries equal` and
+-- `FRAMES: f of F page calls equal to node over the strip`, and fails on
+-- any difference.
 
 const WHO = "scripts/wasm_programs_compare.shale"
 const NODE_WANT = "wasm-programs: node runs the compiled kava modules"
@@ -23,7 +28,10 @@ function main()
   if written.code ~= 0 then fail(WHO .. ": compiling the programs failed (above)") end
   local r = run({"node", "checks/wasm_programs.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
   print(trim(r.out))
+  local pages = run({"node", "checks/wasm_pages.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
+  print(trim(pages.out))
   if r.code ~= 0 then fail(WHO .. ": a module's run differs from its oracle (above)") end
+  if pages.code ~= 0 then fail(WHO .. ": a page's module differs from node over its strip (above)") end
   return nil
 end
 

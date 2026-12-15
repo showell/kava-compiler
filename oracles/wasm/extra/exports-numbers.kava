@@ -1,0 +1,9 @@
+// exports: same,negate,halved
+// export-calls-json: [{"calls": [["same", [-0]], ["same", ["NaN"]], ["same", ["Infinity"]], ["negate", [0]], ["negate", ["-Infinity"]], ["negate", [1.5e-300]], ["halved", [9007199254740991]], ["halved", [-1]]]}]
+// The export boundary's numbers: a number crosses both ways as an f64,
+// -0, NaN and the infinities included, and an integer parameter of a
+// function answering a number stays an i64.
+function same(x: number): number { return x; }
+function negate(x: number): number { return -x; }
+function halved(n: i64): number { return toNumber(n) / 2; }
+console.log(same(2), negate(0), halved(3));

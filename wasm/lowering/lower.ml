@@ -31,6 +31,7 @@ module B = Program_facts.Binding_table
    constants and the runtime routines called. *)
 type shared = {
   facts : Program_facts.t;
+  start_index : int;  (* `_start`'s, just past the imports (Module_imports) *)
   runtime_first : int;
   globals : (int * Value_kind.t) B.t;
   mutable global_kinds : Value_kind.t list;  (* reversed, past the heap's *)
@@ -45,11 +46,10 @@ type shared = {
   census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
 }
 
-(* The module's fixed indexes (Program_module's header): four WASI imports
-   in every module (fd_write, proc_exit, args_sizes_get, args_get), then
-   `_start`; global 0 the heap's next address, global 1 process.argv's
-   array once made, the program's top-level bindings from 2. *)
-let start_index = 4
+(* The module's fixed indexes (Program_module's header): the imports
+   (Module_imports, whose count gives `_start`'s index), then `_start`;
+   global 0 the heap's next address, global 1 process.argv's array once
+   made, the program's top-level bindings from 2. *)
 let arguments_global = 1
 let first_program_global = 2
 
@@ -59,13 +59,15 @@ let arguments_count = Array.length Arguments_runtime.names
 
 let function_index (shared : shared) binding =
   match B.find_opt shared.facts.functions binding with
-  | Some (order, _) -> start_index + 1 + order
+  | Some (order, _) -> shared.start_index + 1 + order
   | None -> invalid_arg "Lower: a call of no top-level function"
 
 let shared_of_facts facts ~census =
+  let start_index = Module_imports.start_index ~exported:(Program_facts.is_exported facts) in
   {
     facts;
     census;
+    start_index;
     runtime_first = start_index + 1 + List.length facts.Program_facts.function_order;
     globals = B.create 16;
     global_kinds = [];

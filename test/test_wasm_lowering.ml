@@ -8,11 +8,13 @@ open Wasm_lowering
 let failures = ref 0
 let checks = ref 0
 
-let outcome text =
-  match Program_module.compiled ~file:"plant.kava" text with
+let outcome_exporting exports text =
+  match Program_module.compiled ~file:"plant.kava" ~exports text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
+
+let outcome = outcome_exporting []
 
 let check text expected =
   incr checks;
@@ -20,6 +22,13 @@ let check text expected =
   if got <> expected then begin
     incr failures;
     Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" text got expected
+  end
+
+let check_value what got expected =
+  incr checks;
+  if got <> expected then begin
+    incr failures;
+    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
   end
 
 let refused text what = check text what
@@ -115,5 +124,38 @@ let () =
   compiled "function f(): void { console.log(\"abc\".length + 1); }\nf();";
   (* An i64 prints through f64, exactly at kava's edges. *)
   compiled "const a: i64 = 9007199254740991;\nconst b: i64 = -9007199254740991;\nconsole.log(a, b);";
+  (* The export boundary (Lower_exports), each refusal beside its near
+     miss. *)
+  let exporting exports text expected =
+    incr checks;
+    let got = outcome_exporting exports text in
+    if got <> expected then begin
+      incr failures;
+      Printf.printf "FAIL exports=%s %s\n  got      %s\n  expected %s\n" (String.concat "," exports) text got expected
+    end
+  in
+  let f = "function f(a: i64, x: number, xs: number[]): i64 { return a; }\nconsole.log(1);" in
+  exporting [ "f" ] f "compiled";
+  exporting [ "g" ] f "the export `g`, which names no top-level function";
+  exporting [ "f"; "f" ] f "the export `f`, named twice";
+  exporting [ "main" ] f "the export `main`, a name the module's own exports take";
+  exporting [ "heap" ] f "the export `heap`, a name the module's own exports take";
+  exporting [ "s" ] "function s(): string { return \"a\"; }\nconsole.log(1);"
+    "a string or a boolean crossing the export `s` (a page passes and reads numbers, integers and arrays)";
+  exporting [ "b" ] "function b(x: boolean): number { return 1; }\nconsole.log(1);"
+    "a string or a boolean crossing the export `b` (a page passes and reads numbers, integers and arrays)";
+  exporting [ "v" ] "function v(x: number): void { }\nconsole.log(1);" "compiled";
+  let argv = "function v(x: number): void { }\nconst args: string[] = process.argv;\nconsole.log(args.length);" in
+  exporting [ "v" ] argv "process.argv in a module with exports (a page passes no arguments)";
+  exporting [] argv "compiled";
+  (* A module with exports imports fd_write and proc_exit alone, so a
+     page's two imports load it; one with none imports all four. *)
+  let imports exports =
+    match Program_module.compiled ~file:"plant.kava" ~exports "function v(x: number): void { }\nconsole.log(1);" with
+    | Compiled { wasm; _ } -> String.concat "," (List.map (fun (i : Wasm_backend.Wasm_module.function_import) -> i.name) wasm.function_imports)
+    | _ -> "not compiled"
+  in
+  check_value "imports with exports" (imports [ "v" ]) "fd_write,proc_exit";
+  check_value "imports with none" (imports []) "fd_write,proc_exit,args_sizes_get,args_get";
   Printf.printf "WASM LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

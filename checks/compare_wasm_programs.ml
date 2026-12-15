@@ -19,8 +19,18 @@
    (the Roc's refusal, whose words are not ours) is compiled too, so a
    crash there is a difference: its outcome, our refusal's text, kava's
    refusal or "compiled", is a line of oracles/wasm/refusals.txt, held
-   byte for byte; the totals print as the REFUSALS line. Usage:
+   byte for byte; the totals print as the REFUSALS line.
+
+   Exports (W6b): a program compiles with the exports its MANIFEST
+   `canvas-module` row names, or its own `// exports: a,b` line (a plant),
+   else none. Every canvas module's export section, rendered one export a
+   line, is held to its `.wasm-exports` byte for byte (the EXPORTS line);
+   each module with exports is written with its strip (kava's strip mode,
+   node's side) and named in pages.txt, for checks/wasm_pages.mjs to drive
+   both as the page does and hold each call's answer equal. Usage:
    compare_wasm_programs <oracles/wasm> <out folder>. *)
+
+open Wasm_backend
 
 (* The files under [folder] ending in [suffix], sorted, in one walk. *)
 let files_under ~suffix folder =
@@ -120,6 +130,89 @@ let program_arguments ~races source =
           | Some (_, words) -> "[" ^ String.concat "," (Long_lists.map json_string words) ^ "]"
           | None -> "[]"))
 
+(* The canvas modules, from the MANIFEST's `canvas-module <name> <input>
+   <manifest> <file> <exports> run|boundary` rows: each one's name, its
+   input's path and its exports. *)
+type canvas = { canvas_name : string; input : string; canvas_exports : string list }
+
+let canvas_modules oracles =
+  List.filter_map
+    (fun line ->
+      match String.split_on_char '\t' line with
+      | [ "canvas-module"; canvas_name; input; _; _; exports; _ ] ->
+          Some
+            { canvas_name; input = Filename.concat (Filename.concat oracles "programs") input;
+              canvas_exports = (if exports = "-" then [] else String.split_on_char ',' exports) }
+      | _ -> None)
+    (file_lines (Filename.concat oracles "MANIFEST"))
+
+(* A plant's header line starting [prefix], among its leading `//` lines:
+   the rest of it, trimmed. *)
+let header_value path prefix =
+  let rec look = function
+    | line :: rest when String.starts_with ~prefix:"//" line ->
+        if String.starts_with ~prefix line then Some (String.trim (String.sub line (String.length prefix) (String.length line - String.length prefix)))
+        else look rest
+    | _ -> None
+  in
+  look (file_lines path)
+
+(* The exports a program compiles with: its canvas row's, else its
+   `// exports: a,b` line's, else none. *)
+let program_exports canvases source =
+  match List.find_opt (fun c -> c.input = source) canvases with
+  | Some c -> c.canvas_exports
+  | None -> (
+      match header_value source "// exports:" with
+      | Some names -> List.filter (( <> ) "") (Long_lists.map String.trim (String.split_on_char ',' names))
+      | None -> [])
+
+let type_name (t : Value_type.t) = match t with I32 -> "i32" | I64 -> "i64" | F32 -> "f32" | F64 -> "f64"
+
+(* A module's export section in `.wasm-exports`' form: one export a line,
+   a function with its type, a global with its type and mutability. *)
+let export_lines (m : Wasm_module.t) =
+  let types = Array.of_list m.types and imports = Array.of_list m.function_imports in
+  let codes = Array.of_list m.codes and globals = Array.of_list m.globals in
+  let listed ts = String.concat " " (Long_lists.map type_name ts) in
+  String.concat ""
+    (Long_lists.map
+       (fun (e : Wasm_module.export) ->
+         match e.target with
+         | Function index ->
+             let index = (index :> int) in
+             let type_index =
+               if index < Array.length imports then imports.(index).type_index
+               else codes.(index - Array.length imports).code_type_index
+             in
+             let t = types.((type_index :> int)) in
+             Printf.sprintf "%s func (%s) -> (%s)\n" e.export_name (listed t.parameters) (listed t.results)
+         | Memory _ -> e.export_name ^ " memory\n"
+         | Global index ->
+             let g = globals.((index :> int)) in
+             let value_type = match g.initial_value with Initial_i32 _ -> "i32" | Initial_i64 _ -> "i64" | Initial_f64 _ -> "f64" in
+             Printf.sprintf "%s global %s %s\n" e.export_name value_type (match g.mutability with Mutable -> "var" | Constant -> "const"))
+       m.exports)
+
+(* A module a page calls, written beside its strip and its export lines
+   (`p_<name>.exports`), and its pages.txt row:
+   `<name> <module> <strip> <calls> <integer answers>`, the calls a
+   plant's `// export-calls-json:` line, `-` for a canvas module (the
+   harness holds the page's own), and the exports whose integer answer
+   crosses as an f64, comma-separated. *)
+let page_written ~output ~pages ~name ~calls source (compiled : Wasm_lowering.Program_module.compiled_module) =
+  let text = In_channel.with_open_bin source In_channel.input_all in
+  match Middle.Kava_program.typed ~file:(Filename.basename source) text with
+  | Error (refusal : Middle.Refusal.t) -> Error refusal.why
+  | Ok typed ->
+      let module_file = "p_" ^ name ^ ".wasm" and strip_file = "p_" ^ name ^ ".js" in
+      Out_channel.with_open_bin (Filename.concat output module_file) (fun c -> output_string c compiled.bytes);
+      Out_channel.with_open_bin (Filename.concat output strip_file) (fun c -> output_string c (Middle.Kava_output.strip typed));
+      Out_channel.with_open_bin (Filename.concat output ("p_" ^ name ^ ".exports")) (fun c -> output_string c (export_lines compiled.wasm));
+      Buffer.add_string pages
+        (Printf.sprintf "%s\t%s\t%s\t%s\t%s\n" name module_file strip_file calls (String.concat "," compiled.integer_answers));
+      Ok ()
+
 let () =
   match Sys.argv with
   | [| _; oracles; output |] ->
@@ -143,6 +236,9 @@ let () =
       if List.sort compare listed <> extra then
         stop "oracles/wasm/extra/MANIFEST and the extra folder's .wasm-run files differ";
       let runs = Long_lists.append programs extra in
+      let canvases = canvas_modules oracles in
+      let pages = Buffer.create 1024 in
+      let pages_differ = ref 0 in
       (* The races' inputs: `race-input <name> <path> <file> <input words>`. *)
       let races =
         List.filter_map
@@ -165,11 +261,24 @@ let () =
         (fun i run ->
           let source = Filename.chop_suffix run ".wasm-run" in
           let text = In_channel.with_open_bin source In_channel.input_all in
-          match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) text with
+          let exports = program_exports canvases source in
+          match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports text with
           | exception (Failure why | Invalid_argument why) ->
               incr kava_bugs;
               Printf.printf "DIFFER %s: %s\n" source why
-          | Compiled { bytes; census; expect_traps } ->
+          | Compiled ({ bytes; census; expect_traps; _ } as compiled) ->
+              (* A plant with exports is also driven as a page drives it. *)
+              (if exports <> [] && not (List.exists (fun c -> c.input = source) canvases) then
+                 let name = Filename.chop_suffix (Filename.basename source) ".kava" in
+                 let calls = Option.value ~default:"" (header_value source "// export-calls-json:") in
+                 if calls = "" then begin
+                   incr pages_differ;
+                   Printf.printf "DIFFER %s: a plant with exports has no `// export-calls-json:` line\n" source
+                 end
+                 else
+                   match page_written ~output ~pages ~name ~calls source compiled with
+                   | Ok () -> ()
+                   | Error why -> incr pages_differ; Printf.printf "DIFFER %s: no strip: %s\n" source why);
               let name = Printf.sprintf "m%03d.wasm" i in
               Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes);
               Buffer.add_string manifest (Printf.sprintf "%s\t%s\t%s\n" name run (program_arguments ~races source));
@@ -253,7 +362,7 @@ let () =
           let source = Filename.chop_suffix oracle ".wasm-refusal" in
           let text = In_channel.with_open_bin source In_channel.input_all in
           let outcome =
-            match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) text with
+            match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports:[] text with
             | exception (Failure why | Invalid_argument why) ->
                 incr kava_bugs;
                 Printf.printf "DIFFER %s: %s\n" source why;
@@ -275,6 +384,34 @@ let () =
         (!lowering_refused + !kava_refused_too + !compiled_too) !lowering_refused !kava_refused_too !compiled_too;
       Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, 0 elided\n" (!total.checked + !total.kept)
         !expected_traps !total.checked !total.kept;
+      (* Each canvas module compiled with its exports: its export section
+         held to its `.wasm-exports`; one with exports written as a page's. *)
+      let exports_equal = ref 0 in
+      List.iter
+        (fun c ->
+          let held_at = c.input ^ ".wasm-exports" in
+          let held = In_channel.with_open_bin held_at In_channel.input_all in
+          let text = In_channel.with_open_bin c.input In_channel.input_all in
+          match Wasm_lowering.Program_module.compiled ~file:(Filename.basename c.input) ~exports:c.canvas_exports text with
+          | exception (Failure why | Invalid_argument why) -> incr pages_differ; Printf.printf "DIFFER %s: %s\n" c.input why
+          | Kava_refused why -> incr pages_differ; Printf.printf "DIFFER %s: kava refused it: %s\n" c.input why
+          | Lowering_refused refusal ->
+              incr pages_differ;
+              Printf.printf "DIFFER %s: %s\n" c.input (Wasm_lowering.Lower_refusals.text refusal)
+          | Compiled compiled ->
+              let got = export_lines compiled.wasm in
+              if got = held then incr exports_equal
+              else begin
+                incr pages_differ;
+                Printf.printf "DIFFER %s: the export section\n--- got\n%s--- held\n%s" held_at got held
+              end;
+              if c.canvas_exports <> [] then
+                match page_written ~output ~pages ~name:c.canvas_name ~calls:"-" c.input compiled with
+                | Ok () -> ()
+                | Error why -> incr pages_differ; Printf.printf "DIFFER %s: no strip: %s\n" c.input why)
+        canvases;
+      Out_channel.with_open_bin (Filename.concat output "pages.txt") (fun c ->
+          Printf.fprintf c "exports %d of %d differ %d\n%s" !exports_equal (List.length canvases) !pages_differ (Buffer.contents pages));
       Out_channel.with_open_bin (Filename.concat output "manifest.txt") (fun c ->
           Printf.fprintf c "total %d refused %d kava-refused %d kava-bugs %d census-differ %d\n%s" (List.length runs) !refused
             !kava_refused !kava_bugs !census_differ (Buffer.contents manifest))

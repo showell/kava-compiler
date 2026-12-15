@@ -589,6 +589,19 @@ there is a difference: its outcome (our "not compiled yet" text, kava's
 refusal, or `compiled`) is held byte for byte by `oracles/wasm/refusals.txt`.
 Its line: `REFUSALS: n programs the Roc refuses, each held: r refused not
 compiled yet, k refused by kava, c compiled`.
+The export boundary (W6b) is held in the same run. Each canvas module is
+compiled with the exports its MANIFEST `canvas-module` row names, and its
+export section, one export a line, is held byte for byte to its
+`.wasm-exports`. Its line: `EXPORTS: e of E canvas modules' boundaries
+equal`. Then `checks/wasm_pages.mjs` drives each module with exports (the
+pages, the raster, and the extra plants with a `// exports:` line) the way
+its page does: it supplies only fd_write and proc_exit, calls `_start` with
+no catch, and sets `heap` back before each frame. The call sequence is
+ported from the Roc's canvas/campfire/wasm_convention.js and
+canvas/queens/queens_wasm.js. The same calls go to the module's strip under
+node. Each answer, and each array passed, must be equal item for item, and
+`_start` must print what the strip's top level printed. Its line:
+`FRAMES: f of F page calls equal to node over the strip`.
 
 Then **the programs compare** (`scripts/programs_compare.shale`, which
 runs `checks/compare_programs.exe` and then node): the old repository's

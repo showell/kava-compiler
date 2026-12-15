@@ -1,0 +1,196 @@
+// The wasm programs' compare, its pages half (scripts/wasm_programs_compare.shale
+// runs it after checks/wasm_programs.mjs): each module with exports in the
+// folder's pages.txt, which checks/compare_wasm_programs.ml wrote with the
+// module, its strip (node's side: kava's strip mode) and its export
+// section (`p_<name>.exports`).
+//
+// Each module is driven as its page drives it. The call sequence is ported
+// from roc-js-interpreter's canvas/campfire/wasm_convention.js and
+// canvas/queens/queens_wasm.js (its twins; the Roc repository is the seed
+// only): instantiate with fd_write and proc_exit alone, so a module
+// importing more fails to load, as it would on the page; call `_start` once,
+// with no catch, so a module whose `_start` exits fails; read `heap`; then
+// each frame sets `heap` back (to its start for a frame that makes what
+// later frames keep, a page's buffer once a size, and to just past that
+// otherwise) and calls the exports, an integer argument as a BigInt (an
+// `i64` parameter), a number as a double, an array as the boxed value an
+// earlier call answered (a plant's `// export-calls-json:` line writes
+// the frames as JSON, a number JSON can't write as its text, "NaN"); an answer that is an array is read in place, its
+// record's length at +0 and its items' address at +16, each item a double.
+//
+// The same calls go to the strip's functions under node with plain
+// Numbers and arrays. Each call's answer, and every array it was passed
+// (the page's buffer, filled in place), must be equal item for item
+// (Object.is); and `_start`'s output must be what the strip's top level
+// printed. Prints each difference, then
+// `EXPORTS: e of E canvas modules' boundaries equal` (from pages.txt's
+// header) and `FRAMES: f of F page calls equal to node over the strip`,
+// and exits 1 on any difference.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { format } from "node:util";
+
+// The canvas pages' calls, by the MANIFEST's canvas-module name: frames of
+// [export, arguments, fill?], an argument {ref: [frame, call]} an earlier
+// call's answer. A frame with `keep` starts the heap from `_start`'s mark,
+// and its answers stay for every later frame.
+const at = (frame, call) => ({ ref: [frame, call] });
+function scene() {
+  const frames = [{ keep: true, calls: [["buffer", [320, 180]]] }];
+  for (const t of [0, 12, 33.3]) frames.push({ calls: [["draw", [t, at(0, 0), 320, 180]]] });
+  frames.push({ keep: true, calls: [["buffer", [1, 1]]] });
+  frames.push({ calls: [["draw", [0, at(4, 0), 1, 1]]] });
+  return frames;
+}
+// The raster's stream: each polygon as k, r, g, b, a, add, then its k
+// coordinates (canvas/campfire/raster_wasm.kava's), over 32 by 24.
+const STREAM = [
+  8, 255, 0, 0, 1, 0, 2, 2, 20, 3, 18, 15, 4, 12,
+  6, 0, 128, 255, 0.5, 0, 10.5, 1.25, 30, 20, 1, 22.75,
+  8, 200, 100, 50, 0.5, 1, -5, 5, 40, 5, 40, 10, -5, 10,
+];
+function raster() {
+  return [
+    { keep: true, calls: [["buffer", [32, 24]]] },
+    { calls: [["input", [STREAM.length], STREAM], ["render", [at(1, 0), at(0, 0), 32, 24]]] },
+    { calls: [["input", [0]], ["render", [at(2, 0), at(0, 0), 32, 24]]] },
+  ];
+}
+// queens_wasm_check.mjs's times.
+const QUEENS_TIMES = [0, 2, 5, 9, 14, 21, 30, 38, 41, 44, 47, 52, 58, 66, 70, 75, 90, 110, 130, 170, 175.5, 200];
+function queens() {
+  return [{ calls: [["plan_numbers", []]] }, ...QUEENS_TIMES.map((t) => ({ calls: [["state_numbers", [t]]] }))];
+}
+const PAGES = { campfire_page: scene, corner_page: scene, campfire_raster: raster, queens_page: queens };
+
+class Exit { constructor(code) { this.code = code; } }
+
+const folder = process.argv[2];
+const [header, ...rows] = readFileSync(join(folder, "pages.txt"), "utf8").split("\n");
+const [, exportsEqual, , exportsTotal, , differHeld] = header.split(" ");
+let differ = Number(differHeld), calls = 0, matched = 0;
+
+// `name func (i64 f64) -> (f64)` lines: each function's parameter and result types.
+function signatures(text) {
+  const out = {};
+  for (const line of text.split("\n")) {
+    const m = /^(\S+) func \(([a-z0-9 ]*)\) -> \(([a-z0-9 ]*)\)$/.exec(line);
+    if (m) out[m[1]] = { parameters: m[2].split(" ").filter(Boolean), results: m[3].split(" ").filter(Boolean) };
+  }
+  return out;
+}
+
+const same = (a, b) => {
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  if (!Array.isArray(a)) return Object.is(a, b);
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) return false;
+  return true;
+};
+const shown = (v) => Array.isArray(v) ? `[${v.length} items${v.length <= 12 ? ": " + v.join(", ") : ""}]` : String(Object.is(v, -0) ? "-0" : v);
+function firstDifference(a, b) {
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return "";
+  for (let i = 0; i < a.length; i++) if (!Object.is(a[i], b[i])) return ` (first at item ${i}: ${a[i]} against ${b[i]})`;
+  return "";
+}
+
+for (const row of rows) {
+  if (row === "") continue;
+  const [name, moduleFile, stripFile, callsJson, integerAnswers] = row.split("\t");
+  const integers = new Set(integerAnswers.split(","));
+  const frames = callsJson === "-" ? PAGES[name]?.() : JSON.parse(callsJson);
+  if (!frames) { differ++; console.log(`DIFFER ${name}: no page calls for it`); continue; }
+  const types = signatures(readFileSync(join(folder, moduleFile.replace(/\.wasm$/, ".exports")), "utf8"));
+
+  // Node's side: the strip's top level, its console captured, then its functions.
+  let stripSaid = "";
+  const names = [...new Set(frames.flatMap((f) => f.calls.map((c) => c[0])))];
+  const strip = new Function("console", readFileSync(join(folder, stripFile), "utf8") + `\nreturn { ${names.join(", ")} };`)(
+    { log: (...a) => { stripSaid += format(...a) + "\n"; } });
+
+  // The page's side.
+  let memory, said = "";
+  const decoder = new TextDecoder();
+  const wasi = {
+    fd_write(fd, iovs, count, wrote) {
+      const view = new DataView(memory.buffer);
+      let n = 0;
+      for (let i = 0; i < count; i++) {
+        const p = view.getUint32(iovs + 8 * i, true), len = view.getUint32(iovs + 8 * i + 4, true);
+        said += decoder.decode(new Uint8Array(memory.buffer, p, len));
+        n += len;
+      }
+      view.setUint32(wrote, n, true);
+      return 0;
+    },
+    proc_exit(code) { throw new Exit(code); },
+  };
+  let e;
+  try {
+    ({ instance: { exports: e } } = await WebAssembly.instantiate(readFileSync(join(folder, moduleFile)), { wasi_snapshot_preview1: wasi }));
+    memory = e.memory;
+  } catch (error) {
+    differ++;
+    console.log(`DIFFER ${name}: the module doesn't load with a page's two imports (${error})`);
+    continue;
+  }
+  calls++;
+  try {
+    e._start();
+    if (said === stripSaid) matched++;
+    else { differ++; console.log(`DIFFER ${name} _start: printed\n${said}--- node over the strip printed\n${stripSaid}`); }
+  } catch (error) {
+    differ++;
+    console.log(`DIFFER ${name} _start: ${error instanceof Exit ? `it exited ${error.code}; a page's _start must return` : error}${said ? "\n" + said : ""}`);
+    continue;
+  }
+  const start = e.heap.value;
+  let base = start;
+  const items = (boxed) => {
+    const record = Number(BigInt.asUintN(64, boxed) & 0xffffffffn);
+    const view = new DataView(memory.buffer);
+    const length = Number(view.getBigUint64(record, true));
+    return new Float64Array(memory.buffer, view.getUint32(record + 16, true), length);
+  };
+  const wasmAnswers = [], stripAnswers = [];
+  frames.forEach((frame, f) => {
+    wasmAnswers.push([]); stripAnswers.push([]);
+    e.heap.value = frame.keep ? start : base;
+    frame.calls.forEach(([fn, args, fill], c) => {
+      calls++;
+      const where = `${name} frame ${f} ${fn}(${args.map((a) => a.ref ? `<frame ${a.ref[0]} call ${a.ref[1]}>` : shown(a)).join(", ")})`;
+      const type = types[fn];
+      if (!type) { differ++; console.log(`DIFFER ${where}: no such export`); return; }
+      // A string argument is a number JSON can't write ("NaN", "Infinity").
+      const value = (a) => typeof a === "string" ? Number(a) : a;
+      const wasmArgs = args.map((a, i) => a.ref ? wasmAnswers[a.ref[0]][a.ref[1]] : type.parameters[i] === "i64" ? BigInt(a) : value(a));
+      const stripArgs = args.map((a) => a.ref ? stripAnswers[a.ref[0]][a.ref[1]] : value(a));
+      let got;
+      said = "";
+      try { got = e[fn](...wasmArgs); } catch (error) {
+        differ++; console.log(`DIFFER ${where}: ${error instanceof Exit ? `exited ${error.code}: ${said}` : error}`); return;
+      }
+      const want = strip[fn](...stripArgs);
+      wasmAnswers[f][c] = got;
+      stripAnswers[f][c] = want;
+      if (fill) { items(got).set(fill); fill.forEach((v, i) => { want[i] = v; }); }
+      const read = (v) => type.results[0] === "i64" ? Array.from(items(v)) : v;
+      // An integer answer is kava's integer, which has no -0 (its checked
+      // builds print 0, as wasm's i64 is), though the strip's may be.
+      const checks = [["its answer", read(got), integers.has(fn) && Object.is(want, -0) ? 0 : want]];
+      args.forEach((a, i) => { if (a.ref) checks.push([`its argument ${i}`, Array.from(items(wasmArgs[i])), stripArgs[i]]); });
+      const wrong = checks.filter(([, g, w]) => !same(g, w));
+      if (wrong.length === 0 && said === "") matched++;
+      else {
+        differ++;
+        for (const [what, g, w] of wrong) console.log(`DIFFER ${where}: ${what} ${shown(g)}, node over the strip ${shown(w)}${firstDifference(g, w)}`);
+        if (said !== "") console.log(`DIFFER ${where}: it printed ${JSON.stringify(said)}`);
+      }
+    });
+    if (frame.keep) base = e.heap.value;
+  });
+}
+
+console.log(`EXPORTS: ${exportsEqual} of ${exportsTotal} canvas modules' boundaries equal`);
+console.log(`FRAMES: ${matched} of ${calls} page calls equal to node over the strip`);
+process.exit(differ === 0 && exportsEqual === exportsTotal ? 0 : 1);
