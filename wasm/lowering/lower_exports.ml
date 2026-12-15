@@ -38,10 +38,13 @@
    - a value an export allocates during a frame and stores in a global (a
      top-level binding, or an array or object `_start` made) is lost at the
      page's next heap reset: its bytes are handed out again;
-   - since W8 the lowering refuses what breaks it (page_checked, from
-     Escapes): a site in a function an export reaches whose value may be
-     kept where `_start`'s values live (Into_global or Into_global_value),
-     a push's growth of a `_start` array among them. *)
+   - W8's page_checked (below, from Escapes) finds what breaks it: a site
+     in a function an export reaches whose value may be kept where
+     `_start`'s values live (Into_global or Into_global_value), a push's
+     growth of a `_start` array among them. The lowering doesn't call it
+     yet: it refuses corner_page's font path (a growth under a guard that
+     is false after `_start`), which waits on the owner's call. Until then
+     the page convention is the programmer's to keep. *)
 
 type refusal = Lower_refusals.refusal
 

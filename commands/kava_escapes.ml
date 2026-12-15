@@ -1,7 +1,8 @@
 (* kava_escapes: the review dump of a kava program's escape facts (the
    wasm design's 3.7; W8's L2), not held by any check. Usage:
    kava_escapes <file.kava> [exports=a,b]. Prints one line a site
-   (Escapes.dump), then the page contract's verdict for those exports
+   (Escapes.dump), then each site's live bindings (Liveness.dump), then
+   the page contract's verdict for those exports
    (Lower_exports.page_checked); or what stopped the program, exit 1. *)
 
 let () =
@@ -17,8 +18,9 @@ let () =
       let text = In_channel.with_open_bin source In_channel.input_all in
       match Wasm_lowering.Program_module.analysed ~file:(Filename.basename source) ~exports text with
       | Error why -> prerr_endline why; exit 1
-      | Ok (_, facts, escapes) ->
+      | Ok (read, facts, escapes) ->
           print_string (Wasm_lowering.Escapes.dump escapes);
+          print_string (Wasm_lowering.Liveness.dump (Wasm_lowering.Liveness.of_program read facts escapes));
           match Wasm_lowering.Lower_exports.page_checked facts escapes with
           | Ok () -> print_endline "page contract: kept"
           | Error refusal -> print_endline ("page contract: " ^ Wasm_lowering.Lower_refusals.text refusal))

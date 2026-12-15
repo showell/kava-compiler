@@ -59,6 +59,10 @@ val site_at : t -> Ast.expression -> site option
 (* Every site, in each function's written order, `_start`'s last. *)
 val sites : t -> site list
 
+(* [e]'s site's number, its place in [sites], for a table beside them
+   (Liveness keeps one). *)
+val site_index : t -> Ast.expression -> int option
+
 (* Whether the function [name] keeps its parameter [number] (from 0). *)
 val kept : t -> string -> int -> bool
 

@@ -142,3 +142,14 @@
  (modules test_wasm_counter)
  (libraries wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The wasm lowering's escape and liveness facts (wasm/lowering/escapes.ml,
+; liveness.ml): each rule's plant beside a near miss, kava's ownership
+; facts read, the refusals before the analysis, the page contract's
+; check, and the analyses' growth held by words. It prints
+; `WASM ESCAPES: N of N cases`.
+(test
+ (name test_wasm_escapes)
+ (modules test_wasm_escapes)
+ (libraries wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

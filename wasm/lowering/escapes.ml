@@ -24,9 +24,10 @@
       argument passed to it is marked Kept_by_callee, which may make its
       own function's parameter Kept in turn.
    4. Globals: from each class holding a top-level binding, a value
-      reaches its contents, the arguments passed to a parameter in its
-      class and the results of calls to a function returning it; then
-      downward too, to the parameters those are passed to.
+      reaches what its fields hold, the parameters it is passed to, the
+      results of calls to a function returning it, and (when it is kept
+      inside a global, not merely a global's value) the arguments given
+      to a parameter in its class.
    5. Outcomes, from each site's class.
 
    Each part is linear: a walk a function, union-find with path halving
@@ -271,7 +272,9 @@ let use_text = function
    binding is kava's fault. That check reads the name itself, never its
    class: classes are flow-insensitive, so `t = p; t = t + x; return t`
    puts p in the class of the site returned though p itself is not, and a
-   class check would call kava wrong there. An owned variable's use here
+   class check would call kava wrong there (kava refuses `t = p` for a
+   lent p today, test_wasm_escapes holds that; the name check stays right
+   whatever route joins the classes). An owned variable's use here
    is its handover, when kava recorded one at that place, of the same
    form; one returned or stored with none is kava's fault. *)
 let direct st (e : expression) use ~callee ~number ~is_top_target =
@@ -707,11 +710,11 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
       Array.iteri (fun number node -> Option.iter (fun n -> push_table root_parameters (find st n) (u, number)) node) facts.parameter_nodes)
     units;
   let kept = Array.map (fun (f : unit_facts) -> Array.make (Array.length f.parameter_nodes) false) units in
-  let kept_by = Hashtbl.create 64 in
+  let keepers = Hashtbl.create 64 in
   let is_lent_parameter u number : bool =
     u > 0 && Program_facts.Binding_table.mem st.lent (Binding.nth functions.(u - 1).definition.base number)
   in
-  let is_marked root : bool = st.flags.items.(root) land kept_marks <> 0 || Hashtbl.mem kept_by root in
+  let is_marked root : bool = st.flags.items.(root) land kept_marks <> 0 || Hashtbl.mem keepers root in
   List.iter
     (fun component ->
       let inside = Hashtbl.create 8 in
@@ -732,7 +735,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
             List.iter (fun (u, number) -> if u = caller then keep u number) (table_list root_parameters root)
         in
         let root = edge_root e in
-        push_table kept_by root (st.edge_callee.items.(e), st.edge_number.items.(e));
+        push_table keepers root (st.edge_callee.items.(e), st.edge_number.items.(e));
         kept_here root;
         let below = ref (List.rev_map snd st.fields.(root)) in
         while !below <> [] do
@@ -743,7 +746,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
               let d = find st c in
               if st.flags.items.(d) land flag_kept_inside = 0 then begin
                 st.flags.items.(d) <- st.flags.items.(d) lor flag_kept_inside;
-                push_table kept_by d (st.edge_callee.items.(e), st.edge_number.items.(e));
+                push_table keepers d (st.edge_callee.items.(e), st.edge_number.items.(e));
                 kept_here d;
                 below := List.rev_append (List.rev_map snd st.fields.(d)) !below
               end
@@ -776,37 +779,45 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
   (* Step 4: globals. *)
   let nodes = st.parent.length in
   let unit_node u = nodes + u in
-  let returned_from = Hashtbl.create 64 in
-  Array.iteri (fun u (f : unit_facts) -> List.iter (fun n -> push_table returned_from (find st n) u) f.returns) units;
-  let results_of = Hashtbl.create 64 in
-  List.iter (fun (n, callee) -> push_table results_of callee (find st n)) st.results;
+  let returning_units = Hashtbl.create 64 in
+  Array.iteri (fun u (f : unit_facts) -> List.iter (fun n -> push_table returning_units (find st n) u) f.returns) units;
+  let call_results = Hashtbl.create 64 in
+  List.iter (fun (n, callee) -> push_table call_results callee (find st n)) st.results;
+  (* A class is reached as a global's value itself (down an argument to
+     its parameter, or a call's result) or as something kept inside one
+     (seeded, or held in a reached class's field). Only the second goes up
+     to the arguments a parameter in it was given: a parameter that is a
+     global's value because one caller passed a global says nothing of
+     another caller's argument, but a parameter stored into a global's
+     value puts every caller's argument there. *)
   let reached = Array.make (nodes + Array.length units) false in
+  let inside = Array.make (nodes + Array.length units) false in
   let queue = Queue.create () in
-  let reach n = if not reached.(n) then begin reached.(n) <- true; Queue.add n queue end in
-  let spread ~down =
-    while not (Queue.is_empty queue) do
-      let n = Queue.pop queue in
-      if n >= nodes then List.iter reach (table_list results_of (n - nodes))
-      else begin
-        List.iter (fun u -> reach (unit_node u)) (table_list returned_from n);
-        List.iter (fun (_, c) -> reach (find st c)) st.fields.(n);
-        if down then
-          List.iter
-            (fun e -> match parameter_root st.edge_callee.items.(e) st.edge_number.items.(e) with Some r -> reach r | None -> ())
-            (table_list edges_out n)
-        else
-          List.iter
-            (fun (u, number) -> List.iter (fun e -> reach (edge_root e)) (table_list edges_into (u, number)))
-            (table_list root_parameters n)
-      end
-    done
+  let reach n ~is_inside =
+    if not reached.(n) || (is_inside && not inside.(n)) then begin
+      reached.(n) <- true;
+      if is_inside then inside.(n) <- true;
+      Queue.add n queue
+    end
   in
   for n = 0 to nodes - 1 do
-    if find st n = n && st.flags.items.(n) land (flag_top lor flag_into_global) <> 0 then reach n
+    if find st n = n && st.flags.items.(n) land (flag_top lor flag_into_global) <> 0 then reach n ~is_inside:true
   done;
-  spread ~down:false;
-  for n = 0 to nodes + Array.length units - 1 do if reached.(n) then Queue.add n queue done;
-  spread ~down:true;
+  while not (Queue.is_empty queue) do
+    let n = Queue.pop queue in
+    if n >= nodes then List.iter (fun r -> reach r ~is_inside:false) (table_list call_results (n - nodes))
+    else begin
+      List.iter (fun u -> reach (unit_node u) ~is_inside:false) (table_list returning_units n);
+      List.iter (fun (_, c) -> reach (find st c) ~is_inside:true) st.fields.(n);
+      List.iter
+        (fun e -> match parameter_root st.edge_callee.items.(e) st.edge_number.items.(e) with Some r -> reach r ~is_inside:false | None -> ())
+        (table_list edges_out n);
+      if inside.(n) then
+        List.iter
+          (fun (u, number) -> List.iter (fun e -> reach (edge_root e) ~is_inside:true) (table_list edges_into (u, number)))
+          (table_list root_parameters n)
+    end
+  done;
   (* Step 5: outcomes. *)
   let made = Array.of_list (List.rev st.made) in
   let all =
@@ -816,7 +827,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
         let flags = st.flags.items.(root) in
         let has flag : bool = flags land flag <> 0 in
         let by =
-          List.sort_uniq compare (table_list kept_by root)
+          List.sort_uniq compare (table_list keepers root)
           |> List.rev_map (fun (callee, number) -> Kept_by_callee { callee = units.(callee).name; number })
           |> List.rev
         in
@@ -858,6 +869,7 @@ let site_number t (e : expression) =
   | _ -> None
 
 let site_at t e = Option.map (fun n -> t.all.(n)) (site_number t e)
+let site_index = site_number
 let sites t = Array.to_list t.all
 
 let kept t name number =
