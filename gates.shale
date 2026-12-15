@@ -67,7 +67,7 @@ const READER_STRIPS = "reader strips: 1276 of 1603 match (701 strip texts, 57 th
 const FOUND = "found: 1603 of 1603 match (1392 Founds, 211 refusals); 0 refused by a later layer; 0 differ"
 -- W8 lane M: U3's handovers and holds, counted by kind over the corpus, each
 -- handover at an owned hold and each oracle move at a handover's place.
-const HANDOVERS = "handovers: 76 in 1392 programs (19 returned, 0 thrown, 17 bound, 0 unpacked, 14 stored, 23 own arguments, 3 captured); holds 174 (105 owned, 29 owned const, 25 inout, 15 lent); moves 39 of 39 at a handover; 0 differ"
+const HANDOVERS = "handovers: 76 in 1392 programs (19 returned, 0 thrown, 17 bound, 0 unpacked, 14 stored, 23 own arguments, 0 printed, 3 captured); holds 174 (105 owned, 29 owned const, 25 inout, 15 lent); 76 owned spends, each a handover's; 0 differ"
 -- Gate 3's compare of U4's rules after found_of (checks/compare_proved.ml):
 -- every program against its `kava-proved 1` oracle, up to the contracts,
 -- which are a later layer's. Since U5-2, every read program's lines are
