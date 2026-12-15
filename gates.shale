@@ -34,6 +34,7 @@
 -- merge runs; scripts/ holds what runs on demand.
 
 use("./scripts/found_format.shale")
+use("./scripts/proved_format.shale")
 
 const WHO = "gates.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -69,6 +70,12 @@ const READER_STRIPS = "reader strips: 759 of 1603 match (702 strip texts, 57 ref
 -- `Object` member but `keys`, `values` and `entries`, the owner's call,
 -- where the Roc passes them.
 const FOUND = "found: 1598 of 1603 match (1392 Founds, 206 refusals); 5 differ as listed (oracles/middle/divergences.txt); 0 refused by a later layer; 0 differ"
+-- Gate 3's compare of U4's rules after found_of (checks/compare_proved.ml):
+-- every program against its `kava-proved 1` oracle, up to the type rules;
+-- typing and contracts refusals are a later layer's. Held exactly; about
+-- 1.2 s. Six programs differ on purpose, each listed with its reason in
+-- oracles/middle/divergences.txt.
+const PROVED_RULES = "proved rules: 1231 of 1603 match (1000 reads, 231 refusals); 6 differ as listed (oracles/middle/divergences.txt); 366 refused by a later layer (typing, contracts); 0 differ"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
@@ -240,6 +247,23 @@ end
 
 -- Gate 3's compare of U3: the hand ownership rules' `kava-found 1`
 -- lines against the oracles (FOUND).
+function proved_rules()
+  local steps = {}
+  for s in FOUND_STEPS do push(steps, s) end
+  for s in READ_STEPS do push(steps, s) end
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_proved.exe", "--", "oracles/middle/programs", join(steps, ","), "oracles/middle/divergences.txt"}, {timeout_ms = 120000, tail = 40})
+  local m = re_find(r.out, "proved rules: [^\n]*")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 proved rules failed: a program's rules differ from its .proved oracle (above)")
+  end
+  if m.text ~= PROVED_RULES then
+    fail(WHO .. ": 3 proved rules: the port now says\n  " .. m.text .. "\nwhere gates.shale's PROVED_RULES holds\n  " .. PROVED_RULES)
+  end
+  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  return nil
+end
+
 function found()
   -- The steps' order from their one home (scripts/found_format.shale).
   local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_found.exe", "--", "oracles/middle/programs", join(FOUND_STEPS, ","), "oracles/middle/divergences.txt"}, {timeout_ms = 120000, tail = 40})
@@ -504,6 +528,7 @@ function main()
   reader()
   reader_strips()
   found()
+  proved_rules()
   places()
   numbers()
   vm_end_to_end()
