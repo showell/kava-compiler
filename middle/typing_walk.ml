@@ -1,0 +1,1191 @@
+(* The typing walk: expressions, declarations, statements and function
+   bodies, one recursive knot. Roc oracles: KavaTypingExpressions,
+   KavaTypingDeclarations, KavaTypingStatements and KavaTypingFunctions.
+
+   One walk (C7): a want known before an expression is walked is passed
+   down; an integer literal whose type its sibling decides is typed by
+   [settle], which visits only its literal part, once. [here] is the place
+   a literal's refusal names, set where the Roc sets it and never restored
+   but at a function's end. *)
+
+open Known
+module State = Typing_state
+
+let awaited form = raise (State.Walk_awaited form)
+
+let spelling = Expression_text.spelling
+
+(* Where an expression starts, if the tree places it. *)
+let rec first_place (code : Ast.expression) : Lexer.source_position option =
+  let within inner at = match first_place inner with Some place -> Some place | None -> Some at in
+  match code with
+  | Name (_, _, at) -> Some at
+  | Binary { left; position; _ } -> within left position
+  | Unary { position; _ } | Assign { position; _ } | Update { position; _ } -> Some position
+  | Member { receiver; position; _ } | Index { receiver; position; _ } -> within receiver position
+  | Call { callee; position; _ } -> within callee position
+  | Logical (_, left, _) -> first_place left
+  | Conditional (test, _, _) -> first_place test
+  | New (_, _, at) -> Some at
+  | _ -> None
+
+let start_place code fallback = match first_place code with Some place -> place | None -> fallback
+
+let is_quotient (code : Ast.expression) : bool = match code with Binary { operator = Divide; _ } -> true | _ -> false
+
+let is_comparison (operator : Ast.binary_operator) : bool =
+  match operator with Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal -> true | _ -> false
+
+let is_bitwise (operator : Ast.binary_operator) : bool =
+  match operator with Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true | _ -> false
+
+(* An optional chain's plain form, at the same places. *)
+let rec plain_chain (code : Ast.expression) : Ast.expression =
+  match code with
+  | Optional_member { receiver; key; position; span } | Member { receiver; key; position; span } -> Member { receiver = plain_chain receiver; key; position; span }
+  | Optional_index { receiver; key; position; span } | Index { receiver; key; position; span } -> Index { receiver = plain_chain receiver; key; position; span }
+  | Optional_call { callee; arguments; position; span } | Call { callee; arguments; position; span } -> Call { callee = plain_chain callee; arguments; position; span }
+  | _ -> code
+
+let method_receiver (code : Ast.expression) =
+  match code with Call { callee = Member { receiver = Name (name, _, _); _ }; _ } -> Some name | _ -> None
+
+let pattern_leaves (pattern : Ast.pattern) =
+  let rec add leaves (pattern : Ast.pattern) =
+    match pattern with
+    | Leaf target -> target :: leaves
+    | Array_pattern (items, rest) ->
+      add_rest (List.fold_left (fun leaves (item : Ast.array_item) -> match item with Item { pattern; _ } -> add leaves pattern | Hole -> leaves) leaves items) rest
+    | Object_pattern (properties, rest) -> add_rest (List.fold_left (fun leaves (property : Ast.property_pattern) -> add leaves property.value.pattern) leaves properties) rest
+  and add_rest leaves rest = match rest with Some inner -> add leaves inner | None -> leaves in
+  List.rev (add [] pattern)
+
+(* Whether no way reaches the end of the statements. *)
+let rec ends (codes : Ast.statement list) =
+  match List.rev (List.filter (fun (code : Ast.statement) -> match code with Function_declaration _ -> false | _ -> true) codes) with
+  | last :: _ -> statement_ends last
+  | [] -> false
+
+and statement_ends (code : Ast.statement) =
+  match code with
+  | Return _ | Throw _ -> true
+  | If (_, yes, no) -> statement_ends yes && statement_ends no
+  | Block_statement inner -> ends inner.statements
+  | Try { block; handler = Some clause; _ } -> ends block.statements && ends clause.body.statements
+  | Switch switch ->
+    let has_default : bool = List.exists (fun (each : Ast.case) -> each.test = None) switch.cases in
+    let last_ends = match List.rev switch.cases with last :: _ -> ends last.statements | [] -> false in
+    let broken = List.exists (fun (each : Ast.case) -> List.exists breaks_out each.statements) switch.cases in
+    has_default && last_ends && not broken
+  | Labelled (label, body) -> statement_ends body && not (breaks_label body label)
+  | _ -> false
+
+and breaks_out (code : Ast.statement) =
+  let inside codes = List.exists breaks_out codes in
+  match code with
+  | Break None -> true
+  | If (_, yes, no) -> breaks_out yes || breaks_out no
+  | Block_statement inner -> inside inner.statements
+  | Labelled (_, body) -> breaks_out body
+  | Try { block; handler; finalizer } ->
+    inside block.statements
+    || (match handler with Some clause -> inside clause.body.statements | None -> false)
+    || (match finalizer with Some final -> inside final.statements | None -> false)
+  | _ -> false
+
+and breaks_label (code : Ast.statement) label =
+  let inside codes = List.exists (fun each -> breaks_label each label) codes in
+  match code with
+  | Break (Some named) -> named = label
+  | If (_, yes, no) -> breaks_label yes label || breaks_label no label
+  | While loop -> breaks_label loop.body label
+  | For loop -> breaks_label loop.body label
+  | For_of loop -> breaks_label loop.body label
+  | Block_statement inner -> inside inner.statements
+  | Try { block; handler; finalizer } ->
+    inside block.statements
+    || (match handler with Some clause -> inside clause.body.statements | None -> false)
+    || (match finalizer with Some final -> inside final.statements | None -> false)
+  | Switch switch -> List.exists (fun (each : Ast.case) -> inside each.statements) switch.cases
+  | Labelled (_, body) -> breaks_label body label
+  | _ -> false
+
+let rec returns_closure codes = List.exists statement_returns_closure codes
+
+and statement_returns_closure (code : Ast.statement) =
+  let inside (block : Ast.block) = returns_closure block.statements in
+  match code with
+  | Return (Function _) -> true
+  | Return (Object_lit parts) -> List.exists (fun (part : Ast.object_part) -> match part with Field { value = Function _; _ } -> true | _ -> false) parts
+  | If (_, yes, no) -> statement_returns_closure yes || statement_returns_closure no
+  | While loop -> statement_returns_closure loop.body
+  | For loop -> statement_returns_closure loop.body
+  | For_of loop -> statement_returns_closure loop.body
+  | Block_statement block -> inside block
+  | Try { block; handler; finalizer } ->
+    inside block || (match handler with Some clause -> inside clause.body | None -> false) || (match finalizer with Some final -> inside final | None -> false)
+  | Switch switch -> List.exists (fun (each : Ast.case) -> returns_closure each.statements) switch.cases
+  | Labelled (_, body) -> statement_returns_closure body
+  | _ -> false
+
+let self_name (definition : Ast.function_definition) =
+  match definition.statements with Declare (Self_name, [ { pattern = Leaf (To_name (name, _, _)); _ } ]) :: _ -> Some name | _ -> None
+
+let class_part_name local =
+  let drop prefix text = if String.starts_with ~prefix text then Some (String.sub text (String.length prefix) (String.length text - String.length prefix)) else None in
+  match drop "#methods " local with Some class_name -> Some class_name | None -> drop "#construct " local
+
+let with_closure_maker (state : State.t) variable (signature : Typing_shapes.function_types) (definition : _ Ast.function_shape) =
+  if signature.result = Untyped_result && returns_closure definition.statements then Hashtbl.replace state.closure_makers variable ()
+
+let edits_span (span : Ast.span) : Edits.span = { start = span.start_offset; stop = span.end_offset }
+
+let site_kept state operation position known = State.add_operation_shape state operation position known
+
+let numeric_want (want : want) = match want with Want shape when Typing_shapes.is_numeric shape -> Some shape | _ -> None
+
+(* ---- settle: a literal operand typed once its sibling decides ---- *)
+
+(* Where an operand's free walk left [here]: an operator's, as recorded
+   when it was walked; a ternary's or a logical's, from its parts; None
+   when the walk entered no node that sets it. *)
+let rec free_end (state : State.t) (code : Ast.expression) =
+  match code with
+  | Binary { position; _ } | Unary { position; _ } -> Hashtbl.find_opt state.free_ends position.offset
+  | Logical (_, left, right) -> ( match free_end state right with Some _ as found -> found | None -> free_end state left)
+  | Conditional (test, yes, no) -> (
+    match free_end state no with
+    | Some _ as found -> found
+    | None -> ( match free_end state yes with Some _ as found -> found | None -> List.assq_opt test state.test_ends))
+  | _ -> None
+
+let move_here (state : State.t) = function Some place -> state.here <- place | None -> ()
+
+(* ---- the walk ---- *)
+
+let rec place_held (state : State.t) ~code ~place ~shape =
+  let at = start_place code state.here in
+  let known = expression state code (Want shape) in
+  let fitted =
+    match (known, shape) with
+    | Declared (Instance child), Kava_types.Instance ancestor when Class_table.descends state.classes ~child ~ancestor -> Declared shape
+    | _ -> known
+  in
+  if not (Typing_shapes.is_fit fitted shape) then
+    match Typing_texts.fit_refusal fitted { text = spelling code; is_division = is_quotient code; place; shape } with Some why -> State.refused state at why | None -> ()
+
+and argument_held state ~code ~place ~shape ~is_rest =
+  if not is_rest then place_held state ~code ~place ~shape
+  else awaited "a rest parameter's argument"
+
+and free state code = expression state code Free
+
+and untyped_read (state : State.t) ~(values : Ast.element list) ~place =
+  let here = state.here in
+  Long_lists.map
+    (fun (element : Ast.element) ->
+      let value = match element with Single single -> single | Spread (spread, _) -> spread in
+      let known = free state value in
+      Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place ~at:(start_place value here);
+      known)
+    values
+
+and untyped_reached state ~values ~place = ignore (untyped_read state ~values ~place)
+
+and elements_walked state (items : Ast.element list) = List.iter (fun (item : Ast.element) -> match item with Single value | Spread (value, _) -> ignore (free state value)) items
+
+and expression (state : State.t) (code : Ast.expression) (want : want) : known =
+  match code with
+  | Number (value, spelling) -> Typing_reads.literal state ~value ~spelling ~want
+  | Text _ -> Plain Text
+  | Template (_, parts, _) ->
+    let here = state.here in
+    List.iter
+      (fun part ->
+        let known = free state part in
+        Typing_arguments.operands_coerced state ~site:Slot ~operands:[ (part, known) ] ~at:(start_place part here))
+      parts;
+    Plain Text
+  | Boolean _ -> Plain Boolean
+  | Null -> unknown (Named "null") Fits_no_type
+  | Undefined -> unknown (Named "undefined") Fits_no_type
+  | Name (local, slot, at) -> Typing_reads.name_read state ~local ~slot ~at ~want
+  | Array_lit (items, at) -> array_type state ~items ~at ~want
+  | Object_lit parts -> object_type state ~parts ~want
+  | Unary { operator; operand; position; span } ->
+    let known = unary state ~operator ~operand ~at:position ~span ~want in
+    if known = Literal then Hashtbl.replace state.free_ends position.offset state.here;
+    site_kept state Unary_operation position known;
+    known
+  | Binary { operator; left; right; position; span } ->
+    let known = binary state ~operator ~left ~right ~at:position ~span ~want ~trap:`Operator in
+    if known = Literal then Hashtbl.replace state.free_ends position.offset state.here;
+    known
+  | Logical (logical, left, right) ->
+    let left_known = expression state left want in
+    let right_known = expression state right want in
+    let operator = match logical with And -> And_join | Or -> Or_join | Nullish -> Nullish_join in
+    either state ~left ~left_known ~right ~right_known ~want ~operator
+  | Conditional (test, yes, no) ->
+    ignore (free state test);
+    let test_end = state.here in
+    let yes_known = expression state yes want in
+    let otherwise_known = expression state no want in
+    let known = either state ~left:yes ~left_known:yes_known ~right:no ~right_known:otherwise_known ~want ~operator:Conditional_join in
+    if known = Literal then state.test_ends <- (test, test_end) :: state.test_ends;
+    known
+  | Assign { target; operator; value; position; span; _ } -> assignment_type state ~target ~operator ~value ~at:position ~span
+  | Update { target; step; fixity; position; span; _ } -> update state ~target ~step ~fixity ~at:position ~span
+  | Member { receiver; key; position; _ } ->
+    let known = member_read state ~code ~receiver ~key in
+    site_kept state Member_read position known;
+    known
+  | Index { receiver; key; position; span } ->
+    let here = state.here in
+    let object_known = free state receiver in
+    (match object_known with
+     | Declared (Array_of item) when not (Typing_shapes.is_read_by_index item) ->
+       State.refused state (start_place receiver here) (Typing_texts.shared_item_refusal ~text:(spelling code) (Array_of item))
+     | _ -> ());
+    let key_known = free state key in
+    Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at:position;
+    let known = Typing_reads.item_read state ~code ~object_known ~key ~key_known ~at:position ~span:(edits_span span) in
+    site_kept state Index_read position known;
+    known
+  | Call { callee; arguments; position; _ } ->
+    let known = call_type state ~code ~callee ~arguments ~at:position in
+    site_kept state Call position known;
+    known
+  | Optional_member _ | Optional_index _ | Optional_call _ -> expression state (plain_chain code) want
+  | Chain inner -> expression state (plain_chain inner) want
+  | Function definition when definition.form = Makes_instances -> unknown Unnamed Is_class
+  | Function definition -> (
+    match self_name definition with
+    | Some self_name ->
+      State.refused state definition.position (Typing_texts.named_function_expression_refusal self_name);
+      unknown Unnamed Is_function
+    | None ->
+      let signature = State.signature_at state definition.position in
+      if State.has_typed_parameter signature && state.in_class = None then State.refused state definition.position Typing_texts.function_taken_refusal;
+      State.function_met state definition;
+      unknown Unnamed Is_function)
+  | Destructure (pattern, value, _) -> (
+    match free state value with
+    | Declared _ -> awaited "a destructuring of a typed value"
+    | _ ->
+      pattern_unknown state pattern Given_by_pattern;
+      unknown Unnamed Destructuring)
+  | New (Name (class_name, _, name_at), arguments, _) when State.is_typed_class state class_name ->
+    let signature = State.constructor_types state class_name in
+    ignore (direct_call state ~function_name:class_name ~signature ~arguments ~at:name_at);
+    Declared (Instance class_name)
+  | New (Name (("Map" | "Set") as made, Global _, _), [], _) -> (
+    match want with
+    | Want (Map_of (key, value)) when made = "Map" -> Declared (Map_of (key, value))
+    | Want (Set_of item) when made = "Set" -> Declared (Set_of item)
+    | _ -> unknown (Written code) (Made_untyped (if made = "Map" then Made_map else Made_set)))
+  | New (Name ("Set", Global _, _), [ Single _ ], _) -> awaited "a Set made of an array"
+  | New (callee, arguments, _) ->
+    ignore (free state callee);
+    elements_walked state arguments;
+    unknown (Written code) Unproved_instance
+  | Instance (_, methods) ->
+    ignore (free state methods);
+    unknown Unnamed Is_instance
+  | Instance_of (value, _, _, _) ->
+    ignore (free state value);
+    Plain Boolean
+
+and pattern_unknown (state : State.t) pattern why =
+  List.iter
+    (fun (leaf : Ast.target) ->
+      match leaf with
+      | To_name (local, Local { binding = variable; _ }, at) -> (
+        match Hashtbl.find_opt state.bindings variable with
+        | None -> State.bound state variable (Local (unknown (Named local) why))
+        | Some binding -> (
+          match State.write_rule binding with
+          | `Held shape | `Inferred shape -> State.refused state at (Typing_texts.pattern_write_refusal local shape)
+          | _ -> ()))
+      | To_name _ -> ()
+      | To_member _ | To_index _ -> awaited "a pattern writing a place")
+    (pattern_leaves pattern)
+
+and member_read (state : State.t) ~code ~receiver ~key =
+  let here = state.here in
+  let known = free state receiver in
+  match (known, key) with
+  | Declared Text, "length" -> Declared (Whole I64)
+  | Plain Text, "length" -> Plain (Whole I64)
+  | Declared (Array_of _), "length" -> Declared (Whole I64)
+  | Plain (Array_of _), "length" -> Plain (Whole I64)
+  | Declared (Map_of _), "size" | Declared (Set_of _), "size" -> Declared (Whole I64)
+  | Declared (Instance class_name), _ -> instance_member state ~receiver ~class_name ~key ~called:None ~text:(fun () -> spelling code) ~here
+  | Declared (Record fields as record), _ -> (
+    match List.assoc_opt key fields with
+    | Some field -> Declared field
+    | None ->
+      State.refused state (start_place receiver here) (Typing_texts.field_missing_refusal ~object_text:(spelling receiver) record key);
+      unknown (Written code) Refused)
+  | _ -> (
+    match receiver with
+    | Name ("Math", Global _, _) -> Plain Number
+    | Name ("process", Undeclared, _) when key = "argv" -> Declared (Array_of Text)
+    | _ -> (
+      match known with
+      | Unknown { why = Integer_literals_alone; _ } -> unknown (Written receiver) Integer_literals_alone
+      | Unknown { subject; why = Untyped_object_literal } -> unknown subject Untyped_object_literal
+      | Unknown { why = Item_of_untyped_array array; _ } -> unknown (Written code) (Field_of_untyped_item array)
+      | _ -> unknown (Written code) Untyped_property))
+
+and instance_member (state : State.t) ~receiver ~class_name ~key ~called ~text ~here =
+  let at = start_place receiver here in
+  match (Class_table.field_type state.classes ~class_name key, Class_table.inherited_method state.classes ~class_name key, called) with
+  | Some field, _, None -> Declared field
+  | _, Some (place : Class_table.method_place), Some arguments ->
+    let signature = State.signature_at state place.position in
+    direct_call state ~function_name:(class_name ^ "." ^ key) ~signature ~arguments ~at
+  | _, Some _, None ->
+    State.refused state at (Typing_texts.method_value_refusal ~text:(text ()) class_name);
+    unknown (Named (text ())) Refused
+  | Some _, None, Some arguments ->
+    elements_walked state arguments;
+    State.refused state at (Typing_texts.field_called_refusal ~text:(text ()) ~key class_name);
+    unknown (Named (text ())) Refused
+  | None, None, Some arguments ->
+    elements_walked state arguments;
+    State.refused state at (Typing_texts.method_missing_refusal ~text:(text ()) ~key class_name);
+    unknown (Named (text ())) Refused
+  | None, None, None ->
+    State.refused state at (Typing_texts.field_undeclared_refusal ~text:(text ()) ~key class_name);
+    unknown (Named (text ())) Refused
+
+and array_type (state : State.t) ~items ~at ~want =
+  match want with
+  | Want (Array_of item) ->
+    let place = "this " ^ Typing_shapes.written_name (Array_of item) ^ "'s item" in
+    List.iter
+      (fun (element : Ast.element) ->
+        match element with
+        | Single value -> place_held state ~code:value ~place ~shape:item
+        | Spread _ -> awaited "a spread into a typed array")
+      items;
+    let known = Declared (Array_of item) in
+    site_kept state Array_literal at known;
+    known
+  | _ -> (
+    let given = untyped_read state ~values:items ~place:Enclosing_array in
+    match Typing_reads.agreed_item items given with
+    | Agreed item -> Plain (Array_of item)
+    | Literals_alone -> unknown Unnamed Integer_literals_alone
+    | Disagreed -> unknown Unnamed Untyped_array_literal)
+
+and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
+  match want with
+  | Want (Record fields as record) ->
+    let here = state.here in
+    let written = Hashtbl.create 8 in
+    List.iteri
+      (fun index (part : Ast.object_part) ->
+        match part with
+        | Field property -> (
+          match List.assoc_opt property.key fields with
+          | Some field ->
+            Hashtbl.replace written property.key ();
+            place_held state ~code:property.value ~place:("`" ^ Typing_shapes.written_name record ^ "`'s field `" ^ property.key ^ "`") ~shape:field
+          | None ->
+            let at = start_place property.value state.here in
+            ignore (free state property.value);
+            State.refused state at (Typing_texts.extra_field_refusal ~key:property.key record))
+        | Object_spread _ when index = 0 -> awaited "a record update"
+        | Object_spread (value, spread_at) ->
+          ignore (free state value);
+          State.refused state spread_at Typing_texts.later_spread_refusal)
+      parts;
+    List.iter (fun (field_name, _) -> if not (Hashtbl.mem written field_name) then State.refused state here (Typing_texts.lacking_field_refusal ~field_name record)) fields;
+    Declared record
+  | _ ->
+    let here = state.here in
+    List.iter
+      (fun (part : Ast.object_part) ->
+        let value = match part with Field property -> property.value | Object_spread (spread, _) -> spread in
+        let known = free state value in
+        Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:Enclosing_object ~at:(start_place value here))
+      parts;
+    unknown Unnamed Untyped_object_literal
+
+(* The type two values agree on, of `&&`, `||`, `??` or `?:`. *)
+and either (state : State.t) ~left ~left_known ~right ~right_known ~want ~operator =
+  match (left_known, right_known) with
+  | Literal, Literal -> (
+    match numeric_want want with
+    | Some shape ->
+      ignore (settle state left shape);
+      ignore (settle state right shape);
+      Declared shape
+    | None -> Literal)
+  | Literal, Declared shape when Typing_shapes.is_numeric shape ->
+    ignore (settle state left shape);
+    right_known
+  | Declared shape, Literal when Typing_shapes.is_numeric shape ->
+    ignore (settle state right shape);
+    left_known
+  | _ -> (
+    let joined = Typing_locals.join left_known right_known in
+    let place_of_side side = start_place side state.here in
+    Typing_locals.joined_kept state ~side:left ~known:left_known ~other:right ~other_known:right_known ~joined ~operator ~start_place:place_of_side;
+    Typing_locals.joined_kept state ~side:right ~known:right_known ~other:left ~other_known:left_known ~joined ~operator ~start_place:place_of_side;
+    match joined with
+    | Unknown _ -> (
+      match (left_known, right_known) with
+      | Unknown { subject; why }, _ -> Typing_reads.side_unknown left ~subject ~why
+      | _, Unknown { subject; why } -> Typing_reads.side_unknown right ~subject ~why
+      | _ -> unknown Unnamed Sides_differ)
+    | agreed -> agreed)
+
+(* A literal operand typed [shape] once its sibling decides, as the Roc's
+   second walk types it (the U4/U5 design's 4.2): each node of the literal
+   part visited once, [here] set where that walk sets it. *)
+and settle (state : State.t) (code : Ast.expression) shape : known =
+  let want = Want shape in
+  match code with
+  | Number (value, spelling) -> Typing_reads.literal state ~value ~spelling ~want
+  | Name (local, slot, at) -> Typing_reads.name_read state ~local ~slot ~at ~want
+  | Unary { operator; operand; position; span } ->
+    state.here <- position;
+    let known =
+      match (operator, operand) with
+      | Negate, Number (value, spelling) -> Typing_reads.literal state ~value:(-.value) ~spelling ~want
+      | Negate, _ ->
+        let known = settle state operand shape in
+        signed state ~operand ~known ~at:position ~span
+      | Bit_not, _ ->
+        let known = settle state operand shape in
+        bit_not state ~operand ~known ~at:position
+      | _ -> invalid_arg "Typing_walk.settle: a unary operator no literal part holds"
+    in
+    site_kept state Unary_operation position known;
+    known
+  | Binary { operator; left; right; position; span } ->
+    state.here <- position;
+    move_here state (free_end state left);
+    move_here state (free_end state right);
+    ignore (settle state left shape);
+    ignore (settle state right shape);
+    let known = settled state ~operator ~left ~right ~at:position ~span ~shape ~is_declared:true ~trap:`Operator in
+    site_kept state Binary_operation position known;
+    known
+  | Logical (_, left, right) ->
+    ignore (settle state left shape);
+    ignore (settle state right shape);
+    Declared shape
+  | Conditional (test, yes, no) ->
+    move_here state (List.assq_opt test state.test_ends);
+    ignore (settle state yes shape);
+    ignore (settle state no shape);
+    Declared shape
+  | _ -> invalid_arg "Typing_walk.settle: an expression no literal part is"
+
+and signed (state : State.t) ~operand ~(known : known) ~at ~span =
+  Typing_arguments.operands_coerced state ~site:Signed ~operands:[ (operand, known) ] ~at;
+  match known with
+  | Declared (Whole integer_type) ->
+    State.add_trap state ~at ~span:(edits_span span) ~operation:(Integer_trap (Negated, integer_type));
+    known
+  | Declared shape when Typing_shapes.is_numeric shape -> known
+  | Plain Number -> known
+  | Literal -> Literal
+  | _ -> unknown (Written operand) Typeless
+
+and bit_not (state : State.t) ~operand ~(known : known) ~at =
+  match known with
+  | Declared (Whole I32) -> known
+  | Declared shape when Typing_shapes.is_numeric shape ->
+    State.refused state at (Typing_texts.bit_not_refusal ~operand shape);
+    Declared (Whole I32)
+  | Literal -> Literal
+  | _ -> unknown Unnamed Own_bitwise
+
+and unary (state : State.t) ~(operator : Ast.unary_operator) ~operand ~at ~span ~want =
+  state.here <- at;
+  match (operator, operand) with
+  | Negate, Number (value, spelling) -> Typing_reads.literal state ~value:(-.value) ~spelling ~want
+  | Negate, _ ->
+    let known = expression state operand want in
+    signed state ~operand ~known ~at ~span
+  | Bit_not, _ ->
+    let known = expression state operand want in
+    bit_not state ~operand ~known ~at
+  | Not, _ ->
+    ignore (free state operand);
+    Plain Boolean
+  | Type_of, _ ->
+    ignore (free state operand);
+    Plain Text
+  | Plus, _ -> (
+    let known = free state operand in
+    Typing_arguments.operands_coerced state ~site:Signed ~operands:[ (operand, known) ] ~at;
+    match known with Declared Number | Plain Number -> known | _ -> unknown Unnamed Own_number_conversion)
+
+(* A binary operation, its type kept at its node: an operator's and a
+   compound assignment's as a Binary, a step's as a Step. *)
+and binary (state : State.t) ~operator ~left ~right ~at ~span ~want ~trap =
+  let known = operation state ~operator ~left ~right ~at ~span ~want ~trap in
+  (match trap with
+   | `Operator | `Compound _ -> site_kept state Binary_operation at known
+   | `Step _ -> site_kept state Step at known);
+  known
+
+and operation (state : State.t) ~operator ~left ~right ~at ~span ~want ~trap =
+  state.here <- at;
+  let left_known = free state left in
+  let right_known = free state right in
+  let text () = spelling left ^ " " ^ Expression_text.operator_spelling operator ^ " " ^ spelling right in
+  let compares = is_comparison operator in
+  let place () = start_place left at in
+  let is_text (known : known) : bool = match known with Declared Text | Plain Text -> true | _ -> false in
+  let is_concatenated : bool = operator = Add && (is_text left_known || is_text right_known) in
+  let coercion : Coercions.conversion option =
+    match operator with
+    | Less | Less_or_equal | Greater | Greater_or_equal -> Some Compared
+    | _ when is_concatenated -> Some Concatenated
+    | Add | Subtract | Multiply | Divide | Remainder | Power -> Some Arithmetic
+    | _ -> None
+  in
+  (match coercion with Some site -> Typing_arguments.operands_coerced state ~site ~operands:[ (left, left_known); (right, right_known) ] ~at | None -> ());
+  if is_concatenated then (match (left_known, right_known) with Declared _, _ | _, Declared _ -> Declared Text | _ -> Plain Text)
+  else
+    let decimal_whole (code : Ast.expression) =
+      match code with
+      | Number (value, Decimal) when Float.trunc value = value -> Some value
+      | Unary { operator = Negate; operand = Number (value, Decimal); _ } when Float.trunc value = value -> Some (-.value)
+      | _ -> None
+    in
+    let integer_shape (known : known) = match known with Declared shape when Typing_shapes.is_integer shape -> Some shape | _ -> None in
+    let misspelled =
+      match ((integer_shape left_known, decimal_whole right), (integer_shape right_known, decimal_whole left)) with
+      | (Some shape, Some value), _ | _, (Some shape, Some value) -> Some (shape, value)
+      | _ -> None
+    in
+    match misspelled with
+    | Some (shape, value) ->
+      State.refused state (place ()) (Typing_texts.misspelled_operand_refusal ~text:(text ()) shape value);
+      unknown (Named (text ())) Refused
+    | None -> (
+      let shaped (known : known) = match known with Declared shape -> `Shaped (shape, true) | Plain shape -> `Shaped (shape, false) | Literal -> `Literally | _ -> `Shapeless in
+      let left_shape = shaped left_known and right_shape = shaped right_known in
+      (* The operands' one type, each literal side given it (settled where
+         the Roc's second walk types it: after both operands' walks). *)
+      let operands =
+        match (left_shape, right_shape) with
+        | `Shaped (one, one_declared), `Shaped (other, other_declared) -> (
+          match Typing_shapes.meeting_type one other with
+          | Some met -> `Settled (met, one_declared || other_declared)
+          | None when one = other -> `Settled (one, one_declared || other_declared)
+          | None when one_declared || other_declared -> `Mixed (one, other)
+          | None -> `Loose)
+        | `Shaped (one, declared), `Literally ->
+          if Typing_shapes.is_numeric one then begin
+            ignore (settle state right one);
+            `Settled (one, declared)
+          end
+          else if declared then `Mixed (one, Kava_types.Number)
+          else `Loose
+        | `Literally, `Shaped (other, declared) ->
+          if Typing_shapes.is_numeric other then begin
+            ignore (settle state left other);
+            `Settled (other, declared)
+          end
+          else if declared then `Mixed (Kava_types.Number, other)
+          else `Loose
+        | `Literally, `Literally -> (
+          match numeric_want want with
+          | Some shape when not compares ->
+            ignore (settle state left shape);
+            ignore (settle state right shape);
+            `Settled (shape, true)
+          | _ -> `Literals)
+        | _ -> `Loose
+      in
+      if operator = Power then begin
+        let is_power_type (shape : Kava_types.shape) : bool = match shape with Whole _ -> true | _ -> false in
+        let allowed =
+          match (left_shape, right_shape, operands) with
+          | `Shaped (one, true), `Shaped (other, true), `Settled (shape, _) when one = other && is_power_type one -> Some shape
+          | `Shaped (one, true), `Literally, `Settled (shape, _) when is_power_type one -> Some shape
+          | `Literally, `Shaped (other, true), `Settled (shape, _) when is_power_type other -> Some shape
+          | `Literally, `Literally, `Settled (shape, _) when is_power_type shape -> Some shape
+          | _ -> None
+        in
+        let refuse why =
+          State.refused state (place ()) why;
+          unknown (Named (text ())) Refused
+        in
+        match (allowed, trap) with
+        | Some (Whole integer_type as shape), `Operator ->
+          State.add_trap state ~at ~span:(edits_span span) ~operation:(Integer_trap (Powered, integer_type));
+          Declared shape
+        | Some _, _ -> refuse Typing_texts.power_assignment_refusal
+        | None, _ -> (
+          let written = match Hashtbl.find_opt state.power_literals at.offset with Some texts -> texts | None -> ("", "") in
+          let quoted (code : Ast.expression) source = match code with Number _ when source <> "" -> source | _ -> spelling code in
+          let power_text = quoted left (fst written) ^ " ** " ^ quoted right (snd written) in
+          let safe = Kava_integers.safe_integer_range in
+          let is_past (code : Ast.expression) : bool = match code with Number (value, _) -> value > safe.high || value < safe.low | _ -> false in
+          let out_of_range =
+            match (left_shape, right_shape) with
+            | `Shaped (Whole integer_type, true), _ when is_past right -> Some (integer_type, quoted right (snd written))
+            | _, `Shaped (Whole integer_type, true) when is_past left -> Some (integer_type, quoted left (fst written))
+            | _ -> None
+          in
+          match out_of_range with
+          | Some (integer_type, literal) -> refuse (Typing_texts.power_range_refusal ~literal integer_type)
+          | None -> refuse (Typing_texts.power_refusal power_text))
+      end
+      else
+        match operands with
+        | `Literals -> if compares then Plain Boolean else if operator = Divide then Plain Number else Literal
+        | `Loose -> (
+          if compares then Plain Boolean
+          else match (left_known, right_known) with Unknown _, _ -> left_known | _, Unknown _ -> right_known | _ -> unknown (Named (text ())) Loose_arithmetic)
+        | `Mixed (one, other) ->
+          let narrow = if one = Kava_types.Whole I32 || (one = Whole I64 && other = Number) then left else right in
+          State.refused state (place ()) (Typing_texts.mixed_refusal ~text:(text ()) ~operator ~narrow one other);
+          unknown (Named (text ())) Mixes_types
+        | `Settled (shape, loosely_declared) ->
+          let is_declared : bool = loosely_declared || want = Want shape in
+          settled state ~operator ~left ~right ~at ~span ~shape ~is_declared ~trap)
+
+(* The result of an operation whose operands met in [shape]. *)
+and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declared ~trap : known =
+  let text () = spelling left ^ " " ^ Expression_text.operator_spelling operator ^ " " ^ spelling right in
+  let place () = start_place left at in
+  let made result = if is_declared then Declared result else Plain result in
+  if is_comparison operator then made Boolean
+  else if is_bitwise operator then
+    if shape = Whole I32 then if operator = Shift_right_unsigned then made (Whole I64) else made (Whole I32)
+    else if is_declared && Typing_shapes.is_numeric shape then begin
+      State.refused state (place ()) (Typing_texts.bitwise_refusal ~text:(text ()) shape);
+      unknown (Named (text ())) Refused
+    end
+    else unknown (Named (text ())) Own_bitwise
+  else if not (Typing_shapes.is_numeric shape) then
+    if is_declared then begin
+      State.refused state (place ()) (Typing_texts.scalar_operands_refusal ~text:(text ()) ~operator shape);
+      unknown (Named (text ())) Refused
+    end
+    else unknown (Named (text ())) Own_arithmetic
+  else if shape = Whole I32 && operator = Divide then made Number
+  else if Typing_shapes.is_integer shape && is_declared && operator = Divide then begin
+    State.refused state (place ()) (Typing_texts.integer_division_refusal ~text:(text ()) ~left ~right shape);
+    Declared Number
+  end
+  else if Typing_shapes.is_integer shape && not is_declared then
+    let root = match method_receiver left with Some name -> Some name | None -> method_receiver right in
+    unknown (Named (text ())) (Builtin_arithmetic root)
+  else
+    match shape with
+    | Whole integer_type ->
+      let kind : Trap.integer_operation = if operator = Remainder then Remainder else Overflow in
+      (match trap with
+       | `Operator -> State.add_trap state ~at ~span:(edits_span span) ~operation:(Integer_trap (kind, integer_type))
+       | `Compound (compound, assigned_at, assigned_span) ->
+         State.add_trap state ~at:assigned_at ~span:assigned_span ~operation:(Integer_trap (Compound compound, integer_type))
+       | `Step (step, fixity, stepped_at, stepped_span) ->
+         State.add_trap state ~at:stepped_at ~span:stepped_span ~operation:(Integer_trap (Stepped (step, fixity), integer_type)));
+      Declared shape
+    | _ -> made shape
+
+and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.assignment_operator) ~value ~at ~span =
+  state.here <- at;
+  match target with
+  | To_name (local, Local { binding = variable; _ }, name_at) -> (
+    let binding = State.variable_binding state variable in
+    let compound =
+      match operator with
+      | Combine combined -> (
+        match Trap.compound_assignment combined with Some compound -> Some (combined, compound) | None -> awaited "a compound assignment of a bitwise or power operator")
+      | Logically _ -> awaited "a logical assignment"
+      | Set -> None
+    in
+    let read = Ast.Name (local, Local { hops = 0; index = 0; binding = variable }, name_at) in
+    let written_text =
+      match compound with
+      | Some (combined, _) -> local ^ " " ^ Typing_texts.compound_text combined ^ " " ^ spelling value
+      | None -> local ^ " = " ^ spelling value
+    in
+    let untyped_value () =
+      match compound with
+      | Some (combined, compound) ->
+        binary state ~operator:combined ~left:read ~right:value ~at ~span ~want:Free ~trap:(`Compound (compound, at, edits_span span))
+      | None -> free state value
+    in
+    let kept_value () =
+      let known = untyped_value () in
+      Typing_locals.kept_in_local state ~variable ~local ~known ~at;
+      known
+    in
+    match binding with
+    | Callable callee when State.has_typed_parameter callee ->
+      ignore (free state value);
+      State.refused state at (Typing_texts.typed_function_assigned_refusal local);
+      unknown (Named local) Is_function
+    | _ -> (
+      match State.write_rule binding with
+      | `Held shape -> (
+        match compound with
+        | Some (combined, compound) ->
+          let compound_written = spelling read ^ " " ^ Expression_text.operator_spelling combined ^ " " ^ spelling value in
+          let known = binary state ~operator:combined ~left:read ~right:value ~at ~span ~want:(Want shape) ~trap:(`Compound (compound, at, edits_span span)) in
+          Typing_locals.local_held state ~local ~variable ~shape ~known ~text:written_text ~written_as:(Writes compound_written) ~is_division:(combined = Divide) ~at;
+          known
+        | None ->
+          let known = expression state value (Want shape) in
+          Typing_locals.local_held state ~local ~variable ~shape ~known ~text:(spelling value) ~written_as:Itself ~is_division:(is_quotient value) ~at:(start_place value at);
+          Declared shape)
+      | `Inferred shape ->
+        let known = kept_value () in
+        Typing_locals.inferred_written state ~local ~variable ~shape ~known ~text:written_text ~at;
+        known
+      | `Starts_as_literal -> Typing_locals.literal_written state ~variable ~local ~text:written_text ~at kept_value
+      | `Free -> kept_value ()
+      | `Unwritable -> free state value))
+  | To_name _ -> free state value
+  | To_member _ -> awaited "a property written"
+  | To_index _ -> awaited "an item written"
+
+and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~span =
+  state.here <- at;
+  match target with
+  | To_name (local, Local { binding = variable; _ }, name_at) -> (
+    let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
+    let read = Ast.Name (local, Local { hops = 0; index = 0; binding = variable }, name_at) in
+    let one = Ast.Number (1.0, Integer) in
+    let stepped want = binary state ~operator ~left:read ~right:one ~at ~span ~want ~trap:(`Step (step, fixity, at, edits_span span)) in
+    let stepped_text = Expression_text.spelling (Update { target; step; fixity; position = at; operator_position = at; span }) in
+    match State.write_rule (State.variable_binding state variable) with
+    | `Held shape | `Inferred shape ->
+      if Typing_shapes.is_numeric shape then ignore (stepped (Want shape)) else State.refused state at (Typing_texts.step_refusal ~text:stepped_text ~local shape);
+      Declared shape
+    | `Starts_as_literal -> Typing_locals.literal_written state ~variable ~local ~text:stepped_text ~at (fun () -> stepped Free)
+    | `Free -> stepped Free
+    | `Unwritable -> unknown (Named local) Typeless)
+  | To_name (local, _, _) -> unknown (Named local) Declared_nowhere
+  | To_member _ -> awaited "a property stepped"
+  | To_index _ -> awaited "an item stepped"
+
+and builtin_read (state : State.t) ~(builtin : Builtin_table.builtin) ~(arguments : Ast.element list) ~at ~receiver =
+  let count = List.length arguments in
+  let held = if not (State.is_held_code state) then `Unheld else match Coercions.parameters builtin count with Ok parameters -> `Listed parameters | Error why -> `Unlisted why in
+  let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
+  (match Coercions.arity_fault builtin { argument_count = count; has_spread; receiver } with Ok () -> () | Error why -> State.said_refused state at why);
+  let given =
+    Long_lists.mapi
+      (fun index (argument : Ast.element) ->
+        let value, place = match argument with Single code -> (code, start_place code at) | Spread (code, spread_at) -> (code, spread_at) in
+        let known = free state value in
+        let seen = match argument with Single _ -> known | Spread _ -> unknown Unnamed Spread in
+        (match held with
+         | `Listed parameters ->
+           let parameter = match List.nth_opt parameters index with Some parameter -> parameter | None -> Builtin_table.Passed in
+           Typing_arguments.operands_coerced state ~site:(Argument parameter) ~operands:[ (value, seen) ] ~at:place
+         | _ -> ());
+        seen)
+      arguments
+  in
+  (match held with `Unlisted why -> State.coercion_refused state at why | _ -> ());
+  given
+
+and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~at =
+  state.here <- at;
+  match callee with
+  | Name (class_name, _, name_at) when State.is_typed_class state class_name ->
+    let signature = State.constructor_types state class_name in
+    ignore (direct_call state ~function_name:class_name ~signature ~arguments ~at:name_at);
+    Declared (Instance class_name)
+  | Name (name, _, name_at) when String.starts_with ~prefix:"#construct " name ->
+    let parent = String.sub name 11 (String.length name - 11) in
+    let given = match arguments with _ :: rest -> rest | [] -> [] in
+    if State.is_typed_class state parent then ignore (direct_call state ~function_name:parent ~signature:(State.constructor_types state parent) ~arguments:given ~at:name_at)
+    else elements_walked state given;
+    unknown Unnamed Constructor_call
+  | Name (local, Local { binding = variable; _ }, name_at) -> (
+    match State.variable_binding state variable with
+    | Callable signature ->
+      let known = direct_call state ~function_name:local ~signature ~arguments ~at:name_at in
+      if Hashtbl.mem state.closure_makers variable then unknown (Written code) (Closure_made local) else known
+    | binding ->
+      let place, why =
+        match binding with
+        | Local (Unknown { why = Closure_made maker; _ }) -> (Function_value local, Closure_used { holder = Named local; maker })
+        | Parameter -> (Function_value local, Parameter_called local)
+        | _ -> (Untyped_code local, Named_untyped local)
+      in
+      ignore (free state callee);
+      untyped_reached state ~values:arguments ~place;
+      unknown (Written code) why)
+  | Name (name, slot, _) ->
+    if List.mem name Typing_shapes.reserved_names then awaited "a conversion"
+    else begin
+      (match slot with
+       | Global _ | Undeclared -> ignore (builtin_read state ~builtin:(Of_global name) ~arguments ~at ~receiver:Unspelled)
+       | _ -> untyped_reached state ~values:arguments ~place:(Untyped_code name));
+      match (name, slot) with
+      | "String", Global _ -> Plain Text
+      | "Number", Global _ -> Plain Number
+      | _ -> unknown (Written code) (Unanswered name)
+    end
+  | Member { receiver = Name ("Math", Global _, _); _ } -> awaited "a Math call"
+  | Member { receiver = Name ("Array", Global _, _); key = "isArray"; _ } ->
+    elements_walked state arguments;
+    Plain Boolean
+  | Member { receiver = Name (("console" | "JSON" | "String" | "Number"), Global _, _); _ } ->
+    elements_walked state arguments;
+    unknown (Written code) Builtin_answer
+  | Member { receiver; key = method_name; _ } -> method_call state ~code ~receiver ~method_name ~arguments ~at
+  | _ ->
+    ignore (free state callee);
+    untyped_reached state ~values:arguments ~place:Untyped_destination;
+    unknown (Written code) Untyped_callee
+
+and method_call (state : State.t) ~code ~receiver ~method_name ~arguments ~at =
+  let here = state.here in
+  let known = free state receiver in
+  let spelled () = Coercions.receiver_spelled receiver in
+  (match known with
+   | (Declared Text | Plain Text) when method_name = "localeCompare" -> State.refused state at Coercions.locale_compare_why
+   | Declared Text | Plain Text -> ignore (builtin_read state ~builtin:(Of_text method_name) ~arguments ~at ~receiver:(spelled ()))
+   | Plain (Array_of _) -> awaited "a method of an inferred array"
+   | Declared (Array_of _) -> awaited "a typed array's method"
+   | Declared (Map_of _) -> awaited "a typed Map's method"
+   | Declared (Set_of _) -> awaited "a typed Set's method"
+   | Declared (Instance _) -> ()
+   | _ when Class_table.has_typed_member state.classes method_name ->
+     untyped_reached state ~values:arguments ~place:(Untyped_method method_name);
+     State.refused state at (Typing_texts.typed_member_reach_refusal ~text:(spelling code) ~object_text:(spelling receiver) method_name)
+   | _ ->
+     let place =
+       match receiver with
+       | Name (receiver_name, Local { binding; _ }, _) -> ( match State.variable_binding state binding with Local _ -> Local_method (method_name, receiver_name) | _ -> Untyped_method method_name)
+       | _ -> Untyped_method method_name
+     in
+     untyped_reached state ~values:arguments ~place;
+     (match known with
+      | Unknown _ when not (Bindings_facts.Names.mem method_name state.written_methods) -> (
+        let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
+        match Coercions.method_arity_fault method_name { argument_count = List.length arguments; has_spread; receiver = spelled () } with
+        | Ok () -> ()
+        | Error why -> State.said_refused state at why)
+      | _ -> ());
+     if method_name = "join" then Typing_arguments.operands_coerced state ~site:Joined ~operands:[ (receiver, known) ] ~at);
+  match known with
+  | Declared (Instance class_name) -> instance_member state ~receiver ~class_name ~key:method_name ~called:(Some arguments) ~text:(fun () -> spelling code) ~here
+  | _ -> (
+    let answer =
+      match known with
+      | Declared Text | Plain Text -> Typing_shapes.text_method_answer method_name
+      | (Declared _ | Plain _) when method_name = "toString" -> Some Kava_types.Text
+      | _ -> None
+    in
+    match (answer, known) with
+    | Some shape, Declared _ -> Declared shape
+    | Some (Array_of item), _ -> Declared (Array_of item)
+    | Some shape, _ -> Plain shape
+    | None, Unknown { why = Closure_made maker; _ } -> unknown (Written code) (Closure_used { holder = Written receiver; maker })
+    | None, Unknown { subject; why = Untyped_object_literal } -> unknown subject Untyped_object_literal
+    | None, Unknown _ when Typing_shapes.text_method_answer method_name <> None -> unknown (Written code) (Unknown_receiver receiver)
+    | _ -> unknown (Written code) (Unlisted_method method_name))
+
+(* A call of a function the program declares. *)
+and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.function_types) ~(arguments : Ast.element list) ~at =
+  let filled = Typing_shapes.filled_parameters signature (List.length arguments) in
+  List.iter2
+    (fun (argument : Ast.element) (typed : Typing_shapes.parameter_types option) ->
+      match (argument, typed) with
+      | Single value, Some { name = parameter; shape = Some shape; is_rest } ->
+        let place = if is_rest then "an item of `" ^ function_name ^ "`'s rest parameter `" ^ parameter ^ "`" else "`" ^ function_name ^ "`'s parameter `" ^ parameter ^ "`" in
+        argument_held state ~code:value ~place ~shape ~is_rest
+      | Spread (value, spread_at), Some { shape = Some _; _ } ->
+        ignore (free state value);
+        State.refused state spread_at (Typing_texts.spread_parameters_refusal function_name)
+      | _ ->
+        let place =
+          match typed with
+          | Some { name = parameter; _ } -> Untyped_parameter_place (function_name, parameter)
+          | None when signature.parameters = [] -> Untyped_parameters function_name
+          | None -> Parameter_missing function_name
+        in
+        untyped_reached state ~values:[ argument ] ~place)
+    arguments filled;
+  List.iteri
+    (fun index (parameter : Typing_shapes.parameter_types) ->
+      match parameter with
+      | { name; shape = Some shape; is_rest = false } when index >= List.length arguments ->
+        State.refused state at (Typing_texts.missing_argument_refusal ~function_name ~parameter:name shape)
+      | _ -> ())
+    signature.parameters;
+  match signature.result with
+  | Typed_result shape -> Declared shape
+  | Void_result -> unknown Unnamed (Call_void function_name)
+  | Untyped_result -> unknown Unnamed (Call_untyped function_name)
+
+(* ---- declarations and statements ---- *)
+
+let expect_held (state : State.t) code (known : known) =
+  if state.expect_spans <> [] && state.frames = [] then
+    match first_place code with
+    | None -> ()
+    | Some at -> (
+      match List.find_opt (fun (span : Edits.span) -> span.start <= at.offset && at.offset < span.stop) state.expect_spans with
+      | Some span ->
+        Hashtbl.replace state.expects_met span.start ();
+        if not (known = Declared Boolean || known = Plain Boolean) then State.refused state at (Typing_texts.expect_refusal ~text:(spelling code) known)
+      | None -> ())
+
+let typed_name (state : State.t) ~(slot : Ast.slot) ~at ~shape =
+  match slot with
+  | Local { binding = variable; _ } ->
+    State.with_declared state at variable;
+    State.bound state variable (Typed shape)
+  | _ -> ()
+
+let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.declarator) =
+  state.here <- declarator.position;
+  (match declarator.pattern with Leaf (To_name (_, Local { binding = variable; _ }, at)) -> State.with_declared state at variable | _ -> ());
+  match declarator.pattern with
+  | Leaf (To_name (local, Local { binding = variable; _ }, at)) -> (
+    match Hashtbl.find_opt state.typed_names at.offset with
+    | Some shape -> (
+      State.bound state variable (Typed shape);
+      match declarator.init with
+      | Some value -> place_held state ~code:value ~place:("`" ^ local ^ "`") ~shape
+      | None -> State.refused state at (Typing_texts.valueless_refusal local shape))
+    | None -> (
+      match (declarator.init, class_part_name local) with
+      | Some init, Some class_name ->
+        state.in_class <- Some class_name;
+        ignore (free state init);
+        state.in_class <- None;
+        State.bound state variable (Local (unknown (Named local) Class_part))
+      | Some (Function definition), None when binding = Const ->
+        let signature = { (State.signature_at state definition.position) with name = Some local } in
+        with_closure_maker state variable signature definition;
+        State.bound state variable (Callable signature);
+        State.function_met state definition
+      | Some value, None ->
+        let known = free state value in
+        State.bound state variable (Local known)
+      | None, _ -> State.bound state variable (Local Unassigned)))
+  | Leaf (To_name (local, _, _)) -> (
+    match declarator.init with
+    | Some value ->
+      let at = start_place value state.here in
+      let known = free state value in
+      Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Free_name local) ~at
+    | None -> ())
+  | pattern -> (
+    match declarator.init with
+    | Some value -> ( match free state value with Declared _ -> awaited "a typed value taken apart" | _ -> pattern_unknown state pattern Bound_by_pattern)
+    | None -> pattern_unknown state pattern Bound_by_pattern)
+
+let check_return (state : State.t) value =
+  match state.frames with
+  | { role = Comparator_role; result = Typed_result shape; _ } :: _ ->
+    let known = free state value in
+    let is_integer : bool = match known with Declared found | Plain found -> Typing_shapes.is_integer found | _ -> false in
+    if not (Typing_shapes.is_fit known shape || known = Literal || is_integer) then
+      State.refused state (start_place value state.here) (Typing_texts.comparator_answer_refusal (spelling value))
+  | { function_name; result = Typed_result shape; _ } :: _ -> place_held state ~code:value ~place:(Typing_texts.result_place function_name) ~shape
+  | { function_name; result = Void_result; _ } :: _ -> (
+    match value with Undefined -> () | _ -> State.refused state (start_place value state.here) (Typing_texts.void_return_refusal function_name))
+  | { function_name; _ } :: _ ->
+    let at = start_place value state.here in
+    let known = free state value in
+    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Function_result function_name) ~at
+  | [] -> ignore (free state value)
+
+let iterated_item (state : State.t) (iterable : Ast.expression) : known =
+  let is_written_here : bool = match iterable with Array_lit _ -> true | _ -> false in
+  match iterable with
+  | Call { callee = Member { key = ("entries" | "keys" | "values"); _ }; arguments = []; _ } -> awaited "a Map's iterator walked"
+  | _ -> (
+    match free state iterable with
+    | Declared (Set_of item) -> Declared (Array_of item)
+    | Plain (Array_of item) when is_written_here -> Declared (Array_of item)
+    | Declared Text | Plain Text -> Declared (Array_of Text)
+    | found -> found)
+
+let rec block (state : State.t) (code : Ast.block) = statements state code.statements
+
+and statements (state : State.t) (codes : Ast.statement list) =
+  let outer_pending = state.pending in
+  List.iter
+    (fun (each : Ast.statement) ->
+      match each with
+      | Function_declaration { definition; slot = Local { binding = variable; _ } } ->
+        let signature = { (State.signature_at state definition.position) with name = Some definition.name } in
+        with_closure_maker state variable signature definition;
+        State.bound state variable (Callable signature)
+      | Declare (_, declarators) ->
+        List.iter
+          (fun (declarator : Ast.declarator) ->
+            match declarator.pattern with
+            | Leaf (To_name (_, Local { binding = variable; _ }, at)) -> state.pending <- State.Bindings.add variable at state.pending
+            | _ -> ())
+          declarators
+      | _ -> ())
+    codes;
+  List.iter (statement state) codes;
+  state.pending <- outer_pending
+
+and statement (state : State.t) (code : Ast.statement) =
+  match code with
+  | Expression value ->
+    let known = free state value in
+    expect_held state value known
+  | Declare (binding, declarators) ->
+    List.iter
+      (fun (declarator : Ast.declarator) ->
+        declaration state ~binding ~declarator;
+        match declarator.pattern with
+        | Leaf (To_name (_, Local { binding = variable; _ }, _)) -> state.pending <- State.Bindings.remove variable state.pending
+        | _ -> ())
+      declarators
+  | Function_declaration { definition; _ } -> State.function_met state { definition with name = Some definition.name }
+  | If (test, yes, no) ->
+    ignore (free state test);
+    statement state yes;
+    statement state no
+  | While loop ->
+    ignore (free state loop.test);
+    statement state loop.body
+  | For loop ->
+    statement state loop.init;
+    Option.iter (fun test -> ignore (free state test)) loop.test;
+    Option.iter (fun update -> ignore (free state update)) loop.update;
+    statement state loop.body
+  | For_of loop ->
+    let known = iterated_item state loop.iterable in
+    (match (known, loop.pattern) with
+     | Declared (Array_of item), Leaf (To_name (_, slot, at)) -> typed_name state ~slot ~at ~shape:item
+     | Declared (Map_of (key_type, value_type)), Array_pattern ([ Item { pattern = Leaf (To_name (_, key_slot, key_at)); default = None };
+                                                                  Item { pattern = Leaf (To_name (_, value_slot, value_at)); default = None } ], None) ->
+       typed_name state ~slot:key_slot ~at:key_at ~shape:key_type;
+       typed_name state ~slot:value_slot ~at:value_at ~shape:value_type
+     | Declared (Array_of _), _ -> awaited "a loop's item taken apart"
+     | _, pattern ->
+       let is_plain_name : bool = match pattern with Leaf (To_name _) -> true | _ -> false in
+       let why =
+         match (known, loop.iterable) with
+         | _, Array_lit _ when not is_plain_name -> Loop_head_rows
+         | _, Array_lit _ -> Loop_head_item
+         | Declared (Map_of _), _ -> Entry_taken_apart
+         | _ -> Unknown_item
+       in
+       pattern_unknown state pattern why);
+    statement state loop.body
+  | Block_statement inner -> block state inner
+  | Return value -> check_return state value
+  | Throw (value, at) when State.is_typed_code state ->
+    ignore (free state value);
+    State.refused state at Typing_texts.throw_refusal
+  | Throw (value, _) ->
+    let at = start_place value state.here in
+    let known = free state value in
+    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:Thrown ~at
+  | Try { handler; _ } when State.is_typed_code state ->
+    let at = match handler with Some clause -> clause.position | None -> state.here in
+    State.refused state at Typing_texts.try_refusal
+  | Try { block = tried; handler; finalizer } ->
+    block state tried;
+    (match handler with
+     | Some { bound = Some (pattern, _); body; _ } ->
+       pattern_unknown state pattern Caught;
+       block state body
+     | Some { bound = None; body; _ } -> block state body
+     | None -> ());
+    Option.iter (block state) finalizer
+  | Switch switch ->
+    ignore (free state switch.discriminant);
+    List.iter
+      (fun (each : Ast.case) ->
+        Option.iter (fun test -> ignore (free state test)) each.test;
+        statements state each.statements)
+      switch.cases
+  | Labelled (_, body) -> statement state body
+  | Break _ | Continue _ | Empty -> ()
+
+(* ---- function bodies ---- *)
+
+let first_index name names =
+  let rec find index = function [] -> 0 | each :: rest -> if each = name then index else find (index + 1) rest in
+  find 0 names
+
+let function_walked (state : State.t) (definition : Ast.function_definition) =
+  let placed = Hashtbl.find_opt state.placed definition.position.offset in
+  let signature = match placed with Some by_place -> by_place | None -> State.signature_at state definition.position in
+  let function_name : function_name =
+    match (placed, definition.name) with Some _, _ -> Comparator | None, None -> Anonymous | None, Some named -> Named_function named
+  in
+  let owner = state.in_class in
+  let is_owner_typed : bool = match owner with Some class_name -> State.is_typed_class state class_name | None -> false in
+  let outer_here = state.here and outer_pending = state.pending and outer_frames = state.frames in
+  state.here <- definition.position;
+  state.in_class <- None;
+  state.pending <- State.Bindings.empty;
+  let proofs =
+    Long_lists.map
+      (fun (parameter : Ast.parameter_name) : Typing_facts.parameter ->
+        let variable = Binding.nth definition.base (first_index parameter.name definition.locals) in
+        let typed = List.find_opt (fun (each : Typing_shapes.parameter_types) -> each.name = parameter.name) signature.parameters in
+        let binding : State.binding =
+          match (typed, owner) with
+          | _, Some class_name when parameter.name = "this" && is_owner_typed -> Typed (Instance class_name)
+          | Some { shape = Some shape; _ }, _ -> Typed shape
+          | _ -> Parameter
+        in
+        (match typed with
+         | Some { shape = Some (Array_of _); is_rest = true; _ } -> ()
+         | Some { shape = Some shape; is_rest = true; _ } -> State.refused state definition.position (Typing_texts.rest_type_refusal ~parameter:parameter.name shape)
+         | _ -> ());
+        State.bound state variable binding;
+        { name = parameter.name; position = parameter.position; shape = (match binding with Typed shape -> Some shape | _ -> None); required_range = None })
+      definition.parameters.names
+  in
+  let result = match signature.result with Typed_result shape -> Some shape | Void_result | Untyped_result -> None in
+  state.facts <- Typing_facts.signature_added state.facts definition.number { name = definition.name; position = definition.position; parameters = proofs; result };
+  state.signature_order <- (definition.number, definition.position) :: state.signature_order;
+  state.frames <- { function_name; role = (match placed with Some _ -> Comparator_role | None -> Written_role); result = signature.result } :: state.frames;
+  statements state definition.statements;
+  (match signature.result with
+   | Typed_result shape when not (ends definition.statements) -> State.refused state definition.position (Typing_texts.reaches_end_refusal function_name shape)
+   | _ -> ());
+  state.frames <- outer_frames;
+  state.here <- outer_here;
+  state.in_class <- owner;
+  state.pending <- outer_pending
+
+(* Each body met in the body just walked, walked in the order met, with
+   what the walk held where it was written; its own bodies at its end. *)
+let rec deferred_walked (state : State.t) =
+  let queue = List.rev state.deferred in
+  state.deferred <- [];
+  List.iter
+    (fun (met : State.deferred) ->
+      let outer_frames = state.frames and outer_here = state.here and outer_class = state.in_class and outer_findings = state.findings in
+      state.frames <- met.frames;
+      state.here <- met.here;
+      state.in_class <- met.in_class;
+      state.findings <- [];
+      function_walked state met.definition;
+      deferred_walked state;
+      Hashtbl.replace state.bodies met.number state.findings;
+      state.frames <- outer_frames;
+      state.here <- outer_here;
+      state.in_class <- outer_class;
+      state.findings <- outer_findings)
+    queue
+
+let program (state : State.t) (tree : Ast.program) =
+  block state tree;
+  deferred_walked state

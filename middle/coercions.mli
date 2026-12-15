@@ -48,3 +48,6 @@ val arity_fault : Builtin_table.builtin -> call_given -> (unit, string) result
    the array's arity, or the string's, or the one both share; a name whose
    two arities differ is not held. *)
 val method_arity_fault : string -> call_given -> (unit, string) result
+
+(* Why typed code may not call `localeCompare`: no backend has the collation. *)
+val locale_compare_why : string

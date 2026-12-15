@@ -1,0 +1,125 @@
+(* The typing walk's state and its operations. Roc oracle: KavaTypingSweep. *)
+
+type position = Lexer.source_position
+
+(* A form the walk doesn't type yet (U5-2 is ported form by form). *)
+exception Walk_awaited of string
+
+type binding = Typed of Kava_types.shape | Local of Known.known | Parameter | Callable of Typing_shapes.function_types
+
+type role = Comparator_role | Written_role
+
+type frame = { function_name : Known.function_name; role : role; result : Typing_shapes.result_type }
+
+type finding = Fault of Refusal.t | Coercion_fault of Refusal.t | Trap_met of Trap.t | Body of int | Given of Binding.t
+
+type literal_widest = Meets of Kava_types.shape | Apart of Kava_types.shape * Kava_types.shape
+
+type literal_given = { local_name : string; text : string; at : position; first : Kava_types.shape; widest : literal_widest }
+
+type deferred = { number : int; definition : Ast.function_definition; frames : frame list; here : position; in_class : string option }
+
+module Bindings = Map.Make (struct
+  type t = Binding.t
+
+  let compare = Binding.compare
+end)
+
+type t = {
+  classes : Class_table.t;
+  typed_names : (int, Kava_types.shape) Hashtbl.t;
+  signatures : (int, Typing_shapes.function_types) Hashtbl.t;
+  expect_spans : Edits.span list;
+  is_typed_program : bool;
+  written_methods : Bindings_facts.Names.t;
+  power_literals : (int, string * string) Hashtbl.t;
+  bindings : (Binding.t, binding) Hashtbl.t;
+  placed : (int, Typing_shapes.function_types) Hashtbl.t;
+  declared_places : (Binding.t, position) Hashtbl.t;
+  bodies : (int, finding list) Hashtbl.t;
+  literal_given : (Binding.t, literal_given) Hashtbl.t;
+  closure_makers : (Binding.t, unit) Hashtbl.t;
+  expects_met : (int, unit) Hashtbl.t;
+  mutable frames : frame list;
+  mutable findings : finding list;  (* newest first *)
+  mutable here : position;
+  mutable in_class : string option;
+  mutable declared : (position * Binding.t) list;  (* newest first *)
+  mutable facts : Typing_facts.t;
+  mutable signature_order : (int * position) list;  (* each function's number and position, newest first *)
+  mutable pending : position Bindings.t;
+  mutable deferred : deferred list;  (* newest first *)
+  mutable bodies_met : int;
+  mutable literal_target : Binding.t option;
+  free_ends : (int, position) Hashtbl.t;  (* settle's: where a literal operator's free walk left [here], by its offset *)
+  mutable test_ends : (Ast.expression * position) list;  (* settle's: where a literal ternary's test left [here], by the test *)
+}
+
+let start ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals =
+  { classes; typed_names; signatures; expect_spans; is_typed_program; written_methods; power_literals;
+    bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
+    literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; expects_met = Hashtbl.create 8; frames = []; findings = [];
+    here = { line = 1; column = 1; offset = 0; origin = Written }; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
+    signature_order = []; pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
+    free_ends = Hashtbl.create 16; test_ends = [] }
+
+let variable_binding state variable = match Hashtbl.find_opt state.bindings variable with Some binding -> binding | None -> Local Unassigned
+
+(* A variable's binding, set where its declaration is met (working state:
+   an untyped local's type is its initializer's for its whole life). *)
+let bound state variable binding = Hashtbl.replace state.bindings variable binding
+
+let with_declared state at variable =
+  state.declared <- (at, variable) :: state.declared;
+  Hashtbl.replace state.declared_places variable at
+
+let refused state at why = state.findings <- Fault { rule = Typing; why = "type: " ^ why; position = at } :: state.findings
+
+let said_refused state at why = state.findings <- Fault { rule = Typing; why; position = at } :: state.findings
+
+let coercion_refused state at why = state.findings <- Coercion_fault { rule = Typing; why = "type: " ^ why; position = at } :: state.findings
+
+let add_trap state ~at ~span ~operation =
+  let anchor : Trap.anchor = { span; operator = at } in
+  state.findings <- Trap_met { position = at; operation; anchor } :: state.findings
+
+(* An operation's type kept, when it is proved (Declared or Plain): the
+   table is insert-only, so a site met twice is kava's bug. *)
+let add_operation_shape state operation position (known : Known.known) =
+  match known with
+  | Declared shape | Plain shape -> state.facts <- Typing_facts.operation_added state.facts { operation; position } shape
+  | Literal | Unassigned | Unknown _ -> ()
+
+let signature_at state (position : position) : Typing_shapes.function_types =
+  match Hashtbl.find_opt state.signatures position.offset with Some signature -> signature | None -> { name = None; parameters = []; result = Untyped_result }
+
+let is_typed_code state : bool = match state.frames with { result = Untyped_result; _ } :: _ -> false | _ :: _ -> true | [] -> state.is_typed_program
+
+let is_held_code state : bool =
+  match state.frames with [] -> is_typed_code state | frames -> List.exists (fun frame -> frame.result <> Typing_shapes.Untyped_result) frames
+
+let has_typed_parameter (signature : Typing_shapes.function_types) : bool = List.exists (fun (parameter : Typing_shapes.parameter_types) -> parameter.shape <> None) signature.parameters
+
+let is_typed_class state class_name : bool = match Class_table.class_named state.classes class_name with Some facts -> facts.is_typed | None -> false
+
+let rec constructor_types state class_name : Typing_shapes.function_types =
+  match Class_table.class_named state.classes class_name with
+  | Some facts when facts.constructor_position.origin = Lexer.Written -> signature_at state facts.constructor_position
+  | Some { parent_name = Some parent; _ } -> constructor_types state parent
+  | _ -> { name = None; parameters = []; result = Untyped_result }
+
+let write_rule = function
+  | Typed shape | Local (Declared shape) -> `Held shape
+  | Local (Plain shape) when Typing_shapes.is_changeable shape -> `Inferred shape
+  | Local (Plain shape) -> `Held shape
+  | Local Literal -> `Starts_as_literal
+  | Local _ -> `Free
+  | Parameter | Callable _ -> `Unwritable
+
+(* A function met: its body is walked at the end of the body it is written
+   in; its findings stand here. *)
+let function_met state (definition : Ast.function_definition) =
+  let number = state.bodies_met in
+  state.bodies_met <- number + 1;
+  state.deferred <- { number; definition; frames = state.frames; here = state.here; in_class = state.in_class } :: state.deferred;
+  state.findings <- Body number :: state.findings

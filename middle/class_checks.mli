@@ -16,3 +16,6 @@ val checked_classes : Reader_facts.t -> Resolve.resolved_program -> (Class_table
 (* The class names a type names, inside arrays, records and a Map's
    values (KavaTypingClasses.classes_named). *)
 val classes_named : Kava_types.shape -> string list
+
+(* A reader's signature as typing reads it (its name none). *)
+val function_types : Reader_facts.signature -> Typing_shapes.function_types

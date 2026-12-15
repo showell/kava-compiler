@@ -316,3 +316,175 @@ let class_refusal_text refusal =
   | Method_retyped { class_name; member_name; own; inherited } ->
     member class_name member_name
       ("is " ^ signature_text member_name own ^ ", and the method it overrides is " ^ signature_text member_name inherited ^ ": " ^ keeps)
+
+(* ---- The walk's refusals (KavaTypingExpressions, Declarations,
+   Statements, Functions, Reads, Locals), each without its `type: `,
+   which the state adds. ---- *)
+
+let decimal_literal_refusal shape value =
+  "this literal is spelled with a decimal point or an exponent, and an " ^ name shape ^ " takes an integer literal: write `" ^ Expression_text.number_text value ^ "`"
+
+let negative_zero_refusal shape = "an " ^ name shape ^ " has no -0: write `0`"
+
+let i32_range_text = "from " ^ Printf.sprintf "%.0f" Kava_integers.i32_range.low ^ " to " ^ Printf.sprintf "%.0f" Kava_integers.i32_range.high
+
+let i32_literal_range_refusal value = "`" ^ Expression_text.number_text value ^ "` is out of i32's range, " ^ i32_range_text ^ ": type it `i64`"
+
+let global_read_refusal global = "`" ^ global ^ "` reaches every builtin by another name: call a builtin by its own name, where the rules hold it"
+
+let read_early_refusal local (declared : Lexer.source_position) =
+  "`" ^ local ^ "` is declared at line " ^ string_of_int declared.line ^ "; JavaScript throws if it's read before then: move the declaration up"
+
+let function_value_refusal function_name =
+  "`" ^ function_name ^ "` has a typed parameter, so it is called only by its name: it can't be taken as a value, since Kava has no function type yet: call `"
+  ^ function_name ^ "(...)`"
+
+let literal_given_refusal (given : Typing_state.literal_given) =
+  let starts = "`" ^ given.local_name ^ "` starts as an integer literal, which gives it no type" in
+  let fix =
+    match given.widest with
+    | Meets met -> "type `" ^ given.local_name ^ "` where it is declared: `let " ^ given.local_name ^ ": " ^ name met ^ " = ...`"
+    | Apart (one, other) ->
+      "no one type holds both " ^ Typing_shapes.articled_name one ^ " and " ^ Typing_shapes.articled_name other ^ ": write one to a typed local of its own"
+  in
+  "type: " ^ starts ^ ", and `" ^ given.text ^ "` gives it " ^ Typing_shapes.articled_name given.first ^ ": " ^ fix
+
+let written_value_refusal ~written ~value ~local why = "`" ^ written ^ "` writes `" ^ value ^ "` to `" ^ local ^ "`: " ^ why
+
+let own_local_refusal ~text ~what ~local ~typed ~(declared : Lexer.source_position option) =
+  let declaration = match declared with Some place -> "its declaration at line " ^ string_of_int place.line | None -> "its declaration" in
+  "`" ^ text ^ "` is " ^ what ^ ", and `" ^ local ^ "` " ^ typed ^ ", the type " ^ declaration ^ " gave it: write the value to a local of its own"
+
+let inferred_array_text = "an array written with no type, which untyped code may change"
+
+let kept_in_local_refusal ~local ~untyped shape =
+  let named = name shape and typed_value = Typing_shapes.articled_name shape in
+  let hides = "so " ^ typed_value ^ " written to it would hide a typed value from the rules" in
+  let fix =
+    "type `" ^ local ^ "` where it is declared, if every value it holds is " ^ typed_value ^ " (`let " ^ local ^ ": " ^ named
+    ^ " = ...`), or write the value to a typed local of its own"
+  in
+  "`" ^ local ^ "` " ^ untyped ^ ", " ^ hides ^ ": " ^ fix
+
+let kept_typed_refusal ~text shape place =
+  let named = name shape in
+  let fix =
+    match place with
+    | Function_result _ -> "give it the result type `" ^ named ^ "`"
+    | Local_method (_, receiver) -> "type `" ^ receiver ^ "` where it is declared, as what it holds: `const " ^ receiver ^ ": <its type> = ...`"
+    | Function_value _ -> "call the function by its own name, or keep a closure's state in a record and pass it to named functions"
+    | Untyped_parameter_place _ | Untyped_parameters _ | Parameter_missing _ -> "type that parameter as `" ^ named ^ "`"
+    | Enclosing_array | Enclosing_object -> "write it with a type: `const written: <its type> = ...`"
+    | Joined { fix = Type_the_place; other; _ } ->
+      "give the place the value goes to the type `" ^ named ^ "`, so `" ^ Expression_text.spelling other ^ "` takes it: `const <its name>: " ^ named ^ " = ...`"
+    | Joined { fix = Type_the_name local; _ } -> "type `" ^ local ^ "` where it is declared: `let " ^ local ^ ": " ^ named ^ " = ...`"
+    | Joined { fix = Type_the_parameter parameter; _ } -> "type the parameter `" ^ parameter ^ "`: `" ^ parameter ^ ": " ^ named ^ "`"
+    | Joined { fix = Other_type theirs; other; _ } ->
+      "`" ^ Expression_text.spelling other ^ "` is " ^ name theirs ^ ", another type: keep the two apart, each in a local of its own type"
+    | Joined { fix = Type_the_source; other; _ } -> "annotate where `" ^ Expression_text.spelling other ^ "` comes from as `" ^ named ^ "`"
+    | _ -> "type that value as the type it holds, or keep `" ^ text ^ "` from it"
+  in
+  "`" ^ text ^ "` is " ^ named ^ ", and " ^ untyped_place_text place ^ ", so untyped code could change it: " ^ fix
+
+let rest_array_refusal ~text ~array ~place shape =
+  "`" ^ text ^ "` is " ^ name array ^ ", and " ^ place ^ " is " ^ name shape ^ ": each argument there is one item: pass its items one by one"
+
+let shared_item_refusal ~text array =
+  "`" ^ text ^ "`: an item read of a " ^ name array ^ " would share the item, which can change: loop with `for (const item of ...)`, where each item is lent in place"
+
+let field_missing_refusal ~object_text record key =
+  "`" ^ object_text ^ "` is " ^ name record ^ ", which has no field `" ^ key ^ "`: add `" ^ key ^ "` to its type"
+
+let method_value_refusal ~text class_name =
+  "`" ^ text ^ "` is a method of class `" ^ class_name ^ "`, whose `this` is typed: as a value it could be called with any other `this`: call it, `" ^ text
+  ^ "(...)`, or hand on a function that does, `() => " ^ text ^ "()`"
+
+let field_called_refusal ~text ~key class_name = "`" ^ text ^ "`: `" ^ key ^ "` is a field of class `" ^ class_name ^ "`, not a method: call a method it declares"
+
+let method_missing_refusal ~text ~key class_name = "`" ^ text ^ "`: class `" ^ class_name ^ "` has no method `" ^ key ^ "`: declare it among its members"
+
+let field_undeclared_refusal ~text ~key class_name =
+  "`" ^ text ^ "`: class `" ^ class_name ^ "` declares no field `" ^ key ^ "`: declare it among `" ^ class_name ^ "`'s members: `" ^ key
+  ^ ": <its type> = <a literal>;`"
+
+let extra_field_refusal ~key record = "this object has a field `" ^ key ^ "`, which `" ^ name record ^ "` lacks: drop it, or add it to the type"
+
+let later_spread_refusal = "a record update spreads one record first, then its new fields: write `{ ...a, f: v }`"
+
+let lacking_field_refusal ~field_name record = "this object lacks the field `" ^ field_name ^ "` of `" ^ name record ^ "`: write `" ^ field_name ^ ": ...`"
+
+let misspelled_operand_refusal ~text shape value =
+  "`" ^ text ^ "`: a literal is spelled with a decimal point or an exponent, and an " ^ name shape ^ " takes an integer literal: write `"
+  ^ Expression_text.number_text value ^ "`"
+
+let power_assignment_refusal = "`**=` isn't built: write `x = x ** e`"
+
+let power_range_refusal ~literal (integer_type : Kava_integers.integer_type) =
+  let range = Kava_integers.range integer_type in
+  "`" ^ literal ^ "` is out of " ^ name (Whole integer_type) ^ "'s range, from " ^ Printf.sprintf "%.0f" range.low ^ " to " ^ Printf.sprintf "%.0f" range.high
+  ^ ": no integer type holds it"
+
+let power_refusal power_text = "`" ^ power_text ^ "` isn't an integer power: " ^ power_allowed
+
+let mixed_refusal ~text ~operator ~narrow one other =
+  let convert = if one = Kava_types.Number || other = Kava_types.Number then "toNumber" else "toI64" in
+  let is_rounded : bool = (one = Whole I64 || other = Whole I64) && (one = Number || other = Number) in
+  let reason = if is_rounded then ", and an i64 can exceed 2^53, where a number may round it" else "" in
+  "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ reason ^ ": convert one (`" ^ convert ^ "(" ^ Expression_text.spelling narrow ^ ")`)"
+
+let bitwise_refusal ~text shape = "`" ^ text ^ "` takes i32s, and its operands are " ^ name shape ^ ": JavaScript would cut their bits to 32: convert them, `toI32(...)`"
+
+let scalar_operands_refusal ~text ~operator shape = "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name shape ^ "s, which aren't numbers"
+
+let integer_division_refusal ~text ~left ~right shape =
+  "`" ^ text ^ "` divides " ^ name shape ^ "s, and its answer is a fraction: write `divTrunc(" ^ Expression_text.spelling left ^ ", " ^ Expression_text.spelling right
+  ^ ")`, or convert both (`toNumber`)"
+
+let bit_not_refusal ~operand shape =
+  let text = Expression_text.spelling operand in
+  "`~" ^ text ^ "` takes an i32, and `" ^ text ^ "` is " ^ name shape ^ ": JavaScript would cut its bits to 32: convert it, `toI32(...)`"
+
+let typed_function_assigned_refusal local = "`" ^ local ^ "` has a typed parameter: it takes no new value: declare a new name"
+
+let step_refusal ~text ~local shape = "`" ^ text ^ "` steps a number, and `" ^ local ^ "` is " ^ name shape
+
+let typed_member_reach_refusal ~text ~object_text method_name =
+  "`" ^ text ^ "`: `" ^ object_text ^ "` has no known type, and a typed class has a member `" ^ method_name ^ "`, which this call could reach: type `" ^ object_text ^ "`"
+
+let spread_parameters_refusal function_name = "a spread can't give `" ^ function_name ^ "`'s typed parameters their values: pass each one"
+
+let missing_argument_refusal ~function_name ~parameter shape = "`" ^ function_name ^ "`'s parameter `" ^ parameter ^ "` is " ^ name shape ^ ", and this call gives it no value"
+
+let spread_place_refusal shape = "a spread into a " ^ name shape ^ "'s place isn't proved: write each argument out"
+
+let rest_type_refusal ~parameter shape =
+  let spelled = Kava_types.spelling shape in
+  "`..." ^ parameter ^ "` holds an array of the arguments from its place on, and `" ^ spelled ^ "` is no array's type: type it `" ^ spelled ^ "[]`"
+
+let named_function_expression_refusal self_name =
+  "the named function expression `" ^ self_name ^ "` isn't typed by kava yet: declare `function " ^ self_name ^ "(...)` by name and call it"
+
+let function_taken_refusal = "a function with a typed parameter is called only by its name, so it can't be taken as a value here: declare it by name and call it"
+
+let reaches_end_refusal function_name shape =
+  let named = function_name_text function_name in
+  named ^ " can reach its end, which gives `undefined`, and its result is " ^ name shape ^ ": end each way with a `return`"
+
+let valueless_refusal local shape = "`" ^ local ^ "` is " ^ name shape ^ ", and it has no value: write `= <a value>`"
+
+let throw_refusal = "`throw` is refused in typed KavaScript, since a typed program catches nothing: return a value that says what went wrong, or let a trap stop the program"
+
+let try_refusal = "`try` is refused in typed KavaScript, since a trap can't be caught: return a value that says what went wrong, and test it where it is called"
+
+let comparator_answer_refusal text =
+  "a comparator answers a number, which `sort` orders by, and `" ^ text ^ "` isn't one: write `(a, b) => a - b`, or `a < b ? -1 : 1`"
+
+let void_return_refusal function_name =
+  let named = function_name_text function_name in
+  named ^ "'s result is `void`, so a `return` gives no value: write `return;`, or give " ^ named ^ " its result's type"
+
+let result_place function_name = match function_name with Anonymous -> "the function's result" | _ -> function_name_text function_name ^ "'s result"
+
+let expect_refusal ~text known = "an `expect` states a boolean, and `" ^ text ^ "` is " ^ known_text known ^ ": compare it (`===`)"
+
+let unmet_expect_refusal = "type: an `expect` states a comparison or a call, not a lone literal"

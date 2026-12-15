@@ -97,3 +97,58 @@ type class_refusal =
 
 (* A class check's refusal text, `type: ` first. *)
 val class_refusal_text : class_refusal -> string
+
+(* The walk's refusals (KavaTypingExpressions, Declarations, Statements,
+   Functions, Reads, Locals), each the Roc's text byte for byte, without
+   its `type: ` (Typing_state adds it) unless it is a whole fault's. *)
+val decimal_literal_refusal : Kava_types.shape -> float -> string
+val negative_zero_refusal : Kava_types.shape -> string
+val i32_literal_range_refusal : float -> string
+val global_read_refusal : string -> string
+val read_early_refusal : string -> Lexer.source_position -> string
+val function_value_refusal : string -> string
+val literal_given_refusal : Typing_state.literal_given -> string
+val written_value_refusal : written:string -> value:string -> local:string -> string -> string
+val own_local_refusal : text:string -> what:string -> local:string -> typed:string -> declared:Lexer.source_position option -> string
+val inferred_array_text : string
+val kept_in_local_refusal : local:string -> untyped:string -> Kava_types.shape -> string
+val kept_typed_refusal : text:string -> Kava_types.shape -> Known.untyped_place -> string
+val rest_array_refusal : text:string -> array:Kava_types.shape -> place:string -> Kava_types.shape -> string
+val shared_item_refusal : text:string -> Kava_types.shape -> string
+val field_missing_refusal : object_text:string -> Kava_types.shape -> string -> string
+val method_value_refusal : text:string -> string -> string
+val field_called_refusal : text:string -> key:string -> string -> string
+val method_missing_refusal : text:string -> key:string -> string -> string
+val field_undeclared_refusal : text:string -> key:string -> string -> string
+val extra_field_refusal : key:string -> Kava_types.shape -> string
+val later_spread_refusal : string
+val lacking_field_refusal : field_name:string -> Kava_types.shape -> string
+val misspelled_operand_refusal : text:string -> Kava_types.shape -> float -> string
+val power_assignment_refusal : string
+val power_range_refusal : literal:string -> Kava_integers.integer_type -> string
+val power_refusal : string -> string
+val mixed_refusal : text:string -> operator:Ast.binary_operator -> narrow:Ast.expression -> Kava_types.shape -> Kava_types.shape -> string
+val bitwise_refusal : text:string -> Kava_types.shape -> string
+val scalar_operands_refusal : text:string -> operator:Ast.binary_operator -> Kava_types.shape -> string
+val integer_division_refusal : text:string -> left:Ast.expression -> right:Ast.expression -> Kava_types.shape -> string
+val bit_not_refusal : operand:Ast.expression -> Kava_types.shape -> string
+val typed_function_assigned_refusal : string -> string
+val step_refusal : text:string -> local:string -> Kava_types.shape -> string
+val typed_member_reach_refusal : text:string -> object_text:string -> string -> string
+val spread_parameters_refusal : string -> string
+val missing_argument_refusal : function_name:string -> parameter:string -> Kava_types.shape -> string
+val spread_place_refusal : Kava_types.shape -> string
+val rest_type_refusal : parameter:string -> Kava_types.shape -> string
+val named_function_expression_refusal : string -> string
+val function_taken_refusal : string
+val reaches_end_refusal : Known.function_name -> Kava_types.shape -> string
+val valueless_refusal : string -> Kava_types.shape -> string
+val throw_refusal : string
+val try_refusal : string
+val comparator_answer_refusal : string -> string
+val void_return_refusal : Known.function_name -> string
+
+(* A function's result as a place: `` `f`'s result ``, `the function's result`. *)
+val result_place : Known.function_name -> string
+val expect_refusal : text:string -> Known.known -> string
+val unmet_expect_refusal : string
