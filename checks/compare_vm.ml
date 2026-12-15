@@ -43,34 +43,45 @@ let captured run =
   | code -> Ok (Buffer.contents buffer, code)
   | exception e -> Error (Printexc.to_string e)
 
-(* Whether [l] is a counts line: the refresh's COUNTS,
-   `^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$`. *)
+let is_number w = w <> "" && String.for_all (fun c -> c >= '0' && c <= '9') w
+
+(* Whether [l] is a counts line, the program's own counts: the refresh's
+   COUNTS, `^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$`. *)
 let is_counts_line l : bool =
-  let number w = w <> "" && String.for_all (fun c -> c >= '0' && c <= '9') w in
   match String.split_on_char ' ' l with
-  | [ "js-vm:"; "steps"; a; "cells"; b; "live"; c; "collections"; d ] -> number a && number b && number c && number d
+  | [ "js-vm:"; "steps"; a; "cells"; b; "live"; c; "collections"; d ] -> is_number a && is_number b && is_number c && is_number d
   | _ -> false
 
-(* The counts line of a `--counts` run, `none` when it has none, or why it
-   is out of place: it must stand where JsVm.roc prints it, after the
-   program's lines, the last line of a run that exits 0 and the last but one
-   (the fault or the uncaught throw after it) of one that exits 1, and the
-   run without it must be [plain], the same run without `--counts`. *)
+(* Whether [l] is a start-up line, the builtins' cells before the first
+   step: the refresh's START_UP, `^js-vm start-up: cells [0-9]+ live [0-9]+$`. *)
+let is_start_up_line l : bool =
+  match String.split_on_char ' ' l with
+  | [ "js-vm"; "start-up:"; "cells"; a; "live"; b ] -> is_number a && is_number b
+  | _ -> false
+
+(* The counts of a `--counts` run, its start-up line and its counts line
+   (two lines, no final line break), `none` when it has neither, or why
+   they are out of place: they stand where js-vm prints them, together,
+   start-up first, after the program's lines, the last two lines of a run
+   that exits 0 and the two before the last (the fault or the uncaught
+   throw after them) of one that exits 1, and the run without them must be
+   [plain], the same run without `--counts`. *)
 let counts_apart ~plain printed code =
   let all = String.split_on_char '\n' printed in
-  let found = List.filteri (fun _ l -> is_counts_line l) all in
+  let found = List.filteri (fun _ l -> is_counts_line l || is_start_up_line l) all in
   match found with
   | [] -> if printed = plain then Ok "none" else Error "printed other than without --counts, and no counts line"
-  | [ line ] ->
+  | [ start_up; line ] when is_start_up_line start_up && is_counts_line line ->
     (* The lines before the final line break's empty piece. *)
     let count = List.length all - 1 in
     let at = fst (List.fold_left (fun (found, i) l -> ((if l = line then i else found), i + 1)) (-1, 0) all) in
-    let rest = String.concat "\n" (List.filteri (fun i _ -> i <> at) all) in
+    let rest = String.concat "\n" (List.filteri (fun i _ -> i <> at && i <> at - 1) all) in
     let wanted = if code = 0 then count - 1 else count - 2 in
-    if at <> wanted then Error (Printf.sprintf "its counts line is line %d of %d, not where js-vm prints it (exit %d)" (at + 1) count code)
-    else if rest <> plain then Error "printed other than without --counts, its counts line aside"
-    else Ok line
-  | _ -> Error "two counts lines"
+    if at <> wanted || at < 1 || List.nth all (at - 1) <> start_up then
+      Error (Printf.sprintf "its counts line is line %d of %d, not where js-vm prints it (exit %d), after its start-up line" (at + 1) count code)
+    else if rest <> plain then Error "printed other than without --counts, its counts lines aside"
+    else Ok (start_up ^ "\n" ^ line)
+  | _ -> Error "not one start-up line then one counts line"
 
 (* One comparison's verdict: None when equal, or the detail to print. *)
 let verdict path oracle_path got =

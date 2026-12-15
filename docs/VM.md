@@ -217,7 +217,7 @@ exists:
 | `.dump` (retired at the cutover's S8) | js-dump on every corpus program | Compile.program's bytecode, js-dump's format, or the compiler's refusal | V2, until the cutover |
 | `.places`, `.canvas-places` | oracles/roc/BytecodePlaces.roc (run by the places printer app, oracles/roc/PlacesDump.roc) on every input that compiles | the bytecode's places: each code's form and declarations, every placed instruction's `<line>:<column>`, the program's frame | V2, the backends' joins |
 | `.out` | js-vm on every corpus and refused program, console playground program and stripped kava program | stdout and the exit code | V5, end to end |
-| `.counts` | js-vm `--counts`, both schedules (`Doubling`, `--collect-at-every-allocation`) | steps, the heap's cells, live cells, collections: the allocator, the collector's schedule and its roots, exactly | V4, V5 |
+| `.counts` | js-vm `--counts`, both schedules (`Doubling`, `--collect-at-every-allocation`) | start-up's cells and live cells (the builtins, before the first step), then the program's own steps, cells, live cells, collections: the allocator, the collector's schedule and its roots, exactly | V4, V5 |
 | `.log` | js-canvas, as js/canvas.shale runs it | the canvas samples' logs (a copy of the goldens, checked equal at refresh) and canvas_rails' stops | V4's Canvas, V5, the drivers |
 
 Beside the corpus, **this repository's own inputs**, `oracles/vm-extra/*.js`,

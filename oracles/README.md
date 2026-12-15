@@ -162,9 +162,12 @@ the command printed, then a line `[exit <code>]`.
   are js/tests/*.js, js/tests/refused/*.js, the playground's console
   programs, and its kava programs as kava strips them
   (`<name>.kava.strip.js`, from `middle/`); beside each, `.out` (js-vm),
-  `.counts` and `.every.counts` (js-vm's `--counts` line, on the doubling
-  schedule and collecting at every allocation; `none` for a program that
-  never runs) and, for a program that compiles, `.places` (the bytecode's
+  `.counts` and `.every.counts` (js-vm's `--counts` lines, on the doubling
+  schedule and collecting at every allocation: `js-vm start-up: cells <n>
+  live <n>`, what the builtins take before the first step, then the
+  program's own `js-vm: steps <n> cells <n> live <n> collections <n>`, so a
+  new builtin moves only the first; `none` for a program that never runs)
+  and, for a program that compiles, `.places` (the bytecode's
   places: `roc/BytecodePlaces.roc`, run by the places printer,
   `roc/PlacesDump.roc`; docs/GATES.md, "The places oracle and its
   compare").

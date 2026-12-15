@@ -17,7 +17,8 @@
 --   `.every.counts`, every canvas input its `.log`, and nothing else is
 --   there but the places oracles; each output ends `[exit <code>]`, each
 --   counts file is a counts line or `none`, `none` on both schedules or on
---   neither; and the counts (inputs, outputs by exit code, counts lines,
+--   neither; a counts line is two lines, start-up's (START_UP) then the
+--   program's own (COUNTS); and the counts (inputs, outputs by exit code, counts lines,
 --   logs, rails) are the MANIFEST's;
 -- - places: every console input that compiles (its counts line is not
 --   `none`) has its `.places` and a refused one none; every canvas input
@@ -61,6 +62,14 @@ const EXTRA = "oracles/vm-extra"
 const KINDS = {"kava", "console", "canvas"}
 const CONSOLE_OUTPUTS = {".out", ".counts", ".every.counts"}
 const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
+const START_UP = "^js-vm start-up: cells [0-9]+ live [0-9]+$"
+
+-- Whether [text] (a counts file, trimmed) is its two counts lines:
+-- start-up's, then the program's own.
+function is_counts_text(text)
+  local both = lines(text)
+  return #both == 2 and re_find(both[1], START_UP) ~= nil and re_find(both[2], COUNTS) ~= nil
+end
 
 -- The MANIFEST's one-value line [name].
 function manifest_value(name)
@@ -185,7 +194,7 @@ function check_counts()
     local a = trim(read(i .. ".counts"))
     local b = trim(read(i .. ".every.counts"))
     for line in {a, b} do
-      if line ~= "none" and re_find(line, COUNTS) == nil then fail(WHO .. ": 3 vm counts: " .. i .. "'s counts are `" .. line .. "`, no counts line") end
+      if line ~= "none" and not is_counts_text(line) then fail(WHO .. ": 3 vm counts: " .. i .. "'s counts are `" .. line .. "`, not a start-up line then a counts line") end
     end
     if (a == "none") ~= (b == "none") then fail(WHO .. ": 3 vm counts: " .. i .. " has a counts line on one schedule alone") end
     if a == "none" then c.uncounted = c.uncounted + 1 else c.counted = c.counted + 1 end

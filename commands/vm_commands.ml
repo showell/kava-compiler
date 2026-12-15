@@ -78,7 +78,8 @@ let js_vm ~out src options =
     in
     (match options.counts_line with
      | Printed ->
-       out (Printf.sprintf "js-vm: steps %d cells %d live %d collections %d\n" outcome.steps outcome.cells outcome.live outcome.collections)
+       out (Printf.sprintf "js-vm start-up: cells %d live %d\n" outcome.start_up_cells outcome.start_up_live);
+       out (Printf.sprintf "js-vm: steps %d cells %d live %d collections %d\n" outcome.steps outcome.program_cells outcome.program_live outcome.collections)
      | Left_out -> ());
     match outcome.ending with
     | Vm.Finished -> 0

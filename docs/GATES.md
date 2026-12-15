@@ -322,8 +322,8 @@ written:
   line is a refusal or a rails stop alike, so every canvas input must
   compile: the refresh stops on one that doesn't, for the owner to
   decide); nothing else is there,
-  each output ends `[exit 0]` or `[exit 1]`, a counts file is a counts line
-  or `none` on both schedules alike, and the counts are the MANIFEST's
+  each output ends `[exit 0]` or `[exit 1]`, a counts file is a start-up
+  line then a counts line, or `none`, on both schedules alike, and the counts are the MANIFEST's
   (planted: `logs` misstated in the MANIFEST; failed, naming both counts).
 - *The stated refusals and stops*: each js/tests/refused program's `.out`
   ends `js: ` and what its first line states, exit 1, and each
@@ -439,9 +439,10 @@ js_canvas_main, with the arguments the refresh passed). Each console input
 plain, what it printed with `[exit <code>]` against `.out`; with
 `--counts`, its counts line (`none` for a program refused before it ran)
 against `.counts`; and with `--collect-at-every-allocation --counts`
-against `.every.counts`. A counts line must have the refresh's shape
-(COUNTS) and stand where js-vm prints it, last on exit 0 and last but one
-on exit 1, and each counted run without it must be the plain run, with
+against `.every.counts`. The counts must have the refresh's shapes
+(START_UP, then COUNTS, the program's own counts) and stand where js-vm
+prints them, together, last on exit 0 and just before the last line on
+exit 1, and each counted run without it must be the plain run, with
 its exit code. Each canvas input (a `.log` beside it) is recorded as
 js-canvas, a sample at goldens.txt's frames, keys and clicks, a rail at 3
 frames, against `.log`. It prints a line a kind (`vm out`, `vm counts`, `vm

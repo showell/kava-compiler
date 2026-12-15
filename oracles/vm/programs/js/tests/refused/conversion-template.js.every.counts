@@ -1,1 +1,2 @@
-js-vm: steps 3 cells 67 live 62 collections 15
+js-vm start-up: cells 42 live 42
+js-vm: steps 3 cells 25 live 20 collections 15

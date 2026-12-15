@@ -18,7 +18,13 @@ type session = { machine : Machine.machine; program : Bytecode.program }
 
 type standing = Running | Faulted of Rstr.t | Uncaught of Rstr.t
 
-type outcome = { ending : ending; steps : int; cells : int; live : int; collections : int }
+(* A run's counts. Start-up is what the builtins take before the program's
+   first step: start_up_cells cells issued, start_up_live of them live (all
+   of them: the builtins are roots for the whole run and their properties
+   can't be written). program_cells and program_live are the cells issued
+   and live at the end less start-up's, so a new builtin moves only the
+   start-up counts. *)
+type outcome = { ending : ending; steps : int; start_up_cells : int; start_up_live : int; program_cells : int; program_live : int; collections : int }
 
 type answered = { machine : Machine.machine; value : Heap.value }
 
@@ -1279,13 +1285,16 @@ end)
 end
 
 (* port-suspect 4 long-function: 44 lines (Roc line 142) *)
-let start_effect (host : Canvas.host) (program : Bytecode.program) (settings : settings) : session =
-begin
+(* The machine before the program's first step: the builtins made, nothing run. *)
+let started_machine (program : Bytecode.program) (settings : settings) : Machine.machine =
 let ({ store = store; values = builtins; _ } : Builtin_rules.globals_result) = (Builtin_rules.globals ((Heap_store.created ())) ((settings).library)) in
 let schedule = (match (settings).collecting with
 | Doubling -> (Machine.Doubling : Machine.schedule)
 | Every_allocation -> Machine.Every_allocation) in
-let begun = (Machine.started ~store ~builtins ~main:(program : Bytecode.program).main ~schedule ~step_limit:(settings : settings).steps ~effect_limit:(settings : settings).effects) in
+(Machine.started ~store ~builtins ~main:(program : Bytecode.program).main ~schedule ~step_limit:(settings : settings).steps ~effect_limit:(settings : settings).effects)
+
+let start_effect_from (host : Canvas.host) (program : Bytecode.program) (settings : settings) (begun : Machine.machine) : session =
+begin
 let main = (Machine.code_of (program) ((program : Bytecode.program).main)) in
 let entered = (Instructions.frame_filled (begun) (({ code = main; given = 0; boxes = Rlist.empty } : Instructions.frame_filled_argument))) in
 let finished = (loop_effect (host) (program) (entered) (0)) in
@@ -1300,9 +1309,16 @@ end)
 ({ machine = machine; program = program } : session)
 end
 
+let start_effect (host : Canvas.host) (program : Bytecode.program) (settings : settings) : session =
+(start_effect_from host program settings (started_machine program settings))
+
 let run_effect (host : Canvas.host) (program : Bytecode.program) (settings : settings) : outcome =
 begin
-let ({ machine = begun; program = _; _ } : session) = (start_effect (host) (program) (settings)) in
+let started = (started_machine program settings) in
+(* Read before the first step: the machine is mutated as it runs. *)
+let start_up_cells = (Heap_store.cells_issued ((Machine.store started))) in
+let start_up_live = (Machine.live_count started) in
+let ({ machine = begun; program = _; _ } : session) = (start_effect_from (host) (program) (settings) (started)) in
 let ended = (drained_effect (host) (program) (begun)) in
 let ending = (match (standing_of (ended)) with
 | Running -> (Finished)
@@ -1310,7 +1326,8 @@ let ending = (match (standing_of (ended)) with
 | Uncaught (line) -> ((Uncaught (line) : ending))) in
 let live = (Machine.live_count ended) in
 let collections = (Machine.collections ended) in
-({ ending = ending; steps = (Machine.steps ended); cells = (Heap_store.cells_issued ((Machine.store ended))); live = live; collections = collections } : outcome)
+if live < start_up_live then Crash.crash (Printf.sprintf "Vm.run_effect: %d cells live at the end, fewer than start-up's %d: a start-up cell was freed, so the program's counts can't be start-up's less" live start_up_live);
+({ ending = ending; steps = (Machine.steps ended); start_up_cells; start_up_live; program_cells = (Heap_store.cells_issued ((Machine.store ended))) - start_up_cells; program_live = live - start_up_live; collections = collections } : outcome)
 end
 
 let tick_effect (host : Canvas.host) (session : session) (seconds : float) (limits : limits) : session =

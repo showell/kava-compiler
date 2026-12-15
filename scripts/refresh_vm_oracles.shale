@@ -27,9 +27,15 @@
 --   its `kava` programs as kava strips them (`<name>.kava.strip.js`,
 --   copied from oracles/middle, which kava wrote at the same commit):
 --   - `<input>.out`: js-vm on the text;
---   - `<input>.counts`: js-vm --counts, its counts line alone (`js-vm:
---     steps <n> cells <n> live <n> collections <n>`), or `none` for a
---     program the parser or the compiler refuses, which runs nothing;
+--   - `<input>.counts`: js-vm --counts, its counts as two lines, or
+--     `none` for a program the parser or the compiler refuses, which runs
+--     nothing. Line 1, `js-vm start-up: cells <n> live <n>`, is what the
+--     builtins take before the first step, a fact about this repository's
+--     VM: its own run of the empty program (commands/js_vm.exe). Line 2,
+--     `js-vm: steps <n> cells <n> live <n> collections <n>`, is the
+--     program's own: the Roc's one counts line less the Roc's start-up,
+--     its counts on the empty program (split_counts), so a new builtin
+--     here moves line 1 alone;
 --   - `<input>.every.counts`: the same with --collect-at-every-allocation,
 --     whose output but for that line must be `.out` exactly (a root the
 --     collector misses shows as a difference), or the refresh stops;
@@ -104,6 +110,7 @@ const WATCHED = {"js/roc", "roc-version"}
 const SOURCES = {"js/tests", "playground_kava_programs", "playground_canvas_goldens", "js/playground.shale"}
 const RUN_MS = 300000
 const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
+const START_UP = "^js-vm start-up: cells [0-9]+ live [0-9]+$"
 -- The places printer: the app and the module it runs, and the folder of
 -- roc-js-interpreter they are staged in for the build (untracked, taken away
 -- however the build ends).
@@ -168,6 +175,43 @@ function counts_apart(out, label)
   return {text = sub(out, 1, at - 1) .. sub(out, at + #found + 1), counts = found}
 end
 
+-- The Roc's counts on the empty program, its start-up: {cells, live}.
+function roc_start_up(exe, label)
+  local r = ran({exe, "", "--counts"}, label .. " on the empty program")
+  local m = re_find(r.out, "^js-vm: steps 0 cells ([0-9]+) live ([0-9]+) collections 0\n$")
+  if r.code ~= 0 or m == nil then fail(WHO .. ": " .. label .. " on the empty program printed `" .. r.out .. "`, not one counts line of 0 steps") end
+  return {cells = parse_int(m.groups[1]), live = parse_int(m.groups[2])}
+end
+
+-- This repository's VM's start-up line, from its run of the empty program
+-- on [collecting] ("" or "--collect-at-every-allocation").
+function our_start_up_line(collecting)
+  local argv = {"dune", "exec", "--root", ".", "--no-build", "commands/js_vm.exe", "--", ""}
+  if collecting ~= "" then push(argv, collecting) end
+  push(argv, "--counts")
+  local r = must(run(argv, {timeout_ms = 60000, whole = 4000}))
+  local all = lines(trim(r.out))
+  if #all ~= 2 or re_find(all[1], START_UP) == nil or re_find(all[2], "^js-vm: steps 0 cells 0 live 0 collections 0$") == nil then
+    fail(WHO .. ": commands/js_vm.exe on the empty program printed `" .. r.out .. "`, not a start-up line then a counts line of nothing")
+  end
+  return all[1]
+end
+
+-- The one home of the split: the Roc's counts line [line] as a counts
+-- file's text, [ours] (our start-up line) then the program's own counts,
+-- the Roc's less [roc] (the Roc's start-up). `none` stays `none`. A run
+-- whose cells or live are below the Roc's start-up stops the refresh: a
+-- start-up cell was freed, so subtracting would lie.
+function split_counts(line, roc, ours, label)
+  if line == "none" then return "none\n" end
+  local m = re_find(line, "^js-vm: steps ([0-9]+) cells ([0-9]+) live ([0-9]+) collections ([0-9]+)$")
+  if m == nil then fail(WHO .. ": " .. label .. ": `" .. line .. "` is no counts line") end
+  local cells = parse_int(m.groups[2])
+  local live = parse_int(m.groups[3])
+  if cells < roc.cells or live < roc.live then fail(WHO .. ": " .. label .. ": `" .. line .. "` is below the Roc's start-up (cells " .. roc.cells .. " live " .. roc.live .. "): a start-up cell was freed") end
+  return ours .. "\njs-vm: steps " .. m.groups[1] .. " cells " .. (cells - roc.cells) .. " live " .. (live - roc.live) .. " collections " .. m.groups[4] .. "\n"
+end
+
 -- An input's places: the printer [exe] on [library_name], written to
 -- [path] when it compiles (exit 0); nothing written when it is refused
 -- (exit 1). True when written.
@@ -218,6 +262,10 @@ function main()
   if mdm == nil or mdm.group ~= middle_digest then fail(WHO .. ": " .. MIDDLE .. "/programs is not its MANIFEST's digest; run scripts/middle_oracles_gate.shale: " .. md.out) end
 
   local vm = built("js/roc/JsVm.roc", "js-vm")
+  must(run({"dune", "build", "--root", ".", "commands/js_vm.exe"}, {timeout_ms = 300000, tail = 20}))
+  local roc = roc_start_up(vm.exe, "js-vm --counts")
+  local ours = our_start_up_line("")
+  local ours_every = our_start_up_line("--collect-at-every-allocation")
   local canvas = built("js/roc/JsCanvas.roc", "js-canvas")
   local printer_status = {"git", "status", "--porcelain", "--"}
   for f in PRINTER_FILES do push(printer_status, f) end
@@ -274,13 +322,13 @@ function main()
     local counted = ran({vm.exe, i.text, "--counts"}, "js-vm --counts " .. i.path)
     local apart = counts_apart(counted.out, "js-vm --counts " .. i.path)
     if apart.text .. "[exit " .. counted.code .. "]\n" ~= plain.text then fail(WHO .. ": js-vm --counts " .. i.path .. " printed other than js-vm, its counts line aside") end
-    create(at .. ".counts", apart.counts .. "\n")
+    create(at .. ".counts", split_counts(apart.counts, roc, ours, i.path .. ".counts"))
     if apart.counts == "none" then c.uncounted = c.uncounted + 1 else c.counted = c.counted + 1 end
     local every = ran({vm.exe, i.text, "--collect-at-every-allocation", "--counts"}, "js-vm --collect-at-every-allocation " .. i.path)
     local every_apart = counts_apart(every.out, "js-vm --collect-at-every-allocation " .. i.path)
     if every_apart.text .. "[exit " .. every.code .. "]\n" ~= plain.text then fail(WHO .. ": js-vm collecting at every allocation printed other than js-vm on " .. i.path .. ": a root the collector misses?") end
     if (every_apart.counts == "none") ~= (apart.counts == "none") then fail(WHO .. ": " .. i.path .. " has a counts line on one schedule alone") end
-    create(at .. ".every.counts", every_apart.counts .. "\n")
+    create(at .. ".every.counts", split_counts(every_apart.counts, roc, ours_every, i.path .. ".every.counts"))
     c.files = c.files + 3
     -- The places printer's refusal and js-vm's (no counts line) must agree:
     -- the gate reads `none` as the input's refusal.
