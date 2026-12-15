@@ -78,18 +78,6 @@ type verdict =
 let steps_after_cost_held = [ "enforced-only"; "typing"; "arity" ]
 let steps_after_cost_missing = [ "contracts"; "expects-cut" ]
 
-let verdict ~strip ~proved ~middle =
-  let unless_middle expected later = if middle = expected then later else Differs in
-  match proved with
-  | Proved_refuses { step; line } when line = strip ->
-    if step = "contracts" then unless_middle None Later_contracts else if middle = Some strip then Matched (compared_at step) else Differs
-  | _ when why_word strip <> Some "cost" -> Oracles_apart
-  | Proved_reads -> unless_middle None Later_cost
-  | Proved_refuses { step; line } ->
-    if List.mem step steps_after_cost_held then unless_middle (Some line) Later_cost
-    else if List.mem step steps_after_cost_missing then unless_middle None Later_cost
-    else Oracles_apart
-
 (* The oracles' half of [verdict]'s rule, with no middle: whether the
    committed strip refusal and `.proved` make the program a later layer's
    (U6's cost check, U7's contracts), whatever the middle now says of it:
@@ -103,3 +91,14 @@ let later_by_oracles ~strip ~proved =
   | Proved_reads -> Some Later_cost
   | Proved_refuses { step; _ } ->
     if List.mem step steps_after_cost_held || List.mem step steps_after_cost_missing then Some Later_cost else None
+
+(* [verdict]'s rule takes the later layers' half from [later_by_oracles],
+   its one home. *)
+let verdict ~strip ~proved ~middle =
+  let unless_middle expected later = if middle = expected then later else Differs in
+  match (later_by_oracles ~strip ~proved, proved) with
+  | Some Later_contracts, _ -> unless_middle None Later_contracts
+  | Some _, Proved_refuses { step; line } when List.mem step steps_after_cost_held -> unless_middle (Some line) Later_cost
+  | Some _, _ -> unless_middle None Later_cost
+  | None, Proved_refuses { line; step } when line = strip -> if middle = Some strip then Matched (compared_at step) else Differs
+  | None, _ -> Oracles_apart
