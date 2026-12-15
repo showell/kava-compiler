@@ -1860,6 +1860,70 @@ let () =
   if ratio >= 8.0 then Printf.printf "read at 32000 expects against 8000: median ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
   check "read at 32,000 expects takes under 8 times its time at 8,000 (a square would be 16)" (ratio < 8.0)
 
+(* ---- The canvas host's functions in typed code (Builtin_table's
+   `canvas` rows): each called right is typed, beside its near misses, a
+   call of another count and a string where a number goes (or a number
+   where a string goes). ---- *)
+
+let typed_outcome text =
+  match Kava_program.typed ~file:"t.kava" text with
+  | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  | Ok _ -> "typed"
+
+let () =
+  (* A typed function holding [call], given a number `n` and a string `s`. *)
+  let typed_call call = Printf.sprintf "function f(n: number, s: string): void {\n  %s;\n}\nf(1, \"red\");\n" call in
+  let step_of outcome = match String.index_opt outcome ' ' with Some at -> String.sub outcome 0 at | None -> outcome in
+  (* Typed code's arity refusals are the type rules', worded `arity:`. *)
+  let is_arity outcome : bool =
+    let words = " arity: `" in
+    let n = String.length words in
+    let rec found_at i = i + n <= String.length outcome && (String.sub outcome i n = words || found_at (i + 1)) in
+    step_of outcome = "typing" && found_at 0
+  in
+  (* name, a right call, a call of another count, a call with a mistyped argument *)
+  let calls =
+    [ ("background", "background(s)", "background(s, n)", "background(n)");
+      ("fill", "fill(s)", "fill()", "fill(n)");
+      ("noFill", "noFill()", "noFill(s)", "");
+      ("stroke", "stroke(s, n)", "stroke(s, n, n)", "stroke(s, s)");
+      ("noStroke", "noStroke()", "noStroke(n)", "");
+      ("line", "line(n, n, n, n)", "line(n, n, n)", "line(n, n, n, s)");
+      ("rect", "rect(n, n, n, n)", "rect(n, n, n)", "rect(s, n, n, n)");
+      ("circle", "circle(n, n, n)", "circle(n, n)", "circle(n, n, s)");
+      ("ellipse", "ellipse(n, n, n, n)", "ellipse(n, n, n)", "ellipse(n, s, n, n)");
+      ("text", "text(s, n, n, n)", "text(s, n)", "text(s, n, s)");
+      ("forward", "forward(n)", "forward()", "forward(s)");
+      ("back", "back(n)", "back(n, n)", "back(s)");
+      ("turn", "turn(n)", "turn()", "turn(s)");
+      ("penUp", "penUp()", "penUp(n)", "");
+      ("penDown", "penDown()", "penDown(n)", "");
+      ("goto", "goto(n, n)", "goto(n)", "goto(s, n)");
+      ("mouseX", "const x: number = mouseX()", "mouseX(n)", "");
+      ("mouseY", "const y: number = mouseY()", "mouseY(n)", "");
+      ("keyIsDown", "const down: boolean = keyIsDown(s)", "keyIsDown()", "keyIsDown(n)") ]
+  in
+  List.iter
+    (fun (name, right, miscounted, mistyped) ->
+      same_text (Printf.sprintf "the canvas's `%s` called right is typed" name) (typed_outcome (typed_call right)) "typed";
+      check (Printf.sprintf "near miss: `%s` of another count is refused by its arity" name) (is_arity (typed_outcome (typed_call miscounted)));
+      if mistyped <> "" then
+        same_text (Printf.sprintf "near miss: `%s` given the wrong kind is refused at typing" name) (step_of (typed_outcome (typed_call mistyped))) "typing")
+    calls;
+  same_text "`stroke` leaves its width out" (typed_outcome (typed_call "stroke(s)")) "typed";
+  same_text "`text` leaves its size out" (typed_outcome (typed_call "text(s, n, n)")) "typed";
+  same_text "`stroke` given three, its exact refusal" (typed_outcome (typed_call "stroke(s, n, n)"))
+    "typing 2:9 arity: `stroke` takes 1 to 2 arguments, and is given 3: pass exactly those";
+  same_text "a string where `line` takes a number, its exact refusal" (typed_outcome (typed_call "line(n, n, n, s)"))
+    "typing 2:17 type: `s` is a built-in's number, which it converts to one, but it is a string: write `Number(s)` of it";
+  same_text "`polygon` is refused in typed code, honestly" (typed_outcome (typed_call "polygon([[n, n], [n, n], [n, n]])"))
+    "typing 2:10 type: `polygon` takes an array of [x, y] arrays, which the type rules don't type for the canvas host yet: draw the polygon from untyped code, or as lines";
+  same_text "`onClick` is refused in typed code, honestly" (typed_outcome (typed_call "onClick(s)"))
+    "typing 2:10 type: `onClick` takes a function the canvas host calls later, which typed code can't hand to the host: call `onClick` from untyped code";
+  same_text "near miss: `stroke` of three in untyped code is refused at arity" (step_of (typed_outcome "stroke(\"red\", 1, 2);\n")) "arity";
+  same_text "near miss: `polygon` in untyped code is held as before" (typed_outcome "polygon([[1, 2], [3, 4], [5, 6]]);\n") "typed";
+  same_text "near miss: `stroke` of one in untyped code is held" (typed_outcome "stroke(\"red\");\n") "typed"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

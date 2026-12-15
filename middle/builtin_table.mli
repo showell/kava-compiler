@@ -46,6 +46,10 @@ val object_members : string list
    not named otherwise takes one number. *)
 val signature : builtin -> argument_rule list option
 
+(* How many of a built-in's last parameters a call may leave out, which
+   the host defaults: 1 for the canvas's `stroke` and `text`, else 0. *)
+val optional_count : builtin -> int
+
 (* Whether a builtin is a constant, read and never called: `Math.PI` and
    `Math.E`. *)
 val is_constant : builtin -> bool

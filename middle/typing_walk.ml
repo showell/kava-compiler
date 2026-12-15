@@ -1238,6 +1238,9 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
       match (name, slot) with
       | "String", Global _ -> Plain Text
       | "Number", Global _ -> Plain Number
+      (* The canvas host's readings (vm/vm.ml's Sense natives). *)
+      | ("mouseX" | "mouseY"), (Global _ | Undeclared) -> Plain Number
+      | "keyIsDown", (Global _ | Undeclared) -> Plain Boolean
       | _ -> unknown (Written code) (Unanswered name)
     end
   | Member { receiver = Name ("Math", Global _, _); key = method_name; _ } -> math_call state ~code ~method_name ~arguments ~at ~span

@@ -167,6 +167,10 @@ let parameters builtin argument_count =
   | None when is_constant builtin -> Error (constant_called builtin)
   | None when is_timer builtin -> Error (Printf.sprintf "`%s`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead" named)
   | None when builtin = Of_text "localeCompare" -> Error locale_compare_why
+  | None when builtin = Of_global "polygon" ->
+    Error "`polygon` takes an array of [x, y] arrays, which the type rules don't type for the canvas host yet: draw the polygon from untyped code, or as lines"
+  | None when builtin = Of_global "onClick" || builtin = Of_global "onCollect" ->
+    Error (Printf.sprintf "`%s` takes a function the canvas host calls later, which typed code can't hand to the host: call `%s` from untyped code" named named)
   | None -> Error (Printf.sprintf "kava doesn't know `%s`'s types yet: write what it does with the built-ins it knows, or out of typed code" named)
   | Some fixed -> Ok (List.filteri (fun i _ -> i < argument_count) fixed)
 
@@ -221,19 +225,22 @@ let shared_fix method_name receiver =
 
 (* Why a call doesn't pass the [wanted] count of the built-in [named], or
    nothing; the refusal's kind, `arity:`, is said here. *)
-let count_fault ~named ~wanted ~instead given =
+let count_fault ?(optional = 0) ~named ~wanted ~instead given =
   let noun = if wanted = 1 then "argument" else "arguments" in
-  let wanted_said = if wanted = 0 then "no arguments" else Printf.sprintf "exactly %d %s" wanted noun in
+  let fewest = wanted - optional in
+  let wanted_said =
+    if wanted = 0 then "no arguments" else if optional = 0 then Printf.sprintf "exactly %d %s" wanted noun else Printf.sprintf "%d to %d arguments" fewest wanted
+  in
   let said = Printf.sprintf "arity: `%s` takes %s" named wanted_said in
   if given.has_spread then Error (Printf.sprintf "%s, and a spread passes any number: %s" said instead)
-  else if given.argument_count <> wanted then Error (Printf.sprintf "%s, and is given %d: %s" said given.argument_count instead)
+  else if given.argument_count < fewest || given.argument_count > wanted then Error (Printf.sprintf "%s, and is given %d: %s" said given.argument_count instead)
   else Ok ()
 
 let arity_fault builtin given =
   match signature builtin with
   | None when is_constant builtin -> Error (constant_called builtin)
   | None -> Ok ()
-  | Some fixed -> count_fault ~named:(builtin_text builtin) ~wanted:(List.length fixed) ~instead:(arity_fix builtin given.receiver) given
+  | Some fixed -> count_fault ~optional:(optional_count builtin) ~named:(builtin_text builtin) ~wanted:(List.length fixed) ~instead:(arity_fix builtin given.receiver) given
 
 let method_arity_fault method_name given =
   match (signature (Of_array method_name), signature (Of_text method_name)) with

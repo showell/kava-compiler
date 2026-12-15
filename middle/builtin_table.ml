@@ -17,15 +17,21 @@ type row_owner = Method_of of owner | Global
 type usage = Called of argument_rule list | Constant | Unlisted
 
 (* A builtin: its owner and name, its cost measure if the cost table names
-   it, and its usage. *)
-type row = { row_owner : row_owner; name : string; measure : measure option; usage : usage }
+   it, its usage, and how many of its last parameters a call may leave out
+   (`optional`, 0 for nearly every builtin). *)
+type row = { row_owner : row_owner; name : string; measure : measure option; usage : usage; optional : int }
 
-let row row_owner name measure parameters = { row_owner; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted) }
+let row row_owner name measure parameters = { row_owner; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted); optional = 0 }
+
+(* A canvas host function the VM provides (vm/builtin_rules.ml's
+   canvas_natives; its arguments as vm/canvas.ml reads them), called with
+   [parameters], the last [optional] of which the host defaults. *)
+let canvas ?(optional = 0) name parameters = { row_owner = Global; name; measure = None; usage = Called parameters; optional }
 
 (* A member of `Math` read as a number, costing one. The Roc's signature
    table gives it one Number parameter, as every unnamed `Math` member
    (KavaCoercions.roc:182); a constant is no function. *)
-let constant name = { row_owner = Method_of Math; name; measure = Some One; usage = Constant }
+let constant name = { row_owner = Method_of Math; name; measure = Some One; usage = Constant; optional = 0 }
 
 (* The rows: first the cost table's, in its order, one a method's owner
    (KavaCost.builtins lists `includes` once, for Array and String: two rows
@@ -113,7 +119,33 @@ let rows =
        refuses any other): each takes the object it reads. *)
     row (Method_of Object) "keys" None (Some [ Passed ]);
     row (Method_of Object) "values" None (Some [ Passed ]);
-    row (Method_of Object) "entries" None (Some [ Passed ]) ]
+    row (Method_of Object) "entries" None (Some [ Passed ]);
+    (* The canvas host's functions, in canvas_natives' order. A color is a
+       string (the host refuses one that isn't a CSS color's text); `text`'s
+       words are a string here, where the host takes a number too: typed
+       code writes `String(n)`. `stroke`'s width defaults to 1 and `text`'s
+       size to 16. `polygon` (an array of [x, y] arrays), `onClick` and
+       `onCollect` (a function the host calls later) have no row:
+       Coercions.parameters refuses them in typed code. *)
+    canvas "background" [ Text ];
+    canvas "fill" [ Text ];
+    canvas "noFill" [];
+    canvas ~optional:1 "stroke" [ Text; Number ];
+    canvas "noStroke" [];
+    canvas "line" [ Number; Number; Number; Number ];
+    canvas "rect" [ Number; Number; Number; Number ];
+    canvas "circle" [ Number; Number; Number ];
+    canvas "ellipse" [ Number; Number; Number; Number ];
+    canvas ~optional:1 "text" [ Text; Number; Number; Number ];
+    canvas "forward" [ Number ];
+    canvas "back" [ Number ];
+    canvas "turn" [ Number ];
+    canvas "penUp" [];
+    canvas "penDown" [];
+    canvas "goto" [ Number; Number ];
+    canvas "mouseX" [];
+    canvas "mouseY" [];
+    canvas "keyIsDown" [ Text ] ]
 
 (* The rows by (owner, name), each key inserted once. *)
 let by_key =
@@ -166,5 +198,7 @@ let signature builtin =
   (* Every other member of `Math` takes one number. *)
   | (Some { usage = Unlisted; _ } | None), Of_math _ -> Some [ Number ]
   | (Some { usage = Unlisted; _ } | None), _ -> None
+
+let optional_count builtin = match row_found builtin with Some r -> r.optional | None -> 0
 
 let is_constant builtin : bool = match row_found builtin with Some { usage = Constant; _ } -> true | Some { usage = Called _ | Unlisted; _ } | None -> false
