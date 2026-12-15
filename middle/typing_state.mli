@@ -45,7 +45,7 @@ type t = {
   classes : Class_table.t;
   typed_names : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
-  expect_spans : Edits.span list;
+  expect_spans : Edits.span array;  (* sorted by start; the spans never overlap *)
   is_typed_program : bool;
   written_methods : Bindings_facts.Names.t;
   power_literals : (int, string * string) Hashtbl.t;
@@ -78,6 +78,7 @@ val start :
   is_typed_program:bool ->
   written_methods:Bindings_facts.Names.t ->
   power_literals:(int, string * string) Hashtbl.t -> t
+val expect_span_at : t -> int -> Edits.span option
 val variable_binding : t -> Binding.t -> binding
 val bound : t -> Binding.t -> binding -> unit
 val with_declared : t -> position -> Binding.t -> unit

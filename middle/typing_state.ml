@@ -27,7 +27,7 @@ type t = {
   classes : Class_table.t;
   typed_names : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
-  expect_spans : Edits.span list;
+  expect_spans : Edits.span array;  (* sorted by start; the spans never overlap *)
   is_typed_program : bool;
   written_methods : Bindings_facts.Names.t;
   power_literals : (int, string * string) Hashtbl.t;
@@ -53,12 +53,29 @@ type t = {
 }
 
 let start ~tokens ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals =
+  let expect_spans = Array.of_list expect_spans in
+  Array.stable_sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) expect_spans;
   { tokens; classes; typed_names; signatures; expect_spans; is_typed_program; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
     literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
     pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
     literal_ends = Hashtbl.create 16 }
+
+(* The expect whose span holds a byte, by binary search: the spans are
+   sorted and never overlap, so the one starting last at or before the
+   byte is the only one that can hold it. *)
+let expect_span_at state offset : Edits.span option =
+  let spans = state.expect_spans in
+  let rec search low high =
+    (* spans.(low - 1) starts at or before [offset]; spans.(high) after it *)
+    if low >= high then low - 1
+    else
+      let middle = (low + high) / 2 in
+      if spans.(middle).Edits.start <= offset then search (middle + 1) high else search low middle
+  in
+  let index = search 0 (Array.length spans) in
+  if index >= 0 && offset < spans.(index).stop then Some spans.(index) else None
 
 let variable_binding state variable = match Hashtbl.find_opt state.bindings variable with Some binding -> binding | None -> Local Unassigned
 

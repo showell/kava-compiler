@@ -1625,11 +1625,11 @@ and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.fun
 (* ---- declarations and statements ---- *)
 
 let expect_held (state : State.t) code (known : known) =
-  if state.expect_spans <> [] && state.frames = [] then
+  if Array.length state.expect_spans > 0 && state.frames = [] then
     match first_place code with
     | None -> ()
     | Some at -> (
-      match List.find_opt (fun (span : Edits.span) -> span.start <= at.offset && at.offset < span.stop) state.expect_spans with
+      match State.expect_span_at state at.offset with
       | Some span ->
         Hashtbl.replace state.expects_met span.start ();
         if not (known = Declared Boolean || known = Plain Boolean) then State.refused state at (Typing_texts.expect_refusal ~text:(spelling code) known)

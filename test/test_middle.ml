@@ -1841,9 +1841,8 @@ let () =
 (* ---- Kava_program.read's time grows with the program, not its square ---- *)
 
 let () =
-  (* An untyped program: the type rules' walk meets each expect against
-     every span (Typing_walk.expect_held), a square of its own, so a typed
-     one would hide this step's growth behind it. *)
+  (* An untyped program, so the type rules' walk is left out: the typed
+     twin below holds that walk's growth. *)
   let program n = "const a = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
   let seconds n =
     let text = program n in
@@ -1861,6 +1860,30 @@ let () =
   let ratio = large /. Float.max small 0.001 in
   if ratio >= 8.0 then Printf.printf "read at 32000 expects against 8000: median ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
   check "read at 32,000 expects takes under 8 times its time at 8,000 (a square would be 16)" (ratio < 8.0)
+
+(* ---- Kava_program.typed's time grows with the program, not its square ---- *)
+
+let () =
+  (* The twin of read's growth: a typed program, so the type rules' walk
+     meets each expect (Typing_walk.expect_held) and finds its span. *)
+  let program n = "const a: number = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
+  let seconds n =
+    let text = program n in
+    let once () =
+      let started = Sys.time () in
+      (match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error _ -> ());
+      Sys.time () -. started
+    in
+    List.nth (List.sort compare [ once (); once (); once () ]) 1
+  in
+  same_text "the typed growth program types" (match Kava_program.typed ~file:"t.kava" (program 3) with Ok _ -> "typed" | Error refusal -> refusal.why) "typed";
+  let small = seconds 8_000 and large = seconds 32_000 in
+  let ratio = large /. Float.max small 0.001 in
+  (* The bound is 6, not read's 8: at these sizes the walk's linear work
+     still dominates, so a square search over the expects measured 7.5,
+     and the linear walk 3.9. *)
+  if ratio >= 6.0 then Printf.printf "typed at 32000 expects against 8000: median ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
+  check "typed at 32,000 expects takes under 6 times its time at 8,000 (a square search measured 7.5)" (ratio < 6.0)
 
 (* ---- The canvas host's functions in typed code (Builtin_table's
    `canvas` rows): each called right is typed, beside its near misses, a
