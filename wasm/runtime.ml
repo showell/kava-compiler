@@ -258,3 +258,12 @@ let reads ~first = String_reads.routines ~allocate:(first + allocate_routine)
    when [table_kept]. *)
 let area_bytes ~heap ~table_kept =
   Memory_layout.area_bytes ~heap ~table_kept ~table:Number_text.table_bytes
+
+(* Arguments.roc's routines, the group after the block, for what the
+   program uses, given the block's first, the two WASI imports' function
+   indexes, process.argv's global and Number's text's address. *)
+let arguments ~first ~uses ~sizes_import ~values_import ~global ~number_text_at =
+  let arrays_first = first + arrays_offset in
+  Arguments_runtime.routines ~uses ~allocate:(first + allocate_routine)
+    ~new_array:(arrays_first + new_array_routine) ~value_push:(arrays_first + value_push_routine)
+    ~sizes_import ~values_import ~global ~trap:(first + own_offset + trap_routine) ~number_text_at

@@ -115,7 +115,7 @@ type counts = {
   mutable stubs : int; mutable same_stubs : int;
   mutable not_ported : int;
   mutable kept : int; mutable same_kept : int;
-  mutable areas : int; mutable same_areas : int;
+  mutable areas : int; mutable same_areas : int; mutable constants : int; mutable same_constants : int;
   mutable differences : int;
 }
 
@@ -357,9 +357,11 @@ let () =
   let lines = String.split_on_char '\n' (read_file Sys.argv.(1)) in
   let folder = Sys.argv.(2) in
   let counts = { bodies = 0; same_bodies = 0; stubs = 0; same_stubs = 0; not_ported = 0;
-                 kept = 0; same_kept = 0; areas = 0; same_areas = 0;
+                 kept = 0; same_kept = 0; areas = 0; same_areas = 0; constants = 0; same_constants = 0;
                  differences = 0 } in
   let points = ref [] in
+  (* Number's text's address, from the constant line. *)
+  let number_text_at = ref 0 in
   let signatures = Array.make Runtime.count ({ parameters = []; results = [] } : function_type) in
   let routine_line ~what ~expected (entry : Runtime.entry) =
     let held same = if same then () else differ counts what in
@@ -383,7 +385,11 @@ let () =
     (fun line ->
       match String.split_on_char '\t' line with
       | [ "" ] | [ "wasm-runtime 2" ] -> ()
-      | [ "constant"; _; _ ] -> counts.not_ported <- counts.not_ported + 1
+      | [ "constant"; text; at ] ->
+          counts.constants <- counts.constants + 1;
+          number_text_at := int_of_string at;
+          if text = Arguments_runtime.number_text then counts.same_constants <- counts.same_constants + 1
+          else differ counts (Printf.sprintf "constant: oracle %S, ocaml %S" text Arguments_runtime.number_text)
       | [ "area-bytes"; heap; numbers; hex ] ->
           counts.areas <- counts.areas + 1;
           let heap = bit (field "heap" heap) and table_kept = bit (field "numbers" numbers) in
@@ -429,8 +435,24 @@ let () =
           routine_line ~what:(Printf.sprintf "reads first=%d %d %s" first index name)
             ~expected:(String.concat "\t" [ signature; locals; hex ])
             (Runtime.Body (Runtime.reads ~first).(index))
-      | "arguments" :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: _ :: [] ->
-          counts.not_ported <- counts.not_ported + 1
+      | [ "arguments"; first; area; uses; index; name; signature; locals; hex ] ->
+          let first = int_field "first" first in
+          ignore (int_field "area" area);
+          let uses = field "uses" uses in
+          let uses : Arguments_runtime.uses = { arguments = uses.[0] = '1'; numbers = uses.[1] = '1' } in
+          let index = int_of_string index in
+          if Arguments_runtime.names.(index) <> name then
+            differ counts (Printf.sprintf "argument routine %d is %s here, %s in the oracle" index Arguments_runtime.names.(index) name);
+          (* The places the printer gives (WasmRuntime.roc): the WASI imports 2
+             and 3, process.argv's global 1. *)
+          let routines =
+            Array.of_list (Runtime.arguments ~first ~uses ~sizes_import:2 ~values_import:3 ~global:1
+                             ~number_text_at:!number_text_at)
+          in
+          let wanted = if index = Arguments_runtime.array_routine then uses.arguments else uses.numbers in
+          routine_line ~what:(Printf.sprintf "arguments first=%d %d %s" first index name)
+            ~expected:(String.concat "\t" [ signature; locals; hex ])
+            (if wanted then Runtime.Body routines.(index) else Runtime.Stub routines.(index))
       | _ -> failwith ("compare_wasm_runtime: a line the format doesn't have: " ^ line))
     lines;
   let first, area = match !points with p :: _ -> p | [] -> failwith "compare_wasm_runtime: no body line" in
@@ -458,7 +480,7 @@ let () =
        ~sequence_file ~numbers:(oracle_numbers "oracles/vm/numbers"));
   write_file (Filename.concat folder "manifest.txt") (Buffer.contents manifest);
   Printf.printf
-    "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; %d not ported yet; kept %d of %d; areas %d of %d\n"
+    "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; %d not ported yet; kept %d of %d; areas %d of %d; constants %d of %d\n"
     counts.same_bodies counts.bodies counts.same_stubs counts.stubs counts.not_ported
-    counts.same_kept counts.kept counts.same_areas counts.areas;
+    counts.same_kept counts.kept counts.same_areas counts.areas counts.same_constants counts.constants;
   if counts.differences > 0 then exit 1
