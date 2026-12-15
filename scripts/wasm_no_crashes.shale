@@ -1,0 +1,28 @@
+-- wasm_no_crashes.shale: no program kava accepts crashes the wasm
+-- compiler. From the repository's root:
+--
+--   shale scripts/wasm_no_crashes.shale
+--
+-- It builds checks/wasm_no_crashes.exe, which compiles every `.kava` under
+-- oracles/ (middle and wasm, typed and untyped, with an oracle or not) as
+-- commands/kava_to_wasm does, with no exports: each one kava accepts must
+-- compile or be refused by name ("not compiled yet: ..."). The lowering
+-- stopping on kava's bug (kava_to_wasm's exit 3) or any other exception is
+-- a crash, listed with its program and grouped by cause. It prints the
+-- held line,
+-- `NO CRASHES: n of n programs kava accepts compile or are refused by name`,
+-- and fails on any crash.
+
+const WHO = "scripts/wasm_no_crashes.shale"
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./checks/wasm_no_crashes.exe"}, {timeout_ms = 300000, tail = 30}))
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/wasm_no_crashes.exe", "--", "oracles"}, {timeout_ms = 120000, tail = 80})
+  print(trim(r.out))
+  if r.code ~= 0 then fail(WHO .. ": a program kava accepts crashes the wasm compiler (above)") end
+  local held = re_find(r.out, "NO CRASHES: (\\d+) of (\\d+) programs kava accepts compile or are refused by name")
+  if held == nil or held.groups[1] ~= held.groups[2] then fail(WHO .. ": the sweep printed no NO CRASHES line") end
+  return nil
+end
+
+main()

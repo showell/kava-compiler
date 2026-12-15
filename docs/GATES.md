@@ -662,6 +662,19 @@ goes to the folder's `counted-table.txt`. Its lines: `COUNTED: c of n at or
 below Roc; x excepted (named); m above (named); k of K Roc-counted programs
 compiled, r races reported` and `COUNTED HAND: ...`.
 
+Then **the no-crashes sweep** (`scripts/wasm_no_crashes.shale`, which runs
+`checks/wasm_no_crashes.exe`): every `.kava` under `oracles/` (middle and
+wasm, typed and untyped, with an oracle or not) compiled as
+`commands/kava_to_wasm` compiles it, with no exports. Each program kava
+accepts must compile or be refused by name ("not compiled yet: ..."); the
+lowering stopping on kava's bug (kava_to_wasm's exit 3) or any other
+exception is a crash, listed with its program and grouped by cause, and
+fails it. Planted once: the untyped string-search copies, before the
+lowering took the rule's kind for an integer operator typing leaves as
+JavaScript's own, crashed it (9 crashes, 4 causes, at the sweep's first
+run). Its line: `NO CRASHES: n of n programs kava accepts compile or are
+refused by name`.
+
 Then **the programs compare** (`scripts/programs_compare.shale`, which
 runs `checks/compare_programs.exe` and then node): the old repository's
 real programs, whole, end to end, so nothing that works today regresses

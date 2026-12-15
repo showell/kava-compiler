@@ -69,6 +69,14 @@
  (libraries compiler wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The no-crashes sweep (scripts/wasm_no_crashes.shale): every `.kava`
+; under oracles/ compiled by wasm/lowering, none stopping on kava's bug.
+(executable
+ (name wasm_no_crashes)
+ (modules wasm_no_crashes)
+ (libraries compiler wasm_backend wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The trap texts' check (checks/trap_texts_in_checked.ml): Trap_texts'
 ; strings held to each program's .checked.js, both ways, and its messages
 ; to the wasm oracles' runs that trap.
