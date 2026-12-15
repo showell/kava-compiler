@@ -481,18 +481,16 @@ overlapping) differs before any kind is chosen. The reader is the middle's
 first layer, so the driver puts each other program in one kind, every one
 counted: a match; a match once the conversions the type
 rules prove are erased (U5 writes those); a match end to end, a refusal the reader
-passes made by a step the middle has (`type:`, `arity:`, and the other
-steps', claims to enforced-only), held byte for byte to the middle's own
-refusal (`Middle.Kava_program.typed`, every step it has; strip mode's
-cost check and the contracts are left out, which is sound since kava
-passed every step before the one that refused: `checks/strip_refusals.ml`
-states the rule, and test/test_middle.ml holds it); refused by a later
-layer (a `cost:` refusal, U6, which may stop kava before a fault the
-middle finds at typing; or the contracts', U7: an unworded refusal of a
-program the middle reads or refuses only at arity, the step after them),
-not compared, and by its nature unable to catch a middle that wrongly
-reads what kava refuses at an unworded step (compare_proved catches that
-against `.proved`); differs only
+passes that the program's `.proved` oracle places at a step the middle
+has, held byte for byte to the middle's own refusal
+(`Middle.Kava_program.typed`, every step it has; sound since kava passed
+every step before the one that refused); refused by a later layer, not
+compared: kava's cost step's refusals (U6: a `cost:` refusal `.proved`,
+which runs no cost check, doesn't make; the claims step's `cost:`
+refusals are `.proved`'s own, so compared) and the contracts' (U7, as
+`.proved` places them). A refusal the rule places nowhere differs.
+`checks/strip_refusals.ml` states the rule, and test/test_middle.ml holds
+it. The last two kinds: differs only
 on lines calling a later layer's other strip edits (a division, a wrap,
 kava's search or `.take(`, which only U3 and U5 write, plus the
 `$kava_take` helper strip mode appends: the driver checks the two texts
