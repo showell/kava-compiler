@@ -12,12 +12,17 @@
    cost and the contracts. So:
 
    - U6's: a `cost:` strip refusal that `.proved` doesn't make, line for
-     line (it reads the program, or refuses later). That is exactly kava's
-     cost step refusing: every step before it passed, in `.proved` too, so
-     only cost can have made a line `.proved` lacks. A `cost:` refusal of
-     an earlier step (the claims') is `.proved`'s own line, so compared.
+     line (it reads the program, or refuses at a step after cost). That is
+     exactly kava's cost step refusing: every step before it passed, in
+     `.proved` too, so only cost can have made a line `.proved` lacks. A
+     `cost:` refusal of an earlier step (the claims') is `.proved`'s own
+     line, so compared. The middle has no cost step, so it must answer as
+     `.proved` does: read the program, or refuse with `.proved`'s line
+     (none at the contracts or the expects' cut, steps it doesn't have
+     either); any other answer differs.
    - U7's: `.proved` refuses at the contracts, with the strip refusal's
-     line.
+     line, and the middle, which has no contracts, reads the program; any
+     other answer differs.
    - Compared: every other strip refusal `.proved` makes, line for line,
      at a step the middle has. The middle ran every step before that one
      (leaving out cost, which kava passed), so its first refusal must be
@@ -68,8 +73,19 @@ type verdict =
 
 (* [strip], the strip refusal; [proved], the `.proved` oracle; [middle],
    the middle's refusal line, None when it reads the program. *)
+(* The read steps after kava's cost step that the middle has, and those it
+   doesn't (READ_STEPS, scripts/proved_format.shale, is their order). *)
+let steps_after_cost_held = [ "enforced-only"; "typing"; "arity" ]
+let steps_after_cost_missing = [ "contracts"; "expects-cut" ]
+
 let verdict ~strip ~proved ~middle =
+  let unless_middle expected later = if middle = expected then later else Differs in
   match proved with
   | Proved_refuses { step; line } when line = strip ->
-    if step = "contracts" then Later_contracts else if middle = Some strip then Matched (compared_at step) else Differs
-  | Proved_refuses _ | Proved_reads -> if why_word strip = Some "cost" then Later_cost else Oracles_apart
+    if step = "contracts" then unless_middle None Later_contracts else if middle = Some strip then Matched (compared_at step) else Differs
+  | _ when why_word strip <> Some "cost" -> Oracles_apart
+  | Proved_reads -> unless_middle None Later_cost
+  | Proved_refuses { step; line } ->
+    if List.mem step steps_after_cost_held then unless_middle (Some line) Later_cost
+    else if List.mem step steps_after_cost_missing then unless_middle None Later_cost
+    else Oracles_apart

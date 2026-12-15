@@ -1667,7 +1667,13 @@ let () =
   same_text "near miss: a cost: refusal `.proved` reads past is the cost step's" (verdict claim Proved_reads None) "later, cost";
   same_text "near miss: a cost: refusal `.proved` refuses later, at typing, is the cost step's" (verdict claim (at "typing" typed) (Some typed)) "later, cost";
   let contract = "kava: the contract on `f` does not hold (line 5, column 1)\n" in
+  same_text "near miss: `.proved` reads past a cost: refusal, and the middle refuses: differs" (verdict claim Proved_reads (Some typed)) "differs";
+  same_text "near miss: `.proved` refuses at typing past a cost: refusal, and the middle reads: differs" (verdict claim (at "typing" typed) None) "differs";
+  same_text "a cost: refusal `.proved` refuses past at the contracts, the middle reading, is the cost step's" (verdict claim (at "contracts" contract) None) "later, cost";
+  same_text "near miss: the same, the middle refusing: differs" (verdict claim (at "contracts" contract) (Some typed)) "differs";
+  same_text "near miss: a cost: refusal `.proved` refuses before cost with another line: the oracles part" (verdict claim (at "found" found) (Some found)) "oracles apart";
   same_text "a refusal `.proved` makes at the contracts is a later layer's" (verdict contract (at "contracts" contract) None) "later, contracts";
+  same_text "near miss: the middle refusing what `.proved` refuses at the contracts differs" (verdict contract (at "contracts" contract) (Some typed)) "differs";
   same_text "near miss: `.proved` at the contracts with another line: the oracles part" (verdict contract (at "contracts" typed) None) "oracles apart";
   same_text "near miss: an unworded refusal `.proved` reads past: the oracles part" (verdict contract Proved_reads None) "oracles apart";
   same_text "near miss: a typing refusal `.proved` reads past: the oracles part" (verdict typed Proved_reads (Some typed)) "oracles apart"
