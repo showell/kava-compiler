@@ -82,7 +82,7 @@ const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the 
 const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identical; kept 1024 of 1024; areas 4 of 4; constants 1 of 1"
 -- W3 onward: whole kava programs lowered to wasm, run under node, each held
 -- byte for byte to its .wasm-run oracle; the rest refused "not compiled yet".
-const WASM_RUNS = "WASM RUNS: 4 of 125 run and match; 121 refused not compiled yet; 0 differ"
+const WASM_RUNS = "WASM RUNS: 9 of 130 run and match; 121 refused not compiled yet; 0 differ"
 const WASM_RUNTIME_RUN = "validated 8 of 8 modules; ran 6614 of 6614 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
