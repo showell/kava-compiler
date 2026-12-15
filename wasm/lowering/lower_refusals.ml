@@ -31,9 +31,8 @@ let refuse what position = raise (Refused { what; position })
 let math_methods = [ "floor"; "ceil"; "round"; "trunc"; "abs"; "sqrt"; "fround"; "min"; "max" ]
 
 let binary_name = function
-  | Power -> Some "the operator `**`" | Bit_and -> Some "the operator `&`" | Bit_or -> Some "the operator `|`"
-  | Bit_exclusive_or -> Some "the operator `^`" | Shift_left -> Some "the operator `<<`"
-  | Shift_right -> Some "the operator `>>`" | Shift_right_unsigned -> Some "the operator `>>>`"
+  | Power -> Some "the operator `**`"
+  | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
   | Add | Subtract | Multiply | Divide | Remainder | Strict_equal | Strict_not_equal | Less | Less_or_equal
   | Greater | Greater_or_equal -> None
 
@@ -75,9 +74,8 @@ let rec expression facts own ~at (e : expression) =
         refuse "a closure over an outer function's variable" (Some position)
       else kind_named facts binding (Some position)
   | Name (_, (Unresolved | Undeclared), position) -> refuse "an undeclared name" (Some position)
-  | Unary { operator = Not | Negate | Plus; operand; _ } -> expression facts own ~at operand
+  | Unary { operator = Not | Negate | Plus | Bit_not; operand; _ } -> expression facts own ~at operand
   | Unary { operator = Type_of; position; _ } -> refuse "`typeof`" (Some position)
-  | Unary { operator = Bit_not; position; _ } -> refuse "the operator `~`" (Some position)
   | Binary { operator; left; right; position; _ } -> (
       match binary_name operator with
       | Some name -> refuse name (Some position)
@@ -115,7 +113,7 @@ let rec expression facts own ~at (e : expression) =
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; position; _ } ->
       refuse "console.log used as a value" (Some position)
-  | Call { callee = Name (("toNumber" | "toI32" | "toI64"), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
+  | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32"), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
       expression facts own ~at:(Some position) a
   | Call { callee = Name (("divTrunc" | "divFloor"), (Global _ | Undeclared), _); arguments = [ Single _; Single _ ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments
@@ -150,7 +148,7 @@ let rec expression facts own ~at (e : expression) =
              (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments
   | Call { position; _ } ->
-      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, divTrunc, divFloor, indexOfFrom or a string's methods" (Some position)
+      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom or a string's methods" (Some position)
   | Text _ -> ()
   | Template (_, expressions, _) -> List.iter (expression facts own ~at) expressions
   | Member { receiver; key = "length"; position; _ } -> (
@@ -340,17 +338,16 @@ and function_checked facts (f : declared_function) =
 
 (* A trap kind Lower_traps doesn't check yet, by name. No text here can be
    reached today: each kind's operation is refused earlier, by its own form
-   (wrapI32 and a Map's `get` as calls, `**` as an operator, Math.abs of an
-   integer as Math of an integer), and the walk's refusals come before the
+   (a Map's `get` as a call, `**` as an operator, Math.abs of an integer as
+   Math of an integer), and the walk's refusals come before the
    traps'. They stay as the allow-list's other side, for when those forms
    are lowered. *)
 let trap_named (trap : Trap.t) =
   match trap.operation with
-  | Integer_trap (Wrapped, _) -> "wrapI32"
   | Integer_trap (Absolute, _) -> "Math.abs of an integer and its trap"
   | Integer_trap (Powered, _) -> "an integer's `**` and its trap"
   | Item_trap Missing -> "a Map's `get` and its trap"
-  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored), _)
+  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped), _)
   | Item_trap (Indexed | Stored) | Kept _ ->
       "a trap the lowering checks (a bug in Lower_traps.is_lowered)"
 

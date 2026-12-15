@@ -112,7 +112,7 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
         match callee with
         | Member { receiver = Name ("Math", Global _, _); _ } -> None  (* a number, or an integer of an integer *)
         | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.F64
-        | Name (("toI32" | "toI64" | "divTrunc" | "divFloor"), (Global _ | Undeclared), _) -> Some Value_kind.I64
+        | Name (("toI32" | "toI64" | "divTrunc" | "divFloor" | "wrapI32"), (Global _ | Undeclared), _) -> Some Value_kind.I64
         | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.I64
         | Member { key = "slice"; _ } when is_text -> Some Value_kind.Text_boxed
         | Member { key = "charCodeAt"; _ } when is_text -> Some Value_kind.F64

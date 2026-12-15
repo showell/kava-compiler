@@ -3,6 +3,7 @@ array-empty-typed.kava
 array-loops-nested.kava
 array-store-order.kava
 array-strings-nested.kava
+bitwise-edges.kava
 conditional-mixed.kava
 divide-signs.kava
 for-of-written.kava
@@ -62,3 +63,4 @@ widen-item-literal.kava
 widen-items.kava
 widen-push.kava
 widen-store.kava
+wrap-i32-edges.kava

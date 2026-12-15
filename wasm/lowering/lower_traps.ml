@@ -260,6 +260,11 @@ let converted_checked e census trap =
   local_get e x;
   numeric e Numeric_op.I64_trunc_f64_s
 
+(* wrapI32's trap, which never fires (Trap_texts' Silent): the wrap is the
+   whole of its operation, written where it stands (Lower's wrapped), so
+   it is recorded Checked there. *)
+let wrapped census trap = recorded census trap Checked
+
 (* An item's read or store, checked by [trap]: the i64 index in local
    [index] against the length of the array whose boxed value is in local
    [array], the record's first word. Compared unsigned, so a negative index
@@ -287,6 +292,6 @@ let item_checked e census (trap : Trap.t) ~array ~index =
 let is_lowered (operation : Trap.operation) : bool =
   match operation with
   | Kept _ -> true
-  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored), _) -> true
+  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped), _) -> true
   | Item_trap (Indexed | Stored) -> true
-  | Integer_trap ((Wrapped | Absolute | Powered), _) | Item_trap Missing -> false
+  | Integer_trap ((Absolute | Powered), _) | Item_trap Missing -> false

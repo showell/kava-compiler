@@ -45,7 +45,7 @@ let () =
   compiled "const a: i64 = -3;\nconsole.log(Math.abs(toNumber(a)), Math.min(toNumber(a), 1.5));";
   compiled "const a: i32 = -3;\nconst b: i64 = toI64(a);\nconst c: i32 = toI32(a);\nconsole.log(b, c);";
   compiled "const x: number = 2.5;\nconst b: i64 = toI64(x);\nconsole.log(b);";
-  refused "const a: i32 = 7;\nconsole.log(wrapI32(toNumber(a)));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, divTrunc, divFloor, indexOfFrom or a string's methods";
+  compiled "const a: i32 = 7;\nconsole.log(wrapI32(toNumber(a)));";
   compiled "console.log(Math.floor(1.5));";
   compiled "console.log(Math.min(1, 2));";
   compiled "console.log(\"a\" + \"b\");";
@@ -55,7 +55,7 @@ let () =
   compiled "console.log(\"a\", \"b\");";
   compiled "const x: number = 1;\nconsole.log(`${x}`);";
   refused "const a: i32 = 2;\nconsole.log(a ** 2);" "the operator `**`";
-  refused "const x: i32 = 6;\nconsole.log(x & 3);" "the operator `&`";
+  compiled "const x: i32 = 6;\nconsole.log(x & 3, x >>> 1, x << 31);";
   compiled "const x: number = 6;\nconsole.log(x % 3);";
   refused "console.log(typeof 1);" "`typeof`";
   refused "console.log(\"10\" < 9);" "a string's order compared with a value that is not a string";
@@ -82,7 +82,7 @@ let () =
   compiled "const xs: number[] = [1];\nconsole.log(xs.push(2));";
   compiled "const xs: boolean[] = [true];\nconsole.log(`${xs[0]}`);";
   compiled "const xs: i64[] = [1];\nconst ys: i64[] = xs;\nconsole.log(xs === ys, xs !== ys);";
-  refused "console.log(Number(\"1\"));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, divTrunc, divFloor, indexOfFrom or a string's methods";
+  refused "console.log(Number(\"1\"));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom or a string's methods";
   refused "console.log(Object);" "the global `Object`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nconsole.log(1);" "`new` (classes come at W9)";
@@ -95,7 +95,7 @@ let () =
   refused "console.log(null);" "null or undefined";
   refused "try { console.log(1); } catch (e) { }" "try";
   refused "let x;\nx = 1;\nconsole.log(x);" "a declaration with no value";
-  refused "const x: i32 = 1;\nconsole.log(~x);" "the operator `~`";
+  compiled "const x: i32 = 1;\nconsole.log(~x);";
   refused "for (let i: number = 0; i < 2; i++) { inner: for (;;) { break inner; } }" "a labelled loop";
   refused "const f = (x: number): number => x;\nconsole.log(1);" "a function value (closures come later)";
   compiled "const s: string = \"ab\";\nfor (const c of s) console.log(c);";

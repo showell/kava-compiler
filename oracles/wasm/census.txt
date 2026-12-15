@@ -10,6 +10,7 @@ oracles/wasm/programs/kava/tests/wasm/array-push.kava	10 traps: 9 checked, 1 kep
 oracles/wasm/programs/kava/tests/wasm/array-span.kava	31 traps: 31 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/array-strings.kava	12 traps: 12 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/array-walk.kava	7 traps: 7 checked, 0 kept
+oracles/wasm/programs/kava/tests/wasm/bitwise.kava	6 traps: 4 checked, 2 kept
 oracles/wasm/programs/kava/tests/wasm/boolean-functions.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/boolean-locals.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/branch-free.kava	29 traps: 29 checked, 0 kept
@@ -27,6 +28,7 @@ oracles/wasm/programs/kava/tests/wasm/integer-ops.kava	26 traps: 23 checked, 3 k
 oracles/wasm/programs/kava/tests/wasm/integer-parameters.kava	18 traps: 12 checked, 6 kept
 oracles/wasm/programs/kava/tests/wasm/integer-product.kava	8 traps: 7 checked, 1 kept
 oracles/wasm/programs/kava/tests/wasm/integer-select.kava	19 traps: 18 checked, 1 kept
+oracles/wasm/programs/kava/tests/wasm/integer-wrap.kava	8 traps: 6 checked, 2 kept
 oracles/wasm/programs/kava/tests/wasm/loop-invariant.kava	18 traps: 18 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/math-edges.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/programs/kava/tests/wasm/number-sweep.kava	20 traps: 17 checked, 3 kept
@@ -107,6 +109,7 @@ oracles/wasm/extra/array-empty-typed.kava	4 traps: 3 checked, 1 kept
 oracles/wasm/extra/array-loops-nested.kava	3 traps: 3 checked, 0 kept
 oracles/wasm/extra/array-store-order.kava	10 traps: 10 checked, 0 kept
 oracles/wasm/extra/array-strings-nested.kava	16 traps: 16 checked, 0 kept
+oracles/wasm/extra/bitwise-edges.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/conditional-mixed.kava	0 traps: 0 checked, 0 kept
 oracles/wasm/extra/divide-signs.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/extra/for-of-written.kava	0 traps: 0 checked, 0 kept
@@ -166,3 +169,4 @@ oracles/wasm/extra/widen-item-literal.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/widen-items.kava	4 traps: 4 checked, 0 kept
 oracles/wasm/extra/widen-push.kava	1 traps: 1 checked, 0 kept
 oracles/wasm/extra/widen-store.kava	2 traps: 2 checked, 0 kept
+oracles/wasm/extra/wrap-i32-edges.kava	7 traps: 6 checked, 1 kept

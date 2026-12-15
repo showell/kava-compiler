@@ -239,11 +239,40 @@ let comparison (kind : Value_kind.t) operator : Numeric_op.t =
   | (Array_boxed _ | Object_boxed _), Strict_equal -> I64_eq | (Array_boxed _ | Object_boxed _), Strict_not_equal -> I64_ne
   | _ -> invalid_arg "Lower: not a comparison"
 
+(* The bitwise operators (LANGUAGE.md 2.3: i32s alone, never a trap), on
+   the two i64s on the stack, each an i32 kava proved (or a literal, whose
+   low 32 bits are ToInt32's of a whole number): each operand's low word
+   taken, the i32 instruction applied (wasm, as JavaScript, shifts by the
+   count's low 5 bits), and the word sign-extended back to an i64, but for
+   `>>>`'s, which is read unsigned (kava types it an i64). *)
+let is_bitwise operator : bool =
+  match operator with
+  | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true
+  | Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal
+  | Greater | Greater_or_equal -> false
+
+let bitwise ctx operator =
+  (* The right's word first, kept, then the left's under it. *)
+  numeric ctx Numeric_op.I32_wrap_i64;
+  let b = new_typed_local ctx Value_type.I32 in
+  add ctx (Wasm_instr.Local_set (Local_index.of_int b));
+  numeric ctx Numeric_op.I32_wrap_i64;
+  add ctx (Wasm_instr.Local_get (Local_index.of_int b));
+  numeric ctx
+    (match operator with
+     | Bit_and -> Numeric_op.I32_and | Bit_or -> Numeric_op.I32_or | Bit_exclusive_or -> Numeric_op.I32_xor
+     | Shift_left -> Numeric_op.I32_shl | Shift_right -> Numeric_op.I32_shr_s
+     | Shift_right_unsigned -> Numeric_op.I32_shr_u
+     | _ -> invalid_arg "Lower: not a bitwise operator");
+  numeric ctx (if operator = Shift_right_unsigned then Numeric_op.I64_extend_i32_u else Numeric_op.I64_extend_i32_s)
+
 (* [left op right] of [kind] on the stack, the right just pushed; an
    integer operation checked by the trap kava proved at [position] that
    [is_wanted] picks (its operator's, or its compound assignment's or
    step's), when there is one. *)
 let binary_applied ctx (kind : Value_kind.t) operator ~position ~is_wanted =
+  if is_bitwise operator then bitwise ctx operator
+  else
   match (match kind with I64 -> trap_found ctx position ~is_wanted | _ -> None) with
   | Some trap -> Lower_traps.binary_checked (emitter ctx) ctx.shared.census trap operator
   | None ->
@@ -451,6 +480,19 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
           | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.I64)
       | _ -> known ctx ~kind:Value_kind.F64 operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.F64)
   | Unary { operator = Plus; operand; _ } -> value ctx ~hint operand
+  (* `~x`: the i32's bits flipped, an i32 again. *)
+  | Unary { operator = Bit_not; operand; _ } ->
+      known ctx ~kind:Value_kind.I64 operand;
+      numeric ctx Numeric_op.I32_wrap_i64;
+      i32_const ctx (-1);
+      numeric ctx Numeric_op.I32_xor;
+      numeric ctx Numeric_op.I64_extend_i32_s;
+      Some Value_kind.I64
+  | Binary { operator; left; right; _ } when is_bitwise operator ->
+      known ctx ~kind:Value_kind.I64 left;
+      known ctx ~kind:Value_kind.I64 right;
+      bitwise ctx operator;
+      Some Value_kind.I64
   (* `===` or `!==` of a string and a value that is not one: both walked,
      in order, for what they do; the answer is known, false or true. *)
   | Binary { operator = (Strict_equal | Strict_not_equal) as operator; left; right; _ }
@@ -652,6 +694,35 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
           kept_recorded ctx at;
           known ctx ~kind:Value_kind.I64 a;
           Some Value_kind.I64)
+  (* wrapI32(x): ToInt32 of x, an i32. An integer's low word; a number's
+     (or a bare literal's) cut toward 0, then taken modulo 2^32 by
+     t - floor(t / 2^32) * 2^32, exact (each step's true answer is a
+     double, so each is computed exactly), in [0, 2^32): its low word.
+     NaN and the infinities make it NaN, which the saturating conversion
+     takes to 0, as ToInt32 does. Its trap never fires (Lower_traps'
+     wrapped). *)
+  | Call { callee = Name ("wrapI32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+      (match trap_found ctx at ~is_wanted:(function Trap.Integer_trap (Wrapped, _) -> true | _ -> false) with
+       | Some trap -> Lower_traps.wrapped ctx.shared.census trap
+       | None -> failwith "kava bug: a wrapI32 with no trap proved");
+      (match Node_kinds.natural facts a with
+       | Some Value_kind.I64 -> known ctx ~kind:Value_kind.I64 a
+       | _ ->
+           known ctx ~kind:Value_kind.F64 a;
+           numeric ctx Numeric_op.F64_trunc;
+           let t = new_local ctx Value_kind.F64 in
+           add ctx (Wasm_instr.Local_tee (Local_index.of_int t));
+           local_get ctx t;
+           add ctx (Wasm_instr.F64_const 4294967296.0);
+           numeric ctx Numeric_op.F64_div;
+           numeric ctx Numeric_op.F64_floor;
+           add ctx (Wasm_instr.F64_const 4294967296.0);
+           numeric ctx Numeric_op.F64_mul;
+           numeric ctx Numeric_op.F64_sub;
+           numeric ctx Numeric_op.I64_trunc_sat_f64_u);
+      numeric ctx Numeric_op.I32_wrap_i64;
+      numeric ctx Numeric_op.I64_extend_i32_s;
+      Some Value_kind.I64
   (* divTrunc and divFloor: both operands of the answer's integer kind,
      in order, then the check of the trap kava proved at the name. *)
   | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single a; Single b ]; _ } -> (

@@ -1,0 +1,29 @@
+// The bitwise operators on i32s at their edges: shifts by 0, 31, 32 and
+// past 32 (the count's low 5 bits), negative counts, negative operands,
+// `>>>` of a negative (read unsigned, an i64), `~`, the compound forms, and
+// literals alone; held to node.
+const counts: i32[] = [0, 1, 31, 32, 33, 63, 64, -1, -31, -32, -33];
+const values: i32[] = [1, -1, 2147483647, -2147483648, 5, -5, 0];
+for (const v of values) {
+  let line: string = "" + v + ":";
+  for (const c of counts) line = line + " " + (v << c) + "," + (v >> c) + "," + (v >>> c);
+  console.log(line);
+}
+const a: i32 = -2147483648;
+const b: i32 = 2147483647;
+console.log(a & b, a | b, a ^ b, ~a, ~b, ~0, ~-1, a & -1, b | 0, a ^ -1);
+let m: i32 = 12;
+m &= 10;
+console.log(m);
+m |= -16;
+console.log(m);
+m ^= 255;
+console.log(m);
+m <<= 28;
+console.log(m);
+m >>= 3;
+console.log(m);
+console.log(1 << 31, 1 << 32, -1 >>> 0, -1 >>> 31, 5 & 3, 5 | 3, 5 ^ 3, ~5);
+const minus: i32 = -1;
+const big: i64 = minus >>> 0;
+console.log(big, big + 1);
