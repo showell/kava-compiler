@@ -102,7 +102,9 @@ function compare_tier(who, tier, head, each_time)
       if ms > slowest.ms then slowest = {source = source, ms = ms} end
       push(times, "--   " .. source .. ": the check " .. ms .. " ms (the middle " .. f[7] .. " ms), node " .. get(node_ms, source, "-") .. " ms")
       if f[4] == "accepted" then accepted = accepted + 1 end
-      if said == "match" and has_key(node_said, source) then said = "fail " .. node_said[source] end
+      if has_key(node_said, source) then
+        if said == "match" then said = "fail " .. node_said[source] elseif starts_with(said, "fail ") then said = said .. "; and " .. node_said[source] end
+      end
       if said == "match" then
         if kind == "canvas" then canvas = canvas + 1 else console = console + 1 end
       elseif starts_with(said, "refused ") then
