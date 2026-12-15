@@ -213,6 +213,21 @@ let () =
     "kava: type: `a >>> 0` is i64, and `u` is i32: an i64 may be past an i32's range: write `toI32(a >>> 0)`, which traps when it is (line 2, column 16)";
   same_text "near miss: untyped, `>>>` stays JavaScript's" (outcome "const a = 1.5;\nconsole.log(a >>> 0);\n") "ok"
 
+(* ---- A class's declared field typed with an alias: the reader resolves
+   it (Type_aliases.resolved), so the field is exactly the alias's type. ---- *)
+let () =
+  let program tail = "type Count = i32;\nclass C {\n  n: Count = 0;\n}\nconst c: C = new C();\n" ^ tail in
+  same_text "an aliased field is written and read as its type" (outcome (program "c.n = 5;\nconst k: i32 = c.n;\nconsole.log(k);\n")) "ok";
+  same_text "a write of another type to an aliased field is refused, naming the alias's type"
+    (outcome (program "c.n = \"s\";\nconsole.log(c.n);\n"))
+    "kava: type: `\"s\"` is string, and `c.n` is i32: type `c.n` as `string` (line 6, column 1)";
+  same_text "a read of an aliased field into another type is refused"
+    (outcome (program "const s: string = c.n;\nconsole.log(s);\n"))
+    "kava: type: `c.n` is i32, and `s` is string: type `s` as `i32` (line 6, column 19)";
+  same_text "an aliased field's value of another type is refused, naming the alias's type"
+    (outcome "type Count = i32;\nclass C {\n  n: Count = \"s\";\n}\nconst c: C = new C();\nconsole.log(c.n);\n")
+    "kava: type: `C`'s field `n` is given `\"s\"`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = \"s\"` in the constructor (line 3, column 3)"
+
 let () =
   Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
