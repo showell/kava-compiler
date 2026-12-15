@@ -4,9 +4,8 @@
 --   shale scripts/stack_safe_lint.shale
 --
 -- budget: steps=60000000
--- (It spent about 35M steps and 0.2 s over 72 files, nearly all of it
--- blanking comments and strings; the budget leaves room as the code
--- grows.)
+-- (It spent about 10M steps over 141 files, nearly all of it blanking
+-- comments and strings; the budget leaves room as the code grows.)
 --
 -- OCaml 4.14's List.map, mapi, map2, concat (flatten), append (@),
 -- fold_right, split, combine, merge and remove_assoc recurse once per item, so a list as long as
@@ -57,30 +56,17 @@ function without_strings(text)
   local n = #text
   local i = 1
   local start = 1
-  -- Each next `"`, `'` or `{` is found once and kept until passed.
-  local next_quote = 0
-  local next_tick = 0
-  local next_brace = 0
   while i <= n do
-    if next_quote ~= nil and next_quote < i then next_quote = find(text, "\"", i) end
-    if next_tick ~= nil and next_tick < i then next_tick = find(text, "'", i) end
-    if next_brace ~= nil and next_brace < i then next_brace = find(text, "{", i) end
-    local jump = n + 1
-    if next_quote ~= nil and next_quote < jump then jump = next_quote end
-    if next_tick ~= nil and next_tick < jump then jump = next_tick end
-    if next_brace ~= nil and next_brace < jump then jump = next_brace end
+    -- Jump to the next `"`, `'` or `{`; code between is kept as it is.
+    local jump = next_match_at(text, "[\"'{]", i)
+    if jump == nil then jump = n + 1 end
     i = jump
     if i <= n then
       local c = sub(text, i, i)
       local close = nil
       local blank = ""
       if c == "\"" then
-        local j = i + 1
-        while j <= n and sub(text, j, j) ~= "\"" do
-          if sub(text, j, j) == "\\" then j = j + 1 end
-          j = j + 1
-        end
-        close = j
+        close = string_close(text, i)
         blank = "\"\""
       elseif c == "'" then
         close = char_literal_close(text, i)
@@ -94,11 +80,7 @@ function without_strings(text)
       else
         push(kept, sub(text, start, i - 1))
         push(kept, blank)
-        local nl = find(text, "\n", i)
-        while nl ~= nil and nl <= close do
-          push(kept, "\n")
-          nl = find(text, "\n", nl + 1)
-        end
+        for k = 1, newline_count(text, i, close) do push(kept, "\n") end
         i = close + 1
         start = i
       end
@@ -117,7 +99,7 @@ end
 function refused_sites(text)
   local sites = {}
   local places = {}
-  local at = find(text, "List", 1)
+  local at = next_match_at(text, "List", 1)
   while at ~= nil do
     local before = sub(text, at - 1, at - 1)
     if at == 1 or re_find(before, "[A-Za-z0-9_']") == nil then
@@ -129,27 +111,27 @@ function refused_sites(text)
         if re_find(sub(rest, 2), REFUSED_NAME) ~= nil then push(places, at) end
       else push(places, at) end
     end
-    at = find(text, "List", at + 4)
+    at = next_match_at(text, "List", at + 4)
   end
-  at = find(text, "@", 1)
+  at = next_match_at(text, "@", 1)
   while at ~= nil do
     local before = sub(text, at - 1, at - 1)
     local after = sub(text, at + 1, at + 1)
     if before ~= "@" and before ~= "[" and after ~= "@" then push(places, at) end
-    at = find(text, "@", at + 1)
-    while at ~= nil and sub(text, at - 1, at - 1) == "@" do at = find(text, "@", at + 1) end
+    at = next_match_at(text, "@", at + 1)
+    while at ~= nil and sub(text, at - 1, at - 1) == "@" do at = next_match_at(text, "@", at + 1) end
   end
   if #places == 0 then return sites end
   places = sort(places)
   -- Each place's line, counting newlines once from the start.
   local line = 1
   local line_start = 1
-  local nl = find(text, "\n", 1)
+  local nl = next_match_at(text, "\n", 1)
   for p in places do
     while nl ~= nil and nl < p do
       line = line + 1
       line_start = nl + 1
-      nl = find(text, "\n", nl + 1)
+      nl = next_match_at(text, "\n", nl + 1)
     end
     local line_end = #text + 1
     if nl ~= nil then line_end = nl end
