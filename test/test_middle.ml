@@ -1078,7 +1078,16 @@ let () =
   (* Rules_on_bindings.math_held *)
   let members = "`floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`" in
   let math what = Printf.sprintf "math: %s, which are %s: `**` is the integer power, and any other power is a function of your own" what members in
-  same_text "`Math.pow` is refused" (found_of_outcome "console.log(Math.pow(2, 3));\n") ("math 1:13 " ^ math "`Math.pow` isn't one of kava's `Math` members");
+  let library name library_name note =
+    Printf.sprintf "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from lib/math.kava, which gives the same digits on every target%s" name library_name note
+  in
+  same_text "`Math.pow` is refused, naming the library's" (found_of_outcome "console.log(Math.pow(2, 3));\n") ("math 1:13 " ^ library "pow" "math_pow" " (`**` is the integer power)");
+  same_text "`Math.sin` is refused, naming the library's" (found_of_outcome "console.log(Math.sin(1));\n") ("math 1:13 " ^ library "sin" "math_sin" "");
+  same_text "`Math.atan2` is refused, naming the library's" (found_of_outcome "console.log(Math.atan2(1, 2));\n") ("math 1:13 " ^ library "atan2" "math_atan2" "");
+  same_text "near miss: `Math.hypot`, which the library lacks, is refused as no member" (found_of_outcome "console.log(Math.hypot(3, 4));\n")
+    ("math 1:13 " ^ math "`Math.hypot` isn't one of kava's `Math` members");
+  same_text "near miss: `Math.asin`, which the library lacks, is refused as no member" (found_of_outcome "console.log(Math.asin(1));\n")
+    ("math 1:13 " ^ math "`Math.asin` isn't one of kava's `Math` members");
   same_text "near miss: `Math.floor`" (found_of_outcome "console.log(Math.floor(2.5));\n") "found";
   same_text "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nconsole.log(m.floor(1));\n") ("math 1:11 " ^ math "`Math` is read only as a member, `Math.<name>`");
   same_text "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nconsole.log(Math.pow);\n") "found";

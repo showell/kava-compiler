@@ -1,2 +1,2 @@
 kava-found 1
-refused	math	3	14	math: `Math.pow` isn't one of kava's `Math` members, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and any other power is a function of your own
+refused	math	3	14	math: `Math.pow` is not in kava: its digits differ between engines; use `math_pow` from lib/math.kava, which gives the same digits on every target (`**` is the integer power)

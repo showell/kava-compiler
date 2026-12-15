@@ -18,17 +18,31 @@ let defaults_held (facts : Bindings_facts.t) =
     refused Defaults position
       "defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`"
 
+(* The `Math` functions kava's own library, lib/math.kava, gives in kava,
+   each with its name there: the one home of the pairs. A program that
+   reads one of these is told to call the library's (docs/LANGUAGE.md,
+   section 2.19). *)
+let math_library_names =
+  [ ("sin", "math_sin"); ("cos", "math_cos"); ("tan", "math_tan"); ("atan", "math_atan"); ("atan2", "math_atan2"); ("exp", "math_exp"); ("log", "math_log"); ("pow", "math_pow") ]
+
 let math_held (facts : Bindings_facts.t) =
   let allowed = Hashtbl.create 16 in
   List.iter (fun name -> Hashtbl.replace allowed name ()) Builtin_table.math_members;
   let is_allowed (found : math_use) : bool = match found.reading with Read name -> Hashtbl.mem allowed name | Other -> false in
   match List.find_opt (fun found -> not (is_allowed found)) facts.math_uses with
   | None -> Ok ()
-  | Some found ->
+  | Some found -> (
     let listed = String.concat ", " (Long_lists.map (fun name -> "`" ^ name ^ "`") Builtin_table.math_members) in
-    let what = match found.reading with Read name -> Printf.sprintf "`Math.%s` isn't one of kava's `Math` members" name | Other -> "`Math` is read only as a member, `Math.<name>`" in
-    refused Math found.position
-      (Printf.sprintf "math: %s, which are %s: `**` is the integer power, and any other power is a function of your own" what listed)
+    let library_name = match found.reading with Read name -> List.assoc_opt name math_library_names | Other -> None in
+    match (found.reading, library_name) with
+    | Read name, Some library_name ->
+      let power_note = if name = "pow" then " (`**` is the integer power)" else "" in
+      refused Math found.position
+        (Printf.sprintf "math: `Math.%s` is not in kava: its digits differ between engines; use `%s` from lib/math.kava, which gives the same digits on every target%s" name library_name power_note)
+    | _ ->
+      let what = match found.reading with Read name -> Printf.sprintf "`Math.%s` isn't one of kava's `Math` members" name | Other -> "`Math` is read only as a member, `Math.<name>`" in
+      refused Math found.position
+        (Printf.sprintf "math: %s, which are %s: `**` is the integer power, and any other power is a function of your own" what listed))
 
 let search_calls (facts : Bindings_facts.t) =
   List.filter_map (fun (site : builtin_call) -> match site.callee with Global_named "indexOfFrom" -> Some site.callee_position | _ -> None) facts.builtin_calls
