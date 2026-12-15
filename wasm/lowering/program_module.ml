@@ -48,7 +48,8 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
         if exported then None
         else
           let escapes = Escapes.of_program read facts in
-          Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes }
+          let scalars = Scalar_sites.of_program read facts escapes in
+          Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes scalars; scalars }
       in
       let shared = Lower.shared_of_facts facts ~census ~frees in
       let start = Lower.start shared read.compilers_tree in

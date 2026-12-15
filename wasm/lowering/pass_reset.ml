@@ -8,7 +8,8 @@
    A pass is the loop's test, body and update, and every function they may
    call; the For's init and a for-of's iterable run once, before the mark.
    Its allocations are Escapes' sites, the ones written in it and every one
-   of its callees'. Each site's holders (Escapes.holders: every binding of
+   of its callees', but a literal Scalar_sites replaces (it allocates
+   nothing). Each site's holders (Escapes.holders: every binding of
    its class or of a class holding it, and the for-ofs iterating one) say
    who may reach its value, through any unification Escapes made, so a
    value carried to the next pass, stored into older heap, written to a
@@ -68,6 +69,7 @@ type point = Site of expression | Call of string | Off_list
 type walk = {
   facts : Program_facts.t;
   escapes : Escapes.t;
+  scalars : Scalar_sites.t;  (* a replaced literal allocates nothing: no site here *)
   name : string;
   mutable node : node option;  (* the innermost loop whose pass the walk is in *)
   mutable points : (node option * point) list;
@@ -89,7 +91,7 @@ let declared w (pattern : pattern) =
 
 (* The allow-list of a pass's expressions. *)
 let rec expression w (e : expression) =
-  if Escapes.site_index w.escapes e <> None then met w (Site e);
+  if Escapes.site_index w.escapes e <> None && not (Scalar_sites.is_replaced w.scalars e) then met w (Site e);
   let each = List.iter (expression w) in
   let elements items = List.iter (function Single x -> expression w x | Spread _ -> met w Off_list) items in
   match e with
@@ -203,7 +205,7 @@ let widest = 32
 
 (* The one entry: every proved loop of the program, and the sites written
    inside one. *)
-let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) : t =
+let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) (scalars : Scalar_sites.t) : t =
   let bindings = B.create 64 and iterations = Hashtbl.create 16 in
   let units =
     ("_start", [], read.compilers_tree.statements)
@@ -217,7 +219,7 @@ let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes :
   let walked = Hashtbl.create 16 in
   List.iter
     (fun (name, parameters, statements) ->
-      let w = { facts; escapes; name; node = None; points = []; nodes = []; is_clean = true; sites = []; bindings; iterations } in
+      let w = { facts; escapes; scalars; name; node = None; points = []; nodes = []; is_clean = true; sites = []; bindings; iterations } in
       List.iter (fun b -> B.replace bindings b (name, None)) parameters;
       List.iter (statement w) statements;
       Hashtbl.replace walked name w)

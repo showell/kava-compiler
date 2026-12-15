@@ -1,7 +1,8 @@
 (* Where each value the program allocates may go (the wasm design's 3.7,
    F10, and the W8 plan's section 3): one outcome for each allocation
    site, the Roc's Local, Passed_down or an escape, with the escape's
-   reasons. Facts only: nothing here frees a value (W8's L3 reads these).
+   reasons. Facts only: nothing here frees a value (W8's L3 reads these; L5's
+   Scalar_sites reads a literal's Local through site_at).
 
    One program-wide unification, Steensgaard style, flow- and
    context-insensitive (escapes.ml's header says why it is sound): one

@@ -193,7 +193,7 @@ let page text ~exports =
 (* Each loop of [owner]'s, in written order: "proved" or "kept". *)
 let passes text ~owner =
   let read, facts, e = analysed text in
-  let p = Pass_reset.proved_loops read facts e in
+  let p = Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e) in
   let found = ref [] in
   let rec walk (s : Ast.statement) =
     match s with
@@ -222,7 +222,7 @@ let reset what text ~owner expected = guarded what (fun () -> check_text what (p
    neither): the statement `w = w + "b"` in [owner]. *)
 let freeable_in_proved text =
   let read, facts, e = analysed text in
-  let p = Pass_reset.proved_loops read facts e in
+  let p = Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e) in
   let l = Liveness.of_program read facts e in
   let found = ref [] in
   let rec walk (s : Ast.statement) =
@@ -238,6 +238,15 @@ let freeable_in_proved text =
   List.iter (fun (f : Program_facts.top_function) -> List.iter walk f.definition.statements) facts.function_order;
   !found
 
+(* ---- Scalar_sites: which object literals are scalar replaced. ---- *)
+
+(* The replaced literals, one `owner {keys}` a line (Scalar_sites.dump). *)
+let replaced text =
+  let read, facts, e = analysed text in
+  String.trim (Scalar_sites.dump (Scalar_sites.of_program read facts e))
+
+let scalar what text expected = guarded what (fun () -> check_text what (replaced text) expected)
+
 (* ---- Growth: the analyses' words at 1x and 8x. ---- *)
 let words text =
   let read, facts, _ = analysed text in
@@ -245,7 +254,7 @@ let words text =
   let before = Gc.allocated_bytes () in
   let e = Escapes.of_program read facts in
   ignore (Liveness.of_program read facts e);
-  ignore (Pass_reset.proved_loops read facts e);
+  ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e));
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
 (* The least CPU time of [runs] runs of [reps] calls of [f], a call's
@@ -291,7 +300,7 @@ let front_and_seconds side text =
   (front, side_seconds side (fun () ->
       let e = Escapes.of_program read facts in
       ignore (Liveness.of_program read facts e);
-      ignore (Pass_reset.proved_loops read facts e)))
+      ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e))))
 
 let grows name make n =
   let small = words (make n) and large = words (make (8 * n)) in
@@ -636,6 +645,47 @@ let () =
         (String.concat "," (List.map (fun (ok, inside) -> Printf.sprintf "%b/%b" ok inside)
            (freeable_in_proved (fn "  for (let i: i32 = 0; i < n; i++) {\n    let w: string = \"a\";\n    w = w + \"b\";\n    t = t + toNumber(w.length);\n  }\n"))))
         "true/true");
+  (* Scalar_sites: a site that qualifies beside a near miss for each condition. *)
+  let sf body = "function f(n: i32): i32 {\n" ^ body ^ "}\nconsole.log(f(3));\n" in
+  scalar "read, set, stepped, `+=` and copied through a plain name: replaced"
+    (sf "  const o: { x: i32, y: i32 } = { x: n, y: 2 };\n  const q: { x: i32, y: i32 } = o;\n  q.x = q.x + 1;\n  o.y++;\n  o.x += 3;\n  return o.x + q.y;\n")
+    "f {x, y} replaced";
+  scalar "near miss: returned (Escapes: not Local)"
+    "function f(n: i32): { x: i32 } {\n  const o: { x: i32 } = { x: n };\n  return o;\n}\nconsole.log(f(3).x);\n" "";
+  scalar "near miss: passed to a call (Escapes: Passed_down)"
+    ("function g(p: { x: i32 }): i32 {\n  return p.x;\n}\n" ^ sf "  const o: { x: i32 } = { x: n };\n  return g(o);\n") "";
+  scalar "near miss: its identity asked (`===`)"
+    (sf "  const o: { x: i32 } = { x: n };\n  const q: { x: i32 } = o;\n  return q === o ? o.x : 0;\n") "";
+  scalar "near miss: tested for truth"
+    (sf "  const o: { x: i32 } = { x: n };\n  if (o) return o.x;\n  return 0;\n") "";
+  scalar "near miss: stored as an array's item"
+    (sf "  const o: { x: i32 } = { x: n };\n  const a: { x: i32 }[] = [o];\n  return a[0].x;\n") "";
+  scalar "near miss: stored into another object's field (the outer one replaced)"
+    (sf "  const o: { x: i32 } = { x: n };\n  const w: { in: { x: i32 }, k: i32 } = { in: o, k: 1 };\n  return w.in.x + w.k;\n") "f {in, k} replaced";
+  scalar "near miss: a binding with two literals as sources"
+    (sf "  let o: { x: i32 } = { x: n };\n  if (n > 1) o = { x: 2 };\n  return o.x;\n") "";
+  scalar "near miss: a binding given a conditional's object"
+    (sf "  const a: { x: i32 } = { x: n };\n  const c: { x: i32 } = n > 1 ? a : a;\n  return c.x;\n") "";
+  scalar "a field holding an array: the object replaced, the array kept"
+    (sf "  const a: i32[] = [n];\n  const p: { arr: i32[], k: i32 } = { arr: a, k: n };\n  return p.arr[0] + p.k;\n") "f {arr, k} replaced";
+  scalar "a string field's `+=` in a loop, and a held array pushed: both replaced"
+    ("function texts(n: i32): string {\n  const t: { s: string, on: boolean } = { s: \"a\", on: false };\n  for (let i: i32 = 0; i < n; i++) {\n    t.s += \"b\" + i;\n    t.on = !t.on;\n  }\n  return t.s;\n}\n"
+     ^ "function held(n: i32): i64 {\n  const xs: i32[] = [n];\n  const p: { arr: i32[], k: i32 } = { arr: xs, k: n };\n  p.arr.push(7);\n  return p.arr.length;\n}\nconsole.log(texts(3), held(5));\n")
+    "texts {s, on} replaced\nheld {arr, k} replaced";
+  scalar "in a loop, its group one binding: replaced"
+    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    t = t + p.x;\n  }\n  return t;\n") "f {x} replaced";
+  scalar "near miss: in a loop, its group two bindings (made again while a copy may hold the last)"
+    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    const q: { x: i32 } = p;\n    t = t + q.x;\n  }\n  return t;\n") "";
+  scalar "near miss: the same two bindings outside a loop: replaced"
+    (sf "  const p: { x: i32 } = { x: n };\n  const q: { x: i32 } = p;\n  return q.x;\n") "f {x} replaced";
+  scalar "top-level code's own binding: replaced" "const o: { x: i32 } = { x: 1 };\nconsole.log(o.x);\n" "_start {x} replaced";
+  scalar "near miss: a top-level binding a function reads (Escapes: into a global)"
+    "const o: { x: i32 } = { x: 1 };\nfunction f(): i32 {\n  return o.x;\n}\nconsole.log(f());\n" "";
+  scalar "a field's integer `+=`, its trap kept: replaced"
+    "const o: { n: i32 } = { n: 2147483000 };\no.n += 1000;\nconsole.log(o.n);\n" "_start {n} replaced";
+  reset "a pass whose only allocation is a replaced literal: nothing to hand back" ~owner:"f"
+    (fn "  for (let i: i32 = 0; i < n; i++) {\n    const o: { k: number } = { k: 1 };\n    t = t + o.k;\n  }\n")
+    "kept";
   (* Growth. *)
   grows "a loop in each function of a call chain" loop_chain 40;
   grows "a call chain" call_chain 40;

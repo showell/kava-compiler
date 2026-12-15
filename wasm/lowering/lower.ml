@@ -29,6 +29,11 @@
    at its head, the floor put back at each exit), and no site inside one
    keeps a slot (pass_marked).
 
+   Scalar replacement (W8's L5), in a module that frees: an object literal
+   Scalar_sites replaces allocates nothing; its fields are locals and its
+   bindings' uses read and write them (scalar_bound, scalar_field). Its site
+   takes no slot, no free and no append.
+
    Arrays and objects (W6): each a NaN-boxed i64 of the runtime's, an
    array's items laid out by its items' type (Item_layout), an object's
    entries in its field set's order (Record_layout); see their sections
@@ -40,7 +45,7 @@ module B = Program_facts.Binding_table
 
 (* The facts the frees read: where each site's value may go, and what is
    live after each statement. *)
-type frees = { escapes : Escapes.t; liveness : Liveness.t; passes : Pass_reset.t }
+type frees = { escapes : Escapes.t; liveness : Liveness.t; passes : Pass_reset.t; scalars : Scalar_sites.t }
 
 (* What the whole module's lowering shares: the facts, the functions'
    indexes, the runtime block's first index, the globals, the text
@@ -107,7 +112,8 @@ let shared_of_facts facts ~census ~frees =
            List.iteri
              (fun n (s : Escapes.site) ->
                match s.outcome, s.form with
-               | (Local | Passed_down), form when form <> Escapes.Grown && not (Pass_reset.is_in_proved_loop frees.passes n) ->
+               | (Local | Passed_down), form
+                 when form <> Escapes.Grown && not (Pass_reset.is_in_proved_loop frees.passes n || Scalar_sites.is_replaced_site frees.scalars n) ->
                    Hashtbl.add by_owner s.owner (n, form)
                | _ -> ())
              (Escapes.sites frees.escapes))
@@ -164,6 +170,7 @@ type context = {
   mutable marks : int list;  (* the enclosing proved loops' marks' locals, innermost first *)
   mutable moved : int list;  (* those freed at its end through [previous]: all but an in-place append's *)
   mutable released : (int * Escapes.form) list;  (* the slots each return and a void function's end release *)
+  fields : (int * string, int) Hashtbl.t;  (* a replaced site's number and key: its field's local (Scalar_sites) *)
 }
 
 let add ctx instruction = Code.add ctx.code instruction
@@ -550,6 +557,36 @@ let slot_released ctx slot (form : Escapes.form) =
 (* Each slot released, before a `return` or a void function's end. *)
 let slots_released ctx = List.iter (fun (slot, form) -> slot_released ctx slot form) ctx.released
 
+(* Scalar replacement (Scalar_sites decides; W8's L5): a replaced literal's
+   bindings have no local of their own; each field of its site is a local of
+   the field's kind, made on first need, and the literal sets them. *)
+
+(* The replaced site whose objects [binding] holds, or None. *)
+let scalar_site ctx binding =
+  match ctx.shared.frees with Some frees -> Scalar_sites.site_of_binding frees.scalars binding | None -> None
+
+(* [receiver]'s replaced site and its binding, when it names a replaced
+   literal's binding. *)
+let scalar_receiver ctx (receiver : expression) =
+  match receiver with
+  | Name (_, Local { binding; _ }, _) -> Option.map (fun n -> (n, binding)) (scalar_site ctx binding)
+  | _ -> None
+
+let is_scalar_receiver ctx receiver : bool = scalar_receiver ctx receiver <> None
+
+(* Field [key] of site [n], whose objects have [kind]: its local and the
+   field's kind. *)
+let site_field ctx n kind key =
+  let field = field_kind kind key in
+  match Hashtbl.find_opt ctx.fields (n, key) with
+  | Some l -> (l, field)
+  | None -> let l = new_local ctx field in Hashtbl.replace ctx.fields (n, key) l; (l, field)
+
+let scalar_field ctx receiver key =
+  match scalar_receiver ctx receiver with
+  | Some (n, binding) -> site_field ctx n (binding_kind_known ctx binding) key
+  | None -> invalid_arg "Lower: a field of no replaced object"
+
 (* Lowers [e], leaving its value; its kind, or None for a void call. A
    bare literal takes [hint]. *)
 let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
@@ -579,6 +616,44 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       let place = place_of_binding ctx (slot_binding slot) in
       place_read ctx place;
       Some (place_kind place)
+  (* A replaced object's field: its local. *)
+  | Member { receiver; key; _ } when is_scalar_receiver ctx receiver ->
+      let l, field = scalar_field ctx receiver key in
+      local_get ctx l;
+      Some field
+  | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } when is_scalar_receiver ctx receiver ->
+      let l, field = scalar_field ctx receiver key in
+      known ctx ~kind:field stored;
+      add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
+      Some field
+  | Update { target = To_member (receiver, key); step; fixity; position; _ } when is_scalar_receiver ctx receiver ->
+      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
+      let operator = match step with Increment -> Add | Decrement -> Subtract in
+      let l, field = scalar_field ctx receiver key in
+      local_get ctx l;
+      let before = match fixity with Postfix -> let b = new_local ctx field in add ctx (Wasm_instr.Local_tee (Local_index.of_int b)); Some b | Prefix -> None in
+      known ctx ~kind:field (Number (1.0, Lexer.Integer));
+      binary_applied ctx field operator ~position ~is_wanted;
+      (match before with
+       | Some b -> local_set ctx l; local_get ctx b
+       | None -> add ctx (Wasm_instr.Local_tee (Local_index.of_int l)));
+      Some field
+  | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } when is_scalar_receiver ctx receiver ->
+      (* The field read first, then the right side (the design's 3.9). *)
+      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
+      let l, field = scalar_field ctx receiver key in
+      local_get ctx l;
+      (if field = Value_kind.Text_boxed then begin
+         let a = piece_made ctx Value_kind.Text_boxed in
+         let b = piece ctx right in
+         pieces_joined ctx a b ~after:""
+       end
+       else begin
+         known ctx ~kind:field right;
+         binary_applied ctx field operator ~position ~is_wanted
+       end);
+      add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
+      Some field
   | Unary { operator = Not; operand; _ } ->
       let kind = kind_or ~hint:Value_kind.F64 (value ctx ~hint:Value_kind.F64 operand) in
       truth ctx kind;
@@ -1208,6 +1283,40 @@ let printed ctx arguments =
           runtime_call ctx (print_routine kind ~is_last))
     evaluated
 
+(* `const b = v` or `b = v`, a whole statement, b a replaced literal's
+   binding: the literal sets its site's fields, each value in written order
+   (through temporaries, set after every value is made, when a value reads
+   the literal's own bindings); a copy from another of its bindings is
+   nothing. *)
+let scalar_bound ctx binding (v : expression) =
+  match v, scalar_site ctx binding, ctx.shared.frees with
+  | Object_lit parts, Some n, Some frees ->
+      let kind = binding_kind_known ctx binding in
+      let is_through : bool = Scalar_sites.reads_its_own frees.scalars v in
+      let pending =
+        Long_lists.map
+          (fun part ->
+            match part with
+            | Field { key; value = x } ->
+                let l, field = site_field ctx n kind key in
+                known ctx ~kind:field x;
+                if is_through then begin
+                  let t = new_local ctx field in
+                  local_set ctx t;
+                  Some (l, t)
+                end
+                else (local_set ctx l; None)
+            | Object_spread _ -> invalid_arg "Lower: a spread in an object")
+          parts
+      in
+      List.iter (function Some (l, t) -> local_get ctx t; local_set ctx l | None -> ()) pending
+  | Name (_, Local _, _), Some _, _ -> ()
+  | _ -> invalid_arg "Lower: a replaced object's binding given another value"
+
+(* The binding of a name's slot when it is a replaced literal's. *)
+let scalar_slot ctx (slot : slot) =
+  match slot with Local { binding; _ } when scalar_site ctx binding <> None -> Some binding | _ -> None
+
 let combined ctx place operator value_expression ~site ~position ~is_wanted =
   let kind = place_kind place in
   if kind = Value_kind.Text_boxed then begin
@@ -1270,6 +1379,8 @@ let statement_expression ctx (e : expression) =
       place_written ctx place
   | _ ->
   match e with
+  | Assign { target = To_name (_, slot, _); operator = Set; value = right; _ } when scalar_slot ctx slot <> None ->
+      scalar_bound ctx (Option.get (scalar_slot ctx slot)) right
   | Assign { target = To_name (_, slot, _); operator; value = right; position; _ } -> (
       let place = place_of_binding ctx (slot_binding slot) in
       match operator with
@@ -1306,7 +1417,8 @@ let with_frees ctx (s : statement) lower =
             if not is_freeable then None
             else
               match Escapes.site_index frees.escapes e, Escapes.site_at frees.escapes e with
-              | Some n, Some site when not (Pass_reset.is_in_proved_loop frees.passes n) -> Some (n, site.form)
+              | Some n, Some site when not (Pass_reset.is_in_proved_loop frees.passes n || Scalar_sites.is_replaced_site frees.scalars n) ->
+                  Some (n, site.form)
               | _ -> None)
           (Liveness.freeable_after frees.liveness s)
       in
@@ -1365,6 +1477,7 @@ let rec statement ctx (s : statement) =
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
+          | Leaf (To_name (_, slot, _)), Some init when scalar_slot ctx slot <> None -> scalar_bound ctx (Option.get (scalar_slot ctx slot)) init
           | Leaf (To_name (_, slot, _)), Some init ->
               let place = place_of_binding ctx (slot_binding slot) in
               known ctx ~kind:(place_kind place) init;
@@ -1580,7 +1693,7 @@ let finished ctx ~parameters =
 
 let context shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
-    slots = Hashtbl.create 8; released = []; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [] }
+    slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [] }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each
