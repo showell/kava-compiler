@@ -27,6 +27,14 @@
  (libraries compiler middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The typing walk's plants (test_typing_walk.ml): each beside its near
+; miss, the Roc's refusal texts, and the walk's growth held by words.
+(test
+ (name test_typing_walk)
+ (modules test_typing_walk)
+ (libraries compiler middle)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The VM's printing of values, run through js-vm's body (vm_commands).
 (test
  (name test_vm_printing)

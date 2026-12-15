@@ -1,0 +1,113 @@
+(* The typing walk's plants (the U4/U5 design's section 7, U5-2): each
+   case beside its near miss, run through the hand middle's steps up to
+   and including typing (Kava_program.typed). A refusal's expected text is
+   the Roc's, byte for byte, as roc-js-interpreter's `kava strip` printed it
+   for the same program. The growth cases hold the walk's allocation at
+   500 and 2000 terms, linear 4, quadratic 16, failing past 8. It prints
+   `TYPING WALK: N of N cases`. *)
+
+open Middle
+
+let failures = ref 0
+let checks = ref 0
+
+let check name ok =
+  incr checks;
+  if not ok then begin
+    incr failures;
+    Printf.printf "FAIL %s\n" name
+  end
+
+let same_text name actual expected =
+  incr checks;
+  if actual <> expected then begin
+    incr failures;
+    Printf.printf "FAIL %s\n  got:      %S\n  expected: %S\n" name actual expected
+  end
+
+let typed text = Kava_program.typed ~file:"plant.kava" text
+
+(* A program's outcome as `kava strip` prints a refusal, or `ok`. *)
+let outcome text =
+  match typed text with
+  | Error (refusal : Refusal.t) -> Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column
+  | Ok _ -> "ok"
+
+let traps text = match typed text with Ok typed -> typed.proved.traps | Error refusal -> failwith ("a plant refused: " ^ refusal.why)
+
+let trap_at line column (operation : Trap.operation) (trap : Trap.t) = trap.position.line = line && trap.position.column = column && trap.operation = operation
+
+let i32_past = "`3000000000` is out of i32's range, from -2147483648 to 2147483647: type it `i64`"
+
+let functions names = String.concat "" (List.map (fun name -> Printf.sprintf "function %s(n: i32): i32 {\n  return n;\n}\n" name) names)
+
+(* ---- Refusal order under C7: an object's fields in written order. ---- *)
+let () =
+  let program fields = functions [ "g" ] ^ "const p: { x: i32 } = { " ^ fields ^ " };\nconsole.log(p.x);\n" in
+  same_text "a field the record lacks refuses before a later field's argument" (outcome (program "y: 1, x: g(\"s\")"))
+    "kava: type: this object has a field `y`, which `{ x: i32 }` lacks: drop it, or add it to the type (line 4, column 7)";
+  same_text "near miss: with no `y`, the argument refuses"
+    (outcome (program "x: g(\"s\")"))
+    "kava: type: `\"s\"` is string, and `g`'s parameter `n` is i32: type `g`'s parameter `n` as `string` (line 4, column 29)"
+
+(* ---- `here`: a literal refused inside a call names the call's `(`. ---- *)
+let () =
+  let program literal = functions [ "g" ] ^ "const x: i32 = g(" ^ literal ^ ");\nconsole.log(x);\n" in
+  same_text "a literal in a call in a declarator is refused at the call" (outcome (program "3000000000")) ("kava: type: " ^ i32_past ^ " (line 4, column 17)");
+  same_text "near miss: in range, read" (outcome (program "2000000000")) "ok"
+
+(* ---- settle's `here`: a literal settled after its sibling's walk. ---- *)
+let () =
+  let left literal = functions [ "f"; "g" ] ^ "const n: i32 = 1;\nconst x: i32 = " ^ literal ^ " + f(g(n));\nconsole.log(x);\n" in
+  same_text "a left literal is refused where the right operand's last call left `here`" (outcome (left "3000000000")) ("kava: type: " ^ i32_past ^ " (line 8, column 32)");
+  same_text "near miss: in range, read" (outcome (left "2000000000")) "ok";
+  let right literal = functions [ "h" ] ^ "const n: i32 = 1;\nconst y: i32 = h(n + " ^ literal ^ ");\nconsole.log(y);\n" in
+  same_text "a right literal inside a call is refused at its operator" (outcome (right "3000000000")) ("kava: type: " ^ i32_past ^ " (line 5, column 20)");
+  same_text "near miss: in range, read" (outcome (right "2000000000")) "ok"
+
+(* ---- member_written: a plain `=` keeps its object's walk. ---- *)
+let () =
+  let program write = "const rs: { f: i32 }[] = [{ f: 1 }];\nlet i: i32 = 3;\n" ^ write ^ ";\nconsole.log(rs.length);\n" in
+  check "`rs[i].f = 2` keeps its item read's trap" (List.exists (trap_at 3 3 (Item_trap Indexed)) (traps (program "rs[i].f = 2")));
+  let combined = traps (program "rs[i].f += 2") in
+  check "near miss: `rs[i].f += 2` keeps it once, and its compound trap"
+    (List.length (List.filter (trap_at 3 3 (Item_trap Indexed)) combined) = 1 && List.exists (trap_at 3 1 (Integer_trap (Compound Add_assign, I32))) combined);
+  let object_program declaration =
+    "function at(xs: { x: i32 }[], i: i32): { x: i32 } {\n  return xs[i];\n}\nconst pair: { x: i32 }[] = [{ x: 1 }];\n" ^ declaration
+    ^ "\nat(pair, s).x = 9;\nconsole.log(pair.length);\n"
+  in
+  same_text "a refusal inside the written object is kept" (outcome (object_program "const s: string = \"a\";"))
+    "kava: type: `s` is string, and `at`'s parameter `i` is i32: type `at`'s parameter `i` as `string` (line 6, column 10)";
+  same_text "near miss: an i32 index, read" (outcome (object_program "const s: i32 = 0;")) "ok"
+
+(* ---- settle: a trap inside a literal sum is met once. ---- *)
+let () =
+  let program sum = "function f(i: i32): i32 {\n  return " ^ sum ^ ";\n}\nconsole.log(f(3));\n" in
+  let met = traps (program "1 + (i % 2 === 0 ? 1 : 0)") in
+  check "a remainder in a ternary's test beside a literal traps once" (List.length (List.filter (trap_at 2 17 (Integer_trap (Remainder, I32))) met) = 1);
+  check "near miss: the sum's own overflow trap is there too" (List.exists (fun (trap : Trap.t) -> trap.operation = Integer_trap (Overflow, I32)) met)
+
+(* ---- Growth: the walk's words at 500 and 2000 terms. ---- *)
+let words text =
+  Gc.full_major ();
+  let before = Gc.allocated_bytes () in
+  (match typed text with Ok _ -> () | Error refusal -> failwith ("a growth program refused: " ^ refusal.why));
+  (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
+
+let linear name make =
+  let small = words (make 500) and large = words (make 2000) in
+  let ratio = large /. small in
+  Printf.printf "%s: words at 2000 terms / at 500: %.2f\n" name ratio;
+  check (Printf.sprintf "%s grows linearly (words at 2000 terms / at 500: %.2f; linear 4, quadratic 16, bound 8)" name ratio) (ratio < 8.0)
+
+let () =
+  let sum count = "const x: i32 = " ^ String.concat " + " (List.init count (fun _ -> "1")) ^ ";\nconsole.log(x);\n" in
+  linear "settle: a sum of integer literals" sum;
+  let ternaries count = "const c: boolean = true;\nconst x: i32 = " ^ String.concat " + " (List.init count (fun _ -> "(c ? 1 : 2)")) ^ ";\nconsole.log(x);\n" in
+  linear "settle's table: a sum of literal ternaries" ternaries;
+  let near count = "const x: i32 = " ^ String.concat " + " (List.init count (fun _ -> "1")) ^ ";\n" in
+  check "near miss: a sum's words grow with its terms" (words (near 2000) > words (near 500))
+
+let () =
+  Printf.printf "TYPING WALK: %d of %d cases\n" (!checks - !failures) !checks;
+  if !failures > 0 then exit 1
