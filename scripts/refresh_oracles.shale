@@ -49,14 +49,14 @@
 use("./seed_policy.shale")
 
 const WHO = "scripts/refresh_oracles.shale"
-const SEED = {layer = "front_end", programs = "oracles/front_end/inputs", manifest = "oracles/front_end/MANIFEST",
+const SEED = {layer = "front_end", programs = "oracles/front_end/inputs", manifest = "oracles/front_end/MANIFEST", seeds = "oracles/front_end/SEEDS",
   others = {"oracles/front_end/MANIFEST", "oracles/front_end/DECLARED"},
   listings = {{key = "refusal", field = 2}, {key = "one-text", field = 2}},
   listing_counts = {{count = "refused", listing = "refusal"}, {count = "one-text", listing = "one-text"}}}
 const SOURCE = "repos:roc-js-interpreter"
-const OUT = "oracles/front_end/inputs"
-const MANIFEST = "oracles/front_end/MANIFEST"
-const DECLARED = "oracles/front_end/DECLARED"
+const OUT = "_seeding/oracles/front_end/inputs"
+const MANIFEST = "_seeding/oracles/front_end/MANIFEST"
+const DECLARED = "_seeding/oracles/front_end/DECLARED"
 const WANT = "kava: roc-js-interpreter's Kava front end, built by its own script"
 -- The files the oracles are written by: the parser's eight, the two
 -- printers, the oracle modes, the blanking, kava's own app (its modes'

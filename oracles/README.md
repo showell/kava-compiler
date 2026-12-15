@@ -35,22 +35,32 @@ MANIFEST's lines, and seeds only programs new to the layer. Overwriting
 takes an explicit `reseed=`: the layer's name (`front_end`, `middle`,
 `vm`, `wasm`, `numbers`) writes the whole layer again, and
 `reseed=<path>,<path>` (paths under the layer's programs folder) writes
-those programs again. A refresh refuses uncommitted changes under its
-layer, and recounts with `scripts/oracle_edit.shale` when it has kept
-anything. A MANIFEST's `commit` is the commit the layer was seeded at;
-programs seeded since keep their files and their listing lines.
+those programs again. A refresh writes everything under `_seeding/`
+first and installs it only once the Roc has finished, so a run that stops
+partway changes nothing (the next run refuses while `_seeding/` is
+there); it refuses uncommitted changes under its layer, and recounts with
+`scripts/oracle_edit.shale` after.
+
+Each layer's `SEEDS` file (`front_end/SEEDS`, `middle/SEEDS`, `vm/SEEDS`,
+`vm/numbers/SEEDS`, `wasm/SEEDS`) names the roc-js-interpreter commit each
+program was seeded at, the one home of seeds; a MANIFEST's `commit` is
+only the layer's first seed. No check ties one layer's seed to
+another's: the layers' files are held, not their seeds' commits.
+`scripts/seed_status.shale` holds each program to its own seed.
 
 ## Editing an oracle
 
 An oracle that should say what the OCaml does on purpose (the owner's
 call) is edited by hand: its files (a `.found`, a `.proved`, a refusal, a
 program's copy and its stated first line), then
-`shale scripts/oracle_edit.shale`, which recomputes every digest and
-every count the gates check and prints what moved. The commit gives the
-reason. The gates' digests stay strict, so an edit not recounted fails
-them; and an edit that breaks another check (a stated refusal, a format,
-a `.found` that disagrees with its `.strip.refusal`) stops oracle_edit,
-with the gate's words.
+`shale scripts/oracle_edit.shale`. It lists every path under `oracles/`
+that differs from the last commit (added, modified, deleted), refuses more
+than a few unless `files=<their count>` confirms them, then recomputes
+every digest and every count the gates check and prints what moved. The
+commit gives the reason. The gates' digests stay strict, so an edit not
+recounted fails them; and an edit that breaks another check (a stated
+refusal, a format, a `.found` that disagrees with its `.strip.refusal`)
+stops oracle_edit, with the gate's words.
 
 ## The front end's oracles (`front_end/`)
 

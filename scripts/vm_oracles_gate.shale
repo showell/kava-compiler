@@ -47,7 +47,6 @@
 -- - numbers: oracles/vm/numbers/ (scripts/refresh_vm_numbers.shale's,
 --   `vm-numbers 1`) has each group's file with its MANIFEST's line count,
 --   and oracles/roc/NumberDump.roc is the printer the MANIFEST's hash names;
---   and its MANIFEST names the same seed commit as oracles/vm/MANIFEST
 --   (scripts/refresh_vm_numbers.shale holds the printer's copied pieces to
 --   the Roc's before it seeds).
 --
@@ -376,7 +375,7 @@ function check_numbers()
   local total = 0
   local groups = numbers_manifest("lines")
   if #groups == 0 then fail(WHO .. ": 3 vm numbers: " .. NUMBERS .. "/MANIFEST names no group") end
-  local named = {MANIFEST = true}
+  local named = {MANIFEST = true, SEEDS = true}
   for g in groups do
     local path = NUMBERS .. "/" .. g[2] .. ".txt"
     named[g[2] .. ".txt"] = true
@@ -394,12 +393,7 @@ function check_numbers()
   if #printer ~= 1 or printer[1][2] ~= NUMBER_PRINTER or printer[1][3] ~= hash then
     fail(WHO .. ": 3 vm numbers: " .. NUMBER_PRINTER .. " differs from the printer that wrote " .. NUMBERS .. " (its MANIFEST's printer line): run scripts/refresh_vm_numbers.shale")
   end
-  -- One seed commit for all of oracles/vm/.
-  local numbers_commit = numbers_manifest("commit")[1][2]
-  if numbers_commit ~= manifest_value("commit") then
-    fail(WHO .. ": 3 vm numbers: " .. NUMBERS .. " was written at roc-js-interpreter " .. sub(numbers_commit, 1, 8) .. ", " .. MANIFEST .. " at " .. sub(manifest_value("commit"), 1, 8) .. ": run scripts/refresh_vm_numbers.shale at the VM oracles' commit (or refresh both)")
-  end
-  print("ok   3 vm numbers oracle: " .. #groups .. " groups, " .. total .. " lines, written by " .. NUMBER_PRINTER .. " as committed, at the VM oracles' commit " .. sub(numbers_commit, 1, 8))
+  print("ok   3 vm numbers oracle: " .. #groups .. " groups, " .. total .. " lines, written by " .. NUMBER_PRINTER .. " as committed")
   return nil
 end
 

@@ -35,10 +35,10 @@
 use("./seed_policy.shale")
 
 const WHO = "scripts/refresh_vm_numbers.shale"
-const SEED = {layer = "numbers", programs = "oracles/vm/numbers", manifest = "oracles/vm/numbers/MANIFEST",
+const SEED = {layer = "numbers", programs = "oracles/vm/numbers", manifest = "oracles/vm/numbers/MANIFEST", seeds = "oracles/vm/numbers/SEEDS",
   others = {"oracles/vm/numbers/MANIFEST"}, listings = {{key = "lines", field = 2}}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
-const ROOT = "oracles/vm/numbers"
+const ROOT = "_seeding/oracles/vm/numbers"
 const PRINTER = "oracles/roc/NumberDump.roc"
 const STAGE = "kava-compiler-numbers"
 const GROUPS = {"arithmetic", "values", "math", "turtle"}

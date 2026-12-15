@@ -30,8 +30,8 @@
 --   (a digest) or not (its boundary alone) as its line says;
 -- - golden (M5): one recorded golden held to node: GOLDEN_PORT's
 --   `.wasm-run` is what node prints running its original as kava strips it
---   (oracles/middle's strip, seeded at the same commit). oracles/middle
---   seeded at another commit fails: reseed both. (The MANIFEST's
+--   (oracles/middle's strip, as it stands: the files are held, not their
+--   seeds' commits, which oracles/*/SEEDS record each on its own). (The MANIFEST's
 --   `programs-verdict`, the seed's verdict, is a record of the seed; the
 --   gate no longer holds the counts to it, since a deliberate edit to a
 --   port's outcome moves them.)
@@ -270,20 +270,8 @@ function check_races_and_canvas()
   return nil
 end
 
-function middle_value(name)
-  for l in lines(read(MIDDLE .. "/MANIFEST")) do
-    local parts = split(l, "\t")
-    if parts[1] == name and #parts == 2 then return parts[2] end
-  end
-  fail(WHO .. ": " .. MIDDLE .. "/MANIFEST has no " .. name .. " line")
-  return nil
-end
-
 -- M5: one recorded golden held to node.
 function check_golden()
-  if middle_value("commit") ~= manifest_value("commit") then
-    fail(WHO .. ": 3 wasm golden: " .. MIDDLE .. " is at " .. sub(middle_value("commit"), 1, 8) .. ", the wasm oracles at " .. sub(manifest_value("commit"), 1, 8) .. ": the golden is held through the middle's strip at the wasm oracles' commit; refresh both (scripts/refresh_middle_oracles.shale, then scripts/refresh_wasm_oracles.shale)")
-  end
   local strip = MIDDLE .. "/programs/wasm/tests/" .. GOLDEN_PORT .. ".kava.strip.js"
   local golden = PROGRAMS .. "/kava/tests/wasm/" .. GOLDEN_PORT .. ".kava.wasm-run"
   if not exists(strip) or not exists(golden) then fail(WHO .. ": 3 wasm golden: no " .. strip .. " or no " .. golden) end
@@ -291,7 +279,7 @@ function check_golden()
   local r = run({"node", real(strip)}, {timeout_ms = 60000, whole = 1000000, want = WANT_NODE})
   if r.ended ~= "exit" then fail(WHO .. ": 3 wasm golden: node " .. strip .. " ended " .. r.ended) end
   if r.out .. "[exit " .. r.code .. "]\n" ~= read(golden) then fail(WHO .. ": 3 wasm golden: " .. golden .. " is not what node prints running " .. strip .. ": " .. json_write(sub(r.out, 1, 400))) end
-  print("ok   3 wasm golden: " .. golden .. " is node's run of its original's strip, oracles/middle's at the same seed, " .. sub(manifest_value("commit"), 1, 8))
+  print("ok   3 wasm golden: " .. golden .. " is node's run of its original's strip, oracles/middle's")
   return nil
 end
 

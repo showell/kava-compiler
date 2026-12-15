@@ -5,12 +5,19 @@
 -- oracles to, and prints what moved. From the repository's root:
 --
 --   shale scripts/oracle_edit.shale
+--   shale scripts/oracle_edit.shale files=43
+--
+-- First it lists every path under oracles/ that differs from the last
+-- commit (added, modified, deleted: git's two-letter status and the path).
+-- More than FEW of them is refused unless `files=` gives their count
+-- exactly, so a large edit is confirmed by whoever makes it, having read
+-- the list (a refresh's seed_settled passes the count it installed).
 --
 -- The oracles are this repository's own (oracles/README.md): an edit is a
 -- normal commit, its reason in the commit message. The gates stay strict:
 -- each checks a digest of every file and its MANIFEST's counts, so an edit
--- this script has not recounted still fails them. It takes no arguments
--- and does every layer, so it can't miss the one an edit touched:
+-- this script has not recounted still fails them. Then it does every
+-- layer, so it can't miss the one an edit touched:
 --
 -- - each layer's digest and file count (checks/oracle_digest.exe, as the
 --   gates run it): the front end's over oracles/front_end/inputs and
@@ -45,6 +52,8 @@ const GATED = {
 -- How many times a gate is run for one layer: once to read its counts,
 -- once to pass, and one more for a count a later check names.
 const ROUNDS = 4
+-- How many changed paths it recounts without `files=`.
+const FEW = 8
 
 -- [manifest]'s line whose fields but the last are [key] (joined by tabs),
 -- given [value] as its last field; only a line whose value is a count
@@ -134,19 +143,30 @@ function gated(layer, moves)
   return nil
 end
 
+-- Every path under oracles/ that differs from the last commit, as git's
+-- `XY path` entries (-z, so no path is quoted).
+function changed_paths()
+  local out = must(run({"git", "status", "--porcelain", "-z", "--untracked-files=all", "--", "oracles"}, {timeout_ms = 30000, whole = 16000000})).out
+  local entries = {}
+  for e in split(out, "\0") do if e ~= "" then push(entries, e) end end
+  return entries
+end
+
 function main()
+  local confirmed = arg("files", -1)
+  local changed = changed_paths()
+  for c in changed do print("changed " .. c) end
+  if confirmed >= 0 and confirmed ~= #changed then fail(WHO .. ": files=" .. confirmed .. ", but " .. #changed .. " paths under oracles/ changed (above): read the list, then give their count") end
+  if confirmed < 0 and #changed > FEW then fail(WHO .. ": " .. #changed .. " paths under oracles/ changed (above), more than " .. FEW .. ": if every one is deliberate, run it again with files=" .. #changed) end
   must(run({"dune", "build", "--root", ".", "checks/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
   local moves = {}
   front_end(moves)
   for layer in GATED do gated(layer, moves) end
-  local changed = trim(must(run({"git", "status", "--porcelain", "--untracked-files=all", "--", "oracles"}, {timeout_ms = 30000, whole = 4000000})).out)
-  local files = 0
-  if changed ~= "" then files = #lines(changed) end
   if #moves == 0 then
-    print("oracle_edit: nothing moved; " .. files .. " files under oracles/ differ from the last commit")
+    print("oracle_edit: nothing moved; " .. #changed .. " paths under oracles/ differed from the last commit")
   else
     for m in moves do print("moved " .. m) end
-    print("oracle_edit: " .. #moves .. " MANIFEST lines moved; " .. files .. " files under oracles/ differ from the last commit; the middle, VM and wasm gates pass")
+    print("oracle_edit: " .. #moves .. " MANIFEST lines moved for the " .. #changed .. " paths listed; the middle, VM and wasm gates pass")
   end
   return nil
 end

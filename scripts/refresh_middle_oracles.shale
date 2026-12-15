@@ -109,11 +109,11 @@ use("./reader_format.shale")
 use("./proved_format.shale")
 
 const WHO = "scripts/refresh_middle_oracles.shale"
-const SEED = {layer = "middle", programs = "oracles/middle/programs", manifest = "oracles/middle/MANIFEST",
+const SEED = {layer = "middle", programs = "oracles/middle/programs", manifest = "oracles/middle/MANIFEST", seeds = "oracles/middle/SEEDS",
   others = {"oracles/middle/MANIFEST"}, listings = {}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
-const PROGRAMS = "oracles/middle/programs"
-const MANIFEST = "oracles/middle/MANIFEST"
+const PROGRAMS = "_seeding/oracles/middle/programs"
+const MANIFEST = "_seeding/oracles/middle/MANIFEST"
 const WANT = "kava: roc-js-interpreter's Kava front end, built by its own script"
 const WANT_FOUND = "found-lines: the kava-found 1 printer, built by roc-js-interpreter's script"
 const WANT_READER = "reader-lines: the kava-reader 1 printer, built by roc-js-interpreter's script"

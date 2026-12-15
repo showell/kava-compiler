@@ -84,14 +84,14 @@
 use("./seed_policy.shale")
 
 const WHO = "scripts/refresh_vm_oracles.shale"
-const SEED = {layer = "vm", programs = "oracles/vm/programs", manifest = "oracles/vm/MANIFEST",
+const SEED = {layer = "vm", programs = "oracles/vm/programs", manifest = "oracles/vm/MANIFEST", seeds = "oracles/vm/SEEDS",
   others = {"oracles/vm/MANIFEST", "oracles/vm/goldens.txt"},
   listings = {{key = "playground", field = 3}}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
-const ROOT = "oracles/vm"
-const PROGRAMS = "oracles/vm/programs"
-const MANIFEST = "oracles/vm/MANIFEST"
-const GOLDENS = "oracles/vm/goldens.txt"
+const ROOT = "_seeding/oracles/vm"
+const PROGRAMS = "_seeding/oracles/vm/programs"
+const MANIFEST = "_seeding/oracles/vm/MANIFEST"
+const GOLDENS = "_seeding/oracles/vm/goldens.txt"
 const MIDDLE = "oracles/middle"
 const EXTRA = "oracles/vm-extra"
 const CRASH = "Roc application crashed"
@@ -210,7 +210,6 @@ function main()
     if parts[1] == "commit" then middle_commit = parts[2] end
     if parts[1] == "digest" then middle_digest = parts[2] end
   end
-  if middle_commit ~= commit then fail(WHO .. ": " .. MIDDLE .. " was written at " .. tostring(middle_commit) .. ", roc-js-interpreter is at " .. commit .. ": refresh the middle's oracles first, whose strips of the playground's kava programs this reads") end
   -- The middle's programs as its refresh left them, before its strips are
   -- copied: a hand edit there would come in here.
   must(run({"dune", "build", "--root", ".", "checks/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))

@@ -82,12 +82,12 @@
 use("./seed_policy.shale")
 
 const WHO = "scripts/refresh_wasm_oracles.shale"
-const SEED = {layer = "wasm", programs = "oracles/wasm/programs", manifest = "oracles/wasm/MANIFEST",
+const SEED = {layer = "wasm", programs = "oracles/wasm/programs", manifest = "oracles/wasm/MANIFEST", seeds = "oracles/wasm/SEEDS",
   others = {"oracles/wasm/MANIFEST"},
   listings = {{key = "race-input", field = 3}, {key = "canvas-module", field = 3}}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
-const PROGRAMS = "oracles/wasm/programs"
-const MANIFEST = "oracles/wasm/MANIFEST"
+const PROGRAMS = "_seeding/oracles/wasm/programs"
+const MANIFEST = "_seeding/oracles/wasm/MANIFEST"
 const MIDDLE = "oracles/middle"
 const CRASH = "Roc application crashed"
 const WANT_DRIVER = "js-to-wasm: roc-js-interpreter's wasm compiler, built by its own script"
@@ -499,12 +499,6 @@ function main()
   local commit = git_out({"rev-parse", "HEAD"})
   local plan = seed_plan(SEED, arg("reseed", ""), WHO)
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
-  local middle_commit = nil
-  for l in lines(read(MIDDLE .. "/MANIFEST")) do
-    local parts = split(l, "\t")
-    if parts[1] == "commit" then middle_commit = parts[2] end
-  end
-  if middle_commit ~= commit then fail(WHO .. ": " .. MIDDLE .. " was written at " .. tostring(middle_commit) .. ", roc-js-interpreter is at " .. commit .. ": refresh the middle's oracles first, whose strips the gate holds a golden through") end
   must(run({"dune", "build", "--root", ".", "checks/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
 
   local drivers = built("wasm/roc/JsToWasm.roc", "js-to-wasm")

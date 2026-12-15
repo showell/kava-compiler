@@ -9,22 +9,27 @@
 -- should take a deliberate reseed (each refresh script's `reseed=`). It
 -- never fails on what it finds; it prints one line a layer.
 --
--- For each layer's MANIFEST (front end, middle, VM, wasm), it compares the
--- MANIFEST's `watched` files and `source` folders between the MANIFEST's
--- commit and roc-js-interpreter's local `master` branch, as it stands (it
--- never fetches or merges; a fetch alone moves origin/master, not master).
--- The VM's MANIFEST also names the strips' writer (`strips-watched`, kava's
--- Roc), checked on its own line. With no roc-js-interpreter checkout at
+-- Each program is held to its own seed: the layer's SEEDS file
+-- (scripts/seed_policy.shale writes it) names the commit each program was
+-- seeded at. For each such commit, it asks git which of the MANIFEST's
+-- `watched` files and `source` folders (and the VM's `strips-watched`)
+-- differ between that commit and roc-js-interpreter's local `master`
+-- branch, as it stands (it never fetches or merges; a fetch alone moves
+-- origin/master, not master). A program moved when a watched file did (the
+-- Roc that writes it) or when its own source did (its path in
+-- roc-js-interpreter, which is its path here). It prints one line a layer,
+-- naming a few that moved. With no roc-js-interpreter checkout at
 -- SEED_SOURCE it says so and stops there.
 
 const WHO = "scripts/seed_status.shale"
 const SEED_SOURCE = "repos:roc-js-interpreter"
--- Each layer: its MANIFEST, and the refresh that reseeds it.
+-- Each layer: its MANIFEST and SEEDS, and the refresh that reseeds it.
 const LAYERS = {
-  {name = "front end", manifest = "oracles/front_end/MANIFEST", refresh = "scripts/refresh_oracles.shale"},
-  {name = "middle", manifest = "oracles/middle/MANIFEST", refresh = "scripts/refresh_middle_oracles.shale"},
-  {name = "vm", manifest = "oracles/vm/MANIFEST", refresh = "scripts/refresh_vm_oracles.shale"},
-  {name = "wasm", manifest = "oracles/wasm/MANIFEST", refresh = "scripts/refresh_wasm_oracles.shale"},
+  {name = "front end", manifest = "oracles/front_end/MANIFEST", seeds = "oracles/front_end/SEEDS", refresh = "scripts/refresh_oracles.shale"},
+  {name = "middle", manifest = "oracles/middle/MANIFEST", seeds = "oracles/middle/SEEDS", refresh = "scripts/refresh_middle_oracles.shale"},
+  {name = "vm", manifest = "oracles/vm/MANIFEST", seeds = "oracles/vm/SEEDS", refresh = "scripts/refresh_vm_oracles.shale"},
+  {name = "vm numbers", manifest = "oracles/vm/numbers/MANIFEST", seeds = "oracles/vm/numbers/SEEDS", refresh = "scripts/refresh_vm_numbers.shale"},
+  {name = "wasm", manifest = "oracles/wasm/MANIFEST", seeds = "oracles/wasm/SEEDS", refresh = "scripts/refresh_wasm_oracles.shale"},
 }
 
 -- The last field of each MANIFEST line keyed [names] (a map), but the
@@ -38,28 +43,68 @@ function named_paths(manifest, names)
   return out
 end
 
-function commit_of(manifest)
-  for l in lines(read(manifest)) do
-    local parts = split(l, "\t")
-    if parts[1] == "commit" and #parts == 2 then return parts[2] end
+-- [seeds] (a SEEDS file) as {commit: {program, ...}}.
+function by_commit(seeds)
+  local all = lines(trim(read(seeds)))
+  if all[1] ~= "kava-seeds 1" then fail(WHO .. ": " .. seeds .. " is not `kava-seeds 1`") end
+  local out = {}
+  for i = 2, #all do
+    local parts = split(all[i], "\t")
+    if not has_key(out, parts[2]) then out[parts[2]] = {} end
+    push(out[parts[2]], parts[1])
   end
-  fail(WHO .. ": " .. manifest .. " has no commit line")
-  return nil
+  return out
 end
 
--- One line: whether [paths] differ between [commit] and master.
-function moved_line(label, commit, paths, master, refresh)
-  if #paths == 0 then fail(WHO .. ": " .. label .. ": its MANIFEST names nothing to watch") end
-  local argv = {"git", "diff", "--quiet", commit, "master", "--"}
-  for p in paths do push(argv, p) end
-  local r = run(argv, {cwd = SEED_SOURCE, timeout_ms = 30000, tail = 5})
-  local at = "roc-js-interpreter's local master at " .. master
-  if r.code == 0 then
-    print("ok   " .. label .. ": " .. at .. " has what it watches as at its seed, " .. sub(commit, 1, 8))
-  elseif r.code == 1 then
-    print("MOVED " .. label .. ": " .. at .. " differs from its seed, " .. sub(commit, 1, 8) .. "; a reseed is " .. refresh .. " with reseed= (only for a layer not yet ported)")
+function under(path, folders)
+  for w in folders do
+    if path == w or starts_with(path, w .. "/") then return true end
+  end
+  return false
+end
+
+-- One layer's line.
+function layer_line(layer, master)
+  local watched = named_paths(layer.manifest, {watched = true, ["strips-watched"] = true})
+  local sources = named_paths(layer.manifest, {source = true})
+  local groups = by_commit(layer.seeds)
+  local programs = 0
+  local moved = {}
+  local by_roc = 0
+  local unknown = {}
+  for commit in sort(keys(groups)) do
+    programs = programs + #groups[commit]
+    local argv = {"git", "diff", "--name-only", "-z", commit, "master", "--"}
+    for p in watched do push(argv, p) end
+    for p in sources do push(argv, p) end
+    local r = run(argv, {cwd = SEED_SOURCE, timeout_ms = 30000, whole = 16000000})
+    if r.code ~= 0 then
+      push(unknown, sub(commit, 1, 8))
+      continue
+    end
+    local changed = {}
+    local roc_moved = false
+    for p in split(r.out, "\0") do
+      if p ~= "" then
+        changed[p] = true
+        if under(p, watched) then roc_moved = true end
+      end
+    end
+    for program in groups[commit] do
+      if roc_moved then
+        by_roc = by_roc + 1
+        push(moved, program)
+      elseif has_key(changed, program) then
+        push(moved, program)
+      end
+    end
+  end
+  local seeded = #keys(groups) .. " seed commit(s)"
+  if #unknown > 0 then print("WARN " .. layer.name .. ": seed commit(s) " .. join(unknown, ", ") .. " unknown to roc-js-interpreter") end
+  if #moved == 0 then
+    print("ok   " .. layer.name .. ": " .. programs .. " programs at " .. seeded .. "; none moved in roc-js-interpreter's master at " .. master .. " since its own seed")
   else
-    print("WARN " .. label .. ": unknown, git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(r.out))
+    print("MOVED " .. layer.name .. ": " .. #moved .. " of " .. programs .. " programs moved since their own seeds (" .. by_roc .. " by the Roc that writes them, " .. (#moved - by_roc) .. " by their own source), at master " .. master .. ", e.g. " .. join(take(moved, 3), ", ") .. "; a reseed is " .. layer.refresh .. " reseed=<path>,... (only for a layer not yet ported)")
   end
   return nil
 end
@@ -74,13 +119,7 @@ function main()
     print("WARN seed status unknown: roc-js-interpreter has no master: " .. trim(m.out))
     return nil
   end
-  local master = trim(m.out)
-  for layer in LAYERS do
-    local commit = commit_of(layer.manifest)
-    moved_line(layer.name, commit, named_paths(layer.manifest, {watched = true, source = true}), master, layer.refresh)
-    local strips = named_paths(layer.manifest, {["strips-watched"] = true})
-    if #strips > 0 then moved_line(layer.name .. " strips (kava's Roc, which wrote them)", commit, strips, master, "scripts/refresh_middle_oracles.shale, then " .. layer.refresh) end
-  end
+  for layer in LAYERS do layer_line(layer, trim(m.out)) end
   return nil
 end
 
