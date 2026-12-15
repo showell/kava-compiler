@@ -202,8 +202,11 @@ let words text =
    one closest to the work's own cost, where a median moves with a burst of
    load (the wide record's ratio read 28.3 once under load, past its bound
    of 28). The small side, 8x, is seven runs of ten, so a run is long
-   enough to time; the large side, 64x, is five runs of one, each already
-   long (tens of ms), and a quadratic still reads about 64 there. *)
+   enough to time; the large side, 64x, is five runs of one call where a
+   call takes 30 ms or more (the chains and rings), and of as many calls
+   as reach 30 ms where it is shorter (nested loops, about 7 ms a call,
+   read 28.35 once at five runs of one under dune test's load). A
+   quadratic still reads about 64 there. *)
 let least_seconds ~runs ~reps f =
   let once () =
     let start = Sys.time () in
@@ -212,16 +215,29 @@ let least_seconds ~runs ~reps f =
   in
   List.fold_left Float.min infinity (List.init runs (fun _ -> once ())) /. float_of_int reps
 
-let small_side = (7, 10)
-let large_side = (5, 1)
+(* How many calls of [f] a run takes to last [seconds], one call timed. *)
+let calls_lasting seconds f =
+  let start = Sys.time () in
+  f ();
+  max 1 (int_of_float (Float.ceil (seconds /. Float.max 1e-6 (Sys.time () -. start))))
+
+type side = Runs_of of int * int | Runs_lasting of int * float
+
+let small_side = Runs_of (7, 10)
+let large_side = Runs_lasting (5, 0.03)
+
+let side_seconds side f =
+  match side with
+  | Runs_of (runs, reps) -> least_seconds ~runs ~reps f
+  | Runs_lasting (runs, seconds) -> least_seconds ~runs ~reps:(calls_lasting seconds f) f
 
 (* The front end and typing's CPU time on [text], one run, and the two
    analyses' (least_seconds), as a pair: one read of the text serves both. *)
-let front_and_seconds (runs, reps) text =
+let front_and_seconds side text =
   let start = Sys.time () in
   let read, facts, _ = analysed text in
   let front = Sys.time () -. start in
-  (front, least_seconds ~runs ~reps (fun () ->
+  (front, side_seconds side (fun () ->
       let e = Escapes.of_program read facts in
       ignore (Liveness.of_program read facts e)))
 
@@ -254,9 +270,9 @@ let lowering_words text =
 (* Lower_refusals' check allocates nothing a node, so its growth is held
    by time: each object's kind was read field by field at every use of it
    (Value_kind.of_shape, is_lowered_kind), now once per fields list. *)
-let refusals_seconds (runs, reps) text =
+let refusals_seconds side text =
   let read, facts, _ = analysed text in
-  least_seconds ~runs ~reps (fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
+  side_seconds side (fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
 
 (* Words from n to 8n, at an n past the runtime block's fixed words; time
    from 8 t to 64 t, at a t whose runs are long enough to measure. *)
