@@ -4,7 +4,7 @@
 --   shale scripts/wasm_runtime_compare.shale
 --
 -- It builds checks/compare_wasm_runtime.exe, which holds wasm/runtime.ml
--- and its routines to oracles/wasm/runtime/runtime.txt and writes the
+-- and its routines to oracles/wasm/runtime/oracle/runtime.txt and writes the
 -- block's modules and their unit cases into a fresh scratch folder; then
 -- node runs checks/wasm_runtime.mjs on it: each module validated and
 -- instantiated, each case run. It prints the compare's `RUNTIME:` line and
@@ -17,7 +17,7 @@ const NODE_WANT = "wasm-runtime: node validates and runs the wasm runtime's modu
 function main()
   must(run({"dune", "build", "--root", ".", "./checks/compare_wasm_runtime.exe"}, {timeout_ms = 300000, tail = 30}))
   local folder = fresh_dir("scratch:", "wasm-runtime")
-  local compared = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_wasm_runtime.exe", "--", "oracles/wasm/runtime/runtime.txt", real(folder)}, {timeout_ms = 60000, tail = 40})
+  local compared = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_wasm_runtime.exe", "--", "oracles/wasm/runtime/oracle/runtime.txt", real(folder)}, {timeout_ms = 60000, tail = 40})
   print(trim(compared.out))
   if compared.code ~= 0 then fail(WHO .. ": the runtime differs from its oracle (above)") end
   local r = run({"node", "checks/wasm_runtime.mjs", real(folder)}, {timeout_ms = 60000, tail = 40, want = NODE_WANT})

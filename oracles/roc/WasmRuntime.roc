@@ -18,28 +18,35 @@ app [main!] {
 #
 # **THE FORMAT**, one fact a line, fields split by a tab:
 #
-#   wasm-runtime 1
-#   first <n>            the first routine's function index
-#   area <n>             the area's address
+#   wasm-runtime 2
 #   constant <text> <n>  Number's stop text's address (Arguments.roc)
 #   area-bytes heap=<0|1> numbers=<0|1> <hex>
-#   body numbers=<0|1> frees=<0|1> <offset> <name> <signature> <locals> <hex>
-#   kept heap=<0|1> frees=<0|1> calls=<8 bits> <routines> <area length>
-#   arguments uses=<argv><number> <index> <name> <signature> <locals> <hex>
-#   reads <index> <name> <signature> <locals> <hex>
+#   body first=<n> area=<n> numbers=<0|1> frees=<0|1> <offset> <name> <signature> <locals> <hex>
+#   kept first=<n> heap=<0|1> frees=<0|1> calls=<8 bits> <routines> <area length>
+#   arguments first=<n> area=<n> uses=<argv><number> <index> <name> <signature> <locals> <hex>
+#   reads first=<n> area=<n> <index> <name> <signature> <locals> <hex>
 #
-# - `area-bytes`: the area's bytes (Printing.runtime's `area_bytes`) for a
-#   module with a heap or not, and with NumberText's table (`numbers`, the
-#   trap_numbers flag) or not.
+# **Two points** (POINTS): every body, argument and read line is printed
+# with the block at two places, `first` its first routine's function index
+# and `area` the area's address, so an address or an index written as a
+# constant, rather than from `first` or `area`, differs at one of them; the
+# second's are past one LEB128 byte's reach, so the immediates' widths
+# move too.
+#
+# - `area-bytes`: the area's bytes (Printing.runtime's `area_bytes`), which
+#   no point moves, for a module with a heap or not; `numbers=1` is a
+#   module that keeps NumberText (a number printed, or a trap reached), so
+#   the area holds its table.
 # - `body`: each of the 42 routines of the block, at its offset from
-#   `first`, under a heap with or without frees (Arrays.roc's `Frees`) and
-#   with NumberText's table in the area or not, which moves the strings'
-#   addresses. With numbers=1 every routine is reached (every deciding call
-#   is made); with numbers=0 only the remainder and the booleans are called.
-# - `kept`: for every subset of the eight calls that decide what a module
-#   gets (`calls`, a bit each, in the order of CALLS below, 1 called), each
-#   routine as `b` (its body) or `s` (a stub, `unreachable` alone), and the
-#   area's length.
+#   `first`, under a heap with or without frees (Arrays.roc's `Frees`).
+#   `numbers=1` is a module that makes every deciding call, so every
+#   routine is a body and NumberText's table is in the area, which moves
+#   the strings' addresses; `numbers=0` one that calls only the remainder
+#   and boolean_print, so NumberText and the numbers' printing are stubs.
+# - `kept`: at the first point, for every subset of the eight calls that
+#   decide what a module gets (`calls`, a bit each, in the order of
+#   deciding_calls below, 1 called), each routine as `b` (its body) or `s`
+#   (a stub, `unreachable` alone), and the area's length.
 # - `arguments`: Arguments.roc's routines for each use, at
 #   first + 42 + index, given Lower.roc's places for them.
 # - `reads`: Strings.roc's three reads.
@@ -63,59 +70,65 @@ main! = |_arguments| {
 	Ok({})
 }
 
-first : U64
-first = 4
+Point : { first : U64, area : U64 }
 
-area : U64
-area = 128
+## The two places the block is printed at.
+points : List(Point)
+points = [{ first: 4, area: 128 }, { first: 7, area: 4096 }]
 
 constant_at : U64
 constant_at = 8
 
-own : U64
-own = first + Printing.first_offset
-
 ## The calls that decide what a module gets, in the `kept` lines' bit order.
-calls : List(U64)
-calls = [
-	own + Printing.print_number_routine,
-	own + Printing.write_number_routine,
-	first + Strings.number_joined_routine,
-	own + Printing.remainder_routine,
-	own + Printing.print_boolean_routine,
-	own + Printing.write_boolean_routine,
-	own + Printing.trap_routine,
-	first + Strings.slice_routine,
-]
+deciding_calls : U64 -> List(U64)
+deciding_calls = |first| {
+	own = first + Printing.first_offset
+	[
+		own + Printing.print_number_routine,
+		own + Printing.write_number_routine,
+		first + Strings.number_joined_routine,
+		own + Printing.remainder_routine,
+		own + Printing.print_boolean_routine,
+		own + Printing.write_boolean_routine,
+		own + Printing.trap_routine,
+		first + Strings.slice_routine,
+	]
+}
+
+point_text : Point -> Str
+point_text = |{ first, area }| "first=${first.to_str()}\tarea=${area.to_str()}"
 
 all_lines : {} -> List(Str)
 all_lines = |{}| {
 	var $out = [
-		"wasm-runtime 1",
-		"first\t${first.to_str()}",
-		"area\t${area.to_str()}",
+		"wasm-runtime 2",
 		"constant\t${Arguments.number_text}\t${constant_at.to_str()}",
 	]
+	start = points.get(0) ?? crash "WasmRuntime: a first point"
 	for heap in [False, True] {
 		for numbered in [False, True] {
-			called = if numbered { calls } else { [] }
-			made = Printing.runtime({ first, area, heap, frees: True, calls: called })
+			called = if numbered { deciding_calls(start.first) } else { [] }
+			made = Printing.runtime({ first: start.first, area: start.area, heap, frees: True, calls: called })
 			$out = $out.append("area-bytes\theap=${bit(heap)}\tnumbers=${bit(numbered)}\t${hex(made.area_bytes)}")
 		}
 	}
-	for numbered in [False, True] {
-		for frees in [False, True] {
-			called = if numbered {
-				calls
-			} else {
-				[own + Printing.remainder_routine, own + Printing.print_boolean_routine]
-			}
-			made = Printing.runtime({ first, area, heap: True, frees, calls: called })
-			var $index = 0
-			for routine in made.routines {
-				name = Printing.routine_names.get($index) ?? crash "WasmRuntime: a routine has a name"
-				$out = $out.append("body\tnumbers=${bit(numbered)}\tfrees=${bit(frees)}\t${$index.to_str()}\t${name}\t${routine_text(routine)}")
-				$index = $index + 1
+	for point in points {
+		first = point.first
+		own = first + Printing.first_offset
+		for numbered in [False, True] {
+			for frees in [False, True] {
+				called = if numbered {
+					deciding_calls(first)
+				} else {
+					[own + Printing.remainder_routine, own + Printing.print_boolean_routine]
+				}
+				made = Printing.runtime({ first, area: point.area, heap: True, frees, calls: called })
+				var $index = 0
+				for routine in made.routines {
+					name = Printing.routine_names.get($index) ?? crash "WasmRuntime: a routine has a name"
+					$out = $out.append("body\t${point_text(point)}\tnumbers=${bit(numbered)}\tfrees=${bit(frees)}\t${$index.to_str()}\t${name}\t${routine_text(routine)}")
+					$index = $index + 1
+				}
 			}
 		}
 	}
@@ -123,49 +136,54 @@ all_lines = |{}| {
 		for frees in [False, True] {
 			var $mask = 0
 			while $mask < 256 {
-				called = chosen_calls($mask)
-				made = Printing.runtime({ first, area, heap, frees, calls: called })
+				called = chosen_calls(start.first, $mask)
+				made = Printing.runtime({ first: start.first, area: start.area, heap, frees, calls: called })
 				kinds = made.routines.map(|routine| if is_stub(routine) { 's' } else { 'b' })
 				kinds_text = Str.from_utf8(kinds) ?? crash "WasmRuntime: kinds are ASCII"
-				$out = $out.append("kept\theap=${bit(heap)}\tfrees=${bit(frees)}\tcalls=${mask_text($mask)}\t${kinds_text}\t${made.area_bytes.len().to_str()}")
+				$out = $out.append("kept\tfirst=${start.first.to_str()}\theap=${bit(heap)}\tfrees=${bit(frees)}\tcalls=${mask_text($mask)}\t${kinds_text}\t${made.area_bytes.len().to_str()}")
 				$mask = $mask + 1
 			}
 		}
 	}
-	for uses in [{ arguments: True, numbers: False }, { arguments: False, numbers: True }, { arguments: True, numbers: True }] {
-		routines = Arguments.routines({
-			uses,
-			allocate: first + Strings.allocate_routine,
-			new_array: first + Strings.routines_count + 0,
-			value_push: first + Strings.routines_count + 6,
-			sizes_import: 2,
-			values_import: 3,
-			global: 1,
-			trap: own + Printing.trap_routine,
-			constants: Dict.from_list([(Arguments.number_text, constant_at)]),
-		})
-		var $index = 0
-		for routine in routines {
-			name = Arguments.routine_names.get($index) ?? crash "WasmRuntime: an argument routine has a name"
-			$out = $out.append("arguments\tuses=${bit(uses.arguments)}${bit(uses.numbers)}\t${$index.to_str()}\t${name}\t${routine_text(routine)}")
-			$index = $index + 1
+	for point in points {
+		first = point.first
+		own = first + Printing.first_offset
+		for uses in [{ arguments: True, numbers: False }, { arguments: False, numbers: True }, { arguments: True, numbers: True }] {
+			routines = Arguments.routines({
+				uses,
+				allocate: first + Strings.allocate_routine,
+				new_array: first + Strings.routines_count + 0,
+				value_push: first + Strings.routines_count + 6,
+				sizes_import: 2,
+				values_import: 3,
+				global: 1,
+				trap: own + Printing.trap_routine,
+				constants: Dict.from_list([(Arguments.number_text, constant_at)]),
+			})
+			var $index = 0
+			for routine in routines {
+				name = Arguments.routine_names.get($index) ?? crash "WasmRuntime: an argument routine has a name"
+				$out = $out.append("arguments\t${point_text(point)}\tuses=${bit(uses.arguments)}${bit(uses.numbers)}\t${$index.to_str()}\t${name}\t${routine_text(routine)}")
+				$index = $index + 1
+			}
 		}
-	}
-	var $read = 0
-	for routine in Strings.reads_routines(first + Strings.allocate_routine) {
-		name = Strings.reads_names.get($read) ?? crash "WasmRuntime: a read has a name"
-		$out = $out.append("reads\t${$read.to_str()}\t${name}\t${routine_text(routine)}")
-		$read = $read + 1
+		var $read = 0
+		for routine in Strings.reads_routines(first + Strings.allocate_routine) {
+			name = Strings.reads_names.get($read) ?? crash "WasmRuntime: a read has a name"
+			$out = $out.append("reads\t${point_text(point)}\t${$read.to_str()}\t${name}\t${routine_text(routine)}")
+			$read = $read + 1
+		}
 	}
 	$out
 }
 
-## The calls a `kept` line's mask names: bit k (from the lowest) is CALLS' k.
-chosen_calls : U64 -> List(U64)
-chosen_calls = |mask| {
+## The calls a `kept` line's mask names: bit k (from the lowest) is
+## deciding_calls' k.
+chosen_calls : U64, U64 -> List(U64)
+chosen_calls = |first, mask| {
 	var $rest = mask
 	var $out = []
-	for call in calls {
+	for call in deciding_calls(first) {
 		if $rest.rem_by(2) == 1 {
 			$out = $out.append(call)
 		}
@@ -178,7 +196,7 @@ mask_text : U64 -> Str
 mask_text = |mask| {
 	var $rest = mask
 	var $out = []
-	for _ in calls {
+	for _ in List.repeat({}, 8) {
 		$out = $out.append(if $rest.rem_by(2) == 1 { '1' } else { '0' })
 		$rest = $rest.div_trunc_by(2)
 	}

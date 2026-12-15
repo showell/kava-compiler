@@ -48,6 +48,7 @@ const GATED = {
   {name = "middle", gate = "scripts/middle_oracles_gate.shale", manifest = "oracles/middle/MANIFEST", programs = "oracles/middle/programs"},
   {name = "vm", gate = "scripts/vm_oracles_gate.shale", manifest = "oracles/vm/MANIFEST", programs = "oracles/vm/programs"},
   {name = "wasm", gate = "scripts/wasm_oracles_gate.shale", manifest = "oracles/wasm/MANIFEST", programs = "oracles/wasm/programs"},
+  {name = "wasm runtime", gate = "scripts/wasm_runtime_oracle_gate.shale", manifest = "oracles/wasm/runtime/MANIFEST", programs = "oracles/wasm/runtime/oracle"},
 }
 -- How many times a gate is run for one layer: once to read its counts,
 -- once to pass, and one more for a count a later check names.
@@ -166,7 +167,7 @@ function main()
     print("oracle_edit: nothing moved; " .. #changed .. " paths under oracles/ differed from the last commit")
   else
     for m in moves do print("moved " .. m) end
-    print("oracle_edit: " .. #moves .. " MANIFEST lines moved for the " .. #changed .. " paths listed; the middle, VM and wasm gates pass")
+    print("oracle_edit: " .. #moves .. " MANIFEST lines moved for the " .. #changed .. " paths listed; the middle, VM, wasm and wasm runtime gates pass")
   end
   return nil
 end

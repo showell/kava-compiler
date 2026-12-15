@@ -30,6 +30,7 @@ const LAYERS = {
   {name = "vm", manifest = "oracles/vm/MANIFEST", seeds = "oracles/vm/SEEDS", refresh = "scripts/refresh_vm_oracles.shale"},
   {name = "vm numbers", manifest = "oracles/vm/numbers/MANIFEST", seeds = "oracles/vm/numbers/SEEDS", refresh = "scripts/refresh_vm_numbers.shale"},
   {name = "wasm", manifest = "oracles/wasm/MANIFEST", seeds = "oracles/wasm/SEEDS", refresh = "scripts/refresh_wasm_oracles.shale"},
+  {name = "wasm runtime", manifest = "oracles/wasm/runtime/MANIFEST", seeds = "oracles/wasm/runtime/SEEDS", refresh = "scripts/refresh_wasm_runtime_oracle.shale"},
 }
 
 -- The last field of each MANIFEST line keyed [names] (a map), but the
