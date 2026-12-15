@@ -16,7 +16,7 @@ let item_read (state : State.t) ~code ~(object_known : known) ~key ~(key_known :
   in
   match (object_known, key_type) with
   | Declared (Array_of item), `Integer when Typing_shapes.is_read_by_index item ->
-    State.add_trap state ~at ~span ~operation:(Item_trap Indexed);
+    State.add_trap state ~at ~span ~operator:at ~operation:(Item_trap Indexed);
     Declared item
   | Declared (Array_of _), `Typed found -> unknown (Written code) (Index_not_integer (key, found))
   | Declared (Array_of _), _ -> (

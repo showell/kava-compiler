@@ -228,7 +228,7 @@ and target (scopes : scopes) (assigned : Ast.target) : Ast.target =
   match assigned with
   | To_name (name, _, site) -> To_name (name, slot scopes name, site)
   | To_member (receiver, key) -> To_member (expression scopes receiver, key)
-  | To_index (receiver, key) -> To_index (expression scopes receiver, expression scopes key)
+  | To_index target -> To_index { target with receiver = expression scopes target.receiver; key = expression scopes target.key }
 
 let program (parsed : Parser.parsed_program) (library : Ast.library) : resolved_program =
   let next_base = ref Binding.first in

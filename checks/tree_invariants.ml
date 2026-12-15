@@ -100,7 +100,7 @@ and target v (t : Ast.target) =
       match t with
       | To_name (name, _, position) -> v.on_position (Some name) position; []
       | To_member (receiver, _) -> [ expression v receiver ]
-      | To_index (receiver, key) -> [ expression v receiver; expression v key ])
+      | To_index { receiver; key; _ } -> [ expression v receiver; expression v key ])
 
 and pattern v (p : Ast.pattern) =
   Work
@@ -339,7 +339,7 @@ type scan_item = Scan_expression of Ast.expression | Scan_operator of string
    the extent walk evaluates exactly these before it combines them. A
    function's body is one only when the function is a lone `return`. *)
 let operands (e : Ast.expression) : Ast.expression list =
-  let target_operands (t : Ast.target) = match t with To_name _ -> [] | To_member (receiver, _) -> [ receiver ] | To_index (receiver, key) -> [ receiver; key ] in
+  let target_operands (t : Ast.target) = match t with To_name _ -> [] | To_member (receiver, _) -> [ receiver ] | To_index { receiver; key; _ } -> [ receiver; key ] in
   let element_values elements = Long_lists.map (fun (element : Ast.element) -> match element with Single inner | Spread (inner, _) -> inner) elements in
   match e with
   | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ -> []
@@ -787,7 +787,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     match p with
     | Leaf (To_name _) -> []
     | Leaf (To_member (receiver, _)) -> root receiver
-    | Leaf (To_index (receiver, key)) -> Long_lists.append (root receiver) (root key)
+    | Leaf (To_index { receiver; key; _ }) -> Long_lists.append (root receiver) (root key)
     | Array_pattern (items, rest) ->
       Long_lists.append (Long_lists.concat_map (fun (item : Ast.array_item) -> match item with Hole -> [] | Item d -> defaulted_work d) items) (rest_work rest)
     | Object_pattern (properties, rest) -> Long_lists.append (Long_lists.concat_map (fun (property : Ast.property_pattern) -> defaulted_work property.value) properties) (rest_work rest)
@@ -1020,7 +1020,7 @@ let check_bindings (resolved : Resolve.resolved_program) =
         match t with
         | To_name (name, s, _) -> slot stack name s; []
         | To_member (receiver, _) -> [ expression stack receiver ]
-        | To_index (receiver, key) -> [ expression stack receiver; expression stack key ])
+        | To_index { receiver; key; _ } -> [ expression stack receiver; expression stack key ])
   and pattern stack (p : Ast.pattern) =
     Work
       (fun () ->

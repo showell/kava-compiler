@@ -41,6 +41,7 @@ type deferred = {
 }
 module Bindings : Map.S with type key = Binding.t
 type t = {
+  tokens : Tokens.t;
   classes : Class_table.t;
   typed_names : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
@@ -69,6 +70,7 @@ type t = {
   literal_ends : (int, (Ast.expression * position) list) Hashtbl.t;
 }
 val start :
+  tokens:Tokens.t ->
   classes:Class_table.t ->
   typed_names:(int, Kava_types.shape) Hashtbl.t ->
   signatures:(int, Typing_shapes.function_types) Hashtbl.t ->
@@ -82,10 +84,16 @@ val with_declared : t -> position -> Binding.t -> unit
 val refused : t -> Lexer.source_position -> string -> unit
 val said_refused : t -> Lexer.source_position -> string -> unit
 val coercion_refused : t -> Lexer.source_position -> string -> unit
+(* A trap met: its key position, the F6 span of the node it wraps and the
+   token its message quotes, per the U6-U9 design's anchor table (Trap.anchor). *)
 val add_trap :
   t ->
   at:Trap.position ->
-  span:Edits.span -> operation:Trap.operation -> unit
+  span:Edits.span -> operator:Trap.position -> operation:Trap.operation -> unit
+
+(* The position of the token just before the one at [position]: a method
+   call's name, before its `(`. *)
+val token_before : t -> Trap.position -> Trap.position
 val add_operation_shape :
   t ->
   Typing_facts.operation ->

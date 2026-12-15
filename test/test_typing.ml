@@ -288,7 +288,7 @@ let () =
   same_text "a function as a message names it" (String.concat "|" (List.map Typing_texts.function_name_text Known.[ Named_function "f"; Comparator; Anonymous ]))
     "`f`|the comparator|the function";
   same_text "the join operators" (String.concat " " (List.map Typing_texts.join_operator_text Known.[ And_join; Or_join; Nullish_join; Conditional_join ])) "&& || ?? ?:";
-  same_text "an item target's text" (Typing_texts.untyped_place_text (Item_target (To_index (name "xs", binary Add (name "i") (integer 1.0)))))
+  same_text "an item target's text" (Typing_texts.untyped_place_text (Item_target (To_index { receiver = name "xs"; key = binary Add (name "i") (integer 1.0); position = written_at 0; span = { start_offset = 0; end_offset = 0 } })))
     "`xs[i + 1]` is an item of a value with no known type";
   same_text "the given values a reason names" (Typing_texts.reason (Given_both (Described_shape (Whole I32), Described_literal)) ^ "; " ^ Typing_texts.reason (Given_both (Described_unassigned, Described_untyped)))
     "is given both i32 and an integer literal; is given both nothing and a value with no known type";

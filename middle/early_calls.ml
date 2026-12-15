@@ -68,7 +68,7 @@ let early_calls_held (resolved : Resolve.resolved_program) =
     | Leaf (To_name (name, Local { binding; _ }, position)) -> if is_written then met region (Read_met { binding; name; position }); []
     | Leaf (To_name _) -> []
     | Leaf (To_member (receiver, _)) -> [ value region receiver ]
-    | Leaf (To_index (receiver, key)) -> [ value region receiver; value region key ]
+    | Leaf (To_index { receiver; key; _ }) -> [ value region receiver; value region key ]
     | Array_pattern (items, rest) ->
       Long_lists.append
         (Long_lists.concat_map (fun (item : Ast.array_item) -> match item with Hole -> [] | Item inner -> defaulted_tasks region ~is_written inner) items)

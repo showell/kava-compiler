@@ -109,7 +109,7 @@ let target_pieces (target : Ast.target) : piece list =
   match target with
   | To_name (name, _, _) -> [ Written name ]
   | To_member (value, key) -> [ Whole value; Written ("." ^ key) ]
-  | To_index (value, key) -> [ Whole value; Written "["; Whole key; Written "]" ]
+  | To_index { receiver = value; key; _ } -> [ Whole value; Written "["; Whole key; Written "]" ]
 
 (* The pieces spelled by a loop over what is left, so a chain as long as
    the program never deepens the stack. *)

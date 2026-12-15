@@ -110,7 +110,7 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
     Long_lists.map (fun (expected : Reader_facts.expected) -> (Reader_facts.expect_span reader expected, (Tokens.get reader.tokens expected.keyword).position)) reader.expects
   in
   let state =
-    State.start ~classes ~typed_names ~signatures ~expect_spans:(Long_lists.map fst expects)
+    State.start ~tokens:reader.tokens ~classes ~typed_names ~signatures ~expect_spans:(Long_lists.map fst expects)
       ~is_typed_program:(reader.typed_names <> [] || reader.signatures <> []) ~written_methods ~power_literals:(power_literals reader)
   in
   Typing_walk.program state resolved.tree;

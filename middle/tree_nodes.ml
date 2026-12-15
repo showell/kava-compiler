@@ -11,7 +11,7 @@ let iter visit (statements_given : Ast.statement list) =
     match aimed with
     | To_name _ -> pending
     | To_member (receiver, _) -> An_expression receiver :: pending
-    | To_index (receiver, key) -> An_expression receiver :: An_expression key :: pending
+    | To_index { receiver; key; _ } -> An_expression receiver :: An_expression key :: pending
   in
   let defaulted (item : Ast.defaulted_pattern) pending =
     let pending = A_pattern item.pattern :: pending in

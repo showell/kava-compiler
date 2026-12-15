@@ -182,7 +182,7 @@ let facts (resolved : Resolve.resolved_program) =
     let key, receiver =
       match aimed with
       | To_member (receiver, named) -> (Some named, receiver)
-      | To_index (receiver, key) -> (constant_key key, receiver)
+      | To_index { receiver; key; _ } -> (constant_key key, receiver)
       | To_name _ -> invalid_arg "Bindings_walk.member_written: a name is no member; the walk records a name's write"
     in
     let written =
@@ -200,7 +200,7 @@ let facts (resolved : Resolve.resolved_program) =
     match aimed with
     | To_name (name, slot, name_position) -> name_met name name_position; name_placed st slot name_position; record_write st slot write
     | To_member (receiver, named) -> member_key receiver named position; member_written aimed position; next [ Expression receiver ]
-    | To_index (receiver, key) ->
+    | To_index { receiver; key; _ } ->
       (match constant_key key with Some named -> member_key receiver named position | None -> ());
       member_written aimed position;
       next [ Expression receiver; Expression key ]
@@ -214,14 +214,14 @@ let facts (resolved : Resolve.resolved_program) =
   let rec pattern (bound : Ast.pattern) (write : write) =
     match bound with
     | Leaf (To_name (name, slot, name_position)) -> name_met name name_position; name_placed st slot name_position; record_write st slot write
-    | Leaf ((To_member (receiver, _) | To_index (receiver, _)) as aimed) ->
+    | Leaf ((To_member (receiver, _) | To_index { receiver; _ }) as aimed) ->
       let position = st.pattern_position in
       (match aimed with
        | To_member (_, named) -> member_key receiver named position
-       | To_index (_, key) -> (match constant_key key with Some named -> member_key receiver named position | None -> ())
+       | To_index { key; _ } -> (match constant_key key with Some named -> member_key receiver named position | None -> ())
        | To_name _ -> ());
       member_written aimed position;
-      next (Expression receiver :: (match aimed with To_index (_, key) -> [ Expression key ] | _ -> []))
+      next (Expression receiver :: (match aimed with To_index { key; _ } -> [ Expression key ] | _ -> []))
     | Array_pattern (items, rest) ->
       let parts = Long_lists.concat_map (fun (item : Ast.array_item) -> match item with Hole -> [] | Item inner -> defaulted_tasks inner write) items in
       next (Long_lists.append parts (rest_tasks rest write))

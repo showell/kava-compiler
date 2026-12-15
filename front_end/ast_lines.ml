@@ -516,7 +516,7 @@ and print_target printer ~parent ~field (target : Ast.target) =
     let id = print_node printer ~parent ~field "ToMember" in
     print_expression printer ~parent:id ~field:"1" receiver;
     print_text printer ~parent:id ~field:"2" name
-  | To_index (receiver, index) ->
+  | To_index { receiver; key = index; _ } ->
     let id = print_node printer ~parent ~field "ToIndex" in
     print_expression printer ~parent:id ~field:"1" receiver;
     print_expression printer ~parent:id ~field:"2" index

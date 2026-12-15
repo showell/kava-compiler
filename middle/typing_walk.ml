@@ -294,8 +294,8 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     let known = either state ~left:yes ~left_known:yes_known ~right:no ~right_known:otherwise_known ~want ~operator:Conditional_join in
     (match (known, test_end) with Literal, Some test_end -> State.literal_end_kept state ~bucket:(literal_bucket code) code test_end | _ -> ());
     known
-  | Assign { target; operator; value; position; span; _ } -> assignment_type state ~target ~operator ~value ~at:position ~span
-  | Update { target; step; fixity; position; span; _ } -> update state ~target ~step ~fixity ~at:position ~span
+  | Assign { target; operator; value; position; operator_position; span } -> assignment_type state ~target ~operator ~value ~at:position ~operator_at:operator_position ~span
+  | Update { target; step; fixity; position; operator_position; span } -> update state ~target ~step ~fixity ~at:position ~operator_at:operator_position ~span
   | Call { callee; arguments; position; span } ->
     let known = call_type state ~code ~callee ~arguments ~at:position ~span:(edits_span span) in
     site_kept state Call position known;
@@ -526,7 +526,7 @@ and pattern_unknown (state : State.t) pattern why =
           | _ -> ()))
       | To_name _ -> ()
       | To_member (receiver, _) -> pattern_place_held state ~target:leaf ~receiver ~key:None
-      | To_index (receiver, key) -> pattern_place_held state ~target:leaf ~receiver ~key:(Some key))
+      | To_index { receiver; key; _ } -> pattern_place_held state ~target:leaf ~receiver ~key:(Some key))
     (pattern_leaves pattern)
 
 and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
@@ -752,7 +752,7 @@ and signed (state : State.t) ~operand ~(known : known) ~at ~span =
   Typing_arguments.operands_coerced state ~site:Signed ~operands:[ (operand, known) ] ~at;
   match known with
   | Declared (Whole integer_type) ->
-    State.add_trap state ~at ~span:(edits_span span) ~operation:(Integer_trap (Negated, integer_type));
+    State.add_trap state ~at ~span:(edits_span span) ~operator:at ~operation:(Integer_trap (Negated, integer_type));
     known
   | Declared shape when Typing_shapes.is_numeric shape -> known
   | Plain Number -> known
@@ -910,7 +910,7 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
         in
         match (allowed, trap) with
         | Some (Whole integer_type as shape), `Operator ->
-          State.add_trap state ~at ~span:(edits_span span) ~operation:(Integer_trap (Powered, integer_type));
+          State.add_trap state ~at ~span:(edits_span span) ~operator:at ~operation:(Integer_trap (Powered, integer_type));
           Declared shape
         | Some shape, `Untrapped -> Declared shape
         | Some _, _ -> refuse Typing_texts.power_assignment_refusal
@@ -977,20 +977,20 @@ and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declar
     | Whole integer_type ->
       let kind : Trap.integer_operation = if operator = Remainder then Remainder else Overflow in
       (match trap with
-       | `Operator -> State.add_trap state ~at ~span:(edits_span span) ~operation:(Integer_trap (kind, integer_type))
-       | `Compound (combined, assigned_at, assigned_span) -> (
+       | `Operator -> State.add_trap state ~at ~span:(edits_span span) ~operator:at ~operation:(Integer_trap (kind, integer_type))
+       | `Compound (combined, assigned_at, operator_at, assigned_span) -> (
          (* Only `+=`, `-=`, `*=` and `%=` reach an integer's trap: a bitwise
             operator's answer is made above, and `/=` and `**=` refused. *)
          match Trap.compound_assignment combined with
-         | Some compound -> State.add_trap state ~at:assigned_at ~span:assigned_span ~operation:(Integer_trap (Compound compound, integer_type))
+         | Some compound -> State.add_trap state ~at:assigned_at ~span:assigned_span ~operator:operator_at ~operation:(Integer_trap (Compound compound, integer_type))
          | None -> invalid_arg "Typing_walk.settled: a compound operator with no trap")
-       | `Step (step, fixity, stepped_at, stepped_span) ->
-         State.add_trap state ~at:stepped_at ~span:stepped_span ~operation:(Integer_trap (Stepped (step, fixity), integer_type))
+       | `Step (step, fixity, stepped_at, operator_at, stepped_span) ->
+         State.add_trap state ~at:stepped_at ~span:stepped_span ~operator:operator_at ~operation:(Integer_trap (Stepped (step, fixity), integer_type))
        | `Untrapped -> ());
       Declared shape
     | _ -> made shape
 
-and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.assignment_operator) ~value ~at ~span =
+and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.assignment_operator) ~value ~at ~operator_at ~span =
   State.move_here state at;
   match target with
   | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
@@ -1004,7 +1004,7 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
     in
     let untyped_value () =
       match combined with
-      | Some combined -> binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:Free ~trap:(`Compound (combined, at, edits_span span))
+      | Some combined -> binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:Free ~trap:(`Compound (combined, at, operator_at, edits_span span))
       | None -> free state value
     in
     let kept_value () =
@@ -1023,7 +1023,7 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
         match combined with
         | Some combined ->
           let compound_written = local ^ " " ^ Expression_text.operator_spelling combined ^ " " ^ spelling value in
-          let known = binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:(Want shape) ~trap:(`Compound (combined, at, edits_span span)) in
+          let known = binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:(Want shape) ~trap:(`Compound (combined, at, operator_at, edits_span span)) in
           Typing_locals.local_held state ~local ~variable ~shape ~known ~text:written_text ~written_as:(Writes compound_written) ~is_division:(combined = Divide) ~at;
           known
         | None ->
@@ -1038,16 +1038,16 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
       | `Free -> kept_value ()
       | `Unwritable -> free state value))
   | To_name _ -> free state value
-  | To_member (receiver, key) -> member_written state ~receiver ~key ~change:(`Assigned (operator, value)) ~at ~span
-  | To_index (receiver, key) -> item_written state ~receiver ~key ~change:(`Assigned (operator, value)) ~at ~span
+  | To_member (receiver, key) -> member_written state ~receiver ~key ~change:(`Assigned (operator, value)) ~at ~operator_at ~span
+  | To_index { receiver; key; position = bracket_at; span = target_span } -> item_written state ~receiver ~key ~bracket_at ~target_span ~change:(`Assigned (operator, value)) ~at
 
-and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~span =
+and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~operator_at ~span =
   State.move_here state at;
   match target with
   | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
     let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
     let read = name_operand state ~local ~slot ~name_at in
-    let stepped want = binary state ~operator ~left:read ~right:Step_one ~at ~span ~want ~trap:(`Step (step, fixity, at, edits_span span)) in
+    let stepped want = binary state ~operator ~left:read ~right:Step_one ~at ~span ~want ~trap:(`Step (step, fixity, at, operator_at, edits_span span)) in
     let stepped_text = Typing_texts.stepped_text step fixity (Expression_text.target_spelling target) in
     match State.write_rule (State.variable_binding state variable) with
     | `Held shape | `Inferred shape ->
@@ -1057,8 +1057,8 @@ and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~span =
     | `Free -> stepped Free
     | `Unwritable -> unknown (Named local) Typeless)
   | To_name (local, _, _) -> unknown (Named local) Declared_nowhere
-  | To_member (receiver, key) -> member_written state ~receiver ~key ~change:(`Step (step, fixity)) ~at ~span
-  | To_index (receiver, key) -> item_written state ~receiver ~key ~change:(`Step (step, fixity)) ~at ~span
+  | To_member (receiver, key) -> member_written state ~receiver ~key ~change:(`Step (step, fixity)) ~at ~operator_at ~span
+  | To_index { receiver; key; position = bracket_at; span = target_span } -> item_written state ~receiver ~key ~bracket_at ~target_span ~change:(`Step (step, fixity)) ~at
 
 (* A walk's end: where it left [here], if it moved it. *)
 and walked_end (state : State.t) walk =
@@ -1096,7 +1096,7 @@ and iterator_items (state : State.t) ~(iterable : Ast.expression) ~receiver ~par
    type; a property of a value of no known type takes no typed value. The
    object is walked once, and a compound write's or a step's read of the
    field is its implied read, kept at the write's own place (C1). *)
-and member_written (state : State.t) ~receiver ~key ~change ~at ~span =
+and member_written (state : State.t) ~receiver ~key ~change ~at ~operator_at ~span =
   let object_known, object_end = walked_end state (fun () -> free state receiver) in
   let written = spelling receiver ^ "." ^ key in
   let read = { place = start_place receiver at; walk_end = object_end } in
@@ -1114,7 +1114,7 @@ and member_written (state : State.t) ~receiver ~key ~change ~at ~span =
     | _ -> `Untyped
   in
   match field with
-  | `Field field -> typed_change state ~read ~written ~field ~change ~at ~span
+  | `Field field -> typed_change state ~read ~written ~field ~change ~at ~operator_at ~span
   | `Lacking why -> refuse why
   | `Untyped when Class_table.has_typed_member state.classes key -> refuse (Typing_texts.typed_member_write_refusal ~written ~object_text:(spelling receiver) key)
   | `Untyped -> (
@@ -1128,7 +1128,7 @@ and member_written (state : State.t) ~receiver ~key ~change ~at ~span =
 
 (* A typed field changed: assigned (held to its type), combined or stepped
    (its arithmetic and trap a typed name's). *)
-and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change ~at ~span =
+and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change ~at ~operator_at ~span =
   let field_operand = Walked { text = lazy written; place = read.place; read = (fun _ -> Declared field); walk_end = read.walk_end } in
   let place = "`" ^ written ^ "`" in
   let implied_read () = site_kept state Member_read at (Declared field) in
@@ -1136,7 +1136,7 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
   | `Assigned (Ast.Combine combined, value) -> (
     implied_read ();
     let known =
-      binary state ~operator:combined ~left:field_operand ~right:(Code value) ~at ~span ~want:(Want field) ~trap:(`Compound (combined, at, edits_span span))
+      binary state ~operator:combined ~left:field_operand ~right:(Code value) ~at ~span ~want:(Want field) ~trap:(`Compound (combined, at, operator_at, edits_span span))
     in
     let text = written ^ " " ^ Typing_texts.compound_text combined ^ " " ^ spelling value in
     match Typing_texts.fit_refusal known { text; is_division = is_quotient value; place; shape = field; is_key_place = false } with Some why -> State.refused state at why; known | None -> known)
@@ -1149,7 +1149,7 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
       let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
       ignore
         (binary state ~operator ~left:field_operand ~right:Step_one ~at ~span ~want:(Want field)
-           ~trap:(`Step (step, fixity, at, edits_span span)))
+           ~trap:(`Step (step, fixity, at, operator_at, edits_span span)))
     end
     else State.refused state at (Typing_texts.stepped_field_refusal ~written field);
     Declared field
@@ -1157,7 +1157,7 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
 (* An item written: a typed array's held to its item type, a store trap
    where it lands; a step or a combining write reads the item first, which
    may be `undefined`. *)
-and item_written (state : State.t) ~receiver ~key ~change ~at ~span =
+and item_written (state : State.t) ~receiver ~key ~bracket_at ~target_span ~change ~at =
   let object_known = free state receiver in
   let key_known = free state key in
   Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
@@ -1166,7 +1166,7 @@ and item_written (state : State.t) ~receiver ~key ~change ~at ~span =
   | Declared (Array_of item), `Assigned (Ast.Set, value) ->
     let is_index : bool = match key_known with Declared found | Plain found -> Typing_shapes.is_integer found | Literal -> true | _ -> false in
     place_held ~is_key_place:false state ~code:value ~place:("the " ^ Typing_shapes.written_name (Array_of item) ^ "'s item") ~shape:item;
-    if is_index then State.add_trap state ~at ~span:(edits_span span) ~operation:(Item_trap Stored)
+    if is_index then State.add_trap state ~at ~span:(edits_span target_span) ~operator:bracket_at ~operation:(Item_trap Stored)
     else State.refused state at (Typing_texts.store_index_refusal ~written ~key:(spelling key));
     Declared item
   | Declared (Array_of item), _ ->
@@ -1174,7 +1174,7 @@ and item_written (state : State.t) ~receiver ~key ~change ~at ~span =
     unknown (Named written) Refused
   | _, `Assigned (_, value) ->
     let known = free state value in
-    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Item_target (To_index (receiver, key))) ~at:(fun () -> at);
+    Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Item_target (To_index { receiver; key; position = bracket_at; span = target_span })) ~at:(fun () -> at);
     unknown (Named written) Item_written
   | _ -> unknown (Named written) Item_written
 
@@ -1244,7 +1244,7 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
         match Builtin_table.answer (Of_global name) with Some shape -> Plain shape | None -> unknown (Written code) (Unanswered name))
       | _ -> unknown (Written code) (Unanswered name)
     end
-  | Member { receiver = Name ("Math", Global _, _); key = method_name; _ } -> math_call state ~code ~method_name ~arguments ~at ~span
+  | Member { receiver = Name ("Math", Global _, math_at); key = method_name; _ } -> math_call state ~code ~method_name ~arguments ~at ~math_at ~span
   | Member { receiver = Name ("Array", Global _, _); key = "isArray"; _ } ->
     elements_walked state arguments;
     Plain Boolean
@@ -1319,7 +1319,7 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
    `imul` takes i32s and gives an i32, its literals settled to i32; a
    declared operand of another numeric type is refused as a bitwise
    operator's is, since JavaScript would cut its bits to 32. *)
-and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element list) ~at ~span =
+and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element list) ~at ~math_at ~span =
   let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
   (match Coercions.arity_fault (Of_math method_name) { argument_count = List.length arguments; has_spread; receiver = Unspelled } with
    | Ok () -> ()
@@ -1368,7 +1368,7 @@ and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element lis
     else unknown (Written code) Own_bitwise
   | None, Some (Whole integer_type as shape) when keeps ->
     List.iter (fun literal -> ignore (settle state literal shape)) (List.rev !literals);
-    if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operation:(Integer_trap (Absolute, I32));
+    if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operator:math_at ~operation:(Integer_trap (Absolute, I32));
     made shape
   | None, Some (Whole I64) -> unknown (Written code) (Math_on_i64 method_name)
   | None, _ -> made Number
@@ -1402,7 +1402,7 @@ and map_method (state : State.t) ~code ~key ~value ~method_name ~(arguments : As
   match (method_name, List.length arguments) with
   | ("get" | "take"), 1 ->
     keyed ();
-    State.add_trap state ~at ~span ~operation:(Item_trap Missing);
+    State.add_trap state ~at ~span ~operator:(State.token_before state at) ~operation:(Item_trap Missing);
     Declared value
   | ("has" | "delete"), 1 ->
     keyed ();
@@ -1438,7 +1438,7 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
     match arguments with
     | [ Single value ] ->
       let is_number : bool = match free state value with Declared shape | Plain shape -> Typing_shapes.is_numeric shape | Literal -> true | _ -> false in
-      if is_number then State.add_trap state ~at ~span ~operation:(Integer_trap (Wrapped, I32)) else State.refused state at (Typing_texts.wrap_value_refusal (spelling value));
+      if is_number then State.add_trap state ~at ~span ~operator:at ~operation:(Integer_trap (Wrapped, I32)) else State.refused state at (Typing_texts.wrap_value_refusal (spelling value));
       Declared (Whole I32)
     | _ -> refuse_arguments (Typing_texts.one_value_refusal "wrapI32") (Declared (Whole I32)))
   | "indexOfFrom" ->
@@ -1451,7 +1451,7 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
       let known = binary state ~operator:Subtract ~left:(Code left) ~right:(Code right) ~at ~span:{ start_offset = span.start; end_offset = span.stop } ~want:Free ~trap:`Untrapped in
       match known with
       | Declared (Whole integer_type) ->
-        State.add_trap state ~at ~span ~operation:(Integer_trap (rounding, integer_type));
+        State.add_trap state ~at ~span ~operator:at ~operation:(Integer_trap (rounding, integer_type));
         known
       | _ ->
         State.refused state at (Typing_texts.integer_quotient_refusal ~text:(spelling code) known);
@@ -1473,7 +1473,7 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
           | false, Whole integer_type -> Integer_trap (Converted, integer_type)
           | false, _ -> invalid_arg "Typing_walk.conversion_type: a number is always kept"
         in
-        State.add_trap state ~at ~span ~operation;
+        State.add_trap state ~at ~span ~operator:at ~operation;
         Declared target
       | None ->
         let said =

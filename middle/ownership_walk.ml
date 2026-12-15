@@ -193,7 +193,7 @@ and pattern_walked name_bound (code : Ast.pattern) (flow : flow) : flow =
   match code with
   | Leaf (To_name (name, slot, at)) -> name_bound ~name ~slot ~at flow
   | Leaf (To_member (receiver, _)) -> expression receiver Lent flow
-  | Leaf (To_index (receiver, key)) -> expression key Lent (expression receiver Lent flow)
+  | Leaf (To_index { receiver; key; _ }) -> expression key Lent (expression receiver Lent flow)
   | Array_pattern (items, rest) ->
     let flow =
       List.fold_left
@@ -389,7 +389,7 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
     | To_member (receiver, _) ->
       Ownership_holds.change_met ~receiver ~change:"this update" ~at:updated_at flow;
       expression receiver Lent flow
-    | To_index (receiver, key) ->
+    | To_index { receiver; key; _ } ->
       Ownership_holds.change_met ~receiver ~change:"this update" ~at:updated_at flow;
       operands receiver Lent key Lent flow)
   | Function definition -> function_made definition flow None
@@ -436,7 +436,7 @@ and assignment (target : Ast.target) (operator : Ast.assignment_operator) given 
   | To_member (receiver, _) ->
     Ownership_holds.change_met ~receiver ~change:"this assignment" ~at flow;
     expression given given_handling (expression receiver Lent flow)
-  | To_index (receiver, key) ->
+  | To_index { receiver; key; _ } ->
     Ownership_holds.change_met ~receiver ~change:"this assignment" ~at flow;
     expression given given_handling (operands receiver Lent key Lent flow)
 

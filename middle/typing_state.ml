@@ -23,6 +23,7 @@ module Bindings = Map.Make (struct
 end)
 
 type t = {
+  tokens : Tokens.t;
   classes : Class_table.t;
   typed_names : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
@@ -51,8 +52,8 @@ type t = {
   literal_ends : (int, (Ast.expression * position) list) Hashtbl.t;
 }
 
-let start ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals =
-  { classes; typed_names; signatures; expect_spans; is_typed_program; written_methods; power_literals;
+let start ~tokens ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals =
+  { tokens; classes; typed_names; signatures; expect_spans; is_typed_program; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
     literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
@@ -75,9 +76,14 @@ let said_refused state at why = state.findings <- Fault { rule = Typing; why; po
 
 let coercion_refused state at why = state.findings <- Coercion_fault { rule = Typing; why = "type: " ^ why; position = at } :: state.findings
 
-let add_trap state ~at ~span ~operation =
-  let anchor : Trap.anchor = { span; operator = at } in
+let add_trap state ~at ~span ~operator ~operation =
+  let anchor : Trap.anchor = { span; operator } in
   state.findings <- Trap_met { position = at; operation; anchor } :: state.findings
+
+let token_before state (position : position) =
+  match Tokens.index_at_offset state.tokens position.offset with
+  | Some index -> (Tokens.get state.tokens (Tokens.previous index)).position
+  | None -> invalid_arg (Printf.sprintf "Typing_state.token_before: no token starts at line %d, column %d" position.line position.column)
 
 (* An operation's type kept, when it is proved (Declared or Plain): the
    table is insert-only, so a site met twice is kava's bug. *)

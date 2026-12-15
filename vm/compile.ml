@@ -905,9 +905,9 @@ let rest = (Emitted_ops.append ((Emitted_ops.append ((made : compiled).ops) (Do 
 end)) in
 (compiled ((made : compiled).state) (ops))
 end)
-| Ast.To_index (
+| Ast.To_index {
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1511) *)
-object_, key) -> (begin
+receiver = object_; key; _ } -> (begin
 let holder = (expression_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
 let made = (expression_compiled ((keyed : compiled).state) (value)) in
@@ -1209,9 +1209,9 @@ object_, key)) -> (begin
 let holder = (expression_compiled (state) (object_)) in
 (compiled ((holder : compiled).state) ((Emitted_ops.concat ((holder : compiled).ops) ((ops_of ((Rlist.of_list [ Bytecode.Swap; Bytecode.Set_property (key, (binding : pattern_binding).at); Bytecode.Pop ])))))))
 end)
-| (Assigning, Ast.To_index (
+| (Assigning, Ast.To_index {
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1093) *)
-object_, key)) -> (begin
+receiver = object_; key; _ }) -> (begin
 let holder = (expression_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
 (compiled ((keyed : compiled).state) ((Emitted_ops.concat ((Emitted_ops.concat ((holder : compiled).ops) ((keyed : compiled).ops))) ((ops_of ((Rlist.of_list [ Bytecode.Rotate; Bytecode.Set_index ((binding : pattern_binding).at); Bytecode.Pop ])))))))
@@ -1241,9 +1241,9 @@ object_, key) -> (begin
 let holder = (expression_compiled (state) (object_)) in
 (compiled ((holder : compiled).state) ((Emitted_ops.append ((holder : compiled).ops) (Do ((Bytecode.Update_property { key = key; step = update }))))))
 end)
-| Ast.To_index (
+| Ast.To_index {
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1615) *)
-object_, key) -> (begin
+receiver = object_; key; _ } -> (begin
 let holder = (expression_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
 (compiled ((keyed : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((holder : compiled).ops) ((keyed : compiled).ops))) (Do (Bytecode.Update_index (update))))))

@@ -83,7 +83,7 @@ and array_item = Hole | Item of defaulted_pattern
 
 and property_pattern = { key : string; value : defaulted_pattern }
 
-and target = To_name of string * slot * Lexer.source_position | To_member of expression * string | To_index of expression * expression
+and target = To_name of string * slot * Lexer.source_position | To_member of expression * string | To_index of { receiver : expression; key : expression; position : Lexer.source_position; span : span }  (* the Index node's position (its `[`) and span *)
 
 and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_declaration | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of label option | Continue of label option | Labelled of label * statement | Empty
 

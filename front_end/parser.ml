@@ -116,7 +116,7 @@ let assignment_target (tree : Ast.expression) position : Ast.target =
   match tree with
   | Name (text, slot, name_position) -> To_name (text, slot, name_position)
   | Member { receiver; key; _ } -> To_member (receiver, key)
-  | Index { receiver; key; _ } -> To_index (receiver, key)
+  | Index { receiver; key; position; span } -> To_index { receiver; key; position; span }
   | Array_lit _ | Object_lit _ -> refuse "unsupported: destructuring"
   | Chain _ -> refuse "SyntaxError: Invalid left-hand side in assignment"
   | _ -> refuse "this can't be assigned to"
