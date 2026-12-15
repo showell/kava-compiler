@@ -3,16 +3,17 @@
 Each race is one kava program compiled two ways and run as wasm under
 node: `kava-wasm`, this compiler's module (commands/kava_to_wasm.exe),
 against `roc-wasm`, Roc's module of the program's Roc port. The races are
-nibble, fib and squares; their sources and host are in races/
-(races/README.md says where each came from). `scripts/race.shale` runs one:
+nibble, fib and squares; the contestants are in benchmark_kava_programs/ and
+benchmark_roc_programs/, the script and host in benchmark_races/
+(benchmark_races/README.md says where each came from). `benchmark_races/run_wasm_race.shale` runs one:
 
-    shale scripts/race.shale race=nibble             # the full size: the verdict
-    shale scripts/race.shale race=nibble small=true  # the small size: a check, no verdict
+    shale benchmark_races/run_wasm_race.shale race=nibble             # the full size: the verdict
+    shale benchmark_races/run_wasm_race.shale race=nibble small=true  # the small size: a check, no verdict
 
 ## The method
 
 - **One host, one engine, the same arguments.** Both modules run as
-  `node --no-liftoff races/race_host.mjs <module> <numbers>`, under
+  `node --no-liftoff benchmark_races/wasm_race_host.mjs <module> <numbers>`, under
   checks/wasi_host.mjs's WASI, argument 0 the same string for both, then
   the race's numbers, so nothing of the race is known when either compiler
   compiles it. `--no-liftoff`: V8 optimizes a wasm function only at its
@@ -37,8 +38,8 @@ nibble, fib and squares; their sources and host are in races/
   faster"), slower as the share added under 2x ("2% slower"), and as a
   multiple from 2x ("2.27x slower").
 
-The rules are scripts/race_timing.shale's, held to planted numbers by
-scripts/test_race_timing.shale. They port roc-js-interpreter's races
+The rules are benchmark_races/race_timing.shale's, held to planted numbers by
+benchmark_races/test_race_timing.shale. They port roc-js-interpreter's races
 (RACES.md, "The method"; benchmark_races/), with one change: the core is
 held by Shale's timing lock rather than by pinning alone.
 

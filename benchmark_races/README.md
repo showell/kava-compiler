@@ -1,0 +1,36 @@
+# benchmark_races/
+
+The wasm races: this compiler's module of a kava program against Roc's
+module of the same program, both run by node under one host.
+`benchmark_races/run_wasm_race.shale` runs a race; docs/RACES.md has the
+method and the verdicts. The contestants live beside this folder, in
+benchmark_kava_programs/ and benchmark_roc_programs/. Nothing is read from
+roc-js-interpreter at run time: the repository owns its races, as it owns
+its corpus.
+
+## What is where, and where it came from
+
+Every copied file was copied byte for byte from roc-js-interpreter at
+commit 13fc2eb6; each was last changed there at 10eacb3d (2026-12-08).
+
+| here | what | origin |
+|---|---|---|
+| `benchmark_roc_programs/nibble_machine_wasm.roc`, `NibbleMachine.roc` | the nibble race's Roc contestant | roc-js-interpreter `benchmark_roc_programs/`, same names |
+| `benchmark_roc_programs/fibonacci_bignum_wasm.roc`, `FibonacciBignum.roc` | the fib race's Roc contestant | the same |
+| `benchmark_roc_programs/squares_race_wasm.roc`, `SquaresRace.roc`, `SquaresSolution.roc` | the squares race's Roc contestant | the same |
+| `benchmark_roc_programs/wasm_platform/main.roc`, `host.c` | the Roc contestants' platform: a WASI command whose `_start` reads the race's numbers and writes the Roc's bytes | roc-js-interpreter `benchmark_roc_programs/wasm_platform/` |
+| `benchmark_kava_programs/nibble_machine.kava`, `fibonacci_bignum.kava` | our contestants | this repository's `oracles/middle/programs/benchmark_kava_programs/` |
+| `benchmark_kava_programs/squares_race.kava` | our contestant | this repository's `oracles/wasm/programs/races/squares_race.kava` |
+| `benchmark_races/verify_fibonacci_with_bigint.js` | the fib race's oracle, F(N) by BigInt (run untimed, for an N with no stored hash) | roc-js-interpreter `benchmark_races/fib/verify.js` |
+| `benchmark_races/wasm_race_host.mjs` | the one host both contestants run under | written here, on `checks/wasi_host.mjs` |
+| `benchmark_races/race_timing.shale`, `test_race_timing.shale` | the timing rules and their test | ported from roc-js-interpreter `benchmark_races/pinned_runs_and_box_health.shale`, `timing_rules.shale`, `test_timing_rules.shale` |
+
+The kava copies are held to their corpus originals byte for byte by
+`benchmark_races/run_wasm_race.shale`, which stops on any difference, so an edit to either
+can't change a race silently; a deliberate change copies the corpus's file
+over the race's in a commit that says why.
+
+The Roc contestants import nothing outside benchmark_roc_programs/ (SquaresRace.roc
+imports SquaresSolution.roc; the others import nothing).
+`benchmark_roc_programs/wasm_platform/targets/` is written by the script (clang's object of
+host.c, where Roc's link finds it) and is ignored by git.

@@ -1,5 +1,5 @@
 // The host both of a race's contestants run under, the Roc's module and
-// ours (scripts/race.shale): `node --no-liftoff races/race_host.mjs
+// ours (benchmark_races/run_wasm_race.shale): `node --no-liftoff benchmark_races/wasm_race_host.mjs
 // <module.wasm> <number> ...`. It runs the module's `_start` under
 // checks/wasi_host.mjs, the repository's one WASI host, so both sides get
 // the same fd_write, proc_exit, args_sizes_get and args_get, and the same
@@ -17,7 +17,7 @@ const RACE_ARGV0 = "race.wasm";
 
 const [module, ...numbers] = process.argv.slice(2);
 if (module === undefined) {
-  process.stderr.write("usage: node --no-liftoff races/race_host.mjs <module.wasm> <number> ...\n");
+  process.stderr.write("usage: node --no-liftoff benchmark_races/wasm_race_host.mjs <module.wasm> <number> ...\n");
   process.exit(2);
 }
 const { got, crash } = await ran(readFileSync(module), [RACE_ARGV0, ...numbers]);

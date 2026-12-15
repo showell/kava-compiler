@@ -1,6 +1,6 @@
--- scripts/race_timing.shale: a library (use("./race_timing.shale")) of the
--- rules scripts/race.shale times a race by, apart from the race itself, so
--- scripts/test_race_timing.shale can hold each to planted numbers. A port
+-- benchmark_races/race_timing.shale: a library (use("./race_timing.shale")) of the
+-- rules benchmark_races/run_wasm_race.shale times a race by, apart from the race itself, so
+-- benchmark_races/test_race_timing.shale can hold each to planted numbers. A port
 -- of roc-js-interpreter's benchmark_races/pinned_runs_and_box_health.shale
 -- and benchmark_races/timing_rules.shale (at 13fc2eb6), cut to what the
 -- wasm races use (docs/RACES.md, "The method"):
@@ -44,7 +44,7 @@ const WANT_PINNED = "race: /usr/bin/time reads a timed contestant's peak memory"
 -- reads it).
 function proc_text(path)
   local r = run({"dd", "if=" .. path, "status=none"}, {timeout_ms = 10000, whole = 65536})
-  if r.code ~= 0 then fail("scripts/race_timing.shale: dd of " .. path .. " exited " .. get(r, "code", -1) .. ": " .. r.out) end
+  if r.code ~= 0 then fail("benchmark_races/race_timing.shale: dd of " .. path .. " exited " .. get(r, "code", -1) .. ": " .. r.out) end
   return r.out
 end
 
@@ -61,14 +61,14 @@ function cpu_ticks(stat, name)
       return {total = busy + f[4] + f[5] + f[8], busy = busy, steal = f[8]}
     end
   end
-  fail("scripts/race_timing.shale: /proc/stat has no `" .. name .. "` line")
+  fail("benchmark_races/race_timing.shale: /proc/stat has no `" .. name .. "` line")
   return nil
 end
 
 -- A load average's text, "2.04", in hundredths: 204.
 function load_centi(s)
   local m = re_find(s, "^([0-9]+)\\.([0-9][0-9])$")
-  if m == nil then fail("scripts/race_timing.shale: a load average of " .. json_write(s) .. " is not d.dd") end
+  if m == nil then fail("benchmark_races/race_timing.shale: a load average of " .. json_write(s) .. " is not d.dd") end
   return tonumber(m.groups[1]) * 100 + tonumber(m.groups[2])
 end
 
@@ -174,7 +174,7 @@ function pinned_run(argv, time_file, opts)
     local v = guard_verdict(opts.label, health, retries, r.ms, r.cpu_ms)
     print(v.line)
     if v.action == "keep" then break end
-    if v.action == "refuse" then fail("scripts/race_timing.shale: a timed run of " .. opts.label .. " is refused: " .. v.why) end
+    if v.action == "refuse" then fail("benchmark_races/race_timing.shale: a timed run of " .. opts.label .. " is refused: " .. v.why) end
     retries = retries + 1
     sleep(HEALTH_RETRY_WAIT_MS)
   end
@@ -184,7 +184,7 @@ function pinned_run(argv, time_file, opts)
     local m = re_find(ls[#ls], "^([0-9]+)$")
     if m ~= nil then rss = tonumber(m.group) end
   end
-  if r.ended == "exit" and r.code == 0 and rss < 0 then fail("scripts/race_timing.shale: /usr/bin/time wrote no peak memory for " .. opts.label) end
+  if r.ended == "exit" and r.code == 0 and rss < 0 then fail("benchmark_races/race_timing.shale: /usr/bin/time wrote no peak memory for " .. opts.label) end
   return {ended = r.ended, code = get(r, "code", -1), out = r.out, ms = r.ms, cpu_ms = r.cpu_ms, rss_kb = rss, health = health, retries = retries}
 end
 
@@ -221,7 +221,7 @@ end
 -- (max - min) / median in thousandths. An even count's median is its
 -- lower middle.
 function spread_of(list)
-  if #list == 0 then fail("scripts/race_timing.shale: a spread of no runs") end
+  if #list == 0 then fail("benchmark_races/race_timing.shale: a spread of no runs") end
   local sorted = {}
   for x in list do push(sorted, x) end
   sort(sorted)

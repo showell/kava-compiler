@@ -1,9 +1,9 @@
--- scripts/test_race_timing.shale: scripts/race_timing.shale's rules held to
+-- benchmark_races/test_race_timing.shale: benchmark_races/race_timing.shale's rules held to
 -- planted numbers, none of them the box's (a port of roc-js-interpreter's
 -- benchmark_races/test_timing_rules.shale, at 13fc2eb6, cut to the rules
 -- kept). From the repository's root:
 --
---   shale scripts/test_race_timing.shale
+--   shale benchmark_races/test_race_timing.shale
 --
 -- Five cases:
 --   - a planted run past each bound (steal, others on core 1, the load) is
@@ -18,7 +18,7 @@
 
 use("./race_timing.shale")
 
-const WHO = "scripts/test_race_timing.shale"
+const WHO = "benchmark_races/test_race_timing.shale"
 
 function check(t, ok, what)
   if ok then print("ok: " .. what) else
