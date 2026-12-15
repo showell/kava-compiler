@@ -246,6 +246,46 @@ let () =
   check_outcome "a hexadecimal number" "x = 0x1F;" "parsed";
   check_outcome "a numeric separator" "x = 1_000;" "1:5 unsupported: a numeric separator or a BigInt";
   check_outcome "a name after a number" "x = 3in;" "1:5 a name straight after a number";
+  (* `/` is division or a regular expression's start by where it stands,
+     never by the token before it: the lexer reads every `/` as a
+     punctuator, the parser's binary level takes it after an operand, and
+     only an operand's start (Parser's primary) refuses it as a regular
+     expression. So `}` is decided by the grammar: a block's ends a
+     statement, an object literal's ends an operand. Each division beside
+     its near miss, the same `/` where an operand starts. *)
+  let divides text =
+    match Front_end.resolved_program text Ast.Core with
+    | Error (fault : Lexer.fault) -> Printf.sprintf "%d:%d %s" fault.position.line fault.position.column fault.why
+    | Ok program ->
+      let printed = String.split_on_char '\n' (Ast_lines.program_lines (Ok program)) in
+      let is_divide line = match String.split_on_char '\t' line with [ "a"; _; "1"; "Divide" ] -> true | _ -> false in
+      if List.exists is_divide printed then "divides" else "no division"
+  in
+  let check_divides name text = check (Printf.sprintf "division: %s (%s gave %s)" name text (divides text)) (divides text = "divides") in
+  let regex = "unsupported: regular expressions" in
+  check_divides "after a name" "a/b;";
+  check_divides "after a number" "1/2;";
+  check_divides "after a number, before a call" "1/Number(x);";
+  check_divides "after a call" "f()/2;";
+  check_divides "after an index" "a[0]/2;";
+  check_divides "after a postfix ++" "x++/2;";
+  check_divides "after a postfix --" "x--/2;";
+  check_divides "after a string's member" "\"s\".length/2;";
+  check_divides "after a string" "x = \"s\"/2;";
+  check_divides "after a template" "x = `t`/2;";
+  check_divides "after a template's tail" "x = `t${a}`/2;";
+  check_divides "after a parenthesis" "(a)/2;";
+  check_divides "after an object literal's }" "x = {}/2;";
+  check_divides "after a newline" "x = a\n/2;";
+  check_divides "twice" "x = 1/a/2;";
+  check_outcome "a regex after (" "f(/a/);" ("1:3 " ^ regex);
+  check_outcome "a regex after =" "x = /a/;" ("1:5 " ^ regex);
+  check_outcome "a regex after return" "function f() { return /a/; }" ("1:23 " ^ regex);
+  check_outcome "a regex after ," "f(1, /a/);" ("1:6 " ^ regex);
+  check_outcome "a regex after typeof" "x = typeof /a/;" ("1:12 " ^ regex);
+  check_outcome "a regex after +" "x = 1 + /a/;" ("1:9 " ^ regex);
+  check_outcome "a regex after a block's }" "{}\n/a/;" ("2:1 " ^ regex);
+  check_outcome "a regex after an if's block" "if (x) {}\n/a/;" ("2:1 " ^ regex);
   (* Refusals no oracle holds, each beside its accepted near miss. *)
   check_outcome "a rest parameter before another" "function f(...a, b) {}" "1:16 SyntaxError: Rest parameter must be last formal parameter";
   check_outcome "a rest parameter last" "function f(a, ...b) {}" "parsed";
