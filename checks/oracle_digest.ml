@@ -9,7 +9,10 @@
    It prints one line, `files <n> under <folder>, ...; digest <hex>`: each
    folder's count of files, and the MD5 of each file's path (as given, a
    trailing `/` dropped) and bytes, the folders in the order given and
-   each one's files in path order. *)
+   each one's files in path order. The path hashed is relative to its folder,
+   after the folder's position in the arguments (0, 1, ...), so moving a
+   folder or its parent changes no digest and two folders' equal relative
+   paths stay distinct. *)
 
 let rec files folder =
   Sys.readdir folder |> Array.to_list |> List.sort compare
@@ -26,9 +29,16 @@ let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
     let folders = Long_lists.map plain folders in
-    let each path = Digest.to_hex (Digest.string (path ^ "\000" ^ Oracle_compare.read path)) in
+    let each position folder path =
+      let relative = String.sub path (String.length folder + 1) (String.length path - String.length folder - 1) in
+      Digest.to_hex (Digest.string (string_of_int position ^ "\000" ^ relative ^ "\000" ^ Oracle_compare.read path))
+    in
     let listed = Long_lists.map (fun folder -> (folder, files folder)) folders in
-    let digest = Digest.to_hex (Digest.string (String.concat "\n" (List.concat_map (fun (_, paths) -> Long_lists.map each paths) listed))) in
+    let digest =
+      Digest.to_hex
+        (Digest.string
+           (String.concat "\n" (List.concat (List.mapi (fun position (folder, paths) -> Long_lists.map (each position folder) paths) listed))))
+    in
     let counts = Long_lists.map (fun (folder, paths) -> Printf.sprintf "%d under %s" (List.length paths) folder) listed in
     Printf.printf "files %s; digest %s\n" (String.concat ", " counts) digest
   | _ ->

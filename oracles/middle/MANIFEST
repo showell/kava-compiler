@@ -10,7 +10,7 @@ printer	oracles/roc/ReaderLines.roc	b892f0c7935de9a559d99c50fb4053b31877f993
 printer	oracles/roc/ProvedLines.roc	0a37c368a8fef630722a1f73a4f67d9ad1215ba7
 programs	1602
 files	9612
-digest	1145f76e7bb5672237cc485c0f01be62
+digest	241f3ff075289b96c9a5d3c90c59839c
 strip-js	820
 strip-refusal	782
 checked-js	820

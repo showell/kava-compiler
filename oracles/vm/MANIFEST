@@ -5,7 +5,7 @@ js-vm	757eb71c8a39eec4
 js-canvas	d855892ad688c040
 inputs	217
 files	1011
-digest	4eeee413ed4f98a154340bdaccc2a001
+digest	2c8db39ce7094a762fba099614e88db9
 out-exit-0	93
 out-exit-1	109
 counts	158
@@ -17,7 +17,7 @@ playground-kava	2
 playground-console	9
 playground-canvas	9
 middle-commit	13fc2eb6e5129bdf383930293d0ee8503452a124
-middle-digest	af7fa14238d3333fb8c776aabb49829d
+middle-digest	241f3ff075289b96c9a5d3c90c59839c
 strips-watched	kava/roc
 places-dump	2fffcc41cf3e71c3
 places-printer	oracles/roc/PlacesDump.roc	3b6bae520c83090b22f43cf24b157ec9f6cc6dc8
