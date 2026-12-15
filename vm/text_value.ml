@@ -7,12 +7,6 @@
    values can share, each one a prefix of it with a length of its own. The
    rules that keep every value reading its own text:
 
-   Beside them is the text's length in UTF-16 code units, JavaScript's
-   `length`, found in the same scan: one unit for each character, two for
-   one past U+FFFF (a 4-byte sequence). It is kept, not found again at each
-   `length`, so a loop that reads `s.length` costs no scan a turn; an
-   append adds the two lengths, so it costs nothing more.
-
    1. A byte of a store, once written, is never written again: writes go
       only to [used, used + |piece|), and [used] only grows.
    2. Every value on a store is a prefix of it: [length <= used], and
@@ -30,21 +24,41 @@
    So an append to the newest value writes in place, and one to any other
    value copies: a loop [s += x] costs O(the text) in all, and a branch off
    an older value costs one copy, never a wrong answer. The VM runs on one
-   thread, so nothing appends between the newest test and the write. *)
+   thread, so nothing appends between the newest test and the write.
 
-type store = { bytes : Bytes.t; mutable used : int }
+   Beside each text is its length in UTF-16 code units, JavaScript's
+   `length`, found in the scan that finds is_ascii: one unit for each
+   character, two for one past U+FFFF (a 4-byte sequence). It is kept, so a
+   loop that reads `s.length` costs no scan a turn; an append adds the two
+   lengths.
+
+   And a non-ASCII text read by position has a UTF-16 index ([unit_index]):
+   for each code unit, the byte where its character starts, the two units
+   of a character past U+FFFF sharing one. It is built lazily, from the
+   last byte indexed up to the length asked for. A store keeps one index
+   for every value on it: by rules 1 and 2 each value's units are a prefix
+   of the store's, so a loop that appends and then reads by position
+   indexes only the new bytes, O(the text) in all. A store grown to new
+   bytes starts a new index, built again once a doubling. A literal's
+   value keeps an index of its own; an ASCII text never builds one, its
+   units being its bytes. *)
+
+(* The starts, 4 bytes each (a text is under 2^31 bytes), [units] of them
+   filled, covering the bytes before [indexed]. *)
+type unit_index = { mutable starts : Bytes.t; mutable units : int; mutable indexed : int }
+
+let new_index () : unit_index = { starts = Bytes.empty; units = 0; indexed = 0 }
+
+type store = { bytes : Bytes.t; mutable used : int; index : unit_index }
 
 type body = Literal of string | Stored of store
 
 (* [no_comparison] is a function, first, so polymorphic [=] and [<>] raise
    Invalid_argument instead of comparing a store's spare bytes (the .mli
    says what it does not catch). *)
-(* [unit_starts] is the UTF-16 index of a non-ASCII text, built at its
-   first positional read and kept: for each code unit, the byte where its
-   character starts (the two units of a character past U+FFFF share one),
-   then the byte length. Empty until built; an ASCII text never builds it,
-   its units being its bytes. *)
-type t = { no_comparison : unit -> unit; body : body; length : int; is_ascii : bool; utf16_length : int; mutable unit_starts : int array }
+(* [index] is the store's for a stored text, the value's own for a
+   literal. *)
+type t = { no_comparison : unit -> unit; body : body; length : int; is_ascii : bool; utf16_length : int; index : unit_index }
 [@@warning "-69"]
 
 let no_comparison () = ()
@@ -61,7 +75,7 @@ let of_string (s : string) : t =
       if byte land 0xC0 = 0x80 then decr units else if byte >= 0xF0 then incr units
     end
   done;
-  { no_comparison; body = Literal s; length = String.length s; is_ascii = !is_ascii; utf16_length = !units; unit_starts = [||] }
+  { no_comparison; body = Literal s; length = String.length s; is_ascii = !is_ascii; utf16_length = !units; index = new_index () }
 
 let empty : t = of_string ""
 
@@ -112,17 +126,19 @@ let appended (t : t) (piece : t) : t =
     | Stored st when st.used = t.length && total <= Bytes.length st.bytes ->
       blit_into piece st.bytes t.length;
       st.used <- total;
-      { no_comparison; body = Stored st; length = total; is_ascii; utf16_length; unit_starts = [||] }
+      { no_comparison; body = Stored st; length = total; is_ascii; utf16_length; index = st.index }
     | Stored st when st.used = t.length ->
       let grown = Bytes.create (max total (2 * Bytes.length st.bytes)) in
       Bytes.blit st.bytes 0 grown 0 t.length;
       blit_into piece grown t.length;
-      { no_comparison; body = Stored { bytes = grown; used = total }; length = total; is_ascii; utf16_length; unit_starts = [||] }
+      let st' = { bytes = grown; used = total; index = new_index () } in
+      { no_comparison; body = Stored st'; length = total; is_ascii; utf16_length; index = st'.index }
     | _ ->
       let bytes = Bytes.create total in
       blit_into t bytes 0;
       blit_into piece bytes t.length;
-      { no_comparison; body = Stored { bytes; used = total }; length = total; is_ascii; utf16_length; unit_starts = [||] }
+      let st' = { bytes; used = total; index = new_index () } in
+      { no_comparison; body = Stored st'; length = total; is_ascii; utf16_length; index = st'.index }
 
 (* Whether [a] and [b] hold the same bytes on [0, length) from [a_start]
    and [b_start]. *)
@@ -168,7 +184,7 @@ let sub (t : t) ~(start_byte : int) ~(length_in_bytes : int) : t =
       | Literal s -> String.sub s start_byte length_in_bytes
       | Stored st -> Bytes.sub_string st.bytes start_byte length_in_bytes
     in
-    if t.is_ascii then { no_comparison; body = Literal s; length = length_in_bytes; is_ascii = true; utf16_length = length_in_bytes; unit_starts = [||] } else of_string s
+    if t.is_ascii then { no_comparison; body = Literal s; length = length_in_bytes; is_ascii = true; utf16_length = length_in_bytes; index = new_index () } else of_string s
 
 let byte_index_from (t : t) ~(phrase : t) ~(from_byte : int) : int option =
   let last_start = t.length - phrase.length in
@@ -199,36 +215,43 @@ let characters (t : t) : t Roc.Rlist.t =
       from (i + width) (sub t ~start_byte:i ~length_in_bytes:width :: so_far)
   in
   Roc.Rlist.of_list (from 0 [])
-(* The text's UTF-16 index (the type's [unit_starts]), built once: O(the
-   text) the first time, O(1) after. *)
-let unit_starts (t : t) : int array =
-  if Array.length t.unit_starts > 0 then t.unit_starts
-  else begin
-    let starts = Array.make (t.utf16_length + 1) t.length in
-    let unit = ref 0 and i = ref 0 in
-    while !i < t.length do
-      let width = width_of_lead (unsafe_byte t !i) in
-      starts.(!unit) <- !i;
-      incr unit;
-      if width = 4 then begin
-        starts.(!unit) <- !i;
-        incr unit
-      end;
-      i := !i + width
-    done;
-    t.unit_starts <- starts;
-    starts
-  end
+(* A start pushed onto the index, its bytes grown by doubling. *)
+let pushed_start (index : unit_index) (byte_index : int) : unit =
+  if 4 * (index.units + 1) > Bytes.length index.starts then begin
+    let grown = Bytes.create (max 64 (2 * Bytes.length index.starts)) in
+    Bytes.blit index.starts 0 grown 0 (4 * index.units);
+    index.starts <- grown
+  end;
+  Bytes.set_int32_le index.starts (4 * index.units) (Int32.of_int byte_index);
+  index.units <- index.units + 1
+
+(* [t]'s index, extended to cover its bytes: the bytes indexed before are
+   never indexed again (the type's rules). *)
+let indexed (t : t) : unit_index =
+  let index = t.index in
+  while index.indexed < t.length do
+    let at = index.indexed in
+    let width = width_of_lead (unsafe_byte t at) in
+    pushed_start index at;
+    if width = 4 then pushed_start index at;
+    index.indexed <- at + width
+  done;
+  index
+
+(* The byte where unit [unit] of [t]'s characters starts, [t]'s length for
+   [unit] = its units; [index] covers [t]. *)
+let start_of (t : t) (index : unit_index) (unit : int) : int =
+  if unit >= t.utf16_length then t.length else Int32.to_int (Bytes.get_int32_le index.starts (4 * unit))
 
 (* Whether unit [unit] is the second half of a character past U+FFFF. *)
-let is_low_half (starts : int array) (unit : int) : bool = unit > 0 && starts.(unit - 1) = starts.(unit)
+let is_low_half (t : t) (index : unit_index) (unit : int) : bool = unit > 0 && start_of t index (unit - 1) = start_of t index unit
 
 let code_unit_at (t : t) (unit : int) : int =
   if unit < 0 || unit >= t.utf16_length then invalid_arg "Text_value.code_unit_at: outside the text"
   else if t.is_ascii then unsafe_byte t unit
   else
-    let starts = unit_starts t in
-    let at = starts.(unit) in
+    let index = indexed t in
+    let at = start_of t index unit in
     let lead = unsafe_byte t at in
     let next k = unsafe_byte t (at + k) land 0x3F in
     match width_of_lead lead with
@@ -237,21 +260,21 @@ let code_unit_at (t : t) (unit : int) : int =
     | 3 -> ((lead land 0x0F) lsl 12) lor (next 1 lsl 6) lor next 2
     | _ ->
       let above = (((lead land 0x07) lsl 18) lor (next 1 lsl 12) lor (next 2 lsl 6) lor next 3) - 0x10000 in
-      if is_low_half starts unit then 0xDC00 lor (above land 0x3FF) else 0xD800 lor (above lsr 10)
+      if is_low_half t index unit then 0xDC00 lor (above land 0x3FF) else 0xD800 lor (above lsr 10)
 
 let byte_of_unit (t : t) (unit : int) : int option =
   if unit < 0 || unit > t.utf16_length then invalid_arg "Text_value.byte_of_unit: outside the text"
   else if t.is_ascii then Some unit
   else
-    let starts = unit_starts t in
-    if is_low_half starts unit then None else Some starts.(unit)
+    let index = indexed t in
+    if is_low_half t index unit then None else Some (start_of t index unit)
 
 let byte_at_or_after_unit (t : t) (unit : int) : int =
   if unit < 0 || unit > t.utf16_length then invalid_arg "Text_value.byte_at_or_after_unit: outside the text"
   else if t.is_ascii then unit
   else
-    let starts = unit_starts t in
-    if is_low_half starts unit then starts.(unit + 1) else starts.(unit)
+    let index = indexed t in
+    if is_low_half t index unit then start_of t index (unit + 1) else start_of t index unit
 
 let unit_of_byte (t : t) (byte_index : int) : int =
   if byte_index < 0 || byte_index > t.length then invalid_arg "Text_value.unit_of_byte: outside the text"
@@ -259,11 +282,11 @@ let unit_of_byte (t : t) (byte_index : int) : int =
   else
     (* The first unit whose character starts at or after the byte: the
        starts never decrease, so a binary search. *)
-    let starts = unit_starts t in
+    let index = indexed t in
     let low = ref 0 and high = ref t.utf16_length in
     while !low < !high do
       let middle = (!low + !high) / 2 in
-      if starts.(middle) < byte_index then low := middle + 1 else high := middle
+      if start_of t index middle < byte_index then low := middle + 1 else high := middle
     done;
     !low
 

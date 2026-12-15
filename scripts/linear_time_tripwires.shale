@@ -78,6 +78,8 @@ const PROBES = {
   -- Its UTF-16 index is built once; a rebuild a read shows in words, a
   -- scan a read only in time.
   {file = "char_code_walk_non_ascii.js", n = 50000, timed = true},
+  -- The index is the store's: an append then a read indexes the new bytes.
+  {file = "append_then_char_code.js", n = 20000, timed = true},
   {file = "append_local.js", n = 15000, timed = false},
   {file = "append_assign.js", n = 15000, timed = false},
   {file = "append_captured.js", n = 7500, timed = false},
