@@ -1031,7 +1031,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       | None -> failwith "kava bug: a division with no trap proved")
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
-      match Inlining.plan ctx.shared.inlining binding arguments with
+      match Inlining.plan ctx.shared.inlining ~in_start:ctx.is_start ~is_constant:(fun b -> B.mem ctx.constants b) binding arguments with
       | Some plan -> inlined_call ctx plan arguments
       | None ->
       let f =
@@ -1275,10 +1275,9 @@ and templated ctx parts expressions =
 (* A call Inlining planned as a copy (Inlining's header): the arguments in
    source order, each Fresh one at its parameter's kind as a call passes
    it, set into a new local, last first; an Aliased one's parameter reads
-   the caller's local of its kind itself (else it is Fresh after all, as
-   for a global, a replaced object or a parameter read as a constant); a
-   Constant one's parameter is its literal at each read (the Name arm,
-   ctx.constants), with no local. Then the callee's body, its
+   the caller's local itself (Inlining.plan decided it is one, of the
+   parameter's kind); a Constant one's parameter is its literal at each
+   read (the Name arm, ctx.constants), with no local. Then the callee's body, its
    `return`s going to the copy's end (return_to): in a block with the
    result's type for Block, ended by Unreachable where a result is owed
    (as finished ends a function); or straight through for Falls_through.
@@ -1296,16 +1295,13 @@ and inlined_call ctx (plan : Inlining.plan) arguments =
         let parameter = Binding.nth d.base i in
         match parameter_kind i, argument with
         | Some kind, Single a -> (
-            let alias =
-              match planned with
-              | Aliased b when scalar_site ctx b = None && not (B.mem ctx.constants b) -> (
-                  match B.find_opt ctx.locals b with Some (index, k) when Value_kind.equal k kind -> Some index | _ -> None)
-              | _ -> None
-            in
-            match planned, alias with
-            | Constant literal, _ -> (parameter, kind, `Constant literal)
-            | _, Some index -> (parameter, kind, `Local index)
-            | _, None -> known ctx ~kind a; (parameter, kind, `Fresh))
+            match planned with
+            | Constant literal -> (parameter, kind, `Constant literal)
+            | Aliased b -> (
+                match B.find_opt ctx.locals b with
+                | Some (index, _) -> (parameter, kind, `Local index)
+                | None -> invalid_arg "Lower: an aliased argument with no local (Inlining.plan)")
+            | Fresh -> known ctx ~kind a; (parameter, kind, `Fresh))
         | _ -> invalid_arg "Lower: an argument with no parameter kind")
       (Long_lists.combine arguments plan.arguments)
   in

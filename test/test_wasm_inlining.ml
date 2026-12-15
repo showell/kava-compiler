@@ -24,7 +24,7 @@ let verdicts ?(exports = []) text =
         if Program_facts.is_exported facts then None
         else
           let scalars = Scalar_sites.of_program read facts escapes in
-          Some (escapes, Pass_reset.proved_loops read facts escapes scalars)
+          Some (escapes, Pass_reset.proved_loops read facts escapes scalars, scalars)
       in
       String.concat "; " (Inlining.verdict_lines (Inlining.decided facts read.compilers_tree ~frees))
 
@@ -90,7 +90,7 @@ let planned text ~caller =
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) -> (
       let scalars = Scalar_sites.of_program read facts escapes in
-      let t = Inlining.decided facts read.compilers_tree ~frees:(Some (escapes, Pass_reset.proved_loops read facts escapes scalars)) in
+      let t = Inlining.decided facts read.compilers_tree ~frees:(Some (escapes, Pass_reset.proved_loops read facts escapes scalars, scalars)) in
       let f = List.find (fun (f : Program_facts.top_function) -> f.definition.name = caller) facts.function_order in
       let first = ref None in
       Middle.Tree_nodes.iter
@@ -103,7 +103,7 @@ let planned text ~caller =
       match !first with
       | None -> "no call"
       | Some (binding, arguments) -> (
-          match Inlining.plan t binding arguments with
+          match Inlining.plan t ~in_start:false ~is_constant:(fun _ -> false) binding arguments with
           | None -> "a call"
           | Some p ->
               String.concat ", "
@@ -170,5 +170,7 @@ let () =
   check_text "a computed argument, a written parameter's local" (planned second ~caller:"main") "fresh, fresh";
   let third = "function g(a: i64, b: i64): i64 { return a + b; }\nfunction main(): void { const x: i64 = 2; console.log(g(x, 7)); }\nmain();" in
   check_text "a local's name, a literal" (planned third ~caller:"main") "aliased, constant";
+  let global = "const G: i64 = 5;\nfunction g(a: i64, b: i64): i64 { return a + b; }\nfunction main(): void { console.log(g(G, 7)); }\nmain();" in
+  check_text "a global's name is fresh, as lowered" (planned global ~caller:"main") "fresh, constant";
   Printf.printf "WASM INLINING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

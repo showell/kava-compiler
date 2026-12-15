@@ -51,7 +51,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           let scalars = Scalar_sites.of_program read facts escapes in
           Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes scalars; scalars }
       in
-      let inlining = Inlining.decided facts read.compilers_tree ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.passes)) frees) in
+      let inlining = Inlining.decided facts read.compilers_tree ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.passes, f.scalars)) frees) in
       let shared = Lower.shared_of_facts facts ~census ~frees ~inlining in
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.map (Lower.top_function shared) facts.function_order in

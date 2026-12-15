@@ -12,20 +12,26 @@
      function owns, or a loop Pass_reset proves, refuses it (a copy has no
      slots, no O2 frees, no scalar fields and no marks; Lower asserts that
      each of those facts answers nothing inside a copy);
-   - which parameters the body assigns or steps.
+   - which parameters the body assigns or steps;
+   - each binding's kind (Program_facts), which bindings are wasm locals
+     (not top-level, or `_start`'s own: a top-level binding no function
+     names, in a module that frees), and which Scalar_sites replaces.
 
    The one decision, callee first: a function is inlined when it is in no
    cycle of calls, its body holds neither, and its size is at most
    [bound]. Its verdict keeps its reason (verdict_text). Each call of it is
-   then planned here: each argument Fresh (its value into a new local) or
-   Aliased (the parameter reads the caller's local itself: the argument is
-   a local's name, the body never writes that parameter, and no later
-   argument writes that local, which the copy would otherwise see), or
+   then planned here, the plan the lowering obeys: each argument Fresh
+   (its value into a new local) or Aliased (the parameter reads the
+   caller's local itself: the argument is the name of a wasm local of the
+   parameter's kind, not a replaced object's and not a parameter the
+   enclosing copy reads as a constant, the body never writes that
+   parameter, and no later argument writes that local, which the copy
+   would otherwise see), or
    Constant (a number, boolean or string literal for a parameter the body
    never writes: each read of the parameter is the literal, one const,
    with no local); and
    the copy's exit, Falls_through when its one `return` is its last
-   statement (or a void body has none), else Block.
+   statement (or a body has none), else Block.
 
    Every function is still lowered as itself too, so indexes, exports and
    the facts keyed by function stay as they are; dropping a function no
@@ -57,6 +63,8 @@ type argument = Fresh | Aliased of Binding.t | Constant of expression
 type copy = { callee : Program_facts.top_function; exit : exit; written : bool array }
 
 type t = {
+  facts : Program_facts.t;
+  frees : (Escapes.t * Pass_reset.t * Scalar_sites.t) option;
   graph : Call_graph.t;
   verdicts : verdict array;  (* by unit; `_start`'s is Recursive's never-asked stand-in *)
   sizes : int array;  (* by unit, after its own copies *)
@@ -85,18 +93,19 @@ let written_bindings statements =
     statements;
   written
 
-let exit_shape (d : declared_function) =
+let exit_shape (f : Program_facts.top_function) =
+  let d = f.definition in
   let returns = ref 0 in
   Tree_nodes.iter (function Tree_nodes.A_statement (Return _) -> incr returns | _ -> ()) d.statements;
   let last_returns : bool = match List.rev d.statements with Return _ :: _ -> true | _ -> false in
   if !returns = 0 || (!returns = 1 && last_returns) then Falls_through else Block
 
-let decided (facts : Program_facts.t) (program : program) ~(frees : (Escapes.t * Pass_reset.t) option) : t =
+let decided (facts : Program_facts.t) (program : program) ~(frees : (Escapes.t * Pass_reset.t * Scalar_sites.t) option) : t =
   let graph = Call_graph.of_program facts program in
   let count = Array.length graph.names in
   let functions = Array.of_list facts.function_order in
   let owners = Hashtbl.create 16 in
-  Option.iter (fun (escapes, _) -> List.iter (fun (s : Escapes.site) -> Hashtbl.replace owners s.owner ()) (Escapes.sites escapes)) frees;
+  Option.iter (fun (escapes, _, _) -> List.iter (fun (s : Escapes.site) -> Hashtbl.replace owners s.owner ()) (Escapes.sites escapes)) frees;
   let verdicts = Array.make count Recursive and sizes = Array.make count 0 and copies = Array.make count None in
   Array.iter
     (fun u ->
@@ -110,7 +119,7 @@ let decided (facts : Program_facts.t) (program : program) ~(frees : (Escapes.t *
         let verdict =
           if graph.recursive_by_unit.(u) then Recursive
           else if Hashtbl.mem owners d.name then Owns_a_site
-          else if (match frees with Some (_, passes) -> holds_a_proved_loop passes d.statements | None -> false) then Holds_a_proved_loop
+          else if (match frees with Some (_, passes, _) -> holds_a_proved_loop passes d.statements | None -> false) then Holds_a_proved_loop
           else if size > bound then Too_big
           else Inlined
         in
@@ -118,11 +127,11 @@ let decided (facts : Program_facts.t) (program : program) ~(frees : (Escapes.t *
         if verdict = Inlined then begin
           let written_set = written_bindings d.statements in
           let written = Array.of_list (Long_lists.mapi (fun i _ -> B.mem written_set (Binding.nth d.base i)) d.parameters.names) in
-          copies.(u) <- Some { callee = f; exit = exit_shape d; written }
+          copies.(u) <- Some { callee = f; exit = exit_shape f; written }
         end
       end)
     graph.callee_first;
-  { graph; verdicts; sizes; copies }
+  { facts; frees; graph; verdicts; sizes; copies }
 
 (* Each function's verdict, `name: verdict (N nodes)`, in written order:
    the tests' and a dump's view. *)
@@ -133,19 +142,40 @@ let verdict_lines t =
 
 type plan = { copy : copy; arguments : argument list }
 
-(* A call of [binding] with [arguments]: its plan when the function is
-   inlined, else None (the call stays a call). *)
-let plan t binding (arguments : element list) =
+(* Whether [binding] is a wasm local where [in_start] says the code is
+   lowered (Lower.place_of_binding's rule): one not top-level, or, in
+   `_start` of a module that frees, a top-level binding no function names. *)
+let is_wasm_local t ~in_start binding : bool =
+  (not (B.mem t.facts.top_level binding))
+  || (in_start && match t.frees with Some (escapes, _, _) -> not (Escapes.is_named_by_a_function escapes binding) | None -> false)
+
+let is_replaced t binding : bool =
+  match t.frees with Some (_, _, scalars) -> Scalar_sites.site_of_binding scalars binding <> None | None -> false
+
+(* A call of [binding] with [arguments], in `_start` when [in_start], where
+   [is_constant] says which names the enclosing copies read as constants:
+   its plan when the function is inlined, else None (the call stays a
+   call). *)
+let plan t ~in_start ~(is_constant : Binding.t -> bool) binding (arguments : element list) =
   match Option.bind (Call_graph.unit_of_binding t.graph binding) (fun u -> t.copies.(u)) with
   | None -> None
   | Some copy ->
+      let kinds = Array.of_list (Program_facts.parameter_kinds copy.callee) in
+      let is_aliasable i b : bool =
+        i < Array.length kinds
+        && kinds.(i) <> None
+        && (match Program_facts.binding_kind t.facts b, kinds.(i) with Some k, Some kind -> Value_kind.equal k kind | _ -> false)
+        && is_wasm_local t ~in_start b
+        && (not (is_replaced t b))
+        && not (is_constant b)
+      in
       let rec planned i = function
         | [] -> []
         | (argument : element) :: later ->
             let a =
               match argument with
               | Single ((Number _ | Boolean _ | Text _) as literal) when i < Array.length copy.written && not copy.written.(i) -> Constant literal
-              | Single (Name (_, Local { binding = b; _ }, _)) when i < Array.length copy.written && not copy.written.(i) ->
+              | Single (Name (_, Local { binding = b; _ }, _)) when i < Array.length copy.written && not copy.written.(i) && is_aliasable i b ->
                   let later_writes = written_bindings (Long_lists.map (fun (e : element) -> match e with Single x | Spread (x, _) -> Expression x) later) in
                   if B.mem later_writes b then Fresh else Aliased b
               | _ -> Fresh
