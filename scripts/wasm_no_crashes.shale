@@ -16,8 +16,8 @@
 const WHO = "scripts/wasm_no_crashes.shale"
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./checks/wasm_no_crashes.exe"}, {timeout_ms = 300000, tail = 30}))
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/wasm_no_crashes.exe", "--", "oracles"}, {timeout_ms = 120000, tail = 80})
+  must(run({"dune", "build", "--root", ".", "./" .. checks_dir() .. "/wasm_no_crashes.exe"}, {timeout_ms = 300000, tail = 30}))
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/wasm_no_crashes.exe", "--", oracles_root()}, {timeout_ms = 120000, tail = 80})
   print(trim(r.out))
   if r.code ~= 0 then fail(WHO .. ": a program kava accepts crashes the wasm compiler (above)") end
   local held = re_find(r.out, "NO CRASHES: (\\d+) of (\\d+) programs kava accepts compile or are refused by name")

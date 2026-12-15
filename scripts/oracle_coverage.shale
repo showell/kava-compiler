@@ -21,8 +21,8 @@
 -- is a slot before Resolve, and the resolved trees are what is read.
 
 const WHO = "scripts/oracle_coverage.shale"
-const INPUTS = "oracles/front_end/inputs"
-const DECLARED = "oracles/front_end/DECLARED"
+const INPUTS = oracles_front_end_inputs()
+const DECLARED = oracles_front_end_declared()
 const WIDTH = 100
 
 function bump(m, k)

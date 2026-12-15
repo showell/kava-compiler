@@ -49,14 +49,14 @@
 use("./seed_policy.shale")
 
 const WHO = "scripts/refresh_oracles.shale"
-const SEED = {layer = "front_end", programs = "oracles/front_end/inputs", manifest = "oracles/front_end/MANIFEST", seeds = "oracles/front_end/SEEDS",
-  others = {"oracles/front_end/MANIFEST", "oracles/front_end/DECLARED"},
+const SEED = {layer = "front_end", programs = oracles_front_end_inputs(), manifest = oracles_front_end_manifest(), seeds = oracles_front_end_seeds(),
+  others = {oracles_front_end_manifest(), oracles_front_end_declared()},
   listings = {{key = "refusal", field = 2}, {key = "one-text", field = 2}},
   listing_counts = {{count = "refused", listing = "refusal"}, {count = "one-text", listing = "one-text"}}}
 const SOURCE = "repos:roc-js-interpreter"
-const OUT = "_seeding/oracles/front_end/inputs"
-const MANIFEST = "_seeding/oracles/front_end/MANIFEST"
-const DECLARED = "_seeding/oracles/front_end/DECLARED"
+const OUT = seeding_oracles_front_end_inputs()
+const MANIFEST = seeding_oracles_front_end_manifest()
+const DECLARED = seeding_oracles_front_end_declared()
 const WANT = "kava: roc-js-interpreter's Kava front end, built by its own script"
 -- The files the oracles are written by: the parser's eight, the two
 -- printers, the oracle modes, the blanking, kava's own app (its modes'
@@ -84,7 +84,7 @@ const SOURCES = {
 -- This repository's own inputs, written by hand for paths the corpus never
 -- takes: one per lexer fault, and one per parser refusal beside its near
 -- miss (oracles/README.md).
-const EXTRA = "oracles/front_end/extra"
+const EXTRA = oracles_front_end_extra()
 const MODES = {"tree"}
 -- A piece of a program passed as one argument: under the 131,072 bytes
 -- Linux allows one (kava joins the pieces back).
@@ -250,8 +250,8 @@ function main()
 
   -- The digest gate 3 checks: every file under OUT and EXTRA, path and
   -- bytes, so an extra input edited and not refreshed fails it.
-  must(run({"dune", "build", "--root", ".", "checks/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
-  local d = must(run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", OUT, EXTRA}, {timeout_ms = 120000, tail = 3}))
+  must(run({"dune", "build", "--root", ".", oracle_digest_exe()}, {timeout_ms = 300000, tail = 20}))
+  local d = must(run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", OUT, EXTRA}, {timeout_ms = 120000, tail = 3}))
   local dm = re_find(d.out, "files (\\d+) under " .. OUT .. ",.*; digest ([0-9a-f]+)")
   if dm == nil or parse_int(dm.groups[1]) ~= files then fail(WHO .. ": the digest of " .. OUT .. " did not count " .. files .. " files: " .. d.out) end
   local m = {"kava-oracles 1", "commit\t" .. commit, "branch\t" .. branch, "kava\t" .. key,

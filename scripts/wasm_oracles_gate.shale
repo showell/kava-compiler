@@ -40,9 +40,9 @@
 -- scripts/seed_status.shale's, which the gates never run.
 
 const WHO = "scripts/wasm_oracles_gate.shale"
-const PROGRAMS = "oracles/wasm/programs"
-const MANIFEST = "oracles/wasm/MANIFEST"
-const MIDDLE = "oracles/middle"
+const PROGRAMS = oracles_wasm_programs()
+const MANIFEST = oracles_wasm_manifest()
+const MIDDLE = oracles_middle()
 -- The port M5 holds to node: one with output, arguments-free, and no
 -- `.checked.out`.
 const GOLDEN_PORT = "fib-recursive"
@@ -105,7 +105,7 @@ end
 
 function check_digest()
   if lines(read(MANIFEST))[1] ~= "kava-wasm-oracles 1" then fail(WHO .. ": 3 wasm: " .. MANIFEST .. " is not `kava-wasm-oracles 1`") end
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
   local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -279,7 +279,7 @@ function check_golden()
   local r = run({"node", real(strip)}, {timeout_ms = 60000, whole = 1000000, want = WANT_NODE})
   if r.ended ~= "exit" then fail(WHO .. ": 3 wasm golden: node " .. strip .. " ended " .. r.ended) end
   if r.out .. "[exit " .. r.code .. "]\n" ~= read(golden) then fail(WHO .. ": 3 wasm golden: " .. golden .. " is not what node prints running " .. strip .. ": " .. json_write(sub(r.out, 1, 400))) end
-  print("ok   3 wasm golden: " .. golden .. " is node's run of its original's strip, oracles/middle's")
+  print("ok   3 wasm golden: " .. golden .. " is node's run of its original's strip, " .. oracles_middle() .. "'s")
   return nil
 end
 

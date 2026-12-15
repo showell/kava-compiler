@@ -45,8 +45,8 @@
 -- rather than measuring a refusal.
 
 const WHO = "scripts/linear_time_tripwires.shale"
-const PROBES_DIR = "checks/linear_time"
-const JS_VM = "_build/default/commands/js_vm.exe"
+const PROBES_DIR = checks_linear_time()
+const JS_VM = build_default() .. "/" .. commands_dir() .. "/js_vm.exe"
 const WANT = "measure: the VM's linear-time tripwires, run on purpose"
 const GC_STATS = {OCAMLRUNPARAM = "v=0x400"}
 -- A linear probe's words grow 4.0 times from N to 4N; a quadratic one's
@@ -162,7 +162,7 @@ function measure(probe, empty, growth_bound, timed, is_cliff)
 end
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./commands/js_vm.exe"}, {timeout_ms = 300000, tail = 20}))
+  must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/js_vm.exe"}, {timeout_ms = 300000, tail = 20}))
   local empties = {}
   for k = 1, TIMED_ROUNDS do push(empties, run_once("", "the empty program", 2000)) end
   local empty_cpus = {}

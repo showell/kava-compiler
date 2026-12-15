@@ -56,10 +56,10 @@
 -- scripts/seed_status.shale's, which the gates never run.
 
 const WHO = "scripts/vm_oracles_gate.shale"
-const PROGRAMS = "oracles/vm/programs"
-const MANIFEST = "oracles/vm/MANIFEST"
-const MIDDLE = "oracles/middle"
-const EXTRA = "oracles/vm-extra"
+const PROGRAMS = oracles_vm_programs()
+const MANIFEST = oracles_vm_manifest()
+const MIDDLE = oracles_middle()
+const EXTRA = oracles_vm_extra()
 const KINDS = {"kava", "console", "canvas"}
 const CONSOLE_OUTPUTS = {".out", ".counts", ".every.counts"}
 const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
@@ -128,7 +128,7 @@ function counts_held(manifest, held, label)
 end
 
 function check_digest()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
   local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -359,7 +359,7 @@ end
 
 -- The places printer (oracles/roc) is the committed one that wrote the
 -- places oracles at the refresh.
-const PLACES_PRINTER = {"oracles/roc/PlacesDump.roc", "oracles/roc/BytecodePlaces.roc"}
+const PLACES_PRINTER = {oracles_roc() .. "/PlacesDump.roc", oracles_roc() .. "/BytecodePlaces.roc"}
 
 function check_places_printer()
   local named = {}
@@ -375,12 +375,12 @@ function check_places_printer()
     end
   end
   if #keys(named) ~= #PLACES_PRINTER then fail(WHO .. ": " .. MANIFEST .. " names " .. #keys(named) .. " places-printer files, not " .. #PLACES_PRINTER) end
-  print("ok   3 vm places printer: oracles/roc/PlacesDump.roc and BytecodePlaces.roc are the ones that wrote the .places and .canvas-places oracles at the refresh")
+  print("ok   3 vm places printer: " .. oracles_roc() .. "/PlacesDump.roc and BytecodePlaces.roc are the ones that wrote the .places and .canvas-places oracles at the refresh")
   return nil
 end
 
-const NUMBERS = "oracles/vm/numbers"
-const NUMBER_PRINTER = "oracles/roc/NumberDump.roc"
+const NUMBERS = oracles_vm_numbers()
+const NUMBER_PRINTER = oracles_roc() .. "/NumberDump.roc"
 
 -- The numbers MANIFEST's lines named [name], each split at tabs.
 function numbers_manifest(name)

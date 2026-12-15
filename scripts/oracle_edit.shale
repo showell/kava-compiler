@@ -40,15 +40,15 @@
 -- with the edited oracles. It needs `dune build` first.
 
 const WHO = "scripts/oracle_edit.shale"
-const FRONT_END = "oracles/front_end/MANIFEST"
-const WASM_MANIFEST = "oracles/wasm/MANIFEST"
+const FRONT_END = oracles_front_end_manifest()
+const WASM_MANIFEST = oracles_wasm_manifest()
 -- Each layer whose gate holds its counts: the gate, and the MANIFEST and
 -- the folder its digest covers.
 const GATED = {
-  {name = "middle", gate = "scripts/middle_oracles_gate.shale", manifest = "oracles/middle/MANIFEST", programs = "oracles/middle/programs"},
-  {name = "vm", gate = "scripts/vm_oracles_gate.shale", manifest = "oracles/vm/MANIFEST", programs = "oracles/vm/programs"},
-  {name = "wasm", gate = "scripts/wasm_oracles_gate.shale", manifest = "oracles/wasm/MANIFEST", programs = "oracles/wasm/programs"},
-  {name = "wasm runtime", gate = "scripts/wasm_runtime_oracle_gate.shale", manifest = "oracles/wasm/runtime/MANIFEST", programs = "oracles/wasm/runtime/oracle"},
+  {name = "middle", gate = "scripts/middle_oracles_gate.shale", manifest = oracles_middle_manifest(), programs = oracles_middle_programs()},
+  {name = "vm", gate = "scripts/vm_oracles_gate.shale", manifest = oracles_vm_manifest(), programs = oracles_vm_programs()},
+  {name = "wasm", gate = "scripts/wasm_oracles_gate.shale", manifest = oracles_wasm_manifest(), programs = oracles_wasm_programs()},
+  {name = "wasm runtime", gate = "scripts/wasm_runtime_oracle_gate.shale", manifest = oracles_wasm_runtime_manifest(), programs = oracles_wasm_runtime_oracle()},
 }
 -- How many times a gate is run for one layer: once to read its counts,
 -- once to pass, and one more for a count a later check names.
@@ -84,7 +84,7 @@ end
 
 -- checks/oracle_digest.exe over [folders]: {files, digest}.
 function digest_of(folders)
-  local argv = {"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--"}
+  local argv = {"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--"}
   for f in folders do push(argv, f) end
   local r = must(run(argv, {timeout_ms = 120000, tail = 5}))
   local m = re_find(r.out, "files (\\d+) under " .. folders[1] .. "[,;].*digest ([0-9a-f]+)")
@@ -107,9 +107,9 @@ function moved_into(moves, move)
 end
 
 function front_end(moves)
-  local d = digest_of({"oracles/front_end/inputs", "oracles/front_end/extra"})
+  local d = digest_of({oracles_front_end_inputs(), oracles_front_end_extra()})
   local inputs = 0
-  for p in glob("oracles/front_end/inputs/**/*") do
+  for p in glob(oracles_front_end_inputs() .. "/**/*") do
     if not is_dir(p) and not ends_with(p, ".tree") then inputs = inputs + 1 end
   end
   moved_into(moves, set_line(FRONT_END, "files", d.files, true))
@@ -147,7 +147,7 @@ end
 -- Every path under oracles/ that differs from the last commit, as git's
 -- `XY path` entries (-z, so no path is quoted).
 function changed_paths()
-  local out = must(run({"git", "status", "--porcelain", "-z", "--untracked-files=all", "--", "oracles"}, {timeout_ms = 30000, whole = 16000000})).out
+  local out = must(run({"git", "status", "--porcelain", "-z", "--untracked-files=all", "--", oracles_root()}, {timeout_ms = 30000, whole = 16000000})).out
   local entries = {}
   for e in split(out, "\0") do if e ~= "" then push(entries, e) end end
   return entries
@@ -157,14 +157,14 @@ function main()
   local confirmed = arg("files", -1)
   local changed = changed_paths()
   for c in changed do print("changed " .. c) end
-  if confirmed >= 0 and confirmed ~= #changed then fail(WHO .. ": files=" .. confirmed .. ", but " .. #changed .. " paths under oracles/ changed (above): read the list, then give their count") end
-  if confirmed < 0 and #changed > FEW then fail(WHO .. ": " .. #changed .. " paths under oracles/ changed (above), more than " .. FEW .. ": if every one is deliberate, run it again with files=" .. #changed) end
-  must(run({"dune", "build", "--root", ".", "checks/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
+  if confirmed >= 0 and confirmed ~= #changed then fail(WHO .. ": files=" .. confirmed .. ", but " .. #changed .. " paths under " .. oracles_root() .. "/ changed (above): read the list, then give their count") end
+  if confirmed < 0 and #changed > FEW then fail(WHO .. ": " .. #changed .. " paths under " .. oracles_root() .. "/ changed (above), more than " .. FEW .. ": if every one is deliberate, run it again with files=" .. #changed) end
+  must(run({"dune", "build", "--root", ".", oracle_digest_exe()}, {timeout_ms = 300000, tail = 20}))
   local moves = {}
   front_end(moves)
   for layer in GATED do gated(layer, moves) end
   if #moves == 0 then
-    print("oracle_edit: nothing moved; " .. #changed .. " paths under oracles/ differed from the last commit")
+    print("oracle_edit: nothing moved; " .. #changed .. " paths under " .. oracles_root() .. "/ differed from the last commit")
   else
     for m in moves do print("moved " .. m) end
     print("oracle_edit: " .. #moves .. " MANIFEST lines moved for the " .. #changed .. " paths listed; the middle, VM, wasm and wasm runtime gates pass")

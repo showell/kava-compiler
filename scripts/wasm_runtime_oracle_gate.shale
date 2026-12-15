@@ -15,9 +15,9 @@
 -- `ok` line, or fails.
 
 const WHO = "scripts/wasm_runtime_oracle_gate.shale"
-const MANIFEST = "oracles/wasm/runtime/MANIFEST"
-const ORACLE = "oracles/wasm/runtime/oracle"
-const RUNTIME = "oracles/wasm/runtime/oracle/runtime.txt"
+const MANIFEST = oracles_wasm_runtime_manifest()
+const ORACLE = oracles_wasm_runtime_oracle()
+const RUNTIME = oracles_wasm_runtime_text()
 
 function manifest_value(key)
   local found = nil
@@ -35,7 +35,7 @@ end
 function main()
   if lines(read(MANIFEST))[1] ~= "kava-wasm-runtime 2" then fail(WHO .. ": " .. MANIFEST .. " is not `kava-wasm-runtime 2`") end
   if lines(read(RUNTIME))[1] ~= "wasm-runtime 2" then fail(WHO .. ": " .. RUNTIME .. " is not `wasm-runtime 2`") end
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", ORACLE}, {timeout_ms = 120000, tail = 5})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", ORACLE}, {timeout_ms = 120000, tail = 5})
   local m = re_find(r.out, "files (\\d+) under " .. ORACLE .. "; digest ([0-9a-f]+)")
   if r.code ~= 0 or m == nil then
     print(r.out)

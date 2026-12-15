@@ -41,10 +41,10 @@ function main()
   local exe = nil
   for l in lines(b.out) do if starts_with(l, "exe\t") then exe = sub(l, 5) end end
   if b.code ~= 0 or exe == nil then fail("scripts/time_large_inputs.shale: roc-js-interpreter's tools/roc_build.shale could not build kava") end
-  must(run({"dune", "build", "--root", ".", "./commands/tree.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
-  local tree = real("_build/default/commands/tree.exe")
+  must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/tree.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
+  local tree = real(build_default() .. "/" .. commands_dir() .. "/tree.exe")
   local sized = {}
-  for p in glob("oracles/front_end/inputs/**/*.js") do push(sized, {size = #read(p), path = p}) end
+  for p in glob(oracles_front_end_inputs() .. "/**/*.js") do push(sized, {size = #read(p), path = p}) end
   local order = {}
   for x in sized do push(order, string_pad(x.size) .. "\t" .. x.path) end
   order = sort(order)

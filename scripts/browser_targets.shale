@@ -55,7 +55,7 @@ local argv = {real("opam:bin") .. "/dune", "build", "--root", ".", "--cache=disa
 for name in COMPARES do for k in KINDS do push(argv, "compares/" .. name .. k.suffix) end end
 for name in TESTS do for k in KINDS do push(argv, "compares/" .. name .. k.suffix) end end
 local r = run(argv, {
-  cwd = "browser",
+  cwd = browser_dir(),
   timeout_ms = BUILD_BOUND_MS,
   tail = 400,
   re = "integer-overflow|^Error|^File ",
@@ -85,14 +85,14 @@ for name in TESTS do
 end
 
 local total = 0
-for l in lines(read("oracles/vm/numbers/MANIFEST")) do
+for l in lines(read(oracles_vm_numbers_manifest())) do
   local parts = split(l, "\t")
   if parts[1] == "lines" then total = total + parse_int(parts[3]) end
 end
 for k in KINDS do
   local expected = {}
-  for l in lines(read("browser/numbers_differ." .. k.name .. ".txt")) do if l ~= "" then push(expected, l) end end
-  local n = node(built .. "compare_numbers" .. k.suffix, {"oracles/vm/numbers"})
+  for l in lines(read(browser_dir() .. "/numbers_differ." .. k.name .. ".txt")) do if l ~= "" then push(expected, l) end end
+  local n = node(built .. "compare_numbers" .. k.suffix, {oracles_vm_numbers()})
   local got = {}
   for h in re_lines(n.out, "^    oracle: ") do push(got, sub(h.text, 13)) end
   local summary = re_find(n.out, "numbers: (\\d+) of (\\d+) match")
@@ -106,9 +106,9 @@ for k in KINDS do
   if not same then
     print(n.out)
     fail("browser targets: numbers (" .. k.name .. ") " .. summary.text .. ", where " .. wanted_matching .. " of " .. total
-      .. " should, differing on exactly browser/numbers_differ." .. k.name .. ".txt's " .. #expected .. " lines (above)")
+      .. " should, differing on exactly " .. browser_dir() .. "/numbers_differ." .. k.name .. ".txt's " .. #expected .. " lines (above)")
   end
-  print("ok   numbers (" .. k.name .. "): " .. summary.text .. "; the " .. #expected .. " others are browser/numbers_differ." .. k.name .. ".txt's")
+  print("ok   numbers (" .. k.name .. "): " .. summary.text .. "; the " .. #expected .. " others are " .. browser_dir() .. "/numbers_differ." .. k.name .. ".txt's")
 end
 
 for name in COMPARES do for k in KINDS do print("     " .. built .. name .. k.suffix) end end

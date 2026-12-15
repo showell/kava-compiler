@@ -45,8 +45,6 @@
 -- does), listing_counts ({count, listing}: a count line that is the number
 -- of a listing's lines)}.
 
-const SEED_STAGE = "_seeding/"
-const SEED_STAGE_DIR = "_seeding"
 const SEEDS_HEAD = "kava-seeds 1"
 
 -- The program [rel] (a path under a layer's programs folder) belongs to.
@@ -163,7 +161,7 @@ end
 -- SEED_STAGE, on uncommitted changes under the layer and on a `reseed=`
 -- naming no program the layer holds.
 function seed_plan(spec, reseed, where)
-  if exists(SEED_STAGE_DIR) then fail(where .. ": " .. SEED_STAGE_DIR .. " is there: a stopped refresh left it (the layer itself is untouched); look, then take it away") end
+  if exists(seeding_dir()) then fail(where .. ": " .. seeding_dir() .. " is there: a stopped refresh left it (the layer itself is untouched); look, then take it away") end
   if not exists(spec.manifest) then
     print("seed: " .. spec.layer .. " has no MANIFEST, so the whole layer seeds")
     return {mode = "new", spec = spec}
@@ -200,8 +198,8 @@ end
 -- allows (above), writes SEEDS, and recounts with scripts/oracle_edit.shale.
 function seed_settled(plan, where)
   local spec = plan.spec
-  local stage_programs = SEED_STAGE .. spec.programs
-  local stage_manifest = SEED_STAGE .. spec.manifest
+  local stage_programs = seeding_dir() .. "/" .. spec.programs
+  local stage_manifest = seeding_dir() .. "/" .. spec.manifest
   if not exists(stage_manifest) then fail(where .. ": no staged " .. stage_manifest .. ": the refresh wrote nothing to install") end
   local fresh = read(stage_manifest)
   local commit = seed_manifest_value(fresh, "commit")
@@ -209,7 +207,7 @@ function seed_settled(plan, where)
   local seeds = {}
   if plan.mode ~= "programs" then
     seed_moved(stage_programs, spec.programs)
-    for o in spec.others do if exists(SEED_STAGE .. o) then seed_moved(SEED_STAGE .. o, o) end end
+    for o in spec.others do if exists(seeding_dir() .. "/" .. o) then seed_moved(seeding_dir() .. "/" .. o, o) end end
     for k in keys(seed_programs_held(spec)) do seeds[k] = commit end
     print("seed: the whole " .. spec.layer .. " layer installed, seeded at " .. sub(commit, 1, 8))
   else
@@ -286,8 +284,8 @@ function seed_settled(plan, where)
     print("seed: " .. added .. " new programs seeded and " .. rewritten .. " of " .. #keys(plan.named) .. " named programs written again, at " .. sub(commit, 1, 8) .. "; every other program kept as committed")
   end
   seeds_written(spec, seeds)
-  remove_tree(SEED_STAGE_DIR)
-  local changed = seed_entries(seed_git({"status", "--porcelain", "-z", "--untracked-files=all", "--", "oracles"}, where))
+  remove_tree(seeding_dir())
+  local changed = seed_entries(seed_git({"status", "--porcelain", "-z", "--untracked-files=all", "--", oracles_root()}, where))
   local r = run({"shale", "scripts/oracle_edit.shale", "files=" .. #changed}, {timeout_ms = 600000, tail = 200})
   print(r.out)
   if r.ended ~= "exit" or r.code ~= 0 then fail(where .. ": scripts/oracle_edit.shale could not recount the " .. spec.layer .. " layer (above)") end

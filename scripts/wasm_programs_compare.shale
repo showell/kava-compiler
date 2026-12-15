@@ -35,15 +35,15 @@ const WHO = "scripts/wasm_programs_compare.shale"
 const NODE_WANT = "wasm-programs: node runs the compiled kava modules"
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./checks/compare_wasm_programs.exe"}, {timeout_ms = 300000, tail = 30}))
+  must(run({"dune", "build", "--root", ".", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 300000, tail = 30}))
   local folder = fresh_dir("scratch:", "wasm-programs")
-  local written = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_wasm_programs.exe", "--", "oracles/wasm", real(folder)}, {timeout_ms = 120000, tail = 60})
+  local written = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", oracles_wasm(), real(folder)}, {timeout_ms = 120000, tail = 60})
   print(trim(written.out))
   if written.code ~= 0 then fail(WHO .. ": compiling the programs failed (above)") end
   local logs = fresh_dir("scratch:", "wasm-programs-logs")
-  local pages_job = job_start({"node", "checks/wasm_pages.mjs", real(folder)}, {log = logs .. "/pages.log", want = NODE_WANT})
-  local counts_job = job_start({"node", "checks/wasm_counted.mjs", real(folder)}, {log = logs .. "/counted.log", want = NODE_WANT})
-  local r = run({"node", "checks/wasm_programs.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
+  local pages_job = job_start({"node", checks_dir() .. "/wasm_pages.mjs", real(folder)}, {log = logs .. "/pages.log", want = NODE_WANT})
+  local counts_job = job_start({"node", checks_dir() .. "/wasm_counted.mjs", real(folder)}, {log = logs .. "/counted.log", want = NODE_WANT})
+  local r = run({"node", checks_dir() .. "/wasm_programs.mjs", real(folder)}, {timeout_ms = 120000, tail = 80, want = NODE_WANT})
   print(trim(r.out))
   local pages = job_wait(pages_job, {timeout_ms = 120000})
   print(trim(join(last(lines(read(logs .. "/pages.log")), 80), "\n")))

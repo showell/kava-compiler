@@ -64,20 +64,20 @@ use("./reader_format.shale")
 use("./proved_format.shale")
 
 const WHO = "scripts/middle_oracles_gate.shale"
-const PROGRAMS = "oracles/middle/programs"
-const MANIFEST = "oracles/middle/MANIFEST"
+const PROGRAMS = oracles_middle_programs()
+const MANIFEST = oracles_middle_manifest()
 const REFUSED = "kava/tests/refused"
 const MODES = {"strip", "checked"}
 const MARK = "// refused: "
-const PRINTER = "oracles/roc/FoundLines.roc"
-const READER_PRINTER = "oracles/roc/ReaderLines.roc"
-const PROVED_PRINTER = "oracles/roc/ProvedLines.roc"
+const PRINTER = oracles_roc() .. "/FoundLines.roc"
+const READER_PRINTER = oracles_roc() .. "/ReaderLines.roc"
+const PROVED_PRINTER = oracles_roc() .. "/ProvedLines.roc"
 -- The steps of a `kava-found 1` refusal that are U3's (the format's steps
 -- are scripts/found_format.shale's FOUND_STEPS).
 const U3_STEPS = {tree = true, expects = true, found = true}
 -- This repository's programs for the ownership rules, and the folder of
 -- PROGRAMS their copies and oracles are in (the refresh's EXTRAS).
-const EXTRAS = "oracles/found-extra"
+const EXTRAS = oracles_found_extra()
 const EXTRAS_COPIED = "found-extra"
 const NEAR_MISS = "-near-miss"
 -- How a program of EXTRAS that kava refuses states the step on its first
@@ -141,7 +141,7 @@ function counts_held(manifest, held, label)
 end
 
 function check_digest()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
   local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if r.code ~= 0 or m == nil then
     print(r.out)

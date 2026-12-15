@@ -26,7 +26,7 @@
 
 const WHO = "scripts/speeds.shale"
 const SOURCE = "repos:roc-js-interpreter"
-const SCRATCH = "build:scratch"
+const SCRATCH = build_scratch()
 const RUNS = 3
 const WANT = "timing: the compiler's speeds, run on purpose"
 
@@ -75,14 +75,14 @@ function main()
   end
   print("build: dune build @install @check, clean, wall " .. median(walls) .. " ms, CPU " .. median(cpus) .. " ms (median of " .. RUNS .. ")")
 
-  timed({"dune", "build", "--root", ".", "--build-dir", build, "./commands/resolve_corpus.exe", "./commands/js_vm.exe"}, "dune build of the drivers")
-  local resolve = build .. "/default/commands/resolve_corpus.exe"
-  local js_vm = build .. "/default/commands/js_vm.exe"
+  timed({"dune", "build", "--root", ".", "--build-dir", build, "./" .. commands_dir() .. "/resolve_corpus.exe", "./" .. commands_dir() .. "/js_vm.exe"}, "dune build of the drivers")
+  local resolve = build .. "/default/" .. commands_dir() .. "/resolve_corpus.exe"
+  local js_vm = build .. "/default/" .. commands_dir() .. "/js_vm.exe"
   walls = {}
   cpus = {}
   local said = nil
   for k = 1, RUNS do
-    local r = timed({resolve, "oracles/front_end/inputs"}, "resolve_corpus.exe")
+    local r = timed({resolve, oracles_front_end_inputs()}, "resolve_corpus.exe")
     said = trim(r.out)
     push(walls, r.ms)
     push(cpus, r.cpu_ms)

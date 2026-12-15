@@ -31,17 +31,17 @@
 
 const NODE_WANT = "check: the playground's page under node"
 const BUILD_BOUND_MS = 580000
-const SITE = "build:scratch/playground-site"
-const BUILT = "build:scratch/playground-dune"
-const PROGRAMS = "oracles/vm/programs/playground_kava_programs"
-const WEB = "browser/playground/web"
+const SITE = build_scratch() .. "/playground-site"
+const BUILT = build_scratch() .. "/playground-dune"
+const PROGRAMS = oracles_vm_programs() .. "/playground_kava_programs"
+const WEB = browser_playground_web()
 const WEB_FILES = {"index.html", "js_page.js", "js_painter.js", "js_memory.js", "ocaml_runner.js"}
 
 -- The page's samples as a module it imports, in the page's order; a sample
 -- that isn't a canvas one runs in the console.
 function samples_module()
   local items = {}
-  for l in lines(read("oracles/vm/MANIFEST")) do
+  for l in lines(read(oracles_vm_manifest())) do
     local parts = split(l, "\t")
     if parts[1] == "playground" and parts[2] ~= "kava" then
       local name = re_find(parts[3], "([a-z_0-9]+)\\.kava$").groups[1]
@@ -53,13 +53,13 @@ function samples_module()
       push(items, "  { title: " .. json_write(sub(first, 4, #first)) .. ", name: " .. json_write(name) .. ", source: " .. json_write(source) .. console .. " },")
     end
   end
-  return "// Written by scripts/build_playground.shale from oracles/vm/programs/playground_kava_programs/, in oracles/vm/MANIFEST's order; not checked in.\nexport const SAMPLES = [\n" .. join(items, "\n") .. "\n];\n"
+  return "// Written by scripts/build_playground.shale from " .. oracles_vm_programs() .. "/playground_kava_programs/, in " .. oracles_vm_manifest() .. "'s order; not checked in.\nexport const SAMPLES = [\n" .. join(items, "\n") .. "\n];\n"
 end
 
 function main()
   mkdir(BUILT)
   local r = run({real("opam:bin") .. "/dune", "build", "--root", ".", "--profile", "release", "--build-dir", real(BUILT), "playground/playground.bc.wasm.js"}, {
-    cwd = "browser",
+    cwd = browser_dir(),
     timeout_ms = BUILD_BOUND_MS,
     tail = 60,
     env = {PATH = real("opam:bin") .. ":/usr/bin:/bin", OPAM_SWITCH_PREFIX = real("opam:.")},
@@ -89,10 +89,10 @@ function main()
   end
   print("ok   assembled " .. real(SITE) .. ": the loader " .. stat(SITE .. "/playground.bc.wasm.js").size .. " bytes, the wasm " .. join(sizes, ", ") .. " bytes")
 
-  local c = run({"node", "browser/playground/check.mjs", real(SITE), "oracles/vm"}, {timeout_ms = 300000, tail = 60, want = NODE_WANT})
+  local c = run({"node", browser_playground() .. "/check.mjs", real(SITE), oracles_vm()}, {timeout_ms = 300000, tail = 60, want = NODE_WANT})
   print(trim(c.out))
   if c.code ~= 0 then fail("build_playground: the check failed (above)") end
-  local b = run({"node", "browser/playground/check_boot.mjs", real(SITE)}, {timeout_ms = 120000, tail = 20, want = NODE_WANT})
+  local b = run({"node", browser_playground() .. "/check_boot.mjs", real(SITE)}, {timeout_ms = 120000, tail = 20, want = NODE_WANT})
   print(trim(b.out))
   if b.code ~= 0 then fail("build_playground: the boot check failed (above)") end
 end

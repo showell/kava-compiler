@@ -39,7 +39,7 @@ end
 
 function inputs()
   local found = {}
-  for p in sort(glob("oracles/front_end/inputs/**/*.js")) do push(found, p) end
+  for p in sort(glob(oracles_front_end_inputs() .. "/**/*.js")) do push(found, p) end
   return found
 end
 
@@ -53,8 +53,8 @@ function main()
   local exe = nil
   for l in lines(b.out) do if starts_with(l, "exe\t") then exe = sub(l, 5) end end
   if b.code ~= 0 or exe == nil then fail(WHO .. ": roc-js-interpreter's tools/roc_build.shale could not build kava") end
-  must(run({"dune", "build", "--root", ".", "./commands/tree.exe", "./checks/compare_resolved_trees.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
-  local tree = real("_build/default/commands/tree.exe")
+  must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/tree.exe", "./" .. checks_dir() .. "/compare_resolved_trees.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
+  local tree = real(build_default() .. "/" .. commands_dir() .. "/tree.exe")
   local files = inputs()
   local texts = {}
   for p in files do push(texts, read(p)) end
@@ -73,7 +73,7 @@ function main()
     end
     print("run " .. k .. ": Roc dev " .. roc_ms .. " ms, OCaml native " .. ocaml_ms .. " ms (one process per input)")
   end
-  local whole = run({real("_build/default/checks/compare_resolved_trees.exe"), "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 2, want = WANT})
+  local whole = run({real(build_default() .. "/" .. checks_dir() .. "/compare_resolved_trees.exe"), oracles_front_end_inputs()}, {timeout_ms = 120000, tail = 2, want = WANT})
   print("OCaml native, one process, all inputs (with the compare): " .. whole.ms .. " ms: " .. trim(whole.out))
   print("load after: " .. box_load())
   return nil

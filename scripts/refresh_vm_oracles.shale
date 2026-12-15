@@ -95,16 +95,16 @@
 use("./seed_policy.shale")
 
 const WHO = "scripts/refresh_vm_oracles.shale"
-const SEED = {layer = "vm", programs = "oracles/vm/programs", manifest = "oracles/vm/MANIFEST", seeds = "oracles/vm/SEEDS",
-  others = {"oracles/vm/MANIFEST", "oracles/vm/goldens.txt"},
+const SEED = {layer = "vm", programs = oracles_vm_programs(), manifest = oracles_vm_manifest(), seeds = oracles_vm_seeds(),
+  others = {oracles_vm_manifest(), oracles_vm_goldens()},
   listings = {{key = "playground", field = 3}}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
-const ROOT = "_seeding/oracles/vm"
-const PROGRAMS = "_seeding/oracles/vm/programs"
-const MANIFEST = "_seeding/oracles/vm/MANIFEST"
-const GOLDENS = "_seeding/oracles/vm/goldens.txt"
-const MIDDLE = "oracles/middle"
-const EXTRA = "oracles/vm-extra"
+const ROOT = seeding_oracles_vm()
+const PROGRAMS = seeding_oracles_vm_programs()
+const MANIFEST = seeding_oracles_vm_manifest()
+const GOLDENS = seeding_oracles_vm_goldens()
+const MIDDLE = oracles_middle()
+const EXTRA = oracles_vm_extra()
 const CRASH = "Roc application crashed"
 const WANT = "js-vm, js-canvas: roc-js-interpreter's VM commands, built by its own script"
 -- What the oracles are written by: the VM and the front end (js/roc), and
@@ -119,8 +119,8 @@ const START_UP = "^js-vm start-up: cells [0-9]+ live [0-9]+$"
 -- The places printer: the app and the module it runs, and the folder of
 -- roc-js-interpreter they are staged in for the build (untracked, taken away
 -- however the build ends).
-const PRINTER_APP = "oracles/roc/PlacesDump.roc"
-const PRINTER_FILES = {"oracles/roc/PlacesDump.roc", "oracles/roc/BytecodePlaces.roc"}
+const PRINTER_APP = oracles_roc() .. "/PlacesDump.roc"
+const PRINTER_FILES = {oracles_roc() .. "/PlacesDump.roc", oracles_roc() .. "/BytecodePlaces.roc"}
 const STAGE = "kava-compiler-oracles"
 const WANT_PRINTER = "places-dump: this repository's places printer, built by roc-js-interpreter's script"
 
@@ -191,13 +191,13 @@ end
 -- This repository's VM's start-up line, from its run of the empty program
 -- on [collecting] ("" or "--collect-at-every-allocation").
 function our_start_up_line(collecting)
-  local argv = {"dune", "exec", "--root", ".", "--no-build", "commands/js_vm.exe", "--", ""}
+  local argv = {"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/js_vm.exe", "--", ""}
   if collecting ~= "" then push(argv, collecting) end
   push(argv, "--counts")
   local r = must(run(argv, {timeout_ms = 60000, whole = 4000}))
   local all = lines(trim(r.out))
   if #all ~= 2 or re_find(all[1], START_UP) == nil or re_find(all[2], "^js-vm: steps 0 cells 0 live 0 collections 0$") == nil then
-    fail(WHO .. ": commands/js_vm.exe on the empty program printed `" .. r.out .. "`, not a start-up line then a counts line of nothing")
+    fail(WHO .. ": " .. commands_dir() .. "/js_vm.exe on the empty program printed `" .. r.out .. "`, not a start-up line then a counts line of nothing")
   end
   return all[1]
 end
@@ -233,7 +233,7 @@ function refused_counts_overwrite(plan)
       end
     end
   end
-  if #hit > 0 then fail(WHO .. ": the reseed would overwrite " .. #hit .. " counts files and logs, which are this repository's own, never the Roc's (oracles/README.md, \"Seeding\"): " .. join(take(hit, 10), ", ") .. "; a change to them is a deliberate edit (scripts/oracle_edit.shale)") end
+  if #hit > 0 then fail(WHO .. ": the reseed would overwrite " .. #hit .. " counts files and logs, which are this repository's own, never the Roc's (" .. oracles_root() .. "/README.md, \"Seeding\"): " .. join(take(hit, 10), ", ") .. "; a change to them is a deliberate edit (scripts/oracle_edit.shale)") end
   return nil
 end
 
@@ -282,13 +282,13 @@ function main()
   end
   -- The middle's programs as its refresh left them, before its strips are
   -- copied: a hand edit there would come in here.
-  must(run({"dune", "build", "--root", ".", "checks/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
-  local md = must(run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", MIDDLE .. "/programs"}, {timeout_ms = 120000, tail = 3}))
+  must(run({"dune", "build", "--root", ".", oracle_digest_exe()}, {timeout_ms = 300000, tail = 20}))
+  local md = must(run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", MIDDLE .. "/programs"}, {timeout_ms = 120000, tail = 3}))
   local mdm = re_find(md.out, "; digest ([0-9a-f]+)")
   if mdm == nil or mdm.group ~= middle_digest then fail(WHO .. ": " .. MIDDLE .. "/programs is not its MANIFEST's digest; run scripts/middle_oracles_gate.shale: " .. md.out) end
 
   local vm = built("js/roc/JsVm.roc", "js-vm")
-  must(run({"dune", "build", "--root", ".", "commands/js_vm.exe"}, {timeout_ms = 300000, tail = 20}))
+  must(run({"dune", "build", "--root", ".", commands_dir() .. "/js_vm.exe"}, {timeout_ms = 300000, tail = 20}))
   local roc = roc_start_up(vm.exe, "js-vm --counts")
   local ours = our_start_up_line("")
   local ours_every = our_start_up_line("--collect-at-every-allocation")
@@ -412,7 +412,7 @@ function main()
   c.files = c.files + c.inputs
 
   -- The digest the gate checks: every file under PROGRAMS, path and bytes.
-  local d = must(run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 3}))
+  local d = must(run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", PROGRAMS}, {timeout_ms = 120000, tail = 3}))
   local dm = re_find(d.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if dm == nil or parse_int(dm.groups[1]) ~= c.files then fail(WHO .. ": the digest of " .. PROGRAMS .. " did not count " .. c.files .. " files: " .. d.out) end
   push(printer_lines, "places\t" .. c.places)

@@ -25,12 +25,12 @@ const WHO = "scripts/seed_status.shale"
 const SEED_SOURCE = "repos:roc-js-interpreter"
 -- Each layer: its MANIFEST and SEEDS, and the refresh that reseeds it.
 const LAYERS = {
-  {name = "front end", manifest = "oracles/front_end/MANIFEST", seeds = "oracles/front_end/SEEDS", refresh = "scripts/refresh_oracles.shale"},
-  {name = "middle", manifest = "oracles/middle/MANIFEST", seeds = "oracles/middle/SEEDS", refresh = "scripts/refresh_middle_oracles.shale"},
-  {name = "vm", manifest = "oracles/vm/MANIFEST", seeds = "oracles/vm/SEEDS", refresh = "scripts/refresh_vm_oracles.shale"},
-  {name = "vm numbers", manifest = "oracles/vm/numbers/MANIFEST", seeds = "oracles/vm/numbers/SEEDS", refresh = "scripts/refresh_vm_numbers.shale"},
-  {name = "wasm", manifest = "oracles/wasm/MANIFEST", seeds = "oracles/wasm/SEEDS", refresh = "scripts/refresh_wasm_oracles.shale"},
-  {name = "wasm runtime", manifest = "oracles/wasm/runtime/MANIFEST", seeds = "oracles/wasm/runtime/SEEDS", refresh = "scripts/refresh_wasm_runtime_oracle.shale"},
+  {name = "front end", manifest = oracles_front_end_manifest(), seeds = oracles_front_end_seeds(), refresh = "scripts/refresh_oracles.shale"},
+  {name = "middle", manifest = oracles_middle_manifest(), seeds = oracles_middle_seeds(), refresh = "scripts/refresh_middle_oracles.shale"},
+  {name = "vm", manifest = oracles_vm_manifest(), seeds = oracles_vm_seeds(), refresh = "scripts/refresh_vm_oracles.shale"},
+  {name = "vm numbers", manifest = oracles_vm_numbers_manifest(), seeds = oracles_vm_numbers_seeds(), refresh = "scripts/refresh_vm_numbers.shale"},
+  {name = "wasm", manifest = oracles_wasm_manifest(), seeds = oracles_wasm_seeds(), refresh = "scripts/refresh_wasm_oracles.shale"},
+  {name = "wasm runtime", manifest = oracles_wasm_runtime_manifest(), seeds = oracles_wasm_runtime_seeds(), refresh = "scripts/refresh_wasm_runtime_oracle.shale"},
 }
 
 -- The last field of each MANIFEST line keyed [names] (a map), but the

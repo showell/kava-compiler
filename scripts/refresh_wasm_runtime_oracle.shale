@@ -37,11 +37,11 @@
 use("./seed_policy.shale")
 
 const WHO = "scripts/refresh_wasm_runtime_oracle.shale"
-const SEED = {layer = "wasm-runtime", programs = "oracles/wasm/runtime/oracle", manifest = "oracles/wasm/runtime/MANIFEST", seeds = "oracles/wasm/runtime/SEEDS",
-  others = {"oracles/wasm/runtime/MANIFEST"}, listings = {{key = "lines", field = 2}}, listing_counts = {}}
+const SEED = {layer = "wasm-runtime", programs = oracles_wasm_runtime_oracle(), manifest = oracles_wasm_runtime_manifest(), seeds = oracles_wasm_runtime_seeds(),
+  others = {oracles_wasm_runtime_manifest()}, listings = {{key = "lines", field = 2}}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
-const ROOT = "_seeding/oracles/wasm/runtime"
-const PRINTER = "oracles/roc/WasmRuntime.roc"
+const ROOT = seeding_oracles_wasm_runtime()
+const PRINTER = oracles_roc() .. "/WasmRuntime.roc"
 const STAGE = "kava-compiler-wasm-runtime"
 const MODULES = {"Arguments", "Arrays", "Fields", "NumberTable", "NumberText", "Objects", "Printing", "Remainder", "StringLayout", "Strings", "Wasm"}
 const PLATFORM = "native/platform"

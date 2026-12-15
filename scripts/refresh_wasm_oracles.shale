@@ -82,13 +82,13 @@
 use("./seed_policy.shale")
 
 const WHO = "scripts/refresh_wasm_oracles.shale"
-const SEED = {layer = "wasm", programs = "oracles/wasm/programs", manifest = "oracles/wasm/MANIFEST", seeds = "oracles/wasm/SEEDS",
-  others = {"oracles/wasm/MANIFEST"},
+const SEED = {layer = "wasm", programs = oracles_wasm_programs(), manifest = oracles_wasm_manifest(), seeds = oracles_wasm_seeds(),
+  others = {oracles_wasm_manifest()},
   listings = {{key = "race-input", field = 3}, {key = "canvas-module", field = 3}}, listing_counts = {}}
 const SOURCE = "repos:roc-js-interpreter"
-const PROGRAMS = "_seeding/oracles/wasm/programs"
-const MANIFEST = "_seeding/oracles/wasm/MANIFEST"
-const MIDDLE = "oracles/middle"
+const PROGRAMS = seeding_oracles_wasm_programs()
+const MANIFEST = seeding_oracles_wasm_manifest()
+const MIDDLE = oracles_middle()
 const CRASH = "Roc application crashed"
 const WANT_DRIVER = "js-to-wasm: roc-js-interpreter's wasm compiler, built by its own script"
 const WANT_KAVA = "kava: roc-js-interpreter's front end, built by its own script, strips the races for node"
@@ -499,7 +499,7 @@ function main()
   local commit = git_out({"rev-parse", "HEAD"})
   local plan = seed_plan(SEED, arg("reseed", ""), WHO)
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
-  must(run({"dune", "build", "--root", ".", "checks/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
+  must(run({"dune", "build", "--root", ".", oracle_digest_exe()}, {timeout_ms = 300000, tail = 20}))
 
   local drivers = built("wasm/roc/JsToWasm.roc", "js-to-wasm")
   local kava = built("kava/roc/Kava.roc", "kava")
@@ -605,7 +605,7 @@ function main()
   end
   remove_tree(dir)
 
-  local d = must(run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 3}))
+  local d = must(run({"dune", "exec", "--root", ".", "--no-build", oracle_digest_exe(), "--", PROGRAMS}, {timeout_ms = 120000, tail = 3}))
   local dm = re_find(d.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if dm == nil or parse_int(dm.groups[1]) ~= c.files then fail(WHO .. ": the digest of " .. PROGRAMS .. " did not count " .. c.files .. " files: " .. d.out) end
   local m = {"kava-wasm-oracles 1", "commit\t" .. commit, "branch\t" .. branch,

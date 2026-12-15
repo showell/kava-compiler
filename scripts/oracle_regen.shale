@@ -44,8 +44,8 @@
 -- the same count, which recounts the digests and MANIFEST counts.
 
 const WHO = "scripts/oracle_regen.shale"
-const PRINT = {"dune", "exec", "--root", ".", "--no-build", "commands/oracle_print.exe", "--"}
-const MIDDLE = "oracles/middle/programs/"
+const PRINT = {"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_print.exe", "--"}
+const MIDDLE = oracles_middle_programs() .. "/"
 
 function oracle_print(kind, path)
   local argv = {}
@@ -58,7 +58,7 @@ end
 -- The paths under oracles/ that differ from the last commit, untracked
 -- ones included.
 function changed_paths()
-  local r = must(run({"git", "status", "--porcelain=v1", "--untracked-files=all", "--", "oracles"}, {timeout_ms = 60000, whole = 4000000}))
+  local r = must(run({"git", "status", "--porcelain=v1", "--untracked-files=all", "--", oracles_root()}, {timeout_ms = 60000, whole = 4000000}))
   local paths = {}
   for l in lines(r.out) do
     if l ~= "" then push(paths, sub(l, 4)) end
@@ -76,16 +76,16 @@ end
 local programs = split(arg("programs", ""), ",")
 local files = arg("files", -1)
 local counted = arg("counted", "")
-if #programs == 0 or programs[1] == "" then fail(WHO .. ": name programs=<path>,<path> (each under oracles/)") end
-if files < 0 then fail(WHO .. ": give files=<n>, the exact count of paths under oracles/ that will differ") end
+if #programs == 0 or programs[1] == "" then fail(WHO .. ": name programs=<path>,<path> (each under " .. oracles_root() .. "/)") end
+if files < 0 then fail(WHO .. ": give files=<n>, the exact count of paths under " .. oracles_root() .. "/ that will differ") end
 if counted ~= "" and counted ~= "drop" then fail(WHO .. ": counted= takes only `drop`") end
 
 -- The printers are built first, so they are never older than the source.
 must(run({"dune", "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}))
 
-local front_manifest = read("oracles/front_end/MANIFEST")
-local census = read("oracles/wasm/census.txt")
-local wasm_refusals = read("oracles/wasm/refusals.txt")
+local front_manifest = read(oracles_front_end_manifest())
+local census = read(oracles_wasm_census())
+local wasm_refusals = read(oracles_wasm_refusals())
 
 local writes = {}  -- {path, bytes}
 local deletes = {}
@@ -104,7 +104,7 @@ for p in programs do
     elseif w[1] == "write" then
       local out = oracle_print(w[2], p)
       if out.code ~= 0 then fail(WHO .. ": oracle_print " .. w[2] .. " " .. p .. ": " .. trim(out.out)) end
-      push(writes, {path = w[3], bytes = out.out, front = starts_with(w[3], "oracles/front_end/")})
+      push(writes, {path = w[3], bytes = out.out, front = starts_with(w[3], oracles_front_end() .. "/")})
     elseif w[1] == "none" then
       if exists(w[3]) and (w[2] == ".places" or w[2] == ".canvas-places") then
         push(refusals, p .. ": the port no longer compiles it, so it writes no " .. w[3] .. "; whether that file goes is a hand decision")
@@ -130,20 +130,20 @@ for p in programs do
   end
   if starts_with(p, MIDDLE) then
     local rel = sub(p, #MIDDLE + 1)
-    local vm_copy = "oracles/vm/programs/" .. rel .. ".strip.js"
+    local vm_copy = oracles_vm_programs() .. "/" .. rel .. ".strip.js"
     if exists(vm_copy) then push(refusals, p .. ": it has a VM copy, " .. vm_copy .. ", which this script doesn't write yet") end
     if contains(front_manifest, "\nrefusal\t" .. rel .. "\t") then
-      push(refusals, p .. ": oracles/front_end/MANIFEST lists it as refused; its listing is edited by hand")
+      push(refusals, p .. ": " .. oracles_front_end_manifest() .. " lists it as refused; its listing is edited by hand")
     end
     if has_key(front_before, ".ExpectsCut.js") and front_before[".ExpectsCut.js"] ~= front_after[".ExpectsCut.js"] then
-      push(refusals, p .. ": its front-end texts would go from " .. (front_before[".ExpectsCut.js"] and "two to one" or "one to two") .. ", which moves oracles/front_end/MANIFEST's one-text listing; edit by hand")
+      push(refusals, p .. ": its front-end texts would go from " .. (front_before[".ExpectsCut.js"] and "two to one" or "one to two") .. ", which moves " .. oracles_front_end_manifest() .. "'s one-text listing; edit by hand")
     end
     if has_key(front_before, ".ExpectsAsCode.js") and not front_after[".ExpectsAsCode.js"] then
-      push(refusals, p .. ": the port's reader now refuses it, which moves oracles/front_end/MANIFEST's refusal listing; edit by hand")
+      push(refusals, p .. ": the port's reader now refuses it, which moves " .. oracles_front_end_manifest() .. "'s refusal listing; edit by hand")
     end
   end
-  if contains(census, p .. "\t") then push(by_hand, "oracles/wasm/census.txt (" .. p .. "'s line)") end
-  if contains(wasm_refusals, p .. "\t") then push(by_hand, "oracles/wasm/refusals.txt (" .. p .. "'s line)") end
+  if contains(census, p .. "\t") then push(by_hand, oracles_wasm_census() .. " (" .. p .. "'s line)") end
+  if contains(wasm_refusals, p .. "\t") then push(by_hand, oracles_wasm_refusals() .. " (" .. p .. "'s line)") end
 end
 
 -- What may differ before it starts: the programs' sources, a copy of one
@@ -203,9 +203,9 @@ for m in moved do
 end
 if #moved ~= #planned then fail(WHO .. ": " .. #moved .. " paths moved where " .. #planned .. " were planned; " .. undo) end
 for h in by_hand do print("edit by hand: " .. h) end
-print(must(run({"git", "diff", "-U0", "--", "oracles"}, {timeout_ms = 60000, head = 400})).out)
+print(must(run({"git", "diff", "-U0", "--", oracles_root()}, {timeout_ms = 60000, head = 400})).out)
 -- A new file is no part of git's diff: its lines, each a `+`.
-local untracked = must(run({"git", "ls-files", "--others", "--exclude-standard", "--", "oracles"}, {timeout_ms = 60000, whole = 4000000})).out
+local untracked = must(run({"git", "ls-files", "--others", "--exclude-standard", "--", oracles_root()}, {timeout_ms = 60000, whole = 4000000})).out
 for n in lines(untracked) do
   if n ~= "" then
     print("new file " .. n)
