@@ -69,6 +69,12 @@ its runtime routines, while the Roc module under `--opt=speed` keeps no names
 and inlines the whole program into one or two functions, so the two sides
 compare by total and by shape, not function for function.
 
+**Steer optimizations by timed races and the profiler, not by wasm
+instruction counts.** Nibble's module at the first verdict ran about 0.62
+of the instruction count of the module before it, yet timed about the
+same: V8's optimizing tier erases much of what a count sees, and keeps
+costs a count weighs as one instruction (a call, a 64-bit divide).
+
 ## Verdicts
 
 ### nibble, 21,000 rounds: kava-wasm 2.32x slower (2026-12-15)
