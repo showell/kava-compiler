@@ -1,0 +1,104 @@
+-- budget: steps=200000000 arena_bytes=536870912 read_bytes=268435456 change_bytes=268435456 kept_bytes=16777216
+-- scripts/refresh_wasm_runtime_oracle.shale: writes the `wasm-runtime 1`
+-- oracle (the wasm design's tier R, step W2) under oracles/wasm/runtime/
+-- again: the runtime every compiled kava module links in, printed by this
+-- repository's oracles/roc/WasmRuntime.roc (its header says the format).
+-- From the repository's root:
+--
+--   shale scripts/refresh_wasm_runtime_oracle.shale
+--
+-- It runs only when asked. It reads roc-js-interpreter at the `repos:`
+-- mount as it stands, refusing one with uncommitted changes to wasm/roc or
+-- roc-version (the MANIFEST names a commit) and a printer with
+-- uncommitted changes (the MANIFEST names its hash).
+--
+-- **No change to roc-js-interpreter.** wasm/roc has no package; its
+-- runtime modules import only each other (MODULES). So the printer is
+-- staged at roc-js-interpreter's STAGE folder, untracked, beside a copy of
+-- each module taken by `git show <commit>:wasm/roc/<module>.roc`, built
+-- there by that repository's tools/roc_build.shale (as the numbers refresh
+-- builds its printer), and the folder is taken away however the build
+-- ends. The printer's output is runtime.txt; an exit other than 0, or
+-- Roc's crash banner, stops the refresh. Then MANIFEST: the format, the
+-- commit, the build's key, the printer's hash, each module's git hash, the
+-- line count.
+--
+-- Seed-only (oracles/README.md, "Seeding"; scripts/seed_policy.shale): the
+-- oracle is this repository's own; a run keeps runtime.txt as committed
+-- unless `reseed=wasm-runtime` (or `reseed=runtime.txt`) says to write it
+-- again.
+
+use("./seed_policy.shale")
+
+const WHO = "scripts/refresh_wasm_runtime_oracle.shale"
+const SEED = {layer = "wasm-runtime", programs = "oracles/wasm/runtime", manifest = "oracles/wasm/runtime/MANIFEST", seeds = "oracles/wasm/runtime/SEEDS",
+  others = {"oracles/wasm/runtime/MANIFEST"}, listings = {{key = "lines", field = 2}}, listing_counts = {}}
+const SOURCE = "repos:roc-js-interpreter"
+const ROOT = "_seeding/oracles/wasm/runtime"
+const PRINTER = "oracles/roc/WasmRuntime.roc"
+const STAGE = "kava-compiler-wasm-runtime"
+const MODULES = {"Arguments", "Arrays", "Fields", "NumberTable", "NumberText", "Objects", "Printing", "Remainder", "StringLayout", "Strings", "Wasm"}
+const WATCHED = {"wasm/roc", "roc-version"}
+const CRASH = "Roc application crashed"
+const WANT = "wasm-runtime: this repository's wasm runtime printer, built by roc-js-interpreter's script"
+
+function git_out(args)
+  local argv = {"git"}
+  for a in args do push(argv, a) end
+  return trim(must(run(argv, {cwd = SOURCE, timeout_ms = 30000, whole = 4000000})).out)
+end
+
+-- The printer's executable and build key, built from its copy in STAGE.
+function built()
+  local b = run({"shale", "--root", ".", "tools/roc_build.shale", "--args-stdin"}, {cwd = SOURCE, timeout_ms = 3600000, tail = 60, stdin = "app=" .. STAGE .. "/WasmRuntime.roc\nname=wasm-runtime\nmode=dev\n", nice = 19})
+  local exe = nil
+  for l in lines(b.out) do
+    if starts_with(l, "exe\t") then exe = sub(l, 5) else print(l) end
+  end
+  if b.code ~= 0 or exe == nil then fail(WHO .. ": roc-js-interpreter's tools/roc_build.shale could not build " .. PRINTER) end
+  return {exe = exe, key = basename(dirname(exe))}
+end
+
+-- Stages the printer and the modules at [commit], builds, takes STAGE away.
+function staged_build(commit)
+  local stage = SOURCE .. "/" .. STAGE
+  if exists(stage) then fail(WHO .. ": roc-js-interpreter already has " .. STAGE .. "/, where this script stages its printer: a stopped run left it, or something else made it; look, then take it away") end
+  mkdir(stage)
+  replace(stage .. "/WasmRuntime.roc", read(PRINTER))
+  for m in MODULES do replace(stage .. "/" .. m .. ".roc", git_show(SOURCE, commit .. ":wasm/roc/" .. m .. ".roc")) end
+  local b = attempt(built)
+  remove_tree(stage)
+  if not b.ok then fail(b.error) end
+  return b.value
+end
+
+function main()
+  if not exists(SOURCE .. "/roc-version") then fail(WHO .. ": no roc-js-interpreter checkout at " .. SOURCE) end
+  local dirty_args = {"status", "--porcelain", "--"}
+  for w in WATCHED do push(dirty_args, w) end
+  local dirty = git_out(dirty_args)
+  if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracle would read:\n" .. dirty) end
+  local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER}, {timeout_ms = 10000, tail = 5})).out)
+  if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first:\n" .. printer_dirty) end
+  local commit = git_out({"rev-parse", "HEAD"})
+  local plan = seed_plan(SEED, arg("reseed", ""), WHO)
+  local printer = staged_build(commit)
+  local hash = trim(must(run({"git", "hash-object", "--no-filters", PRINTER}, {timeout_ms = 10000, tail = 2})).out)
+  if is_dir(ROOT) then remove_tree(ROOT) end
+  mkdir(ROOT)
+  local m = {"kava-wasm-runtime 1", "commit\t" .. commit, "wasm-runtime\t" .. printer.key, "printer\t" .. PRINTER .. "\t" .. hash}
+  for mod in MODULES do push(m, "module\twasm/roc/" .. mod .. ".roc\t" .. git_out({"rev-parse", commit .. ":wasm/roc/" .. mod .. ".roc"})) end
+  local r = run({printer.exe}, {timeout_ms = 300000, whole = 32000000, want = WANT})
+  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": wasm-runtime ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. sub(r.out, 1, 2000)) end
+  if contains(r.out, CRASH) then fail(WHO .. ": wasm-runtime crashed the Roc: " .. sub(r.out, 1, 2000)) end
+  create(ROOT .. "/runtime.txt", r.out)
+  local n = count_lines(ROOT .. "/runtime.txt")
+  push(m, "lines\truntime\t" .. n)
+  for w in WATCHED do push(m, "watched\t" .. w) end
+  create(ROOT .. "/MANIFEST", join(m, "\n") .. "\n")
+  print("refresh_wasm_runtime_oracle: runtime " .. n .. " lines under " .. ROOT .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
+  seed_settled(plan, WHO)
+  return nil
+end
+
+main()
