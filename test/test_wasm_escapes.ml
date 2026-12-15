@@ -201,6 +201,10 @@ let nested_contents n =
   let literal = String.make n '[' ^ "1" ^ String.make n ']' in
   Printf.sprintf "function g(x: %s): %s { return x; }\nfunction f(): i64 { const a: %s = %s; return g(a).length; }\nconsole.log(f());\n" shape shape shape literal
 
+let linked_chain n =
+  repeat n (fun i -> Printf.sprintf "function f%d(a: string[], b: string[]): void { f%d(a, b); }\n" i (i + 1))
+  ^ Printf.sprintf "function f%d(a: string[], b: string[]): void { b.push(a[0]); }\nconst G: string[] = [];\nfunction g(t: string): void { f0([t + \"!\"], G); }\ng(\"a\");\nconsole.log(G.length);\n" n
+
 let appends n = "function f(): string {\n  let s: string = \"\";\n" ^ repeat n (fun i -> Printf.sprintf "  s += \"%d\";\n" i) ^ "  return s;\n}\nconsole.log(f());\n"
 
 let () =
@@ -236,9 +240,9 @@ let () =
     "function n(s: string): i64 { return s.length; }\nfunction f(t: string): i64 { return n(t + \"!\"); }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "passed down";
   plant "near miss: the callee returns it"
     "function k(s: string): string { return s; }\nfunction f(t: string): i64 { return k(t + \"!\").length; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "kept by k's parameter 0";
-  plant "passed to a callee that stores it into a global's array: into a global's value"
+  plant "passed to a callee that pushes it onto a global's array: the link puts it in the global"
     "const G: string[] = [];\nfunction keep(xs: string[], s: string): void { xs.push(s); }\nfunction f(t: string): void { keep(G, t + \"!\"); }\nf(\"a\");\nconsole.log(G.length);"
-    ~owner:"f" Text_joined "into a global's value, kept by keep's parameter 1";
+    ~owner:"f" Text_joined "into a global, kept by keep's parameter 0";
   (* A recursive pair, iterated inside its component. *)
   let ring_text keep =
     Printf.sprintf
@@ -304,9 +308,9 @@ let () =
     (callee_contents "function first(xs: string[]): string { return xs[0]; }" "first([s]).length") ~owner:"f" Text_joined "kept by first's parameter 0";
   plant "(a) near miss: a callee reading its parameter's item keeps nothing"
     (callee_contents "function first(xs: string[]): i64 { return xs[0].length; }" "first([s])") ~owner:"f" Text_joined "local";
-  plant "(b) a callee pushing its parameter's item into another parameter keeps it"
+  plant "(b) a callee pushing its parameter's item into another parameter: the caller's out holds it"
     "function mv(a: string[], b: string[]): void { b.push(a[0]); }\nfunction f(out: string[], t: string): void { const s: string = t + \"!\"; mv([s], out); }\nconst G: string[] = [];\nf(G, \"a\");\nconsole.log(G[0]);"
-    ~owner:"f" Text_joined "kept by mv's parameter 0";
+    ~owner:"f" Text_joined "into the heap, kept by mv's parameter 0";
   plant "(b) near miss: pushing a new string made of it keeps nothing"
     "function mv(a: string[], b: string[]): void { b.push(a[0] + \"?\"); }\nfunction f(out: string[], t: string): void { const s: string = t + \"!\"; mv([s], out); }\nconst G: string[] = [];\nf(G, \"a\");\nconsole.log(G[0]);"
     ~owner:"f" Text_joined "local";
@@ -323,6 +327,16 @@ let () =
     "kava refused: `xs` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place (line 1, column 44)";
   plant "near miss: a value only read into an inout parameter's item is local"
     "function reset(inout xs: number[]): void { const ys: number[] = [7, 8]; xs[0] = ys[0]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());" ~owner:"reset" Array_literal "local";
+  (* A callee linking two parameters links its caller's arguments: o,
+     pushed into l by put, reaches G through l's items. *)
+  let via to_global =
+    Printf.sprintf
+      "type B = { k: string };\nconst G: B[] = [];\nfunction put(c: B[], o: B): void { c.push(o); }\nfunction f(t: string): i64 { const o: B = { k: t + \"!\" }; const l: B[] = []; put(l, o); for (const x of l) { %s } return l.length; }\nf(\"a\");\nconsole.log(G.length);"
+      (if to_global then "G.push(x);" else "console.log(x.k);")
+  in
+  plant "a value a callee links into another argument reaches a global through it" (via true) ~owner:"f" Object_literal "into a global, kept by put's parameter 0";
+  plant "near miss: the other argument's items never reach a global" (via false) ~owner:"f" Object_literal "kept by put's parameter 0";
+  plant "the linked value's own contents reach the global too" (via true) ~owner:"f" Text_joined "into a global, kept by put's parameter 0";
   (* (e)-(h): what may hold a site's value includes its containers and a
      for-of's hidden iterable. *)
   let kept_in_loop pushed = Printf.sprintf "function f(n: number): i64 {\n  const keep: %s = [];\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"x\" + i;\n    keep.push(%s);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" (if pushed then "string[]" else "i64[]") (if pushed then "s" else "s.length") in
@@ -344,5 +358,6 @@ let () =
   grows "nested loops" nested 6;
   grows "`s +=` sites" appends 100;
   grows "nested contents" nested_contents 6;
+  grows "linked parameters down a call chain" linked_chain 40;
   Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

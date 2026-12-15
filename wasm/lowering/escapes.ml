@@ -166,6 +166,7 @@ type state = {
   edge_caller : Ints.t;
   edge_callee : Ints.t;
   edge_number : Ints.t;
+  edge_call : Ints.t;  (* the call's place, its identity among the edges *)
   mutable results : (int * int) list;  (* (a call's result's node, its callee's unit) *)
   mutable near : Lexer.source_position option;
   lent : unit Program_facts.Binding_table.t;  (* `lent` and `inout` parameters *)
@@ -454,7 +455,8 @@ let rec value st u (e : expression) : int option =
                    Ints.push st.edge_from v;
                    Ints.push st.edge_caller u;
                    Ints.push st.edge_callee callee;
-                   Ints.push st.edge_number number
+                   Ints.push st.edge_number number;
+                   Ints.push st.edge_call position.offset
                | None -> ());
               direct st a (Use_argument { known = true }) ~callee ~number ~is_top_target:false
           | Spread (_, p) -> refused_form (Printf.sprintf "a spread (line %d)" p.line))
@@ -634,6 +636,78 @@ let components (units : unit_facts array) =
 
 type holder = Named of Binding.t | Iterated of Lexer.source_position
 
+(* Step 2b: a callee that links two of its parameters (`c.push(o)` puts
+   o's value in c's items) links its caller's arguments the same way: at
+   each call, the caller's classes along each pair of linked paths are
+   joined, made where the caller has none. Callee first over the
+   components; inside one, rounds until no join is new (each join merges
+   two classes, so the rounds are bounded). A link is found from each
+   parameter's field closure: a class two parameters' closures reach
+   links the first path to it with each other one. *)
+let linked st =
+  let units = st.units in
+  let calls = Hashtbl.create 64 in  (* a callee's calls: (call, caller), each once *)
+  let seen_calls = Hashtbl.create 64 in
+  let arguments = Hashtbl.create 64 in  (* (call, number): the argument's node *)
+  for e = 0 to st.edge_from.length - 1 do
+    let call = st.edge_call.items.(e) in
+    if not (Hashtbl.mem seen_calls call) then begin
+      Hashtbl.replace seen_calls call ();
+      Hashtbl.add calls st.edge_callee.items.(e) (call, st.edge_caller.items.(e))
+    end;
+    Hashtbl.replace arguments (call, st.edge_number.items.(e)) st.edge_from.items.(e)
+  done;
+  let links u =
+    let first = Hashtbl.create 16 in
+    let found = ref [] in
+    Array.iteri
+      (fun number node ->
+        match node with
+        | None -> ()
+        | Some n ->
+            let seen = Hashtbl.create 8 in
+            let pending = Queue.create () in
+            Queue.add (find st n, []) pending;
+            while not (Queue.is_empty pending) do
+              let r, path = Queue.pop pending in
+              if not (Hashtbl.mem seen r) then begin
+                Hashtbl.replace seen r ();
+                (match Hashtbl.find_opt first r with
+                 | Some (i, p) when i <> number -> found := (i, p, number, List.rev path) :: !found
+                 | Some _ -> ()
+                 | None -> Hashtbl.replace first r (number, List.rev path));
+                List.iter (fun (key, c) -> Queue.add (find st c, key :: path) pending) st.fields.(r)
+              end
+            done)
+      units.(u).parameter_nodes;
+    !found
+  in
+  let made_along n path = List.fold_left (fun at key -> contents_class st at ~key) n path in
+  List.iter
+    (fun component ->
+      let again = ref true in
+      while !again do
+        again := false;
+        List.iter
+          (fun u ->
+            List.iter
+              (fun (i, p, j, q) ->
+                List.iter
+                  (fun (call, caller) ->
+                    match Hashtbl.find_opt arguments (call, i), Hashtbl.find_opt arguments (call, j) with
+                    | Some a, Some b ->
+                        let x = made_along a p and y = made_along b q in
+                        if find st x <> find st y then begin
+                          union st x y;
+                          if List.mem caller component then again := true
+                        end
+                    | _ -> ())
+                  (Hashtbl.find_all calls u))
+              (links u))
+          component
+      done)
+    (components units)
+
 type t = {
   all : site array;
   at_place : (int * int, int) Hashtbl.t;
@@ -665,7 +739,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
     { facts; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; units; function_units;
       bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64;
-      edge_from = Ints.create (); edge_caller = Ints.create (); edge_callee = Ints.create (); edge_number = Ints.create ();
+      edge_from = Ints.create (); edge_caller = Ints.create (); edge_callee = Ints.create (); edge_number = Ints.create (); edge_call = Ints.create ();
       results = []; near = None; lent = Program_facts.Binding_table.create 8; owned = Program_facts.Binding_table.create 8;
       handovers = Hashtbl.create 16; met = Hashtbl.create 16; lent_arguments = []; iterations = [] }
   in
@@ -710,6 +784,8 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
           Hashtbl.iter (fun (_, b) (n, _) -> if b = binding then mark st n flag_unknown) st.bindings
       | _ -> ())
     st.handovers;
+  flowed_down st;
+  linked st;
   flowed_down st;
   (* Step 3. *)
   let edges = st.edge_from.length in
