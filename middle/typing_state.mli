@@ -5,7 +5,6 @@
    findings are one stream, newest first, a deferred body a slot. *)
 
 type position = Lexer.source_position
-exception Walk_awaited of string
 type binding =
     Typed of Kava_types.shape
   | Local of Known.known

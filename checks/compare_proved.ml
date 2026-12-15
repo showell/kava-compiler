@@ -18,9 +18,6 @@
    - match, a read: the oracle reads the program, and the port's lines
      (judged, traps, declared fields, bindings, expressions, signatures)
      are the oracle's, byte for byte;
-   - awaits the walk: the type rules' walk met a form U5-2 hasn't ported
-     (Typing.Walk_awaited), counted apart and never a match; the forms
-     met most are printed;
    - match, a refusal: the oracle refuses at a step the port has, and the
      port's refusal line is the oracle's, byte for byte;
    - differs as listed: a program the divergences list names (the same list
@@ -56,25 +53,22 @@ let rank order step =
    line, or read, by its lines after the header. *)
 type outcome = Refused of string | Read of string
 
-(* The port's outcome, or the form its walk awaits, or how its run broke. *)
-type port = Outcome of outcome | Awaiting of string
+(* The port's outcome, or how its run broke. *)
 
-let port_outcome ~file text : (port, string) result =
+let port_outcome ~file text : (outcome, string) result =
   let line (refusal : Middle.Refusal.t) =
     Refused (Printf.sprintf "refused\t%s\t%d\t%d\t%s" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column refusal.why)
   in
   try
     match Middle.Kava_program.typed ~file text with
-    | Error refusal -> Ok (Outcome (line refusal))
+    | Error refusal -> Ok (line refusal)
     | Ok typed -> let reader = typed.ruled.owned.reader in
       let declared_fields =
         if typed.ruled.is_judged then Long_lists.map (fun (field : Middle.Reader_facts.typed_field) -> (Middle.Tokens.get reader.tokens field.name_index).position) reader.typed_fields
         else []
       in
-      Ok (Outcome (Read (Proved_lines.lines ~is_judged:typed.ruled.is_judged ~declared_fields typed.proved)))
-  with
-  | Middle.Typing.Walk_awaited form -> Ok (Awaiting form)
-  | e -> Error (Printexc.to_string e)
+      Ok (Read (Proved_lines.lines ~is_judged:typed.ruled.is_judged ~declared_fields typed.proved))
+  with e -> Error (Printexc.to_string e)
 
 (* The oracle's outcome, by its header and second line; anything else
    stops the compare. *)
@@ -146,7 +140,6 @@ let () =
         Hashtbl.replace listed_by_path path entry)
       listed;
     let reads = ref 0 and refusals = ref 0 and listed_matched = ref 0 and later_layer = ref 0 and differing = ref [] in
-    let awaiting = Hashtbl.create 16 in
     let differ path detail = differing := (path, detail) :: !differing in
     List.iter (fun entry -> if not (List.mem (Filename.concat folder entry.program) all) then differ entry.program "listed as a divergence, but no such program") listed;
     List.iter
@@ -154,12 +147,11 @@ let () =
         let oracle = oracle_outcome (path ^ ".proved") (read (path ^ ".proved")) in
         match (port_outcome ~file:(Filename.basename path) (read path), Hashtbl.find_opt listed_by_path path) with
         | Error why, _ -> differ path ("the run broke: " ^ why)
-        | Ok (Awaiting form), _ -> Hashtbl.replace awaiting form (path :: Option.value (Hashtbl.find_opt awaiting form) ~default:[])
-        | Ok (Outcome got), Some entry ->
+        | Ok got, Some entry ->
           if got = oracle then differ path "listed as a divergence, but the port matches the oracle again: drop its entry"
           else if got = Refused entry.outcome then incr listed_matched
           else differ path (Printf.sprintf "listed as a divergence (%s):\n    listed: %s\n    port:   %s" entry.reason entry.outcome (said got ~other:oracle))
-        | Ok (Outcome got), None -> (
+        | Ok got, None -> (
           match oracle with
           | Refused line when List.mem (step_word line) later_steps -> (
             (* kava passed every step before the oracle's, so the port may
@@ -172,12 +164,9 @@ let () =
           | _ -> differ path (Printf.sprintf "\n    oracle: %s\n    port:   %s" (said oracle ~other:got) (said got ~other:oracle))))
       all;
     let differing = List.rev !differing in
-    let awaiting_count = Hashtbl.fold (fun _ paths count -> count + List.length paths) awaiting 0 in
-    Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d differ as listed (%s); %d await the typing walk; %d refused by a later layer (%s); %d differ\n"
-      (!reads + !refusals) (List.length all) !reads !refusals !listed_matched listed_path awaiting_count !later_layer (String.concat ", " later_steps)
+    Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d differ as listed (%s); %d refused by a later layer (%s); %d differ\n"
+      (!reads + !refusals) (List.length all) !reads !refusals !listed_matched listed_path !later_layer (String.concat ", " later_steps)
       (List.length differing);
-    let forms = List.sort (fun (_, one) (_, other) -> compare (List.length other) (List.length one)) (List.of_seq (Hashtbl.to_seq awaiting)) in
-    List.iteri (fun i (form, paths) -> if i < 12 then Printf.printf "  awaits %s: %d (%s)\n" form (List.length paths) (List.hd paths)) forms;
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->

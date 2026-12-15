@@ -4,8 +4,6 @@ module State = Typing_state
 
 type proved = { typing : Typing_facts.t; traps : Trap.t list }
 
-exception Walk_awaited = Typing_state.Walk_awaited
-
 let refusal why position : Refusal.t = { rule = Typing; why; position }
 
 (* A name the program binds that is one of kava's conversions'. *)

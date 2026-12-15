@@ -12,11 +12,6 @@
    expects' traps among them (U8 splits those off). *)
 type proved = { typing : Typing_facts.t; traps : Trap.t list }
 
-(* A form the walk doesn't type yet (U5-2 is ported form by form): the
-   compare counts such a program apart, by the form's name, and never as a
-   match. Raised by nothing once the walk is whole. *)
-exception Walk_awaited of string
-
 (* The program's types judged, or the first refusal, at Typing.
    [written_methods] is each key an object literal of the program gives a
    function (Bindings_facts.written_methods). *)

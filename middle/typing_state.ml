@@ -2,9 +2,6 @@
 
 type position = Lexer.source_position
 
-(* A form the walk doesn't type yet (U5-2 is ported form by form). *)
-exception Walk_awaited of string
-
 type binding = Typed of Kava_types.shape | Local of Known.known | Parameter | Callable of Typing_shapes.function_types
 
 type role = Comparator_role | Written_role
