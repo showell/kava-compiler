@@ -40,6 +40,8 @@ type deferred = {
   here : position;
   in_class : string option;
 }
+(* A ternary's test by its identity (physical equality). *)
+module Tests : Hashtbl.S with type key = Ast.expression
 module Bindings : Map.S with type key = Binding.t
 type t = {
   classes : Class_table.t;
@@ -68,7 +70,7 @@ type t = {
   mutable bodies_met : int;
   mutable literal_target : Binding.t option;
   free_ends : (int, position) Hashtbl.t;
-  mutable test_ends : (Ast.expression * position) list;
+  test_ends : position Tests.t;
 }
 val start :
   classes:Class_table.t ->

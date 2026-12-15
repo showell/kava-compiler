@@ -140,6 +140,28 @@ let with_closure_maker (state : State.t) variable (signature : Typing_shapes.fun
 
 let edits_span (span : Ast.span) : Edits.span = { start = span.start_offset; stop = span.end_offset }
 
+(* An operator's operand: written code; a place a write has already
+   walked, read again (its text, its first place, its read and where its
+   walk left [here]); or a step's 1, an integer literal. *)
+type operand =
+  | Code of Ast.expression
+  | Walked of { text : string Lazy.t; place : Lexer.source_position; read : want -> known; walk_end : Lexer.source_position option }
+  | Step_one
+
+let operand_text = function Code code -> spelling code | Walked { text; _ } -> Lazy.force text | Step_one -> "1"
+
+let operand_place operand fallback = match operand with Code code -> start_place code fallback | Walked { place; _ } -> place | Step_one -> fallback
+
+let operand_code = function Code code -> Some code | Walked _ | Step_one -> None
+
+(* A local a write reads: its name read where the operation reads it. *)
+let name_operand (state : Typing_state.t) ~local ~slot ~name_at =
+  Walked { text = lazy local; place = name_at; read = (fun want -> Typing_reads.name_read state ~local ~slot ~at:name_at ~want); walk_end = None }
+
+(* A field a write reads: where its object starts, and where the object's
+   walk left [here]. *)
+type field_read = { place : Lexer.source_position; walk_end : Lexer.source_position option }
+
 let site_kept state operation position known = State.add_operation_shape state operation position known
 
 let numeric_want (want : want) = match want with Want shape when Typing_shapes.is_numeric shape -> Some shape | _ -> None
@@ -156,7 +178,7 @@ let rec free_end (state : State.t) (code : Ast.expression) =
   | Conditional (test, yes, no) -> (
     match free_end state no with
     | Some _ as found -> found
-    | None -> ( match free_end state yes with Some _ as found -> found | None -> List.assq_opt test state.test_ends))
+    | None -> ( match free_end state yes with Some _ as found -> found | None -> State.Tests.find_opt state.test_ends test))
   | _ -> None
 
 let here_replayed (state : State.t) = function Some place -> State.move_here state place | None -> ()
@@ -218,7 +240,7 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     site_kept state Unary_operation position known;
     known
   | Binary { operator; left; right; position; span } ->
-    let known = binary state ~operator ~left ~right ~at:position ~span ~want ~trap:`Operator in
+    let known = binary state ~operator ~left:(Code left) ~right:(Code right) ~at:position ~span ~want ~trap:`Operator in
     if known = Literal then Hashtbl.replace state.free_ends position.offset state.here;
     known
   | Logical (logical, left, right) ->
@@ -232,7 +254,7 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     let yes_known = expression state yes want in
     let otherwise_known = expression state no want in
     let known = either state ~left:yes ~left_known:yes_known ~right:no ~right_known:otherwise_known ~want ~operator:Conditional_join in
-    if known = Literal then state.test_ends <- (test, test_end) :: state.test_ends;
+    if known = Literal then State.Tests.replace state.test_ends test test_end;
     known
   | Assign { target; operator; value; position; span; _ } -> assignment_type state ~target ~operator ~value ~at:position ~span
   | Update { target; step; fixity; position; span; _ } -> update state ~target ~step ~fixity ~at:position ~span
@@ -472,7 +494,7 @@ and settle (state : State.t) (code : Ast.expression) shape : known =
     here_replayed state (free_end state right);
     ignore (settle state left shape);
     ignore (settle state right shape);
-    let known = settled state ~operator ~left ~right ~at:position ~span ~shape ~is_declared:true ~trap:`Operator in
+    let known = settled state ~operator ~left:(Code left) ~right:(Code right) ~at:position ~span ~shape ~is_declared:true ~trap:`Operator in
     site_kept state Binary_operation position known;
     known
   | Logical (_, left, right) ->
@@ -480,7 +502,7 @@ and settle (state : State.t) (code : Ast.expression) shape : known =
     ignore (settle state right shape);
     Declared shape
   | Conditional (test, yes, no) ->
-    here_replayed state (List.assq_opt test state.test_ends);
+    here_replayed state (State.Tests.find_opt state.test_ends test);
     ignore (settle state yes shape);
     ignore (settle state no shape);
     Declared shape
@@ -529,23 +551,40 @@ and unary (state : State.t) ~(operator : Ast.unary_operator) ~operand ~at ~span 
 
 (* A binary operation, its type kept at its node: an operator's and a
    compound assignment's as a Binary, a step's as a Step. *)
-and binary ?left_walked (state : State.t) ~operator ~left ~right ~at ~span ~want ~trap =
-  let known = operation ?left_walked state ~operator ~left ~right ~at ~span ~want ~trap in
+and binary (state : State.t) ~operator ~left ~right ~at ~span ~want ~trap =
+  let known = operation state ~operator ~left ~right ~at ~span ~want ~trap in
   (match trap with
    | `Operator | `Compound _ -> site_kept state Binary_operation at known
    | `Step _ -> site_kept state Step at known
    | `Untrapped -> ());
   known
 
-and operation ?left_walked (state : State.t) ~operator ~left ~right ~at ~span ~want ~trap =
+(* An operand walked where the operation walks it: written code walked
+   free, a place a write already walked read again ([here] moved where its
+   walk moved it), or a step's 1, an integer literal. *)
+and operand_walked (state : State.t) (operand : operand) : known =
+  match operand with
+  | Code code -> free state code
+  | Walked { read; walk_end; _ } ->
+    here_replayed state walk_end;
+    read Free
+  | Step_one -> Literal
+
+(* A literal operand typed [shape] once its sibling decides. *)
+and operand_settled (state : State.t) (operand : operand) shape =
+  match operand with
+  | Code code -> ignore (settle state code shape)
+  | Step_one -> ignore (Typing_reads.literal state ~value:1.0 ~spelling:Integer ~want:(Want shape))
+  (* A local that starts as a literal, read again as the literal it holds. *)
+  | Walked { read; _ } -> ignore (read (Want shape))
+
+and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~at ~span ~want ~trap =
   State.move_here state at;
-  (* A left operand already walked (a member or an item a compound write
-     reads) is not walked again: [here] moves where its walk moved it. *)
-  let left_known = match left_walked with Some (known, walk_end) -> here_replayed state walk_end; known | None -> free state left in
-  let right_known = free state right in
-  let text () = spelling left ^ " " ^ Expression_text.operator_spelling operator ^ " " ^ spelling right in
+  let left_known = operand_walked state left in
+  let right_known = operand_walked state right in
+  let text () = operand_text left ^ " " ^ Expression_text.operator_spelling operator ^ " " ^ operand_text right in
   let compares = is_comparison operator in
-  let place () = start_place left at in
+  let place () = operand_place left at in
   let is_text (known : known) : bool = match known with Declared Text | Plain Text -> true | _ -> false in
   let is_concatenated : bool = operator = Add && (is_text left_known || is_text right_known) in
   let coercion : Coercions.conversion option =
@@ -555,13 +594,15 @@ and operation ?left_walked (state : State.t) ~operator ~left ~right ~at ~span ~w
     | Add | Subtract | Multiply | Divide | Remainder | Power -> Some Arithmetic
     | _ -> None
   in
-  (match coercion with Some site -> Typing_arguments.operands_coerced state ~site ~operands:[ (left, left_known); (right, right_known) ] ~at | None -> ());
+  (match coercion with
+   | Some site -> Typing_arguments.texts_coerced state ~site ~operands:[ ((fun () -> operand_text left), left_known); ((fun () -> operand_text right), right_known) ] ~at
+   | None -> ());
   if is_concatenated then (match (left_known, right_known) with Declared _, _ | _, Declared _ -> Declared Text | _ -> Plain Text)
   else
-    let decimal_whole (code : Ast.expression) =
-      match code with
-      | Number (value, Decimal) when Float.trunc value = value -> Some value
-      | Unary { operator = Negate; operand = Number (value, Decimal); _ } when Float.trunc value = value -> Some (-.value)
+    let decimal_whole operand =
+      match operand_code operand with
+      | Some (Number (value, Decimal)) when Float.trunc value = value -> Some value
+      | Some (Unary { operator = Negate; operand = Number (value, Decimal); _ }) when Float.trunc value = value -> Some (-.value)
       | _ -> None
     in
     let integer_shape (known : known) = match known with Declared shape when Typing_shapes.is_integer shape -> Some shape | _ -> None in
@@ -589,14 +630,14 @@ and operation ?left_walked (state : State.t) ~operator ~left ~right ~at ~span ~w
           | None -> `Loose)
         | `Shaped (one, declared), `Literally ->
           if Typing_shapes.is_numeric one then begin
-            ignore (settle state right one);
+            operand_settled state right one;
             `Settled (one, declared)
           end
           else if declared then `Mixed (one, Kava_types.Number)
           else `Loose
         | `Literally, `Shaped (other, declared) ->
           if Typing_shapes.is_numeric other then begin
-            ignore (settle state left other);
+            operand_settled state left other;
             `Settled (other, declared)
           end
           else if declared then `Mixed (Kava_types.Number, other)
@@ -604,8 +645,8 @@ and operation ?left_walked (state : State.t) ~operator ~left ~right ~at ~span ~w
         | `Literally, `Literally -> (
           match numeric_want want with
           | Some shape when not compares ->
-            ignore (settle state left shape);
-            ignore (settle state right shape);
+            operand_settled state left shape;
+            operand_settled state right shape;
             `Settled (shape, true)
           | _ -> `Literals)
         | _ -> `Loose
@@ -632,10 +673,10 @@ and operation ?left_walked (state : State.t) ~operator ~left ~right ~at ~span ~w
         | Some _, _ -> refuse Typing_texts.power_assignment_refusal
         | None, _ -> (
           let written = match Hashtbl.find_opt state.power_literals at.offset with Some texts -> texts | None -> ("", "") in
-          let quoted (code : Ast.expression) source = match code with Number _ when source <> "" -> source | _ -> spelling code in
+          let quoted operand source = match operand_code operand with Some (Number _) when source <> "" -> source | _ -> operand_text operand in
           let power_text = quoted left (fst written) ^ " ** " ^ quoted right (snd written) in
           let safe = Kava_integers.safe_integer_range in
-          let is_past (code : Ast.expression) : bool = match code with Number (value, _) -> value > safe.high || value < safe.low | _ -> false in
+          let is_past operand : bool = match operand_code operand with Some (Number (value, _)) -> value > safe.high || value < safe.low | _ -> false in
           let out_of_range =
             match (left_shape, right_shape) with
             | `Shaped (Whole integer_type, true), _ when is_past right -> Some (integer_type, quoted right (snd written))
@@ -654,7 +695,7 @@ and operation ?left_walked (state : State.t) ~operator ~left ~right ~at ~span ~w
           else match (left_known, right_known) with Unknown _, _ -> left_known | _, Unknown _ -> right_known | _ -> unknown (Named (text ())) Loose_arithmetic)
         | `Mixed (one, other) ->
           let narrow = if one = Kava_types.Whole I32 || (one = Whole I64 && other = Number) then left else right in
-          State.refused state (place ()) (Typing_texts.mixed_refusal ~text:(text ()) ~operator ~narrow one other);
+          State.refused state (place ()) (Typing_texts.mixed_refusal ~text:(text ()) ~operator ~narrow:(operand_text narrow) one other);
           unknown (Named (text ())) Mixes_types
         | `Settled (shape, loosely_declared) ->
           let is_declared : bool = loosely_declared || want = Want shape in
@@ -662,8 +703,8 @@ and operation ?left_walked (state : State.t) ~operator ~left ~right ~at ~span ~w
 
 (* The result of an operation whose operands met in [shape]. *)
 and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declared ~trap : known =
-  let text () = spelling left ^ " " ^ Expression_text.operator_spelling operator ^ " " ^ spelling right in
-  let place () = start_place left at in
+  let text () = operand_text left ^ " " ^ Expression_text.operator_spelling operator ^ " " ^ operand_text right in
+  let place () = operand_place left at in
   let made result = if is_declared then Declared result else Plain result in
   if is_comparison operator then made Boolean
   else if is_bitwise operator then
@@ -681,11 +722,12 @@ and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declar
     else unknown (Named (text ())) Own_arithmetic
   else if shape = Whole I32 && operator = Divide then made Number
   else if Typing_shapes.is_integer shape && is_declared && operator = Divide then begin
-    State.refused state (place ()) (Typing_texts.integer_division_refusal ~text:(text ()) ~left ~right shape);
+    State.refused state (place ()) (Typing_texts.integer_division_refusal ~text:(text ()) ~left:(operand_text left) ~right:(operand_text right) shape);
     Declared Number
   end
   else if Typing_shapes.is_integer shape && not is_declared then
-    let root = match method_receiver left with Some name -> Some name | None -> method_receiver right in
+    let receiver operand = Option.bind (operand_code operand) method_receiver in
+    let root = match receiver left with Some name -> Some name | None -> receiver right in
     unknown (Named (text ())) (Builtin_arithmetic root)
   else
     match shape with
@@ -704,7 +746,7 @@ and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declar
 and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.assignment_operator) ~value ~at ~span =
   State.move_here state at;
   match target with
-  | To_name (local, Local { binding = variable; _ }, name_at) -> (
+  | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
     let binding = State.variable_binding state variable in
     let compound =
       match operator with
@@ -713,7 +755,7 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
       | Logically _ -> None
       | Set -> None
     in
-    let read = Ast.Name (local, Local { hops = 0; index = 0; binding = variable }, name_at) in
+    let read = name_operand state ~local ~slot ~name_at in
     let written_text =
       match compound with
       | Some (combined, _) -> local ^ " " ^ Typing_texts.compound_text combined ^ " " ^ spelling value
@@ -722,7 +764,7 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
     let untyped_value () =
       match compound with
       | Some (combined, compound) ->
-        binary state ~operator:combined ~left:read ~right:value ~at ~span ~want:Free ~trap:(`Compound (compound, at, edits_span span))
+        binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:Free ~trap:(`Compound (compound, at, edits_span span))
       | None -> free state value
     in
     let kept_value () =
@@ -740,8 +782,8 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
       | `Held shape -> (
         match compound with
         | Some (combined, compound) ->
-          let compound_written = spelling read ^ " " ^ Expression_text.operator_spelling combined ^ " " ^ spelling value in
-          let known = binary state ~operator:combined ~left:read ~right:value ~at ~span ~want:(Want shape) ~trap:(`Compound (compound, at, edits_span span)) in
+          let compound_written = local ^ " " ^ Expression_text.operator_spelling combined ^ " " ^ spelling value in
+          let known = binary state ~operator:combined ~left:read ~right:(Code value) ~at ~span ~want:(Want shape) ~trap:(`Compound (compound, at, edits_span span)) in
           Typing_locals.local_held state ~local ~variable ~shape ~known ~text:written_text ~written_as:(Writes compound_written) ~is_division:(combined = Divide) ~at;
           known
         | None ->
@@ -762,12 +804,11 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
 and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~span =
   State.move_here state at;
   match target with
-  | To_name (local, Local { binding = variable; _ }, name_at) -> (
+  | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
     let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
-    let read = Ast.Name (local, Local { hops = 0; index = 0; binding = variable }, name_at) in
-    let one = Ast.Number (1.0, Integer) in
-    let stepped want = binary state ~operator ~left:read ~right:one ~at ~span ~want ~trap:(`Step (step, fixity, at, edits_span span)) in
-    let stepped_text = Expression_text.spelling (Update { target; step; fixity; position = at; operator_position = at; span }) in
+    let read = name_operand state ~local ~slot ~name_at in
+    let stepped want = binary state ~operator ~left:read ~right:Step_one ~at ~span ~want ~trap:(`Step (step, fixity, at, edits_span span)) in
+    let stepped_text = Typing_texts.stepped_text step fixity (Expression_text.target_spelling target) in
     match State.write_rule (State.variable_binding state variable) with
     | `Held shape | `Inferred shape ->
       if Typing_shapes.is_numeric shape then ignore (stepped (Want shape)) else State.refused state at (Typing_texts.step_refusal ~text:stepped_text ~local shape);
@@ -792,7 +833,7 @@ and walked_end (state : State.t) walk =
 and member_written (state : State.t) ~receiver ~key ~change ~at ~span =
   let object_known, object_end = walked_end state (fun () -> free state receiver) in
   let written = spelling receiver ^ "." ^ key in
-  let read = Ast.Member { receiver; key; position = at; span } in
+  let read = { place = start_place receiver at; walk_end = object_end } in
   let refuse why =
     State.refused state at why;
     unknown (Named written) Refused
@@ -807,7 +848,7 @@ and member_written (state : State.t) ~receiver ~key ~change ~at ~span =
     | _ -> `Untyped
   in
   match field with
-  | `Field field -> typed_change state ~read ~read_end:object_end ~written ~field ~change ~at ~span
+  | `Field field -> typed_change state ~read ~written ~field ~change ~at ~span
   | `Lacking why -> refuse why
   | `Untyped when Class_table.has_typed_member state.classes key -> refuse (Typing_texts.typed_member_write_refusal ~written ~object_text:(spelling receiver) key)
   | `Untyped -> (
@@ -821,7 +862,8 @@ and member_written (state : State.t) ~receiver ~key ~change ~at ~span =
 
 (* A typed field changed: assigned (held to its type), combined or stepped
    (its arithmetic and trap a typed name's). *)
-and typed_change (state : State.t) ~read ~read_end ~written ~field ~change ~at ~span =
+and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change ~at ~span =
+  let field_operand = Walked { text = lazy written; place = read.place; read = (fun _ -> Declared field); walk_end = read.walk_end } in
   let place = "`" ^ written ^ "`" in
   let implied_read () = site_kept state Member_read at (Declared field) in
   match change with
@@ -829,7 +871,7 @@ and typed_change (state : State.t) ~read ~read_end ~written ~field ~change ~at ~
     let compound = match Trap.compound_assignment combined with Some compound -> compound | None -> awaited "a compound write of a bitwise or power operator" in
     implied_read ();
     let known =
-      binary ~left_walked:(Declared field, read_end) state ~operator:combined ~left:read ~right:value ~at ~span ~want:(Want field) ~trap:(`Compound (compound, at, edits_span span))
+      binary state ~operator:combined ~left:field_operand ~right:(Code value) ~at ~span ~want:(Want field) ~trap:(`Compound (compound, at, edits_span span))
     in
     let text = written ^ " " ^ Typing_texts.compound_text combined ^ " " ^ spelling value in
     match Typing_texts.fit_refusal known { text; is_division = is_quotient value; place; shape = field } with Some why -> State.refused state at why; known | None -> known)
@@ -841,7 +883,7 @@ and typed_change (state : State.t) ~read ~read_end ~written ~field ~change ~at ~
       implied_read ();
       let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
       ignore
-        (binary ~left_walked:(Declared field, read_end) state ~operator ~left:read ~right:(Number (1.0, Integer)) ~at ~span ~want:(Want field)
+        (binary state ~operator ~left:field_operand ~right:Step_one ~at ~span ~want:(Want field)
            ~trap:(`Step (step, fixity, at, edits_span span)))
     end
     else State.refused state at (Typing_texts.stepped_field_refusal ~written field);
@@ -1020,7 +1062,7 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
     let rounding : Trap.integer_operation = if conversion = "divTrunc" then Divided else Floored in
     match arguments with
     | [ Single left; Single right ] -> (
-      let known = binary state ~operator:Subtract ~left ~right ~at ~span:{ start_offset = span.start; end_offset = span.stop } ~want:Free ~trap:`Untrapped in
+      let known = binary state ~operator:Subtract ~left:(Code left) ~right:(Code right) ~at ~span:{ start_offset = span.start; end_offset = span.stop } ~want:Free ~trap:`Untrapped in
       match known with
       | Declared (Whole integer_type) ->
         State.add_trap state ~at ~span ~operation:(Integer_trap (rounding, integer_type));

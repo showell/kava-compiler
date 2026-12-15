@@ -426,18 +426,18 @@ let power_range_refusal ~literal (integer_type : Kava_integers.integer_type) =
 
 let power_refusal power_text = "`" ^ power_text ^ "` isn't an integer power: " ^ power_allowed
 
-let mixed_refusal ~text ~operator ~narrow one other =
+let mixed_refusal ~text ~operator ~(narrow : string) one other =
   let convert = if one = Kava_types.Number || other = Kava_types.Number then "toNumber" else "toI64" in
   let is_rounded : bool = (one = Whole I64 || other = Whole I64) && (one = Number || other = Number) in
   let reason = if is_rounded then ", and an i64 can exceed 2^53, where a number may round it" else "" in
-  "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ reason ^ ": convert one (`" ^ convert ^ "(" ^ Expression_text.spelling narrow ^ ")`)"
+  "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ reason ^ ": convert one (`" ^ convert ^ "(" ^ narrow ^ ")`)"
 
 let bitwise_refusal ~text shape = "`" ^ text ^ "` takes i32s, and its operands are " ^ name shape ^ ": JavaScript would cut their bits to 32: convert them, `toI32(...)`"
 
 let scalar_operands_refusal ~text ~operator shape = "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name shape ^ "s, which aren't numbers"
 
-let integer_division_refusal ~text ~left ~right shape =
-  "`" ^ text ^ "` divides " ^ name shape ^ "s, and its answer is a fraction: write `divTrunc(" ^ Expression_text.spelling left ^ ", " ^ Expression_text.spelling right
+let integer_division_refusal ~text ~(left : string) ~(right : string) shape =
+  "`" ^ text ^ "` divides " ^ name shape ^ "s, and its answer is a fraction: write `divTrunc(" ^ left ^ ", " ^ right
   ^ ")`, or convert both (`toNumber`)"
 
 let bit_not_refusal ~operand shape =
@@ -543,3 +543,7 @@ let store_index_refusal ~written ~key =
 
 let item_changed_refusal ~written array =
   "`" ^ written ^ "` is changed from its old value, an item of a " ^ name array ^ ", which may be `undefined`: write it a new value: `" ^ written ^ " = <a value>`"
+
+let stepped_text (step : Ast.step) (fixity : Ast.fixity) target =
+  let operator = match step with Increment -> "++" | Decrement -> "--" in
+  match fixity with Prefix -> operator ^ target | Postfix -> target ^ operator

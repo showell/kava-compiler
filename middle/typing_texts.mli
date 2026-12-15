@@ -127,10 +127,10 @@ val misspelled_operand_refusal : text:string -> Kava_types.shape -> float -> str
 val power_assignment_refusal : string
 val power_range_refusal : literal:string -> Kava_integers.integer_type -> string
 val power_refusal : string -> string
-val mixed_refusal : text:string -> operator:Ast.binary_operator -> narrow:Ast.expression -> Kava_types.shape -> Kava_types.shape -> string
+val mixed_refusal : text:string -> operator:Ast.binary_operator -> narrow:string -> Kava_types.shape -> Kava_types.shape -> string
 val bitwise_refusal : text:string -> Kava_types.shape -> string
 val scalar_operands_refusal : text:string -> operator:Ast.binary_operator -> Kava_types.shape -> string
-val integer_division_refusal : text:string -> left:Ast.expression -> right:Ast.expression -> Kava_types.shape -> string
+val integer_division_refusal : text:string -> left:string -> right:string -> Kava_types.shape -> string
 val bit_not_refusal : operand:Ast.expression -> Kava_types.shape -> string
 val typed_function_assigned_refusal : string -> string
 val step_refusal : text:string -> local:string -> Kava_types.shape -> string
@@ -180,3 +180,6 @@ val array_property_refusal : key:string -> Kava_types.shape -> string
 val stepped_field_refusal : written:string -> Kava_types.shape -> string
 val store_index_refusal : written:string -> key:string -> string
 val item_changed_refusal : written:string -> Kava_types.shape -> string
+
+(* A step as written, `++i` or `i++`, its target spelled. *)
+val stepped_text : Ast.step -> Ast.fixity -> string -> string
