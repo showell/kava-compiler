@@ -77,7 +77,7 @@ const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals
 -- the runtime's modules and runs their cases. Held exactly; moves as W2b-W2d
 -- port bodies.
 const WASM_RUNTIME = "RUNTIME: 154 of 154 bodies and 12 of 12 stubs byte-identical; 189 not ported yet; kept 1024 of 1024; areas 2 of 4 (2 not ported yet)"
-const WASM_RUNTIME_RUN = "validated 4 of 4 modules; ran 95 of 95 cases"
+const WASM_RUNTIME_RUN = "validated 5 of 5 modules; ran 139 of 139 cases"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
