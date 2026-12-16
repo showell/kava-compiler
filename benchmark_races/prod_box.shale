@@ -1,0 +1,66 @@
+-- benchmark_races/prod_box.shale: the prod box as a place to time wasm runs
+-- (run_focused_race.shale's and run_wasm_race.shale's box=prod): an idle
+-- one-core machine whose rounds differ by about 1%, where this box's differ
+-- by about 15%. Its ssh destination is the secret keys:prod-ssh
+-- (`user@address`), passed by run's secret_args, so no host is named here;
+-- ssh reads its key outside the mounts, so each ssh and scp runs
+-- unconfined. Node there is the pinned ~/kava-races/node (the same version
+-- as here). A race copies its modules and the two host files to PROD_DIR,
+-- then runs each module there under benchmark_races/wasm_race_host.mjs,
+-- timed there by /usr/bin/time, so ssh's own time is not in a round. The
+-- caller checks what each run printed.
+
+const PROD_SECRET = "keys:prod-ssh"
+const PROD_DIR = "kava-races/run"
+
+function prod_options(timeout)
+  return {timeout_ms = timeout, whole = 4000000, secret_args = {PROD = PROD_SECRET}, want = "ssh: a race's timed rounds on the prod box", unconfined = "ssh reads its key, outside the mounts"}
+end
+
+-- `command` run by the prod box's shell; run's answer.
+function prod_ssh(command, timeout)
+  return run({"ssh", "-o", "BatchMode=yes", "-o", "LogLevel=QUIET", "<secret PROD>", command}, prod_options(timeout))
+end
+
+-- The prod box's uptime line.
+function prod_uptime()
+  local r = prod_ssh("uptime", 60000)
+  if r.code ~= 0 then fail("prod_box: the prod box could not be reached (ssh exit " .. r.code .. "): " .. sub(r.out, 1, 500)) end
+  return trim(r.out)
+end
+
+-- Copies each module, `{local = <a Shale path>, name = <its name there>}`,
+-- and the two host files to PROD_DIR.
+function prod_shipped(modules)
+  local r = prod_ssh("mkdir -p " .. PROD_DIR .. "/benchmark_races " .. PROD_DIR .. "/checks", 60000)
+  if r.code ~= 0 then fail("prod_box: the prod box could not be reached (ssh exit " .. r.code .. "): " .. sub(r.out, 1, 500)) end
+  local files = {
+    {real("benchmark_races/wasm_race_host.mjs"), "benchmark_races/wasm_race_host.mjs"},
+    {real("checks/wasi_host.mjs"), "checks/wasi_host.mjs"},
+  }
+  for m in modules do push(files, {real(m["local"]), m.name}) end
+  for f in files do
+    local s = run({"scp", "-q", "-O", "-o", "BatchMode=yes", "-o", "LogLevel=QUIET", f[1], "<secret PROD>:" .. PROD_DIR .. "/" .. f[2]}, prod_options(120000))
+    if s.code ~= 0 then fail("prod_box: copying " .. f[2] .. " to the prod box failed (scp exit " .. s.code .. ")") end
+  end
+end
+
+-- "3.08" (seconds, /usr/bin/time's %e) as milliseconds, 3080.
+function ms_of_seconds(text)
+  local parts = split(trim(text), ".")
+  local ms = parse_int(parts[1]) * 1000
+  if #parts > 1 then ms = ms + parse_int(sub(parts[2] .. "000", 1, 3)) end
+  return ms
+end
+
+-- One run of the module named `name` in PROD_DIR with the race's numbers
+-- `given`, timed there. Gives {out, ms, code}: what it printed, its time,
+-- and its exit code (stops when ssh itself fails or no time came back).
+function prod_ran(name, given, timeout)
+  local command = "cd " .. PROD_DIR .. " && /usr/bin/time -f %e -o time.txt ../node/bin/node --no-liftoff benchmark_races/wasm_race_host.mjs " .. name .. " " .. join(given, " ") .. "; code=$?; echo; echo \"seconds $(cat time.txt) exit $code\""
+  local r = prod_ssh(command, timeout)
+  if r.code ~= 0 then fail("prod_box: " .. name .. " on the prod box: ssh exit " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  local m = re_find(r.out, "\nseconds ([0-9.]+) exit ([0-9]+)\n$")
+  if m == nil then fail("prod_box: " .. name .. " on the prod box gave no time: " .. sub(r.out, 1, 2000)) end
+  return {out = sub(r.out, 1, m.at - 1), ms = ms_of_seconds(m.groups[1]), code = parse_int(m.groups[2])}
+end

@@ -7,6 +7,7 @@
 --   shale benchmark_races/run_wasm_race.shale race=nibble               # the full size: a warm-up, then 3 timed rounds, the verdict
 --   shale benchmark_races/run_wasm_race.shale race=nibble size=middle   # the middle size: the same rounds, a few seconds a run
 --   shale benchmark_races/run_wasm_race.shale race=nibble size=small    # the small size, one round, a check that both build, run and match
+--   shale benchmark_races/run_wasm_race.shale race=nibble box=prod      # the timed rounds on the prod box (prod_box.shale), an idle machine whose rounds differ by about 1%
 --
 -- `race` is one of RACES' names: nibble, fib or squares. Each race is
 --   - `kava-wasm`: benchmark_kava_programs/<race>.kava, compiled by
@@ -34,6 +35,8 @@ use("./race_timing.shale")
 
 use("./wasm_race_contestants.shale")
 
+use("./prod_box.shale")
+
 const WHO_RACE = "benchmark_races/run_wasm_race.shale"
 const ROUNDS = 3
 
@@ -46,10 +49,54 @@ function raced(c, want, guard)
   return r
 end
 
+-- One run of contestant `who` (its module copied as `name`) on the prod
+-- box: stops unless it exited 0 and matched the oracle.
+function prod_raced(who, name, given, want)
+  local r = prod_ran(name, given, TIMEOUT_MS)
+  if r.code ~= 0 then fail(WHO_RACE .. ": " .. who .. " on the prod box exited " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  r.verdict = checked(r.out, want)
+  if not starts_with(r.verdict, "matched") then fail(WHO_RACE .. ": " .. who .. " on the prod box: " .. r.verdict) end
+  return r
+end
+
+-- The race's rounds on the prod box, and the verdict.
+function prod_timed(race, dir, given, small, want)
+  prod_shipped({{["local"] = dir .. "/roc-" .. race .. ".wasm", name = "roc.wasm"}, {["local"] = dir .. "/kava-" .. race .. ".wasm", name = "kava.wasm"}})
+  local names = {["roc-wasm"] = "roc.wasm", ["kava-wasm"] = "kava.wasm"}
+  print("prod box before: " .. prod_uptime())
+  if small then
+    for who in {"roc-wasm", "kava-wasm"} do
+      local r = prod_raced(who, names[who], given, want)
+      print(who .. " on the prod box: " .. secs(r.ms) .. ", " .. r.verdict)
+    end
+    print("small size, one round on the prod box: a check, not a verdict")
+    return nil
+  end
+  local times = {["roc-wasm"] = {}, ["kava-wasm"] = {}}
+  for step in race_order({"roc-wasm", "kava-wasm"}, ROUNDS) do
+    local r = prod_raced(step.who, names[step.who], given, want)
+    if step.warm then
+      print(step.who .. " on the prod box: warm-up " .. secs(r.ms))
+    else
+      push(times[step.who], r.ms)
+      print(step.who .. " on the prod box: round " .. step.i .. ": " .. secs(r.ms) .. ", " .. r.verdict)
+    end
+  end
+  local roc = spread_of(times["roc-wasm"])
+  local kava = spread_of(times["kava-wasm"])
+  print("roc-wasm: median " .. spread_text(roc))
+  print("kava-wasm: median " .. spread_text(kava))
+  print("prod box after: " .. prod_uptime())
+  print("verdict on the prod box, medians of " .. ROUNDS .. ": " .. verdict_text("kava-wasm", kava, "roc-wasm", roc))
+  return nil
+end
+
 function main()
   local race = arg("race", "")
   if not has_key(races(), race) then fail(WHO_RACE .. ": race=" .. race .. " is not one of " .. join(sort(keys(races())), ", ")) end
   local size = arg("size", "full")
+  local box = arg("box", "here")
+  if box ~= "here" and box ~= "prod" then fail(WHO_RACE .. ": box=" .. box .. " is not here or prod") end
   local given = race_given(race, size)
   local small = size == "small"
   local dir = race_dir()
@@ -65,6 +112,7 @@ function main()
   local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
   print("race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; kava-compiler " .. commit .. "; Roc " .. ROC_PIN .. "; node " .. node .. " " .. join(NODE_FLAGS, " ")
     .. "; roc-wasm's module " .. stat(dir .. "/roc-" .. race .. ".wasm").size .. " bytes, kava-wasm's " .. stat(dir .. "/kava-" .. race .. ".wasm").size .. " bytes")
+  if box == "prod" then return prod_timed(race, dir, given, small, want) end
   print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
   if small then
     for c in contestants do
