@@ -81,6 +81,18 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### nibble, 2,500 rounds (middle size), kava against kava: W10 23% faster (2026-12-16)
+
+| contestant | median | min | max | spread |
+|---|---|---|---|---|
+| kava-base (ad17a3f5, before W10) | 4.75 s | 4.67 s | 4.93 s | 5.5% |
+| kava-this (9640af2b, W10 merged) | 3.66 s | 3.63 s | 4.13 s | 13.5% |
+
+- **Verdict:** W10 (Narrow_division) makes nibble 23% faster (medians of 3;
+  run_focused_race.shale race=nibble base=build:lanes/pre-w10). Box: steal at
+  most 0.2%, others on core 1 0.0%, load 0.71 to 0.87; every run matched the
+  oracle. Modules 21618 and 22078 bytes.
+
 ### focused division, 25,000,000 rounds: W10's lane 19% faster than master (2026-12-16)
 
 | contestant | median | min | max | spread |
