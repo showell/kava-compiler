@@ -113,6 +113,6 @@ let of_loop (facts : Program_facts.t) (s : statement) : t option =
         let proved = List.filter_map (fun (offset, a, _) -> if inside a then Some (offset, a) else None) !accesses in
         if !index_writes <> 1 || not limit_steady || not (is_integer facts i) || proved = [] then None
         else
-          let arrays = List.fold_left (fun found (_, a) -> if List.exists (same a) found then found else found @ [ a ]) [] (List.rev proved) in
+          let arrays = List.rev (List.fold_left (fun found (_, a) -> if List.exists (same a) found then found else a :: found) [] (List.rev proved)) in
           Some { index = i; limit; arrays; accesses = List.rev proved }
       with Kept -> None)

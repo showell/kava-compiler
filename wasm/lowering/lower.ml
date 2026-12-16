@@ -1805,7 +1805,7 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
         plan.arrays;
       let label = Code.if_ ctx.code Block_type.Empty in
       let items =
-        List.map
+        Long_lists.map
           (fun a ->
             let l = new_typed_local ctx Value_type.I32 in
             place_read ctx (place_of_binding ctx a);
