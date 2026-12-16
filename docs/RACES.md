@@ -81,6 +81,34 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### The three races against Roc, middle and full size, on the prod box (2026-12-16)
+
+kava-compiler dfd49b6f; Roc 0.1.0_RC1, the Roc sources as the 12-15 verdicts'; node v22.23.2, `--no-liftoff`; `run_wasm_race.shale race=<race> [size=middle] box=prod`, run one after another, a warm-up and 3 rounds each. Modules: roc-wasm 8488 (nibble), 19371 (fib) and 7759 (squares) bytes; kava-wasm 22078, 24742 and 23391. Every run matched its oracle.
+
+| race | size | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|---|
+| nibble | 2,500 rounds | 1.32 s (3.0%) | 2.51 s (2.4%) | 90% slower |
+| nibble | 21,000 rounds | 10.58 s (1.7%) | 20.86 s (1.9%) | 97% slower |
+| fib | F(140,000) | 1.86 s (9.1%) | 3.18 s (1.3%) | 71% slower |
+| fib | F(740,000) | 51.26 s (14.3%) | 88.82 s (6.5%) | 73% slower |
+| squares | 100 maps | 2.11 s (4.7%) | 2.12 s (5.7%) | 0% slower, inside the spread |
+| squares | 400 maps | 8.45 s (5.0%) | 8.63 s (8.7%) | 2% slower, inside the spread |
+
+- **The box:** the prod box's load average was 0.00 before the first race and
+  0.33 to 1.33 between them (the races' own runs hold one core); it reports
+  no steal or core-1 figures, so none is given. Its spreads are not always
+  under 1%: Roc's fib spread was 9.1% at the middle size and 14.3% at the
+  full (one slow round each, 2.00 s and 57.96 s).
+- **The middle size against the full:** each middle verdict is within 7
+  points of its full one (90% against 97%, 71% against 73%, 0% against 2%),
+  and on the same side. A middle verdict is a fair quick look; a change
+  smaller than about 0.1x still needs the full size, or repeated runs, to show.
+- **What moved since the 12-15 verdicts** (this box, not the prod box, so the
+  absolute times don't compare): squares went from 2.08x slower to a tie,
+  nibble from 72% to 97% slower, fib from 3.10x to 73% slower. The ratios
+  compare more fairly than the times; a verdict on the two boxes for the
+  same commit would settle how much of the move is the box.
+
 ### fib, F(140,000) (middle size), kava against kava, on the prod box: the fib lane 18% faster (2026-12-16)
 
 | contestant | median | min | max | spread |
