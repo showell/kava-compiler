@@ -10,10 +10,10 @@
 --   shale benchmark_races/run_focused_race.shale race=division base=build:lanes/<lane>  # against another checkout
 --
 -- `race` is one of FOCUSED's names; `base` a checkout's mount path,
--- repos:kava-compiler (master) by default. The base's
--- commands/kava_to_wasm.exe is used as it is built; when it isn't, it is
--- built there first, niced (dune's own lock keeps a second build out of that
--- checkout meanwhile). This checkout's is built as the wasm races build it.
+-- repos:kava-compiler (master) by default. Each
+-- checkout's commands/kava_to_wasm.exe is built there first, niced, the base's
+-- then this one's, never at once, so each is its checkout's commit's (dune's
+-- own lock keeps a second build out of a checkout meanwhile).
 -- Both compile benchmark_races/focused/<race>.kava, this checkout's copy,
 -- and both modules run as `node --no-liftoff benchmark_races/wasm_race_host.mjs
 -- <module> <the size>` (wasm_race_contestants.shale's contestant_argv). The
@@ -37,12 +37,11 @@ function focused()
   }
 end
 
--- `checkout`'s compiler, built there unless it is already: `build` true
--- builds it whatever it holds (this checkout, as kava_module does).
-function compiler_ready(checkout, build)
-  if build or not exists(checkout .. "/_build/default/" .. commands_dir() .. "/kava_to_wasm.exe") then
-    must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/kava_to_wasm.exe"}, {timeout_ms = 600000, tail = 30, nice = 19, cwd = checkout}))
-  end
+-- `checkout`'s compiler, built there, niced: always, so it is its commit's
+-- (dune builds incrementally, so a current one costs little). Called once
+-- per checkout, one after the other.
+function compiler_ready(checkout)
+  must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/kava_to_wasm.exe"}, {timeout_ms = 600000, tail = 30, nice = 19, cwd = checkout}))
 end
 
 -- The program compiled by `checkout`'s compiler to `out`. Its path.
@@ -80,8 +79,8 @@ function main()
   if small then given = focused()[race].small end
   local program = benchmark_races_dir() .. "/focused/" .. race .. ".kava"
   local dir = race_dir()
-  compiler_ready(base, false)
-  compiler_ready(".", true)
+  compiler_ready(base)
+  compiler_ready(".")
   local base_module = compiled_by(base, program, dir .. "/base-" .. race .. ".wasm")
   local this_module = compiled_by(".", program, dir .. "/this-" .. race .. ".wasm")
   local contestants = {

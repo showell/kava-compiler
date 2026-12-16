@@ -2,10 +2,12 @@
 // timing one optimization alone: kava's integer divisions, divTrunc, divFloor
 // and `%`, on i32 and on i64 values. W10 writes them as i32 divisions where
 // that gives the same answers (wasm/lowering/narrow_division.ml): an i32's
-// always, an i64's when both operands lie in [-2^30, 2^30), its guard. So
-// half the i64 divisions here have operands inside the guard and half have a
-// dividend past it, and every value takes both signs. The answers fold into
-// two checksums, printed, so no division is dead code.
+// always, an i64's when both operands lie in [-2^30, 2^30), its guard. Each
+// round makes 3 i32 divisions and 12 i64 ones: 3 with a dividend past the
+// guard (past 2^31, of both signs), 8 inside it (the 3 on `inside`, of both
+// signs, and the 5 `%`s that make the operands from i, at most 25,000,000),
+// and the checksum's `% MODULUS`, whose dividend may pass 2^30. The answers
+// fold into two checksums, printed, so no division is dead code.
 //
 // ROUNDS is the full size's; a run gives its own as its argument,
 // `division ROUNDS`, so no compiler knows it before the run (as nibble's).
