@@ -154,6 +154,15 @@
  (libraries wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; Small_products (wasm/lowering/small_products.ml): each kind of bounded
+; operand beside its near miss, by the census of a compiled plant. It
+; prints `WASM SMALL PRODUCTS: N of N cases`.
+(test
+ (name test_wasm_small_products)
+ (modules test_wasm_small_products)
+ (libraries wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and
 ; the counter's own rules. It prints `COUNTER: N of N cases`.
 (test

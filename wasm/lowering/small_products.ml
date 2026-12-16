@@ -1,8 +1,7 @@
 (* Products their operands bound (the wasm design's 5.3, small_products):
    the one home of the decision that a `*` of two integers needs no
-   overflow check. Each operand is a whole literal, a top-level constant
-   that is one, or a local every write of which is a whole literal or a
-   conditional of two; when the four corners of the operands' ranges hold
+   overflow check. Each operand is a whole literal or a binding every
+   write of which is a whole literal or a conditional of two; when the four corners of the operands' ranges hold
    the product within its trap's integer type, the product is a plain
    i64.mul, exact and unable to trap, and Lower_traps records the trap
    Elided. Before, every i64 product converted both operands to doubles and
@@ -10,17 +9,16 @@
    (carry 0 or 1, BASE 10^7) paid that at every limb.
 
    Carried from the old js-to-wasm compiler (roc-js-interpreter's
-   wasm/roc/LowerProducts.roc, small_products), which read the same three
-   kinds of operand; there on bytecode, here on the typed tree, where a
+   wasm/roc/LowerProducts.roc, small_products), which read whole literals,
+   top-level constants written as one and locals written only by literals
+   or selects of two; there on bytecode, here on the typed tree, where a
    binding is its declaration's identity, so one walk of the whole program
    finds every write of every local, a closure's included.
 
-   The top-level constants' rule: a top-level `const` whose initializer is a
-   number literal, declared before the program's first statement that can
-   run code (every statement before it a function declaration or a
-   declaration of literals), holds that number at every read. Until
-   Top_constants reads such constants as literals (reverted in c23c2cad, to
-   retry), this module is that rule's one home. *)
+   A top-level constant is such a binding too: declared once, by its
+   literal. A read before a binding's first write sees wasm's 0 (a local's
+   or a global's start), and 0 only shrinks a product, so the rule needs no
+   order: the corners bound every value a read can see. *)
 
 open Ast
 
@@ -63,26 +61,6 @@ let product_range a b =
     let corners = [ a.low * b.low; a.low * b.high; a.high * b.low; a.high * b.high ] in
     Some { low = List.fold_left min max_int corners; high = List.fold_left max min_int corners }
   else None
-
-(* The top-level constants of the rule above, each with its literal's range. *)
-let top_constants (statements : statement list) =
-  let found = Bindings.create 8 in
-  let runs_no_code (d : declarator) = match d.init with None | Some (Number _ | Text _ | Boolean _) -> true | Some _ -> false in
-  let rec walk = function
-    | (Function_declaration _ | Empty) :: rest -> walk rest
-    | Declare (kind, declarators) :: rest when List.for_all runs_no_code declarators ->
-        if kind = Const then
-          List.iter
-            (fun (d : declarator) ->
-              match d.pattern, Option.bind d.init literal_range with
-              | Leaf (To_name (_, Local { binding; _ }, _)), Some r -> Bindings.replace found binding r
-              | _ -> ())
-            declarators;
-        walk rest
-    | _ -> ()
-  in
-  walk statements;
-  found
 
 (* The locals every write of which leaves a bounded range, with the hull.
    A binding is kept only when it is declared once, by a plain declarator
@@ -127,12 +105,10 @@ let local_ranges (statements : statement list) =
 
 (* The products of a program whose operands are bounded: one walk. *)
 let of_statements (statements : statement list) : t =
-  let constants = top_constants statements in
   let locals = local_ranges statements in
   let operand (e : expression) =
     match e with
-    | Name (_, Local { binding; _ }, _) -> (
-        match Bindings.find_opt locals binding with Some r -> Some r | None -> Bindings.find_opt constants binding)
+    | Name (_, Local { binding; _ }, _) -> Bindings.find_opt locals binding
     | _ -> literal_range e
   in
   let products = Hashtbl.create 16 in
