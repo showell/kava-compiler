@@ -95,9 +95,11 @@ const WASM_RUNS = "WASM RUNS: 223 of 227 run and match; 4 refused not compiled y
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
--- each Roc-counted program's count against the Roc module's; the races
--- reported, not held. Held exactly, so a count moving either way shows.
-const WASM_COUNTED = "COUNTED: 51 of 78 at or below Roc; 0 excepted; 27 above (integer-parameters.kava, integer-ops.kava, fib-remainder.kava, object-heap.kava, array-free.kava, object-scalar.kava, string-walk.kava, string-slice.kava, string-compare.kava, constant-divisors.kava, div-rem-pairs.kava, string-slice-beside-pair.kava, quotient-remainder.kava, object-fields.kava, integer-checked.kava, template-literals.kava, string-calls.kava, array-join.kava, string-owned.kava, integer-edges.kava, object-scalar-identity.kava, number-text-joined.kava, quotient-edges.kava, array-kinds.kava, printing.kava, number-sweep.kava, number-text.kava); 81 of 85 Roc-counted programs compiled, 3 races reported"
+-- each Roc-counted program's count against the Roc module's is reported,
+-- not held (Steve 12-16: watch for regressions, but "we don't want our gates
+-- fighting us for no reason"; racing ourselves is the measure now, and the
+-- focused races count instructions kava against kava). The hand count is
+-- held exactly: it checks the counter itself.
 const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 21 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 116, 102 of them printing; 1: 263, 228 of them printing; 10: 483, 259 of them printing; 1000: 21335, 321 of them printing), the same on a second run; uncounted, it printed its line alone"
 -- W8 L1: memory pages against the Roc's `pages` figures (held exactly,
 -- naming each above), and every program and page run again under the
@@ -548,7 +550,8 @@ function wasm_programs()
   if f == nil or f.text ~= WASM_REFUSALS then
     fail(WHO .. ": 3 wasm programs: the refusals line is\n  " .. (f == nil and "missing" or f.text) .. "\nwhere gates.shale's WASM_REFUSALS holds\n  " .. WASM_REFUSALS)
   end
-  for held in {WASM_EXPORTS, WASM_FRAMES, WASM_COUNTED, WASM_COUNTED_HAND, WASM_PAGES, WASM_POISONED, WASM_POISONED_FRAMES} do
+  for counted in re_lines(r.out, "^COUNTED: ") do print("--   3 counted against Roc, reported: " .. sub(counted.text, 10)) end
+  for held in {WASM_EXPORTS, WASM_FRAMES, WASM_COUNTED_HAND, WASM_PAGES, WASM_POISONED, WASM_POISONED_FRAMES} do
     if not contains(r.out, held) then
       print(r.out)
       fail(WHO .. ": 3 wasm programs: the compare no longer prints gates.shale's\n  " .. held)

@@ -661,7 +661,10 @@ the printing's cost, measured, the same on a second run, with the
 uncounted module printing the same. Every count, ours against the Roc's,
 goes to the folder's `counted-table.txt`. Its lines: `COUNTED: c of n at or
 below Roc; x excepted (named); m above (named); k of K Roc-counted programs
-compiled, r races reported` and `COUNTED HAND: ...`.
+compiled, r races reported` and `COUNTED HAND: ...`. gates.shale prints the
+`COUNTED:` line as a report and holds only `COUNTED HAND` (Steve 12-16:
+racing ourselves is the measure now, so a count against Roc's is watched,
+not held; the focused races count instructions kava against kava).
 
 Then **the no-crashes sweep** (`scripts/wasm_no_crashes.shale`, which runs
 `checks/wasm_no_crashes.exe`): every `.kava` under `oracles/` (middle and
