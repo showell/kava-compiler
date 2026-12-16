@@ -81,6 +81,38 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### focused division, 25,000,000 rounds: W10's lane 19% faster than master (2026-12-16)
+
+| contestant | median | min | max | spread |
+|---|---|---|---|---|
+| kava-base (master ad17a3f5) | 4.23 s | 4.22 s | 4.38 s | 3.8% |
+| kava-this (W10, dac03117) | 3.42 s | 2.93 s | 3.49 s | 16.4% |
+
+- **Verdict:** W10 (Narrow_division, its i64 guard on) is 19% faster than
+  master on `benchmark_races/focused/division.kava` (medians of 3; the
+  lane's spread is wide). Kava against kava, no Roc: a focused race times
+  one optimization. Two earlier runs the same day, before the base's
+  compiler was rebuilt every time: guard on 32% faster (3.19 s against
+  4.65 s), guard off 14% faster (3.81 s against 4.43 s).
+- **What the guard costs in counts:** COUNTED fell from 57 to 50 of 78 at or
+  below Roc (seven division programs above), and nibble's counted
+  instructions rose 53%; the timed races decide, so the guard stays.
+- **Box:** steal at most 0.2%, others on core 1 at most 0.0%, load 0.28 to
+  0.60; both printed `817015169 -451446`.
+
+### nibble, 2,500 rounds (middle size): kava-wasm 53% slower (2026-12-16)
+
+| contestant | median | min | max | spread |
+|---|---|---|---|---|
+| roc-wasm | 2.39 s | 2.37 s | 2.42 s | 2.1% |
+| kava-wasm | 3.66 s | 3.48 s | 3.89 s | 11.0% |
+
+- **Verdict:** kava-wasm is 53% slower than roc-wasm at the middle size,
+  W10 merged (kava-compiler dac03117). The first middle-size verdict, so
+  there is no before-W10 number at this size; W10's effect on nibble is
+  not measured yet. Box: steal 0.0%, others on core 1 0.0%, load 0.67 to
+  0.75; every run matched.
+
 ### A repeat of the three, on a quiet box (2026-12-15, evening)
 
 The same modules as the three verdicts below (kava-compiler 94e67e0f, whose
