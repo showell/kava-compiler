@@ -6,21 +6,29 @@
 -- repository's root:
 --
 --   shale benchmark_races/run_focused_race.shale race=division                         # the full size: a warm-up, 3 timed rounds, the verdict
---   shale benchmark_races/run_focused_race.shale race=division small=true              # the small size, one round, a check
+--   shale benchmark_races/run_focused_race.shale race=division size=small              # the small size, one round, a check
 --   shale benchmark_races/run_focused_race.shale race=division base=build:lanes/<lane>  # against another checkout
+--   shale benchmark_races/run_focused_race.shale race=nibble                           # a big race, kava against kava: the middle size
+--   shale benchmark_races/run_focused_race.shale race=nibble size=small base=build:lanes/<lane>
 --
--- `race` is one of FOCUSED's names; `base` a checkout's mount path,
+-- `race` is one of FOCUSED's names (division; sizes small, full, full by
+-- default) or one of wasm_race_contestants.shale's RACES (nibble, fib,
+-- squares; sizes small, middle, full, middle by default); `size` its size;
+-- `base` a checkout's mount path,
 -- repos:kava-compiler (master) by default. Each
 -- checkout's commands/kava_to_wasm.exe is built there first, niced, the base's
 -- then this one's, never at once, so each is its checkout's commit's (dune's
 -- own lock keeps a second build out of a checkout meanwhile).
--- Both compile benchmark_races/focused/<race>.kava, this checkout's copy,
--- and both modules run as `node --no-liftoff benchmark_races/wasm_race_host.mjs
+-- Both compile benchmark_races/focused/<race>.kava, this checkout's copy (a
+-- big race's program is its RACES entry's kava, which the base must hold
+-- with the same content, else the run stops: the base is from before the
+-- program changed), and both modules run as `node --no-liftoff benchmark_races/wasm_race_host.mjs
 -- <module> <the size>` (wasm_race_contestants.shale's contestant_argv). The
 -- timing is the wasm races' (race_timing.shale): each run pinned, a warm-up
 -- round discarded, ROUNDS rounds taking turns, the box's health held, the
--- medians, spreads and verdict. There is no oracle: every run must print
--- exactly what the base's first run printed.
+-- medians, spreads and verdict. A focused race has no oracle: every run must print
+-- exactly what the base's first run printed. A big race's every run must
+-- print its oracle's output (run_wasm_race.shale's check), so both are equal too.
 
 use("./race_timing.shale")
 
@@ -62,22 +70,50 @@ end
 
 -- One run of contestant `c`, pinned: stops unless it exited 0 and printed
 -- `want` (nil: anything, the first run's, which becomes the want).
-function raced(c, want, guard)
+function raced(c, want, guard, oracled)
   local r = pinned_run(c.argv, race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_node(), label = c.who, guard = guard})
   if r.ended ~= "exit" or r.code ~= 0 then fail(WHO_FOCUSED .. ": " .. c.who .. " ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  if oracled ~= nil then
+    local verdict = checked(r.out, oracled)
+    if not starts_with(verdict, "matched") then fail(WHO_FOCUSED .. ": " .. c.who .. ": " .. verdict) end
+  end
   if want ~= nil and r.out ~= want then fail(WHO_FOCUSED .. ": " .. c.who .. " printed " .. json_write(sub(r.out, 1, 200)) .. ", the base's first run " .. json_write(sub(want, 1, 200))) end
   return r
 end
 
 function main()
   local race = arg("race", "")
-  if not has_key(focused(), race) then fail(WHO_FOCUSED .. ": race=" .. race .. " is not one of " .. join(sort(keys(focused())), ", ")) end
+  local big = has_key(races(), race)
+  if not big and not has_key(focused(), race) then fail(WHO_FOCUSED .. ": race=" .. race .. " is not one of " .. join(sort(keys(focused())), ", ") .. " (focused) or " .. join(sort(keys(races())), ", ") .. " (big)") end
   local base = arg("base", "repos:kava-compiler")
   if not exists(base .. "/" .. commands_dir() .. "/kava_to_wasm.ml") then fail(WHO_FOCUSED .. ": base=" .. base .. " is not a kava-compiler checkout") end
-  local small = arg("small", false)
-  local given = focused()[race].full
-  if small then given = focused()[race].small end
+  local sizes = {"small", "full"}
+  local size = "full"
+  if big then
+    sizes = SIZES
+    size = "middle"
+  end
+  size = arg("size", size)
+  local listed = false
+  for s in sizes do
+    if s == size then listed = true end
+  end
+  if not listed then fail(WHO_FOCUSED .. ": size=" .. size .. " is not one of " .. join(sizes, ", ") .. " for race=" .. race) end
+  local small = size == "small"
   local program = benchmark_races_dir() .. "/focused/" .. race .. ".kava"
+  local given = nil
+  local oracled = nil
+  if big then
+    local r = races()[race]
+    program = r.kava
+    given = race_given(race, size)
+    if read(r.kava) ~= read(r.corpus) then fail(WHO_FOCUSED .. ": " .. r.kava .. " is not " .. r.corpus .. " byte for byte") end
+    if not exists(base .. "/" .. program) then fail(WHO_FOCUSED .. ": the base " .. base .. " has no " .. program) end
+    if read(base .. "/" .. program) ~= read(program) then fail(WHO_FOCUSED .. ": the base " .. base .. "'s " .. program .. " differs from this checkout's: a base from before the program changed would race a different program") end
+    oracled = oracle(race, given)
+  else
+    given = focused()[race][size]
+  end
   local dir = race_dir()
   compiler_ready(base)
   compiler_ready(".")
@@ -88,13 +124,13 @@ function main()
     {who = "kava-this", argv = contestant_argv(this_module, given)},
   }
   local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
-  print("focused race " .. race .. ", given `" .. join(given, " ") .. "`; kava-this " .. commit_of(".") .. "; kava-base " .. base .. " at " .. commit_of(base)
+  print("focused race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; kava-this " .. commit_of(".") .. "; kava-base " .. base .. " at " .. commit_of(base)
     .. "; node " .. node .. " " .. join(NODE_FLAGS, " ") .. "; modules " .. stat(base_module).size .. " and " .. stat(this_module).size .. " bytes")
   print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
   local want = nil
   if small then
     for c in contestants do
-      local r = raced(c, want, false)
+      local r = raced(c, want, false, oracled)
       if want == nil then want = r.out end
       print(c.who .. ": " .. secs(r.ms) .. " " .. usage_text(r.cpu_ms, r.rss_kb) .. "; box " .. health_text(r.health))
     end
@@ -110,11 +146,11 @@ function main()
     local c = contestants[1]
     if step.who == "kava-this" then c = contestants[2] end
     if step.warm then
-      local w = raced(c, want, false)
+      local w = raced(c, want, false, oracled)
       if want == nil then want = w.out end
       print(warm_up_text(c.who, w.ms, w.cpu_ms, w.rss_kb))
     else
-      local r = raced(c, want, true)
+      local r = raced(c, want, true, oracled)
       push(times[c.who], r.ms)
       push(healths, r.health)
       retried = retried + r.retries

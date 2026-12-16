@@ -11,14 +11,15 @@ its corpus.
 ## Focused races
 
 `benchmark_races/focused/` holds tiny programs, each timing one
-optimization alone before the big races: kava against kava, the module of
+optimization alone before the big races (and, by name, the big races themselves, nibble, fib and squares: `race=nibble`, at the middle size unless `size=` says small or full, each output held to the race's oracle): kava against kava, the module of
 this checkout's compiler against the module of another checkout's (master's,
 `repos:kava-compiler`, by default), no Roc side. Each takes its size as its
 argument; both modules must print the same. `benchmark_races/run_focused_race.shale`
 runs one, timed as the wasm races are:
 
     shale benchmark_races/run_focused_race.shale race=division              # the full size: a warm-up, 3 rounds, the verdict
-    shale benchmark_races/run_focused_race.shale race=division small=true   # one round, a check
+    shale benchmark_races/run_focused_race.shale race=division size=small   # one round, a check
+    shale benchmark_races/run_focused_race.shale race=nibble                # a big race, the middle size, against master
     shale benchmark_races/run_focused_race.shale race=division base=build:lanes/<lane>
 
 | program | what it times |
