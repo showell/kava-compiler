@@ -1,6 +1,7 @@
 -- budget: steps=20000000 programs=200
--- scripts/speeds.shale: the compiler's three speeds, a report, not a gate
--- (docs/GATES.md, "Speeds"). From the repository's root:
+-- scripts/speeds.shale: the compiler's three speeds, a report, and a
+-- tripwire for the VM's quadratic shapes (docs/GATES.md, "Speeds"). From
+-- the repository's root:
 --
 --   shale scripts/speeds.shale
 --
@@ -13,21 +14,46 @@
 --   and CPU, since dune builds on both cores;
 -- - front end: commands/resolve_corpus.exe parsing and resolving every input
 --   under oracles/front_end/inputs in one process, no compare;
--- - vm: each program of roc-js-interpreter's js/bench (fib.js is fib(22)),
---   this repository's js_vm against Roc's js-vm, each one's CPU time and
---   Roc's over ours. Roc's side is js-vm's release build when
+-- - vm: each program of roc-js-interpreter's js/bench (fib.js is fib(22))
+--   and of this repository's vm_benchmarks (callbacks, methods, collect,
+--   mapset, template), this repository's js_vm against Roc's js-vm, each
+--   one's CPU time and Roc's over ours. Roc's side is js-vm's release build when
 --   roc-js-interpreter's build cache holds one for js/roc as it stands
 --   (tools/roc_build.shale, `cached=1`); a release build costs about half
 --   an hour, so this script never makes one, and falls back to the dev
 --   build, which the line names.
+-- - tripwire: each probe of roc-js-interpreter's js/probes under this
+--   repository's js_vm alone, run at N and at 2N (W = N too, so that what a
+--   write copies shows: with W fixed, a copy of the heap is linear in N
+--   either way), CPU time, median of RUNS. Linear work doubles (ratio 2),
+--   quadratic work quadruples (ratio 4); a ratio past 3 is QUADRATIC.
 --
--- It fails only if a program fails: a build, the front end, or a VM run
--- that exits other than 0, or the two VMs printing different output.
+-- It fails if a program fails (a build, the front end, or a VM run that
+-- exits other than 0, or the two VMs printing different output), and on the
+-- tripwire: a probe that is QUADRATIC and not in KNOWN_QUADRATIC, and a probe
+-- in KNOWN_QUADRATIC that is no longer QUADRATIC (its step has landed:
+-- delete its entry). The script runs to its end first, so every line shows.
 
 const WHO = "scripts/speeds.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const SCRATCH = build_scratch()
 const RUNS = 3
+const BENCHMARKS = {SOURCE .. "/js/bench", "vm_benchmarks"}
+const PROBES = SOURCE .. "/js/probes"
+-- A probe's N, its writes' W = N, and 2N: the N run must take about 0.3 s of
+-- CPU or more, or the timer's noise is the ratio. PROBE_N holds for all
+-- but the probes named in PROBE_N_OF.
+const PROBE_N = 160000
+const PROBE_N_OF = {["4-string-building"] = 640000}
+-- A ratio past 3 (in tenths) is quadratic.
+const QUADRATIC_ABOVE_TENTHS = 30
+-- The probes that are quadratic today and held by name, each with the step
+-- of the VM speed plan that removes it: {["4-string-building"] = "P1"}. A
+-- probe here that stops being QUADRATIC fails the script until its entry is
+-- deleted, so the list is pruned the day its step lands. Empty at 2e2ba760:
+-- probes 4 (string building) and 6 (push/pop) are linear in js_vm already
+-- (the design's numbers for them were Roc's js-vm's).
+const KNOWN_QUADRATIC = {}
 const WANT = "timing: the compiler's speeds, run on purpose"
 
 function median(values)
@@ -62,6 +88,76 @@ function timed(argv, label)
   return r
 end
 
+-- Each program of the folder, under both VMs.
+function race(folder, js_vm, roc)
+  for p in sort(glob(folder .. "/*.js")) do
+    local text = read(p)
+    local ours = {}
+    local theirs = {}
+    for k = 1, RUNS do
+      local o = timed({js_vm, text}, "js_vm " .. basename(p))
+      local t = timed({roc.exe, text}, "js-vm " .. basename(p))
+      if o.out ~= t.out then fail(WHO .. ": js_vm and js-vm print differently on " .. basename(p) .. ":\n" .. o.out .. "\n---\n" .. t.out) end
+      push(ours, o.cpu_ms)
+      push(theirs, t.cpu_ms)
+    end
+    local a = median(ours)
+    local b = median(theirs)
+    local ratio = "n/a"
+    if a > 0 then ratio = tenths((b * 10) // a) .. "x" end
+    print("vm " .. basename(p) .. ": OCaml js_vm CPU " .. a .. " ms, Roc js-vm (" .. roc.label .. ") CPU " .. b .. " ms, Roc over OCaml " .. ratio .. " (median of " .. RUNS .. ")")
+  end
+end
+
+-- js_vm's CPU time, median of RUNS, for the probe's source at N (and W = N).
+function probe_ms(js_vm, name, src, n)
+  local program = "const N = " .. n .. ";\nconst W = " .. n .. ";\n" .. src
+  local times = {}
+  for k = 1, RUNS do push(times, timed({js_vm, program}, "probe " .. name .. " at N = " .. n).cpu_ms) end
+  return median(times)
+end
+
+-- Every probe of the folder at N and 2N: one line each. It gives nil, or the
+-- message that stops the script: each probe that is quadratic and not held,
+-- each held one that is not quadratic, each held name that is no probe.
+function tripwires(js_vm, folder)
+  local unlisted = {}
+  local pruned = {}
+  local names = {}
+  for p in sort(glob(folder .. "/*.js")) do
+    local name = strip_suffix(basename(p), ".js")
+    push(names, name)
+    local n = get(PROBE_N_OF, name, PROBE_N)
+    local src = read(p)
+    local at_n = probe_ms(js_vm, name, src, n)
+    local at_2n = probe_ms(js_vm, name, src, 2 * n)
+    local quadratic = at_2n * 10 > at_n * QUADRATIC_ABOVE_TENTHS
+    local ratio = "n/a"
+    if at_n > 0 then ratio = tenths((at_2n * 10) // at_n) .. "x" end
+    local verdict = "linear"
+    if quadratic and has_key(KNOWN_QUADRATIC, name) then
+      verdict = "QUADRATIC, known, held until " .. KNOWN_QUADRATIC[name]
+    elseif quadratic then
+      verdict = "QUADRATIC, NOT in KNOWN_QUADRATIC"
+      push(unlisted, name)
+    elseif has_key(KNOWN_QUADRATIC, name) then
+      verdict = "linear, but listed in KNOWN_QUADRATIC for " .. KNOWN_QUADRATIC[name]
+      push(pruned, name)
+    end
+    print("tripwire " .. name .. ": N = " .. n .. " CPU " .. at_n .. " ms, 2N CPU " .. at_2n .. " ms, ratio " .. ratio .. " (median of " .. RUNS .. "): " .. verdict)
+  end
+  local stops = {}
+  for held in keys(KNOWN_QUADRATIC) do
+    local found = false
+    for name in names do if name == held then found = true end end
+    if not found then push(stops, "KNOWN_QUADRATIC names " .. held .. ", which is no probe in " .. folder) end
+  end
+  if #unlisted > 0 then push(stops, "quadratic and not held in KNOWN_QUADRATIC: " .. join(unlisted, ", ")) end
+  if #pruned > 0 then push(stops, "listed in KNOWN_QUADRATIC and no longer quadratic, delete the entry: " .. join(pruned, ", ")) end
+  if #stops == 0 then return nil end
+  return WHO .. ": tripwire: " .. join(stops, "; ")
+end
+
 function main()
   local dir = fresh_dir(SCRATCH, "kava-compiler-speeds")
   local walls = {}
@@ -90,24 +186,10 @@ function main()
   print(said .. ": CPU " .. median(cpus) .. " ms, wall " .. median(walls) .. " ms (median of " .. RUNS .. ")")
 
   local roc = roc_js_vm()
-  for p in sort(glob(SOURCE .. "/js/bench/*.js")) do
-    local text = read(p)
-    local ours = {}
-    local theirs = {}
-    for k = 1, RUNS do
-      local o = timed({js_vm, text}, "js_vm " .. basename(p))
-      local t = timed({roc.exe, text}, "js-vm " .. basename(p))
-      if o.out ~= t.out then fail(WHO .. ": js_vm and js-vm print differently on " .. basename(p) .. ":\n" .. o.out .. "\n---\n" .. t.out) end
-      push(ours, o.cpu_ms)
-      push(theirs, t.cpu_ms)
-    end
-    local a = median(ours)
-    local b = median(theirs)
-    local ratio = "n/a"
-    if a > 0 then ratio = tenths((b * 10) // a) .. "x" end
-    print("vm " .. basename(p) .. ": OCaml js_vm CPU " .. a .. " ms, Roc js-vm (" .. roc.label .. ") CPU " .. b .. " ms, Roc over OCaml " .. ratio .. " (median of " .. RUNS .. ")")
-  end
+  for folder in BENCHMARKS do race(folder, js_vm, roc) end
+  local stop = tripwires(js_vm, PROBES)
   remove_tree(dir)
+  if stop ~= nil then fail(stop) end
   return nil
 end
 

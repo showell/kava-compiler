@@ -946,13 +946,13 @@ Nothing here is held, and no finding fails the run. A kind that never appears
 means the oracles are blind there, and the fix is a program that uses it.
 That replaces the plants roc-js-interpreter keeps.
 
-## Speeds, not a gate
+## Speeds, and a tripwire
 
 `scripts/speeds.shale` reports the compiler's three speeds, one line a
 measure, each the median of 3 runs in CPU time (a process and the children
-it waited for). It fails only if a program fails (a build, the front end,
-a VM run exiting other than 0, or the two VMs printing differently). It
-takes about 40 s.
+it waited for). It fails if a program fails (a build, the front end,
+a VM run exiting other than 0, or the two VMs printing differently), and
+on the tripwire below. It takes about 4 minutes against Roc's dev build.
 
 - **build:** OCaml building the compiler, `dune build @install @check`
   into a fresh build folder under build:scratch (never `_build`), wall
@@ -964,7 +964,22 @@ takes about 40 s.
   ours. Roc's side is js-vm's release build when roc-js-interpreter's build
   cache holds one for js/roc as it stands; the script never builds one
   (about 31 minutes), and falls back to the dev build, which its line
-  names.
+  names. The folder is joined by vm_benchmarks/ in this repository:
+  callbacks.js (map, forEach, reduce and sort with closures over 10,000
+  items, 3 rounds, since Roc's dev build takes 38 s at the design's 20),
+  methods.js (a class, 100,000 calls reading and writing `this.x`),
+  collect.js (short-lived objects), mapset.js (50,000 Map sets and gets on
+  number and text keys) and template.js (a 20-part template literal built
+  50,000 times). Each prints a checksum, which the two VMs must agree on.
+- **tripwire:** each probe of roc-js-interpreter's js/probes under js_vm
+  alone at N and at 2N (W = N too: a fixed W would hide a copy of the
+  heap, which is linear in N either way). Linear work doubles, quadratic
+  work quadruples; a ratio past 3 is QUADRATIC, and the script fails on a
+  QUADRATIC probe not named in `KNOWN_QUADRATIC` (the constant at the top
+  of scripts/speeds.shale: probe name to the VM speed plan step that
+  removes it), and on a named probe that is no longer QUADRATIC, so the
+  entry is deleted the day its step lands. The list is empty at 2e2ba760:
+  probes 4 (string building) and 6 (push/pop) are already linear in js_vm.
 
 At d453bbb (2026-12-14, the box's 2 cores, js-vm's dev build, since the
 cache held no release build for js/roc at fe3f57b8):
