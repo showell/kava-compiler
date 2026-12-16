@@ -1,4 +1,5 @@
-// A template literal of 20 parts, built 50,000 times.
+// A template literal of 10 expressions and 11 text chunks (the last one
+// empty), built 50,000 times.
 let length = 0;
 let last = "";
 for (let i = 0; i < 50000; i++) {

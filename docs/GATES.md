@@ -969,8 +969,8 @@ on the tripwire below. It takes about 4 minutes against Roc's dev build.
   items, 3 rounds, since Roc's dev build takes 38 s at the design's 20),
   methods.js (a class, 100,000 calls reading and writing `this.x`),
   collect.js (short-lived objects), mapset.js (50,000 Map sets and gets on
-  number and text keys) and template.js (a 20-part template literal built
-  50,000 times). Each prints a checksum, which the two VMs must agree on.
+  number and text keys) and template.js (a template literal of 10 expressions and 11 text
+  chunks, built 50,000 times). Each prints a checksum, which the two VMs must agree on.
 - **tripwire:** each probe of roc-js-interpreter's js/probes under js_vm
   alone at N and at 2N (W = N too: a fixed W would hide a copy of the
   heap, which is linear in N either way). Linear work doubles, quadratic

@@ -40,13 +40,19 @@ const SCRATCH = build_scratch()
 const RUNS = 3
 const BENCHMARKS = {SOURCE .. "/js/bench", "vm_benchmarks"}
 const PROBES = SOURCE .. "/js/probes"
--- A probe's N, its writes' W = N, and 2N: the N run must take about 0.3 s of
--- CPU or more, or the timer's noise is the ratio. PROBE_N holds for all
--- but the probes named in PROBE_N_OF.
+-- A probe's N, its writes' W = N, and 2N: the N run should take about 0.3 s
+-- of CPU or more, or the timer's noise is the ratio. PROBE_N holds for all
+-- but the probes named in PROBE_N_OF. A run under MIN_PROBE_MS stops the
+-- script, naming the probe: raise its N.
 const PROBE_N = 160000
-const PROBE_N_OF = {["4-string-building"] = 640000}
--- A ratio past 3 (in tenths) is quadratic.
-const QUADRATIC_ABOVE_TENTHS = 30
+const PROBE_N_OF = {["2-array-push"] = 320000, ["4-string-building"] = 640000}
+const MIN_PROBE_MS = 200
+-- A ratio past 3 (300 hundredths) is quadratic. One within 50 hundredths of
+-- it (2.50 to 3.50) is borderline: it is measured again, MORE_RUNS runs at N
+-- and at 2N, and the median of those decides.
+const QUADRATIC_ABOVE_HUNDREDTHS = 300
+const BORDERLINE_HUNDREDTHS = 50
+const MORE_RUNS = 5
 -- The probes that are quadratic today and held by name, each with the step
 -- of the VM speed plan that removes it: {["4-string-building"] = "P1"}. A
 -- probe here that stops being QUADRATIC fails the script until its entry is
@@ -63,6 +69,20 @@ end
 -- [n] tenths as `a.b`.
 function tenths(n)
   return tostring(n // 10) .. "." .. tostring(n % 10)
+end
+
+-- [after] over [before], in hundredths (a time of 0 ms counts as 1).
+function ratio_hundredths(before, after)
+  if before < 1 then before = 1 end
+  return after * 100 // before
+end
+
+-- [n] hundredths as `a.bc`.
+function hundredths(n)
+  local rest = n % 100
+  local tens = tostring(rest)
+  if rest < 10 then tens = "0" .. tens end
+  return tostring(n // 100) .. "." .. tens
 end
 
 -- js-vm from roc-js-interpreter's build cache: the release build if it is
@@ -109,31 +129,43 @@ function race(folder, js_vm, roc)
   end
 end
 
--- js_vm's CPU time, median of RUNS, for the probe's source at N (and W = N).
-function probe_ms(js_vm, name, src, n)
+-- js_vm's CPU time, median of [runs], for the probe's source at N (and W = N).
+function probe_ms(js_vm, name, src, n, runs)
   local program = "const N = " .. n .. ";\nconst W = " .. n .. ";\n" .. src
   local times = {}
-  for k = 1, RUNS do push(times, timed({js_vm, program}, "probe " .. name .. " at N = " .. n).cpu_ms) end
+  for k = 1, runs do push(times, timed({js_vm, program}, "probe " .. name .. " at N = " .. n).cpu_ms) end
   return median(times)
 end
 
 -- Every probe of the folder at N and 2N: one line each. It gives nil, or the
 -- message that stops the script: each probe that is quadratic and not held,
--- each held one that is not quadratic, each held name that is no probe.
+-- each held one that is not quadratic, each held or sized name that is no
+-- probe, a probe whose run is under MIN_PROBE_MS, and no probe at all.
 function tripwires(js_vm, folder)
   local unlisted = {}
   local pruned = {}
   local names = {}
+  local short = {}
   for p in sort(glob(folder .. "/*.js")) do
     local name = strip_suffix(basename(p), ".js")
     push(names, name)
     local n = get(PROBE_N_OF, name, PROBE_N)
     local src = read(p)
-    local at_n = probe_ms(js_vm, name, src, n)
-    local at_2n = probe_ms(js_vm, name, src, 2 * n)
-    local quadratic = at_2n * 10 > at_n * QUADRATIC_ABOVE_TENTHS
-    local ratio = "n/a"
-    if at_n > 0 then ratio = tenths((at_2n * 10) // at_n) .. "x" end
+    local at_n = probe_ms(js_vm, name, src, n, RUNS)
+    local at_2n = probe_ms(js_vm, name, src, 2 * n, RUNS)
+    local again = ""
+    local ratio100 = ratio_hundredths(at_n, at_2n)
+    if ratio100 >= QUADRATIC_ABOVE_HUNDREDTHS - BORDERLINE_HUNDREDTHS and ratio100 <= QUADRATIC_ABOVE_HUNDREDTHS + BORDERLINE_HUNDREDTHS then
+      at_n = probe_ms(js_vm, name, src, n, MORE_RUNS)
+      at_2n = probe_ms(js_vm, name, src, 2 * n, MORE_RUNS)
+      ratio100 = ratio_hundredths(at_n, at_2n)
+      again = ", borderline, measured again (median of " .. MORE_RUNS .. ")"
+    end
+    local quadratic = ratio100 > QUADRATIC_ABOVE_HUNDREDTHS
+    local ratio = hundredths(ratio100) .. "x"
+    if at_n < MIN_PROBE_MS or at_2n < MIN_PROBE_MS then
+      push(short, name .. " (" .. at_n .. " ms at N, " .. at_2n .. " ms at 2N, under " .. MIN_PROBE_MS .. ": raise its N)")
+    end
     local verdict = "linear"
     if quadratic and has_key(KNOWN_QUADRATIC, name) then
       verdict = "QUADRATIC, known, held until " .. KNOWN_QUADRATIC[name]
@@ -144,14 +176,21 @@ function tripwires(js_vm, folder)
       verdict = "linear, but listed in KNOWN_QUADRATIC for " .. KNOWN_QUADRATIC[name]
       push(pruned, name)
     end
-    print("tripwire " .. name .. ": N = " .. n .. " CPU " .. at_n .. " ms, 2N CPU " .. at_2n .. " ms, ratio " .. ratio .. " (median of " .. RUNS .. "): " .. verdict)
+    print("tripwire " .. name .. ": N = " .. n .. " CPU " .. at_n .. " ms, 2N CPU " .. at_2n .. " ms, ratio " .. ratio .. " (median of " .. RUNS .. ")" .. again .. ": " .. verdict)
   end
   local stops = {}
+  if #names == 0 then push(stops, "no probe in " .. folder) end
   for held in keys(KNOWN_QUADRATIC) do
     local found = false
     for name in names do if name == held then found = true end end
     if not found then push(stops, "KNOWN_QUADRATIC names " .. held .. ", which is no probe in " .. folder) end
   end
+  for sized in keys(PROBE_N_OF) do
+    local found = false
+    for name in names do if name == sized then found = true end end
+    if not found then push(stops, "PROBE_N_OF names " .. sized .. ", which is no probe in " .. folder) end
+  end
+  if #short > 0 then push(stops, "too short to time: " .. join(short, ", ")) end
   if #unlisted > 0 then push(stops, "quadratic and not held in KNOWN_QUADRATIC: " .. join(unlisted, ", ")) end
   if #pruned > 0 then push(stops, "listed in KNOWN_QUADRATIC and no longer quadratic, delete the entry: " .. join(pruned, ", ")) end
   if #stops == 0 then return nil end
