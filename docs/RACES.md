@@ -81,6 +81,24 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### fib, F(140,000) (middle size), kava against kava, on the prod box: the fib lane 18% faster (2026-12-16)
+
+| contestant | median | min | max | spread |
+|---|---|---|---|---|
+| kava-base (1a4ae0e8, before loop_spans) | 3.69 s | 3.69 s | 3.71 s | 0.5% |
+| kava-this (e1013c1e, loop_spans merged) | 3.01 s | 3.01 s | 3.03 s | 0.7% |
+
+- **Verdict:** Loop_spans (an innermost loop's span tested once, then a copy
+  with no bounds checks) makes fib 18% faster (medians of 3;
+  run_focused_race.shale race=fib size=middle box=prod
+  base=build:lanes/pre-loop-spans). The base already had Item_stores and
+  Small_products. Instructions executed: 38,638,492,588 against
+  28,399,612,233, 26.5% fewer. Every run matched the oracle. Modules 24363
+  and 24742 bytes.
+- **The first verdict timed on the prod box** (one idle core, load 0.00 at
+  the start): spreads under 1%, where this box's runs of the same modules
+  differ by about 15%.
+
 ### nibble, 2,500 rounds (middle size), kava against kava: W10 23% faster (2026-12-16)
 
 | contestant | median | min | max | spread |
