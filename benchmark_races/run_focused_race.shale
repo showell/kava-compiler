@@ -8,6 +8,7 @@
 --   shale benchmark_races/run_focused_race.shale race=division                         # the full size: a warm-up, 3 timed rounds, the verdict
 --   shale benchmark_races/run_focused_race.shale race=division size=small              # the small size, one round, a check
 --   shale benchmark_races/run_focused_race.shale race=division base=build:lanes/<lane>  # against another checkout
+--   shale benchmark_races/run_focused_race.shale race=fib size=small box=prod         # the timed rounds on the prod box
 --   shale benchmark_races/run_focused_race.shale race=nibble                           # a big race, kava against kava: the middle size
 --   shale benchmark_races/run_focused_race.shale race=nibble size=small base=build:lanes/<lane>
 --
@@ -131,11 +132,114 @@ function raced(c, want, guard, oracled)
   return r
 end
 
+-- The timed rounds on the prod box (box=prod): an idle one-core machine
+-- whose rounds differ by about 1%, where this box's differ by about 15%.
+-- Its ssh destination is the secret keys:prod-ssh (`user@address`), passed
+-- by run's secret_args, so no host is named here; ssh reads its key outside
+-- the mounts, so each ssh and scp runs unconfined. Node there is the pinned
+-- ~/kava-races/node (the same version as here); the modules and the two
+-- host files go to ~/kava-races/run each race.
+const PROD_SECRET = "keys:prod-ssh"
+const PROD_DIR = "kava-races/run"
+
+function prod_options(timeout)
+  return {timeout_ms = timeout, whole = 4000000, secret_args = {PROD = PROD_SECRET}, want = "ssh: a focused race's timed rounds on the prod box", unconfined = "ssh reads its key, outside the mounts"}
+end
+
+function prod_ssh(command, timeout)
+  return run({"ssh", "-o", "BatchMode=yes", "-o", "LogLevel=QUIET", "<secret PROD>", command}, prod_options(timeout))
+end
+
+-- The modules and the host files, copied to PROD_DIR.
+function prod_shipped(base_module, this_module)
+  local r = prod_ssh("mkdir -p " .. PROD_DIR .. "/benchmark_races " .. PROD_DIR .. "/checks", 60000)
+  if r.code ~= 0 then fail(WHO_FOCUSED .. ": the prod box could not be reached (ssh exit " .. r.code .. "): " .. sub(r.out, 1, 500)) end
+  local files = {
+    {real(base_module), "base.wasm"},
+    {real(this_module), "this.wasm"},
+    {real("benchmark_races/wasm_race_host.mjs"), "benchmark_races/wasm_race_host.mjs"},
+    {real("checks/wasi_host.mjs"), "checks/wasi_host.mjs"},
+  }
+  for f in files do
+    local s = run({"scp", "-q", "-O", "-o", "BatchMode=yes", "-o", "LogLevel=QUIET", f[1], "<secret PROD>:" .. PROD_DIR .. "/" .. f[2]}, prod_options(120000))
+    if s.code ~= 0 then fail(WHO_FOCUSED .. ": copying " .. f[2] .. " to the prod box failed (scp exit " .. s.code .. ")") end
+  end
+end
+
+-- "3.08" (seconds, /usr/bin/time's %e) as milliseconds, 3080.
+function ms_of_seconds(text)
+  local parts = split(trim(text), ".")
+  local ms = parse_int(parts[1]) * 1000
+  if #parts > 1 then
+    local frac = sub(parts[2] .. "000", 1, 3)
+    ms = ms + parse_int(frac)
+  end
+  return ms
+end
+
+-- One run of `module` (base.wasm or this.wasm) on the prod box: stops
+-- unless it exited 0 and printed `want` (nil: anything) and, for a big
+-- race, its oracle's output. Gives {out, ms}.
+function prod_raced(who, module, given, want, oracled)
+  local command = "cd " .. PROD_DIR .. " && /usr/bin/time -f %e -o time.txt ../node/bin/node --no-liftoff benchmark_races/wasm_race_host.mjs " .. module .. " " .. join(given, " ") .. "; code=$?; echo; echo \"seconds $(cat time.txt) exit $code\""
+  local r = prod_ssh(command, TIMEOUT_MS)
+  if r.code ~= 0 then fail(WHO_FOCUSED .. ": " .. who .. " on the prod box: ssh exit " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  local m = re_find(r.out, "\nseconds ([0-9.]+) exit ([0-9]+)\n$")
+  if m == nil then fail(WHO_FOCUSED .. ": " .. who .. " on the prod box gave no time: " .. sub(r.out, 1, 2000)) end
+  if m.groups[2] ~= "0" then fail(WHO_FOCUSED .. ": " .. who .. " on the prod box exited " .. m.groups[2] .. ": " .. sub(r.out, 1, 2000)) end
+  local out = sub(r.out, 1, m.at - 1)
+  if oracled ~= nil then
+    local verdict = checked(out, oracled)
+    if not starts_with(verdict, "matched") then fail(WHO_FOCUSED .. ": " .. who .. " on the prod box: " .. verdict) end
+  end
+  if want ~= nil and out ~= want then fail(WHO_FOCUSED .. ": " .. who .. " on the prod box printed " .. json_write(sub(out, 1, 200)) .. ", the base's first run " .. json_write(sub(want, 1, 200))) end
+  return {out = out, ms = ms_of_seconds(m.groups[1])}
+end
+
+-- The timed rounds on the prod box, and the verdict.
+function prod_timed(base_module, this_module, given, small, oracled)
+  prod_shipped(base_module, this_module)
+  local modules = {["kava-base"] = "base.wasm", ["kava-this"] = "this.wasm"}
+  print("prod box before: " .. trim(must(prod_ssh("uptime", 60000)).out))
+  local want = nil
+  if small then
+    for who in {"kava-base", "kava-this"} do
+      local r = prod_raced(who, modules[who], given, want, oracled)
+      if want == nil then want = r.out end
+      print(who .. " on the prod box: " .. secs(r.ms))
+    end
+    print("both printed: " .. trim(want))
+    print("small size, one round on the prod box: a check, not a verdict")
+    return nil
+  end
+  local times = {["kava-base"] = {}, ["kava-this"] = {}}
+  for step in race_order({"kava-base", "kava-this"}, ROUNDS) do
+    local r = prod_raced(step.who, modules[step.who], given, want, oracled)
+    if want == nil then want = r.out end
+    if step.warm then
+      print(step.who .. " on the prod box: warm-up " .. secs(r.ms))
+    else
+      push(times[step.who], r.ms)
+      print(step.who .. " on the prod box: round " .. step.i .. ": " .. secs(r.ms))
+    end
+  end
+  local before = spread_of(times["kava-base"])
+  local after = spread_of(times["kava-this"])
+  print("both printed: " .. trim(want))
+  print("kava-base: median " .. spread_text(before))
+  print("kava-this: median " .. spread_text(after))
+  print("prod box after: " .. trim(must(prod_ssh("uptime", 60000)).out))
+  print("verdict on the prod box, medians of " .. ROUNDS .. ": " .. verdict_text("kava-this", after, "kava-base", before))
+  return nil
+end
+
 function main()
   local race = arg("race", "")
   local big = has_key(races(), race)
   if not big and not has_key(focused(), race) then fail(WHO_FOCUSED .. ": race=" .. race .. " is not one of " .. join(sort(keys(focused())), ", ") .. " (focused) or " .. join(sort(keys(races())), ", ") .. " (big)") end
   local base = arg("base", "repos:kava-compiler")
+  local box = arg("box", "here")
+  if box ~= "here" and box ~= "prod" then fail(WHO_FOCUSED .. ": box=" .. box .. " is not here or prod") end
   if not exists(base .. "/" .. commands_dir() .. "/kava_to_wasm.ml") then fail(WHO_FOCUSED .. ": base=" .. base .. " is not a kava-compiler checkout") end
   local sizes = {"small", "full"}
   local size = "full"
@@ -184,6 +288,7 @@ function main()
   else
     print("instructions executed: not counted, since the base " .. base .. " has no " .. commands_dir() .. "/kava_to_counted_wasm.ml")
   end
+  if box == "prod" then return prod_timed(base_module, this_module, given, small, oracled) end
   print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
   local want = nil
   if small then
