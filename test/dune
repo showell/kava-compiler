@@ -145,6 +145,15 @@
  (libraries wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; Narrow_division (wasm/lowering/narrow_division.ml): each division's
+; instructions held to the rule, and the census of copied divisions. It
+; prints `WASM NARROW DIVISION: N of N cases`.
+(test
+ (name test_wasm_narrow_division)
+ (modules test_wasm_narrow_division)
+ (libraries wasm_lowering wasm_backend middle)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and
 ; the counter's own rules. It prints `COUNTER: N of N cases`.
 (test

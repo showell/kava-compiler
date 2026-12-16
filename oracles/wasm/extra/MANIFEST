@@ -16,6 +16,7 @@ case-string-on-number.kava
 compare-widened.kava
 conditional-mixed.kava
 divide-signs.kava
+division-narrow-edges.kava
 equal-i32-fraction.kava
 exports-arrays.kava
 exports-integers.kava
@@ -57,7 +58,9 @@ trap-field-step.kava
 trap-i32-add.kava
 trap-i32-compound-remainder.kava
 trap-i32-compound.kava
+trap-i32-divide-zero.kava
 trap-i32-floor-overflow.kava
+trap-i32-floor-zero.kava
 trap-i32-negate.kava
 trap-i32-product.kava
 trap-i32-step.kava
