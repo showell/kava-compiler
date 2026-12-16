@@ -42,6 +42,7 @@ const ROUNDS = 3
 function focused()
   return {
     division = {small = {"1000000"}, full = {"25000000"}},
+    array_stores = {small = {"10000"}, full = {"100000"}},
   }
 end
 

@@ -1,0 +1,38 @@
+// array_stores.kava: a focused race (benchmark_races/README.md, "Focused races")
+// timing an i64[]'s item stores and reads in a hot loop, the cost the fib
+// study found (addInto's `a[i] = ...`, each store a call to the runtime's
+// array_word_store, each read reloading the array's header and checking its
+// bounds). Each round is `a[i] = a[i] + b[i]` over two i64[]s of LENGTH
+// items, so a round makes LENGTH stores and 2 * LENGTH reads, and no push.
+// Every store feeds the next round's read of the same item, and the
+// checksum weighs each final item by its place, so no store is dead code.
+// The items stay exact: a[i] is at most 1 + rounds * 1000.
+//
+// ROUNDS is the full size's; a run gives its own as its argument,
+// `array_stores ROUNDS`, so no compiler knows it before the run (as division's).
+
+const ROUNDS: i32 = 100000;
+const LENGTH: i64 = 1000;
+const rounds: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : ROUNDS;
+
+function addInto(a: i64[], b: i64[]): void {
+  const length: i64 = a.length;
+  for (let i: i64 = 0; i < length; i++) {
+    a[i] = a[i] + b[i];
+  }
+}
+
+function main(rounds: i64): void {
+  const a: i64[] = [];
+  const b: i64[] = [];
+  for (let i: i64 = 0; i < LENGTH; i++) {
+    a.push(i % 7);
+    b.push(1 + (i * 7919) % 1000);
+  }
+  for (let r: i64 = 0; r < rounds; r++) addInto(a, b);
+  let checksum: i64 = 0;
+  for (let i: i64 = 0; i < LENGTH; i++) checksum = (checksum + a[i] * (i + 1)) % 1000000007;
+  console.log("array_stores checksum: " + checksum + " after " + rounds + " rounds of " + LENGTH);
+}
+
+main(rounds);

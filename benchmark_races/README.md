@@ -25,6 +25,7 @@ runs one, timed as the wasm races are:
 | program | what it times |
 |---|---|
 | `focused/division.kava` | divTrunc, divFloor and `%` on i32s and i64s, the i64s inside and past W10's 31-bit guard (wasm/lowering/narrow_division.ml) |
+| `focused/array_stores.kava` | an i64[]'s item stores and reads in a hot loop, `a[i] = a[i] + b[i]` with no push: the fib study's cost (each store a call to the runtime's `array_word_store`, each read its header reloaded and its bounds checked) |
 
 ## What is where, and where it came from
 
