@@ -8,7 +8,8 @@
    operation, after its operands. Kept: a conversion that keeps its value
    (toNumber, an integer widened or to its own type), which lowers to
    nothing, since its operand is already a wasm value of its proved kind.
-   The design's Moved and Elided have no writer yet. A trap met twice, or
+   Elided: a check that can't fire, left out (Small_products' products).
+   The design's Moved has no writer yet. A trap met twice, or
    left with no outcome, is the lowering's bug (a Failure); a copy of an
    inlined function meets its traps again, and each copy's outcome must be
    its function's (recorded).
@@ -29,7 +30,7 @@
    the runtime's trap routine with its message (Trap_texts.messages), which
    writes it to file 2 and exits 1. *)
 
-type outcome = Checked | Kept
+type outcome = Checked | Kept | Elided
 
 type census = {
   by_offset : (int, Trap.t) Hashtbl.t;  (* every trap, by its position's offset *)
@@ -81,7 +82,7 @@ let kept census trap = recorded census trap Kept
 (* The census's counts: the program's traps, and how many were checked and
    kept. A trap with neither is a gap the compare shows (recorded below
    traps), never hidden. *)
-type counts = { traps : int; checked : int; kept : int }
+type counts = { traps : int; checked : int; kept : int; elided : int }
 
 let counted census =
   Hashtbl.iter
@@ -95,8 +96,9 @@ let counted census =
       match Hashtbl.find_opt census.outcomes (key trap) with
       | Some Checked -> { counts with traps = counts.traps + 1; checked = counts.checked + 1 }
       | Some Kept -> { counts with traps = counts.traps + 1; kept = counts.kept + 1 }
+      | Some Elided -> { counts with traps = counts.traps + 1; elided = counts.elided + 1 }
       | None -> { counts with traps = counts.traps + 1 })
-    { traps = 0; checked = 0; kept = 0 } census.order
+    { traps = 0; checked = 0; kept = 0; elided = 0 } census.order
 
 (* What a check needs of the function it is written into. *)
 type emitter = {
@@ -195,6 +197,13 @@ let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
       in
       Narrow_division.divided (division_writer e) Narrow_division.Remainder integer_type ~zero
   | _ -> failwith "lowering bug: a checked operator with no check"
+
+(* `a * b` of the two i64s on the stack, whose operands bound the product
+   inside its trap's type (Small_products decides): a plain i64.mul, its
+   trap recorded Elided, since no check could fire. *)
+let product_elided e census trap =
+  recorded census trap Elided;
+  numeric e Numeric_op.I64_mul
 
 (* `-x` of the i64 on the stack, checked. *)
 let negated_checked e census trap =

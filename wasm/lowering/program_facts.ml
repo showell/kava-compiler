@@ -34,6 +34,7 @@ type t = {
   is_judged : bool;
   declarations : Lexer.source_position Binding_table.t;  (* every local and parameter, by its binding *)
   top_level : unit Binding_table.t;  (* the program scope's bindings that are values *)
+  small_products : Small_products.t;  (* the products their operands bound *)
   functions : (int * top_function) Binding_table.t;  (* a top-level function: its order and itself *)
   function_order : top_function list;
   records : Record_layout.t;  (* each record's entry order *)
@@ -88,7 +89,7 @@ let of_read ~exports (read : Kava_program.read) : t =
           order := f :: !order
       | _ -> ())
     program.statements;
-  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; functions; function_order = List.rev !order;
+  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; small_products = Small_products.of_statements program.statements; functions; function_order = List.rev !order;
     records = Record_layout.of_typing typing; exports; kinds = Node_table.create 256 }
 
 let is_exported facts : bool = facts.exports <> []

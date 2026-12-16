@@ -295,7 +295,7 @@ let () =
       let census_lines = Buffer.create 4096 in
       let counted_rows = Buffer.create 4096 in
       let lacked_seen = ref [] in
-      let total = ref { Wasm_lowering.Lower_traps.traps = 0; checked = 0; kept = 0 } in
+      let total = ref { Wasm_lowering.Lower_traps.traps = 0; checked = 0; kept = 0; elided = 0 } in
       let expected_traps = ref 0 in
       let middle_programs = Filename.concat (Filename.dirname oracles) "middle/programs" in
       let programs_prefix = Filename.concat oracles "programs/" in
@@ -345,8 +345,8 @@ let () =
                   (Printf.sprintf "%s\t%s\t%s\t%s\t%s\t%s\n" kind counted_name program counted_oracle run (program_arguments ~races source))
               end;
               Buffer.add_string census_lines
-                (Printf.sprintf "%s\t%d traps: %d checked, %d kept\n" source census.traps census.checked census.kept);
-              total := { traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept };
+                (Printf.sprintf "%s\t%d traps: %d checked, %d kept, %d elided\n" source census.traps census.checked census.kept census.elided);
+              total := { traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept; elided = !total.elided + census.elided };
               (* The traps the census should hold: for a corpus program, the
                  middle oracle's `.proved` count less its expects' (an
                  oracle independent of this run; one missing is a
@@ -380,11 +380,11 @@ let () =
                 end
               in
               expected_traps := !expected_traps + expected;
-              let recorded = census.checked + census.kept in
+              let recorded = census.checked + census.kept + census.elided in
               if expected <> census.traps || recorded <> expected then begin
                 incr census_differ;
-                Printf.printf "DIFFER %s: %d of %d traps recorded (%d checked, %d kept); typing gave the lowering %d\n" source
-                  recorded expected census.checked census.kept census.traps
+                Printf.printf "DIFFER %s: %d of %d traps recorded (%d checked, %d kept, %d elided); typing gave the lowering %d\n" source
+                  recorded expected census.checked census.kept census.elided census.traps
               end
           | Kava_refused why ->
               incr kava_refused;
@@ -444,8 +444,8 @@ let () =
       end;
       Printf.printf "REFUSALS: %d programs the Roc refuses, each held: %d refused not compiled yet, %d refused by kava, %d compiled\n"
         (!lowering_refused + !kava_refused_too + !compiled_too) !lowering_refused !kava_refused_too !compiled_too;
-      Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, 0 elided\n" (!total.checked + !total.kept)
-        !expected_traps !total.checked !total.kept;
+      Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, %d elided\n" (!total.checked + !total.kept + !total.elided)
+        !expected_traps !total.checked !total.kept !total.elided;
       (* Each canvas module compiled with its exports: its export section
          held to its `.wasm-exports`; one with exports written as a page's. *)
       let exports_equal = ref 0 in

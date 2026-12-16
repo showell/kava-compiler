@@ -379,6 +379,9 @@ let binary_applied ctx (kind : Value_kind.t) operator ~position ~is_wanted =
   if Node_kinds.is_bitwise operator then bitwise ctx operator
   else
   match (match kind with I64 -> trap_found ctx position ~is_wanted | _ -> None) with
+  | Some ({ operation = Integer_trap (Overflow, integer_type); _ } as trap)
+    when operator = Multiply && Small_products.is_small ctx.shared.facts.small_products position integer_type ->
+      Lower_traps.product_elided (emitter ctx) ctx.shared.census trap
   | Some trap -> Lower_traps.binary_checked (emitter ctx) ctx.shared.census trap operator
   | None ->
   match arithmetic kind operator with
