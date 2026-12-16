@@ -39,10 +39,10 @@ let same a b = Binding.compare a b = 0
 
 let named (e : expression) = match e with Name (_, Local { binding; _ }, _) -> Some binding | _ -> None
 
-let is_index i e = match named e with Some b -> same b i | None -> false
+let is_index i e : bool = match named e with Some b -> same b i | None -> false
 
 (* i++, ++i, i += 1 or i = i + 1. *)
-let is_step i (e : expression) =
+let is_step i (e : expression) : bool =
   match e with
   | Update { target = To_name (_, Local { binding; _ }, _); step = Increment; _ } -> same binding i
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = Number (1.0, _); _ } -> same binding i
@@ -65,12 +65,12 @@ let shape (s : statement) =
       | _ -> None)
   | _ -> None
 
-let is_whole_array facts binding =
+let is_whole_array facts binding : bool =
   match Program_facts.binding_kind facts binding with
   | Some (Value_kind.Array_boxed item) -> Item_layout.of_item item <> None
   | _ -> false
 
-let is_integer facts binding = Program_facts.binding_kind facts binding = Some Value_kind.I64
+let is_integer facts binding : bool = Program_facts.binding_kind facts binding = Some Value_kind.I64
 
 exception Kept
 

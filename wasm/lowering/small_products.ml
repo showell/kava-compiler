@@ -124,7 +124,7 @@ let of_statements (statements : statement list) : t =
 
 (* Whether the `*` at [position] needs no check for [integer_type]: its
    operands bound it inside the type's range. *)
-let is_small t (position : Lexer.source_position) (integer_type : Kava_integers.integer_type) =
+let is_small t (position : Lexer.source_position) (integer_type : Kava_integers.integer_type) : bool =
   match Hashtbl.find_opt t.products position.offset with
   | Some r ->
       let bounds = Kava_integers.range integer_type in
