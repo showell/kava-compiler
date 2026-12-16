@@ -1212,7 +1212,7 @@ and item_value ctx kind v =
 
 (* `a[i] = v` as a value: the array, the index and the value walked in
    order (the design's 3.9), then the store's check, after the value (which
-   may push), then the layout's store routine, which overwrites inside the
+   may push), then the store (Item_stores), which overwrites inside the
    array and appends at its length. Leaves the value stored. *)
 and item_stored ctx ~receiver ~key ~stored ~position =
   let kind = array_kind ctx.shared.facts receiver in
@@ -1228,13 +1228,12 @@ and item_stored ctx ~receiver ~key ~stored ~position =
   let x = new_local ctx item in
   local_set ctx x;
   item_trap_checked ctx position Trap.Stored ~array:a ~index:i;
-  local_get ctx a;
-  local_get ctx i;
-  numeric ctx Numeric_op.F64_convert_i64_s;
-  local_get ctx x;
-  if layout = Item_layout.Integer_doubles then numeric ctx Numeric_op.F64_convert_i64_s;
-  array_call ctx (Item_layout.store_routine layout);
-  add ctx Wasm_instr.Drop;
+  let writer : Item_stores.writer =
+    { code = ctx.code;
+      address = (fun () -> item_address ctx ~array:a ~index:(Index_i64 i) layout);
+      push = (fun () -> array_call ctx (Item_layout.push_routine layout)) }
+  in
+  Item_stores.stored writer layout ~array:a ~index:i ~value:x;
   local_get ctx x
 
 (* The check of the item trap kava proved at [position]; one it didn't is

@@ -1,0 +1,46 @@
+(* An item's store, `a[i] = v`, after its trap check (Lower_traps.item_checked
+   with Stored, which leaves the index at most the array's length): the one
+   home of the store's instructions. An index below the length writes the
+   item where it lies, with no call; the one other index, the length,
+   appends it by the layout's push routine.
+
+   Before, every store called the layout's store routine (Arrays_runtime's
+   storing_instructions), which took its index as a double, tested it again
+   (at least 0, below the length, whole) and only then wrote the item: in
+   fib's addInto that call was 30% of the run (the fib-array-stores study,
+   2026-12-16). The old js-to-wasm compiler wrote the same shape as this one
+   (roc-js-interpreter's wasm/roc), the routine past its inside test. *)
+
+(* What a store needs of the function being lowered: its code, the
+   instructions that leave the item's address (Lower's item_address, the
+   one home of an item's place), and the call of the layout's push. *)
+type writer = { code : Code.t; address : unit -> unit; push : unit -> unit }
+
+let add (w : writer) instruction = Code.add w.code instruction
+let local_get w n = add w (Wasm_instr.Local_get (Local_index.of_int n))
+
+(* The value in local [value], as the layout holds it: an i32[]'s integer as
+   its double. *)
+let held w layout value =
+  local_get w value;
+  if layout = Item_layout.Integer_doubles then add w (Wasm_instr.Numeric Numeric_op.F64_convert_i64_s)
+
+(* `a[i] = v`: the array's boxed value in local [array], the i64 index in
+   local [index], the value in local [value] as its item kind. Leaves
+   nothing. *)
+let stored (w : writer) layout ~array ~index ~value =
+  local_get w index;
+  local_get w array;
+  add w (Wasm_instr.Numeric Numeric_op.I32_wrap_i64);
+  add w (Wasm_instr.Load (Memory_access.load Memory_access.I64_load ~align:3 ~offset:Memory_layout.record_length_offset));
+  add w (Wasm_instr.Numeric Numeric_op.I64_lt_u);
+  let inside = Code.if_ w.code Block_type.Empty in
+  w.address ();
+  held w layout value;
+  add w (Wasm_instr.Store (Item_layout.store layout ~offset:0));
+  Code.else_ w.code inside;
+  local_get w array;
+  held w layout value;
+  w.push ();
+  add w Wasm_instr.Drop;
+  Code.end_ w.code inside

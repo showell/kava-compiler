@@ -50,14 +50,8 @@ let shift = function
   | Doubles | Integer_doubles | Words | Values -> Arrays_runtime.value_shift
   | Bytes -> Arrays_runtime.byte_shift
 
-(* The routines of the layout, by their offsets from Runtime.arrays_offset:
-   its store and its push. *)
-let store_routine = function
-  | Doubles | Integer_doubles -> Runtime.store_routine
-  | Words -> Runtime.word_store_routine
-  | Bytes -> Runtime.byte_store_routine
-  | Values -> Runtime.value_store_routine
-
+(* The layout's push routine, by its offset from Runtime.arrays_offset: an
+   append (Item_stores writes a store inside the array itself). *)
 let push_routine = function
   | Doubles | Integer_doubles -> Runtime.push_routine
   | Words -> Runtime.word_push_routine
