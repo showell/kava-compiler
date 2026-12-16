@@ -5,6 +5,7 @@
 -- kava-wasm's time goes against roc-wasm's. From the repository's root:
 --
 --   shale benchmark_races/profile_wasm_race.shale race=nibble              # the small size
+--   shale benchmark_races/profile_wasm_race.shale race=nibble size=middle  # the middle size
 --   shale benchmark_races/profile_wasm_race.shale race=nibble size=full    # the full size
 --
 -- `race` is one of RACES' names (benchmark_races/wasm_race_contestants.shale):
@@ -53,9 +54,7 @@ function main()
   local race = arg("race", "")
   if not has_key(races(), race) then fail(WHO_PROFILE .. ": race=" .. race .. " is not one of " .. join(sort(keys(races())), ", ")) end
   local size = arg("size", "small")
-  if size ~= "small" and size ~= "full" then fail(WHO_PROFILE .. ": size=" .. size .. " is not small or full") end
-  local given = races()[race].small
-  if size == "full" then given = races()[race].full end
+  local given = race_given(race, size)
   local dir = race_dir()
   local roc = roc_module(race, dir)
   local kava = kava_module(race, dir)

@@ -4,8 +4,9 @@
 -- one host. docs/RACES.md has the method and every verdict. From the
 -- repository's root:
 --
---   shale benchmark_races/run_wasm_race.shale race=nibble             # the full size: a warm-up, then 3 timed rounds, the verdict
---   shale benchmark_races/run_wasm_race.shale race=nibble small=true  # the small size, one round, a check that both build, run and match
+--   shale benchmark_races/run_wasm_race.shale race=nibble               # the full size: a warm-up, then 3 timed rounds, the verdict
+--   shale benchmark_races/run_wasm_race.shale race=nibble size=middle   # the middle size: the same rounds, a few seconds a run
+--   shale benchmark_races/run_wasm_race.shale race=nibble size=small    # the small size, one round, a check that both build, run and match
 --
 -- `race` is one of RACES' names: nibble, fib or squares. Each race is
 --   - `kava-wasm`: benchmark_kava_programs/<race>.kava, compiled by
@@ -25,7 +26,9 @@
 -- niced. A full-size race runs a warm-up round, discarded, then ROUNDS
 -- rounds, the two taking turns, each run's box health held to its bounds;
 -- it prints each run, the medians and spreads, the worst health, and the
--- verdict. The small size runs one round, unguarded: no verdict.
+-- verdict. The middle size times the same way, a few seconds a run, a
+-- quick look before the full size's verdict. The small size runs one
+-- round, unguarded: no verdict.
 
 use("./race_timing.shale")
 
@@ -46,9 +49,9 @@ end
 function main()
   local race = arg("race", "")
   if not has_key(races(), race) then fail(WHO_RACE .. ": race=" .. race .. " is not one of " .. join(sort(keys(races())), ", ")) end
-  local small = arg("small", false)
-  local given = races()[race].full
-  if small then given = races()[race].small end
+  local size = arg("size", "full")
+  local given = race_given(race, size)
+  local small = size == "small"
   local dir = race_dir()
   local contestants = {
     {who = "roc-wasm", argv = contestant_argv(roc_module(race, dir), given)},
@@ -60,7 +63,7 @@ function main()
   local commit = head
   if dirty ~= "" then commit = commit .. " (with uncommitted changes)" end
   local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
-  print("race " .. race .. ", given `" .. join(given, " ") .. "`; kava-compiler " .. commit .. "; Roc " .. ROC_PIN .. "; node " .. node .. " " .. join(NODE_FLAGS, " ")
+  print("race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; kava-compiler " .. commit .. "; Roc " .. ROC_PIN .. "; node " .. node .. " " .. join(NODE_FLAGS, " ")
     .. "; roc-wasm's module " .. stat(dir .. "/roc-" .. race .. ".wasm").size .. " bytes, kava-wasm's " .. stat(dir .. "/kava-" .. race .. ".wasm").size .. " bytes")
   print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
   if small then

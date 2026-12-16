@@ -1,0 +1,39 @@
+// division.kava: the first focused race (benchmark_races/README.md, "Focused races"),
+// timing one optimization alone: kava's integer divisions, divTrunc, divFloor
+// and `%`, on i32 and on i64 values. W10 writes them as i32 divisions where
+// that gives the same answers (wasm/lowering/narrow_division.ml): an i32's
+// always, an i64's when both operands lie in [-2^30, 2^30), its guard. So
+// half the i64 divisions here have operands inside the guard and half have a
+// dividend past it, and every value takes both signs. The answers fold into
+// two checksums, printed, so no division is dead code.
+//
+// ROUNDS is the full size's; a run gives its own as its argument,
+// `division ROUNDS`, so no compiler knows it before the run (as nibble's).
+
+const ROUNDS: i32 = 25000000;
+const MODULUS: i64 = 1000000007;
+const rounds: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : ROUNDS;
+
+function main(rounds: i64): void {
+  let wide: i64 = 0;
+  let narrow: i32 = 0;
+  let x: i32 = 12345;
+  for (let i: i64 = 1; i <= rounds; i++) {
+    // i64s inside the guard: both signs, divisors from 1 to 23.
+    const inside: i64 = i % 1000003 - 500001;
+    const near: i64 = 1 + i % 23;
+    // An i64 dividend past the guard (past 2^31), of both signs.
+    const past: i64 = (i % 2 === 0 ? 1 : -1) * (3000000000 + i * 4099);
+    const far: i64 = 3 + i % 97;
+    wide = (wide + divTrunc(inside, near) + divFloor(inside, -near) + inside % near
+      + divTrunc(past, far) + divFloor(past, far) + past % far) % MODULUS;
+    // i32s: a walk over 0 to 65536, shifted to take both signs.
+    x = (x * 75 + 74) % 65537;
+    const a: i32 = x - 32768;
+    const d: i32 = 1 + x % 29;
+    narrow = (narrow + divTrunc(a, d) + divFloor(a, -d) + a % d) % 1000003;
+  }
+  console.log("division checksums: " + wide + " " + narrow + " after " + rounds + " rounds");
+}
+
+main(rounds);

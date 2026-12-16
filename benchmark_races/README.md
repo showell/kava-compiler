@@ -8,6 +8,23 @@ benchmark_kava_programs/ and benchmark_roc_programs/. Nothing is read from
 roc-js-interpreter at run time: the repository owns its races, as it owns
 its corpus.
 
+## Focused races
+
+`benchmark_races/focused/` holds tiny programs, each timing one
+optimization alone before the big races: kava against kava, the module of
+this checkout's compiler against the module of another checkout's (master's,
+`repos:kava-compiler`, by default), no Roc side. Each takes its size as its
+argument; both modules must print the same. `benchmark_races/run_focused_race.shale`
+runs one, timed as the wasm races are:
+
+    shale benchmark_races/run_focused_race.shale race=division              # the full size: a warm-up, 3 rounds, the verdict
+    shale benchmark_races/run_focused_race.shale race=division small=true   # one round, a check
+    shale benchmark_races/run_focused_race.shale race=division base=build:lanes/<lane>
+
+| program | what it times |
+|---|---|
+| `focused/division.kava` | divTrunc, divFloor and `%` on i32s and i64s, the i64s inside and past W10's 31-bit guard (wasm/lowering/narrow_division.ml) |
+
 ## What is where, and where it came from
 
 Every copied file was copied byte for byte from roc-js-interpreter at

@@ -19,26 +19,45 @@ function roc_platform()
   return benchmark_roc_programs_dir() .. "/wasm_platform"
 end
 -- The races: the kava contestant's copy and its corpus original, the Roc
--- app, and the arguments at each size.
+-- app, and the arguments at each size: small, a check under a second or a
+-- few; middle, a few seconds a run at kava-wasm's speed (nibble 4.0 s, fib
+-- 6.7 s, squares 3.1 s, unpinned, 2026-12-16), a quick timed race; full, the
+-- verdict's.
 function races()
   return {
-    nibble = {kava = benchmark_kava_programs_dir() .. "/nibble_machine.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, small = {"300"}},
-    fib = {kava = benchmark_kava_programs_dir() .. "/fibonacci_bignum.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/fibonacci_bignum.kava", roc = "fibonacci_bignum_wasm.roc", full = {"740000"}, small = {"100000"}},
-    squares = {kava = benchmark_kava_programs_dir() .. "/squares_race.kava", corpus = oracles_wasm_programs() .. "/races/squares_race.kava", roc = "squares_race_wasm.roc", full = {"400", "200", "40", "20261203"}, small = {"20", "200", "40", "20261203"}},
+    nibble = {kava = benchmark_kava_programs_dir() .. "/nibble_machine.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, middle = {"2500"}, small = {"300"}},
+    fib = {kava = benchmark_kava_programs_dir() .. "/fibonacci_bignum.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/fibonacci_bignum.kava", roc = "fibonacci_bignum_wasm.roc", full = {"740000"}, middle = {"140000"}, small = {"100000"}},
+    squares = {kava = benchmark_kava_programs_dir() .. "/squares_race.kava", corpus = oracles_wasm_programs() .. "/races/squares_race.kava", roc = "squares_race_wasm.roc", full = {"400", "200", "40", "20261203"}, middle = {"100", "200", "40", "20261203"}, small = {"20", "200", "40", "20261203"}},
   }
 end
+const SIZES = {"small", "middle", "full"}
+
+-- The race's arguments at `size` (one of SIZES).
+function race_given(race, size)
+  local known = false
+  for s in SIZES do
+    if s == size then known = true end
+  end
+  if not known then fail(WHO .. ": size=" .. size .. " is not one of " .. join(SIZES, ", ")) end
+  return races()[race][size]
+end
+
 -- The nibble race's oracle: f is 1 at this many of the 16,384 points, each
 -- round (the C's cross-check, as roc-js-interpreter's
 -- benchmark_races/run_nibble_race.shale holds it).
 const NIBBLE_POINTS_WHERE_F_IS_1 = 5596
 -- The fib race's oracle at the full size, so it needs no BigInt run: the
 -- sha256 of `node benchmark_races/verify_fibonacci_with_bigint.js 740000` (from roc-js-interpreter's
--- benchmark_races/run_fib_race.shale). Any other N runs verify_fibonacci_with_bigint.js.
-const FIB_HASHES = {["740000"] = "d5f4013933480b5983a65518c13f471105157327e2fba2f0ee504c2384004f9e"}
+-- benchmark_races/run_fib_race.shale), and at the middle size (the same
+-- run's, 2026-12-16; kava-wasm printed the same). Any other N runs
+-- verify_fibonacci_with_bigint.js.
+const FIB_HASHES = {["740000"] = "d5f4013933480b5983a65518c13f471105157327e2fba2f0ee504c2384004f9e", ["140000"] = "5a21e1f9fe21b3576de14cd62e4574e67259f350679bd78849d23cbb76d9373c"}
 -- The squares race's oracle: the total of squares in MAPS maps of 200 by
 -- 200 at 40% trees from seed 20261203, by maps (roc-js-interpreter's
--- benchmark_races/squares/README.md, where every contestant printed it).
-const SQUARES_TOTALS = {["400"] = "27103218", ["20"] = "1357485"}
+-- benchmark_races/squares/README.md, where every contestant printed it);
+-- 100 maps', the middle size's, is node's over the race's strip
+-- (2026-12-16; kava-wasm printed the same).
+const SQUARES_TOTALS = {["400"] = "27103218", ["100"] = "6779701", ["20"] = "1357485"}
 
 -- The folder this checkout's race modules are written to.
 function race_dir()

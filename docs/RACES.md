@@ -7,8 +7,12 @@ nibble, fib and squares; the contestants are in benchmark_kava_programs/ and
 benchmark_roc_programs/, the script and host in benchmark_races/
 (benchmark_races/README.md says where each came from). `benchmark_races/run_wasm_race.shale` runs one:
 
-    shale benchmark_races/run_wasm_race.shale race=nibble             # the full size: the verdict
-    shale benchmark_races/run_wasm_race.shale race=nibble small=true  # the small size: a check, no verdict
+    shale benchmark_races/run_wasm_race.shale race=nibble               # the full size: the verdict
+    shale benchmark_races/run_wasm_race.shale race=nibble size=middle   # a few seconds a run, timed the same way
+    shale benchmark_races/run_wasm_race.shale race=nibble size=small    # the small size: a check, no verdict
+
+A focused race times one optimization alone, kava against kava:
+benchmark_races/README.md, "Focused races".
 
 ## The method
 
@@ -58,7 +62,7 @@ writes one module, with the real free (`Listing`, not the debugging
 ## Profiling
 
 `shale benchmark_races/profile_wasm_race.shale race=nibble|fib|squares` (add
-`size=full` for the full size) builds both contestants as the race does, runs
+`size=middle` or `size=full` for those sizes) builds both contestants as the race does, runs
 each under node with `--cpu-prof` (the same host, flags and sampling interval),
 checks its output against the oracle, and prints each side's wasm functions by
 self time, the top 15. It is not a timing: no pinning, no timing lock, no

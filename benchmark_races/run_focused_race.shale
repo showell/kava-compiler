@@ -1,0 +1,136 @@
+-- budget: steps=50000000
+-- benchmark_races/run_focused_race.shale: one focused race (benchmark_races/README.md,
+-- "Focused races"): a tiny program timing one optimization alone, kava
+-- against kava, the module of this checkout's compiler against the module of
+-- a base checkout's, both run by node under the wasm races' host. From the
+-- repository's root:
+--
+--   shale benchmark_races/run_focused_race.shale race=division                         # the full size: a warm-up, 3 timed rounds, the verdict
+--   shale benchmark_races/run_focused_race.shale race=division small=true              # the small size, one round, a check
+--   shale benchmark_races/run_focused_race.shale race=division base=build:lanes/<lane>  # against another checkout
+--
+-- `race` is one of FOCUSED's names; `base` a checkout's mount path,
+-- repos:kava-compiler (master) by default. The base's
+-- commands/kava_to_wasm.exe is used as it is built; when it isn't, it is
+-- built there first, niced (dune's own lock keeps a second build out of that
+-- checkout meanwhile). This checkout's is built as the wasm races build it.
+-- Both compile benchmark_races/focused/<race>.kava, this checkout's copy,
+-- and both modules run as `node --no-liftoff benchmark_races/wasm_race_host.mjs
+-- <module> <the size>` (wasm_race_contestants.shale's contestant_argv). The
+-- timing is the wasm races' (race_timing.shale): each run pinned, a warm-up
+-- round discarded, ROUNDS rounds taking turns, the box's health held, the
+-- medians, spreads and verdict. There is no oracle: every run must print
+-- exactly what the base's first run printed.
+
+use("./race_timing.shale")
+
+use("./wasm_race_contestants.shale")
+
+const WHO_FOCUSED = "benchmark_races/run_focused_race.shale"
+const ROUNDS = 3
+
+-- The focused races: each program's arguments at each size (small under a
+-- second, full a few seconds a run).
+function focused()
+  return {
+    division = {small = {"1000000"}, full = {"25000000"}},
+  }
+end
+
+-- `checkout`'s compiler, built there unless it is already: `build` true
+-- builds it whatever it holds (this checkout, as kava_module does).
+function compiler_ready(checkout, build)
+  if build or not exists(checkout .. "/_build/default/" .. commands_dir() .. "/kava_to_wasm.exe") then
+    must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/kava_to_wasm.exe"}, {timeout_ms = 600000, tail = 30, nice = 19, cwd = checkout}))
+  end
+end
+
+-- The program compiled by `checkout`'s compiler to `out`. Its path.
+function compiled_by(checkout, program, out)
+  if exists(out) then remove(out) end
+  must(run({"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_wasm.exe", "--", real(program), real(dirname(out)) .. "/" .. basename(out)},
+    {timeout_ms = 120000, tail = 30, nice = 19, cwd = checkout}))
+  return out
+end
+
+-- A checkout's commit, marked when it has uncommitted changes.
+function commit_of(checkout)
+  local head = trim(must(run({"git", "rev-parse", "--short=8", "HEAD"}, {timeout_ms = 10000, whole = 100, cwd = checkout})).out)
+  local dirty = trim(must(run({"git", "status", "--porcelain"}, {timeout_ms = 10000, whole = 100000, cwd = checkout})).out)
+  if dirty ~= "" then return head .. " (with uncommitted changes)" end
+  return head
+end
+
+-- One run of contestant `c`, pinned: stops unless it exited 0 and printed
+-- `want` (nil: anything, the first run's, which becomes the want).
+function raced(c, want, guard)
+  local r = pinned_run(c.argv, race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_node(), label = c.who, guard = guard})
+  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO_FOCUSED .. ": " .. c.who .. " ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  if want ~= nil and r.out ~= want then fail(WHO_FOCUSED .. ": " .. c.who .. " printed " .. json_write(sub(r.out, 1, 200)) .. ", the base's first run " .. json_write(sub(want, 1, 200))) end
+  return r
+end
+
+function main()
+  local race = arg("race", "")
+  if not has_key(focused(), race) then fail(WHO_FOCUSED .. ": race=" .. race .. " is not one of " .. join(sort(keys(focused())), ", ")) end
+  local base = arg("base", "repos:kava-compiler")
+  if not exists(base .. "/" .. commands_dir() .. "/kava_to_wasm.ml") then fail(WHO_FOCUSED .. ": base=" .. base .. " is not a kava-compiler checkout") end
+  local small = arg("small", false)
+  local given = focused()[race].full
+  if small then given = focused()[race].small end
+  local program = benchmark_races_dir() .. "/focused/" .. race .. ".kava"
+  local dir = race_dir()
+  compiler_ready(base, false)
+  compiler_ready(".", true)
+  local base_module = compiled_by(base, program, dir .. "/base-" .. race .. ".wasm")
+  local this_module = compiled_by(".", program, dir .. "/this-" .. race .. ".wasm")
+  local contestants = {
+    {who = "kava-base", argv = contestant_argv(base_module, given)},
+    {who = "kava-this", argv = contestant_argv(this_module, given)},
+  }
+  local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
+  print("focused race " .. race .. ", given `" .. join(given, " ") .. "`; kava-this " .. commit_of(".") .. "; kava-base " .. base .. " at " .. commit_of(base)
+    .. "; node " .. node .. " " .. join(NODE_FLAGS, " ") .. "; modules " .. stat(base_module).size .. " and " .. stat(this_module).size .. " bytes")
+  print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
+  local want = nil
+  if small then
+    for c in contestants do
+      local r = raced(c, want, false)
+      if want == nil then want = r.out end
+      print(c.who .. ": " .. secs(r.ms) .. " " .. usage_text(r.cpu_ms, r.rss_kb) .. "; box " .. health_text(r.health))
+    end
+    print("both printed: " .. trim(want))
+    print("small size, one round, unguarded: a check, not a verdict")
+    return nil
+  end
+  local times = {}
+  local healths = {}
+  local retried = 0
+  for c in contestants do times[c.who] = {} end
+  for step in race_order({"kava-base", "kava-this"}, ROUNDS) do
+    local c = contestants[1]
+    if step.who == "kava-this" then c = contestants[2] end
+    if step.warm then
+      local w = raced(c, want, false)
+      if want == nil then want = w.out end
+      print(warm_up_text(c.who, w.ms, w.cpu_ms, w.rss_kb))
+    else
+      local r = raced(c, want, true)
+      push(times[c.who], r.ms)
+      push(healths, r.health)
+      retried = retried + r.retries
+      print(c.who .. ": round " .. step.i .. ": " .. secs(r.ms) .. " " .. usage_text(r.cpu_ms, r.rss_kb))
+    end
+  end
+  local before = spread_of(times["kava-base"])
+  local after = spread_of(times["kava-this"])
+  print("both printed: " .. trim(want))
+  print("kava-base: median " .. spread_text(before))
+  print("kava-this: median " .. spread_text(after))
+  print("box over the timed runs: " .. worst_health_text(worst_health(healths)) .. "; " .. retried .. " refused tries")
+  print("box after: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
+  print("verdict, medians of " .. ROUNDS .. ": " .. verdict_text("kava-this", after, "kava-base", before))
+  return nil
+end
+
+main()
