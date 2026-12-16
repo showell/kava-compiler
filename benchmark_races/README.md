@@ -15,7 +15,11 @@ optimization alone before the big races (and, by name, the big races themselves,
 this checkout's compiler against the module of another checkout's (master's,
 `repos:kava-compiler`, by default), no Roc side. Each takes its size as its
 argument; both modules must print the same. `benchmark_races/run_focused_race.shale`
-runs one, timed as the wasm races are:
+runs one, timed as the wasm races are. First, when the base has
+`commands/kava_to_counted_wasm.ml`, it prints the instructions each module
+executes (wasm/counter.ml's count, the COUNTED gate's, one run each under
+`wasm_counted_host.mjs`): exact, where times on this box differ by about 15%
+run to run, so a small step shows in the count before it shows in the time:
 
     shale benchmark_races/run_focused_race.shale race=division              # the full size: a warm-up, 3 rounds, the verdict
     shale benchmark_races/run_focused_race.shale race=division size=small   # one round, a check
