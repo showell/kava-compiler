@@ -38,7 +38,7 @@ type operation =
   | Remainder
 
 (* The I64 guard's switch: the races decide whether it stays. *)
-let is_i64_guarded = true
+let is_i64_guarded : bool = true
 
 (* What a division needs of the function it is written into. *)
 type writer = {
