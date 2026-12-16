@@ -29,6 +29,11 @@
 -- medians, spreads and verdict. A focused race has no oracle: every run must print
 -- exactly what the base's first run printed. A big race's every run must
 -- print its oracle's output (run_wasm_race.shale's check), so both are equal too.
+-- Before the timing, when the base has commands/kava_to_counted_wasm.ml, both
+-- checkouts compile the program counted too (wasm/counter.ml, the COUNTED
+-- gate's count) and run it once under wasm_counted_host.mjs, and the race
+-- prints the instructions each executed: exact, where this box's times
+-- differ by about 15% run to run, so it shows a small step the timing can't.
 
 use("./race_timing.shale")
 
@@ -46,11 +51,55 @@ function focused()
   }
 end
 
+-- Whether `checkout` can write counted modules (a base from before
+-- commands/kava_to_counted_wasm.ml can't).
+function counts_in(checkout)
+  local path = commands_dir() .. "/kava_to_counted_wasm.ml"
+  if checkout ~= "." then path = checkout .. "/" .. path end
+  return exists(path)
+end
+
 -- `checkout`'s compiler, built there, niced: always, so it is its commit's
 -- (dune builds incrementally, so a current one costs little). Called once
 -- per checkout, one after the other.
 function compiler_ready(checkout)
-  must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/kava_to_wasm.exe"}, {timeout_ms = 600000, tail = 30, nice = 19, cwd = checkout}))
+  local targets = {"./" .. commands_dir() .. "/kava_to_wasm.exe"}
+  if counts_in(checkout) then push(targets, "./" .. commands_dir() .. "/kava_to_counted_wasm.exe") end
+  local argv = {"dune", "build", "--root", "."}
+  for t in targets do push(argv, t) end
+  must(run(argv, {timeout_ms = 600000, tail = 30, nice = 19, cwd = checkout}))
+end
+
+-- The instructions the program executes, compiled counted by `checkout`'s
+-- compiler (wasm/counter.ml, the COUNTED gate's rule) and run once under
+-- wasm_counted_host.mjs: exact, so one run says what the timing's noise can
+-- hide. Gives {count, out}, `out` what the program printed.
+function counted_by(checkout, program, out, given, oracled)
+  if exists(out) then remove(out) end
+  must(run({"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_counted_wasm.exe", "--", real(program), real(dirname(out)) .. "/" .. basename(out)},
+    {timeout_ms = 120000, tail = 30, nice = 19, cwd = checkout}))
+  local argv = {"node", "--no-liftoff", benchmark_races_dir() .. "/wasm_counted_host.mjs", real(out)}
+  for g in given do push(argv, g) end
+  local r = run(argv, {timeout_ms = TIMEOUT_MS, whole = 4000000, nice = 19, want = want_node()})
+  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO_FOCUSED .. ": the counted run of " .. checkout .. "'s module ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  local m = re_find(r.out, "counted ([0-9]+)\n$")
+  if m == nil then fail(WHO_FOCUSED .. ": the counted run of " .. checkout .. "'s module printed no count: " .. sub(r.out, 1, 2000)) end
+  local count = parse_int(m.groups[1])
+  local printed = sub(r.out, 1, m.at - 1)
+  if oracled ~= nil then
+    local verdict = checked(printed, oracled)
+    if not starts_with(verdict, "matched") then fail(WHO_FOCUSED .. ": the counted run of " .. checkout .. "'s module: " .. verdict) end
+  end
+  return {count = count, out = printed}
+end
+
+-- The counts' line: both counts and this one's against the base's, in
+-- tenths of a percent, since a count's small change is real.
+function counts_text(base_count, this_count)
+  local text = "instructions executed: kava-base " .. base_count .. ", kava-this " .. this_count
+  if this_count == base_count then return text .. ", the same" end
+  if this_count < base_count then return text .. ", " .. pm_text(((base_count - this_count) * 1000 + base_count // 2) // base_count) .. " fewer" end
+  return text .. ", " .. pm_text(((this_count - base_count) * 1000 + base_count // 2) // base_count) .. " more"
 end
 
 -- The program compiled by `checkout`'s compiler to `out`. Its path.
@@ -127,6 +176,14 @@ function main()
   local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
   print("focused race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; kava-this " .. commit_of(".") .. "; kava-base " .. base .. " at " .. commit_of(base)
     .. "; node " .. node .. " " .. join(NODE_FLAGS, " ") .. "; modules " .. stat(base_module).size .. " and " .. stat(this_module).size .. " bytes")
+  if counts_in(base) then
+    local cb = counted_by(base, program, dir .. "/base-" .. race .. ".counted.wasm", given, oracled)
+    local ct = counted_by(".", program, dir .. "/this-" .. race .. ".counted.wasm", given, oracled)
+    if ct.out ~= cb.out then fail(WHO_FOCUSED .. ": the counted modules printed differently: " .. json_write(sub(ct.out, 1, 200)) .. " against the base's " .. json_write(sub(cb.out, 1, 200))) end
+    print(counts_text(cb.count, ct.count))
+  else
+    print("instructions executed: not counted, since the base " .. base .. " has no " .. commands_dir() .. "/kava_to_counted_wasm.ml")
+  end
   print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
   local want = nil
   if small then
