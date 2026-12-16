@@ -656,6 +656,11 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       let literal, kind = B.find ctx.constants binding in
       known ctx ~kind literal;
       Some kind
+  (* A top-level constant read as its number literal (Top_constants). *)
+  | Name (_, Local { binding; _ }, _) when B.mem facts.top_constants binding ->
+      let kind = binding_kind_known ctx binding in
+      known ctx ~kind (B.find facts.top_constants binding);
+      Some kind
   | Name (_, slot, _) ->
       let place = place_of_binding ctx (slot_binding slot) in
       place_read ctx place;
