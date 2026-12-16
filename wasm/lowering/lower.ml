@@ -186,6 +186,7 @@ type context = {
   fields : (int * string, int) Hashtbl.t;  (* a replaced site's number and key: its field's local (Scalar_sites) *)
   mutable return_to : return_to;
   constants : (expression * Value_kind.t) B.t;  (* a copy's parameters read as their call's literal (Inlining's Constant) *)
+  proved_items : (int, int) Hashtbl.t;  (* inside a fast copy (Loop_spans): each proved access's offset, its array's items-address local *)
 }
 
 let add ctx instruction = Code.add ctx.code instruction
@@ -483,10 +484,13 @@ type item_index = First_item | Index_i64 of int | Index_i32 of int
 
 (* The address of the item at [index] of the array in local [array], as an
    i32: the one home of an item's place. *)
-let item_address ctx ~array ~index layout =
-  local_get ctx array;
-  numeric ctx Numeric_op.I32_wrap_i64;
-  record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_items_offset;
+let item_address ?items ctx ~array ~index layout =
+  (match items with
+   | Some l -> local_get ctx l
+   | None ->
+       local_get ctx array;
+       numeric ctx Numeric_op.I32_wrap_i64;
+       record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_items_offset);
   let shifted () =
     let shift = Item_layout.shift layout in
     if shift > 0 then (i32_const ctx shift; numeric ctx Numeric_op.I32_shl);
@@ -828,6 +832,17 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       let kind = match Node_kinds.natural facts e with Some k -> k | None -> hint in
       array_made ctx kind items;
       Some kind
+  (* A read Loop_spans proved inside its array, in a fast copy: no check,
+     the items address the local read before the loop. *)
+  | Index { receiver; key; position; _ } when Hashtbl.mem ctx.proved_items position.offset ->
+      let kind = array_kind facts receiver in
+      let layout = item_layout kind in
+      known ctx ~kind:Value_kind.I64 key;
+      let i = new_local ctx Value_kind.I64 in
+      local_set ctx i;
+      item_address ~items:(Hashtbl.find ctx.proved_items position.offset) ctx ~array:i ~index:(Index_i64 i) layout;
+      item_loaded ctx layout ~offset:0;
+      Some (item_kind kind)
   | Index { receiver; key; position; _ } ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
@@ -1216,7 +1231,8 @@ and item_value ctx kind v =
 (* `a[i] = v` as a value: the array, the index and the value walked in
    order (the design's 3.9), then the store's check, after the value (which
    may push), then the store (Item_stores), which overwrites inside the
-   array and appends at its length. Leaves the value stored. *)
+   array and appends at its length; in a fast copy, a store Loop_spans
+   proved has neither check nor append. Leaves the value stored. *)
 and item_stored ctx ~receiver ~key ~stored ~position =
   let kind = array_kind ctx.shared.facts receiver in
   let layout = item_layout kind in
@@ -1230,13 +1246,14 @@ and item_stored ctx ~receiver ~key ~stored ~position =
   known ctx ~kind:item stored;
   let x = new_local ctx item in
   local_set ctx x;
-  item_trap_checked ctx position Trap.Stored ~array:a ~index:i;
+  let proved = Hashtbl.find_opt ctx.proved_items position.offset in
+  if proved = None then item_trap_checked ctx position Trap.Stored ~array:a ~index:i;
   let writer : Item_stores.writer =
     { code = ctx.code;
-      address = (fun () -> item_address ctx ~array:a ~index:(Index_i64 i) layout);
+      address = (fun () -> item_address ?items:proved ctx ~array:a ~index:(Index_i64 i) layout);
       push = (fun () -> array_call ctx (Item_layout.push_routine layout)) }
   in
-  Item_stores.stored writer layout ~array:a ~index:i ~value:x;
+  Item_stores.stored writer layout ~proved:(proved <> None) ~array:a ~index:i ~value:x;
   local_get ctx x
 
 (* The check of the item trap kava proved at [position]; one it didn't is
@@ -1763,10 +1780,54 @@ and switched ctx discriminant cases =
   ctx.loops <- List.tl ctx.loops;
   Code.end_ ctx.code exit_label
 
+(* A loop Loop_spans proves, placed twice: the span test (the index at
+   least 0, the limit at most each array's length), then `if` the fast copy,
+   each array's items address read once before it, its proved accesses with
+   no check; `else` the loop as it was, which traps where it always did. The
+   fast copy meets its traps as an inlined copy does (Lower_traps' copying
+   mode), so each trap's one outcome is the checked copy's. Not inside a
+   fast copy (it is innermost), nor for a loop Pass_reset marks. *)
+and loop ctx s ~labels ~test_first ~body ~update ~test_after =
+  let pass_proved = match ctx.shared.frees with Some frees -> Pass_reset.is_proved frees.passes s | None -> false in
+  match if Hashtbl.length ctx.proved_items = 0 && not pass_proved then Loop_spans.of_loop ctx.shared.facts s else None with
+  | None -> loop_placed ctx s ~labels ~test_first ~body ~update ~test_after
+  | Some plan ->
+      place_read ctx (place_of_binding ctx plan.index);
+      add ctx (Wasm_instr.I64_const 0L);
+      numeric ctx Numeric_op.I64_ge_s;
+      List.iter
+        (fun a ->
+          known ctx ~kind:Value_kind.I64 plan.limit;
+          place_read ctx (place_of_binding ctx a);
+          array_length ctx;
+          numeric ctx Numeric_op.I64_le_s;
+          numeric ctx Numeric_op.I32_and)
+        plan.arrays;
+      let label = Code.if_ ctx.code Block_type.Empty in
+      let items =
+        List.map
+          (fun a ->
+            let l = new_typed_local ctx Value_type.I32 in
+            place_read ctx (place_of_binding ctx a);
+            numeric ctx Numeric_op.I32_wrap_i64;
+            record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_items_offset;
+            local_set ctx l;
+            (a, l))
+          plan.arrays
+      in
+      List.iter (fun (offset, a) -> Hashtbl.replace ctx.proved_items offset (snd (List.find (fun (b, _) -> Binding.compare a b = 0) items))) plan.accesses;
+      Lower_traps.copy_entered ctx.shared.census;
+      loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;
+      Lower_traps.copy_left ctx.shared.census;
+      Hashtbl.reset ctx.proved_items;
+      Code.else_ ctx.code label;
+      loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;
+      Code.end_ ctx.code label
+
 (* A loop: an exit block, a loop, the test before the body (it leaves when
    false), the body in a continue block, the update, the test after, then
    back to the top. *)
-and loop ctx s ~labels ~test_first ~body ~update ~test_after =
+and loop_placed ctx s ~labels ~test_first ~body ~update ~test_after =
   let mark = pass_marked ctx s in
   let exit_label = Code.block ctx.code Block_type.Empty in
   let top = Code.loop ctx.code Block_type.Empty in
@@ -1808,7 +1869,7 @@ let finished ctx ~parameters =
 let context shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
-    return_to = Function_end; constants = B.create 4 }
+    return_to = Function_end; constants = B.create 4; proved_items = Hashtbl.create 4 }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each

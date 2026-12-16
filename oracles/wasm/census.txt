@@ -150,6 +150,8 @@ oracles/wasm/extra/inline-nested.kava	3 traps: 3 checked, 0 kept, 0 elided
 oracles/wasm/extra/inline-returns.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/literal-answer-arithmetic.kava	5 traps: 5 checked, 0 kept, 0 elided
 oracles/wasm/extra/literal-fold.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/loop-spans-alias.kava	10 traps: 10 checked, 0 kept, 0 elided
+oracles/wasm/extra/loop-spans-exits.kava	20 traps: 20 checked, 0 kept, 0 elided
 oracles/wasm/extra/loops-labelled.kava	7 traps: 7 checked, 0 kept, 0 elided
 oracles/wasm/extra/math-constants-division.kava	3 traps: 2 checked, 1 kept, 0 elided
 oracles/wasm/extra/math-integers.kava	7 traps: 6 checked, 1 kept, 0 elided
@@ -201,6 +203,7 @@ oracles/wasm/extra/trap-item-read-strings.kava	3 traps: 3 checked, 0 kept, 0 eli
 oracles/wasm/extra/trap-item-store-negative.kava	4 traps: 4 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-item-store-past.kava	4 traps: 4 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-item-store-strings.kava	5 traps: 5 checked, 0 kept, 0 elided
+oracles/wasm/extra/trap-loop-span-past.kava	7 traps: 7 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-math-abs-i32.kava	3 traps: 3 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-to-i32-low.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-to-i32.kava	1 traps: 1 checked, 0 kept, 0 elided

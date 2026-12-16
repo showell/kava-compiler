@@ -1,0 +1,14 @@
+// Two bindings naming one array inside a versioned loop: each store
+// through a is seen by the next trip's read through c, as before.
+function running(a: i64[]): void {
+  const c: i64[] = a;
+  for (let i: i64 = 1; i < a.length; i++) {
+    a[i] = c[i - 1] + c[i];
+  }
+}
+function main(): void {
+  const a: i64[] = [1, 2, 3, 4];
+  running(a);
+  console.log(a[0], a[1], a[2], a[3]);
+}
+main();

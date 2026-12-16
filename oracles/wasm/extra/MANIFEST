@@ -30,6 +30,8 @@ inline-nested.kava
 inline-returns.kava
 literal-answer-arithmetic.kava
 literal-fold.kava
+loop-spans-alias.kava
+loop-spans-exits.kava
 loops-labelled.kava
 math-constants-division.kava
 math-integers.kava
@@ -81,6 +83,7 @@ trap-item-read-strings.kava
 trap-item-store-negative.kava
 trap-item-store-past.kava
 trap-item-store-strings.kava
+trap-loop-span-past.kava
 trap-math-abs-i32.kava
 trap-to-i32-low.kava
 trap-to-i32.kava

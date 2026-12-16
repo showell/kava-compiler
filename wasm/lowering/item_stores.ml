@@ -26,9 +26,16 @@ let held w layout value =
   if layout = Item_layout.Integer_doubles then add w (Wasm_instr.Numeric Numeric_op.F64_convert_i64_s)
 
 (* `a[i] = v`: the array's boxed value in local [array], the i64 index in
-   local [index], the value in local [value] as its item kind. Leaves
-   nothing. *)
-let stored (w : writer) layout ~array ~index ~value =
+   local [index], the value in local [value] as its item kind; [proved]
+   when Loop_spans proved the index inside the array, so the item is
+   written where it lies with no test. Leaves nothing. *)
+let stored (w : writer) layout ~proved ~array ~index ~value =
+  if proved then begin
+    w.address ();
+    held w layout value;
+    add w (Wasm_instr.Store (Item_layout.store layout ~offset:0))
+  end
+  else begin
   local_get w index;
   local_get w array;
   add w (Wasm_instr.Numeric Numeric_op.I32_wrap_i64);
@@ -44,3 +51,4 @@ let stored (w : writer) layout ~array ~index ~value =
   w.push ();
   add w Wasm_instr.Drop;
   Code.end_ w.code inside
+  end
