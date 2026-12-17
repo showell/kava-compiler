@@ -100,6 +100,16 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### Division widths from ranges (A2), measured and not built (2026-12-17, night)
+
+The nibble lane's last planned step would have used range facts to divide in 32 bits (unsigned, no zero test) wherever the operands are proved to fit. Its ceiling was measured first, on the prod box, with a throwaway switch giving the best case (`run_focused_race box=prod` against master 5b807df3, medians of 3, never committed):
+
+- **squares** (guarded variable divisions made plain unsigned i32): 41% and 23% slower under `--no-liftoff` in two runs, inside the spread under defaults, with 0.3% fewer instructions. The guard's speed on squares is not simply a 32-bit divide beating a 64-bit one.
+- **fib:** no hot division (`rest % 2` runs once).
+- **nibble:** 7% to 32% faster under `--no-liftoff` and 11% faster to 3% slower under defaults across runs, with 9.4% more instructions: not told apart on a box whose spreads were 20-47% that hour.
+
+A2 is not built: its soundness surface (interprocedural ranges) buys no measured gain. Re-measure nibble alone on a quiet box before reopening it.
+
 ### The three races against Roc, full size, on the prod box, both flag sets (2026-12-17, night)
 
 kava-compiler 40f26b8d (if-conversion, range facts, outlining, the nibble lane's division and unroll, the division guard by divisor kind; f919db03 since, which changes no generated code); Roc 0.1.0_RC1, the same Roc sources; node v22.23.2; `run_wasm_race.shale race=<race>` (full size) on the prod box, one after another, a warm-up and 3 rounds each, the four runs taking turns. Every run matched its oracle.
