@@ -18,15 +18,15 @@ wasm race's own record.
 
 | here | what |
 |---|---|
-| `benchmark_kava_programs/rocco.kava` | the kava contestant, a port of roc-js-interpreter's benchmark_roc_programs/rocco.roc with RoccoVector.roc, RoccoRotation.roc and RoccoPose.roc (Rocco's packages/linalg/ Vec3, Quat and Pose at b1194ae, in F64) |
-| the Roc contestant | not built yet: rocco.roc and its three files with a wasm wrapper, as bank_race_wasm.roc is bank_race.roc's |
+| `benchmark_kava_programs/rocco.kava` | the kava contestant, a port of roc-js-interpreter's benchmark_roc_programs/rocco.roc with RoccoVector.roc, RoccoRotation.roc and RoccoPose.roc (Rocco's packages/linalg/ Vec3, Quat and Pose at b1194ae, in F64), a copy of its corpus program `oracles/wasm/extra/rocco.kava` (held to it byte for byte by run_wasm_race.shale) |
+| `benchmark_roc_programs/rocco_wasm.roc`, `RoccoVector.roc`, `RoccoRotation.roc`, `RoccoPose.roc` | the Roc contestant: rocco.roc's definitions byte for byte, its `main!` made `race_bytes` on wasm_platform/, and its three Rocco files byte for byte (benchmark_races/README.md, "What is where") |
+| `benchmark_races/wasm_race_contestants.shale` | the RACES entry (`40 63 1000`, `3000 63 1000`, `60000 63 1000`) and `ROCCO_CHECKSUMS`, the oracle |
 
-**It doesn't compile yet.** kava refuses its first index read of the
-pose arrays, `turned(lent locals[i], ...)`: `an item read of a { position:
-..., rotation: ... }[] would share the item, which can change` (line 231).
-It waits on item loans part B (docs/ITEM_LOANS.md), the loan
-`f(lent worlds[k])`, and so on its parts A1 and A2. "What still blocks
-it", below, lists everything.
+    shale benchmark_races/run_wasm_race.shale race=rocco size=small    # a check
+    shale benchmark_races/run_wasm_race.shale race=rocco size=middle   # 3,000 rounds: a provisional verdict, until the full size
+
+The port compiles since item loans part B landed (master d9133a7f). The
+corpus copy runs at `2 63 1000` in scripts/wasm_programs_compare.shale.
 
 The sizes are the run's three arguments, ROUNDS, NODES and POINTS, in
 rocco.roc's order, so no compiler knows them before the run; with none,
@@ -35,7 +35,7 @@ the run is the full size.
 | size | arguments | checksum |
 |---|---|---|
 | small | `40 63 1000` | -27649710216 |
-| medium | `3000 63 1000` | -2182098052971 |
+| medium (the race's `middle`) | `3000 63 1000` | -2182098052971 |
 | full | `60000 63 1000` | -42564921633626 |
 
 **The oracle** is node over the port's strip (each run prints
@@ -44,12 +44,48 @@ run on 2026-12-17 at roc-js-interpreter's three sizes, named as it names them. A
 rocco.js and rocco.roc printed (-27649710216 and -205615632042, its README),
 and at 1, 40 and 300 rounds and at `5 10 37` and `7 1 5` the strip's output
 is rocco.js's, byte for byte (rocco.js's constants set to each size). The medium and full checksums were checked independently too: roc-js-interpreter's rocco.js, run by node from its own folder with ROUNDS set to 3,000 and 60,000, prints the same two. rocco.js differs from rocco.roc only where the checksum can't see it (a reused array of draws, worlds that share the locals' objects until a frame overwrites them, Math.trunc of a number for `to_i64_wrap`), and its checksum equals the Roc's at 40 and 300 rounds.
-kava_strip refuses the port until part B, as typing does, so the strip was
-made from a copy of the port with each of its 8 pose loans
-(`lent locals[i]` and the like) replaced by a held pose of its own, then
-the 8 reads written back into the strip text; the strip of the port
-itself will be that text, since strip mode deletes `lent`
-(ITEM_LOANS.md, "The targets").
+Before part B, kava_strip refused the port, so the first oracle was
+made from a copy with each of its 8 pose loans replaced by a held pose,
+the 8 reads written back into the strip text; the port's own strip, once
+it compiled, printed the same at every size above, and so did kava-wasm.
+Both contestants must print the checksum's two lines exactly, every run.
+
+**The full size waits on memory.** kava-wasm hands back none of the
+records a routine returns (the discovery of 2026-12-17: Escapes is one
+class per program, and `rotationRotate(points[j], ...)` puts the scene's
+items in the helpers' class), and an overwritten pose in `locals[i] = ...`
+and `worlds[i] = ...` isn't freed either. So kava-wasm's memory grows
+about 1 MB a round: node's peak was 93 MB at 40 rounds, 364 MB at 300,
+1.1 GB at 1,000, 2.1 GB at 2,000, 3.1 GB at 3,000 and 3.7 GB at 3,500, and
+at 4,500 the module stops, `kava: out of memory: the heap can't grow past
+what wasm32's memory holds` (/usr/bin/time, `--no-liftoff`, 2026-12-17).
+roc-wasm's peak is 53 MB at every size, 60,000 rounds included. The middle
+size is 3,000 rounds, roc-js-interpreter's medium and the most that fits;
+60,000 waits on kava-wasm's frees of a call's result (or small records
+returned without the heap), and the frees at the store.
+
+**The middle size carries little start-up.** roc-wasm's module is 22 KB and
+kava-wasm's 29 KB, so neither side's compile is a large share; roc-wasm's
+whole run at 3,000 rounds is 0.14 s, about 0.12 s of it the process's
+start (its time at 1 round).
+
+## A first timing, on this box (2026-12-17, not the verdict)
+
+`run_wasm_race.shale race=rocco size=middle box=here` at b9e5ffcf (Roc
+0.1.0_RC1, node v22.23.2, load 0.44 to 0.56, steal at most 0.3%), a
+warm-up and 3 rounds each, every run matched. Medians of 3:
+
+| flags | roc-wasm median (spread) | kava-wasm median (spread) | ratio |
+|---|---|---|---|
+| `--no-liftoff` | 0.14 s (45.8%) | 2.85 s (22.4%) | kava-wasm 20.06x slower |
+| defaults | 0.15 s (4.7%) | 2.77 s (1.5%) | kava-wasm 18.72x slower |
+
+Past the start-up the gap is wider: roc-wasm ran 60,000 rounds in 1.08 s
+(about 16 µs a round), kava-wasm about 0.9 ms a round (its 3,000-round
+median less its 40-round time, over 2,960 rounds). Roc allocates nothing in
+a frame; kava-wasm allocates every record a routine returns, over 8,000 a
+round, and grows its memory to 3 GB doing it. The verdict is the prod
+box's (docs/RACES.md), not yet run.
 
 ## The fair-fight audit (2026-12-17)
 
@@ -89,10 +125,3 @@ and their order; the parent's index, `divTrunc(i - 1, 2)` against Roc's
 8. **Index checks.** Roc's `item_at` crashes on a miss, kava's read traps; both check every read. A loan keeps the read's bounds test (ITEM_LOANS.md, "Cost").
 9. **Floats.** Both are F64; `Math.sqrt` and `F64.sqrt` are wasm's `f64.sqrt`, `Math.abs` and `F64.abs` its `f64.abs`, and wasm has no fused multiply-add. Whether Roc's wasm32 build uses simd128 (its x86 build vectorised the point loop with AVX2) is to be checked when its contestant is built.
 10. **Output.** kava prints each line with `console.log`; Roc answers its bytes at the end. Two lines, so neither costs.
-
-## What still blocks it
-
-1. **Typing: the 8 loans of a pose.** Lines 231, 233, 235 (two), 238 and 242 in `frame`, and 271 and 272 in `main` (`lent made.locals[i]`): an index read of a `Pose[]`, refused today (LANGUAGE.md, section 2.6). Lifted by item loans part B, which rests on A1 and A2. Each root is held, as B requires: `locals` and `worlds` are `inout` parameters, `given` a `lent` one, `made` an `own const`. The loans of `given.spins[i]`, `given.axes[i]` and `given.points[j]` (records of numbers) are accepted today.
-2. **A1, when it is built,** judges every store into a held value; the port is written for it (every stored value is a literal of numbers or a call declared `): own`, as ITEM_LOANS.md's "What a pose-tree port needs" lists), but that can't be checked until A1 exists.
-3. **Nothing else in the front end, the types, ownership or wasm.** With each pose loan replaced by a held pose of its own, the copy passes kava_strip and kava_to_wasm (kava-compiler 12ec12c6), and its wasm module prints what node prints over its strip.
-4. **Memory, the full size: not a refusal.** That copy's module peaked at 93 MB at 40 rounds and 468 MB at 400 (/usr/bin/time, node `--no-liftoff`): about 1 MB a frame, since kava-wasm frees none of the records the routines return (the discovery of 2026-12-17: Escapes is one class per program, and `quatRotate(points[j], ...)` puts the scene's items in the helpers' class). So 3,000 rounds would come near wasm32's 4 GiB and 60,000 can't run. Lifted by kava-wasm's frees of a call's result (or returning small records without the heap), not by loans; the overwritten poses in `locals[i] = ...` and `worlds[i] = ...` must be freed at the store too.

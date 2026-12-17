@@ -40,8 +40,8 @@ end
 -- record a call returns is handed back (benchmark_races/rocco/README.md), so
 -- its memory grows about 1 MB a round (1.1 GB at 1,000 rounds, 3.2 GB at
 -- 3,000, node's peak, 2026-12-17) and 60,000 can't fit wasm32's 4 GiB. Its
--- middle is 3,000 rounds, roc-js-interpreter's medium (2.7 s under
--- --no-liftoff, unpinned), the most that fits.
+-- middle is 3,000 rounds, roc-js-interpreter's medium (2.85 s under
+-- --no-liftoff, the median of 3 on this box), the most that fits.
 function races()
   return {
     nibble = {kava = benchmark_kava_programs_dir() .. "/nibble_machine.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, middle = {"2500"}, small = {"300"}},
