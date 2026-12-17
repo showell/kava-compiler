@@ -126,7 +126,9 @@ let division_tests census (trap : Trap.t) : division_tests =
    sum, a difference, a compound `+=` or `-=` or a step proved inside it
    (Range_facts); a division whose tests are both left out
    (division_tests: a nonzero literal divisor, and for an i32's quotient
-   one that isn't -1). The one home of that answer, for every backend:
+   one that isn't -1); an i64's negation, which never overflows (its range
+   is symmetric, ±(2^53 - 1): LANGUAGE.md 2.3), while an i32's can
+   (-(-2^31)). The one home of that answer, for every backend:
    wasm's Lower.binary_applied writes by it and If_conversion reads it, so
    an elision added here reaches both. *)
 let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : bool =
@@ -137,4 +139,5 @@ let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : 
       let tests = division_tests census trap in
       tests.zero_tested || tests.overflow_tested
   | Integer_trap (Overflow, _), Some (Add | Subtract) | Integer_trap ((Compound _ | Stepped _), _), _ -> not (Range_facts.is_safe census.ranges trap)
+  | Integer_trap (Negated, I64), _ -> false
   | _ -> true

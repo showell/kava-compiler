@@ -1502,10 +1502,14 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       | Integer -> (
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Negated, _) -> true | _ -> false in
           match trap_found ctx position ~is_wanted with
-          | Some trap ->
+          | Some trap when Trap_census.is_written ctx.shared.census trap None ->
               known ctx ~kind operand;
               Lower_traps.negated_checked (emitter ctx) ctx.shared.census trap;
               Some Value_kind.Integer
+          | Some trap ->
+              (* An i64's negation never overflows: its check elided. *)
+              Trap_census.recorded ctx.shared.census trap Trap_census.Elided;
+              add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.Integer
           | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.Integer)
       | _ -> known ctx ~kind:Value_kind.Number operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.Number)
   | Unary { operator = Plus; operand; _ } -> value ctx operand

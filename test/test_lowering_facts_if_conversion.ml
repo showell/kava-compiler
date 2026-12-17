@@ -68,8 +68,10 @@ let () =
     (shape (plant "i64" "return t ? x + 1 : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   check "a sum Range_facts proves (its check elided, Trap_census.is_written): a select"
     (shape (plant "i64" "const c: i64 = 5; return t ? c + 1 : y;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
-  check "near miss: an integer's negation (its check): a branch"
-    (shape (plant "i64" "return t ? -x : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "an i64's negation (its check elided, Trap_census.is_written): a select"
+    (shape (plant "i64" "return t ? -x : 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: an i32's negation (its check): a branch"
+    (shape (plant ~before:"function h(k: i32, t: boolean): i32 { return t ? -k : 0; }\n" "i64" "return toI64(h(2, t));")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: a sum inside a product (the inner check): a branch"
     (shape (plant "i64" "return t ? (x + y) * 2 : 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
   check "a product of numbers: a select"

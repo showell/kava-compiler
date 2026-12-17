@@ -185,5 +185,9 @@ let () =
     (census (plant "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; }")) "3 traps, 2 checked, 0 kept, 1 elided";
   check "identity: a twin sum at one offset stops loudly" (twin_sum (plant "t = t + 1;") ~twin:true) "stopped, naming the sum's byte";
   check "near miss: no twin" (twin_sum (plant "t = t + 1;") ~twin:false) "sites found";
+  (* An i64's negation never overflows (its range is symmetric): its check
+     elided (Trap_census.is_written); an i32's can (-(-2^31)). *)
+  check "an i64's negation: its check elided" (census (plant "t = -n;")) "1 traps, 0 checked, 0 kept, 1 elided";
+  check "near miss: an i32's negation is checked" (census (plant "const j: i32 = -k;\nt = toI64(j);")) "2 traps, 1 checked, 1 kept, 0 elided";
   Printf.printf "LOWERING FACTS RANGE FACTS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
