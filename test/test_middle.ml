@@ -1665,32 +1665,10 @@ let () =
       (String.concat ", " (List.map (fun name -> name ^ ": i64") names)) (String.concat " + " names) (String.concat ", " names) (String.concat ", " names)
   in
   check "a claim over 30 parameters is measured" (found_of_outcome (claimed 30) = "found");
-  (* The hazard is a scan that allocates nothing, so it is held by CPU
-     time. Each size does the same total work, 500 roots 16 times as often
-     as 8000, so both sides run long enough to time; the ratio is the time
-     a root takes at 8000 over at 500: linear 1 (up to about 3 on a busy
-     box, from caches), quadratic 16, and a regression fails in seconds
-     rather than hanging. Each side is the least of three rounds, each on
-     a settled heap, since dune test runs the suites in parallel. *)
-  let claim_seconds n repetitions =
-    let reader = facts_of (claimed n) in
-    let round () =
-      Gc.full_major ();
-      let before = Sys.time () in
-      for _ = 1 to repetitions do
-        let _ : (unit, Refusal.t) result = Rules_on_reader.claims_measured reader in
-        ()
-      done;
-      Sys.time () -. before
-    in
-    let first = round () in
-    let second = round () in
-    Float.min first (Float.min second (round ()))
-  in
-  let small = claim_seconds 500 320 in
-  let large = claim_seconds 8000 20 in
-  let ratio = large /. Float.max 1e-6 small in
-  check (Printf.sprintf "a claim's roots are found by a table: a root's time at 8000 roots over at 500, %.2f (bound 6, linear 1, quadratic 16)" ratio) (ratio <= 6.0)
+  (* The hazard is a scan that allocates nothing; scripts/compiler_growth.shale
+     holds its growth by the instructions claims_measured executes
+     (test/growth_counted.ml's `claims`), which no load on the box moves. *)
+  ()
 
 (* F8: the class table beside the tree. Each class's entry as one line:
    its keyword's offset, its name and parent, its constructor's and maker's
@@ -2599,19 +2577,6 @@ let () =
      twin below holds that walk's growth. *)
   let program n = "const a = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
   let read_once text = match Kava_program.read ~file:"t.kava" text with Ok read -> ignore (List.length read.expect_traps) | Error _ -> () in
-  (* The least CPU time of five runs, as typed's twin below takes it: load
-     on the box only adds time, so the least run is the one closest to the
-     work's own cost (the median of three read 8.76 once while two lanes
-     built, past the bound). *)
-  let seconds n =
-    let text = program n in
-    let once () =
-      let started = Sys.time () in
-      read_once text;
-      Sys.time () -. started
-    in
-    List.fold_left Float.min infinity (List.init 5 (fun _ -> once ()))
-  in
   let words n =
     let text = program n in
     Gc.full_major ();
@@ -2624,15 +2589,12 @@ let () =
    | Error refusal -> same_text "the growth program reads" refusal.why "");
   (* Words hold what read allocates, the same on every run: linear 4,
      quadratic 16. They can't see a square scan that allocates nothing (C3
-     once matched each statement against every expect's span), so time
-     holds that too, the least of five. *)
+     once matched each statement against every expect's span), so
+     scripts/compiler_growth.shale holds that by the instructions read
+     executes (test/growth_counted.ml's `read`). *)
   let word_ratio = words 32_000 /. Float.max (words 8_000) 1.0 in
   if word_ratio >= 6.0 then Printf.printf "read at 32000 expects against 8000: words ratio %.2f\n" word_ratio;
-  check "read at 32,000 expects allocates under 6 times its words at 8,000 (linear 4, quadratic 16)" (word_ratio < 6.0);
-  let small = seconds 8_000 and large = seconds 32_000 in
-  let ratio = large /. Float.max small 0.001 in
-  if ratio >= 8.0 then Printf.printf "read at 32000 expects against 8000: least-of-5 ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
-  check "read at 32,000 expects takes under 8 times its time at 8,000, least of five (a square would be 16)" (ratio < 8.0)
+  check "read at 32,000 expects allocates under 6 times its words at 8,000 (linear 4, quadratic 16)" (word_ratio < 6.0)
 
 (* ---- A literal argument of a number-valued Math call is settled to
    number, as the integer branch's are: its operation has a row ---- *)
@@ -2657,18 +2619,6 @@ let () =
   (* The twin of read's growth: a typed program, so the type rules' walk
      meets each expect (Typing_walk.expect_held) and finds its span. *)
   let program n = "const a: number = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
-  (* The least CPU time of five runs: load on the box only adds time, so
-     the least run is the one closest to the work's own cost (the median of
-     three once read 7.5 under load, past the bound). *)
-  let seconds n =
-    let text = program n in
-    let once () =
-      let started = Sys.time () in
-      (match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error _ -> ());
-      Sys.time () -. started
-    in
-    List.fold_left Float.min infinity (List.init 5 (fun _ -> once ()))
-  in
   let words n =
     let text = program n in
     Gc.full_major ();
@@ -2680,18 +2630,11 @@ let () =
   (* Words hold what typing allocates: linear 4, quadratic 16; it measured
      4.02. They can't see the hazard this check was written for, a square
      search over the expects that allocates nothing (planted again, it read
-     4.02 too), so time holds that, the least of five: the linear walk
-     measured 3.6 to 4.6, with the box loaded or not, and the planted
-     search 8.3. The bound is 6, not read's 8: at these sizes the walk's
-     linear work still dominates. At 4,000 against 16,000 the planted
-     search read only 6.1 to 7.2, too near the bound, so the sizes stay. *)
+     4.02 too), so scripts/compiler_growth.shale holds that by the
+     instructions typing executes (test/growth_counted.ml's `typed`). *)
   let word_ratio = words 32_000 /. Float.max (words 8_000) 1.0 in
   if word_ratio >= 6.0 then Printf.printf "typed at 32000 expects against 8000: words ratio %.2f\n" word_ratio;
-  check "typed at 32,000 expects allocates under 6 times its words at 8,000 (linear 4, quadratic 16)" (word_ratio < 6.0);
-  let small = seconds 8_000 and large = seconds 32_000 in
-  let ratio = large /. Float.max small 0.001 in
-  if ratio >= 6.0 then Printf.printf "typed at 32000 expects against 8000: least-of-5 ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
-  check "typed at 32,000 expects takes under 6 times its time at 8,000, least of five (a square search measured 8.3)" (ratio < 6.0)
+  check "typed at 32,000 expects allocates under 6 times its words at 8,000 (linear 4, quadratic 16)" (word_ratio < 6.0)
 
 (* ---- The canvas host's functions in typed code (Builtin_table's
    `canvas` rows): each called right is typed, beside its near misses, a

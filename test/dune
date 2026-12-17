@@ -285,3 +285,12 @@
  (deps ../benchmark_kava_programs/rocco.kava)
  (libraries lowering_facts wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; One compiler workload at a size (growth_counted.ml), counted under
+; callgrind by scripts/compiler_growth.shale: the growth checks whose
+; hazard is a scan that allocates nothing, held by instructions, not time.
+(executable
+ (name growth_counted)
+ (modules growth_counted)
+ (libraries roc compiler middle)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

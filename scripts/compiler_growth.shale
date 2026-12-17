@@ -1,0 +1,69 @@
+-- scripts/compiler_growth.shale: the compiler's growth checks whose
+-- hazard is a scan that allocates nothing (words, which test/ holds, can't
+-- see one), held by the instructions the work executes. From the
+-- repository's root:
+--
+--   shale scripts/compiler_growth.shale
+--
+-- Each probe is a workload of test/growth_counted.ml, run once at N and once
+-- at 4N under valgrind's callgrind, which counts only the instructions
+-- inside its counted_work (--toggle-collect), so the input's build and
+-- read are left out. A count is the same on every run, whatever else the
+-- box is doing: the verdict reads no clock. A probe fails when its count
+-- grows more than its bar from N to 4N (linear 4, quadratic 16).
+--
+-- The one clock: a run is stopped after RUNAWAY_MS of wall time, so a
+-- quadratic regression ends rather than hangs; a stopped run fails as a
+-- runaway, not as slow. A linear probe's 4N run takes about 10 s.
+
+const WHO = "scripts/compiler_growth.shale"
+const PROBE = build_default() .. "/test/growth_counted.exe"
+const RUNAWAY_MS = 300000
+
+-- Each probe: its name in growth_counted.ml, its N, its bar in tenths, and
+-- what it holds. Measured at these N: claims 4.0, read 4.2, typed 4.0.
+const PROBES = {
+  {name = "claims", n = 1000, bar_tenths = 80, holds = "a claim's roots are found by a table (Rules_on_reader.claims_measured)"},
+  {name = "read", n = 1000, bar_tenths = 80, holds = "Kava_program.read meets each expect once (C3 once matched each statement against every expect's span)"},
+  {name = "typed", n = 1000, bar_tenths = 60, holds = "the type rules' walk finds each expect's span once (Typing_walk.expect_held)"},
+}
+
+-- [n] tenths as `a.b`.
+function tenths(n)
+  return tostring(n // 10) .. "." .. tostring(n % 10)
+end
+
+-- The instructions [name]'s work executes at [n], counted by callgrind.
+function counted(name, n)
+  local stage = name .. " at " .. n
+  local r = run({"valgrind", "--tool=callgrind", "--callgrind-out-file=/dev/null", "--toggle-collect=*counted_work*", PROBE, name, tostring(n)}, {timeout_ms = RUNAWAY_MS, tail = 40})
+  if r.ended == "timeout" then fail(WHO .. ": " .. stage .. ": a runaway, stopped after " .. RUNAWAY_MS .. " ms under callgrind (a linear probe takes seconds)") end
+  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": " .. stage .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. r.out) end
+  local found = re_lines(r.out, "Collected : [0-9]+$")
+  if #found ~= 1 then fail(WHO .. ": " .. stage .. ": no callgrind Collected line in its output: " .. r.out) end
+  local count = parse_int(re_find(found[1].text, "[0-9]+$").text)
+  if count < 100000 then fail(WHO .. ": " .. stage .. ": only " .. count .. " instructions counted: is counted_work still the function the work runs in?") end
+  return count
+end
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./test/growth_counted.exe"}, {timeout_ms = 600000, tail = 20}))
+  local failed = {}
+  for probe in PROBES do
+    local at_n = counted(probe.name, probe.n)
+    local at_4n = counted(probe.name, 4 * probe.n)
+    local ratio = (at_4n * 10) // at_n
+    local said = probe.name .. ": instructions grow " .. tenths(ratio) .. " times from N = " .. probe.n .. " to 4N (" .. at_n .. " to " .. at_4n .. "; bar " .. tenths(probe.bar_tenths) .. ", linear 4, quadratic 16): " .. probe.holds
+    if ratio > probe.bar_tenths then
+      print("FAIL " .. said)
+      push(failed, probe.name)
+    else
+      print("ok   " .. said)
+    end
+  end
+  if #failed > 0 then fail(WHO .. ": " .. #failed .. " probe(s) failed: " .. join(failed, ", ")) end
+  print("compiler growth: " .. #PROBES .. " probes linear, counted")
+  return nil
+end
+
+main()

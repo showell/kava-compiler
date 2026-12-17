@@ -657,6 +657,22 @@ function gate_three(misses)
     fail(WHO .. ": 3 linear-time tripwires printed no ok line")
   end
   print(join(trip_said, "\n") .. " (" .. trip.ms .. " ms in all)")
+  -- The compiler's growth checks whose hazard is a scan that allocates
+  -- nothing (scripts/compiler_growth.shale, test/growth_counted.ml): each
+  -- workload at N and 4N, held by the instructions it executes, counted by
+  -- callgrind, so load on the box cannot move a verdict. About 25 s.
+  local growth = run({"shale", "scripts/compiler_growth.shale"}, {timeout_ms = 600000, tail = 30})
+  if growth.ended ~= "exit" or growth.code ~= 0 then
+    print(growth.out)
+    fail(WHO .. ": 3 compiler growth failed")
+  end
+  local growth_said = {}
+  for h in re_lines(growth.out, "^ok   ") do push(growth_said, "ok   3 " .. sub(h.text, 6)) end
+  if #growth_said == 0 then
+    print(growth.out)
+    fail(WHO .. ": 3 compiler growth printed no ok line")
+  end
+  print(join(growth_said, "\n") .. " (" .. growth.ms .. " ms in all)")
   return nil
 end
 
