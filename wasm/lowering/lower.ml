@@ -1303,64 +1303,60 @@ let owners_released_at_return ctx =
   scopes_released ctx ~depth:0;
   walks_released ctx ~depth:0
 
-(* What a for-of over an owner or a part of one keeps from before the
-   loop's blocks: the walk's flag (walk.deferred), made 0 there so each time
-   the loop is met it starts clear, and, for a part, the owner's value read
-   there (walk.walked_local); a walk of the owner's own name keeps its
-   iterable's local instead. *)
-type walk_start = { flag : int; owner_value : int option }
+(* What a for-of keeps from before the loop's blocks for each owner its
+   iterable may reach (Ownership_freeze.roots: a part of one, or either arm
+   of a conditional, each): the walk's flag (walk.deferred), made 0 there so
+   each time the loop is met it starts clear, and the owner's value read
+   there (walk.walked_local), or none when the iterable is the owner's own
+   name, whose iterable's local is that value. *)
+type walk_start = { owner : Binding.t; flag : int; owner_value : int option }
 
-let walk_started ctx (iterable : expression) : walk_start option =
-  match Owned_frees.root_binding iterable with
-  | Some binding when released_plan ctx binding <> None ->
-      let flag = new_typed_local ctx Value_type.I32 in
-      i32_const ctx 0;
-      local_set ctx flag;
-      let owner_value =
-        match iterable with
-        | Name _ -> None
-        | _ ->
-            let place = place_of_binding ctx binding in
-            let l = new_local ctx (place_kind place) in
-            place_read ctx place;
-            local_set ctx l;
-            Some l
-      in
-      Some { flag; owner_value }
-  | _ -> None
+let walk_started ctx (iterable : expression) : walk_start list =
+  List.filter_map
+    (fun binding ->
+      if released_plan ctx binding = None then None
+      else begin
+        let flag = new_typed_local ctx Value_type.I32 in
+        i32_const ctx 0;
+        local_set ctx flag;
+        let owner_value =
+          match iterable with
+          | Name (_, Local { binding = named; _ }, _) when Binding.compare named binding = 0 -> None
+          | _ ->
+              let place = place_of_binding ctx binding in
+              let l = new_local ctx (place_kind place) in
+              place_read ctx place;
+              local_set ctx l;
+              Some l
+        in
+        Some { owner = binding; flag; owner_value }
+      end)
+    (Ownership_freeze.roots iterable)
 
-(* The walk a for-of over an owner, or a part of one, records after the
-   loop's own entry in ctx.loops: [local] is the iterable's, the walked
-   value when it is the owner's own name. *)
-let walk_entered (start : walk_start option) ctx (iterable : expression) local : walk option =
-  match start, Owned_frees.root_binding iterable with
-  | Some { flag; owner_value }, Some binding ->
-      let w = { walked = binding; walked_local = Option.value owner_value ~default:local; walk_depth = List.length ctx.loops; deferred = flag } in
+(* The walks a for-of records after the loop's own entry in ctx.loops, one
+   for each of its starts: [local] is the iterable's, the walked value when
+   it is the owner's own name. *)
+let walk_entered (starts : walk_start list) ctx local : walk list =
+  Long_lists.map
+    (fun { owner; flag; owner_value } ->
+      let w = { walked = owner; walked_local = Option.value owner_value ~default:local; walk_depth = List.length ctx.loops; deferred = flag } in
       ctx.walks <- w :: ctx.walks;
-      Some w
-  | _ -> None
+      w)
+    starts
 
 (* The loop's falling exit (and a break to it): the walk closed, then its
    deferred release. *)
-let walk_left ctx = function
-  | None -> ()
-  | Some (w : walk) ->
+let walk_left ctx (walks : walk list) =
+  List.iter
+    (fun (w : walk) ->
       ctx.walks <- List.filter (fun (o : walk) -> o != w) ctx.walks;
-      walk_released ctx w
+      walk_released ctx w)
+    walks
 
-(* Whether a store into [receiver] drops a part an owner owns: its root is
-   an owner or an `inout` parameter (Owned_frees.is_held). *)
+(* Whether a store into [receiver] drops a part an owner owns
+   (Owned_frees.is_held_place). *)
 let is_held_root ctx (receiver : expression) : bool =
-  let rec root (e : expression) =
-    match e with
-    | Name (_, Local { binding; _ }, _) -> Some binding
-    | Member { receiver; _ } | Index { receiver; _ } -> root receiver
-    | Call { callee = Member { receiver; _ }; _ } -> root receiver
-    | _ -> None
-  in
-  match ctx.shared.frees, root receiver with
-  | Some frees, Some binding -> Owned_frees.is_held frees.owned binding
-  | _ -> false
+  match ctx.shared.frees with Some frees -> Owned_frees.is_held_place frees.owned receiver | None -> false
 
 (* The part a store drops (the design's release point 4, freed at the drop:
    the review's finding 4), on the stack as its boxed value: released by its
@@ -3117,7 +3113,7 @@ and collection_walk ctx ({ pattern; body; labels; _ } : for_of_loop) (walk : Map
       Option.iter (fun t -> local_get ctx entry; Lower_maps.value_loaded w kind; written t) value_target;
       let continue_label = Code.block ctx.code Block_type.Empty in
       ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
-      let walked = walk_entered start ctx collection r in
+      let walked = walk_entered start ctx r in
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;
@@ -3288,7 +3284,7 @@ and plain_statement ctx (s : statement) =
       local_get ctx place; i32_const ctx 1; numeric ctx Numeric_op.I32_add; local_set ctx place;
       let continue_label = Code.block ctx.code Block_type.Empty in
       ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
-      let walk = walk_entered start ctx iterable a in
+      let walk = walk_entered start ctx a in
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;

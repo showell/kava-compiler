@@ -185,14 +185,7 @@ let function_name w binding =
 
 let drops w name = Option.value ~default:true (Hashtbl.find_opt w.t.drops name)
 
-let rec root (e : expression) =
-  match e with
-  | Name (_, Local { binding; _ }, _) -> Some binding
-  | Member { receiver; _ } | Index { receiver; _ } -> root receiver
-  | Call { callee = Member { receiver; _ }; _ } -> root receiver
-  | _ -> None
-
-let is_held_root w receiver : bool = match root receiver with Some b -> Owned_frees.is_held w.owned b | None -> false
+let is_held_root w receiver : bool = Owned_frees.is_held_place w.owned receiver
 
 (* A slotted block site's kind: an object literal's from its place
    (Value_records), any other's its own. *)

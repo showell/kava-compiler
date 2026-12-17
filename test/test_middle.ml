@@ -2216,6 +2216,29 @@ let () =
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   ()
 
+(* ---- The leaks lane review's F1: a walk's owners through a conditional (Ownership_freeze.reached), each refused beside its near miss ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  let in_main loop = "type R = { n: number, parts: number[][] };\nfunction main(): void {\n  own let a: R = { n: 0, parts: [[1, 2]] };\n  own let b: R = { n: 0, parts: [[3, 4]] };\n  let t: number = 0;\n" ^ loop ^ "  console.log(t, a.parts.length, b.parts.length);\n}\nmain();\n" in
+  pair "F1: a store into an arm's part while a conditional walks it"
+    (in_main "  for (const p of (t > 0 ? a.parts : b.parts)) {\n    a.parts = [[5, 6]];\n    t = t + p[0];\n  }\n")
+    (in_main "  for (const p of (t > 0 ? a.parts : b.parts)) {\n    a = { n: 1, parts: [[5, 6]] };\n    t = t + p[0];\n  }\n")
+    "found 7:5 wrong: this assignment changes `(t > 0) ? a.parts : b.parts` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "F1: a push into a conditional's part, through a member of the conditional"
+    (in_main "  for (const p of (t > 0 ? a : b).parts) {\n    b.parts.push([7, 8]);\n    t = t + p[0];\n  }\n")
+    (in_main "  if (t > 0) {\n    for (const p of a.parts) t = t + p[0];\n  } else {\n    for (const p of b.parts) t = t + p[0];\n  }\n  b.parts.push([7, 8]);\n")
+    "found 7:12 wrong: `push` changes `((t > 0) ? a : b).parts` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
+  ()
+
 (* ---- Item loans review: the stores, loans, copies and C's arguments the first code review named, each refused beside its fix ---- *)
 
 let () =

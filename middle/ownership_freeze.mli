@@ -9,10 +9,27 @@
 (* A step down a path: a field, or an item by any key. *)
 type step = Field of string | Item
 
-(* A path's root and its steps from it, through members, items, a Map's
-   `entries()`, `values()` or `keys()`, and a method that gives an item
-   (`get`, `find`, ...: Ownership_holds.is_part_method) as an item. *)
-val path : Ast.expression -> (Binding.t * step list) option
+(* What of the program's places an expression may give, the one home of
+   that question for the loans (Ownership_walk) and the backend's owners
+   (Owned_frees): the paths it may be, each a root and its steps, or
+   Undecided. A path is a chain of members, items, a Map's `entries()`,
+   `values()` or `keys()`, and a method that gives an item (`get`,
+   `find`, ...: Ownership_holds.is_part_method) as an item. A conditional,
+   `||`, `??` and `&&` may be either side, so each side's paths; an
+   array literal, each item's and each spread's; a copy of a receiver's
+   items (`slice`, `filter`, `concat`, `toSorted`, ...) its receiver's
+   (and concat's arguments'). A scalar, a string, a global's name and any
+   other call's answer reach none (the loans keep a lent value from being
+   kept or returned, and spend one handed over). Any other form (`new`, a
+   closure, an assignment, ...) is Undecided: a loop walking one that names
+   a held value is refused (Ownership_walk), though today the loans refuse
+   each such form first (scripts/walk_owner_class.shale holds the forms). *)
+type reach = Paths of (Binding.t * step list) list | Undecided
+
+val reached : Ast.expression -> reach
+
+(* The roots of [reached]'s paths, each once; none when Undecided. *)
+val roots : Ast.expression -> Binding.t list
 
 (* A change of the root: where it is written, the byte past the node that
    makes it (it happens once its parts are read), and how it is said. *)

@@ -179,9 +179,34 @@ and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
    body is walked, so A4's and A2's own refusals, more exact where they
    apply, come first. *)
 and walked_root_kept (loop : Ast.for_of_loop) (flow : flow) =
-  match Ownership_freeze.path loop.iterable with
+  match Ownership_freeze.reached loop.iterable with
+  | Undecided -> walked_undecided loop flow
+  | Paths walked_paths -> List.iter (fun walked -> walked_path_kept loop walked flow) walked_paths
+
+(* A loop walking what Ownership_freeze can't follow to its places, when it
+   names a value held here (owned, or lent for change): refused, since no
+   loan could hold what it walks while the body changes it. *)
+and walked_undecided (loop : Ast.for_of_loop) (flow : flow) =
+  let held = ref None in
+  Tree_nodes.iter
+    (fun node ->
+      match (!held, node) with
+      | None, An_expression (Name (name, slot, at)) -> (
+        match Option.bind (variable slot) (tracked flow.path) with
+        | Some { mode = Owned | Owned_const | In_out; _ } -> held := Some (name, at)
+        | _ -> ())
+      | _ -> ())
+    [ Expression loop.iterable ];
+  match !held with
   | None -> ()
-  | Some ((root, _) as walked) -> (
+  | Some (name, at) ->
+    refuse at
+      (Refusal_kinds.said Wrong
+         (Printf.sprintf
+            "kava can't tell what of `%s` the loop over `%s` walks, so it can't hold it while the loop runs: walk `%s` or a part of it by name (`for (const item of %s.items)`), or choose with if/else between two loops"
+            name (Expression_text.spelling loop.iterable) name name))
+
+and walked_path_kept (loop : Ast.for_of_loop) ((root, _) as walked) (flow : flow) =
     match tracked flow.path root with
     | Some { mode = Owned | Owned_const | In_out; name; _ } -> (
       match Ownership_freeze.root_handed ~root ~argument_hold:(Ownership_names.argument_hold flow.walk) [ loop.body ] with
@@ -198,15 +223,18 @@ and walked_root_kept (loop : Ast.for_of_loop) (flow : flow) =
                (Printf.sprintf "%s drops what a loop walks, `%s`, which would free it while the loop still walks it: do it after the loop" what
                   (Expression_text.spelling loop.iterable)))
         | None -> ()))
-    | _ -> ())
+    | _ -> ()
 
 (* A4: a for-of's array is unchanged while an item of it that can change
    is live (docs/ITEM_LOANS.md, A4; Ownership_freeze holds what changes a
    root). A scalar item is a copy, so it is no reason to freeze. *)
 and frozen_items_met (loop : Ast.for_of_loop) (flow : flow) =
-  match Ownership_freeze.path loop.iterable with
-  | None -> ()
-  | Some frozen -> (
+  match Ownership_freeze.reached loop.iterable with
+  | Undecided -> ()
+  | Paths frozen_paths -> List.iter (fun frozen -> frozen_path_met loop frozen flow) frozen_paths
+
+and frozen_path_met (loop : Ast.for_of_loop) frozen (flow : flow) =
+  (
     let rec path_shape (code : Ast.expression) : Kava_types.shape option =
       match code with
       | Name (_, slot, _) -> (
@@ -216,6 +244,7 @@ and frozen_items_met (loop : Ast.for_of_loop) (flow : flow) =
       | Member { receiver; key; _ } | Optional_member { receiver; key; _ } -> Ownership_holds.reached_shape (path_shape receiver) (Field key)
       | Index { receiver; _ } | Optional_index { receiver; _ } -> Ownership_holds.reached_shape (path_shape receiver) Item
       | Chain inner -> path_shape inner
+      | Conditional (_, yes, _) -> path_shape yes
       | Call { callee = Member { receiver; key; _ }; _ } -> (
         match (path_shape receiver, key) with
         | Some (Map_of _ as map), "entries" -> Some map

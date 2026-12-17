@@ -3,22 +3,58 @@
 
 type step = Field of string | Item
 
-(* A path as its root and its steps from it, outermost last reversed:
-   [steps] are in order from the root. *)
-let path (code : Ast.expression) : (Binding.t * step list) option =
-  let rec down (code : Ast.expression) steps =
-    match code with
-    | Name (_, slot, _) -> Option.map (fun binding -> (binding, steps)) (Ownership_names.variable slot)
-    | Member { receiver; key; _ } | Optional_member { receiver; key; _ } -> down receiver (Field key :: steps)
-    | Index { receiver; _ } | Optional_index { receiver; _ } -> down receiver (Item :: steps)
-    | Chain inner -> down inner steps
-    | Call { callee = Member { receiver; key = "entries" | "values" | "keys"; _ }; arguments = []; _ } -> down receiver steps
-    (* A method that gives an item, or what holds items, of its receiver
-       (Ownership_holds' part methods: `get`, `find`, ...) steps to one. *)
-    | Call { callee = Member { receiver; key; _ }; _ } when Ownership_holds.is_part_method key -> down receiver (Item :: steps)
-    | _ -> None
+type reach = Paths of (Binding.t * step list) list | Undecided
+
+(* The methods whose answer is a new array of their receiver's items, or
+   the receiver itself (`sort`, `reverse`): it reaches what they reach. *)
+let is_items_method key : bool =
+  match key with
+  | "slice" | "filter" | "concat" | "toSorted" | "toReversed" | "sort" | "reverse" | "flat" -> true
+  | _ -> false
+
+(* Each form from its parts' reach, so a chain over a conditional
+   (`(c ? a : b).parts`) reaches both. A path's steps are in order from
+   its root. *)
+let rec reached (code : Ast.expression) : reach =
+  let union (parts : reach list) : reach =
+    List.fold_left
+      (fun so_far next ->
+        match (so_far, next) with
+        | Paths a, Paths b -> Paths (Long_lists.append a b)
+        | _ -> Undecided)
+      (Paths []) parts
   in
-  down code []
+  let stepped (receiver : Ast.expression) step : reach =
+    match reached receiver with
+    | Paths found -> Paths (Long_lists.map (fun (root, steps) -> (root, Long_lists.append steps [ step ])) found)
+    | Undecided -> Undecided
+  in
+  let elements (items : Ast.element list) = Long_lists.map (fun (item : Ast.element) -> match item with Single e | Spread (e, _) -> reached e) items in
+  match code with
+  | Name (_, slot, _) -> ( match Ownership_names.variable slot with Some binding -> Paths [ (binding, []) ] | None -> Paths [])
+  | Member { receiver; key; _ } | Optional_member { receiver; key; _ } -> stepped receiver (Field key)
+  | Index { receiver; _ } | Optional_index { receiver; _ } -> stepped receiver Item
+  | Chain inner -> reached inner
+  | Call { callee = Member { receiver; key = "entries" | "values" | "keys"; _ }; arguments = []; _ } -> reached receiver
+  (* A method that gives an item, or what holds items, of its receiver
+     (Ownership_holds' part methods: `get`, `find`, ...) steps to one. *)
+  | Call { callee = Member { receiver; key; _ }; _ } when Ownership_holds.is_part_method key -> stepped receiver Item
+  | Call { callee = Member { receiver; key; _ }; arguments; _ } when is_items_method key ->
+    union (reached receiver :: (if key = "concat" then elements arguments else []))
+  | Conditional (_, yes, no) -> union [ reached yes; reached no ]
+  | Logical (_, left, right) -> union [ reached left; reached right ]
+  | Array_lit (items, _) -> union (elements items)
+  | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Unary _ | Binary _ | Update _ -> Paths []
+  (* Any other call's answer holds no part of a held value: the rules keep
+     a lent value from being kept or returned, and spend one handed over. *)
+  | Call _ | Optional_call _ -> Paths []
+  | _ -> Undecided
+
+(* Every root an expression may reach, each once; none when undecided. *)
+let roots (code : Ast.expression) : Binding.t list =
+  match reached code with
+  | Undecided -> []
+  | Paths paths -> List.sort_uniq Binding.compare (Long_lists.map fst paths)
 
 (* Whether one list of steps starts the other: a change there reaches what
    the other names, or what holds it. *)
@@ -29,13 +65,17 @@ let rec overlaps (a : step list) (b : step list) : bool =
   | Field x :: a_rest, Field y :: b_rest -> x = y && overlaps a_rest b_rest
   | _ -> false
 
+(* The paths [code] may be, none when undecided: a change written through
+   any of them is a change of each. *)
+let paths (code : Ast.expression) : (Binding.t * step list) list = match reached code with Paths found -> found | Undecided -> []
+
 let reaches ?(item_roots = fun _ -> []) (root_binding, frozen_steps) (code : Ast.expression) extra : bool =
-  match path code with
-  | Some (binding, steps) ->
-    (Binding.compare binding root_binding = 0 && overlaps frozen_steps (Long_lists.append steps extra))
-    (* An item of the root (a loop's or a callback's) may be any part of it. *)
-    || List.exists (fun container -> Binding.compare container root_binding = 0) (item_roots binding)
-  | None -> false
+  List.exists
+    (fun (binding, steps) ->
+      (Binding.compare binding root_binding = 0 && overlaps frozen_steps (Long_lists.append steps extra))
+      (* An item of the root (a loop's or a callback's) may be any part of it. *)
+      || List.exists (fun container -> Binding.compare container root_binding = 0) (item_roots binding))
+    (paths code)
 
 type change = { at : Lexer.source_position; done_at : int; what : string }
 
@@ -167,10 +207,11 @@ let walked_dropped ~(walked : Binding.t * step list) (statements : Ast.statement
   let root, steps = walked in
   let found = ref None in
   let met at what (receiver : Ast.expression) step =
-    match (!found, path receiver) with
-    | None, Some (binding, receiver_steps) when Binding.compare binding root = 0 && starts (Long_lists.append receiver_steps [ step ]) steps ->
-      found := Some (at, what)
-    | _ -> ()
+    if !found = None
+       && List.exists
+            (fun (binding, receiver_steps) -> Binding.compare binding root = 0 && starts (Long_lists.append receiver_steps [ step ]) steps)
+            (paths receiver)
+    then found := Some (at, what)
   in
   Tree_nodes.iter
     (fun node ->

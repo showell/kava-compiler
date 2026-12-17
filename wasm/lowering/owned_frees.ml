@@ -40,14 +40,10 @@ let is_owned_block (form : Escapes.form) : bool =
   | Array_literal | Object_literal | Split | Array_sliced | Collection | Boxed -> true
   | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade | Grown -> false
 
-(* The root name of a place a store or a changing method reaches:
-   `H`, `H.f`, `H[i].f`, `H.get(k)` all reach `H`. *)
-let rec root_binding (e : Ast.expression) =
-  match e with
-  | Name (_, Local { binding; _ }, _) -> Some binding
-  | Member { receiver; _ } | Index { receiver; _ } -> root_binding receiver
-  | Call { callee = Member { receiver; _ }; _ } -> root_binding receiver
-  | _ -> None
+(* Whether a place a store or a changing method reaches may be in a held
+   value: any root Ownership_freeze.roots gives it (`H`, `H.f`, `H[i].f`,
+   `H.get(k)`, `(c ? H : K).f` all reach `H`). *)
+let is_in_held held_bindings (e : Ast.expression) : bool = List.exists (fun b -> B.mem held_bindings b) (Ownership_freeze.roots e)
 
 (* The methods that put their arguments into their receiver (A1's T3): an
    array's push, unshift, splice and fill, a Map's set, a Set's add. *)
@@ -108,9 +104,9 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
           declarators
     | An_expression (Assign { target = To_name (_, Local { binding; _ }, _); value; _ }) when B.mem owner_bindings binding -> new_value value
     | An_expression (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; value; _ })
-      when (match root_binding receiver with Some b -> B.mem held_bindings b | None -> false) -> new_value value
+      when is_in_held held_bindings receiver -> new_value value
     | An_expression (Call { callee = Member { receiver; key; _ }; arguments; _ })
-      when is_storing_method key && (match root_binding receiver with Some b -> B.mem held_bindings b | None -> false) ->
+      when is_storing_method key && is_in_held held_bindings receiver ->
         List.iter (function Ast.Single x -> new_value x | Spread _ -> ()) arguments
     | An_expression (Call { callee = Name (_, Local { binding; _ }, _); arguments; _ }) when Program_facts.Binding_table.mem facts.functions binding ->
         let _, (f : Program_facts.top_function) = Program_facts.Binding_table.find facts.functions binding in
@@ -145,6 +141,13 @@ let is_owner t binding : bool = B.mem t.owner_bindings binding
 (* Whether [binding] is held so a store into it drops a part it owns: an
    owner, or an `inout` parameter (its caller's owner lends it for change). *)
 let is_held t binding : bool = B.mem t.held_bindings binding
+
+(* Whether a store into [receiver] drops a part an owner owns: every root
+   it may reach (Ownership_freeze.roots, at least one) is held. A place that
+   may be a plain value's keeps what it drops: a leak, never a free of
+   what another holds. *)
+let is_held_place t (receiver : Ast.expression) : bool =
+  match Ownership_freeze.roots receiver with [] -> false | roots -> List.for_all (is_held t) roots
 
 (* Whether the name read at [offset] is an owner's handover: its value
    moves out there, so the owner no longer frees it (Lower zeroes it). *)

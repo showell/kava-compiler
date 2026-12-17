@@ -351,6 +351,18 @@ const WASM_NO_CRASHES = "NO CRASHES: 1542 of 1542 programs kava accepts compile 
 -- the third re-review's) for the 4 that can be assigned, 12; the two for-of
 -- appends, 2. 222 + 12 + 2 = 236.
 const STRING_DROP_CLASS = "STRING DROP CLASS: 7 of 7 programs (236 positions) run and match, plain and poisoned"
+-- The owned walks' class check (scripts/walk_owner_class.shale; the leaks
+-- lane review's F1): 14 iterable forms crossed with 4 writes to the walked
+-- owner inside the walk, 56 pairs. Accepted, 16: the owner given a new
+-- value and the other owner given one (2 writes) under an owner's name, a
+-- part, a part in parentheses, a conditional of parts, of names, of a part
+-- and a name, a member of a conditional and a Map's values() (8 forms);
+-- each runs plain and poisoned as node runs its strip. Refused, 40: a
+-- store into the walked part and a push into it (2 writes) under those 8
+-- forms, 16, by A4's freeze; and every write (4) under || of two parts, a
+-- slice, a concat, Array.from, a spread and a call (6 forms), 24, by the
+-- loans. 16 + 40 = 56.
+const WALK_OWNER_CLASS = "WALK OWNER CLASS: 16 of 16 accepted programs run and match, plain and poisoned; 40 of 56 pairs refused by kava"
 -- The fire checks (scripts/fire_checks.shale): that the optimizations won
 -- still fire, read from the wasm of three plants under oracles/wasm/extra,
 -- both sides of each boundary. The division guard (Narrow_division.planned):
