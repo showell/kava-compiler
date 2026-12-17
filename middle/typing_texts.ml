@@ -704,3 +704,8 @@ let union_tag_ordered_refusal ~text ~operator =
   Refusal_kinds.said Wrong
     (Printf.sprintf "`%s` orders a union's tag, which names a variant and has no order of its own: compare a tag with `===` or `!==`, not `%s`" text
        (Expression_text.operator_spelling operator))
+
+let union_field_types_refusal ~text ~local ~key (union : Kava_types.union) =
+  Refusal_kinds.said Fact_left_out
+    (Printf.sprintf "`%s`: the variants of `%s` give `%s` different types: test `%s.tag` first, and read `%s` where the variants left give it one type" text
+       union.name key local text)

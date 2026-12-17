@@ -223,3 +223,4 @@ val union_field_lacking_refusal : tag:string -> key:string -> Kava_types.union -
 val union_field_extra_refusal : tag:string -> key:string -> Kava_types.union -> string
 val union_taken_apart_refusal : Kava_types.union -> string
 val union_tag_ordered_refusal : text:string -> operator:Ast.binary_operator -> string
+val union_field_types_refusal : text:string -> local:string -> key:string -> Kava_types.union -> string

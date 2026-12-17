@@ -621,6 +621,8 @@ and union_field (state : State.t) ~code ~receiver ~key ~here (union : Kava_types
       let fields = Long_lists.map (fun tag -> Option.bind (Kava_types.tagged_variant union tag) (fun (v : Kava_types.variant) -> List.assoc_opt key v.payload)) tags in
       match fields with
       | Some first :: rest when List.for_all (fun field -> match field with Some each -> Kava_types.equal each first | None -> false) rest -> Declared first
+      | _ when List.length having = List.length union.variants ->
+        refuse (Typing_texts.union_field_types_refusal ~text:(spelling code) ~local ~key union)
       | _ -> refuse (Typing_texts.union_unnarrowed_refusal ~text:(spelling code) ~local ~key ~having union))
     | Name (local, _, _) -> refuse (Typing_texts.union_closure_written_refusal ~text:(spelling code) ~local)
     | _ -> refuse (Typing_texts.union_path_refusal ~text:(spelling code) ~receiver_text:(spelling receiver) ~key)

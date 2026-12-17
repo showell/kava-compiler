@@ -200,6 +200,18 @@ let () =
   accepted "near miss: the field a string"
     "type R = { mode: string, n: i64 };\nconsole.log(1);\n"
 
+(* ---- A field every variant has (Steve, 12-17: the review's finding 6) ---- *)
+
+let () =
+  accepted "a field every variant has, at one type, read with no tag test"
+    (piece_type ^ "function f(p: Piece): i64 {\n  return p.start;\n}\nconsole.log(f({ tag: \"Break\", start: 1 }));\n");
+  refused "near miss: a field one variant lacks"
+    (piece_type ^ "function f(p: Piece): i64 {\n  return p.len;\n}\nconsole.log(f({ tag: \"Break\", start: 1 }));\n")
+    "typing 3:10 type: fact left out: `p.len`: only the \"Word\" variant of `Piece` has `len`: test `p.tag === \"Word\"` first, and read `p.len` where the test holds";
+  refused "near miss: a field two variants give two types"
+    ("type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: number };\nfunction f(t: T): i64 {\n  return t.n;\n}\nconsole.log(f({ tag: \"A\", n: 1 }));\n")
+    "typing 3:10 type: fact left out: `t.n`: the variants of `T` give `n` different types: test `t.tag` first, and read `t.n` where the variants left give it one type"
+
 let () =
   Printf.printf "UNIONS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
