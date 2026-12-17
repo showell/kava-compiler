@@ -27,7 +27,11 @@
 -- oracles end to end (checks/compare_vm.ml), and runs the linear-time
 -- tripwires, and builds and runs the compares for the browser's two
 -- targets (scripts/browser_targets.shale). Every line is hand-written OCaml since the middle's step 5
--- deleted the transpiler and generated/. Any failing stops the run. The oracles are
+-- deleted the transpiler and generated/. Any failing stops the run, but
+-- for gate 3's held lines (READER, STRIP, WASM_RUNS and the rest): one
+-- that moved is printed as MOVED, gate 3 runs on, and at its end every
+-- moved line is listed, the constant's name, held and now, and the run
+-- fails. Gates 1 and 2 still stop at once. The oracles are
 -- kava-compiler's own (oracles/README.md): the gates read no other
 -- repository; scripts/seed_status.shale says, on demand, how a layer's seed
 -- stands against roc-js-interpreter. The numbers line counts the sites where the port's numbers
@@ -497,24 +501,60 @@ function oracle_gate()
   return nil
 end
 
+-- Gate 3's held lines: each check's driver failing stops the run at once,
+-- but a held line that moved is pushed to `misses` as {name, held, now}
+-- and its check goes on, so one run lists every moved line
+-- (`held_verdict`). `now` is the line the check printed, or "missing".
+function held(misses, name, wanted, now)
+  if now == wanted then return true end
+  print("MOVED 3 " .. name)
+  push(misses, {name = name, held = wanted, now = now})
+  return false
+end
+
+-- A held line its check is judged to print somewhere in `out`: held when
+-- `out` holds it, as the check always judged; else the line printed in its
+-- place (the one holding its label: its text to the first ": ", or else its
+-- first word), for the list.
+function held_in(misses, name, out, wanted)
+  if contains(out, wanted) then return true end
+  local at = find(wanted, ": ")
+  local label = ""
+  if at ~= nil then label = sub(wanted, 1, at + 1) else label = words(wanted)[1] .. " " end
+  local now = "missing"
+  for l in lines(out) do
+    local i = find(l, label)
+    if i ~= nil and now == "missing" then now = sub(l, i) end
+  end
+  return held(misses, name, wanted, now)
+end
+
+-- After gate 3: every moved held line, then the run fails naming them.
+function held_verdict(misses)
+  if #misses == 0 then return nil end
+  local names = {}
+  for m in misses do
+    print("MOVED 3 " .. m.name .. "\n  held: " .. m.held .. "\n  now:  " .. m.now)
+    push(names, m.name)
+  end
+  fail(WHO .. ": 3 held lines: " .. #misses .. " moved (above): " .. join(names, ", ") .. "; move each in gates.shale, its reason beside it, in the commit that moved it")
+end
+
 -- Gate 3's compare of U2: the hand reader's facts against the
 -- `kava-reader 1` oracles (READER).
-function reader()
+function reader(misses)
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "reader: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 reader failed: a program's reader facts differ from kava's (above)")
   end
-  if m.text ~= READER then
-    fail(WHO .. ": 3 reader: the port now says\n  " .. m.text .. "\nwhere gates.shale's READER holds\n  " .. READER)
-  end
-  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  if held(misses, "READER", READER, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   return nil
 end
 
 -- Gate 3's trap texts (U8-b): TRAP_TEXTS and TRAP_RUNS, held exactly.
-function trap_texts()
+function trap_texts(misses)
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/trap_texts_in_checked.exe", "--", oracles_middle_programs(), oracles_wasm_programs()}, {timeout_ms = 120000, tail = 40})
   local t = re_find(r.out, "trap texts: [^\n]*")
   local u = re_find(r.out, "trap runs: [^\n]*")
@@ -523,18 +563,15 @@ function trap_texts()
     fail(WHO .. ": 3 trap texts failed (above)")
   end
   local p = re_find(r.out, "plant traps: [^\n]*")
-  if p == nil or p.text ~= PLANT_TRAPS then
-    fail(WHO .. ": 3 trap texts: the plants' line is\n  " .. (p == nil and "missing" or p.text) .. "\nwhere gates.shale's PLANT_TRAPS holds\n  " .. PLANT_TRAPS)
-  end
-  if t.text ~= TRAP_TEXTS or u.text ~= TRAP_RUNS then
-    fail(WHO .. ": 3 trap texts: the check now says\n  " .. t.text .. "\n  " .. u.text .. "\nwhere gates.shale holds\n  " .. TRAP_TEXTS .. "\n  " .. TRAP_RUNS)
-  end
-  print("ok   3 " .. t.text .. "; " .. u.text .. "; " .. p.text .. " (" .. r.ms .. " ms)")
+  local plants = held(misses, "PLANT_TRAPS", PLANT_TRAPS, p == nil and "missing" or p.text)
+  local texts = held(misses, "TRAP_TEXTS", TRAP_TEXTS, t.text)
+  local runs = held(misses, "TRAP_RUNS", TRAP_RUNS, u.text)
+  if plants and texts and runs then print("ok   3 " .. t.text .. "; " .. u.text .. "; " .. p.text .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's compare of U3: the hand ownership rules' `kava-found 1`
 -- lines against the oracles (FOUND).
-function proved_rules()
+function proved_rules(misses)
   local steps = {}
   for s in FOUND_STEPS do push(steps, s) end
   for s in READ_STEPS do push(steps, s) end
@@ -544,19 +581,13 @@ function proved_rules()
     print(r.out)
     fail(WHO .. ": 3 proved rules failed: a program's rules differ from its .proved oracle (above)")
   end
-  if m.text ~= PROVED_RULES then
-    fail(WHO .. ": 3 proved rules: the port now says\n  " .. m.text .. "\nwhere gates.shale's PROVED_RULES holds\n  " .. PROVED_RULES)
-  end
-  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  if held(misses, "PROVED_RULES", PROVED_RULES, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   local c = re_find(r.out, "compilers' trees: [^\n]*")
-  if c == nil or c.text ~= COMPILERS_TREES then
-    fail(WHO .. ": 3 compilers' trees: the port now says\n  " .. (c == nil and "nothing" or c.text) .. "\nwhere gates.shale's COMPILERS_TREES holds\n  " .. COMPILERS_TREES)
-  end
-  print("ok   3 " .. c.text)
+  if held(misses, "COMPILERS_TREES", COMPILERS_TREES, c == nil and "missing" or c.text) then print("ok   3 " .. c.text) end
   return nil
 end
 
-function found()
+function found(misses)
   -- The steps' order from their one home (scripts/found_format.shale).
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_found.exe", "--", oracles_middle_programs(), join(FOUND_STEPS, ",")}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "found: [^\n]*")
@@ -564,15 +595,9 @@ function found()
     print(r.out)
     fail(WHO .. ": 3 found failed: a program's ownership Found or refusal differs from kava's (above)")
   end
-  if m.text ~= FOUND then
-    fail(WHO .. ": 3 found: the port now says\n  " .. m.text .. "\nwhere gates.shale's FOUND holds\n  " .. FOUND)
-  end
-  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  if held(misses, "FOUND", FOUND, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   local h = re_find(r.out, "handovers: [^\n]*")
-  if h == nil or h.text ~= HANDOVERS then
-    fail(WHO .. ": 3 handovers: the census now says\n  " .. (h == nil and "nothing" or h.text) .. "\nwhere gates.shale's HANDOVERS holds\n  " .. HANDOVERS)
-  end
-  print("ok   3 " .. h.text)
+  if held(misses, "HANDOVERS", HANDOVERS, h == nil and "missing" or h.text) then print("ok   3 " .. h.text) end
   return nil
 end
 
@@ -666,17 +691,14 @@ end
 -- every program's text against its `.strip` oracle byte for byte. Held
 -- exactly.
 const STRIP = "strip: 820 of 820 strip texts match; 575 of 783 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 0 differ"
-function strips()
+function strips(misses)
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "strip: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 strip failed: a program's strip text or refusal differs from its oracle (above)")
   end
-  if m.text ~= STRIP then
-    fail(WHO .. ": 3 strip: the port now says\n  " .. m.text .. "\nwhere gates.shale's STRIP holds\n  " .. STRIP)
-  end
-  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  if held(misses, "STRIP", STRIP, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   return nil
 end
 
@@ -688,28 +710,25 @@ end
 -- 33 + 1 = 34 matched, 24 + 1 = 25 console: item loans' pose-tree frame,
 -- oracles/wasm/extra/pose_tree.kava.
 const PROGRAMS = "programs: 34 of 34 match (25 console, 9 canvas); 2 refused as expected (1 typing, 1 defaults); 0 fail"
-function programs()
+function programs(misses)
   local r = run({"shale", "scripts/programs_compare.shale"}, {timeout_ms = 300000, tail = 40})
   local m = re_find(r.out, "programs: [^\n]*")
-  if r.code ~= 0 or m == nil or m.text ~= PROGRAMS then
+  if r.code ~= 0 or m == nil then
     print(r.out)
-    fail(WHO .. ": 3 programs: the compare's line is not gates.shale's PROGRAMS\n  " .. PROGRAMS)
+    fail(WHO .. ": 3 programs failed (above)")
   end
-  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  if held(misses, "PROGRAMS", PROGRAMS, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   return nil
 end
 
-function reader_strips()
+function reader_strips(misses)
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_reader_strips.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "reader strips: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 reader strips failed: a program's strip text or refusal differs from kava's (above)")
   end
-  if m.text ~= READER_STRIPS then
-    fail(WHO .. ": 3 reader strips: the port now says\n  " .. m.text .. "\nwhere gates.shale's READER_STRIPS holds\n  " .. READER_STRIPS)
-  end
-  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  if held(misses, "READER_STRIPS", READER_STRIPS, m.text) then print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)") end
   return nil
 end
 
@@ -782,7 +801,7 @@ function wasm_validate()
   print("ok   3 wasm " .. m.text .. " (" .. r.ms .. " ms)")
 end
 
-function wasm_runtime()
+function wasm_runtime(misses)
   local o = run({"shale", "scripts/wasm_runtime_oracle_gate.shale"}, {timeout_ms = 60000, tail = 20})
   if o.ended ~= "exit" or o.code ~= 0 then
     print(o.out)
@@ -790,38 +809,39 @@ function wasm_runtime()
   end
   print(trim(o.out))
   local r = run({"shale", "scripts/wasm_runtime_compare.shale"}, {timeout_ms = 300000, tail = 40})
-  local held = r.ended == "exit" and r.code == 0 and contains(r.out, WASM_RUNTIME) and contains(r.out, WASM_RUNTIME_RUN)
-  if not held then
+  if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
-    fail(WHO .. ": 3 wasm runtime: the compare's lines are not gates.shale's WASM_RUNTIME and WASM_RUNTIME_RUN\n  " .. WASM_RUNTIME .. "\n  " .. WASM_RUNTIME_RUN)
+    fail(WHO .. ": 3 wasm runtime compare failed (above)")
   end
-  print("ok   3 wasm runtime: " .. WASM_RUNTIME .. "; " .. WASM_RUNTIME_RUN .. " (" .. r.ms .. " ms)")
+  local bodies = held_in(misses, "WASM_RUNTIME", r.out, WASM_RUNTIME)
+  local cases = held_in(misses, "WASM_RUNTIME_RUN", r.out, WASM_RUNTIME_RUN)
+  if bodies and cases then print("ok   3 wasm runtime: " .. WASM_RUNTIME .. "; " .. WASM_RUNTIME_RUN .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's whole programs on wasm: compile each, run it under node, and hold
 -- the count line to WASM_RUNS.
-function wasm_no_crashes()
+function wasm_no_crashes(misses)
   local r = run({"shale", "scripts/wasm_no_crashes.shale"}, {timeout_ms = 300000, tail = 40})
-  if r.ended ~= "exit" or r.code ~= 0 or not contains(r.out, WASM_NO_CRASHES) then
+  if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
-    fail(WHO .. ": 3 wasm no crashes: the sweep no longer prints gates.shale's\n  " .. WASM_NO_CRASHES)
+    fail(WHO .. ": 3 wasm no crashes failed (above)")
   end
-  print("ok   3 " .. WASM_NO_CRASHES .. " (" .. r.ms .. " ms)")
+  if held_in(misses, "WASM_NO_CRASHES", r.out, WASM_NO_CRASHES) then print("ok   3 " .. WASM_NO_CRASHES .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's x86 checks: each script's line held exactly.
-function x86_checks()
-  for check in {{script = "scripts/x86_encodings.shale", line = X86_ENCODINGS}, {script = "scripts/x86_programs_compare.shale", line = X86_RUNS}} do
+function x86_checks(misses)
+  for check in {{script = "scripts/x86_encodings.shale", name = "X86_ENCODINGS", line = X86_ENCODINGS}, {script = "scripts/x86_programs_compare.shale", name = "X86_RUNS", line = X86_RUNS}} do
     local r = run({"shale", check.script}, {timeout_ms = 300000, tail = 80})
-    if r.ended ~= "exit" or r.code ~= 0 or not contains(r.out, check.line) then
+    if r.ended ~= "exit" or r.code ~= 0 then
       print(r.out)
-      fail(WHO .. ": 3 x86: " .. check.script .. " no longer prints gates.shale's\n  " .. check.line)
+      fail(WHO .. ": 3 x86: " .. check.script .. " failed (above)")
     end
-    print("ok   3 " .. check.line .. " (" .. r.ms .. " ms)")
+    if held_in(misses, check.name, r.out, check.line) then print("ok   3 " .. check.line .. " (" .. r.ms .. " ms)") end
   end
 end
 
-function wasm_programs()
+function wasm_programs(misses)
   local r = run({"shale", "scripts/wasm_programs_compare.shale"}, {timeout_ms = 300000, tail = 120})
   local m = re_find(r.out, "WASM RUNS: [^\n]*")
   if r.ended ~= "exit" or r.code ~= 0 or m == nil then
@@ -829,67 +849,20 @@ function wasm_programs()
     fail(WHO .. ": 3 wasm programs failed: a compiled program differs from its .wasm-run (above)")
   end
   local t = re_find(r.out, "TRAPS: [^\n]*")
-  if t == nil or t.text ~= WASM_TRAPS then
-    fail(WHO .. ": 3 wasm programs: the trap census now says\n  " .. (t == nil and "nothing" or t.text) .. "\nwhere gates.shale's WASM_TRAPS holds\n  " .. WASM_TRAPS)
-  end
+  local all = held(misses, "WASM_TRAPS", WASM_TRAPS, t == nil and "missing" or t.text)
   local f = re_find(r.out, "REFUSALS: [^\n]*")
-  if f == nil or f.text ~= WASM_REFUSALS then
-    fail(WHO .. ": 3 wasm programs: the refusals line is\n  " .. (f == nil and "missing" or f.text) .. "\nwhere gates.shale's WASM_REFUSALS holds\n  " .. WASM_REFUSALS)
-  end
+  if not held(misses, "WASM_REFUSALS", WASM_REFUSALS, f == nil and "missing" or f.text) then all = false end
   for counted in re_lines(r.out, "^COUNTED: ") do print("--   3 counted against Roc, reported: " .. sub(counted.text, 10)) end
-  for held in {WASM_EXPORTS, WASM_FRAMES, WASM_COUNTED_HAND, WASM_PAGES, WASM_POISONED, WASM_HELD_PAGES, WASM_POISONED_FRAMES} do
-    if not contains(r.out, held) then
-      print(r.out)
-      fail(WHO .. ": 3 wasm programs: the compare no longer prints gates.shale's\n  " .. held)
-    end
+  for line in {{name = "WASM_EXPORTS", text = WASM_EXPORTS}, {name = "WASM_FRAMES", text = WASM_FRAMES}, {name = "WASM_COUNTED_HAND", text = WASM_COUNTED_HAND}, {name = "WASM_PAGES", text = WASM_PAGES}, {name = "WASM_POISONED", text = WASM_POISONED}, {name = "WASM_HELD_PAGES", text = WASM_HELD_PAGES}, {name = "WASM_POISONED_FRAMES", text = WASM_POISONED_FRAMES}} do
+    if not held_in(misses, line.name, r.out, line.text) then all = false end
   end
-  if m.text ~= WASM_RUNS then
-    fail(WHO .. ": 3 wasm programs: the compare now says\n  " .. m.text .. "\nwhere gates.shale's WASM_RUNS holds\n  " .. WASM_RUNS)
-  end
-  print("ok   3 " .. m.text .. "; " .. t.text .. " (" .. r.ms .. " ms)")
+  if not held(misses, "WASM_RUNS", WASM_RUNS, m.text) then all = false end
+  if all then print("ok   3 " .. m.text .. "; " .. t.text .. " (" .. r.ms .. " ms)") end
 end
 
-function main()
-  gate("1 build", {"dune", "build"})
-  libraries_held("wasm independent", "wasm", WASM_LIBRARIES)
-  libraries_held("lowering facts independent", "lowering_facts", FACTS_LIBRARIES)
-  libraries_held("x86 independent", "x86", X86_LIBRARIES)
-  print("--   1 warnings off: " .. warnings_off())
-  gate("2 tests (dune test: support library, compiler, middle, VM)", {"dune", "test", "--force"})
-  -- The name lint (scripts/name_lint.shale): a gate, fast; its header
-  -- says exactly what it reads and what it leaves out.
-  local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  if names.ended ~= "exit" or names.code ~= 0 then
-    print(names.out)
-    fail(WHO .. ": 2 name lint failed")
-  end
-  local summary = re_find(names.out, "ok   name lint: [^\n]*")
-  if summary == nil then
-    print(names.out)
-    fail(WHO .. ": 2 name lint printed no summary")
-  end
-  print("ok   2 " .. sub(summary.text, 6))
-  -- The stack-safe lint (scripts/stack_safe_lint.shale): the List forms
-  -- that grow OCaml's stack on input-sized lists stay out of hand-owned
-  -- code, each exception allowed by name; about 0.3 s.
-  local stack = run({"shale", "scripts/stack_safe_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  local stack_line = re_find(stack.out, "ok   [^\n]*")
-  if stack.ended ~= "exit" or stack.code ~= 0 or stack_line == nil then
-    print(stack.out)
-    fail(WHO .. ": 2 stack-safe lint failed")
-  end
-  print("ok   2 " .. sub(stack_line.text, 6))
-  -- The stale-read lint (scripts/stale_read_lint.shale): a machine or store
-  -- read after an operation consumed it, each reviewed hit named with its
-  -- reason; the machine mutates in place since P3, so such a read sees the
-  -- new state. Its header says what it can't see. About 0.2 s.
-  local stale = run({"shale", "scripts/stale_read_lint.shale"}, {timeout_ms = 60000, tail = 40})
-  local stale_line = re_find(stale.out, "\\d+ hit\\(s\\), 0 not reviewed; [^\n]*")
-  if stale.ended ~= "exit" or stale.code ~= 0 or stale_line == nil then
-    print(stale.out)
-    fail(WHO .. ": 2 stale-read lint failed")
-  end
-  print("ok   2 stale-read lint: " .. stale_line.text)
+-- Gate 3, every check in order: a driver that fails stops it, and the held
+-- lines that moved are pushed to `misses` (`held`).
+function gate_three(misses)
   oracle_gate()
   -- The fault-text inventory (scripts/fault_texts.shale): every fault text
   -- front_end/ declares has an oracle, or an excuse it names; a stop fails.
@@ -936,21 +909,21 @@ function main()
   local wasm_said = {}
   for h in re_lines(wasm.out, "^(ok|WARN|skip) ") do push(wasm_said, h.text) end
   print(join(wasm_said, "\n") .. " (" .. wasm.ms .. " ms in all)")
-  reader()
-  reader_strips()
-  strips()
-  programs()
-  trap_texts()
-  found()
-  proved_rules()
+  reader(misses)
+  reader_strips(misses)
+  strips(misses)
+  programs(misses)
+  trap_texts(misses)
+  found(misses)
+  proved_rules(misses)
   places()
   numbers()
   vm_end_to_end()
   wasm_validate()
-  wasm_runtime()
-  wasm_programs()
-  wasm_no_crashes()
-  x86_checks()
+  wasm_runtime(misses)
+  wasm_programs(misses)
+  wasm_no_crashes(misses)
+  x86_checks(misses)
   -- The browser targets (scripts/browser_targets.shale): the compares and
   -- two unit tests built for js_of_ocaml (32-bit int) and wasm_of_ocaml
   -- (31), failing on any integer constant past either int, a unit test
@@ -986,6 +959,60 @@ function main()
     fail(WHO .. ": 3 linear-time tripwires printed no ok line")
   end
   print(join(trip_said, "\n") .. " (" .. trip.ms .. " ms in all)")
+  return nil
+end
+
+function main()
+  gate("1 build", {"dune", "build"})
+  libraries_held("wasm independent", "wasm", WASM_LIBRARIES)
+  libraries_held("lowering facts independent", "lowering_facts", FACTS_LIBRARIES)
+  libraries_held("x86 independent", "x86", X86_LIBRARIES)
+  print("--   1 warnings off: " .. warnings_off())
+  gate("2 tests (dune test: support library, compiler, middle, VM)", {"dune", "test", "--force"})
+  -- The name lint (scripts/name_lint.shale): a gate, fast; its header
+  -- says exactly what it reads and what it leaves out.
+  local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  if names.ended ~= "exit" or names.code ~= 0 then
+    print(names.out)
+    fail(WHO .. ": 2 name lint failed")
+  end
+  local summary = re_find(names.out, "ok   name lint: [^\n]*")
+  if summary == nil then
+    print(names.out)
+    fail(WHO .. ": 2 name lint printed no summary")
+  end
+  print("ok   2 " .. sub(summary.text, 6))
+  -- The stack-safe lint (scripts/stack_safe_lint.shale): the List forms
+  -- that grow OCaml's stack on input-sized lists stay out of hand-owned
+  -- code, each exception allowed by name; about 0.3 s.
+  local stack = run({"shale", "scripts/stack_safe_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  local stack_line = re_find(stack.out, "ok   [^\n]*")
+  if stack.ended ~= "exit" or stack.code ~= 0 or stack_line == nil then
+    print(stack.out)
+    fail(WHO .. ": 2 stack-safe lint failed")
+  end
+  print("ok   2 " .. sub(stack_line.text, 6))
+  -- The stale-read lint (scripts/stale_read_lint.shale): a machine or store
+  -- read after an operation consumed it, each reviewed hit named with its
+  -- reason; the machine mutates in place since P3, so such a read sees the
+  -- new state. Its header says what it can't see. About 0.2 s.
+  local stale = run({"shale", "scripts/stale_read_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  local stale_line = re_find(stale.out, "\\d+ hit\\(s\\), 0 not reviewed; [^\n]*")
+  if stale.ended ~= "exit" or stale.code ~= 0 or stale_line == nil then
+    print(stale.out)
+    fail(WHO .. ": 2 stale-read lint failed")
+  end
+  print("ok   2 stale-read lint: " .. stale_line.text)
+  -- Gate 3: a held line that moved is listed, with every other, once all
+  -- of gate 3 has run; a check that fails stops it, the moved lines so far
+  -- listed first.
+  local misses = {}
+  local three = attempt(gate_three, misses)
+  if not three.ok then
+    if #misses > 0 then attempt(held_verdict, misses) end
+    fail(three.error)
+  end
+  held_verdict(misses)
   -- The number divergence report's one line (docs/GATES.md): never fails.
   local numbers = run({"shale", "scripts/number_divergence.shale", "summary=1"}, {timeout_ms = 60000, tail = 3, not_re = "^── "})
   if numbers.code == 0 then print(trim(numbers.out)) else print("WARN the number divergence report stopped (it fails nothing)") end
