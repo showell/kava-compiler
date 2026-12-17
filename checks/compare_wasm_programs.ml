@@ -385,6 +385,7 @@ let () =
       let reasons = Hashtbl.create 16 in
       let manifest = Buffer.create 4096 in
       let refused = ref 0 and kava_refused = ref 0 and kava_bugs = ref 0 and census_differ = ref 0 in
+      let not_compiled = ref [] in
       let census_lines = Buffer.create 4096 in
       let module_lines = Buffer.create 4096 in
       let counted_rows = Buffer.create 4096 in
@@ -490,6 +491,7 @@ let () =
           | Lowering_refused refusal ->
               incr refused;
               let what = refusal.what in
+              not_compiled := Printf.sprintf "%s\t%s\n" source what :: !not_compiled;
               Hashtbl.replace reasons what (1 + Option.value ~default:0 (Hashtbl.find_opt reasons what)))
         runs;
       let sorted = List.sort (fun (_, a) (_, b) -> compare b a) (Hashtbl.fold (fun k v l -> (k, v) :: l) reasons []) in
@@ -504,6 +506,19 @@ let () =
         incr census_differ;
         Printf.printf "DIFFER oracles/wasm/census.txt: this run's census (%s) is not the held one\n"
           (Filename.concat output "census.txt")
+      end;
+      (* The programs refused "not compiled yet" held to
+         oracles/wasm/not_compiled.txt, one line each (its path and the
+         refusal's reason), byte for byte: a program that stops compiling,
+         or a new plant refused, is a difference until its line is taken,
+         and gates_derived.shale counts the WASM RUNS line from it. *)
+      let not_compiled_text = String.concat "" (List.sort compare !not_compiled) in
+      Out_channel.with_open_bin (Filename.concat output "not_compiled.txt") (fun c -> output_string c not_compiled_text);
+      let held_not_compiled = Filename.concat oracles "not_compiled.txt" in
+      if (if Sys.file_exists held_not_compiled then In_channel.with_open_bin held_not_compiled In_channel.input_all else "") <> not_compiled_text
+      then begin
+        incr census_differ;
+        Printf.printf "DIFFER oracles/wasm/not_compiled.txt: this run's (%s) is not the held one\n" (Filename.concat output "not_compiled.txt")
       end;
       (* Each module's bytes held to oracles/wasm/modules.txt (its size and
          md5), so a change to what the lowering writes names every program

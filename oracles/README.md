@@ -318,6 +318,11 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   means a check that can fire, written at its operation; kept means a
   trap that can't fire on a value of its proved kind: a conversion that
   keeps its value, and wrapI32's, whose wrap is its whole operation.
+- `wasm/not_compiled.txt`: one line per program with a `.wasm-run`
+  oracle that the lowering refuses "not compiled yet" (its path and the
+  reason), written by the compare and held byte for byte, so a program
+  that stops compiling, or a plant refused, is a difference until its line
+  is taken by hand. gates_derived.shale counts the WASM RUNS line from it.
 - `wasm/refusals.txt`: one line per program with a `.wasm-refusal`
   oracle, its outcome under this lowering (its "not compiled yet" text,
   kava's refusal, or `compiled`), written by the compare and held byte for

@@ -30,7 +30,8 @@
 -- tripwires, and builds and runs the compares for the browser's two
 -- targets (scripts/browser_targets.shale). Every line is hand-written OCaml since the middle's step 5
 -- deleted the transpiler and generated/. Any failing stops the run, but
--- for gate 3's held lines (READER, STRIP, WASM_RUNS and the rest): one
+-- for gate 3's held lines (READER, STRIP and the rest; gates_derived.shale
+-- builds the ones that follow from the oracles, WASM RUNS among them): one
 -- that moved is printed as MOVED, gate 3 runs on, and at its end every
 -- moved line is listed, the constant's name, held and now, and the run
 -- fails. Gates 1 and 2 still stop at once. The oracles are
@@ -48,6 +49,7 @@ const WHO = "gates.shale"
 const MANIFEST = oracles_front_end_manifest()
 const COVERAGE = arg("coverage", false)
 use("./gates_held.shale")
+use("./gates_derived.shale")
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
@@ -477,14 +479,15 @@ function wasm_runtime(misses)
 end
 
 -- Gate 3's whole programs on wasm: compile each, run it under node, and hold
--- the count line to WASM_RUNS.
+-- the count line to WASM_RUNS (gates_derived.shale).
 function wasm_no_crashes(misses)
   local r = run({"shale", "scripts/wasm_no_crashes.shale"}, {timeout_ms = 300000, tail = 40})
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
     fail(WHO .. ": 3 wasm no crashes failed (above)")
   end
-  if held_in(misses, "WASM_NO_CRASHES", r.out, WASM_NO_CRASHES) then print("ok   3 " .. WASM_NO_CRASHES .. " (" .. r.ms .. " ms)") end
+  local no_crashes = derived_no_crashes(r.out)
+  if held_in(misses, "WASM_NO_CRASHES", r.out, no_crashes) then print("ok   3 " .. no_crashes .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's class check for the string counts (scripts/string_drop_class.shale):
@@ -563,10 +566,10 @@ function wasm_programs(misses)
   local f = re_find(r.out, "REFUSALS: [^\n]*")
   if not held(misses, "WASM_REFUSALS", WASM_REFUSALS, f == nil and "missing" or f.text) then all = false end
   for counted in re_lines(r.out, "^COUNTED: ") do print("--   3 counted against Roc, reported: " .. sub(counted.text, 10)) end
-  for line in {{name = "WASM_EXPORTS", text = WASM_EXPORTS}, {name = "WASM_FRAMES", text = WASM_FRAMES}, {name = "WASM_COUNTED_HAND", text = WASM_COUNTED_HAND}, {name = "WASM_PAGES", text = WASM_PAGES}, {name = "WASM_POISONED", text = WASM_POISONED}, {name = "WASM_HELD_PAGES", text = WASM_HELD_PAGES}, {name = "WASM_POISONED_FRAMES", text = WASM_POISONED_FRAMES}} do
+  for line in {{name = "WASM_EXPORTS", text = WASM_EXPORTS}, {name = "WASM_FRAMES", text = WASM_FRAMES}, {name = "WASM_COUNTED_HAND", text = WASM_COUNTED_HAND}, {name = "WASM_PAGES", text = WASM_PAGES}, {name = "WASM_POISONED", text = derived_wasm_poisoned()}, {name = "WASM_HELD_PAGES", text = WASM_HELD_PAGES}, {name = "WASM_POISONED_FRAMES", text = WASM_POISONED_FRAMES}} do
     if not held_in(misses, line.name, r.out, line.text) then all = false end
   end
-  if not held(misses, "WASM_RUNS", WASM_RUNS, m.text) then all = false end
+  if not held(misses, "WASM_RUNS", derived_wasm_runs(), m.text) then all = false end
   if all then print("ok   3 " .. m.text .. "; " .. t.text .. " (" .. r.ms .. " ms)") end
 end
 
