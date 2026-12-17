@@ -45,17 +45,17 @@ let variant (collection : Value_kind.t) : Maps_runtime.variant =
     | Number | Boolean | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ -> invalid_arg "Lower_maps: a key of no key type"
   in
   match collection with
-  | Map_boxed (k, _) -> { key = key k; stride = Maps_runtime.map_stride }
-  | Set_boxed k -> { key = key k; stride = Maps_runtime.set_stride }
-  | F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> invalid_arg "Lower_maps: no Map or Set"
+  | Map (k, _) -> { key = key k; stride = Maps_runtime.map_stride }
+  | Set k -> { key = key k; stride = Maps_runtime.set_stride }
+  | Number | Integer | Boolean | Text | Array _ | Object _ -> invalid_arg "Lower_maps: no Map or Set"
 
 (* A Map's values' layout: an array's items' (Item_layout), the one home of
    a value's 8 bytes. *)
 let value_layout (collection : Value_kind.t) =
   match collection with
-  | Map_boxed (_, value) -> (
+  | Map (_, value) -> (
       match Item_layout.of_item value with Some layout -> layout | None -> invalid_arg "Lower_maps: a value of no layout")
-  | F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ | Set_boxed _ -> invalid_arg "Lower_maps: the values of no Map"
+  | Number | Integer | Boolean | Text | Array _ | Object _ | Set _ -> invalid_arg "Lower_maps: the values of no Map"
 
 let value_offset = 8
 
@@ -101,7 +101,7 @@ let called w (c : Map_forms.call) : Value_kind.t =
       let layout = value_layout c.collection in
       w.known kind value;
       if layout = Item_layout.Integer_doubles then numeric w Numeric_op.F64_convert_i64_s;
-      let x = w.local (if layout = Item_layout.Integer_doubles then Value_type.F64 else Value_kind.value_type kind) in
+      let x = w.local (if layout = Item_layout.Integer_doubles then Value_type.F64 else Kind_value_type.of_kind kind) in
       local_set w x;
       old_dropped w v ~r ~k;
       record_pushed w r;
@@ -124,13 +124,13 @@ let called w (c : Map_forms.call) : Value_kind.t =
       routine Maps_runtime.find_offset;
       add w (Wasm_instr.I32_const (Wasm_i32.of_int32 0l));
       numeric w Numeric_op.I32_ne;
-      Value_kind.Boolean_i32
+      Value_kind.Boolean
   | Delete, _, _ ->
       old_dropped w v ~r ~k;
       record_pushed w r;
       local_get w k;
       routine Maps_runtime.remove_offset;
-      Value_kind.Boolean_i32
+      Value_kind.Boolean
   | (Get | Put), _, _ -> invalid_arg "Lower_maps: a Map's get or set with no value"
 
 (* A walk's step (Lower's for-of over a Map or a Set): past the last entry

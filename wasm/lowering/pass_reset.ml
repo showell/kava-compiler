@@ -182,7 +182,7 @@ and statement w (s : statement) =
       expression w iterable;
       Hashtbl.replace w.iterations position (w.name, w.node);
       inside w s (fun () ->
-          if Node_kinds.natural w.facts iterable = Some Value_kind.Text_boxed then met w Off_list;
+          if Node_kinds.natural w.facts iterable = Some Value_kind.Text then met w Off_list;
           declared w pattern;
           statement w body)
   | Function_declaration _ | Break (Some _) | Continue (Some _) | Labelled _ | Throw _ | Try _ -> met w Off_list

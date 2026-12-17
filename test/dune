@@ -132,7 +132,7 @@
 (test
  (name test_wasm_lowering)
  (modules test_wasm_lowering)
- (libraries wasm_lowering)
+ (libraries lowering_facts wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Map and Set in the wasm lowering (wasm/lowering/map_forms.ml,

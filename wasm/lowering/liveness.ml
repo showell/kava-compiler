@@ -383,8 +383,8 @@ let fresh_parts t (whole : expression) : expression list =
        one Node_kinds doesn't know, may name an older block. *)
     | None, _ -> (
         match Node_kinds.natural t.facts e with
-        | Some (F64 | I64 | Boolean_i32) -> Some []
-        | Some (Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _) | None -> None)
+        | Some (Number | Integer | Boolean) -> Some []
+        | Some (Text | Array _ | Object _ | Map _ | Set _) | None -> None)
   and all_made e =
     List.fold_left
       (fun found part -> match found, made part with Some f, Some p -> Some (List.rev_append p f) | _ -> None)

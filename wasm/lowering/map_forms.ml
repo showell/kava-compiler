@@ -18,7 +18,7 @@ type operation = Get | Put | Has | Delete | Add
 
 type call = {
   receiver : expression;
-  collection : Value_kind.t;  (* the receiver's kind, a Map_boxed or a Set_boxed *)
+  collection : Value_kind.t;  (* the receiver's kind, a Map or a Set *)
   operation : operation;
   key : expression;  (* the key, or a Set's item *)
   value : expression option;  (* set's value *)
@@ -27,17 +27,17 @@ type call = {
 
 let is_collection (kind : Value_kind.t option) : bool =
   match kind with
-  | Some (Map_boxed _ | Set_boxed _) -> true
-  | Some (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _) | None -> false
+  | Some (Map _ | Set _) -> true
+  | Some (Number | Integer | Boolean | Text | Array _ | Object _) | None -> false
 
 (* A Map's or a Set's key kind (a string's or an integer's), and a Map's
    values' kind. *)
 let kinds (collection : Value_kind.t) : Value_kind.t * Value_kind.t option =
   let kind shape = match Value_kind.of_shape shape with Some k -> k | None -> invalid_arg "Map_forms: a key or a value of no kind" in
   match collection with
-  | Map_boxed (key, value) -> (kind key, Some (kind value))
-  | Set_boxed item -> (kind item, None)
-  | F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> invalid_arg "Map_forms: the kinds of no Map or Set"
+  | Map (key, value) -> (kind key, Some (kind value))
+  | Set item -> (kind item, None)
+  | Number | Integer | Boolean | Text | Array _ | Object _ -> invalid_arg "Map_forms: the kinds of no Map or Set"
 
 (* `m.keys()`, `m.values()` or `m.entries()` of a typed Map: the walk and
    the Map. Typing keeps no shape at such a call (it is walked in place,
@@ -46,8 +46,8 @@ let map_iterator ~kind_of (e : expression) : (walk * expression) option =
   match e with
   | Call { callee = Member { receiver; key = ("keys" | "values" | "entries") as part; _ }; arguments = []; _ } -> (
       match (kind_of receiver : Value_kind.t option) with
-      | Some (Map_boxed _) -> Some ((match part with "keys" -> Keys | "values" -> Values | _ -> Entries), receiver)
-      | Some (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ | Set_boxed _) | None -> None)
+      | Some (Map _) -> Some ((match part with "keys" -> Keys | "values" -> Values | _ -> Entries), receiver)
+      | Some (Number | Integer | Boolean | Text | Array _ | Object _ | Set _) | None -> None)
   | _ -> None
 
 (* A for-of's iterable that walks a Map or a Set: its walk and the
@@ -60,9 +60,9 @@ let walked ~kind_of (iterable : expression) : (walk * expression) option =
       | Call { callee = Member { key = "keys" | "values" | "entries"; _ }; arguments = []; _ } -> None
       | _ -> (
           match (kind_of iterable : Value_kind.t option) with
-          | Some (Map_boxed _) -> Some (Entries, iterable)
-          | Some (Set_boxed _) -> Some (Items, iterable)
-          | Some (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _) | None -> None))
+          | Some (Map _) -> Some (Entries, iterable)
+          | Some (Set _) -> Some (Items, iterable)
+          | Some (Number | Integer | Boolean | Text | Array _ | Object _) | None -> None))
 
 (* A method call on a Map or a Set the lowering writes; None for any other
    call, a collection's other methods among them (Lower_refusals names
@@ -71,11 +71,11 @@ let method_call ~kind_of (e : expression) : call option =
   match e with
   | Call { callee = Member { receiver; key = name; _ }; arguments; position; _ } -> (
       match (kind_of receiver : Value_kind.t option) with
-      | Some ((Map_boxed _ | Set_boxed _) as collection) -> (
+      | Some ((Map _ | Set _) as collection) -> (
           let is_map : bool =
             match collection with
-            | Map_boxed _ -> true
-            | Set_boxed _ | F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> false
+            | Map _ -> true
+            | Set _ | Number | Integer | Boolean | Text | Array _ | Object _ -> false
           in
           let made operation key value = Some { receiver; collection; operation; key; value; position } in
           match name, arguments with
@@ -85,7 +85,7 @@ let method_call ~kind_of (e : expression) : call option =
           | "has", [ Single key ] -> made Has key None
           | "delete", [ Single key ] -> made Delete key None
           | _ -> None)
-      | Some (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _) | None -> None)
+      | Some (Number | Integer | Boolean | Text | Array _ | Object _) | None -> None)
   | _ -> None
 
 (* The method's name of a call whose receiver is a Map or a Set, whatever

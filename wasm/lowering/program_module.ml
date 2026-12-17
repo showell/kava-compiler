@@ -28,9 +28,9 @@ let aligned_8 n = (n + 7) land lnot 7
 
 let zero_of_kind (kind : Value_kind.t) =
   match kind with
-  | F64 -> Initial_f64 0.0
-  | I64 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> Initial_i64 0L
-  | Boolean_i32 -> Initial_i32 (Wasm_i32.of_int32 0l)
+  | Number -> Initial_f64 0.0
+  | Integer | Text | Array _ | Object _ | Map _ | Set _ -> Initial_i64 0L
+  | Boolean -> Initial_i32 (Wasm_i32.of_int32 0l)
 
 (* The module, with its trap census's counts (Lower_traps) and the exports
    whose integer answer crosses as an f64 (Lower_exports' wrappers). *)
@@ -84,7 +84,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
             let f = snd (Program_facts.Binding_table.find facts.functions binding) in
             let passed =
               match Program_facts.parameter_kinds f with
-              | Some kind :: _ -> Value_kind.value_type kind
+              | Some kind :: _ -> Kind_value_type.of_kind kind
               | _ -> invalid_arg "Program_module: a comparator with no item kind"
             in
             (* The items as the array holds them (Item_layout). *)
@@ -96,7 +96,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
             in
             let answer =
               match Program_facts.result_kind facts binding with
-              | Some kind -> Value_kind.value_type kind
+              | Some kind -> Kind_value_type.of_kind kind
               | None -> invalid_arg "Program_module: a comparator with no answer kind"
             in
             let allocate = shared.runtime_first + Runtime.allocate_routine and free = shared.runtime_first + Runtime.free_routine in

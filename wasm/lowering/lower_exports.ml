@@ -63,16 +63,16 @@ let reserved = [ main_name; start_name; memory_name; heap_name ]
 (* Whether [kind] crosses the boundary; or the refusal's words for it. *)
 let crossing (kind : Value_kind.t) =
   match kind with
-  | I64 | F64 -> Ok ()
-  | Array_boxed item -> (
+  | Integer | Number -> Ok ()
+  | Array item -> (
       match Item_layout.of_item item with
       | Some (Doubles | Integer_doubles) -> Ok ()
       | _ -> Error (Printf.sprintf "an array of %s" (Kava_types.spelling item)))
-  | Object_boxed _ -> Error "an object"
-  | Map_boxed _ -> Error "a Map"
-  | Set_boxed _ -> Error "a Set"
-  | Boolean_i32 -> Error "a boolean"
-  | Text_boxed -> Error "a string"
+  | Object _ -> Error "an object"
+  | Map _ -> Error "a Map"
+  | Set _ -> Error "a Set"
+  | Boolean -> Error "a boolean"
+  | Text -> Error "a string"
 
 (* The export [name]'s function: its order among the top-level functions
    and itself. *)
@@ -163,7 +163,7 @@ let boundary shared ~file (facts : Program_facts.t) ~start_index ~(functions : L
             let index = start_index + 1 + order in
             let lowered = functions.(order) in
             let integer_result =
-              match result_shape f with Some shape -> Value_kind.of_shape shape = Some Value_kind.I64 | None -> false
+              match result_shape f with Some shape -> Value_kind.of_shape shape = Some Value_kind.Integer | None -> false
             in
             let integer_parameter =
               match f.signature with
@@ -179,7 +179,7 @@ let boundary shared ~file (facts : Program_facts.t) ~start_index ~(functions : L
     List.filter
       (fun name ->
         match function_named facts name with
-        | Some (_, f) -> (match result_shape f with Some shape -> Value_kind.of_shape shape = Some Value_kind.I64 | None -> false)
+        | Some (_, f) -> (match result_shape f with Some shape -> Value_kind.of_shape shape = Some Value_kind.Integer | None -> false)
         | None -> false)
       facts.exports
   in

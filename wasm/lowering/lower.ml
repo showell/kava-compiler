@@ -342,7 +342,7 @@ let new_typed_local ctx value_type =
   ctx.local_types <- value_type :: ctx.local_types;
   index
 
-let new_local ctx kind = new_typed_local ctx (Value_kind.value_type kind)
+let new_local ctx kind = new_typed_local ctx (Kind_value_type.of_kind kind)
 
 (* What Lower_traps' checks need of this function. *)
 let emitter ctx : Lower_traps.emitter =
@@ -436,16 +436,16 @@ let kind_or ~hint = function Some k -> k | None -> hint
    true unless 0, -0 or NaN. *)
 let truth ctx kind =
   match (kind : Value_kind.t) with
-  | Boolean_i32 -> ()
-  | Text_boxed ->
+  | Boolean -> ()
+  | Text ->
       (* A string is true unless empty. *)
       runtime_call ctx Runtime.length_routine;
       add ctx (Wasm_instr.F64_const 0.0);
       numeric ctx Numeric_op.F64_gt
-  | I64 -> add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ne
-  | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> add ctx Wasm_instr.Drop; i32_const ctx 1  (* an array or an object is always true *)
-  | F64 ->
-      let x = new_local ctx Value_kind.F64 in
+  | Integer -> add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ne
+  | Array _ | Object _ | Map _ | Set _ -> add ctx Wasm_instr.Drop; i32_const ctx 1  (* an array or an object is always true *)
+  | Number ->
+      let x = new_local ctx Value_kind.Number in
       add ctx (Wasm_instr.Local_tee (Local_index.of_int x));
       add ctx (Wasm_instr.F64_const 0.0);
       numeric ctx Numeric_op.F64_ne;
@@ -456,23 +456,23 @@ let truth ctx kind =
 
 let arithmetic (kind : Value_kind.t) operator : Numeric_op.t option =
   match kind, operator with
-  | F64, Add -> Some F64_add | F64, Subtract -> Some F64_sub | F64, Multiply -> Some F64_mul
-  | F64, Divide -> Some F64_div
-  | I64, Add -> Some I64_add | I64, Subtract -> Some I64_sub | I64, Multiply -> Some I64_mul
-  | I64, Remainder -> Some I64_rem_s
+  | Number, Add -> Some F64_add | Number, Subtract -> Some F64_sub | Number, Multiply -> Some F64_mul
+  | Number, Divide -> Some F64_div
+  | Integer, Add -> Some I64_add | Integer, Subtract -> Some I64_sub | Integer, Multiply -> Some I64_mul
+  | Integer, Remainder -> Some I64_rem_s
   | _ -> None
 
 let comparison (kind : Value_kind.t) operator : Numeric_op.t =
   match kind, operator with
-  | F64, Strict_equal -> F64_eq | F64, Strict_not_equal -> F64_ne | F64, Less -> F64_lt
-  | F64, Less_or_equal -> F64_le | F64, Greater -> F64_gt | F64, Greater_or_equal -> F64_ge
-  | I64, Strict_equal -> I64_eq | I64, Strict_not_equal -> I64_ne | I64, Less -> I64_lt_s
-  | I64, Less_or_equal -> I64_le_s | I64, Greater -> I64_gt_s | I64, Greater_or_equal -> I64_ge_s
-  | Boolean_i32, Strict_equal -> I32_eq | Boolean_i32, Strict_not_equal -> I32_ne
-  | Boolean_i32, Less -> I32_lt_u | Boolean_i32, Less_or_equal -> I32_le_u
-  | Boolean_i32, Greater -> I32_gt_u | Boolean_i32, Greater_or_equal -> I32_ge_u
+  | Number, Strict_equal -> F64_eq | Number, Strict_not_equal -> F64_ne | Number, Less -> F64_lt
+  | Number, Less_or_equal -> F64_le | Number, Greater -> F64_gt | Number, Greater_or_equal -> F64_ge
+  | Integer, Strict_equal -> I64_eq | Integer, Strict_not_equal -> I64_ne | Integer, Less -> I64_lt_s
+  | Integer, Less_or_equal -> I64_le_s | Integer, Greater -> I64_gt_s | Integer, Greater_or_equal -> I64_ge_s
+  | Boolean, Strict_equal -> I32_eq | Boolean, Strict_not_equal -> I32_ne
+  | Boolean, Less -> I32_lt_u | Boolean, Less_or_equal -> I32_le_u
+  | Boolean, Greater -> I32_gt_u | Boolean, Greater_or_equal -> I32_ge_u
   (* An array's `===` is its identity: its boxed value. *)
-  | (Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _), Strict_equal -> I64_eq | (Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _), Strict_not_equal -> I64_ne
+  | (Array _ | Object _ | Map _ | Set _), Strict_equal -> I64_eq | (Array _ | Object _ | Map _ | Set _), Strict_not_equal -> I64_ne
   | _ -> invalid_arg "Lower: not a comparison"
 
 (* The bitwise operators (LANGUAGE.md 2.3: i32s alone, never a trap), on
@@ -515,7 +515,7 @@ let binary_applied ~(divisor : expression option) ctx (kind : Value_kind.t) oper
   if Node_kinds.is_bitwise operator then bitwise ctx operator
   else
   let constant_divisor : bool = match divisor with Some e -> is_carried_constant ctx e | None -> false in
-  match (match kind with I64 -> trap_found ctx position ~is_wanted | _ -> None) with
+  match (match kind with Integer -> trap_found ctx position ~is_wanted | _ -> None) with
   | Some trap when not (Lower_traps.is_written ctx.shared.census trap (Some operator)) ->
       Lower_traps.elided ~constant_divisor (emitter ctx) ctx.shared.census trap operator
   | Some trap -> Lower_traps.binary_checked ~constant_divisor (emitter ctx) ctx.shared.census trap operator
@@ -524,7 +524,7 @@ let binary_applied ~(divisor : expression option) ctx (kind : Value_kind.t) oper
   | Some op -> numeric ctx op
   | None -> (
       match kind, operator with
-      | F64, Remainder -> runtime_call ctx (own_routine Runtime.remainder_routine)
+      | Number, Remainder -> runtime_call ctx (own_routine Runtime.remainder_routine)
       | _ -> invalid_arg "Lower: an operator Lower_refusals refuses")
 
 (* The strings: a value joined into a string is a piece, held in a local:
@@ -539,20 +539,20 @@ let local_get ctx n = add ctx (Wasm_instr.Local_get (Local_index.of_int n))
 (* The value of [kind] on the stack, made a piece. *)
 let piece_made ctx (kind : Value_kind.t) =
   match kind with
-  | Text_boxed -> let l = new_local ctx Value_kind.Text_boxed in local_set ctx l; Piece_text l
-  | F64 -> let l = new_local ctx Value_kind.F64 in local_set ctx l; Piece_number l
-  | I64 ->
+  | Text -> let l = new_local ctx Value_kind.Text in local_set ctx l; Piece_text l
+  | Number -> let l = new_local ctx Value_kind.Number in local_set ctx l; Piece_number l
+  | Integer ->
       numeric ctx Numeric_op.F64_convert_i64_s;
-      let l = new_local ctx Value_kind.F64 in local_set ctx l; Piece_number l
-  | Boolean_i32 ->
-      let b = new_local ctx Value_kind.Boolean_i32 in
+      let l = new_local ctx Value_kind.Number in local_set ctx l; Piece_number l
+  | Boolean ->
+      let b = new_local ctx Value_kind.Boolean in
       local_set ctx b;
       string_constant ctx "true";
       string_constant ctx "false";
       local_get ctx b;
       add ctx Wasm_instr.Select;
-      let l = new_local ctx Value_kind.Text_boxed in local_set ctx l; Piece_text l
-  | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> invalid_arg "Lower: an array or an object joined to a string"
+      let l = new_local ctx Value_kind.Text in local_set ctx l; Piece_text l
+  | Array _ | Object _ | Map _ | Set _ -> invalid_arg "Lower: an array or an object joined to a string"
 
 (* [left] ++ [right] ++ [after] (a constant), a string on the stack. *)
 let pieces_joined ctx left right ~after =
@@ -590,11 +590,11 @@ let text_compared ctx (operator : binary_operator) =
 
 let array_kind facts receiver =
   match Node_kinds.natural facts receiver with
-  | Some (Value_kind.Array_boxed _ as kind) -> kind
+  | Some (Value_kind.Array _ as kind) -> kind
   | _ -> invalid_arg "Lower: an array access of no array"
 
 let item_shape (kind : Value_kind.t) =
-  match kind with Array_boxed item -> item | _ -> invalid_arg "Lower: the items of no array"
+  match kind with Array item -> item | _ -> invalid_arg "Lower: the items of no array"
 
 let item_layout kind =
   match Item_layout.of_item (item_shape kind) with
@@ -652,7 +652,7 @@ let item_loaded ctx layout ~offset =
    grows an object after its literal, but one rule is kept for both. *)
 
 let object_fields (kind : Value_kind.t) =
-  match kind with Object_boxed fields -> fields | _ -> invalid_arg "Lower: the fields of no object"
+  match kind with Object fields -> fields | _ -> invalid_arg "Lower: the fields of no object"
 
 let field_kind kind key =
   match Option.bind (List.assoc_opt key (object_fields kind)) Value_kind.of_shape with
@@ -672,18 +672,18 @@ let entries_address ctx o =
 let field_loaded ctx (kind : Value_kind.t) ~offset =
   let op, align =
     match kind with
-    | F64 -> (Memory_access.F64_load, 3)
-    | Boolean_i32 -> (Memory_access.I32_load, 2)
-    | I64 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> (Memory_access.I64_load, 3)
+    | Number -> (Memory_access.F64_load, 3)
+    | Boolean -> (Memory_access.I32_load, 2)
+    | Integer | Text | Array _ | Object _ | Map _ | Set _ -> (Memory_access.I64_load, 3)
   in
   record_load ctx op ~align ~offset
 
 let field_stored ctx (kind : Value_kind.t) ~offset =
   let op, align =
     match kind with
-    | F64 -> (Memory_access.F64_store, 3)
-    | Boolean_i32 -> (Memory_access.I32_store, 2)
-    | I64 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> (Memory_access.I64_store, 3)
+    | Number -> (Memory_access.F64_store, 3)
+    | Boolean -> (Memory_access.I32_store, 2)
+    | Integer | Text | Array _ | Object _ | Map _ | Set _ -> (Memory_access.I64_store, 3)
   in
   add ctx (Wasm_instr.Store (Memory_access.store op ~align ~offset))
 
@@ -917,7 +917,7 @@ let inline_items ctx (kind : Value_kind.t) =
   if not (Value_records.is_inline_array ctx.shared.values (Some kind)) then None
   else
     match kind with
-    | Array_boxed (Kava_types.Record fields) -> Some (Value_kind.Object_boxed fields, Inline_layout.item_shift ctx.shared.facts.records fields)
+    | Array (Kava_types.Record fields) -> Some (Value_kind.Object fields, Inline_layout.item_shift ctx.shared.facts.records fields)
     | _ -> None
 
 let is_inline ctx kind : bool = inline_items ctx kind <> None
@@ -925,10 +925,10 @@ let is_inline ctx kind : bool = inline_items ctx kind <> None
 (* A slot's load and store, [offset] bytes past the address on the stack. *)
 let slot_access (kind : Value_kind.t) =
   match kind with
-  | F64 -> (Memory_access.F64_load, Memory_access.F64_store, 3)
-  | I64 -> (Memory_access.I64_load, Memory_access.I64_store, 3)
-  | Boolean_i32 -> (Memory_access.I32_load, Memory_access.I32_store, 2)
-  | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> invalid_arg "Lower: a slot of no scalar kind"
+  | Number -> (Memory_access.F64_load, Memory_access.F64_store, 3)
+  | Integer -> (Memory_access.I64_load, Memory_access.I64_store, 3)
+  | Boolean -> (Memory_access.I32_load, Memory_access.I32_store, 2)
+  | Text | Array _ | Object _ | Map _ | Set _ -> invalid_arg "Lower: a slot of no scalar kind"
 
 (* The item at the i32 address in local [at], its slots loaded into new
    locals. *)
@@ -950,7 +950,7 @@ let item_slots_loaded ctx ~at (item : Value_kind.t) : slots =
    (`xs[i].position`): a field read of it loads that field's slots alone. *)
 let rec is_inline_chain ctx (e : expression) : bool =
   match e with
-  | Index { receiver; _ } -> (match Node_kinds.natural ctx.shared.facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false)
+  | Index { receiver; _ } -> (match Node_kinds.natural ctx.shared.facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false)
   | Member { receiver; _ } -> is_inline_chain ctx receiver
   | _ -> false
 
@@ -975,7 +975,7 @@ let inline_appended ctx ~a ~shift ~at ~length =
   local_get ctx a;
   array_length ctx;
   local_set ctx length;
-  let index = new_local ctx Value_kind.I64 in
+  let index = new_local ctx Value_kind.Integer in
   local_get ctx length;
   local_set ctx index;
   item_address_shifted ctx ~array:a ~index:(Index_i64 index) shift;
@@ -1002,8 +1002,8 @@ let inline_appended ctx ~a ~shift ~at ~length =
    recursive type's plan names itself. *)
 let rec owned_plan ?(shallow = false) ctx (kind : Value_kind.t) : int option =
   match kind with
-  | F64 | I64 | Boolean_i32 | Text_boxed -> None
-  | Object_boxed _ | Array_boxed _ | Map_boxed _ | Set_boxed _ -> (
+  | Number | Integer | Boolean | Text -> None
+  | Object _ | Array _ | Map _ | Set _ -> (
       match Hashtbl.find_opt ctx.shared.plans (kind, shallow) with
       | Some id -> Some id
       | None ->
@@ -1013,7 +1013,7 @@ let rec owned_plan ?(shallow = false) ctx (kind : Value_kind.t) : int option =
           let child k = match owned_plan ctx k with Some c -> c | None -> Owned_release.leaf_plan in
           let words =
             match kind with
-            | Object_boxed fields ->
+            | Object fields ->
                 let owned =
                   List.filter_map
                     (fun name ->
@@ -1022,21 +1022,21 @@ let rec owned_plan ?(shallow = false) ctx (kind : Value_kind.t) : int option =
                     (Record_layout.order ctx.shared.facts.records fields)
                 in
                 Owned_release.record_form :: List.length owned :: Long_lists.concat_map Fun.id owned
-            | Array_boxed _ ->
+            | Array _ ->
                 let items =
                   if shallow || inline_items ctx kind <> None || item_layout kind <> Item_layout.Values then Owned_release.leaf_plan
                   else child (item_kind kind)
                 in
                 [ Owned_release.array_form; items ]
-            | Map_boxed (_, value) ->
+            | Map (_, value) ->
                 let values =
                   match Item_layout.of_item value, Value_kind.of_shape value with
                   | Some Item_layout.Values, Some k -> child k
                   | _ -> Owned_release.leaf_plan
                 in
                 [ Owned_release.collection_form; values; Maps_runtime.map_stride ]
-            | Set_boxed _ -> [ Owned_release.collection_form; Owned_release.leaf_plan; Maps_runtime.set_stride ]
-            | F64 | I64 | Boolean_i32 | Text_boxed -> invalid_arg "Lower: a plan of no block"
+            | Set _ -> [ Owned_release.collection_form; Owned_release.leaf_plan; Maps_runtime.set_stride ]
+            | Number | Integer | Boolean | Text -> invalid_arg "Lower: a plan of no block"
           in
           Hashtbl.replace ctx.shared.plan_words id words;
           Some id)
@@ -1215,7 +1215,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       (* A held Map's value a set or a delete drops is released there. *)
       let dropped =
         match c.collection with
-        | Map_boxed (_, value) when is_held_root ctx c.receiver -> (
+        | Map (_, value) when is_held_root ctx c.receiver -> (
             match Value_kind.of_shape value with
             | Some vk when owned_plan ctx vk <> None && Item_layout.of_item value = Some Item_layout.Values ->
                 Some
@@ -1233,7 +1233,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
   | Some (Size receiver) ->
       known ctx ~kind:(Option.get (Node_kinds.natural ctx.shared.facts receiver)) receiver;
       Lower_maps.size (maps_writer ctx);
-      Some Value_kind.I64
+      Some Value_kind.Integer
   | Some (Iterator _ | Unwritten_method _) -> invalid_arg "Lower: a Map's form Lower_refusals refuses"
   | None -> plain_lowered ctx ~hint e
 
@@ -1248,19 +1248,19 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       Some kind
   | Number (f, _) -> (
       match hint with
-      | F64 -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64
-      | I64 ->
+      | Number -> add ctx (Wasm_instr.F64_const f); Some Value_kind.Number
+      | Integer ->
           (* kava proves an integer context's literal whole; a fraction
              here is its bug, never truncated. *)
           if Float.of_int (Float.to_int f) <> f || Float.abs f > 9007199254740991.0 then
             failwith (Printf.sprintf "kava bug: the literal %h in an integer's place" f);
-          add ctx (Wasm_instr.I64_const (Int64.of_float f)); Some Value_kind.I64
-      | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64)
-  | Text s -> string_constant ctx s; Some Value_kind.Text_boxed
-  | Template (parts, expressions, _) -> templated ctx parts expressions; Some Value_kind.Text_boxed
-  | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean_i32
-  | Name ("NaN", Global _, _) -> add ctx (Wasm_instr.F64_const Float.nan); Some Value_kind.F64
-  | Name ("Infinity", Global _, _) -> add ctx (Wasm_instr.F64_const Float.infinity); Some Value_kind.F64
+          add ctx (Wasm_instr.I64_const (Int64.of_float f)); Some Value_kind.Integer
+      | Boolean | Text | Array _ | Object _ | Map _ | Set _ -> add ctx (Wasm_instr.F64_const f); Some Value_kind.Number)
+  | Text s -> string_constant ctx s; Some Value_kind.Text
+  | Template (parts, expressions, _) -> templated ctx parts expressions; Some Value_kind.Text
+  | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean
+  | Name ("NaN", Global _, _) -> add ctx (Wasm_instr.F64_const Float.nan); Some Value_kind.Number
+  | Name ("Infinity", Global _, _) -> add ctx (Wasm_instr.F64_const Float.infinity); Some Value_kind.Number
   (* A copy's parameter bound to its call's literal (Inlining's Constant):
      the literal, at each read. *)
   | Name (_, Local { binding; _ }, _) when B.mem ctx.constants binding ->
@@ -1323,8 +1323,8 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
       let l, field = scalar_field ctx receiver key in
       local_get ctx l;
-      (if field = Value_kind.Text_boxed then begin
-         let a = piece_made ctx Value_kind.Text_boxed in
+      (if field = Value_kind.Text then begin
+         let a = piece_made ctx Value_kind.Text in
          let b = piece ctx right in
          pieces_joined ctx a b ~after:""
        end
@@ -1335,34 +1335,34 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
       Some field
   | Unary { operator = Not; operand; _ } ->
-      let kind = kind_or ~hint:Value_kind.F64 (value ctx ~hint:Value_kind.F64 operand) in
+      let kind = kind_or ~hint:Value_kind.Number (value ctx ~hint:Value_kind.Number operand) in
       truth ctx kind;
       numeric ctx Numeric_op.I32_eqz;
-      Some Value_kind.Boolean_i32
+      Some Value_kind.Boolean
   | Unary { operator = Negate; operand; position; _ } -> (
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       match kind with
-      | I64 -> (
+      | Integer -> (
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Negated, _) -> true | _ -> false in
           match trap_found ctx position ~is_wanted with
           | Some trap ->
               known ctx ~kind operand;
               Lower_traps.negated_checked (emitter ctx) ctx.shared.census trap;
-              Some Value_kind.I64
-          | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.I64)
-      | _ -> known ctx ~kind:Value_kind.F64 operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.F64)
+              Some Value_kind.Integer
+          | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.Integer)
+      | _ -> known ctx ~kind:Value_kind.Number operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.Number)
   | Unary { operator = Plus; operand; _ } -> value ctx ~hint operand
   (* Math's constants, the doubles JavaScript's are, bit for bit. *)
   | Member { receiver = Name ("Math", Global _, _); key = ("PI" | "E") as key; _ } ->
       add ctx (Wasm_instr.F64_const (if key = "PI" then 0x1.921fb54442d18p+1 else 0x1.5bf0a8b145769p+1));
-      Some Value_kind.F64
+      Some Value_kind.Number
   (* process.argv: the runtime's array of strings (Arguments_runtime),
      made at its first read and kept in its global: WASI's argument 0
      twice, then the program's own, as node gives them. *)
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } ->
       ctx.shared.arguments_called <- true;
       arguments_call ctx Arguments_runtime.array_routine;
-      Some (Value_kind.Array_boxed Kava_types.Text)
+      Some (Value_kind.Array Kava_types.Text)
   (* Number(s) of a string, js-x86's scoped meaning (Arguments_runtime):
      whitespace trimmed, empty text 0, a sign and up to 15 digits their
      number; any other text stops the run with the runtime's stop text, a
@@ -1373,33 +1373,33 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
      its methods, its size. *)
   | New _ when Map_forms.is_made e -> (
       match hint with
-      | Map_boxed _ | Set_boxed _ -> maps_call ctx Maps_runtime.new_routine; Some hint
-      | F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> invalid_arg "Lower: a Map or a Set made with no typed place")
+      | Map _ | Set _ -> maps_call ctx Maps_runtime.new_routine; Some hint
+      | Number | Integer | Boolean | Text | Array _ | Object _ -> invalid_arg "Lower: a Map or a Set made with no typed place")
   | Call _ when Option.is_some (Global_conversions.called e) -> (
       match Global_conversions.called e with
       | Some (Number_of s) ->
-          known ctx ~kind:Value_kind.Text_boxed s;
+          known ctx ~kind:Value_kind.Text s;
           ctx.shared.number_text_at <- Some (string_constant_address ctx.shared Arguments_runtime.number_text);
           Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
           arguments_call ctx Arguments_runtime.number_routine;
-          Some Value_kind.F64
+          Some Value_kind.Number
       | Some (String_of n) ->
           templated ctx [ ""; "" ] [ n ];
-          Some Value_kind.Text_boxed
+          Some Value_kind.Text
       | None -> invalid_arg "Lower: a conversion recognised, then not")
   (* `~x`: the i32's bits flipped, an i32 again. *)
   | Unary { operator = Bit_not; operand; _ } ->
-      known ctx ~kind:Value_kind.I64 operand;
+      known ctx ~kind:Value_kind.Integer operand;
       numeric ctx Numeric_op.I32_wrap_i64;
       i32_const ctx (-1);
       numeric ctx Numeric_op.I32_xor;
       numeric ctx Numeric_op.I64_extend_i32_s;
-      Some Value_kind.I64
+      Some Value_kind.Integer
   | Binary { operator; left; right; _ } when Node_kinds.is_bitwise operator ->
-      known ctx ~kind:Value_kind.I64 left;
-      known ctx ~kind:Value_kind.I64 right;
+      known ctx ~kind:Value_kind.Integer left;
+      known ctx ~kind:Value_kind.Integer right;
       bitwise ctx operator;
-      Some Value_kind.I64
+      Some Value_kind.Integer
   (* A comparison at the kind Node_kinds.compared gives (its one home):
      both sides at it, an integer widened beside a number; or, for kinds
      that are never equal, both walked in order for what they do and the
@@ -1410,19 +1410,19 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
        | Compared kind ->
            known ctx ~kind left;
            known ctx ~kind right;
-           (match kind with Text_boxed -> text_compared ctx operator | _ -> numeric ctx (comparison kind operator))
+           (match kind with Text -> text_compared ctx operator | _ -> numeric ctx (comparison kind operator))
        | Never_equal ->
            walked_dropped ctx left;
            walked_dropped ctx right;
            i32_const ctx (if operator = Strict_not_equal then 1 else 0));
-      Some Value_kind.Boolean_i32
-  | Binary { operator = Add; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Text_boxed ->
+      Some Value_kind.Boolean
+  | Binary { operator = Add; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Text ->
       let a = piece ctx left in
       let b = piece ctx right in
       pieces_joined ctx a b ~after:"";
-      Some Value_kind.Text_boxed
+      Some Value_kind.Text
   | Member { receiver; key; _ }
-    when (match Node_kinds.natural facts receiver with Some (Value_kind.Object_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Value_kind.Object _) -> true | _ -> false) ->
       let kind = Option.get (Node_kinds.natural facts receiver) in
       known ctx ~kind receiver;
       numeric ctx Numeric_op.I32_wrap_i64;
@@ -1432,7 +1432,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       Some field
   | Object_lit _ when Value_records.is_flat_literal ctx.shared.values e -> invalid_arg "Lower: a flat literal read as one value"
   | Object_lit parts ->
-      let kind = match hint with Object_boxed _ -> hint | _ -> invalid_arg "Lower: an object with no typed place" in
+      let kind = match hint with Object _ -> hint | _ -> invalid_arg "Lower: an object with no typed place" in
       object_made ctx kind parts;
       Some kind
   | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } ->
@@ -1469,31 +1469,31 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       Some (field_kind (Option.get (Node_kinds.natural facts receiver)) key)
   | Member { receiver; key = "length"; _ } -> (
       match Node_kinds.natural facts receiver with
-      | Some (Array_boxed _ as kind) ->
+      | Some (Array _ as kind) ->
           known ctx ~kind receiver;
           array_length ctx;
-          Some Value_kind.I64
+          Some Value_kind.Integer
       | _ ->
-          known ctx ~kind:Value_kind.Text_boxed receiver;
+          known ctx ~kind:Value_kind.Text receiver;
           runtime_call ctx Runtime.length_routine;
           numeric ctx Numeric_op.I64_trunc_sat_f64_s;
-          Some Value_kind.I64)
+          Some Value_kind.Integer)
   | Array_lit (items, _) ->
       let kind = match Node_kinds.natural facts e with Some k -> k | None -> hint in
       array_made ctx kind items;
       Some kind
-  | Index { receiver; _ } when (match Node_kinds.natural facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false) ->
+  | Index { receiver; _ } when (match Node_kinds.natural facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
       invalid_arg "Lower: an inline array's item read as one value"
   | Assign { target = To_index { receiver; _ }; operator = Set; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
       invalid_arg "Lower: a store into an inline array used as a value"
   (* A read Loop_spans proved inside its array, in a fast copy: no check,
      the items address the local read before the loop. *)
   | Index { receiver; key; _ } when is_proved_read ctx e ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
-      known ctx ~kind:Value_kind.I64 key;
-      let i = new_local ctx Value_kind.I64 in
+      known ctx ~kind:Value_kind.Integer key;
+      let i = new_local ctx Value_kind.Integer in
       local_set ctx i;
       item_address ~items:(Program_facts.Node_table.find ctx.proved_items e) ctx ~array:i ~index:(Index_i64 i) layout;
       item_loaded ctx layout ~offset:0;
@@ -1504,8 +1504,8 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       known ctx ~kind receiver;
       let a = new_local ctx kind in
       local_set ctx a;
-      known ctx ~kind:Value_kind.I64 key;
-      let i = new_local ctx Value_kind.I64 in
+      known ctx ~kind:Value_kind.Integer key;
+      let i = new_local ctx Value_kind.Integer in
       local_set ctx i;
       item_trap_checked ctx position Trap.Indexed ~array:a ~index:i;
       item_address ctx ~array:a ~index:(Index_i64 i) layout;
@@ -1516,23 +1516,23 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       Some (item_kind (array_kind facts receiver))
   | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; _ } ->
       known ctx ~kind:(array_kind facts receiver) receiver;
-      known ctx ~kind:Value_kind.Text_boxed separator;
+      known ctx ~kind:Value_kind.Text separator;
       array_call ctx Runtime.join_routine;
-      Some Value_kind.Text_boxed
+      Some Value_kind.Text
   (* A push onto an inline array: the item's slots, then one more item. *)
   | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
       let kind = array_kind facts receiver in
       let item, shift = Option.get (inline_items ctx kind) in
       known ctx ~kind receiver;
       let a = new_local ctx kind in
       local_set ctx a;
       let s = slots ctx ~kind:item pushed in
-      let at = new_typed_local ctx Value_type.I32 and length = new_local ctx Value_kind.I64 in
+      let at = new_typed_local ctx Value_type.I32 and length = new_local ctx Value_kind.Integer in
       inline_appended ctx ~a ~shift ~at ~length;
       item_slots_stored ctx ~at s;
       local_get ctx length;
-      Some Value_kind.I64
+      Some Value_kind.Integer
   | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ } ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
@@ -1540,11 +1540,11 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       item_value ctx kind pushed;
       array_call ctx (Item_layout.push_routine layout);
       numeric ctx Numeric_op.I64_trunc_sat_f64_s;
-      Some Value_kind.I64
+      Some Value_kind.Integer
   (* An array's slice, unshift and a boolean[]'s lastIndexOf (Array_methods),
      each by the receiver's layout (Item_layout). *)
   | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single start; Single stop ]; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       let kind = array_kind facts receiver in
       let shift, code =
         match inline_items ctx kind with
@@ -1552,14 +1552,14 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
         | None -> let layout = item_layout kind in (Item_layout.shift layout, Item_layout.code layout)
       in
       known ctx ~kind receiver;
-      known ctx ~kind:Value_kind.F64 start;
-      known ctx ~kind:Value_kind.F64 stop;
+      known ctx ~kind:Value_kind.Number start;
+      known ctx ~kind:Value_kind.Number stop;
       i32_const ctx shift;
       i32_const ctx code;
       array_method_call ctx Array_methods.slice_routine;
       Some kind
   | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
       known ctx ~kind receiver;
@@ -1568,37 +1568,37 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       local_get ctx a;
       item_value ctx kind pushed;
       array_call ctx (Item_layout.push_routine layout);
-      let length = new_local ctx Value_kind.F64 in
+      let length = new_local ctx Value_kind.Number in
       local_set ctx length;
       local_get ctx a;
       i32_const ctx (Item_layout.shift layout);
       array_method_call ctx Array_methods.rotated_routine;
       local_get ctx length;
       numeric ctx Numeric_op.I64_trunc_sat_f64_s;
-      Some Value_kind.I64
+      Some Value_kind.Integer
   | Call { callee = Member { receiver; key = "lastIndexOf"; _ }; arguments = [ Single sought ]; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       known ctx ~kind:(array_kind facts receiver) receiver;
-      known ctx ~kind:Value_kind.Boolean_i32 sought;
+      known ctx ~kind:Value_kind.Boolean sought;
       array_method_call ctx Array_methods.byte_last_index_routine;
-      Some Value_kind.I64
+      Some Value_kind.Integer
   (* A cut between a surrogate pair's halves stops the run with the
      runtime's cut text (slice's own stop, Memory_layout.cut_text): one
      rule with the VM's, which refuses the same cut (vm/value_rules.ml,
      units_sliced and lone_surrogate_why); kava refuses a lone surrogate
      written in a literal. *)
   | Call { callee = Member { receiver; key = "slice"; _ }; arguments; _ } ->
-      known ctx ~kind:Value_kind.Text_boxed receiver;
+      known ctx ~kind:Value_kind.Text receiver;
       (match arguments with
-       | [ Single start; Single stop ] -> known ctx ~kind:Value_kind.F64 start; known ctx ~kind:Value_kind.F64 stop
+       | [ Single start; Single stop ] -> known ctx ~kind:Value_kind.Number start; known ctx ~kind:Value_kind.Number stop
        | _ -> invalid_arg "Lower: a slice Lower_refusals refuses");
       runtime_call ctx Runtime.slice_routine;
-      Some Value_kind.Text_boxed
+      Some Value_kind.Text
   (* A string method of String_methods: the receiver, the arguments, then
      the stop's text (the VM's, with the call's line) where it has one. *)
   | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
-    when Option.is_some (String_methods.routine_of_key key) && Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
-      known ctx ~kind:Value_kind.Text_boxed receiver;
+    when Option.is_some (String_methods.routine_of_key key) && Node_kinds.natural facts receiver = Some Value_kind.Text ->
+      known ctx ~kind:Value_kind.Text receiver;
       let text_handed text =
         i32_const ctx (constant_address ctx.shared text);
         i32_const ctx (String.length text)
@@ -1609,32 +1609,32 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       List.iter2
         (fun argument (kind : String_methods.argument) ->
           match argument with
-          | Single a -> known ctx ~kind:(match kind with Text_argument -> Value_kind.Text_boxed | Number_argument -> Value_kind.F64) a
+          | Single a -> known ctx ~kind:(match kind with Text_argument -> Value_kind.Text | Number_argument -> Value_kind.Number) a
           | Spread _ -> invalid_arg "Lower: a spread argument Lower_refusals refuses")
         arguments kinds;
       if key = "toUpperCase" || key = "toLowerCase" then i32_const ctx (if key = "toUpperCase" then 1 else 0);
       Option.iter text_handed (String_methods.stop_text key ~line:position.line);
       if String_methods.is_bounded key then text_handed (String_methods.too_long_text ~line:position.line);
       method_call ctx (Option.get (String_methods.routine_of_key key));
-      Some (if key = "split" then Value_kind.Array_boxed Kava_types.Text else Value_kind.Text_boxed)
+      Some (if key = "split" then Value_kind.Array Kava_types.Text else Value_kind.Text)
   | Call { callee = Member { receiver; key = "charCodeAt"; _ }; arguments = [ Single index ]; _ } ->
-      known ctx ~kind:Value_kind.Text_boxed receiver;
-      known ctx ~kind:Value_kind.F64 index;
+      known ctx ~kind:Value_kind.Text receiver;
+      known ctx ~kind:Value_kind.Number index;
       read_call ctx String_reads.char_code_at_routine;
-      Some Value_kind.F64
+      Some Value_kind.Number
   | Call { callee = Member { receiver; key = ("indexOf" | "includes") as key; _ }; arguments = [ Single sought ]; _ } ->
-      known ctx ~kind:Value_kind.Text_boxed receiver;
-      known ctx ~kind:Value_kind.Text_boxed sought;
+      known ctx ~kind:Value_kind.Text receiver;
+      known ctx ~kind:Value_kind.Text sought;
       add ctx (Wasm_instr.F64_const 0.0);
       read_call ctx String_reads.index_of_routine;
-      if key = "includes" then (add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ge_s; Some Value_kind.Boolean_i32)
-      else Some Value_kind.I64
+      if key = "includes" then (add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ge_s; Some Value_kind.Boolean)
+      else Some Value_kind.Integer
   | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ]; _ } ->
-      known ctx ~kind:Value_kind.Text_boxed s;
-      known ctx ~kind:Value_kind.Text_boxed sought;
-      known ctx ~kind:Value_kind.F64 from;
+      known ctx ~kind:Value_kind.Text s;
+      known ctx ~kind:Value_kind.Text sought;
+      known ctx ~kind:Value_kind.Number from;
       read_call ctx String_reads.index_of_routine;
-      Some Value_kind.I64
+      Some Value_kind.Integer
   (* A loop index's remainder kept as a counter (Wrapped_remainders): the
      zero test as the `%` writes it, then the counter. *)
   | Binary { operator = Remainder; right; position; _ } when Wrapped_remainders.kept ctx.shared.wrapped e <> None ->
@@ -1646,9 +1646,9 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       in
       let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Remainder, _) -> true | _ -> false in
       (match trap_found ctx position ~is_wanted with
-       | Some trap -> Lower_traps.wrapped_remainder (emitter ctx) ctx.shared.census trap ~divisor:(fun () -> known ctx ~kind:Value_kind.I64 right) ~counter:c.remainder
+       | Some trap -> Lower_traps.wrapped_remainder (emitter ctx) ctx.shared.census trap ~divisor:(fun () -> known ctx ~kind:Value_kind.Integer right) ~counter:c.remainder
        | None -> invalid_arg "Lower: a kept remainder with no trap");
-      Some Value_kind.I64
+      Some Value_kind.Integer
   | Binary { operator; left; right; position; _ } ->
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       (* A number's operand may be an i32, which kava widens exactly. *)
@@ -1660,7 +1660,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
   (* If_conversion plans the form: both sides and i32.and or i32.or (booleans
      are 0 or 1, Value_kind), or the branch. *)
   | Logical (operator, left, right) ->
-      known ctx ~kind:Value_kind.Boolean_i32 left;
+      known ctx ~kind:Value_kind.Boolean left;
       let branched right_side =
         let label = Code.if_ ctx.code (Block_type.Value Value_type.I32) in
         (match operator with
@@ -1669,11 +1669,11 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
          | Nullish -> invalid_arg "Lower: `??`");
         Code.end_ ctx.code label
       in
-      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind:Value_kind.Boolean_i32 e with
+      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind:Value_kind.Boolean e with
        | Guarded_read -> guarded_read ctx right
        | Combined -> (
            let start = Code.length ctx.code in
-           known ctx ~kind:Value_kind.Boolean_i32 right;
+           known ctx ~kind:Value_kind.Boolean right;
            let stop = Code.length ctx.code in
            match If_conversion.span_checked ~at:start (Code.span ctx.code ~start ~stop) with
            | Converted -> numeric ctx (match operator with And -> Numeric_op.I32_and | Or -> Numeric_op.I32_or | Nullish -> invalid_arg "Lower: `??`")
@@ -1681,15 +1681,15 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
                let span = Code.span ctx.code ~start ~stop in
                Code.rewind ctx.code start;
                branched (fun () -> Array.iter (add ctx) span))
-       | Branch | Integer_of_test _ | Selected -> branched (fun () -> known ctx ~kind:Value_kind.Boolean_i32 right));
-      Some Value_kind.Boolean_i32
+       | Branch | Integer_of_test _ | Selected -> branched (fun () -> known ctx ~kind:Value_kind.Boolean right));
+      Some Value_kind.Boolean
   (* If_conversion plans the form: the test's own 0 or 1, a select of
      both arms, or the branch. *)
   | Conditional (test, yes, no) ->
       tested ctx test;
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       let branched ~yes ~no =
-        let label = Code.if_ ctx.code (Block_type.Value (Value_kind.value_type kind)) in
+        let label = Code.if_ ctx.code (Block_type.Value (Kind_value_type.of_kind kind)) in
         yes ();
         Code.else_ ctx.code label;
         no ();
@@ -1701,10 +1701,10 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
        | Integer_of_test { negated } -> (
            if negated then numeric ctx Numeric_op.I32_eqz;
            match kind with
-           | I64 -> numeric ctx Numeric_op.I64_extend_i32_u
-           | F64 -> numeric ctx Numeric_op.F64_convert_i32_u
-           | Boolean_i32 -> ()
-           | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> failwith "kava bug: If_conversion planned a boxed conditional")
+           | Integer -> numeric ctx Numeric_op.I64_extend_i32_u
+           | Number -> numeric ctx Numeric_op.F64_convert_i32_u
+           | Boolean -> ()
+           | Text | Array _ | Object _ | Map _ | Set _ -> failwith "kava bug: If_conversion planned a boxed conditional")
        | Selected -> (
            (* The arms lowered and judged first, then written again in their
               form: the test's local is made only for a select. *)
@@ -1735,18 +1735,18 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
      roundings are the integer itself; imul the low words' i32 product. *)
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } -> (
       let singles = Long_lists.map (function Single a -> a | Spread _ -> invalid_arg "Lower: a spread") arguments in
-      match kind_or ~hint:Value_kind.F64 (Node_kinds.natural facts e) with
-      | Value_kind.I64 ->
+      match kind_or ~hint:Value_kind.Number (Node_kinds.natural facts e) with
+      | Value_kind.Integer ->
           let folded op =
             match singles with
             | [] -> invalid_arg "Lower: Math's min or max of nothing"
             | first :: rest ->
-                known ctx ~kind:Value_kind.I64 first;
+                known ctx ~kind:Value_kind.Integer first;
                 List.iter
                   (fun a ->
-                    let x = new_local ctx Value_kind.I64 and y = new_local ctx Value_kind.I64 in
+                    let x = new_local ctx Value_kind.Integer and y = new_local ctx Value_kind.Integer in
                     local_set ctx x;
-                    known ctx ~kind:Value_kind.I64 a;
+                    known ctx ~kind:Value_kind.Integer a;
                     local_set ctx y;
                     local_get ctx x; local_get ctx y; local_get ctx x; local_get ctx y;
                     numeric ctx op;
@@ -1756,10 +1756,10 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
           (match key, singles with
            | "min", _ -> folded Numeric_op.I64_lt_s
            | "max", _ -> folded Numeric_op.I64_gt_s
-           | ("floor" | "ceil" | "round" | "trunc"), [ a ] -> known ctx ~kind:Value_kind.I64 a
+           | ("floor" | "ceil" | "round" | "trunc"), [ a ] -> known ctx ~kind:Value_kind.Integer a
            | "abs", [ a ] ->
-               known ctx ~kind:Value_kind.I64 a;
-               let x = new_local ctx Value_kind.I64 in
+               known ctx ~kind:Value_kind.Integer a;
+               let x = new_local ctx Value_kind.Integer in
                local_set ctx x;
                (* x when x >= 0, else 0 - x: select takes its first when the test holds. *)
                local_get ctx x;
@@ -1770,14 +1770,14 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
                 | Some trap -> Lower_traps.absolute_checked (emitter ctx) ctx.shared.census trap
                 | None -> ())
            | "imul", [ a; b ] ->
-               known ctx ~kind:Value_kind.I64 a; numeric ctx Numeric_op.I32_wrap_i64;
-               known ctx ~kind:Value_kind.I64 b; numeric ctx Numeric_op.I32_wrap_i64;
+               known ctx ~kind:Value_kind.Integer a; numeric ctx Numeric_op.I32_wrap_i64;
+               known ctx ~kind:Value_kind.Integer b; numeric ctx Numeric_op.I32_wrap_i64;
                numeric ctx Numeric_op.I32_mul;
                numeric ctx Numeric_op.I64_extend_i32_s
            | _ -> invalid_arg "Lower: a Math method of integers Lower_refusals refuses");
-          Some Value_kind.I64
-      | Value_kind.F64 ->
-          List.iter (known ctx ~kind:Value_kind.F64) singles;
+          Some Value_kind.Integer
+      | Value_kind.Number ->
+          List.iter (known ctx ~kind:Value_kind.Number) singles;
           (match key with
            | "floor" -> numeric ctx F64_floor | "ceil" -> numeric ctx F64_ceil | "trunc" -> numeric ctx F64_trunc
            | "round" -> rounded ctx
@@ -1785,27 +1785,27 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
            | "min" -> numeric ctx F64_min | "max" -> numeric ctx F64_max
            | "fround" -> numeric ctx F32_demote_f64; numeric ctx F64_promote_f32
            | _ -> invalid_arg "Lower: a Math method Lower_refusals refuses");
-          Some Value_kind.F64
-      | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> failwith "kava bug: a Math method's answer is no number")
+          Some Value_kind.Number
+      | Boolean | Text | Array _ | Object _ | Map _ | Set _ -> failwith "kava bug: a Math method's answer is no number")
   (* kava's conversions, their traps at the name. toNumber keeps its value
      (exact: kava's integers are inside ±(2^53 - 1)); so do toI32 and toI64
      of an integer that fits, the same i64. A narrowing one (Converted) is
      checked on its value as a double, exact for an integer too. *)
   | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
       kept_recorded ctx at;
-      known ctx ~kind:Value_kind.F64 a;
-      Some Value_kind.F64
+      known ctx ~kind:Value_kind.Number a;
+      Some Value_kind.Number
   | Call { callee = Name (("toI32" | "toI64"), (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
       let is_converted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Converted, _) -> true | _ -> false in
       match trap_found ctx at ~is_wanted:is_converted with
       | Some trap ->
-          known ctx ~kind:Value_kind.F64 a;
+          known ctx ~kind:Value_kind.Number a;
           Lower_traps.converted_checked (emitter ctx) ctx.shared.census trap;
-          Some Value_kind.I64
+          Some Value_kind.Integer
       | None ->
           kept_recorded ctx at;
-          known ctx ~kind:Value_kind.I64 a;
-          Some Value_kind.I64)
+          known ctx ~kind:Value_kind.Integer a;
+          Some Value_kind.Integer)
   (* wrapI32(x): ToInt32 of x, an i32. An integer's low word; a number's
      (or a bare literal's) cut toward 0, then taken modulo 2^32 by
      t - floor(t / 2^32) * 2^32, exact (each step's true answer is a
@@ -1818,11 +1818,11 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
        | Some trap -> Lower_traps.wrapped ctx.shared.census trap
        | None -> failwith "kava bug: a wrapI32 with no trap proved");
       (match Node_kinds.natural facts a with
-       | Some Value_kind.I64 -> known ctx ~kind:Value_kind.I64 a
+       | Some Value_kind.Integer -> known ctx ~kind:Value_kind.Integer a
        | _ ->
-           known ctx ~kind:Value_kind.F64 a;
+           known ctx ~kind:Value_kind.Number a;
            numeric ctx Numeric_op.F64_trunc;
-           let t = new_local ctx Value_kind.F64 in
+           let t = new_local ctx Value_kind.Number in
            add ctx (Wasm_instr.Local_tee (Local_index.of_int t));
            local_get ctx t;
            add ctx (Wasm_instr.F64_const 4294967296.0);
@@ -1834,19 +1834,19 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
            numeric ctx Numeric_op.I64_trunc_sat_f64_u);
       numeric ctx Numeric_op.I32_wrap_i64;
       numeric ctx Numeric_op.I64_extend_i32_s;
-      Some Value_kind.I64
+      Some Value_kind.Integer
   (* divTrunc and divFloor: both operands of the answer's integer kind,
      in order, then the check of the trap kava proved at the name. *)
   | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single a; Single b ]; _ } -> (
-      known ctx ~kind:Value_kind.I64 a;
-      known ctx ~kind:Value_kind.I64 b;
+      known ctx ~kind:Value_kind.Integer a;
+      known ctx ~kind:Value_kind.Integer b;
       let is_wanted (operation : Trap.operation) : bool =
         match operation, name with
         | Trap.Integer_trap (Divided, _), "divTrunc" | Trap.Integer_trap (Floored, _), "divFloor" -> true
         | _ -> false
       in
       match trap_found ctx at ~is_wanted with
-      | Some trap -> Lower_traps.divided_recorded (emitter ctx) ctx.shared.census trap ~constant_divisor:(is_carried_constant ctx b); Some Value_kind.I64
+      | Some trap -> Lower_traps.divided_recorded (emitter ctx) ctx.shared.census trap ~constant_divisor:(is_carried_constant ctx b); Some Value_kind.Integer
       | None -> failwith "kava bug: a division with no trap proved")
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
@@ -1960,16 +1960,16 @@ and inline_field ctx (e : expression) : int * int * Value_kind.t =
       let at = new_typed_local ctx Value_type.I32 in
       (match Program_facts.Node_table.find_opt ctx.proved_items e with
        | Some items ->
-           known ctx ~kind:Value_kind.I64 key;
-           let i = new_local ctx Value_kind.I64 in
+           known ctx ~kind:Value_kind.Integer key;
+           let i = new_local ctx Value_kind.Integer in
            local_set ctx i;
            item_address_shifted ~items ctx ~array:i ~index:(Index_i64 i) shift
        | None ->
            known ctx ~kind:array receiver;
            let a = new_local ctx array in
            local_set ctx a;
-           known ctx ~kind:Value_kind.I64 key;
-           let i = new_local ctx Value_kind.I64 in
+           known ctx ~kind:Value_kind.Integer key;
+           let i = new_local ctx Value_kind.Integer in
            local_set ctx i;
            item_trap_checked ctx position Trap.Indexed ~array:a ~index:i;
            item_address_shifted ctx ~array:a ~index:(Index_i64 i) shift);
@@ -1994,7 +1994,7 @@ and inline_field ctx (e : expression) : int * int * Value_kind.t =
    [-0.5, -0] gives -0; NaN and the infinities make the difference NaN,
    the test false, and floor keeps them. *)
 and rounded ctx =
-  let x = new_local ctx Value_kind.F64 in
+  let x = new_local ctx Value_kind.Number in
   add ctx (Wasm_instr.Local_tee (Local_index.of_int x));
   numeric ctx Numeric_op.F64_ceil;
   local_get ctx x;
@@ -2010,7 +2010,7 @@ and rounded ctx =
 (* [e] walked for what it does, its value dropped: a bare number literal
    as a number. *)
 and walked_dropped ctx e =
-  match value ctx ~hint:Value_kind.F64 e with Some _ -> add ctx Wasm_instr.Drop | None -> ()
+  match value ctx ~hint:Value_kind.Number e with Some _ -> add ctx Wasm_instr.Drop | None -> ()
 
 (* Lowers [e] as a value of [kind], the one home of how a value meets
    its place: of its own kind, or an integer where kava's types take it as
@@ -2022,7 +2022,7 @@ and walked_dropped ctx e =
 and known ctx ~kind e =
   match value ctx ~hint:kind e, kind with
   | Some k, _ when Value_kind.equal k kind -> ()
-  | Some Value_kind.I64, Value_kind.F64 -> numeric ctx Numeric_op.F64_convert_i64_s
+  | Some Value_kind.Integer, Value_kind.Number -> numeric ctx Numeric_op.F64_convert_i64_s
   | _ -> failwith "kava bug: an operand's kind is not its operation's"
 
 (* What Lower_maps needs of this function. *)
@@ -2056,8 +2056,8 @@ and guarded_read ctx right =
       known ctx ~kind receiver;
       let a = new_local ctx kind in
       local_set ctx a;
-      known ctx ~kind:Value_kind.I64 key;
-      let i = new_local ctx Value_kind.I64 in
+      known ctx ~kind:Value_kind.Integer key;
+      let i = new_local ctx Value_kind.Integer in
       local_set ctx i;
       let trap =
         match trap_found ctx position ~is_wanted:(fun op -> op = Trap.Item_trap Trap.Indexed) with
@@ -2169,7 +2169,7 @@ and field_combined ctx ~receiver ~key operator right ~position ~is_wanted =
   field_loaded ctx field ~offset;
   let before = new_local ctx field in
   local_set ctx before;
-  (if field = Value_kind.Text_boxed then begin
+  (if field = Value_kind.Text then begin
      let b = piece ctx right in
      pieces_joined ctx (Piece_text before) b ~after:""
    end
@@ -2202,8 +2202,8 @@ and item_stored ctx ~store ~receiver ~key ~stored ~position =
   known ctx ~kind receiver;
   let a = new_local ctx kind in
   local_set ctx a;
-  known ctx ~kind:Value_kind.I64 key;
-  let i = new_local ctx Value_kind.I64 in
+  known ctx ~kind:Value_kind.Integer key;
+  let i = new_local ctx Value_kind.Integer in
   local_set ctx i;
   let item = item_kind kind in
   known ctx ~kind:item stored;
@@ -2267,8 +2267,8 @@ and inline_stored ctx ~store ~receiver ~key ~stored ~position =
   known ctx ~kind receiver;
   let a = new_local ctx kind in
   local_set ctx a;
-  known ctx ~kind:Value_kind.I64 key;
-  let i = new_local ctx Value_kind.I64 in
+  known ctx ~kind:Value_kind.Integer key;
+  let i = new_local ctx Value_kind.Integer in
   local_set ctx i;
   let s = slots ctx ~kind:item stored in
   let at = new_typed_local ctx Value_type.I32 in
@@ -2307,11 +2307,11 @@ and item_trap_checked ctx position operation ~array ~index =
 
 (* A test's truth as an i32. *)
 and tested ctx e =
-  let kind = kind_or ~hint:Value_kind.F64 (value ctx ~hint:Value_kind.F64 e) in
+  let kind = kind_or ~hint:Value_kind.Number (value ctx ~hint:Value_kind.Number e) in
   truth ctx kind
 
 (* [e] as a piece of a string (a bare number literal is a number). *)
-and piece ctx e = piece_made ctx (kind_or ~hint:Value_kind.F64 (value ctx ~hint:Value_kind.F64 e))
+and piece ctx e = piece_made ctx (kind_or ~hint:Value_kind.Number (value ctx ~hint:Value_kind.Number e))
 
 (* A template: its first text, then each substitution joined with the text
    after it, in order. *)
@@ -2320,7 +2320,7 @@ and templated ctx parts expressions =
   | [] -> invalid_arg "Lower: a template with no text"
   | first :: rest ->
       string_constant ctx first;
-      let acc = new_local ctx Value_kind.Text_boxed in
+      let acc = new_local ctx Value_kind.Text in
       local_set ctx acc;
       List.iter2
         (fun e after ->
@@ -2407,7 +2407,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
        let block_type =
          match result, into with
          | _, Some _ | None, None -> Block_type.Empty
-         | Some k, None -> Block_type.Value (Value_kind.value_type k)
+         | Some k, None -> Block_type.Value (Kind_value_type.of_kind k)
        in
        let exit = Code.block ctx.code block_type in
        ctx.return_to <- Copy_end { exit = Some exit; kind = result; slots = into };
@@ -2425,13 +2425,13 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
    first. *)
 let print_routine (kind : Value_kind.t) ~is_last =
   match kind, is_last with
-  | (Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _), _ -> invalid_arg "Lower: an array or an object printed"
-  | (F64 | I64), true -> own_routine Runtime.print_number_routine
-  | (F64 | I64), false -> own_routine Runtime.write_number_routine
-  | Boolean_i32, true -> own_routine Runtime.print_boolean_routine
-  | Boolean_i32, false -> own_routine Runtime.write_boolean_routine
-  | Text_boxed, true -> Runtime.print_routine
-  | Text_boxed, false -> Runtime.write_routine
+  | (Array _ | Object _ | Map _ | Set _), _ -> invalid_arg "Lower: an array or an object printed"
+  | (Number | Integer), true -> own_routine Runtime.print_number_routine
+  | (Number | Integer), false -> own_routine Runtime.write_number_routine
+  | Boolean, true -> own_routine Runtime.print_boolean_routine
+  | Boolean, false -> own_routine Runtime.write_boolean_routine
+  | Text, true -> Runtime.print_routine
+  | Text, false -> Runtime.write_routine
 
 (* console.log: every argument evaluated first, in order, each into a
    local (a call among them may print), then each written: a value then a
@@ -2456,8 +2456,8 @@ let printed ctx arguments =
         | Single (Text s) -> Printed_text s
         | Single e ->
             let kind =
-              match kind_or ~hint:Value_kind.F64 (value ctx ~hint:Value_kind.F64 e) with
-              | I64 -> numeric ctx Numeric_op.F64_convert_i64_s; Value_kind.F64
+              match kind_or ~hint:Value_kind.Number (value ctx ~hint:Value_kind.Number e) with
+              | Integer -> numeric ctx Numeric_op.F64_convert_i64_s; Value_kind.Number
               | kind -> kind
             in
             let local = new_local ctx kind in
@@ -2502,10 +2502,10 @@ let scalar_slot ctx (slot : slot) =
 
 let combined ctx place operator value_expression ~site ~position ~is_wanted =
   let kind = place_kind place in
-  if kind = Value_kind.Text_boxed then begin
+  if kind = Value_kind.Text then begin
     (* `s += e`: s read first, then e, joined. *)
     place_read ctx place;
-    let a = piece_made ctx Value_kind.Text_boxed in
+    let a = piece_made ctx Value_kind.Text in
     let b = piece ctx value_expression in
     pieces_joined ctx a b ~after:"";
     Option.iter (site_kept ctx) site;
@@ -2525,7 +2525,7 @@ let combined ctx place operator value_expression ~site ~position ~is_wanted =
    previous one before the statement's end. The site and x, or None. *)
 let appended_shape facts (e : expression) =
   let is_text binding right : bool =
-    Program_facts.binding_kind facts binding = Some Value_kind.Text_boxed && Node_kinds.natural facts right = Some Value_kind.Text_boxed
+    Program_facts.binding_kind facts binding = Some Value_kind.Text && Node_kinds.natural facts right = Some Value_kind.Text
   in
   match e with
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set;
@@ -2611,7 +2611,7 @@ let statement_expression ctx (e : expression) =
       let place = place_of_binding ctx (slot_binding slot) in
       let site_slot = site_local ctx.slots ctx n in
       place_read ctx place;
-      known ctx ~kind:Value_kind.Text_boxed right;
+      known ctx ~kind:Value_kind.Text right;
       local_get ctx site_slot;
       frees_call ctx Frees_runtime.append_routine;
       add ctx (Wasm_instr.Local_tee (Local_index.of_int site_slot));
@@ -2640,7 +2640,7 @@ let statement_expression ctx (e : expression) =
       printed ctx arguments
   (* A store into an inline array (Value_records' rule 6), a whole statement. *)
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ }
-    when (match Node_kinds.natural ctx.shared.facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false) ->
+    when (match Node_kinds.natural ctx.shared.facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
       inline_stored ctx ~store:e ~receiver ~key ~stored ~position
   (* A call answering a value record's slots, its answer dropped: the slots
      set and never read (Value_records places it a whole statement). *)
@@ -2653,7 +2653,7 @@ let statement_expression ctx (e : expression) =
       known ctx ~kind:(array_kind ctx.shared.facts receiver) receiver;
       add ctx (Wasm_instr.Call (Func_index.of_int (sort_index ctx.shared binding)))
   | _ -> (
-      match value ctx ~hint:Value_kind.F64 e with
+      match value ctx ~hint:Value_kind.Number e with
       | Some _ -> add ctx Wasm_instr.Drop
       | None -> ())
 
@@ -2800,12 +2800,12 @@ and plain_statement ctx (s : statement) =
          = Test_added ->
       tested ctx test;
       numeric ctx Numeric_op.I64_extend_i32_u;
-      let c = new_local ctx Value_kind.I64 in
+      let c = new_local ctx Value_kind.Integer in
       local_set ctx c;
       let place = place_of_binding ctx (slot_binding slot) in
       place_read ctx place;
       local_get ctx c;
-      binary_applied ~divisor:None ctx Value_kind.I64 (match step with Increment -> Add | Decrement -> Subtract) ~position ~is_wanted:is_stepped_trap;
+      binary_applied ~divisor:None ctx Value_kind.Integer (match step with Increment -> Add | Decrement -> Subtract) ~position ~is_wanted:is_stepped_trap;
       place_written ctx place
   | If (test, yes, no) ->
       tested ctx test;
@@ -2864,14 +2864,14 @@ and plain_statement ctx (s : statement) =
       List.iteri
         (fun k item ->
           if k > 0 then Lower_traps.copy_entered ctx.shared.census;
-          B.replace ctx.constants plan.name (item, Value_kind.I64);
+          B.replace ctx.constants plan.name (item, Value_kind.Integer);
           statement ctx body;
           if k > 0 then Lower_traps.copy_left ctx.shared.census)
         plan.items;
       ctx.unrolled_copies <- ctx.unrolled_copies - 1;
       (match had with Some c -> B.replace ctx.constants plan.name c | None -> B.remove ctx.constants plan.name)
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ }
-    when (match Node_kinds.natural ctx.shared.facts iterable with Some (Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural ctx.shared.facts iterable with Some (Array _) -> true | _ -> false) ->
       (* An array's items by a counted loop: an i32 place from 0, below the
          length read again each pass (a body that pushes is walked into its
          pushes, as node walks them), the item read and the place moved on
@@ -2930,9 +2930,9 @@ and plain_statement ctx (s : statement) =
          byte place from 0 to its count of bytes, moved past the
          character's own count of bytes before the body runs, so a body
          that writes the loop's name can't move it. *)
-      known ctx ~kind:Value_kind.Text_boxed iterable;
-      let s = new_local ctx Value_kind.Text_boxed and place = new_typed_local ctx Value_type.I32 in
-      let character = new_local ctx Value_kind.Text_boxed in
+      known ctx ~kind:Value_kind.Text iterable;
+      let s = new_local ctx Value_kind.Text and place = new_typed_local ctx Value_type.I32 in
+      let character = new_local ctx Value_kind.Text in
       local_set ctx s;
       (* From 0 each time the loop is met: a loop inside a loop meets its
          place again. *)
@@ -2994,7 +2994,7 @@ and labelled ctx label =
    JavaScript. *)
 and switched ctx discriminant cases =
   let facts = ctx.shared.facts in
-  let kind = kind_or ~hint:Value_kind.F64 (Node_kinds.arm_kind facts discriminant) in
+  let kind = kind_or ~hint:Value_kind.Number (Node_kinds.arm_kind facts discriminant) in
   known ctx ~kind discriminant;
   let d = new_local ctx kind in
   local_set ctx d;
@@ -3011,10 +3011,10 @@ and switched ctx discriminant cases =
           match Node_kinds.compared_kinds (Some kind) (Node_kinds.arm_kind facts test) with
           | Compared at ->
               local_get ctx d;
-              if at = Value_kind.F64 && kind = Value_kind.I64 then numeric ctx Numeric_op.F64_convert_i64_s;
+              if at = Value_kind.Number && kind = Value_kind.Integer then numeric ctx Numeric_op.F64_convert_i64_s;
               known ctx ~kind:at test;
               (match at with
-               | Text_boxed -> runtime_call ctx Runtime.equal_routine
+               | Text -> runtime_call ctx Runtime.equal_routine
                | _ -> numeric ctx (comparison at Strict_equal));
               Code.br_if ctx.code blocks.(k)
           | Never_equal -> walked_dropped ctx test)
@@ -3051,7 +3051,7 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
       numeric ctx Numeric_op.I64_ge_s;
       List.iter
         (fun a ->
-          known ctx ~kind:Value_kind.I64 plan.limit;
+          known ctx ~kind:Value_kind.Integer plan.limit;
           place_read ctx (place_of_binding ctx a);
           array_length ctx;
           numeric ctx Numeric_op.I64_le_s;
@@ -3127,7 +3127,7 @@ and counters_entered ctx s =
         (fun (w : Wrapped_remainders.counter) ->
           let magnitude = new_typed_local ctx Value_type.I64 and remainder = new_typed_local ctx Value_type.I64 in
           let n = new_typed_local ctx Value_type.I64 in
-          known ctx ~kind:Value_kind.I64 w.divisor_read;
+          known ctx ~kind:Value_kind.Integer w.divisor_read;
           local_set ctx n;
           add ctx (Wasm_instr.I64_const 0L);
           local_get ctx n;
@@ -3143,7 +3143,7 @@ and counters_entered ctx s =
           let label = Code.if_ ctx.code (Block_type.Value Value_type.I64) in
           add ctx (Wasm_instr.I64_const 0L);
           Code.else_ ctx.code label;
-          known ctx ~kind:Value_kind.I64 w.index;
+          known ctx ~kind:Value_kind.Integer w.index;
           local_get ctx magnitude;
           numeric ctx Numeric_op.I64_rem_s;
           Code.end_ ctx.code label;
@@ -3195,8 +3195,8 @@ let finished ctx ~parameters =
     parameters;
     results =
       (match ctx.flat_result, ctx.result with
-       | Some kinds, _ -> Long_lists.map Value_kind.value_type kinds
-       | None, Some k -> [ Value_kind.value_type k ]
+       | Some kinds, _ -> Long_lists.map Kind_value_type.of_kind kinds
+       | None, Some k -> [ Kind_value_type.of_kind k ]
        | None, None -> []);
     locals = List.rev ctx.local_types;
     body = Code.instructions ctx.code;
@@ -3246,7 +3246,7 @@ let top_function shared (f : Program_facts.top_function) =
   let count = List.fold_left (fun n (_, _, s) -> n + match s with Some ks -> List.length ks | None -> 1) 0 parameter_slots in
   let flat_result =
     match result with
-    | Some (Object_boxed fields) when Value_records.answers_slots values f -> Some (Inline_layout.kinds records fields)
+    | Some (Object fields) when Value_records.answers_slots values f -> Some (Inline_layout.kinds records fields)
     | _ -> None
   in
   let ctx = context ?flat_result shared ~is_start:false ~result ~next_local:count in
@@ -3260,12 +3260,12 @@ let top_function shared (f : Program_facts.top_function) =
         | Some ks ->
             let s = Long_lists.map (fun k -> let i = !next in incr next; (i, k)) ks in
             B.replace ctx.flat binding s;
-            Long_lists.map Value_kind.value_type ks
+            Long_lists.map Kind_value_type.of_kind ks
         | None ->
             let i = !next in
             incr next;
             B.replace ctx.locals binding (i, kind);
-            [ Value_kind.value_type kind ])
+            [ Kind_value_type.of_kind kind ])
       parameter_slots
   in
   (* An `own` parameter is an owner of the function's outermost scope. *)

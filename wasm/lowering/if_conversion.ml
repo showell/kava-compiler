@@ -49,7 +49,7 @@ type plan =
   | Guarded_read  (* `l && a[k]`: the guard l kept, a's item read under it (the header), then i32.and *)
 
 let is_scalar (kind : Value_kind.t option) : bool =
-  match kind with Some (I64 | F64 | Boolean_i32) -> true | Some (Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _) | None -> false
+  match kind with Some (Integer | Number | Boolean) -> true | Some (Text | Array _ | Object _ | Map _ | Set _) | None -> false
 
 (* Whether every trap kava proved at [position] has its check elided at
    the node's [operator] (true where there is none), so the node writes no
@@ -71,7 +71,7 @@ let rec is_light facts census ~constant_kind (e : expression) : bool =
   (* A number's truth takes a local and five instructions (Lower.truth),
      always past the budget, so only a boolean's and an integer's. *)
   | Unary { operator = Not; operand; _ } ->
-      light operand && (match operand with Boolean _ -> true | _ -> (match Node_kinds.natural facts operand with Some (Boolean_i32 | I64) -> true | _ -> false))
+      light operand && (match operand with Boolean _ -> true | _ -> (match Node_kinds.natural facts operand with Some (Boolean | Integer) -> true | _ -> false))
   | Unary { operator = Plus; operand; _ } -> light operand
   | Unary { operator = Negate; operand; position; _ } -> light operand && every_check_elided census position None
   | Binary { operator; left; right; position; _ } ->
@@ -80,7 +80,7 @@ let rec is_light facts census ~constant_kind (e : expression) : bool =
             (match Node_kinds.compared facts left right with Compared kind -> is_scalar (Some kind) | Never_equal -> false)
           else
             match operator with
-            | Add | Subtract | Multiply -> (match Node_kinds.natural facts e with Some (I64 | F64) | None -> true | Some _ -> false)
+            | Add | Subtract | Multiply -> (match Node_kinds.natural facts e with Some (Integer | Number) | None -> true | Some _ -> false)
             | _ -> false)
   | _ -> false
 
@@ -89,8 +89,8 @@ let rec is_light facts census ~constant_kind (e : expression) : bool =
    the value Lower would have written (never a name, never a mixed one). *)
 let is_literal (kind : Value_kind.t) n (e : expression) : bool =
   match kind, e with
-  | (I64 | F64), Number (f, _) -> f = Float.of_int n
-  | Boolean_i32, Boolean b -> b = (n = 1)
+  | (Integer | Number), Number (f, _) -> f = Float.of_int n
+  | Boolean, Boolean b -> b = (n = 1)
   | _ -> false
 
 (* Whether [e] is a guarded read's right side: `a[k]`, a a boolean[] local
@@ -101,10 +101,10 @@ let is_guardable_read facts ~constant_kind ~is_proved_read (e : expression) : bo
   match e with
   | Index { receiver = Name (_, Local { binding; _ }, _); key; _ } ->
       constant_kind binding = None
-      && (match Program_facts.binding_kind facts binding with Some (Array_boxed Kava_types.Boolean) -> true | _ -> false)
+      && (match Program_facts.binding_kind facts binding with Some (Array Kava_types.Boolean) -> true | _ -> false)
       && (match key with
           | Number _ -> true
-          | Name (_, Local { binding = k; _ }, _) -> (match constant_kind k with Some kind -> kind = Value_kind.I64 | None -> Program_facts.binding_kind facts k = Some I64)
+          | Name (_, Local { binding = k; _ }, _) -> (match constant_kind k with Some kind -> kind = Value_kind.Integer | None -> Program_facts.binding_kind facts k = Some Integer)
           | _ -> false)
       && not (is_proved_read e)
   | _ -> false
@@ -199,7 +199,7 @@ let planned_step facts ~constant_kind ~is_wasm_local (s : statement) =
   match s with
   | If (_, Expression (Update { target = To_name (_, Local { binding; _ }, _); _ }), Empty)
     when constant_kind binding = None
-         && Program_facts.binding_kind facts binding = Some I64
+         && Program_facts.binding_kind facts binding = Some Integer
          && is_wasm_local binding ->
       Test_added
   | _ -> Step_branch

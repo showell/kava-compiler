@@ -39,7 +39,7 @@ let is_bitwise operator : bool =
    of bare literals it doesn't); else kava's bug. In an unjudged program,
    the rule's, a number where it knows none. *)
 let site_kind (facts : Program_facts.t) operation position ~what ~expected =
-  if not facts.is_judged then (match expected with Some k -> Some k | None -> Some Value_kind.F64)
+  if not facts.is_judged then (match expected with Some k -> Some k | None -> Some Value_kind.Number)
   else
     let site : Typing_facts.site = { operation; position } in
     match Typing_facts.Site_map.find_opt site facts.typing.operation_shapes with
@@ -70,7 +70,7 @@ let operator_kind (facts : Program_facts.t) operation position ~what ~expected ~
 
 (* JavaScript's own kind for an arithmetic answer the rule gives as [k]:
    a number for a number or an integer. *)
-let own_arithmetic (k : Value_kind.t) : Value_kind.t = match k with I64 -> F64 | k -> k
+let own_arithmetic (k : Value_kind.t) : Value_kind.t = match k with Integer -> Number | k -> k
 
 (* A node's kind, found once a node: the memo in facts (keyed by the
    node itself) holds each answer, so a walk asking every node's kind
@@ -87,9 +87,9 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
 and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t option =
   match e with
   | Number _ -> None
-  | Boolean _ -> Some Value_kind.Boolean_i32
-  | Text _ | Template _ -> Some Value_kind.Text_boxed
-  | Name (("NaN" | "Infinity"), Global _, _) -> Some Value_kind.F64
+  | Boolean _ -> Some Value_kind.Boolean
+  | Text _ | Template _ -> Some Value_kind.Text
+  | Name (("NaN" | "Infinity"), Global _, _) -> Some Value_kind.Number
   | Name (_, Local { binding; _ }, _) -> Program_facts.binding_kind facts binding
   | Unary { operator; operand; position } -> (
       (* `-` of an integer is JavaScript's number (`-0`); `+` keeps its
@@ -100,22 +100,22 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | Some k as expected -> operator_kind facts Typing_facts.Unary_operation position ~what:"a unary operation" ~expected ~own:(own_of k)
       in
       match operator with
-      | Not -> Some Value_kind.Boolean_i32
-      | Type_of -> Some Value_kind.Text_boxed
-      | Bit_not -> numeric (fun _ -> Value_kind.I64)
+      | Not -> Some Value_kind.Boolean
+      | Type_of -> Some Value_kind.Text
+      | Bit_not -> numeric (fun _ -> Value_kind.Integer)
       | Negate -> numeric own_arithmetic
       | Plus -> numeric (fun k -> k))
-  | Binary { operator; _ } when is_comparison operator -> Some Value_kind.Boolean_i32
+  | Binary { operator; _ } when is_comparison operator -> Some Value_kind.Boolean
   | Binary { operator; left; right; position; _ } ->
       binary_kind facts operator position ~left ~right (lazy (natural facts left)) (lazy (natural facts right))
-  | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (Value_kind.Array_boxed Kava_types.Text)
-  | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> Some Value_kind.F64
-  | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object_boxed _) -> true | _ -> false) ->
+  | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (Value_kind.Array Kava_types.Text)
+  | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> Some Value_kind.Number
+  | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object _) -> true | _ -> false) ->
       site_kind facts Typing_facts.Member_read position ~what:"a field read" ~expected:None
   | Member { receiver; key = "size"; position; _ } when Map_forms.is_collection (natural facts receiver) ->
-      site_kind facts Typing_facts.Member_read position ~what:"a size" ~expected:(Some Value_kind.I64)
+      site_kind facts Typing_facts.Member_read position ~what:"a size" ~expected:(Some Value_kind.Integer)
   | Member { key = "length"; position; _ } ->
-      site_kind facts Typing_facts.Member_read position ~what:"a length" ~expected:(Some Value_kind.I64)
+      site_kind facts Typing_facts.Member_read position ~what:"a length" ~expected:(Some Value_kind.Integer)
   (* An array literal's kind is its typed place's, which typing keeps at its
      `[`. One with no typed place is typing's agreed item (`["a", s]`, kava's
      rule for an array written out alone), here only where its items'
@@ -131,20 +131,20 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   (* An item stored, as a value: the item's kind, its array's items'. *)
   | Assign { target = To_index { receiver; _ }; operator = Set; _ } -> (
       match natural facts receiver with
-      | Some (Value_kind.Array_boxed item) -> Value_kind.of_shape item
+      | Some (Value_kind.Array item) -> Value_kind.of_shape item
       | _ -> None)
   (* A field written, as a value: the field's kind. *)
   | Assign { target = To_member (receiver, key); operator = Set; _ } -> (
       match natural facts receiver with
-      | Some (Value_kind.Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
+      | Some (Value_kind.Object fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
       | _ -> None)
-  | Logical _ -> Some Value_kind.Boolean_i32
+  | Logical _ -> Some Value_kind.Boolean
   | Conditional (_, yes, no) -> (
       match arm_kind facts yes, arm_kind facts no with
       | Some a, Some b when Value_kind.equal a b -> Some a
       | Some k, None | None, Some k -> Some k
       | None, None -> None
-      | Some (Value_kind.I64 | Value_kind.F64), Some (Value_kind.I64 | Value_kind.F64) -> Some Value_kind.F64
+      | Some (Value_kind.Integer | Value_kind.Number), Some (Value_kind.Integer | Value_kind.Number) -> Some Value_kind.Number
       | Some _, Some _ -> failwith "kava bug: a conditional's arms are a boolean and a number")
 
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when Program_facts.result_kind facts binding = None -> None
@@ -155,28 +155,28 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
       (* A method's answer by its receiver's kind: a string's, an array's;
          any other's is typing's alone (Lower_refusals names it). *)
       let receiver_kind = match callee with Member { receiver; _ } -> natural facts receiver | _ -> None in
-      let is_text : bool = receiver_kind = Some Value_kind.Text_boxed in
-      let is_array : bool = match receiver_kind with Some (Value_kind.Array_boxed _) -> true | _ -> false in
+      let is_text : bool = receiver_kind = Some Value_kind.Text in
+      let is_array : bool = match receiver_kind with Some (Value_kind.Array _) -> true | _ -> false in
       let expected =
         match Global_conversions.called e, callee with
-        | Some (String_of _), _ -> Some Value_kind.Text_boxed
-        | Some (Number_of _), _ -> Some Value_kind.F64
+        | Some (String_of _), _ -> Some Value_kind.Text
+        | Some (Number_of _), _ -> Some Value_kind.Number
         | None, callee ->
         match callee with
         | Member { receiver = Name ("Math", Global _, _); _ } -> None  (* a number, or an integer of an integer *)
-        | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.F64
-        | Name (("toI32" | "toI64" | "divTrunc" | "divFloor" | "wrapI32"), (Global _ | Undeclared), _) -> Some Value_kind.I64
-        | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.I64
-        | Member { key = "slice"; _ } when is_text -> Some Value_kind.Text_boxed
-        | Member { key = "charCodeAt"; _ } when is_text -> Some Value_kind.F64
-        | Member { key = "indexOf"; _ } when is_text -> Some Value_kind.I64
-        | Member { key = "includes"; _ } when is_text -> Some Value_kind.Boolean_i32
-        | Member { key = "split"; _ } when is_text -> Some (Value_kind.Array_boxed Kava_types.Text)
-        | Member { key; _ } when is_text && String_methods.is_remade key -> Some Value_kind.Text_boxed
-        | Member { key = "push"; _ } when is_array -> Some Value_kind.I64
-        | Member { key = "join"; _ } when is_array -> Some Value_kind.Text_boxed
+        | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.Number
+        | Name (("toI32" | "toI64" | "divTrunc" | "divFloor" | "wrapI32"), (Global _ | Undeclared), _) -> Some Value_kind.Integer
+        | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.Integer
+        | Member { key = "slice"; _ } when is_text -> Some Value_kind.Text
+        | Member { key = "charCodeAt"; _ } when is_text -> Some Value_kind.Number
+        | Member { key = "indexOf"; _ } when is_text -> Some Value_kind.Integer
+        | Member { key = "includes"; _ } when is_text -> Some Value_kind.Boolean
+        | Member { key = "split"; _ } when is_text -> Some (Value_kind.Array Kava_types.Text)
+        | Member { key; _ } when is_text && String_methods.is_remade key -> Some Value_kind.Text
+        | Member { key = "push"; _ } when is_array -> Some Value_kind.Integer
+        | Member { key = "join"; _ } when is_array -> Some Value_kind.Text
         | Member { key = "slice"; _ } when is_array -> receiver_kind
-        | Member { key = ("unshift" | "lastIndexOf"); _ } when is_array -> Some Value_kind.I64
+        | Member { key = ("unshift" | "lastIndexOf"); _ } when is_array -> Some Value_kind.Integer
         | Name (_, Local { binding; _ }, _) -> Program_facts.result_kind facts binding
         | _ -> None
       in
@@ -193,9 +193,9 @@ and agreed_items facts items =
     | first :: rest when List.for_all (fun k -> k = first) rest -> (
         let literals = List.length named < List.length kinds in
         match first with
-        | Value_kind.Text_boxed when not literals -> Some (Value_kind.Array_boxed Kava_types.Text)
-        | Value_kind.Boolean_i32 when not literals -> Some (Value_kind.Array_boxed Kava_types.Boolean)
-        | Value_kind.F64 -> Some (Value_kind.Array_boxed Kava_types.Number)
+        | Value_kind.Text when not literals -> Some (Value_kind.Array Kava_types.Text)
+        | Value_kind.Boolean when not literals -> Some (Value_kind.Array Kava_types.Boolean)
+        | Value_kind.Number -> Some (Value_kind.Array Kava_types.Number)
         | _ -> None)
     | _ -> None
 
@@ -205,13 +205,13 @@ and agreed_items facts items =
    question made a chain of n operators cost 3^n. *)
 and binary_kind facts operator position ~left ~right left_kind right_kind =
   if operator = Add
-     && (Lazy.force left_kind = Some Value_kind.Text_boxed || Lazy.force right_kind = Some Value_kind.Text_boxed)
-  then site_kind facts Typing_facts.Binary_operation position ~what:"a string's `+`" ~expected:(Some Value_kind.Text_boxed)
+     && (Lazy.force left_kind = Some Value_kind.Text || Lazy.force right_kind = Some Value_kind.Text)
+  then site_kind facts Typing_facts.Binary_operation position ~what:"a string's `+`" ~expected:(Some Value_kind.Text)
   else if is_bitwise operator then
     (* A bitwise operation's kind: an integer's, its operands i32s. *)
     match Lazy.force left_kind, Lazy.force right_kind with
     | None, None -> None
-    | _ -> operator_kind facts Typing_facts.Binary_operation position ~what:"a bitwise operation" ~expected:(Some Value_kind.I64) ~own:Value_kind.I64
+    | _ -> operator_kind facts Typing_facts.Binary_operation position ~what:"a bitwise operation" ~expected:(Some Value_kind.Integer) ~own:Value_kind.Integer
   else
     (* An arithmetic operation's kind: its operands', a number where either
        is one (kava widens an i32 beside a number), a fractional literal a
@@ -222,11 +222,11 @@ and binary_kind facts operator position ~left ~right left_kind right_kind =
     | _ when operator = Divide ->
         (* `/` answers a number, its integer operands widened (kava refuses
            it where the answer could need an i64's range: divTrunc). *)
-        operator_kind facts Typing_facts.Binary_operation position ~what:"a division" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
+        operator_kind facts Typing_facts.Binary_operation position ~what:"a division" ~expected:(Some Value_kind.Number) ~own:Value_kind.Number
     | _ -> (
         match arm_kind_from_natural left left_kind, arm_kind_from_natural right right_kind with
-        | Some Value_kind.F64, _ | _, Some Value_kind.F64 ->
-            operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.F64) ~own:Value_kind.F64
+        | Some Value_kind.Number, _ | _, Some Value_kind.Number ->
+            operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some Value_kind.Number) ~own:Value_kind.Number
         | Some k, _ | None, Some k ->
             operator_kind facts Typing_facts.Binary_operation position ~what:"a binary operation" ~expected:(Some k) ~own:(own_arithmetic k)
         | None, None -> None)
@@ -240,7 +240,7 @@ and arm_kind facts (e : expression) = arm_kind_from_natural e (lazy (natural fac
 and arm_kind_from_natural (e : expression) (k : Value_kind.t option Lazy.t) =
   match e with
   | Number (f, _) | Unary { operator = Negate | Plus; operand = Number (f, _); _ } ->
-      if Float.is_integer f then None else Some Value_kind.F64
+      if Float.is_integer f then None else Some Value_kind.Number
   | _ -> Lazy.force k
 (* What a comparison or a switch's case compares at, the one home of the
    rule: the two sides' kinds (a bare integer literal takes the other's, a
@@ -253,11 +253,11 @@ type compared = Compared of Value_kind.t | Never_equal
 
 let compared_kinds (a : Value_kind.t option) (b : Value_kind.t option) =
   match a, b with
-  | None, None -> Compared Value_kind.F64
+  | None, None -> Compared Value_kind.Number
   | Some k, None | None, Some k -> (
-      match k with Value_kind.F64 | Value_kind.I64 -> Compared k | _ -> Never_equal)
+      match k with Value_kind.Number | Value_kind.Integer -> Compared k | _ -> Never_equal)
   | Some x, Some y when Value_kind.equal x y -> Compared x
-  | Some (Value_kind.I64 | Value_kind.F64), Some (Value_kind.I64 | Value_kind.F64) -> Compared Value_kind.F64
+  | Some (Value_kind.Integer | Value_kind.Number), Some (Value_kind.Integer | Value_kind.Number) -> Compared Value_kind.Number
   | Some _, Some _ -> Never_equal
 
 let compared facts left right = compared_kinds (arm_kind facts left) (arm_kind facts right)

@@ -99,7 +99,7 @@ let rec noted w (fields : (string * Kava_types.shape) list) =
       fields
   end
 
-let kind_noted w (kind : Value_kind.t option) = match kind with Some (Object_boxed fields) -> noted w fields | _ -> ()
+let kind_noted w (kind : Value_kind.t option) = match kind with Some (Object fields) -> noted w fields | _ -> ()
 
 
 (* Only a form that may be a record is placed: a literal of a scalar has no
@@ -122,7 +122,7 @@ let parameter_kind facts f i =
 let record_candidate facts (e : expression) : Value_kind.t option =
   match e with
   | Name (_, Local _, _) | Index _ | Conditional _ | Assign { target = To_index _ | To_member _; operator = Set; _ } -> Node_kinds.natural facts e
-  | Member { receiver; _ } -> (match Node_kinds.natural facts receiver with Some (Value_kind.Object_boxed _) -> Node_kinds.natural facts e | _ -> None)
+  | Member { receiver; _ } -> (match Node_kinds.natural facts receiver with Some (Value_kind.Object _) -> Node_kinds.natural facts e | _ -> None)
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem facts.Program_facts.functions binding -> Program_facts.result_kind facts binding
   | _ -> None
 
@@ -153,7 +153,7 @@ and placed_kind (t : t) facts (e : expression) : Value_kind.t option =
                 | Held k | Held_item k -> k
                 | Field_of (record, key) -> (
                     match kind_of_walk t facts record with
-                    | Some (Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
+                    | Some (Object fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
                     | _ -> None)
                 | Arm_of c -> kind_of_walk t facts c
                 | Receiver | Whole_statement -> None)
@@ -162,26 +162,26 @@ and placed_kind (t : t) facts (e : expression) : Value_kind.t option =
       Nodes.replace t.kinds e k;
       k
 
-let is_record kind : bool = match kind with Some (Value_kind.Object_boxed _) -> true | _ -> false
+let is_record kind : bool = match kind with Some (Value_kind.Object _) -> true | _ -> false
 
 (* [e], when an array of a record's, makes that record's arrays hold
    objects, its first reason kept. *)
 let array_uninlined w (e : expression) why =
   match Node_kinds.natural w.facts_w e with
-  | Some (Value_kind.Array_boxed (Kava_types.Record fields)) ->
+  | Some (Value_kind.Array (Kava_types.Record fields)) ->
       let key = set_key w.w fields in
       if not (Hashtbl.mem w.w.uninlined key) then Hashtbl.replace w.w.uninlined key (why ^ place_text w.near)
   | _ -> ()
 
 let item_kind facts receiver =
-  match Node_kinds.natural facts receiver with Some (Value_kind.Array_boxed item) -> Value_kind.of_shape item | _ -> None
+  match Node_kinds.natural facts receiver with Some (Value_kind.Array item) -> Value_kind.of_shape item | _ -> None
 
 (* The places a node gives its record-typed parts, and rule 2's writes. *)
 let expression_parts w (current : Binding.t option) (e : expression) =
   let facts = w.facts_w in
   let receiver_written receiver =
     match Node_kinds.natural facts receiver with
-    | Some (Value_kind.Object_boxed fields) -> referenced w (set_key w.w fields) "a field written"
+    | Some (Value_kind.Object fields) -> referenced w (set_key w.w fields) "a field written"
     | _ -> ()
   in
   ignore current;
@@ -192,16 +192,16 @@ let expression_parts w (current : Binding.t option) (e : expression) =
       receiver_written receiver;
       if operator = Set then
         placed w value
-          (Held (match Node_kinds.natural facts receiver with Some (Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape | _ -> None))
+          (Held (match Node_kinds.natural facts receiver with Some (Object fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape | _ -> None))
   | Update { target = To_member (receiver, _); _ } -> receiver_written receiver
   | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments = [ Single pushed ]; _ }
-    when (match Node_kinds.natural facts receiver with Some (Value_kind.Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
       placed w pushed (Held_item (item_kind facts receiver))
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem facts.functions binding ->
       List.iteri (fun i (a : element) -> match a with Single x -> placed w x (Argument (binding, i)) | Spread _ -> ()) arguments
   | Object_lit parts -> List.iter (function Field { key; value } -> placed w value (Field_of (e, key)) | Object_spread _ -> ()) parts
   | Array_lit (items, _) ->
-      let item = match Node_kinds.natural facts e with Some (Value_kind.Array_boxed item) -> Value_kind.of_shape item | _ -> None in
+      let item = match Node_kinds.natural facts e with Some (Value_kind.Array item) -> Value_kind.of_shape item | _ -> None in
       List.iter
         (function
           | Single x -> placed w x (Held_item item)
@@ -243,10 +243,10 @@ let array_uses w (e : expression) =
 let array_candidate facts (e : expression) : Value_kind.t option =
   match e with
   | Name (_, Local _, _) | Index _ | Conditional _ | Array_lit _ -> Node_kinds.natural facts e
-  | Member { receiver; _ } -> (match Node_kinds.natural facts receiver with Some (Value_kind.Object_boxed _) -> Node_kinds.natural facts e | _ -> None)
+  | Member { receiver; _ } -> (match Node_kinds.natural facts receiver with Some (Value_kind.Object _) -> Node_kinds.natural facts e | _ -> None)
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem facts.Program_facts.functions binding -> Program_facts.result_kind facts binding
   | Call { callee = Member { receiver; key = "slice"; _ }; _ } -> (
-      match Node_kinds.natural facts receiver with Some (Value_kind.Array_boxed _) -> Node_kinds.natural facts e | _ -> None)
+      match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> Node_kinds.natural facts e | _ -> None)
   | _ -> None
 
 (* A store, or a call whose answer is dropped, that is a whole statement. *)
@@ -275,14 +275,14 @@ let statement_parts w (current : Binding.t option) (s : statement) =
      entry's pattern) or a pattern binds makes its record a reference. *)
   | For_of { pattern; iterable; _ } ->
       let is_array_name : bool =
-        match pattern, Node_kinds.natural facts iterable with Leaf (To_name _), Some (Array_boxed _) -> true | _ -> false
+        match pattern, Node_kinds.natural facts iterable with Leaf (To_name _), Some (Array _) -> true | _ -> false
       in
       List.iter
         (fun (binding, _, _) ->
           let kind = Program_facts.binding_kind facts binding in
           kind_noted w kind;
           match kind with
-          | Some (Object_boxed fields) when not is_array_name -> referenced w (set_key w.w fields) "a walk of a Map or a Set, or a pattern, names one"
+          | Some (Object fields) when not is_array_name -> referenced w (set_key w.w fields) "a walk of a Map or a Set, or a pattern, names one"
           | _ -> ())
         (Map_forms.pattern_bindings pattern)
   | _ -> ()
@@ -295,7 +295,7 @@ let visit w current (node : Tree_nodes.node) =
       (match node_position e with Some p -> w.near <- Some p | None -> ());
       array_uses w e;
       (match array_candidate w.facts_w e with
-       | Some (Value_kind.Array_boxed (Kava_types.Record _)) ->
+       | Some (Value_kind.Array (Kava_types.Record _)) ->
            if not (Nodes.mem w.w.arrays_ok e) then array_uninlined w e "a use of its array rule 6 doesn't name";
            (match e with
             | Array_lit (items, _) when List.exists (function Spread _ -> true | Single _ -> false) items -> array_uninlined w e "a literal with a spread"
@@ -313,7 +313,7 @@ let visit w current (node : Tree_nodes.node) =
         w.met <- e :: w.met;
         if not (Nodes.mem w.w.places e) then
           match kind with
-          | Some (Object_boxed fields) -> referenced w (set_key w.w fields) "a use the allow-list doesn't name"
+          | Some (Object fields) -> referenced w (set_key w.w fields) "a use the allow-list doesn't name"
           | _ -> ()
       end
       else (
@@ -331,7 +331,7 @@ let is_value_set t key : bool = Hashtbl.mem t.sets key && not (Hashtbl.mem t.ref
    ([finished]). *)
 let is_value_kind t (kind : Value_kind.t option) : bool =
   match t.facts, kind with
-  | Some _, Some (Object_boxed fields) -> (
+  | Some _, Some (Object fields) -> (
       match Fields_memo.find_opt t.value_fields fields with
       | Some b -> b
       | None -> let b = is_value_set t (set_key t fields) in Fields_memo.replace t.value_fields fields b; b)
@@ -343,15 +343,15 @@ let record_kind t e = match t.facts with Some facts -> kind_of_walk t facts e | 
    a value record's, none of whose arrays met a use rule 6 refuses. *)
 let is_inline_item t (item : Kava_types.shape) : bool =
   match item with
-  | Record fields -> is_value_kind t (Some (Value_kind.Object_boxed fields)) && not (Hashtbl.mem t.uninlined (set_key t fields))
+  | Record fields -> is_value_kind t (Some (Value_kind.Object fields)) && not (Hashtbl.mem t.uninlined (set_key t fields))
   | _ -> false
 
 let is_inline_kind t (kind : Value_kind.t option) : bool =
-  match kind with Some (Value_kind.Object_boxed fields) -> is_inline_item t (Kava_types.Record fields) | _ -> false
+  match kind with Some (Value_kind.Object fields) -> is_inline_item t (Kava_types.Record fields) | _ -> false
 
-(* Whether an array of [kind] (an Array_boxed) holds its items inline. *)
+(* Whether an array of [kind] (an Array) holds its items inline. *)
 let is_inline_array t (kind : Value_kind.t option) : bool =
-  match kind with Some (Value_kind.Array_boxed item) -> is_inline_item t item | _ -> false
+  match kind with Some (Value_kind.Array item) -> is_inline_item t item | _ -> false
 
 let is_flat_binding t binding : bool =
   match t.facts with

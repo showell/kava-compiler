@@ -40,7 +40,7 @@ type walk = {
 }
 
 let is_object (facts : Program_facts.t) binding : bool =
-  match Program_facts.binding_kind facts binding with Some (Value_kind.Object_boxed _) -> true | _ -> false
+  match Program_facts.binding_kind facts binding with Some (Value_kind.Object _) -> true | _ -> false
 
 let noted w b = if not (B.mem w.seen b) then begin B.replace w.seen b (); w.order <- b :: w.order end
 (* Inside a nested function every object binding met is refused: a closure

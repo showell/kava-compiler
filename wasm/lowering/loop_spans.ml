@@ -45,10 +45,10 @@ let is_index i e : bool = Stepped_loops.is_index i e
 
 let is_whole_array facts binding : bool =
   match Program_facts.binding_kind facts binding with
-  | Some (Value_kind.Array_boxed item) -> Item_layout.of_item item <> None
+  | Some (Value_kind.Array item) -> Item_layout.of_item item <> None
   | _ -> false
 
-let is_integer facts binding : bool = Program_facts.binding_kind facts binding = Some Value_kind.I64
+let is_integer facts binding : bool = Program_facts.binding_kind facts binding = Some Value_kind.Integer
 
 exception Kept
 

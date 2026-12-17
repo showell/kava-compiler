@@ -4,6 +4,7 @@
    oracles/wasm/extra runs. Its line: `WASM LOWERING: N of N cases`. *)
 
 open Wasm_lowering
+open Lowering_facts
 
 let failures = ref 0
 let checks = ref 0
@@ -97,7 +98,7 @@ let () =
             String.concat ","
               (List.filter_map
                  (function
-                   | Ast.Single e -> Some (match Node_kinds.natural facts e with Some Value_kind.F64 -> "f64" | Some I64 -> "i64" | Some _ -> "other" | None -> "none")
+                   | Ast.Single e -> Some (match Node_kinds.natural facts e with Some Value_kind.Number -> "f64" | Some Integer -> "i64" | Some _ -> "other" | None -> "none")
                    | Spread _ -> None)
                  arguments)
         | _ -> "no console.log")

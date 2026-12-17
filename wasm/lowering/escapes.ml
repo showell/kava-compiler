@@ -245,8 +245,8 @@ let joined st a b = match a, b with Some x, Some y -> union st x y; a | Some _, 
    (Liveness asks it too), every kind named. *)
 let is_heap (kind : Value_kind.t option) : bool =
   match kind with
-  | Some (Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _) -> true
-  | Some (F64 | I64 | Boolean_i32) | None -> false
+  | Some (Text | Array _ | Object _ | Map _ | Set _) -> true
+  | Some (Number | Integer | Boolean) | None -> false
 
 (* The field a Map's or a Set's keys are held in, beside its values' ""
    (an array's items' field): no identifier, so no record's field shares
@@ -262,7 +262,7 @@ let operation_kind (facts : Program_facts.t) operation position =
    through Node_kinds.natural, which walks a chain of `+` once a level. *)
 let rec is_heap_value (facts : Program_facts.t) (e : expression) : bool =
   match e with
-  | Binary { operator = Add; position; _ } -> operation_kind facts Typing_facts.Binary_operation position = Some Value_kind.Text_boxed
+  | Binary { operator = Add; position; _ } -> operation_kind facts Typing_facts.Binary_operation position = Some Value_kind.Text
   | Binary _ | Unary _ | Number _ | Boolean _ | Null | Undefined -> false
   | Conditional (_, yes, no) | Logical (_, yes, no) -> is_heap_value facts yes || is_heap_value facts no
   | _ -> is_heap (Node_kinds.natural facts e)
@@ -351,7 +351,7 @@ let site st u form ~position (e : expression) ~keys =
 let boxed_site st u (e : expression) =
   let n = fresh st 0 in
   let number = st.made_count in
-  let keys = match Value_records.record_kind st.values e with Some (Value_kind.Object_boxed fields) -> Record_layout.names_once fields | _ -> [] in
+  let keys = match Value_records.record_kind st.values e with Some (Value_kind.Object fields) -> Record_layout.names_once fields | _ -> [] in
   st.made <- { made_form = Boxed; made_unit = u; made_position = None; made_near = st.near; made_keys = keys; made_node = n } :: st.made;
   st.made_count <- number + 1;
   Physical.replace st.boxes e number;
@@ -433,7 +433,7 @@ and plain_value st u (e : expression) : int option =
       direct st right Use_bound ~is_known:true ~is_top_target:(Program_facts.Binding_table.mem facts.top_level binding);
       joined st (binding_node st u binding) v
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; position; _ }
-    when Program_facts.binding_kind facts binding = Some Value_kind.Text_boxed ->
+    when Program_facts.binding_kind facts binding = Some Value_kind.Text ->
       st.near <- Some position;
       ignore (value st u right);
       joined st (binding_node st u binding) (Some (site st u Text_appended ~position:(Some position) e ~keys:[]))
@@ -447,7 +447,7 @@ and plain_value st u (e : expression) : int option =
       let v = value st u right in
       (match operator, r with
        | Set, Some r -> Option.iter (fun v -> stored st v r ~key:field) v; plain st right Use_stored
-       | Combine Add, Some r when operation_kind facts Typing_facts.Binary_operation position = Some Value_kind.Text_boxed ->
+       | Combine Add, Some r when operation_kind facts Typing_facts.Binary_operation position = Some Value_kind.Text ->
            stored st (site st u Text_appended ~position:(Some position) e ~keys:[]) r ~key:field
        | _ -> ());
       v
@@ -531,7 +531,7 @@ and plain_value st u (e : expression) : int option =
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); plain st a Use_printed);
       None
   | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; position; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
       Option.iter (fun v -> stored st v r ~key:"") (value st u pushed);
@@ -539,7 +539,7 @@ and plain_value st u (e : expression) : int option =
       union st r (site st u Grown ~position:(Some position) e ~keys:[]);
       None
   | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; position; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
       Option.iter (fun v -> stored st v r ~key:"") (value st u pushed);
@@ -554,7 +554,7 @@ and plain_value st u (e : expression) : int option =
       None
   (* An array's slice: a new array whose items are the receiver's, shared. *)
   | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single b ]; position; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       let r = value st u receiver in
       ignore (value st u a);
       ignore (value st u b);
@@ -566,7 +566,7 @@ and plain_value st u (e : expression) : int option =
       ignore (value st u separator);
       Some (site st u Joined ~position:(Some position) e ~keys:[])
   | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single b ]; position; _ }
-    when Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
+    when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       ignore (value st u receiver);
       ignore (value st u a);
       ignore (value st u b);
@@ -574,7 +574,7 @@ and plain_value st u (e : expression) : int option =
   (* A String_methods call: a new string, or split's new string[]; it
      keeps none of its operands. *)
   | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
-    when Option.is_some (String_methods.routine_of_key key) && Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
+    when Option.is_some (String_methods.routine_of_key key) && Node_kinds.natural facts receiver = Some Value_kind.Text ->
       ignore (value st u receiver);
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a));
       Some (site st u (if key = "split" then Split else Remade) ~position:(Some position) e ~keys:[])
@@ -675,7 +675,7 @@ and plain_statement st u (s : statement) =
       (* The loop holds its iterable, hidden, whatever its name holds later. *)
       Option.iter (fun r -> st.iterations <- (at, r) :: st.iterations) r;
       (match r, binding_node st u binding with
-       | Some r, Some x -> union st x (if Node_kinds.natural st.facts iterable = Some Value_kind.Text_boxed then r else contents_class st r ~key:"")
+       | Some r, Some x -> union st x (if Node_kinds.natural st.facts iterable = Some Value_kind.Text then r else contents_class st r ~key:"")
        | _ -> ());
       statement st u body
   | For_of { position; _ } -> refused_form (Printf.sprintf "a for-of into a pattern (line %d)" position.line)

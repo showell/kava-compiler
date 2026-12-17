@@ -1,6 +1,6 @@
 ; The wasm lowering (the design's W3 and on): a typed kava program
-; (Kava_program.read) to a module. Value_kind gives each value's wasm type
-; from typing's shapes; Lower_refusals is the one allow-list of what is
+; (Kava_program.read) to a module, reading the lowering's facts
+; (lowering_facts/). Kind_value_type gives each value kind its wasm type; Lower_refusals is the one allow-list of what is
 ; lowered, refusing the rest by name; Function_layout gives each binding
 ; its local or global; Lower walks each function's tree into Code;
 ; Program_module assembles the module with the runtime block. A library of

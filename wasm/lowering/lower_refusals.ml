@@ -43,8 +43,8 @@ let fields_lowered : bool Value_kind.Fields_memo.t = Value_kind.Fields_memo.crea
 let rec is_lowered_kind (kind : Value_kind.t) : bool =
   let is_lowered_shape shape : bool = match Value_kind.of_shape shape with Some k -> is_lowered_kind k | None -> false in
   match kind with
-  | Array_boxed item -> Item_layout.of_item item <> None && is_lowered_shape item
-  | Object_boxed fields -> (
+  | Array item -> Item_layout.of_item item <> None && is_lowered_shape item
+  | Object fields -> (
       match Value_kind.Fields_memo.find_opt fields_lowered fields with
       | Some lowered -> lowered
       | None ->
@@ -52,9 +52,9 @@ let rec is_lowered_kind (kind : Value_kind.t) : bool =
           Value_kind.Fields_memo.replace fields_lowered fields lowered;
           lowered)
   (* A Map's values are kept as an array's items are (Maps_runtime). *)
-  | Map_boxed (_, value) -> Item_layout.of_item value <> None && is_lowered_shape value
-  | Set_boxed _ -> true
-  | F64 | I64 | Boolean_i32 | Text_boxed -> true
+  | Map (_, value) -> Item_layout.of_item value <> None && is_lowered_shape value
+  | Set _ -> true
+  | Number | Integer | Boolean | Text -> true
 
 let array_kind_refused position =
   refuse "an array or an object holding a value of no kind the lowering knows" position
@@ -68,7 +68,7 @@ let kind_named facts binding position =
    refusal [what]. *)
 let lowered_items facts (e : expression) ~what position =
   match Node_kinds.natural facts e with
-  | Some (Array_boxed item as kind) -> if is_lowered_kind kind then item else array_kind_refused position
+  | Some (Array item as kind) -> if is_lowered_kind kind then item else array_kind_refused position
   | _ -> refuse what position
 
 (* Whether [e] goes where Lower.known puts a value of [wanted], the one
@@ -79,7 +79,7 @@ let lowered_items facts (e : expression) ~what position =
    Untyped code reaches here with any kind (`~true`, `"7" | 0`,
    `"abcd".slice("1", 4)`): refused by [what], never kava's bug in the
    lowering. *)
-let is_numeric (kind : Value_kind.t) : bool = match kind with F64 | I64 -> true | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> false
+let is_numeric (kind : Value_kind.t) : bool = match kind with Number | Integer -> true | Boolean | Text | Array _ | Object _ | Map _ | Set _ -> false
 
 let rec is_bare_number (e : expression) : bool =
   match e with
@@ -93,10 +93,10 @@ let operand_wanted facts (e : expression) ~(wanted : Value_kind.t) ~what positio
   | None when Map_forms.is_made e -> if not (Map_forms.is_collection (Some wanted)) then refuse what position
   | None -> if is_bare_number e && not (is_numeric wanted) then refuse what position
   | Some kind when Value_kind.equal kind wanted -> ()
-  | Some I64 when wanted = F64 -> ()
+  | Some Integer when wanted = Number -> ()
   | Some _ -> refuse what position
 
-let numeric_operand facts e ~what position = operand_wanted facts e ~wanted:F64 ~what position
+let numeric_operand facts e ~what position = operand_wanted facts e ~wanted:Number ~what position
 
 (* [own] is the current function's bindings; a name is its own, a
    top-level value, or (as a callee only) a top-level function. *)
@@ -154,7 +154,7 @@ and plain_expression facts own ~at (e : expression) =
         ~what:(Printf.sprintf "`%s` of a value that is not a number or an integer" (if operator = Negate then "-" else "+")) (Some position)
   | Unary { operator = Bit_not; operand; position } ->
       expression facts own ~at operand;
-      operand_wanted facts operand ~wanted:I64 ~what:"`~` of a value that is not an integer" (Some position)
+      operand_wanted facts operand ~wanted:Integer ~what:"`~` of a value that is not an integer" (Some position)
   | Unary { operator = Type_of; position; _ } -> refuse "`typeof`" (Some position)
   | Binary { operator; left; right; position; _ } -> (
       match binary_name operator with
@@ -168,18 +168,18 @@ and plain_expression facts own ~at (e : expression) =
             refuse "an order compared between values of kinds that are never equal" (Some position);
           let is_boxed side : bool =
             match Node_kinds.natural facts side with
-            | Some (Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _) -> true
-            | Some (F64 | I64 | Boolean_i32 | Text_boxed) | None -> false
+            | Some (Array _ | Object _ | Map _ | Set _) -> true
+            | Some (Number | Integer | Boolean | Text) | None -> false
           in
           if (is_boxed left || is_boxed right) && operator <> Strict_equal && operator <> Strict_not_equal then
             refuse "an array, an object, a Map or a Set as an operand of anything but `===` or `!==`" (Some position);
           (* An operator's operands as Lower takes them: a bitwise one's
              integers; an arithmetic one's numbers or integers, but for `+`
              beside a string (Node_kinds.natural's concatenation rule). *)
-          let is_text side : bool = Node_kinds.natural facts side = Some Value_kind.Text_boxed in
+          let is_text side : bool = Node_kinds.natural facts side = Some Value_kind.Text in
           if Node_kinds.is_bitwise operator then
             List.iter
-              (fun side -> operand_wanted facts side ~wanted:I64 ~what:"a bitwise operator of a value that is not an integer" (Some position))
+              (fun side -> operand_wanted facts side ~wanted:Integer ~what:"a bitwise operator of a value that is not an integer" (Some position))
               [ left; right ]
           else if not (Node_kinds.is_comparison operator) && not (operator = Add && (is_text left || is_text right)) then
             List.iter
@@ -189,7 +189,7 @@ and plain_expression facts own ~at (e : expression) =
   | Logical ((And | Or), left, right) ->
       expression facts own ~at left;
       expression facts own ~at right;
-      if Node_kinds.natural facts left <> Some Value_kind.Boolean_i32 || Node_kinds.natural facts right <> Some Value_kind.Boolean_i32 then
+      if Node_kinds.natural facts left <> Some Value_kind.Boolean || Node_kinds.natural facts right <> Some Value_kind.Boolean then
         refuse "`&&` or `||` of values that are not booleans" at
 
   | Conditional (test, yes, no) ->
@@ -230,16 +230,16 @@ and plain_expression facts own ~at (e : expression) =
       numeric_operand facts a ~what:(Printf.sprintf "`%s` of a value that is not a number or an integer" name) (Some position)
   | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), _); arguments = [ Single a; Single b ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments;
-      List.iter (fun side -> operand_wanted facts side ~wanted:I64 ~what:(Printf.sprintf "`%s` of a value that is not an integer" name) (Some position)) [ a; b ]
+      List.iter (fun side -> operand_wanted facts side ~wanted:Integer ~what:(Printf.sprintf "`%s` of a value that is not an integer" name) (Some position)) [ a; b ]
   | Call { callee = Name ("indexOfFrom", (Global _ | Undeclared), _); arguments = [ Single s; Single sought; Single from ] as arguments; position; _ } ->
       arguments_checked facts own ~at:(Some position) arguments;
-      List.iter (fun side -> operand_wanted facts side ~wanted:Text_boxed ~what:"`indexOfFrom` of a value that is not a string" (Some position)) [ s; sought ];
+      List.iter (fun side -> operand_wanted facts side ~wanted:Text ~what:"`indexOfFrom` of a value that is not a string" (Some position)) [ s; sought ];
       numeric_operand facts from ~what:"`indexOfFrom` from a place that is not a number or an integer" (Some position)
   | Call { position; _ } when Option.is_some (Global_conversions.called e) -> (
       match Global_conversions.called e with
       | Some (Number_of s) ->
           expression facts own ~at:(Some position) s;
-          if Node_kinds.natural facts s <> Some Value_kind.Text_boxed then refuse "`Number` of anything but a string" (Some position)
+          if Node_kinds.natural facts s <> Some Value_kind.Text then refuse "`Number` of anything but a string" (Some position)
       | Some (String_of n) ->
           expression facts own ~at:(Some position) n;
           numeric_operand facts n ~what:"`String` of a value that is not a number or an integer" (Some position)
@@ -249,7 +249,7 @@ and plain_expression facts own ~at (e : expression) =
       if Program_facts.is_exported facts then refuse "process.argv in a module with exports (a page passes no arguments)" (Some position)
   | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> ()
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       let item = lowered_items facts receiver ~what:"" (Some member_at) in
       expression facts own ~at receiver;
       (* Typing keeps no answer's shape for a method of an array written
@@ -267,7 +267,7 @@ and plain_expression facts own ~at (e : expression) =
        | "sort", _ ->
            refuse "a sort used as a value, or one whose comparator is not written at its call (kava sorts in a statement of its own, `xs.sort((a, b) => ...);`)" (Some member_at)
        | "lastIndexOf", [ Single sought ] when item = Kava_types.Boolean ->
-           operand_wanted facts sought ~wanted:Value_kind.Boolean_i32 ~what:"a boolean[]'s `lastIndexOf` of a value that is not a boolean" (Some member_at)
+           operand_wanted facts sought ~wanted:Value_kind.Boolean ~what:"a boolean[]'s `lastIndexOf` of a value that is not a boolean" (Some member_at)
        | _ ->
            refuse
              (Printf.sprintf
@@ -276,7 +276,7 @@ and plain_expression facts own ~at (e : expression) =
              (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
-    when Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
+    when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       expression facts own ~at receiver;
       let count = List.length arguments in
       (match key with
@@ -293,7 +293,7 @@ and plain_expression facts own ~at (e : expression) =
       (* Each argument at the kind Lower takes it: String_methods' by
          arguments_of_key (a number or an integer, or a string); indexOf's
          and includes' a string; slice's ends and charCodeAt's place numbers. *)
-      let text_wanted a = operand_wanted facts a ~wanted:Value_kind.Text_boxed ~what:(Printf.sprintf "`%s` of a value that is not a string" key) (Some member_at) in
+      let text_wanted a = operand_wanted facts a ~wanted:Value_kind.Text ~what:(Printf.sprintf "`%s` of a value that is not a string" key) (Some member_at) in
       let numbers_wanted given = numeric_arguments facts given ~what:(Printf.sprintf "the string method `%s` of a value that is not a number or an integer" key) (Some member_at) in
       (match String_methods.arguments_of_key key with
        | Some kinds ->
@@ -313,11 +313,11 @@ and plain_expression facts own ~at (e : expression) =
   | Template (_, expressions, _) -> List.iter (expression facts own ~at) expressions
   | Member { receiver; key = "length"; position; _ } -> (
       match Node_kinds.natural facts receiver with
-      | Some Value_kind.Text_boxed -> expression facts own ~at receiver
-      | Some (Value_kind.Array_boxed _) ->
+      | Some Value_kind.Text -> expression facts own ~at receiver
+      | Some (Value_kind.Array _) ->
           ignore (lowered_items facts receiver ~what:"" (Some position));
           expression facts own ~at receiver
-      | Some (Value_kind.Object_boxed _) -> object_read facts own ~at receiver (Some position)
+      | Some (Value_kind.Object _) -> object_read facts own ~at receiver (Some position)
       | _ -> refuse "a property read" (Some position))
   | Array_lit (items, position) ->
       (match Node_kinds.natural facts e with
@@ -346,7 +346,7 @@ and plain_expression facts own ~at (e : expression) =
           | Field { value; _ } -> expression facts own ~at value
           | Object_spread (_, p) -> refuse "a spread in an object" (Some p))
         parts
-  | Member { receiver; position; _ } when (match Node_kinds.natural facts receiver with Some (Object_boxed _) -> true | _ -> false) ->
+  | Member { receiver; position; _ } when (match Node_kinds.natural facts receiver with Some (Object _) -> true | _ -> false) ->
       object_read facts own ~at receiver (Some position)
   | Assign { target = To_member (receiver, _); operator = Set; value; position; _ } ->
       object_read facts own ~at receiver (Some position);
@@ -373,7 +373,7 @@ and plain_expression facts own ~at (e : expression) =
 and object_read facts own ~at receiver position =
   expression facts own ~at receiver;
   match Node_kinds.natural facts receiver with
-  | Some (Object_boxed _ as kind) -> if not (is_lowered_kind kind) then array_kind_refused position
+  | Some (Object _ as kind) -> if not (is_lowered_kind kind) then array_kind_refused position
   | _ -> refuse "a property read" position
 
 (* `a[i] = v`: the array, its index and the value, each walked. *)
@@ -423,7 +423,7 @@ let statement_expression facts own ~at (e : expression) =
       expression facts own ~at receiver;
       (* Sort_runtime moves 8-byte items: every array's but a boolean[]'s. *)
       match Node_kinds.natural facts receiver with
-      | Some (Array_boxed item as kind) when is_lowered_kind kind && item <> Kava_types.Boolean -> ()
+      | Some (Array item as kind) when is_lowered_kind kind && item <> Kava_types.Boolean -> ()
       | _ -> refuse "a sort of anything but an array of numbers, integers, strings, arrays or objects" (Some member_at))
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; position; _ } ->
       List.iter
@@ -432,9 +432,9 @@ let statement_expression facts own ~at (e : expression) =
           | Single e ->
               expression facts own ~at:(Some position) e;
               (match Node_kinds.natural facts e with
-               | Some (Array_boxed _) -> refuse "printing an array" (Some position)
-               | Some (Object_boxed _) -> refuse "printing an object" (Some position)
-               | Some (Map_boxed _ | Set_boxed _) -> refuse "printing a Map or a Set" (Some position)
+               | Some (Array _) -> refuse "printing an array" (Some position)
+               | Some (Object _) -> refuse "printing an object" (Some position)
+               | Some (Map _ | Set _) -> refuse "printing a Map or a Set" (Some position)
                | None when Map_forms.is_made e -> refuse "printing a Map or a Set" (Some position)
                | _ -> ())
           | Spread (_, p) -> refuse "a spread argument" (Some p))
@@ -532,12 +532,12 @@ and plain_statement facts own ~result ~top ~at (s : statement) =
   | Break (Some _) | Continue (Some _) -> ()
   | Labelled _ -> refuse "a label on a statement that is not a loop" at
   | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, name_at)); iterable; body; _ }
-    when Node_kinds.natural facts iterable = Some Value_kind.Text_boxed ->
+    when Node_kinds.natural facts iterable = Some Value_kind.Text ->
       expression facts own ~at iterable;
       kind_named facts binding (Some name_at);
       statement facts own ~result ~top:false ~at body
   | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, name_at)); iterable; body; position; _ }
-    when (match Node_kinds.natural facts iterable with Some (Array_boxed _) -> true | _ -> false) ->
+    when (match Node_kinds.natural facts iterable with Some (Array _) -> true | _ -> false) ->
       ignore (lowered_items facts iterable ~what:"" (Some position));
       expression facts own ~at iterable;
       kind_named facts binding (Some name_at);
@@ -601,14 +601,14 @@ and comparator_checked facts (comparator : declared_function) =
     let own = Program_facts.Binding_table.create 16 in
     Program_facts.function_declarations own f;
     let is_own binding : bool = Program_facts.Binding_table.mem own binding in
-    let is_text e : bool = Node_kinds.natural facts e = Some Value_kind.Text_boxed in
+    let is_text e : bool = Node_kinds.natural facts e = Some Value_kind.Text in
     let rec expression (e : expression) =
       match e with
       | Name (name, Local { binding; _ }, position) ->
           if is_own binding then ()
           else if Program_facts.Binding_table.mem facts.top_level binding then (
             match Program_facts.binding_kind facts binding with
-            | Some (Array_boxed _ | Object_boxed _) -> refused (Printf.sprintf "names the top-level array or record `%s`" name) (Some position)
+            | Some (Array _ | Object _) -> refused (Printf.sprintf "names the top-level array or record `%s`" name) (Some position)
             | _ -> ())
           else if Program_facts.Binding_table.mem facts.functions binding then refused "uses a function as a value" (Some position)
           else refused "names a variable outside it (a local of the function, block or loop around its sort)" (Some position)
@@ -643,7 +643,7 @@ and comparator_checked facts (comparator : declared_function) =
       | Array_lit (_, position) -> refused "writes an array (it allocates)" (Some position)
       | Object_lit _ -> refused "writes an object (it allocates)" (Some f.position)
       | Assign { target = To_name (_, Local { binding; _ }, _); value; position; operator; _ } when is_own binding ->
-          if operator = Combine Add && Program_facts.binding_kind facts binding = Some Value_kind.Text_boxed then
+          if operator = Combine Add && Program_facts.binding_kind facts binding = Some Value_kind.Text then
             refused "joins strings (it allocates)" (Some position);
           expression value
       | Update { target = To_name (_, Local { binding; _ }, _); _ } when is_own binding -> ()

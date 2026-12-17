@@ -145,7 +145,7 @@ and found_range t (e : expression) : range option =
   | None, Name (_, Local { binding; _ }, _) -> local_range t binding
   | None, Member { receiver; key = "length"; _ } -> (
       match Node_kinds.natural t.facts receiver with
-      | Some (Value_kind.Array_boxed _ | Value_kind.Text_boxed) -> Some { low = 0; high = safe }
+      | Some (Value_kind.Array _ | Value_kind.Text) -> Some { low = 0; high = safe }
       | _ -> None)
   | None, Binary { operator = (Add | Subtract) as operator; left; right; _ } -> both left right (sum_range ~add:(operator = Add))
   | None, Binary { operator = Remainder; left; right; _ } -> (
@@ -163,7 +163,7 @@ and found_range t (e : expression) : range option =
 (* Any integer expression's range, +-(2^53 - 1); None for one of another
    kind. *)
 and integer_range t (e : expression) : range option =
-  match Node_kinds.natural t.facts e with Some Value_kind.I64 -> Some (type_range I64) | _ -> None
+  match Node_kinds.natural t.facts e with Some Value_kind.Integer -> Some (type_range I64) | _ -> None
 
 (* An integer local's range (the header's rule); its type's for a local
    no declarator declares (a parameter) or one met again while its own
@@ -292,7 +292,7 @@ let step_range t (loop : Stepped_loops.t) =
   let facts = t.facts in
   let integer_test =
     match loop.test with
-    | Binary { left; right; _ } -> Node_kinds.compared facts left right = Node_kinds.Compared Value_kind.I64
+    | Binary { left; right; _ } -> Node_kinds.compared facts left right = Node_kinds.Compared Value_kind.Integer
     | _ -> false
   in
   let own = is_own_local t loop.index in

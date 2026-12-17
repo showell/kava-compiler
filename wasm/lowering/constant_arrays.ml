@@ -50,7 +50,7 @@ type t = { items : expression list B.t; walks : walk B.t }
 
 (* Whether [binding] is an i32[] or an i64[]. *)
 let is_integer_array facts binding : bool =
-  match Program_facts.binding_kind facts binding with Some (Value_kind.Array_boxed (Kava_types.Whole _)) -> true | _ -> false
+  match Program_facts.binding_kind facts binding with Some (Value_kind.Array (Kava_types.Whole _)) -> true | _ -> false
 
 let is_whole_literal (e : expression) : bool = match e with Number (f, _) -> Float.is_integer f | _ -> false
 

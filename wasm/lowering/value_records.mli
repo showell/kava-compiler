@@ -77,7 +77,7 @@ val widest : int
 val of_program : Kava_program.read -> Program_facts.t -> t
 
 (* Whether [kind] is a record of a value set: the one function that maps
-   such an Object_boxed to slots (Inline_layout), asked after this. *)
+   such an Object to slots (Inline_layout), asked after this. *)
 val is_value_kind : t -> Value_kind.t option -> bool
 
 (* [e]'s kind, a literal's from its place (Node_kinds gives a literal
@@ -97,7 +97,7 @@ val answers_slots : t -> Program_facts.top_function -> bool
    form at a flat place, or a flat form read for a field. *)
 val is_flat_form : t -> Ast.expression -> bool
 
-(* Whether an array of [kind] (an Array_boxed) holds its items inline
+(* Whether an array of [kind] (an Array) holds its items inline
    (rule 6). *)
 val is_inline_array : t -> Value_kind.t option -> bool
 
