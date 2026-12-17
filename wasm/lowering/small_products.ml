@@ -1,7 +1,8 @@
 (* Products their operands bound (the wasm design's 5.3, small_products):
    the one home of the decision that a `*` of two integers needs no
-   overflow check. Each operand is a whole literal or a binding every
-   write of which is a whole literal or a conditional of two; when the four corners of the operands' ranges hold
+   overflow check. Each operand's range is Range_facts' (expression_range:
+   a literal, a local every write of which it bounds, a remainder, ...);
+   when the four corners of the operands' ranges hold
    the product within its trap's integer type, the product is a plain
    i64.mul, exact and unable to trap, and Lower_traps records the trap
    Elided. Before, every i64 product converted both operands to doubles and
@@ -13,13 +14,12 @@
    top-level constants written as one and locals written only by literals
    or selects of two; there on bytecode, here on the typed tree, where a
    binding is its declaration's identity, so one walk of the whole program
-   finds every write of every local, a closure's included. Which locals
-   are bounded, and their ranges, is Range_facts' (local_range).
+   finds every write of every local, a closure's included (Local_writes).
 
    A top-level constant is such a binding too: declared once, by its
    literal. A read before a binding's first write sees wasm's 0 (a local's
-   or a global's start), and 0 only shrinks a product, so the rule needs no
-   order: the corners bound every value a read can see. *)
+   or a global's start), which Range_facts' ranges hold, so the rule needs
+   no order: the corners bound every value a read can see. *)
 
 open Ast
 
@@ -39,7 +39,7 @@ let product_range (a : Range_facts.range) (b : Range_facts.range) : Range_facts.
 
 (* The products of a program whose operands are bounded: one walk. *)
 let of_statements (ranges : Range_facts.t) (statements : statement list) : t =
-  let operand (e : expression) = Some (Range_facts.range_of ranges e) in
+  let operand = Range_facts.expression_range ranges in
   let products = Hashtbl.create 16 in
   Tree_nodes.iter
     (function

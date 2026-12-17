@@ -40,7 +40,7 @@ let same = Stepped_loops.same
 
 let named = Stepped_loops.named
 
-let is_index = Stepped_loops.is_index
+let is_index i e : bool = Stepped_loops.is_index i e
 
 let is_whole_array facts binding : bool =
   match Program_facts.binding_kind facts binding with
@@ -59,18 +59,17 @@ let of_loop (facts : Program_facts.t) (s : statement) : t option =
       let accesses = ref [] in
       let wrote b = if not (same b i) then Program_facts.Binding_table.replace written b () in
       try
-        Tree_nodes.iter
-          (function
+        Local_writes.iter
+          ~each:(function
             | Tree_nodes.A_statement (While _ | For _ | For_of _) -> raise Kept
             | Tree_nodes.An_expression (Call _ | Optional_call _ | New _ | Function _ | Destructure _) -> raise Kept
-            | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); _ } | Update { target = To_name (_, Local { binding; _ }, _); _ }) -> wrote binding
-            | Tree_nodes.A_pattern (Leaf (To_name (_, Local { binding; _ }, _))) -> wrote binding
             | Tree_nodes.An_expression (Assign { target = To_index { receiver; key; _ }; operator = Set; position; _ }) when is_index i key -> (
                 match named receiver with Some a -> accesses := (position.offset, a, true) :: !accesses | None -> raise Kept)
             | Tree_nodes.An_expression (Assign { target = To_index _; _ } | Update { target = To_index _; _ }) -> raise Kept
             | Tree_nodes.An_expression (Index { receiver; key; position; _ }) when is_index i key -> (
                 match named receiver with Some a -> accesses := (position.offset, a, false) :: !accesses | None -> ())
             | _ -> ())
+          (fun b _ -> wrote b)
           walked;
         let steady b = not (Program_facts.Binding_table.mem written b) && not (same b i) in
         let limit_steady =

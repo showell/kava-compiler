@@ -8,8 +8,8 @@
    statement, is a unit step of i, up (i++, ++i, i += 1, i = i + 1) or down
    (i--, --i, i -= 1, i = i - 1); and the trip's code (its test, its update
    and its body, nested loops and functions included) writes i exactly
-   once, at S: every assignment, step and pattern that names i counts, a
-   write inside the test too. A do-while, a step not last in a while's
+   once, at S: every write Local_writes names counts, a write inside the
+   test too. A do-while, a step not last in a while's
    body, or any other shape is no such loop.
 
    What it gives its readers: at S, i is unchanged since the test held
@@ -50,28 +50,22 @@ let step_direction i (e : expression) : direction option =
       unit_step op
   | _ -> None
 
-let bound_of (operator : binary_operator) =
+let test_bound (operator : binary_operator) =
   match operator with Less -> Some Below | Less_or_equal -> Some At_most | Greater -> Some Above | Greater_or_equal -> Some At_least | _ -> None
 
-(* How many times [walked] writes [i]. *)
-let writes_of i walked =
+(* How many times [walked] writes [i] (Local_writes, every kind). *)
+let index_writes i walked =
   let count = ref 0 in
-  let wrote b = if same b i then incr count in
-  Tree_nodes.iter
-    (function
-      | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); _ } | Update { target = To_name (_, Local { binding; _ }, _); _ }) -> wrote binding
-      | Tree_nodes.A_pattern (Leaf (To_name (_, Local { binding; _ }, _))) -> wrote binding
-      | _ -> ())
-    walked;
+  Local_writes.iter (fun b _ -> if same b i then incr count) walked;
   !count
 
 (* The loop [s] is, or None. *)
 let of_loop (s : statement) : t option =
   let made test test_operator left limit step walked =
-    match named left, bound_of test_operator with
+    match named left, test_bound test_operator with
     | Some i, Some bound -> (
         match step_direction i step with
-        | Some direction when writes_of i walked = 1 -> Some { index = i; test; bound; limit; direction; step; walked }
+        | Some direction when index_writes i walked = 1 -> Some { index = i; test; bound; limit; direction; step; walked }
         | _ -> None)
     | _ -> None
   in

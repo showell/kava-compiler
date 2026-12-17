@@ -80,8 +80,9 @@ const PROVED_RULES = "proved rules: 1576 of 1602 match (1000 reads, 576 refusals
 const TRAP_TEXTS = "trap texts: 2815 of 2815 traps' strings in 820 programs' checked builds (105 traps print nothing); 574 programs the port refuses alike; 208 programs a later layer; 0 differ"
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
 -- (12-17: 36 plants, with oracles/wasm/extra/if-conversion-test-traps.kava
--- and if-conversion-left-traps.kava.)
-const PLANT_TRAPS = "plant traps: 36 of 36 plants that trap print a line in kava's trap form, its operation the source's at its place"
+-- and if-conversion-left-traps.kava.) 36 became 39: range-step-past-two,
+-- range-step-at-most and range-step-at-least.kava, steps that keep their check and trap.
+const PLANT_TRAPS = "plant traps: 39 of 39 plants that trap print a line in kava's trap form, its operation the source's at its place"
 -- U8's compilers' tree (C3): each program's top-level expects dropped,
 -- checked against the reparse with expects cut, and every function visited.
 const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the reparse's statements by start; 1026 programs' functions all visited; 0 differ"

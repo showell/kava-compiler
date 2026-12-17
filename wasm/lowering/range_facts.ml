@@ -2,24 +2,26 @@
    the facts that prove an add's, a subtract's or a step's check can't
    fire. of_program is the one entry, one walk of the program; is_safe the
    one question, which Lower_traps.is_written asks by the trap's key;
-   Small_products asks range_of for its operands' ranges.
+   Small_products asks expression_range for its operands' ranges.
 
    Every value of an integer type lies inside that type's range, i64's
    +-(2^53 - 1): every check holds it, and the export boundary checks what
    a page passes. So every range here is clamped to its type's, which also
-   keeps OCaml's 63-bit ints exact. A site's own range (a sum's, a step's)
+   keeps OCaml's 63-bit ints exact. Only integers have ranges: a number's
+   or a string's expression or local has no fact (None), by construction. A site's own range (a sum's, a step's)
    is not clamped: it is what is tested against its trap's type.
 
-   The facts, an allow-list; anything else has its type's whole range:
+   The facts, an allow-list; any other integer has its type's whole range:
 
-   - an expression (range_of): a whole literal; `-e`; a local (below);
+   - an expression (expression_range): a whole literal; `-e`; a local (below);
      an array's or a string's `.length` (0 up); `a + b` and `a - b`, the
      ranges' sums; `a % b` (JavaScript's: the sign of a, its size below
      b's largest size and at most a's), no fact for a divisor of only 0; a
      conditional, the hull of its arms.
    - a local declared by a declarator: the hull of 0 (a read before its
      first write sees wasm's 0) and every value written to it anywhere in
-     the program, a closure's write and a top-level function's included; a
+     the program (Local_writes, the one home of what writes a local), a
+     closure's write and a top-level function's included; a
      step up (x++, x += c, x = x + c, c a whole literal at least 0) takes
      it to its type's largest, a step down to its smallest; any other
      write (a compound of anything else, a destructuring's or a for-of's
@@ -87,7 +89,7 @@ type t = {
   facts : Program_facts.t;
   writes : writes Bindings.t;  (* each local a declarator declares *)
   locals : resolution Bindings.t;  (* each local's range, found on demand *)
-  ranges : range Program_facts.Node_table.t;  (* each expression's range, found once *)
+  ranges : range option Program_facts.Node_table.t;  (* each expression's range, found once *)
   sites : (int * site, range) Hashtbl.t;
 }
 
@@ -100,55 +102,75 @@ let binding_integer_type (facts : Program_facts.t) binding =
       | Some (Kava_types.Whole integer_type) -> Some integer_type
       | _ -> None)
 
-let binding_type_range facts binding = type_range (Option.value ~default:Kava_integers.I64 (binding_integer_type facts binding))
+let binding_type_range facts binding = Option.map type_range (binding_integer_type facts binding)
 
 (* Whether [e] is a whole literal at least 0. *)
-let is_count (e : expression) = match literal_range e with Some r -> r.low >= 0 | None -> false
+let is_count (e : expression) : bool = match literal_range e with Some r -> r.low >= 0 | None -> false
 
-let rec range_of t (e : expression) : range =
+(* a + b's range (or a - b's, with [add] false): the one home of the sum. *)
+let sum_range a b ~add = if add then { low = a.low + b.low; high = a.high + b.high } else { low = a.low - b.high; high = a.high - b.low }
+
+(* An integer expression's range (the header's facts), clamped to
+   +-(2^53 - 1); None for an expression that isn't an integer (a number, a
+   string), which has no fact. *)
+let rec expression_range t (e : expression) : range option =
   match Program_facts.Node_table.find_opt t.ranges e with
   | Some r -> r
   | None ->
-      let r = clamped (found_range t e) (type_range I64) in
+      let r = Option.map (fun r -> clamped r (type_range I64)) (found_range t e) in
       Program_facts.Node_table.replace t.ranges e r;
       r
 
-and found_range t (e : expression) : range =
-  let whole = type_range I64 in
+and found_range t (e : expression) : range option =
+  let both left right f = match expression_range t left, expression_range t right with Some a, Some b -> Some (f a b) | _ -> None in
   match literal_range e, e with
-  | Some r, _ -> r
-  | None, Unary { operator = Negate; operand; _ } -> let r = range_of t operand in { low = - r.high; high = - r.low }
+  | Some r, _ -> Some r
+  | None, Number _ -> None
+  | None, Unary { operator = Negate; operand; _ } -> Option.map (fun r -> { low = - r.high; high = - r.low }) (expression_range t operand)
   | None, Name (_, Local { binding; _ }, _) -> local_range t binding
   | None, Member { receiver; key = "length"; _ } -> (
-      match Node_kinds.natural t.facts receiver with Some (Value_kind.Array_boxed _ | Value_kind.Text_boxed) -> { low = 0; high = safe } | _ -> whole)
-  | None, Binary { operator = Add; left; right; _ } -> let a = range_of t left and b = range_of t right in { low = a.low + b.low; high = a.high + b.high }
-  | None, Binary { operator = Subtract; left; right; _ } -> let a = range_of t left and b = range_of t right in { low = a.low - b.high; high = a.high - b.low }
-  | None, Binary { operator = Remainder; left; right; _ } ->
-      let a = range_of t left and b = range_of t right in
-      let divisor = max (abs b.low) (abs b.high) in
-      if divisor = 0 then whole
-      else
-        let size = min (divisor - 1) (max (abs a.low) (abs a.high)) in
-        if a.low >= 0 then { low = 0; high = size } else if a.high <= 0 then { low = - size; high = 0 } else { low = - size; high = size }
-  | None, Conditional (_, yes, no) -> hull (range_of t yes) (range_of t no)
-  | None, _ -> whole
+      match Node_kinds.natural t.facts receiver with
+      | Some (Value_kind.Array_boxed _ | Value_kind.Text_boxed) -> Some { low = 0; high = safe }
+      | _ -> None)
+  | None, Binary { operator = (Add | Subtract) as operator; left; right; _ } -> both left right (sum_range ~add:(operator = Add))
+  | None, Binary { operator = Remainder; left; right; _ } -> (
+      match expression_range t left, expression_range t right with
+      | Some a, Some b ->
+          let divisor = max (abs b.low) (abs b.high) in
+          if divisor = 0 then integer_range t e
+          else
+            let size = min (divisor - 1) (max (abs a.low) (abs a.high)) in
+            Some (if a.low >= 0 then { low = 0; high = size } else if a.high <= 0 then { low = - size; high = 0 } else { low = - size; high = size })
+      | _ -> None)
+  | None, Conditional (_, yes, no) -> both yes no hull
+  | None, _ -> integer_range t e
 
-(* A local's range (the header's rule); its type's for a local no
-   declarator declares (a parameter) or one met again while its own range
-   is being found. *)
-and local_range t binding : range =
-  let bounds = binding_type_range t.facts binding in
-  match Bindings.find_opt t.locals binding, Bindings.find_opt t.writes binding with
-  | Some (Resolved r), _ -> r
-  | Some Resolving, _ | None, None -> bounds
-  | None, Some w when w.other -> Bindings.replace t.locals binding (Resolved bounds); bounds
-  | None, Some w ->
-      Bindings.replace t.locals binding Resolving;
-      let r = List.fold_left (fun r e -> hull r (range_of t e)) { low = 0; high = 0 } w.values in
-      let r = { low = (if w.down then bounds.low else r.low); high = (if w.up then bounds.high else r.high) } in
-      let r = clamped r bounds in
-      Bindings.replace t.locals binding (Resolved r);
-      r
+(* Any integer expression's range, +-(2^53 - 1); None for one of another
+   kind. *)
+and integer_range t (e : expression) : range option =
+  match Node_kinds.natural t.facts e with Some Value_kind.I64 -> Some (type_range I64) | _ -> None
+
+(* An integer local's range (the header's rule); its type's for a local
+   no declarator declares (a parameter) or one met again while its own
+   range is being found; None for a local of no integer type. *)
+and local_range t binding : range option =
+  match binding_type_range t.facts binding with
+  | None -> None
+  | Some bounds -> (
+      match Bindings.find_opt t.locals binding, Bindings.find_opt t.writes binding with
+      | Some (Resolved r), _ -> Some r
+      | Some Resolving, _ | None, None -> Some bounds
+      | None, Some w when w.other -> Bindings.replace t.locals binding (Resolved bounds); Some bounds
+      | None, Some w ->
+          Bindings.replace t.locals binding Resolving;
+          let value r e = match r, expression_range t e with Some r, Some v -> Some (hull r v) | _ -> None in
+          let r =
+            match List.fold_left value (Some { low = 0; high = 0 }) w.values with
+            | None -> bounds
+            | Some r -> clamped { low = (if w.down then bounds.low else r.low); high = (if w.up then bounds.high else r.high) } bounds
+          in
+          Bindings.replace t.locals binding (Resolved r);
+          Some r)
 
 (* Each binding [pattern] names, given to [add]. *)
 let pattern_leaves (pattern : pattern) add =
@@ -170,8 +192,7 @@ let pattern_leaves (pattern : pattern) add =
    function's of a top-level binding. A function's own locals are its
    parameters, its declarations and those of the functions inside it (a
    write by an inner function of a local the outer declares is the inner
-   function's, from afar). Every write counts: an assignment, a step, a
-   destructuring's or a for-of's pattern. *)
+   function's, from afar). Every write Local_writes names counts. *)
 let written_afar (statements : statement list) =
   let afar = Bindings.create 16 in
   let parameters_declared declared (f : _ function_shape) =
@@ -179,19 +200,18 @@ let written_afar (statements : statement list) =
   in
   let checked (f : _ function_shape) =
     let declared = Bindings.create 16 and written = Bindings.create 16 in
-    let declare b = Bindings.replace declared b () and write b = Bindings.replace written b () in
+    let declare b = Bindings.replace declared b () in
     parameters_declared declared f;
-    Tree_nodes.iter
-      (function
+    Local_writes.iter
+      ~each:(function
         | Tree_nodes.A_statement (Declare (_, declarators)) -> List.iter (fun (d : declarator) -> pattern_leaves d.pattern declare) declarators
         | Tree_nodes.A_statement (For_of { pattern; _ }) -> pattern_leaves pattern declare
         | Tree_nodes.A_statement (Function_declaration { definition; slot }) -> (
             parameters_declared declared definition;
             match slot with Local { binding; _ } -> declare binding | _ -> ())
         | Tree_nodes.An_expression (Function g) -> parameters_declared declared g
-        | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); _ } | Update { target = To_name (_, Local { binding; _ }, _); _ }) -> write binding
-        | Tree_nodes.A_pattern (Leaf (To_name (_, Local { binding; _ }, _))) -> write binding
         | _ -> ())
+      (fun b _ -> Bindings.replace written b ())
       f.statements;
     Bindings.iter (fun b () -> if not (Bindings.mem declared b) then Bindings.replace afar b ()) written
   in
@@ -211,50 +231,32 @@ let step_site (step : expression) =
   | Assign { operator = Set; value = Binary { position; _ }; _ } -> Some (position.offset, Sum)
   | _ -> None
 
-(* Every write of every local a declarator declares (the header's kinds),
-   by one walk. A declarator's own leaves are found by their names'
-   offsets, so the walk's visit of the same leaves as patterns isn't
-   counted again. *)
-let writes_of (statements : statement list) =
+(* Every write of every local a declarator declares, by kind (the
+   header's), from Local_writes. A binding no declarator declares (a
+   parameter, a for-of's) has none here: its type's range. *)
+let writes_by_local (statements : statement list) =
   let writes = Bindings.create 64 in
   let declared = Bindings.create 64 in
-  let declared_at = Hashtbl.create 64 in
   let entry binding =
     match Bindings.find_opt writes binding with
     | Some w -> w
     | None -> let w = { values = []; up = false; down = false; other = false } in Bindings.replace writes binding w; w
   in
-  let other binding = (entry binding).other <- true in
-  let step binding ~up = let w = entry binding in if up then w.up <- true else w.down <- true in
-  let value binding e = let w = entry binding in w.values <- e :: w.values in
-  let is_self binding (e : expression) = match e with Name (_, Local { binding = b; _ }, _) -> Binding.compare b binding = 0 | _ -> false in
-  Tree_nodes.iter
-    (function
-      | Tree_nodes.A_statement (Declare (_, declarators)) ->
-          List.iter
-            (fun (d : declarator) ->
-              match d.pattern with
-              | Leaf (To_name (_, Local { binding; _ }, position)) ->
-                  Hashtbl.replace declared_at position.offset ();
-                  Bindings.replace declared binding ();
-                  (match d.init with Some e -> value binding e | None -> ignore (entry binding))
-              | _ -> ())
-            declarators
-      | Tree_nodes.A_pattern (Leaf (To_name (_, Local { binding; _ }, position))) ->
-          if not (Hashtbl.mem declared_at position.offset) then other binding
-      | Tree_nodes.An_expression (Update { target = To_name (_, Local { binding; _ }, _); step = s; _ }) -> step binding ~up:(s = Increment)
-      | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); operator; value = e; _ }) -> (
-          match operator, e with
-          | Combine Add, c when is_count c -> step binding ~up:true
-          | Combine Subtract, c when is_count c -> step binding ~up:false
-          | Set, Binary { operator = Add; left; right = c; _ } when is_self binding left && is_count c -> step binding ~up:true
-          | Set, Binary { operator = Subtract; left; right = c; _ } when is_self binding left && is_count c -> step binding ~up:false
-          | Set, _ -> value binding e
-          | (Combine _ | Logically _), _ -> other binding)
-      | _ -> ())
+  let is_self binding (e : expression) : bool = match e with Name (_, Local { binding = b; _ }, _) -> Binding.compare b binding = 0 | _ -> false in
+  Local_writes.iter
+    (fun binding (write : Local_writes.write) ->
+      let w = entry binding in
+      match write with
+      | Declared init -> Bindings.replace declared binding (); Option.iter (fun e -> w.values <- e :: w.values) init
+      | Stepped Increment -> w.up <- true
+      | Stepped Decrement -> w.down <- true
+      | Assigned (Combine Add, c) when is_count c -> w.up <- true
+      | Assigned (Combine Subtract, c) when is_count c -> w.down <- true
+      | Assigned (Set, Binary { operator = Add; left; right = c; _ }) when is_self binding left && is_count c -> w.up <- true
+      | Assigned (Set, Binary { operator = Subtract; left; right = c; _ }) when is_self binding left && is_count c -> w.down <- true
+      | Assigned (Set, e) -> w.values <- e :: w.values
+      | Assigned ((Combine _ | Logically _), _) | Bound -> w.other <- true)
     statements;
-  (* A binding no declarator declares (a parameter, a for-of's) keeps its
-     type's range: its first value comes from outside the writes seen. *)
   Bindings.filter_map_inplace (fun binding w -> if Bindings.mem declared binding then Some w else None) writes;
   writes
 
@@ -268,16 +270,15 @@ let step_range t afar (loop : Stepped_loops.t) =
     | _ -> false
   in
   let own = not (Program_facts.Binding_table.mem facts.top_level loop.index) && not (Bindings.mem afar loop.index) in
-  if not (integer_test && own) then None
-  else
-    let index = binding_type_range facts loop.index in
-    let limit = range_of t loop.limit in
-    match loop.bound, loop.direction with
-    | Below, Up -> Some { low = index.low; high = limit.high }
-    | At_most, Up -> Some { low = index.low; high = limit.high + 1 }
-    | Above, Down -> Some { low = limit.low; high = index.high }
-    | At_least, Down -> Some { low = limit.low - 1; high = index.high }
-    | (Below | At_most), Down | (Above | At_least), Up -> None
+  match integer_test && own, binding_type_range facts loop.index, expression_range t loop.limit with
+  | true, Some index, Some limit -> (
+      match loop.bound, loop.direction with
+      | Below, Up -> Some { low = index.low; high = limit.high }
+      | At_most, Up -> Some { low = index.low; high = limit.high + 1 }
+      | Above, Down -> Some { low = limit.low; high = index.high }
+      | At_least, Down -> Some { low = limit.low - 1; high = index.high }
+      | (Below | At_most), Down | (Above | At_least), Up -> None)
+  | _ -> None
 
 (* Two ranges a site has, each sound: what both allow. *)
 let meet a b = { low = max a.low b.low; high = min a.high b.high }
@@ -285,20 +286,20 @@ let meet a b = { low = max a.low b.low; high = min a.high b.high }
 (* The ranges of a program: one walk for the locals' writes, one for the
    functions' writes, one for the sites and the loops. *)
 let of_program (facts : Program_facts.t) (statements : statement list) : t =
-  let writes = writes_of statements in
+  let writes = writes_by_local statements in
   let t = { facts; writes; locals = Bindings.create 64; ranges = Program_facts.Node_table.create 256; sites = Hashtbl.create 64 } in
   let afar = written_afar statements in
   let proved key r = Hashtbl.replace t.sites key (match Hashtbl.find_opt t.sites key with Some had -> meet had r | None -> r) in
-  let sum a b ~add = if add then { low = a.low + b.low; high = a.high + b.high } else { low = a.low - b.high; high = a.high - b.low } in
-  let one = { low = 1; high = 1 } in
+  let site key a b ~add = match a, b with Some a, Some b -> proved key (sum_range a b ~add) | _ -> () in
+  let one = Some { low = 1; high = 1 } in
   Tree_nodes.iter
     (function
       | Tree_nodes.An_expression (Binary { operator = (Add | Subtract) as operator; left; right; position; _ }) ->
-          proved (position.offset, Sum) (sum (range_of t left) (range_of t right) ~add:(operator = Add))
+          site (position.offset, Sum) (expression_range t left) (expression_range t right) ~add:(operator = Add)
       | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract) as operator); value; position; _ }) ->
-          proved (position.offset, Compound) (sum (local_range t binding) (range_of t value) ~add:(operator = Add))
+          site (position.offset, Compound) (local_range t binding) (expression_range t value) ~add:(operator = Add)
       | Tree_nodes.An_expression (Update { target = To_name (_, Local { binding; _ }, _); step; position; _ }) ->
-          proved (position.offset, Step) (sum (local_range t binding) one ~add:(step = Increment))
+          site (position.offset, Step) (local_range t binding) one ~add:(step = Increment)
       | Tree_nodes.A_statement s -> (
           match Stepped_loops.of_loop s with
           | Some loop -> (
