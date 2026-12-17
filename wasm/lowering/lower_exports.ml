@@ -43,6 +43,10 @@
      never grow it (a push moves its items to a new block, which the next
      heap reset hands out again); a keep export alone may grow its
      parameter, which the keep frame made;
+   - the page's half, which the compiler takes on trust: a keep export
+     that is handed an array is called only in the keep frame (in any
+     other frame its growth would be lost at the next reset; the harness,
+     checks/wasm_pages.mjs, holds every page it drives to this);
    - a value an export allocates during a frame and stores in a global (a
      top-level binding, or an array or object `_start` made) is lost at the
      page's next heap reset: its bytes are handed out again;

@@ -82,12 +82,38 @@ function queens() {
 }
 const PAGES = { campfire_page: scene, corner_page: scene, campfire_raster: raster, queens_page: queens };
 
+// The page's half of the keep set: a keep export may grow the array it is
+// passed (Lower_exports' contract), so a page hands it one only in a keep
+// frame. A frame without `keep` calling a keep export with an earlier
+// answer is the first such call, `frame f name`; else null. A keep export
+// handed no array (exports-arrays' `made`) may run in any frame: what it
+// makes is that frame's own.
+function keepHandedLater(frames, keep) {
+  for (const [f, frame] of frames.entries()) {
+    if (frame.keep) continue;
+    for (const [fn, args] of frame.calls) if (keep.has(fn) && args.some((a) => a !== null && typeof a === "object" && a.ref)) return `frame ${f} ${fn}`;
+  }
+  return null;
+}
+// Its plants, read before any module: the review's lie (a later frame
+// handing the keep export `grown` the page's buffer) refused, beside
+// exports-arrays' own calls, whose later frames call `made` handing it
+// nothing, kept.
+const KEEP_PLANTS = [
+  ["a later frame handing a keep export the page's array", [{ keep: true, calls: [["made", [3]], ["grown", [at(0, 0), 1]]] }, { calls: [["grown", [at(0, 0), 200]], ["churn", [60]], ["total", [at(0, 0)]]] }], "frame 1 grown"],
+  ["near miss: exports-arrays' calls, a keep export handed nothing later", [{"keep": true, "calls": [["made", [3]], ["grown", [{"ref": [0, 0]}, 100]]]}, {"calls": [["total", [{"ref": [0, 0]}]]]}, {"calls": [["churn", [5]]]}, {"calls": [["churn", [9]]]}, {"calls": [["churn", [40]]]}, {"calls": [["churn", [40]]]}, {"calls": [["churn", [7]]]}, {"calls": [["made", [6]]]}, {"calls": [["total", [{"ref": [0, 0]}]]]}], null],
+];
+
 class Exit { constructor(code) { this.code = code; } }
 
 const folder = process.argv[2];
 const [header, ...rows] = readFileSync(join(folder, "pages.txt"), "utf8").split("\n");
 const [, exportsEqual, , exportsTotal, , differHeld] = header.split(" ");
 let differ = Number(differHeld);
+for (const [what, frames, expected] of KEEP_PLANTS) {
+  const got = keepHandedLater(frames, new Set(["made", "grown"]));
+  if (got !== expected) { differ++; console.log(`DIFFER the keep rule's plant, ${what}: read ${got}, not ${expected}`); }
+}
 
 // `name func (i64 f64) -> (f64)` lines: each function's parameter and result types.
 function signatures(text) {
@@ -124,6 +150,8 @@ for (const row of rows) {
   const keepCalled = [...new Set(frames.filter((f) => f.keep).flatMap((f) => f.calls.map((c) => c[0])))].sort().join(",");
   const keepCompiled = keepHeld.split(",").filter(Boolean).sort().join(",");
   if (keepCalled !== keepCompiled) { differ++; console.log(`DIFFER ${name}: its keep frames call ${keepCalled || "none"}, and it was compiled keeping ${keepCompiled || "none"}`); }
+  const handedLater = keepHandedLater(frames, new Set(keepHeld.split(",").filter(Boolean)));
+  if (handedLater) { differ++; console.log(`DIFFER ${name}: ${handedLater} hands a keep export an array outside a keep frame; a keep export may grow it, so the page may hand it one only in the frame whose memory it keeps`); }
   const types = signatures(readFileSync(join(folder, moduleFile.replace(/\.wasm$/, ".exports")), "utf8"));
   await drive({ name, moduleFile, stripFile, integers, frames, types }, plain);
   // Its poisoned build (the wasm design's F7), driven the same: a module
