@@ -1,7 +1,8 @@
 (* Kava's integer divisions, divTrunc, divFloor and `%` (and `%=`), with
    their traps (W10): an i32's divided as wasm i32s, which give the same
-   answers and the same traps, and an i64's as i64s; the one home of that
-   rule. Lower_traps records each
+   answers and the same traps, and an i64's as i64s or, by a divisor that
+   isn't a literal, behind a run-time guard taking the i32 path when both
+   operands fit; the one home of that rule. Lower_traps records each
    division's trap and finds its messages, then calls [divided] here.
 
    Integers are i64 at run time, and a 32-bit divide is cheaper than a
@@ -16,17 +17,34 @@
    0 for -2^31 % -1 and can't trap, which is kava's answer, so a remainder
    has no such test.
 
-   An I64 division divides as i64s. W10 first guarded it at run time,
-   taking the i32 path when both operands lay in [-2^30, 2^30); on the prod
-   box (2026-12-17, the q201 measurement) plain i64 division made nibble 14%
-   faster than the guard, and the focused division race moved inside its
-   spread, so the guard is gone. The prod box divides i64s fast enough that
-   the guard's test and branch cost more than they save.
+   An I64 division, by the divisor's kind (the prod box's races decide,
+   2026-12-17, docs/RACES.md):
+   - by a whole literal: as i64s alone. V8's TurboFan strength-reduces a
+     constant divisor to a multiply and shifts, so there is no idiv for a
+     guard to save, and the guard's test and branch only cost (nibble 15%
+     faster without it);
+   - by anything else: guarded at run time (W10): when both operands lie
+     in [-2^30, 2^30) it takes the i32 path, else the i64 one. An i32 idiv
+     is cheaper than an i64 one, and removing the guard made squares, which
+     divides by its `width`, 47% slower. The bound is 31 bits, not
+     i32's 32, on purpose: an i64's -2^31 / -1 is 2^31, a legal i64 answer,
+     which i32.div_s would trap on, and a 31-bit bound leaves no operand at
+     -2^31, so the i32 path can't trap and needs no test of its own. The
+     test is one sum each, an or and one unsigned compare: x + 2^30 is in
+     [0, 2^31) exactly when x is in [-2^30, 2^30) (no operand is near
+     i64's ends, so the sum doesn't wrap, and a negative one is past 2^31
+     unsigned), and the or of two values in [0, 2^31) is below 2^31
+     exactly when both are.
+   A name that is a constant in the wasm but not in the tree (an unrolled
+   for-of's item, Unrolled_loops) is no literal here: the tree's facts
+   decide, the same in every copy.
 
-   Which tests a division writes is one decision, [planned], from its
-   divisor's range (Range_facts.divisor_range; a whole literal's today):
-   the zero test only when the divisor may be 0, and an I32 quotient's
-   overflow test only when it may be -1. A division with neither test
+   Which tests a division writes, and whether an I64 one is guarded, is
+   one decision, [planned], from its divisor's range
+   (Range_facts.divisor_range; a whole literal's today): the zero test
+   only when the divisor may be 0, an I32 quotient's overflow test only
+   when it may be -1, and an I64 division guarded unless its divisor is
+   one known value. A division with neither test
    can't trap, and Lower_traps records it Elided; [divided] writes what
    the plan says and never decides again.
 
@@ -40,15 +58,17 @@ type operation =
   | Quotient of { floored : bool; overflow : string }  (* divTrunc or divFloor, with the division's overflow message *)
   | Remainder
 
-(* The tests a division writes (the header's decision). *)
-type plan = { zero_tested : bool; overflow_tested : bool }
+(* The tests a division writes, and whether an I64 one takes the run-time
+   guard (the header's decision). *)
+type plan = { zero_tested : bool; overflow_tested : bool; i64_guarded : bool }
 
 (* The plan of a division of [integer_type] by a divisor of range
    [divisor] (None: any value of its type). *)
 let planned (integer_type : Kava_integers.integer_type) operation ~(divisor : Range_facts.range option) : plan =
   let holds n : bool = match divisor with Some r -> r.low <= n && n <= r.high | None -> true in
   let overflow_tested : bool = match integer_type, operation with I32, Quotient _ -> holds (-1) | _ -> false in
-  { zero_tested = holds 0; overflow_tested }
+  let i64_guarded : bool = match integer_type, divisor with I64, Some r -> r.low <> r.high | I64, None -> true | I32, _ -> false in
+  { zero_tested = holds 0; overflow_tested; i64_guarded }
 
 (* What a division needs of the function it is written into. *)
 type writer = {
@@ -127,4 +147,15 @@ let divided w operation (integer_type : Kava_integers.integer_type) (plan : plan
            w.trapped_when overflow
        | Quotient _ | Remainder -> ());
       narrow w operation ~a ~b
+  | I64 when plan.i64_guarded ->
+      local_get w a; add w (Wasm_instr.I64_const 0x4000_0000L); numeric w Numeric_op.I64_add;
+      local_get w b; add w (Wasm_instr.I64_const 0x4000_0000L); numeric w Numeric_op.I64_add;
+      numeric w Numeric_op.I64_or;
+      add w (Wasm_instr.I64_const 0x8000_0000L);
+      numeric w Numeric_op.I64_lt_u;
+      let label = Code.if_ w.code (Block_type.Value Value_type.I64) in
+      narrow w operation ~a ~b;
+      Code.else_ w.code label;
+      wide w operation ~a ~b;
+      Code.end_ w.code label
   | I64 -> wide w operation ~a ~b
