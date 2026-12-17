@@ -85,7 +85,7 @@ let name_assigned ~name ~slot ~at (flow : flow) : flow =
        nothing here, so that message speaks. A string is left out: part C
        keeps words on strings, and an `inout` string given a new value
        keeps this rule's refusal below. *)
-    | Some { mode = In_out; shape = Some (Number | Whole _ | Boolean | Big | Union _); _ } -> { flow with path = renew flow.path binding }
+    | Some { mode = In_out; shape; _ } when Ownership_facts.is_scalar shape -> { flow with path = renew flow.path binding }
     | Some { mode = In_out; _ } ->
       refuse at (named ^ " is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place")
     (* A function changes nothing it didn't create (Steve's style, "pure

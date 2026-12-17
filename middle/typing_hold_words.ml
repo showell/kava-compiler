@@ -3,8 +3,6 @@
 
 module State = Typing_state
 
-let is_scalar (shape : Kava_types.shape option) : bool = match shape with Some (Number | Whole _ | Boolean | Big | Union _) -> true | _ -> false
-
 (* What a copied value is called in a message: a union, or a scalar. *)
 let copied (shape : Kava_types.shape option) = match shape with Some (Union _) -> "a union" | _ -> "a scalar"
 
@@ -64,7 +62,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
           (fun number (each : Reader_facts.parameter_hold) ->
             let shape = Option.join (List.nth_opt shapes number) in
             match (each.hold, List.nth_opt names number) with
-            | (Owned | Lent | In_out) as hold, Some named when is_scalar shape ->
+            | (Owned | Lent | In_out) as hold, Some named when Ownership_facts.is_scalar shape ->
               let typed = named.name ^ ": " ^ spelled shape in
               let function_name = Option.value written.name ~default:"f" in
               add
@@ -101,7 +99,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
           | None, None -> literal_shape
         in
         let name = match Option.map (fun index -> (Tokens.get reader.tokens index).kind) (Tokens.index_at_offset reader.tokens at.offset) with Some (Name word) -> word | _ -> "x" in
-        if is_scalar shape then
+        if Ownership_facts.is_scalar shape then
           add
             (wrong at
                (Printf.sprintf "`own` on `%s`, %s, does nothing, since %s is copied: drop it, `%s %s`" name
@@ -133,7 +131,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
   List.iter
     (fun offset ->
       match Hashtbl.find_opt signatures offset with
-      | Some { Reader_facts.result = Typed_result typed; _ } when is_scalar (Some typed.shape) -> (
+      | Some { Reader_facts.result = Typed_result typed; _ } when Ownership_facts.is_scalar (Some typed.shape) -> (
         match Tokens.index_at_offset reader.tokens offset with
         | Some index ->
           let at = (Tokens.get reader.tokens index).position in
@@ -169,9 +167,9 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
               match (hold, shape) with
               | Lent, Some Text when is_item ->
                 add (wrong at (Printf.sprintf "`lent %s` lends a string item, which is copied and isn't owned: drop it, %s" (text ()) (call_with (text ()))))
-              | (Lent | Owned), _ when is_scalar shape ->
+              | (Lent | Owned), _ when Ownership_facts.is_scalar shape ->
                 add (wrong at (Printf.sprintf "`%s %s` on %s does nothing, since %s is copied: drop it, %s" (hold_word hold) (text ()) (Typing_shapes.articled_name (Option.get shape)) (copied shape) (call_with (text ()))))
-              | In_out, _ when is_scalar shape -> (
+              | In_out, _ when Ownership_facts.is_scalar shape -> (
                 let is_const : bool =
                   match tree with
                   | Name (_, slot, _) -> (
