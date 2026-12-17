@@ -261,13 +261,48 @@ let transfer ?given_back ?lending ~into (code : Ast.expression) (shape : Kava_ty
    result is `own` (Ownership_facts.result_at, through the callee the walk
    knows), with [fix]; Ownership refuses the first noted once the walk has
    refused nothing else, so every other ownership refusal comes first. *)
-let plain_bound ~name ~fix (code : Ast.expression) ~(at : Lexer.source_position) (flow : flow) =
+let rec owned_result_call (code : Ast.expression) (flow : flow) : (string * Ast.expression) option =
   match code with
   | Call { callee = Name (called, slot, _); _ } -> (
     match Option.bind (Ownership_names.variable slot) (callee flow.walk) with
-    | Some { result = { is_owned = true; _ }; _ } ->
-      plain_bound_noted flow.walk
-        (Option.value (Ownership_holds.first_place code) ~default:at)
-        (fact (Printf.sprintf "`%s`'s result is `own`, and the plain name `%s` doesn't hold it, so nothing would free it: hold it, %s" called name fix))
-    | _ -> ())
-  | _ -> ()
+    | Some { result = { is_owned = true; _ }; _ } -> Some (called, code)
+    | _ -> None)
+  | Array_lit (items, _) -> List.find_map (fun (item : Ast.element) -> match item with Single tree -> owned_result_call tree flow | Spread _ -> None) items
+  | Object_lit parts ->
+    List.find_map (fun (part : Ast.object_part) -> match part with Field property -> owned_result_call property.value flow | Object_spread _ -> None) parts
+  | _ -> None
+
+let plain_bound ~name ~fix (code : Ast.expression) ~(at : Lexer.source_position) (flow : flow) =
+  match owned_result_call code flow with
+  | Some (called, call) ->
+    let why =
+      if call == code then Printf.sprintf "`%s`'s result is `own`, and the plain name `%s` doesn't hold it, so nothing would free it: hold it, %s" called name fix
+      else Printf.sprintf "`%s`'s result is `own`, put in the literal given to the plain name `%s`, which doesn't hold it, so nothing would free it: hold it, %s" called name fix
+    in
+    plain_bound_noted flow.walk (Option.value (Ownership_holds.first_place call) ~default:at) (fact why)
+  | None -> ()
+
+(* The variable a place's receiver starts from: `xs` of `xs[i].parts`. *)
+let rec receiver_root (receiver : Ast.expression) : (string * Ast.slot) option =
+  match receiver with
+  | Name (name, slot, _) -> Some (name, slot)
+  | Member { receiver; _ } | Index { receiver; _ } -> receiver_root receiver
+  | Chain inner -> receiver_root inner
+  | _ -> None
+
+let put_unheld ~(receiver : Ast.expression) (code : Ast.expression) ~(at : Lexer.source_position) (flow : flow) =
+  match owned_result_call code flow with
+  | Some (called, call) ->
+    let place = Expression_text.spelling receiver in
+    let fix =
+      match receiver_root receiver with
+      | Some (root, slot) -> (
+        match Ownership_names.variable slot with
+        | Some binding when is_parameter flow.walk binding -> Printf.sprintf "take it as `inout %s`" root
+        | _ -> Printf.sprintf "declare `%s` with `own` (`own const %s = ...`)" root root)
+      | None -> "put it in a value an `own` name holds"
+    in
+    plain_bound_noted flow.walk
+      (Option.value (Ownership_holds.first_place call) ~default:at)
+      (fact (Printf.sprintf "`%s`'s result is `own`, and it is put in `%s`, which no `own` name holds, so nothing would free it: hold it, %s" called place fix))
+  | None -> ()

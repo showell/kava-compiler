@@ -27,3 +27,15 @@ val transfer :
    when it calls a function declared `): own T`; [fix] says how to hold
    it. Ownership refuses the first noted after the walk. *)
 val plain_bound : name:string -> fix:string -> Ast.expression -> at:Lexer.source_position -> Ownership_paths.flow -> unit
+
+(* Q8 extended (Steve, 2026-12-17): the first call of a function declared
+   `): own T` that [code] gives: [code] itself, or an item or a field of an
+   array or an object literal in it, at any depth, with the called name. *)
+val owned_result_call : Ast.expression -> Ownership_paths.flow -> (string * Ast.expression) option
+
+(* Q8 extended: notes [code], put in a place of [receiver] (a field or an
+   item store, or a `push`-like method's argument) when no `own` name
+   holds [receiver], when [code] gives an `): own` result
+   ([owned_result_call]). Ownership refuses the first noted after the walk,
+   as [plain_bound]'s. *)
+val put_unheld : receiver:Ast.expression -> Ast.expression -> at:Lexer.source_position -> Ownership_paths.flow -> unit

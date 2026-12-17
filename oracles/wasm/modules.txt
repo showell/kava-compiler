@@ -316,7 +316,7 @@ oracles/wasm/extra/unions-locals.kava	20487 bytes, md5 3543cee1a9a216a062a2a4b81
 oracles/wasm/extra/unions-memory.kava	18668 bytes, md5 d436ea228a127c587257262a27be66c1
 oracles/wasm/extra/unroll-items.kava	25717 bytes, md5 ec8d7e7bdd3506724482cb60a1f94da9
 oracles/wasm/extra/value-records-boxed-copy.kava	18816 bytes, md5 010bf4685f7ce3eeb9fb396a26682730
-oracles/wasm/extra/value-records-inline.kava	30309 bytes, md5 999c91bf03c0c501ec3468f82d143a66
+oracles/wasm/extra/value-records-inline.kava	30489 bytes, md5 dcd52d47bdd321815a019aff940eaff8
 oracles/wasm/extra/value-records-map-walk.kava	21496 bytes, md5 0289cccd3c19b1852f70f3a7ee5a6088
 oracles/wasm/extra/value-records-nested-free.kava	18715 bytes, md5 a64face4a0d66fe00a1e32f44b3b39eb
 oracles/wasm/extra/value-records-same-names.kava	18342 bytes, md5 2f941875fa052c5f3aa14b8dd79e841d

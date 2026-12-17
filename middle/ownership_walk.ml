@@ -648,7 +648,7 @@ and stored (target : Ast.target) given at (flow : flow) =
     match reached with
     | Some reached ->
       Ownership_fresh.transfer ~into:("`" ^ reached.root.name ^ "`") given (Ownership_holds.reached_shape reached.shape reach) ~at flow
-    | None -> ()
+    | None -> Ownership_fresh.put_unheld ~receiver given ~at flow
   in
   match target with
   | To_name (name, slot, _) -> (
@@ -705,7 +705,16 @@ and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reachin
                 | Spread (tree, spread_at) ->
                   Ownership_fresh.transfer ~into (Array_lit ([ Spread (tree, spread_at) ], spread_at)) (Option.map (fun item -> Kava_types.Array_of item) shape) ~at flow)
             arguments)
-    | None -> ())
+    | None -> (
+      (* Q8 extended: an `): own` result put in what no owner holds. *)
+      match callee with
+      | Member { receiver = put_in; key; _ } when key <> "fill" ->
+        List.iteri
+          (fun number (argument : Ast.element) ->
+            let is_stored : bool = match key with "set" -> number = 1 | "splice" -> number >= 2 | "add" -> number = 0 | _ -> true in
+            match argument with Single tree when is_stored -> Ownership_fresh.put_unheld ~receiver:put_in tree ~at flow | _ -> ())
+          arguments
+      | _ -> ()))
   | _ -> ()
 
 (* A call after its callee is read ([called]; [receiver] is the reaching

@@ -2208,6 +2208,86 @@ let () =
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   ()
 
+(* ---- Q8 extended (Steve, 2026-12-17): an `): own T` result put anywhere no owner holds it is refused, at every place a value can be put, each beside its held near miss ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let made =
+    "type P = { tags: string[] };\ntype W = { p: P, n: number };\ntype H = { ps: P[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\n"
+  in
+  let in_main body = made ^ "function main(): void {\n" ^ body ^ "}\nmain();\n" in
+  let contains text part =
+    let n = String.length part in
+    let rec from i = i + n <= String.length text && (String.sub text i n = part || from (i + 1)) in
+    from 0
+  in
+  (* The class: every place, refused by Q8, its held twin accepted. *)
+  let places =
+    [
+      ("an array literal given to a plain const",
+       "  const xs: P[] = [made(1)];\n  console.log(xs.length);\n",
+       "  own const xs: P[] = [made(1)];\n  console.log(xs.length);\n");
+      ("a plain record literal's field",
+       "  const w: W = { p: made(1), n: 0 };\n  console.log(w.n);\n",
+       "  own const w: W = { p: made(1), n: 0 };\n  console.log(w.n);\n");
+      ("a record literal inside an array literal",
+       "  const ws: W[] = [{ p: made(1), n: 0 }];\n  console.log(ws.length);\n",
+       "  own const ws: W[] = [{ p: made(1), n: 0 }];\n  console.log(ws.length);\n");
+      ("an array literal given to a plain let",
+       "  let xs: P[] = [];\n  xs = [made(1)];\n  console.log(xs.length);\n",
+       "  own let xs: P[] = [];\n  xs = [made(1)];\n  console.log(xs.length);\n");
+      ("a field store",
+       "  const w: W = { p: { tags: [] }, n: 0 };\n  w.p = made(1);\n  console.log(w.n);\n",
+       "  own const w: W = { p: { tags: [] }, n: 0 };\n  w.p = made(1);\n  console.log(w.n);\n");
+      ("an item store",
+       "  const xs: P[] = [{ tags: [] }];\n  xs[0] = made(1);\n  console.log(xs.length);\n",
+       "  own const xs: P[] = [{ tags: [] }];\n  xs[0] = made(1);\n  console.log(xs.length);\n");
+      ("a push",
+       "  const xs: P[] = [];\n  xs.push(made(1));\n  console.log(xs.length);\n",
+       "  own const xs: P[] = [];\n  xs.push(made(1));\n  console.log(xs.length);\n");
+      ("an unshift",
+       "  const xs: P[] = [];\n  xs.unshift(made(1));\n  console.log(xs.length);\n",
+       "  own const xs: P[] = [];\n  xs.unshift(made(1));\n  console.log(xs.length);\n");
+      ("a Map's set",
+       "  const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  console.log(m.size);\n",
+       "  own const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  console.log(m.size);\n");
+      ("a record literal pushed",
+       "  const ws: W[] = [];\n  ws.push({ p: made(1), n: 0 });\n  console.log(ws.length);\n",
+       "  own const ws: W[] = [];\n  ws.push({ p: made(1), n: 0 });\n  console.log(ws.length);\n");
+      ("a push into a plain record's part",
+       "  const h: H = { ps: [] };\n  h.ps.push(made(1));\n  console.log(h.ps.length);\n",
+       "  own const h: H = { ps: [] };\n  h.ps.push(made(1));\n  console.log(h.ps.length);\n");
+    ]
+  in
+  List.iter
+    (fun (name, refused, held) ->
+      let got = outcome (in_main refused) in
+      check ("Q8 class: " ^ name ^ " is refused as an own result no owner holds (" ^ got ^ ")")
+        (String.starts_with ~prefix:"found " got && contains got "`made`'s result is `own`" && contains got "so nothing would free it");
+      same_text ("Q8 class near miss: " ^ name ^ ", held") (outcome (in_main held)) "accepted")
+    places;
+  (* The texts, one of each form. *)
+  same_text "Q8: an own result in a literal given to a plain name"
+    (outcome (in_main "  const w: W = { p: made(1), n: 0 };\n  console.log(w.n);\n"))
+    "found 8:21 fact left out: `made`'s result is `own`, put in the literal given to the plain name `w`, which doesn't hold it, so nothing would free it: hold it, `own const w = ...`";
+  same_text "Q8: an own result pushed into what no owner holds"
+    (outcome (in_main "  const xs: P[] = [];\n  xs.push(made(1));\n  console.log(xs.length);\n"))
+    "found 9:11 fact left out: `made`'s result is `own`, and it is put in `xs`, which no `own` name holds, so nothing would free it: hold it, declare `xs` with `own` (`own const xs = ...`)";
+  same_text "Q8: an own result stored in a plain parameter's field"
+    (outcome (made ^ "function put(w: W): void {\n  w.p = made(1);\n}\n"))
+    "found 8:9 fact left out: `made`'s result is `own`, and it is put in `w`, which no `own` name holds, so nothing would free it: hold it, take it as `inout w`";
+  same_text "near miss: Q8: a parameter lent for change holds it"
+    (outcome (made ^ "function put(inout w: W): void {\n  w.p = made(1);\n}\n"))
+    "accepted";
+  same_text "Q8: a top-level plain declaration's literal is made once"
+    (outcome (made ^ "const xs: P[] = [made(1)];\nconsole.log(xs.length);\n"))
+    "accepted";
+  ()
+
 (* ---- The leaks lane review's F1: a walk's owners through a conditional (Ownership_freeze.reached), each refused beside its near miss ---- *)
 
 let () =

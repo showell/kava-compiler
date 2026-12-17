@@ -44,7 +44,7 @@ function main(): void {
   console.log(t);
   cells[1] = cellOf(7);
   console.log(nOf(lent cells[1]));
-  const tag: Tag = { cell: copied(lent cells[2]), name: "two" };
+  own const tag: Tag = { cell: copied(lent cells[2]), name: "two" };
   cells[2] = cellOf(20);
   console.log(tag.cell.n, tag.name, nOf(lent cells[2]));
   const vs: V[] = [];
