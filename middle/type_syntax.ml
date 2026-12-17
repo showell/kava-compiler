@@ -119,6 +119,9 @@ let is_variant_start tokens at : bool =
    joined by `|`; the payload's types are read as written and resolved by
    Type_aliases, which holds them to scalars. *)
 let union_at tokens at ~name =
+  (* The tags written so far, in a table: not a scan of the variants at
+     each variant. *)
+  let tags = Hashtbl.create 8 in
   let rec variants written_newest_first at =
     let tag = match tag_literal_at tokens (Tokens.plus at 3) with Some tag -> tag | None -> "" in
     let after = Tokens.plus at 4 in
@@ -128,13 +131,14 @@ let union_at tokens at ~name =
       else refused after "expected `,` or `}` after a variant's tag"
     in
     let fields = match payload.shape with Record fields -> fields | _ -> [] in
-    if List.exists (fun (v : variant) -> String.equal v.tag tag) written_newest_first then
+    if Hashtbl.mem tags tag then
       refused (Tokens.plus at 3)
         (Refusal_kinds.said Wrong @@ "the union `" ^ name ^ "` has two variants tagged \"" ^ tag ^ "\": a tag names one variant: rename one, or join their fields")
     else if List.mem_assoc "tag" fields then
       refused (Tokens.next at) (Refusal_kinds.said Wrong @@ "a variant of `" ^ name ^ "` writes `tag` twice: a variant's tag is written once, first")
     else
       let written = { tag; payload = fields } :: written_newest_first in
+      Hashtbl.replace tags tag ();
       if is_punct tokens payload.next "|" then
         let start = Tokens.next payload.next in
         if is_variant_start tokens start then variants written start
