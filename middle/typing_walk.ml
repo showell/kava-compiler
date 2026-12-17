@@ -344,8 +344,9 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
       State.function_met state definition;
       unknown Unnamed Is_function)
   | Destructure (pattern, value, destructured_at) -> (
+    let value_known = free state value in
     List.iter (fun variable -> state.narrowed <- Typing_narrowing.killed state.narrowed variable) (Typing_narrowing.assigned [ Expression code ]);
-    match free state value with
+    match value_known with
     | Declared shape ->
       take_apart state ~pattern ~shape ~at:destructured_at ~is_loop_head:false;
       unknown Unnamed Destructuring
@@ -1143,7 +1144,9 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
   State.move_here state at;
   match target with
   | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
-    state.narrowed <- Typing_narrowing.killed state.narrowed variable;
+    (* The value is typed first, under the name's fact (JavaScript reads it
+       before it assigns), then the fact dies. *)
+    let assigned = (
     let binding = State.variable_binding state variable in
     let combined = match operator with Combine combined -> Some combined | Logically _ | Set -> None in
     let read = name_operand state ~local ~slot ~name_at in
@@ -1186,7 +1189,9 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
         known
       | `Starts_as_literal -> Typing_locals.literal_written state ~variable ~local ~text:written_text ~at kept_value
       | `Free -> kept_value ()
-      | `Unwritable -> free state value))
+      | `Unwritable -> free state value)) in
+    state.narrowed <- Typing_narrowing.killed state.narrowed variable;
+    assigned)
   | To_name _ -> free state value
   | To_member (receiver, key) -> member_written state ~receiver ~key ~change:(`Assigned (operator, value)) ~at ~operator_at ~span
   | To_index { receiver; key; position = bracket_at; span = target_span } -> item_written state ~receiver ~key ~bracket_at ~target_span ~change:(`Assigned (operator, value)) ~at

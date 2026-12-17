@@ -158,6 +158,17 @@ let () =
     (fit_type ^ "function f(xs: Fit[], k: Fit): i64 {\n  let t: i64 = 0;\n  for (const x of xs) {\n    if (k.tag !== \"Prefix\") continue;\n    t = t + x.tag.length;\n  }\n  return t + k.len;\n}\nconsole.log(f([], { tag: \"NoRoom\" }));\n")
     "typing 8:14 type: fact left out: `k.len`: only the \"Prefix\" variant of `Fit` has `len`: test `k.tag === \"Prefix\"` first, and read `k.len` where the test holds"
 
+(* ---- An assignment reads its value under the fact (the review's finding 3) ---- *)
+
+let () =
+  accepted "the assigned value reads the name's field under its fact"
+    (fit_type ^ "function f(k: Fit): i64 {\n  if (k.tag === \"Prefix\") {\n    k = { tag: \"Prefix\", len: k.len + 1 };\n    return 1;\n  }\n  return 0;\n}\nconsole.log(f({ tag: \"Prefix\", len: 3 }));\n");
+  accepted "a loop's test narrows the value its body assigns"
+    (fit_type ^ "function f(n: i64): i64 {\n  let k: Fit = { tag: \"Prefix\", len: n };\n  let steps: i64 = 0;\n  while (k.tag === \"Prefix\") {\n    k = k.len > 1 ? { tag: \"Prefix\", len: k.len - 1 } : { tag: \"NoRoom\" };\n    steps = steps + 1;\n  }\n  return steps;\n}\nconsole.log(f(3));\n");
+  refused "near miss: the field read after the assignment"
+    (fit_type ^ "function f(k: Fit): i64 {\n  if (k.tag === \"Prefix\") {\n    k = { tag: \"Prefix\", len: 1 };\n    return k.len;\n  }\n  return 0;\n}\nconsole.log(f({ tag: \"Prefix\", len: 3 }));\n")
+    "typing 5:12 type: fact left out: `k.len`: only the \"Prefix\" variant of `Fit` has `len`: test `k.tag === \"Prefix\"` first, and read `k.len` where the test holds"
+
 let () =
   Printf.printf "UNIONS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
