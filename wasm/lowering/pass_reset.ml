@@ -92,6 +92,18 @@ let declared w (pattern : pattern) =
 (* The allow-list of a pass's expressions. *)
 let rec expression w (e : expression) =
   if Escapes.site_index w.escapes e <> None && not (Scalar_sites.is_replaced w.scalars e) then met w (Site e);
+  match Map_forms.form ~kind_of:(Node_kinds.natural w.facts) e with
+  (* A Map's or a Set's reads (get, has, size) allocate nothing and keep
+     nothing (Escapes keeps no looked-up key), so a pass may make the key
+     it looks up; a set, an add or a delete changes a collection the pass
+     may not own (a growth's blocks, a key kept), and a walk holds its
+     collection: those are off the list. *)
+  | Some (Method { operation = Get | Has; receiver; key; _ }) -> expression w receiver; expression w key
+  | Some (Size receiver) -> expression w receiver
+  | Some (Method { operation = Put | Add | Delete; _ } | Iterator _ | Unwritten_method _) -> met w Off_list
+  | None -> plain_expression w e
+
+and plain_expression w (e : expression) =
   let each = List.iter (expression w) in
   let elements items = List.iter (function Single x -> expression w x | Spread _ -> met w Off_list) items in
   match e with
@@ -121,12 +133,9 @@ let rec expression w (e : expression) =
   | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       elements arguments
-  (* A Map or a Set: made, or its methods, even a read, are off the list
-     (Map_forms), so a pass that calls `has` loses its reset: a set's
-     growth and a key it keeps would outlive a reset pass, and no rule here
-     yet tells a read from a write. *)
+  (* A Map or a Set made in a pass would be handed back at its jump back
+     while a holder may outlive it: off the list. *)
   | New _ when Map_forms.is_made e -> met w Off_list
-  | Call _ when Map_forms.method_call ~kind_of:(Node_kinds.natural w.facts) e <> None -> met w Off_list
   | Call { callee = Member { receiver; key = "push" | "unshift" | "lastIndexOf" | "join" | "slice" | "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } ->
       expression w receiver;
       elements arguments

@@ -72,7 +72,11 @@ let method_call ~kind_of (e : expression) : call option =
   | Call { callee = Member { receiver; key = name; _ }; arguments; position; _ } -> (
       match (kind_of receiver : Value_kind.t option) with
       | Some ((Map_boxed _ | Set_boxed _) as collection) -> (
-          let is_map : bool = match collection with Map_boxed _ -> true | _ -> false in
+          let is_map : bool =
+            match collection with
+            | Map_boxed _ -> true
+            | Set_boxed _ | F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> false
+          in
           let made operation key value = Some { receiver; collection; operation; key; value; position } in
           match name, arguments with
           | "get", [ Single key ] when is_map -> made Get key None
@@ -138,3 +142,19 @@ let size_receiver ~kind_of (e : expression) : expression option =
   match e with
   | Member { receiver; key = "size"; _ } when is_collection (kind_of receiver) -> Some receiver
   | _ -> None
+
+(* A call or a read on a Map or a Set, classified once: a Map's walk
+   written in place (keys(), values(), entries()), a method the lowering
+   writes, the size, or another method by its name. *)
+type form = Iterator of walk * expression | Method of call | Size of expression | Unwritten_method of string
+
+let form ~kind_of (e : expression) : form option =
+  match map_iterator ~kind_of e with
+  | Some (walk, receiver) -> Some (Iterator (walk, receiver))
+  | None -> (
+      match method_call ~kind_of e with
+      | Some c -> Some (Method c)
+      | None -> (
+          match size_receiver ~kind_of e with
+          | Some receiver -> Some (Size receiver)
+          | None -> Option.map (fun name -> Unwritten_method name) (collection_method ~kind_of e)))

@@ -39,7 +39,14 @@ let () =
   refused (in_function "  const s: Set<string> = new Set(m.keys());\n  return s.size;") "a Map or a Set made from items (`new Set(xs)`)";
   compiled (in_function "  const s: Set<string> = new Set();\n  for (const k of m.keys()) s.add(k);\n  return s.size;");
   (* A method the lowering doesn't write, beside one it does. *)
-  refused (in_function "  return m.take(\"a\");") "the Map or Set method `take` (the lowering writes a Map's get, set, has, delete and size, a Set's add, has, delete and size)";
+  refused (in_function "  return m.take(\"a\");") "the Map or Set method `take` (the lowering writes a Map's get, set, has and delete, a Set's add, has and delete, the size property, and the walks: a Map, its keys(), values() and entries(), and a Set, in a for-of's head)";
+  (* A Set's values() is no walk the lowering writes (its own refusal text
+     in Lower_refusals.collection_form); kava's types refuse it first, beside
+     the Set walked itself. *)
+  let in_set body = "function f(s: Set<string>): i64 {\n  let n: i64 = 0;\n  " ^ body ^ "\n  return n;\n}\nconsole.log(1);" in
+  refused (in_set "for (const x of s.values()) n += x.length;")
+    "kava refused: type: `s.values()`: `values` on a Set<string>, with these arguments, isn't among the methods the type rules know: use `add`, `has` or `delete`, or walk it with `for...of` (line 3, column 27)";
+  compiled (in_set "for (const x of s) n += x.length;");
   compiled (in_function "  return m.get(\"a\");");
   (* Printing a Map, beside printing its size. *)
   refused "const m: Map<string, i64> = new Map();\nconsole.log(m);" "printing a Map or a Set";

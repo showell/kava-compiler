@@ -354,6 +354,32 @@ let elements_walked arguments ~each =
     arguments
 
 let rec value st u (e : expression) : int option =
+  match Map_forms.form ~kind_of:(Node_kinds.natural st.facts) e with
+  | Some (Method c) -> collection_method st u e c
+  | Some (Size _ | Iterator _ | Unwritten_method _) | None -> plain_value st u e
+
+(* A Map's or a Set's method (Map_forms): set's key and value held in the
+   collection's fields, add's item in its keys'. A key get, has or delete
+   looks up is never kept, so one built for the lookup is freed as any
+   value of its own (the review's finding). get's answer is the values'
+   field, set's and add's the collection itself. Each argument is checked
+   as a call's of no known function would be. *)
+and collection_method st u (e : expression) (c : Map_forms.call) =
+  st.near <- Some c.position;
+  let r = value st u c.receiver in
+  let walked field x =
+    (match value st u x, r, field with Some v, Some r, Some field -> stored st v r ~key:field | _ -> ());
+    direct st x Use_argument ~is_known:false ~is_top_target:false
+  in
+  let is_kept : bool = match c.operation with Put | Add -> true | Get | Has | Delete -> false in
+  walked (if is_kept then Some key_field else None) c.key;
+  Option.iter (walked (Some "")) c.value;
+  match c.operation, r with
+  | Get, Some r when is_heap_value st.facts e -> Some (contents_class st r ~key:"")
+  | (Put | Add), _ -> r
+  | (Get | Has | Delete), _ -> None
+
+and plain_value st u (e : expression) : int option =
   let facts = st.facts in
   match e with
   | Number _ | Boolean _ | Text _ | Null | Undefined -> None
@@ -540,24 +566,6 @@ let rec value st u (e : expression) : int option =
       ignore (value st u receiver);
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
       None
-  (* A Map's or a Set's method (Map_forms): set's key and value held in
-     the collection's fields, add's item in its keys'; get's answer is its
-     values' field, set's and add's the collection itself. Each argument
-     is checked as a call's of no known function would be. *)
-  | Call { position; _ } when Map_forms.method_call ~kind_of:(Node_kinds.natural facts) e <> None -> (
-      st.near <- Some position;
-      let c = Option.get (Map_forms.method_call ~kind_of:(Node_kinds.natural facts) e) in
-      let r = value st u c.receiver in
-      let kept field x =
-        (match value st u x, r with Some v, Some r -> stored st v r ~key:field | _ -> ());
-        direct st x Use_argument ~is_known:false ~is_top_target:false
-      in
-      kept key_field c.key;
-      Option.iter (kept "") c.value;
-      match c.operation, r with
-      | Get, Some r when is_heap_value facts e -> Some (contents_class st r ~key:"")
-      | (Put | Add), _ -> r
-      | (Get | Has | Delete), _ -> None)
   (* Off the allow-list (Lower_refusals refuses every other call today):
      every heap argument is marked, and a heap answer may be any of them. *)
   | Call { callee; arguments; _ } ->
@@ -577,6 +585,33 @@ let rec value st u (e : expression) : int option =
   | Instance_of (_, _, _, p) -> refused_form (Printf.sprintf "`instanceof` (line %d)" p.line)
 
 let rec statement st u (s : statement) =
+  match s with
+  | For_of ({ iterable; _ } as loop) -> (
+      match Map_forms.walked ~kind_of:(Node_kinds.natural st.facts) iterable with
+      | Some (walk, collection) -> collection_walk st u loop walk collection
+      | None -> plain_statement st u s)
+  | _ -> plain_statement st u s
+
+(* A Map's or a Set's walk (Map_forms.walked): the loop holds the
+   collection; a key's or an item's name is its keys' field, a value's
+   name its values'. *)
+and collection_walk st u ({ pattern; body; position = at; _ } : for_of_loop) (walk : Map_forms.walk) collection =
+      st.near <- Some at;
+      let r = value st u collection in
+      Option.iter (fun r -> st.iterations <- (at, r) :: st.iterations) r;
+      let bound (t : Map_forms.target) field =
+        match t.slot, r with
+        | Local { binding; _ }, Some r -> Option.iter (fun x -> union st x (contents_class st r ~key:field)) (binding_node st u binding)
+        | _ -> ()
+      in
+      (match walk, Map_forms.named pattern, Map_forms.entry_targets pattern with
+       | (Keys | Items), Some t, _ -> bound t key_field
+       | Values, Some t, _ -> bound t ""
+       | Entries, _, Some (k, v) -> bound k key_field; bound v ""
+       | _ -> refused_form (Printf.sprintf "a walk of a Map or a Set into a pattern (line %d)" at.line));
+      statement st u body
+
+and plain_statement st u (s : statement) =
   match s with
   | Expression e -> ignore (value st u e)
   | Declare (_, declarators) ->
@@ -598,25 +633,6 @@ let rec statement st u (s : statement) =
       statement st u init;
       Option.iter (fun e -> ignore (value st u e)) test;
       Option.iter (fun e -> ignore (value st u e)) update;
-      statement st u body
-  (* A Map's or a Set's walk (Map_forms.walked): the loop holds the
-     collection; a key's or an item's name is its keys' field, a value's
-     name its values'. *)
-  | For_of { pattern; iterable; body; position = at; _ } when Map_forms.walked ~kind_of:(Node_kinds.natural st.facts) iterable <> None ->
-      let walk, collection = Option.get (Map_forms.walked ~kind_of:(Node_kinds.natural st.facts) iterable) in
-      st.near <- Some at;
-      let r = value st u collection in
-      Option.iter (fun r -> st.iterations <- (at, r) :: st.iterations) r;
-      let bound (t : Map_forms.target) field =
-        match t.slot, r with
-        | Local { binding; _ }, Some r -> Option.iter (fun x -> union st x (contents_class st r ~key:field)) (binding_node st u binding)
-        | _ -> ()
-      in
-      (match walk, Map_forms.named pattern, Map_forms.entry_targets pattern with
-       | (Keys | Items), Some t, _ -> bound t key_field
-       | Values, Some t, _ -> bound t ""
-       | Entries, _, Some (k, v) -> bound k key_field; bound v ""
-       | _ -> refused_form (Printf.sprintf "a walk of a Map or a Set into a pattern (line %d)" at.line));
       statement st u body
   | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, position)); iterable; body; position = at; _ } ->
       st.near <- Some position;

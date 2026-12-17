@@ -52,6 +52,7 @@ map-delete-growth.kava
 map-get-missing-chained.kava
 map-get-missing-inlined.kava
 map-memory-drop.kava
+map-number-values.kava
 map-set-value-order.kava
 math-constants-division.kava
 math-integers.kava
@@ -77,6 +78,7 @@ range-step-at-least.kava
 range-step-at-most.kava
 range-step-edges.kava
 range-step-past-two.kava
+set-has-built-keys.kava
 set-walk-live-string.kava
 short-circuit.kava
 string-joins.kava
