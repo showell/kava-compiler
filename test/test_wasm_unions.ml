@@ -43,16 +43,25 @@ let () =
           { tag = "Break"; payload = [ ("start", Whole I64) ] } ] }
   in
   check_text "a union record's fields: the tag, then each name once in tag order"
-    (String.concat ", " (List.map fst (Value_kind.union_fields piece_union))) "tag, start, len, width, last";
-  check_text "tags numbered in byte order" (Printf.sprintf "%d %d" (Value_kind.tag_number piece_union "Break") (Value_kind.tag_number piece_union "Word")) "0 1";
+    (String.concat ", " (List.map fst (Union_facts.record_fields piece_union))) "tag, start, len, width, last";
+  check_text "tags numbered in byte order" (Printf.sprintf "%d %d" (Union_facts.tag_number piece_union "Break") (Union_facts.tag_number piece_union "Word")) "0 1";
   check_text "the record leads back to its union"
-    (match Value_kind.record_union (Value_kind.union_fields piece_union) with Some u -> u.name | None -> "none") "Piece";
+    (match Union_facts.record_union (Union_facts.record_fields piece_union) with Some u -> u.name | None -> "none") "Piece";
   check_text "near miss: a plain record of the same fields is no union"
-    (match Value_kind.record_union [ ("tag", Whole I64); ("start", Whole I64) ] with Some u -> u.name | None -> "none") "none";
+    (match Union_facts.record_union [ ("tag", Whole I64); ("start", Whole I64) ] with Some u -> u.name | None -> "none") "none";
+  (* Which comparisons of a tag a lowering compiles: === and !== alone. *)
+  let tag_union (e : Ast.expression) = match e with Name ("k", _, _) -> Some piece_union | _ -> None in
+  let tag_of operator =
+    match Union_facts.compared_tag ~operator ~tag_union (Name ("k", Global 0, { line = 1; column = 1; offset = 0; origin = Written })) (Text "Word") with
+    | Some (u, t) -> Printf.sprintf "%s %s %d" u.name t (Union_facts.tag_number u t)
+    | None -> "none"
+  in
+  check_text "=== of a tag and a written tag compares their numbers" (tag_of Strict_equal) "Piece Word 1";
+  check_text "near miss: < of a tag is no tag comparison" (tag_of Less) "none";
   check_text "a tag never meets an integer: a union's kind is no i64"
     (string_of_bool (Value_kind.equal (Option.get (Value_kind.of_shape (Union piece_union))) Value_kind.Integer)) "false";
   (* A literal's parts: the tag's number, the written fields, then 0s. *)
-  let parts = Value_kind.literal_parts (Value_kind.union_fields piece_union) [ Field { key = "tag"; value = Text "Break" }; Field { key = "start"; value = Number (3.0, Integer) } ] in
+  let parts = Union_facts.literal_parts (Union_facts.record_fields piece_union) [ Field { key = "tag"; value = Text "Break" }; Field { key = "start"; value = Number (3.0, Integer) } ] in
   check_text "a literal's parts as its union record's"
     (String.concat ", "
        (List.map

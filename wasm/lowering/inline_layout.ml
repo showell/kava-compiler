@@ -1,7 +1,7 @@
 (* A value's slots: the one home of how a value kept out of the heap is
    laid out as wasm values (docs: the record-values design's section 3,
    shared with the tagged unions' design). A tagged union is laid out here
-   as its union record (Value_kind.union_fields: `tag`, its variant's
+   as its union record (Union_facts.record_fields: `tag`, its variant's
    number, then each payload field name once), so a union's slots, its
    inline array items and its place in a record's slots are this module's
    rule for that record, with nothing of its own. A value record (Value_records) is its fields in its

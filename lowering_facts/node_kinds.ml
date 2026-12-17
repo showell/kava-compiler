@@ -111,7 +111,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (Value_kind.Array Kava_types.Text)
   | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> Some Value_kind.Number
   (* A union's tag is its variant's number on the compiled targets (its
-     union record's `tag`, Value_kind.union_fields), where typing proves the
+     union record's `tag`, Union_facts.record_fields), where typing proves the
      string JavaScript holds. *)
   | Member { key = "tag"; _ } when tag_read_union facts e <> None -> Some Value_kind.Integer
   | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object _) -> true | _ -> false) ->
@@ -192,7 +192,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
 and tag_read_union facts (e : expression) : Kava_types.union option =
   match e with
   | Member { receiver; key = "tag"; _ } -> (
-      match natural facts receiver with Some (Value_kind.Object fields) -> Value_kind.record_union fields | _ -> None)
+      match natural facts receiver with Some (Value_kind.Object fields) -> Union_facts.record_union fields | _ -> None)
   | _ -> None
 
 and agreed_items facts items =
@@ -272,13 +272,10 @@ let compared_kinds (a : Value_kind.t option) (b : Value_kind.t option) =
   | Some (Value_kind.Integer | Value_kind.Number), Some (Value_kind.Integer | Value_kind.Number) -> Compared Value_kind.Number
   | Some _, Some _ -> Never_equal
 
-(* A union's tag compared (=== or !==; typing refuses an order) with a written tag is two integers: the tag read's
-   number and the written tag's (Lower's compared_side). *)
-let union_tag_compared facts ~(operator : binary_operator) left right : bool =
-  (operator = Strict_equal || operator = Strict_not_equal)
-  &&
-  match (left, right) with
-  | Text _, other | other, Text _ -> tag_read_union facts other <> None
-  | _ -> false
+(* The union and written tag a comparison compares as two integers, when
+   it compares a union's tag (Union_facts.compared_tag, the rule's one home). *)
+let tag_compared facts ~operator left right = Union_facts.compared_tag ~operator ~tag_union:(tag_read_union facts) left right
+
+let union_tag_compared facts ~operator left right : bool = tag_compared facts ~operator left right <> None
 
 let compared facts ~operator left right = if union_tag_compared facts ~operator left right then Compared Value_kind.Integer else compared_kinds (arm_kind facts left) (arm_kind facts right)

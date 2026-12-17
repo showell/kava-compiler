@@ -1408,8 +1408,9 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
   | Binary { operator; left; right; _ } when Node_kinds.is_comparison operator ->
       (match Node_kinds.compared facts ~operator left right with
        | Compared kind ->
-           compared_side ctx ~kind ~other:right left;
-           compared_side ctx ~kind ~other:left right;
+           let compared = Node_kinds.tag_compared facts ~operator left right in
+           compared_side ctx ~kind ~compared left;
+           compared_side ctx ~kind ~compared right;
            (match kind with Text -> text_compared ctx operator | _ -> numeric ctx (comparison kind operator))
        | Never_equal ->
            walked_dropped ctx left;
@@ -1896,7 +1897,7 @@ and slots ctx ~kind (e : expression) : slots =
 and flat_lowered ctx ~kind (e : expression) : slots =
   match e with
   | Object_lit parts ->
-      let parts = Value_kind.literal_parts (object_fields kind) parts in
+      let parts = Union_facts.literal_parts (object_fields kind) parts in
       let values =
         Long_lists.map
           (fun part ->
@@ -2133,11 +2134,11 @@ and spread_made ctx kind items =
     items;
   local_get ctx a
 
-(* One side of a comparison at [kind]: a tag written beside a union's tag
-   read (Node_kinds.union_tag_compared) is its variant's number. *)
-and compared_side ctx ~kind ~other (side : expression) =
-  match (side, Node_kinds.tag_read_union ctx.shared.facts other) with
-  | Text tag, Some union -> add ctx (Wasm_instr.I64_const (Int64.of_int (Value_kind.tag_number union tag)))
+(* One side of a comparison at [kind]: the written tag of a tag comparison
+   ([compared], Node_kinds.tag_compared) is its variant's number. *)
+and compared_side ctx ~kind ~compared (side : expression) =
+  match (side, compared) with
+  | Text _, Some (union, tag) -> add ctx (Wasm_instr.I64_const (Int64.of_int (Union_facts.tag_number union tag)))
   | _ -> known ctx ~kind side
 
 (* An object literal of [kind]: its values evaluated in written order
@@ -2146,7 +2147,7 @@ and compared_side ctx ~kind ~other (side : expression) =
    field's place (Record_layout): a key written twice keeps its place and
    takes its last value. Left on the stack. *)
 and object_made ctx kind parts =
-  let parts = Value_kind.literal_parts (object_fields kind) parts in
+  let parts = Union_facts.literal_parts (object_fields kind) parts in
   let values =
     Long_lists.map
       (fun part ->
@@ -2493,7 +2494,7 @@ let scalar_bound ctx binding (v : expression) =
   match v, scalar_site ctx binding with
   | Object_lit parts, Some n ->
       let kind = binding_kind_known ctx binding in
-      let parts = Value_kind.literal_parts (object_fields kind) parts in
+      let parts = Union_facts.literal_parts (object_fields kind) parts in
       List.iter
         (fun part ->
           match part with

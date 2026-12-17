@@ -44,7 +44,7 @@ let rec is_lowered_kind (kind : Value_kind.t) : bool =
   let is_lowered_shape shape : bool = match Value_kind.of_shape shape with Some k -> is_lowered_kind k | None -> false in
   match kind with
   | Array item -> Item_layout.of_item item <> None && is_lowered_shape item
-  | Object fields when (match Value_kind.record_union fields with Some union -> Value_kind.union_slot_conflict union <> None | None -> false) -> false
+  | Object fields when (match Union_facts.record_union fields with Some union -> Union_facts.slot_conflict union <> None | None -> false) -> false
   | Object fields -> (
       match Value_kind.Fields_memo.find_opt fields_lowered fields with
       | Some lowered -> lowered
@@ -58,9 +58,9 @@ let rec is_lowered_kind (kind : Value_kind.t) : bool =
   | Number | Integer | Boolean | Text -> true
 
 (* A union in [kind] whose variants give one field name two types, which
-   its union record can't hold (Value_kind.union_fields). *)
+   its union record can't hold (Union_facts.record_fields). *)
 let union_conflict (kind : Value_kind.t option) : string option =
-  let of_fields fields = Option.bind (Value_kind.record_union fields) Value_kind.union_slot_conflict in
+  let of_fields fields = Option.bind (Union_facts.record_union fields) Union_facts.slot_conflict in
   match kind with
   | Some (Object fields) | Some (Array (Record fields)) -> of_fields fields
   | _ -> None
