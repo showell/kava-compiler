@@ -1,0 +1,18 @@
+// value-records-store-value.kava: stores into an array of value records
+// whose value is used (an item store inside another, in a declaration, as
+// a reference record's field): rule 6 keeps the set's arrays objects, so
+// each store's value is the object it stored. Each line node's.
+type V = { x: number, y: number };
+type R = { v: V, s: string };
+
+function main(): void {
+  const vs: V[] = [{ x: 1, y: 2 }];
+  const ws: V[] = [{ x: 0, y: 0 }];
+  ws[0] = vs[0] = { x: 3, y: 4 };
+  const v: V = { x: 5, y: 6 };
+  const w: V = (vs[0] = v);
+  const r: R = { v: (ws[0] = { x: 7, y: 8 }), s: "r" };
+  console.log(vs[0].x, ws[0].y, w.x, r.v.y, r.s, ws[0].x);
+}
+
+main();

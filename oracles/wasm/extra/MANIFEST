@@ -148,6 +148,8 @@ value-records-inline.kava
 value-records-map-walk.kava
 value-records-nested-free.kava
 value-records-same-names.kava
+value-records-store-value.kava
+value-records-strides.kava
 value-records.kava
 widen-binary-items.kava
 widen-binary.kava

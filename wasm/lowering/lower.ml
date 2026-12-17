@@ -906,16 +906,27 @@ let slot_access (kind : Value_kind.t) =
 
 (* The item at the i32 address in local [at], its slots loaded into new
    locals. *)
-let item_slots_loaded ctx ~at (item : Value_kind.t) : slots =
+let item_range_loaded ctx ~at ~first (kinds : Value_kind.t list) : slots =
   Long_lists.mapi
     (fun k slot_kind ->
       let load, _, align = slot_access slot_kind in
       local_get ctx at;
-      record_load ctx load ~align ~offset:(8 * k);
+      record_load ctx load ~align ~offset:(8 * (first + k));
       let l = new_local ctx slot_kind in
       local_set ctx l;
       (l, slot_kind))
-    (Inline_layout.kinds ctx.shared.facts.records (object_fields item))
+    kinds
+
+let item_slots_loaded ctx ~at (item : Value_kind.t) : slots =
+  item_range_loaded ctx ~at ~first:0 (Inline_layout.kinds ctx.shared.facts.records (object_fields item))
+
+(* Whether [e] is an inline array's item, or a field of one at any depth
+   (`xs[i].position`): a field read of it loads that field's slots alone. *)
+let rec is_inline_chain ctx (e : expression) : bool =
+  match e with
+  | Index { receiver; _ } -> (match Node_kinds.natural ctx.shared.facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false)
+  | Member { receiver; _ } -> is_inline_chain ctx receiver
+  | _ -> false
 
 (* [slots] stored at the item whose i32 address is in local [at]. *)
 let item_slots_stored ctx ~at (slots : slots) =
@@ -1007,6 +1018,15 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       let place = place_of_binding ctx (slot_binding slot) in
       place_read ctx place;
       Some (place_kind place)
+  (* A scalar field of an inline item: that one slot, loaded. *)
+  | Member { receiver; key; _ } when is_inline_chain ctx receiver ->
+      let at, first, outer = inline_field ctx receiver in
+      let start, _ = Inline_layout.field_range ctx.shared.facts.records (object_fields outer) key in
+      let field = field_kind outer key in
+      let load, _, align = slot_access field in
+      local_get ctx at;
+      record_load ctx load ~align ~offset:(8 * (first + start));
+      Some field
   (* A field of a value record kept as slots: its slot. *)
   | Member { receiver; key; _ } when Value_records.is_flat_form ctx.shared.values receiver ->
       let kind = Option.get (Value_records.record_kind ctx.shared.values receiver) in
@@ -1624,14 +1644,38 @@ and flat_lowered ctx ~kind (e : expression) : slots =
           add ctx (Wasm_instr.Call (Func_index.of_int (function_index ctx.shared binding)));
           List.iter (fun (l, _) -> local_set ctx l) (List.rev into);
           into)
+  (* A field of an inline item: that field's slots alone, loaded. *)
+  | Member { receiver; key; _ } when is_inline_chain ctx receiver ->
+      let at, first, outer = inline_field ctx receiver in
+      let start, n = Inline_layout.field_range ctx.shared.facts.records (object_fields outer) key in
+      item_range_loaded ctx ~at ~first:(first + start)
+        (List.filteri (fun i _ -> i >= start && i < start + n) (Inline_layout.kinds ctx.shared.facts.records (object_fields outer)))
   | Member { receiver; key; _ } ->
       let outer = Option.get (Value_records.record_kind ctx.shared.values receiver) in
       field_slots ctx outer key (slots ctx ~kind:outer receiver)
-  (* An inline array's item (rule 6): its slots loaded, a copy; a read
-     Loop_spans proved inside its array has no check. *)
+  | Index _ ->
+      let at, _, item = inline_field ctx e in
+      item_slots_loaded ctx ~at item
+  | Conditional (test, yes, no) ->
+      tested ctx test;
+      let into = fresh_slots ctx kind in
+      let label = Code.if_ ctx.code Block_type.Empty in
+      slots_copied ctx (slots ctx ~kind yes) into;
+      Code.else_ ctx.code label;
+      slots_copied ctx (slots ctx ~kind no) into;
+      Code.end_ ctx.code label;
+      into
+  | _ -> invalid_arg "Lower: a flat form Value_records doesn't name"
+
+(* An inline item's place (is_inline_chain): the i32 local holding its
+   item's address, the first slot of the field the chain reads, and that
+   field's kind. An item read checks its index (a read Loop_spans proved
+   has no check); nothing is loaded. *)
+and inline_field ctx (e : expression) : int * int * Value_kind.t =
+  match e with
   | Index { receiver; key; position; _ } ->
       let array = array_kind ctx.shared.facts receiver in
-      let item, shift = match inline_items ctx array with Some x -> x | None -> invalid_arg "Lower: a flat item of no inline array" in
+      let item, shift = match inline_items ctx array with Some x -> x | None -> invalid_arg "Lower: an item of no inline array" in
       let at = new_typed_local ctx Value_type.I32 in
       (match Program_facts.Node_table.find_opt ctx.proved_items e with
        | Some items ->
@@ -1649,17 +1693,12 @@ and flat_lowered ctx ~kind (e : expression) : slots =
            item_trap_checked ctx position Trap.Indexed ~array:a ~index:i;
            item_address_shifted ctx ~array:a ~index:(Index_i64 i) shift);
       local_set ctx at;
-      item_slots_loaded ctx ~at item
-  | Conditional (test, yes, no) ->
-      tested ctx test;
-      let into = fresh_slots ctx kind in
-      let label = Code.if_ ctx.code Block_type.Empty in
-      slots_copied ctx (slots ctx ~kind yes) into;
-      Code.else_ ctx.code label;
-      slots_copied ctx (slots ctx ~kind no) into;
-      Code.end_ ctx.code label;
-      into
-  | _ -> invalid_arg "Lower: a flat form Value_records doesn't name"
+      (at, 0, item)
+  | Member { receiver; key; _ } ->
+      let at, first, outer = inline_field ctx receiver in
+      let start, _ = Inline_layout.field_range ctx.shared.facts.records (object_fields outer) key in
+      (at, first + start, field_kind outer key)
+  | _ -> invalid_arg "Lower: no inline item"
 
 (* Math.round of the f64 on the stack, as JavaScript rounds: halves toward
    +Infinity. No wasm instruction rounds so (f64.nearest takes halves to
@@ -2491,14 +2530,13 @@ and plain_statement ctx (s : statement) =
       Code.br_if ctx.code exit_label;
       (match inline_items ctx kind with
        | Some (item, shift) ->
-           (* An inline array's item: its slots, into the name's (or boxed
-              for a name that holds an object). *)
+           (* An inline array's item: its slots, into the name's. *)
            let at = new_typed_local ctx Value_type.I32 in
            item_address_shifted ctx ~array:a ~index:(Index_i32 place) shift;
            local_set ctx at;
            let s = item_slots_loaded ctx ~at item in
            (match target with
-            | Some target -> slots_boxed ctx item s; place_written ctx target
+            | Some _ -> invalid_arg "Lower: a for-of name over an inline array that is no flat binding (a value record's loop name is a local)"
             | None -> slots_copied ctx s (flat_slots ctx binding))
        | None -> (
            item_address ctx ~array:a ~index:(Index_i32 place) layout;

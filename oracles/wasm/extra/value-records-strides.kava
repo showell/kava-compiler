@@ -1,0 +1,64 @@
+// value-records-strides.kava: inline arrays (Value_records' rule 6) of
+// records of 1, 4, 5, 8 and 16 slots: strides of 8, 32, 64 (5 padded to 8
+// words), 64 and 128 bytes (Inline_layout.item_shift), each array grown
+// through Arrays' reserve past its first room (1,000 pushes of the widest),
+// read back by index, by a field of an item and by a for-of, then stored
+// inside and at the length. Each line node's over the strip.
+type One = { a0: number };
+type Four = { b0: number, b1: number, b2: number, b3: number };
+type Five = { c0: number, c1: number, c2: number, c3: number, c4: number };
+type Eight = { d0: number, d1: number, d2: number, d3: number, d4: number, d5: number, d6: number, d7: number };
+type Sixteen = { e0: number, e1: number, e2: number, e3: number, e4: number, e5: number, e6: number, e7: number, e8: number, e9: number, e10: number, e11: number, e12: number, e13: number, e14: number, e15: number };
+
+function one(i: number): One {
+  return { a0: i + 0 };
+}
+
+function four(i: number): Four {
+  return { b0: i * 1, b1: i * 2, b2: i * 3, b3: i * 4 };
+}
+
+function five(i: number): Five {
+  return { c0: i - 0, c1: i - 1, c2: i - 2, c3: i - 3, c4: i - 4 };
+}
+
+function eight(i: number): Eight {
+  return { d0: i + 0, d1: i + 10, d2: i + 20, d3: i + 30, d4: i + 40, d5: i + 50, d6: i + 60, d7: i + 70 };
+}
+
+function sixteen(i: number): Sixteen {
+  return { e0: i * 0 + 1, e1: i * 1 + 1, e2: i * 2 + 1, e3: i * 3 + 1, e4: i * 4 + 1, e5: i * 5 + 1, e6: i * 6 + 1, e7: i * 7 + 1, e8: i * 8 + 1, e9: i * 9 + 1, e10: i * 10 + 1, e11: i * 11 + 1, e12: i * 12 + 1, e13: i * 13 + 1, e14: i * 14 + 1, e15: i * 15 + 1 };
+}
+
+function main(): void {
+  const ones: One[] = [];
+  const fours: Four[] = [];
+  const fives: Five[] = [];
+  const eights: Eight[] = [];
+  const sixteens: Sixteen[] = [];
+  for (let i: number = 0; i < 1000; i++) {
+    ones.push(one(i));
+    fours.push(four(i));
+    fives.push(five(i));
+    eights.push(eight(i));
+    sixteens.push(sixteen(i));
+  }
+  console.log(ones.length, fours.length, fives.length, eights.length, sixteens.length);
+  console.log(ones[999].a0, fours[500].b3, fives[7].c4, eights[998].d7, sixteens[999].e15, sixteens[0].e0);
+  let t: number = 0;
+  for (const s of sixteens) {
+    t = t + s.e0 + s.e1 + s.e2 + s.e3 + s.e4 + s.e5 + s.e6 + s.e7 + s.e8 + s.e9 + s.e10 + s.e11 + s.e12 + s.e13 + s.e14 + s.e15;
+  }
+  for (const f of fives) {
+    t = t + f.c0 + f.c1 + f.c2 + f.c3 + f.c4;
+  }
+  console.log(t);
+  sixteens[3] = sixteen(-1);
+  sixteens[1000] = sixteen(2000);
+  fives[2] = fives[999];
+  ones[1000] = one(-5);
+  const e: Eight = eights[499];
+  console.log(sixteens[3].e15, sixteens[1000].e1, sixteens.length, fives[2].c0, ones[1000].a0, ones.length, e.d0 + e.d7);
+}
+
+main();

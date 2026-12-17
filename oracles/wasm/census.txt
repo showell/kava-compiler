@@ -268,6 +268,8 @@ oracles/wasm/extra/value-records-inline.kava	32 traps: 22 checked, 5 kept, 5 eli
 oracles/wasm/extra/value-records-map-walk.kava	1 traps: 0 checked, 1 kept, 0 elided
 oracles/wasm/extra/value-records-nested-free.kava	3 traps: 0 checked, 2 kept, 1 elided
 oracles/wasm/extra/value-records-same-names.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/value-records-store-value.kava	7 traps: 7 checked, 0 kept, 0 elided
+oracles/wasm/extra/value-records-strides.kava	16 traps: 16 checked, 0 kept, 0 elided
 oracles/wasm/extra/value-records.kava	5 traps: 4 checked, 0 kept, 1 elided
 oracles/wasm/extra/widen-binary-items.kava	7 traps: 7 checked, 0 kept, 0 elided
 oracles/wasm/extra/widen-binary.kava	0 traps: 0 checked, 0 kept, 0 elided

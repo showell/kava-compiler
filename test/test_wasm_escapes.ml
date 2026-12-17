@@ -835,10 +835,20 @@ let () =
     (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [];\n  vs.push(add(a, a));\n  vs.unshift(a);\n  console.log(vs[0].x);\n") Boxed "local; local";
   values "rule 6: an unshift makes the set's arrays hold objects"
     (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [a];\n  vs.unshift(add(a, a));\n  console.log(vs[0].x);\n")
-    "{x, y} -> value; its arrays hold objects: its array's unshift";
+    "{x, y} -> value; its arrays hold objects: a use of its array rule 6 doesn't name";
+  values "rule 6: a sort (its comparator's items objects)"
+    (v1 ^ main_of "  const vs: V[] = [{ x: 2, y: 1 }, { x: 1, y: 2 }];\n  vs.sort((l, r) => l.x - r.x);\n  console.log(vs[0].x);\n")
+    "{x, y} -> value; its arrays hold objects: a use of its array rule 6 doesn't name";
+  values "rule 6: a store whose value is used"
+    (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const v: V = { x: 3, y: 4 };\n  const w: V = (vs[0] = v);\n  console.log(w.x);\n")
+    "{x, y} -> value; its arrays hold objects: a store used as a value";
+  values "rule 6 near miss: a record of 16 slots, its array grown by pushes: inline"
+    ("type S = { a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number, o: number, p: number };\n"
+     ^ main_of "  const ss: S[] = [];\n  for (let q: number = 0; q < 100; q++) {\n    ss.push({ a: q, b: 1, c: 1, d: 1, e: 1, f: 1, g: 1, h: 1, i: 1, j: 1, k: 1, l: 1, m: 1, n: 1, o: 1, p: q });\n  }\n  console.log(ss[99].p);\n")
+    "{a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p} -> value";
   values "rule 6: a spread of one"
     (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const ws: V[] = [...vs];\n  console.log(ws[0].x);\n")
-    "{x, y} -> value; its arrays hold objects: a spread of one";
+    "{x, y} -> value; its arrays hold objects: a literal with a spread";
   values "rule 6 near miss: push, slice, length, items read and stored, a for-of: inline"
     (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  vs.push({ x: 3, y: 4 });\n  vs[2] = vs[0];\n  const ws: V[] = vs.slice(0, 2);\n  let t: number = 0;\n  for (const v of ws) {\n    t = t + v.x;\n  }\n  console.log(t, vs.length);\n")
     "{x, y} -> value";

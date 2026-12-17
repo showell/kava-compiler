@@ -34,6 +34,7 @@ type t = {
   sets : (string, string list) Hashtbl.t;  (* each field set met: its names, sorted *)
   references : (string, string) Hashtbl.t;  (* a reference set's key: why, its first place *)
   uninlined : (string, string) Hashtbl.t;  (* a set whose arrays hold objects, not slots: why, its first place *)
+  arrays_ok : unit Nodes.t;  (* the arrays of records rule 6's allow-list names, by node *)
   flat_forms : bool Nodes.t;
   boxed : unit Nodes.t;
   flat_bindings : bool B.t;  (* is_flat_binding's answers, each found once *)
@@ -45,7 +46,7 @@ type t = {
 }
 
 let empty facts =
-  { facts; places = Nodes.create 1; kinds = Nodes.create 1; sets = Hashtbl.create 1; references = Hashtbl.create 1; uninlined = Hashtbl.create 1;
+  { facts; places = Nodes.create 1; kinds = Nodes.create 1; sets = Hashtbl.create 1; references = Hashtbl.create 1; uninlined = Hashtbl.create 1; arrays_ok = Nodes.create 1;
     flat_forms = Nodes.create 1; boxed = Nodes.create 1; flat_bindings = B.create 1; value_fields = Fields_memo.create 1;
     keys = Fields_memo.create 1; noted = Fields_memo.create 1; lists = Hashtbl.create 1; function_bindings = Hashtbl.create 1 }
 
@@ -210,15 +211,43 @@ let expression_parts w (current : Binding.t option) (e : expression) =
   | Conditional (_, yes, no) -> placed w yes (Arm_of e); placed w no (Arm_of e)
   | _ -> ()
 
-(* Rule 6's uses: an array of value records is inline unless one of its
-   arrays meets a method but push and slice (sort, unshift, take, pop,
-   fill, join, ...), is spread, or is walked into a pattern. Read at the
-   parent, whatever form the array is. *)
+(* Rule 6's allow-list, read at the parent: the forms an array of value
+   records may take and stay inline. The array as the receiver of an item
+   read or an item store, of `push` of one item, of `slice` of two ends,
+   of `length`; the iterable of a for-of into a name; and the array moved
+   whole (a declaration's value, an assignment's to a name, a program
+   function's argument, a `return`'s value, a field's value in a record
+   literal or a field store, an item of an array literal, an item store's
+   value, a push's argument, an arm). Any other use of one (another
+   method, a spread, a walk into a pattern, a builtin's argument, a test)
+   makes the set's arrays hold objects (visit). *)
+let array_allowed w (e : expression) = Nodes.replace w.w.arrays_ok e ()
+
 let array_uses w (e : expression) =
   match e with
-  | Call { callee = Member { receiver; key; _ }; _ } when key <> "push" && key <> "slice" ->
-      array_uninlined w receiver (Printf.sprintf "its array's %s" key)
+  | Index { receiver; _ } -> array_allowed w receiver
+  | Assign { target = To_index { receiver; _ }; value; _ } -> array_allowed w receiver; array_allowed w value
+  | Assign { target = To_name _ | To_member _; value; _ } -> array_allowed w value
+  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ } -> array_allowed w receiver; array_allowed w pushed
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single _; Single _ ]; _ } -> array_allowed w receiver
+  | Member { receiver; key = "length"; _ } -> array_allowed w receiver
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts_w.functions binding ->
+      List.iter (function Single x -> array_allowed w x | Spread _ -> ()) arguments
+  | Object_lit parts -> List.iter (function Field { value; _ } -> array_allowed w value | Object_spread _ -> ()) parts
+  | Array_lit (items, _) -> List.iter (function Single x -> array_allowed w x | Spread _ -> ()) items
+  | Conditional (_, yes, no) -> array_allowed w yes; array_allowed w no
   | _ -> ()
+
+(* The forms whose kind may be an array of records, asked of Node_kinds
+   (each one it answers). *)
+let array_candidate facts (e : expression) : Value_kind.t option =
+  match e with
+  | Name (_, Local _, _) | Index _ | Conditional _ | Array_lit _ -> Node_kinds.natural facts e
+  | Member { receiver; _ } -> (match Node_kinds.natural facts receiver with Some (Value_kind.Object_boxed _) -> Node_kinds.natural facts e | _ -> None)
+  | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem facts.Program_facts.functions binding -> Program_facts.result_kind facts binding
+  | Call { callee = Member { receiver; key = "slice"; _ }; _ } -> (
+      match Node_kinds.natural facts receiver with Some (Value_kind.Array_boxed _) -> Node_kinds.natural facts e | _ -> None)
+  | _ -> None
 
 (* A store, or a call whose answer is dropped, that is a whole statement. *)
 let whole_statement w (e : expression) = match e with Assign _ | Call _ -> placed w e Whole_statement | _ -> ()
@@ -226,7 +255,9 @@ let whole_statement w (e : expression) = match e with Assign _ | Call _ -> place
 let statement_parts w (current : Binding.t option) (s : statement) =
   let facts = w.facts_w in
   (match s with
-   | For_of { pattern = (Array_pattern _ | Object_pattern _); iterable; _ } -> array_uninlined w iterable "a walk of its array into a pattern"
+   | For_of { pattern = Leaf (To_name _); iterable; _ } -> array_allowed w iterable
+   | Declare (_, declarators) -> List.iter (fun (d : declarator) -> Option.iter (array_allowed w) d.init) declarators
+   | Return e -> array_allowed w e
    | _ -> ());
   match s with
   | Declare (_, declarators) ->
@@ -263,6 +294,19 @@ let visit w current (node : Tree_nodes.node) =
   | Tree_nodes.An_expression e ->
       (match node_position e with Some p -> w.near <- Some p | None -> ());
       array_uses w e;
+      (match array_candidate w.facts_w e with
+       | Some (Value_kind.Array_boxed (Kava_types.Record _)) ->
+           if not (Nodes.mem w.w.arrays_ok e) then array_uninlined w e "a use of its array rule 6 doesn't name";
+           (match e with
+            | Array_lit (items, _) when List.exists (function Spread _ -> true | Single _ -> false) items -> array_uninlined w e "a literal with a spread"
+            | _ -> ())
+       | _ -> ());
+      (* A store into an array of records that is no whole statement (its
+         value used): the set's arrays hold objects. *)
+      (match e with
+       | Assign { target = To_index { receiver; _ }; operator = Set; _ } when Nodes.find_opt w.w.places e <> Some Whole_statement ->
+           array_uninlined w receiver "a store used as a value"
+       | _ -> ());
       let kind = kind_of_walk w.w w.facts_w e in
       if is_record kind then begin
         kind_noted w kind;

@@ -32,9 +32,16 @@
    4. a set with a field of a reference set is one too.
    And of a value set's arrays (rule 6): they hold their items INLINE, each
    item its slots in the array's own memory (Inline_layout.item_shift),
-   unless one of them meets a method but push and slice (sort, unshift,
-   take, pop, fill, join, ...), is spread, or is walked into a pattern;
-   then every array of the set holds objects, as a reference set's do. An
+   when every array of the set is used only in these forms, an allow-list:
+   the receiver of an item read or of an item store that is a whole
+   statement; of `push` of one item; of `slice` of two ends; of
+   `length`; the iterable of a for-of into a name; a literal with no
+   spread; and the array moved whole (a declaration's value, an
+   assignment's, a program function's argument, a `return`'s value, a
+   field's or an item's value, a push's argument, an arm). Any other use
+   (another method: sort, unshift, take, pop, fill, join, ...; a spread; a
+   walk into a pattern; a store whose value is used; a builtin's argument)
+   makes every array of the set hold objects, as a reference set's do. An
    inline array's item is read as slots (copied), stored and pushed as
    slots (in place: no block, nothing shared, nothing to free).
    No ownership is inferred: a value set is a fact of the program's text,
