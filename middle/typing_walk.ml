@@ -882,6 +882,16 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
   (match coercion with
    | Some site -> Typing_arguments.texts_coerced state ~site ~operands:[ ((fun () -> operand_text left), left_known); ((fun () -> operand_text right), right_known) ] ~at
    | None -> ());
+  let missed_answer : string option =
+    match (operand_code left, operand_code right) with
+    | Some left_code, Some right_code when State.is_typed_code state -> Typeof_answers.missed ~operator left_code right_code
+    | _ -> None
+  in
+  match missed_answer with
+  | Some missed ->
+    State.refused state (place ()) (Typing_texts.typeof_answer_refusal ~text:(text ()) ~operator ~missed);
+    unknown (Named (text ())) Refused
+  | None ->
   if is_concatenated then (match (left_known, right_known) with Declared _, _ | _, Declared _ -> Declared Text | _ -> Plain Text)
   else
     let decimal_whole operand =

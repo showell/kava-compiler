@@ -133,6 +133,7 @@ val power_assignment_refusal : string
 val power_range_refusal : literal:string -> Kava_integers.integer_type -> string
 val power_refusal : string -> string
 val mixed_refusal : text:string -> operator:Ast.binary_operator -> narrow:string -> Kava_types.shape -> Kava_types.shape -> string
+val typeof_answer_refusal : text:string -> operator:Ast.binary_operator -> missed:string -> string
 val bitwise_refusal : text:string -> Kava_types.shape -> string
 val scalar_operands_refusal : text:string -> operator:Ast.binary_operator -> Kava_types.shape -> string
 val integer_division_refusal : text:string -> left:string -> right:string -> Kava_types.shape -> string

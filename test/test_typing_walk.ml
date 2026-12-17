@@ -466,6 +466,15 @@ let () =
   same_text "typeof's answer compared with a number is refused" (outcome (typed "  console.log(typeof n === 1);\n"))
     "kava: type: `typeof n === 1` compares string and number: convert one (`String(1)`) (line 2, column 15)";
   same_text "near miss: typeof's answer compared with a string compiles" (outcome (typed "  console.log(typeof n === \"number\");\n")) "ok";
+  same_text "typeof's answer compared with a string it never answers is refused" (outcome (typed "  console.log(typeof n === \"numbr\");\n"))
+    "kava: type: `typeof n === \"numbr\"` is always false: `typeof` never answers \"numbr\"; its answers are \"bigint\", \"boolean\", \"function\", \"number\", \"object\", \"string\", \"undefined\" (line 2, column 15)";
+  same_text "the string first, and with !==, is refused too" (outcome (typed "  console.log(\"numbr\" !== typeof n);\n"))
+    "kava: type: `\"numbr\" !== typeof n` is always true: `typeof` never answers \"numbr\"; its answers are \"bigint\", \"boolean\", \"function\", \"number\", \"object\", \"string\", \"undefined\" (line 2, column 23)";
+  same_text "near miss: an answer, the string first, with !==, compiles" (outcome (typed "  console.log(\"bigint\" !== typeof n);\n")) "ok";
+  same_text "a template with no substitution is a written string too" (outcome (typed "  console.log(typeof n === `symbol`);\n"))
+    "kava: type: `typeof n === a template` is always false: `typeof` never answers \"symbol\"; its answers are \"bigint\", \"boolean\", \"function\", \"number\", \"object\", \"string\", \"undefined\" (line 2, column 15)";
+  same_text "near miss: a string held in a local is not read" (outcome (typed "  const s = \"numbr\";\n  console.log(typeof n === s);\n")) "ok";
+  same_text "near miss: in untyped code, typeof compares with any string as JavaScript's" (outcome "let n = 1;\nconsole.log(typeof n === \"numbr\", \"numbr\" !== typeof n);\n") "ok";
   same_text "near miss: in untyped code, String(n) and typeof compare as JavaScript's" (outcome "let n = 1;\nconsole.log(String(n) === 1, typeof n === 1);\n") "ok";
   same_text "a string literal passed to an i64 parameter is refused"
     (outcome "function h(a: i64): i64 {\n  return a;\n}\nconsole.log(h(\"a\"));\n")

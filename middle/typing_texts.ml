@@ -477,6 +477,12 @@ let mixed_refusal ~text ~operator ~(narrow : string) one other =
   let reason = if is_rounded then ", and an i64 can exceed 2^53, where a number may round it" else "" in
   "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ reason ^ ": convert one (`" ^ convert ^ "(" ^ narrow ^ ")`)"
 
+(* A `typeof` compared with a string it never answers (Typeof_answers). *)
+let typeof_answer_refusal ~text ~(operator : Ast.binary_operator) ~missed =
+  let always = match operator with Strict_not_equal -> "true" | _ -> "false" in
+  "`" ^ text ^ "` is always " ^ always ^ ": `typeof` never answers " ^ Printf.sprintf "%S" missed ^ "; its answers are "
+  ^ String.concat ", " (List.rev (List.rev_map (Printf.sprintf "%S") Typeof_answers.answers))
+
 let bitwise_refusal ~text shape = "`" ^ text ^ "` takes i32s, and its operands are " ^ name shape ^ ": JavaScript would cut their bits to 32: convert them, `toI32(...)`"
 
 let scalar_operands_refusal ~text ~operator shape = "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name shape ^ "s, which aren't numbers"

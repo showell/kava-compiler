@@ -1,6 +1,10 @@
 (* What a scope or a function declares before the ownership rules walk it:
    ownership_scopes.mli says what each part is. Roc oracle:
-   KavaOwnershipScopes. *)
+   KavaOwnershipScopes, with one deliberate departure: an `own` declaration
+   that a conversion (`String(v)`, `Number(v)`) or `typeof` starts takes a
+   string's or a number's type here, where the Roc's takes one only from a
+   literal, since the typing walk types those answers as it types a literal
+   (typing_walk.ml's made_text). *)
 
 open Ownership_paths
 

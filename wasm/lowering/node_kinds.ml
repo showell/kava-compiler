@@ -91,16 +91,20 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   | Text _ | Template _ -> Some Value_kind.Text_boxed
   | Name (("NaN" | "Infinity"), Global _, _) -> Some Value_kind.F64
   | Name (_, Local { binding; _ }, _) -> Program_facts.binding_kind facts binding
-  | Unary { operator = Not; _ } -> Some Value_kind.Boolean_i32
-  | Unary { operator = Type_of; _ } -> Some Value_kind.Text_boxed
   | Unary { operator; operand; position } -> (
-      match natural facts operand with
-      | None -> None
-      | Some k as expected ->
-          (* `-` of an integer is JavaScript's number (`-0`); `+` keeps its
-             value; `~` answers an i32. *)
-          let own = match operator with Bit_not -> Value_kind.I64 | Negate -> own_arithmetic k | Plus | Not | Type_of -> k in
-          operator_kind facts Typing_facts.Unary_operation position ~what:"a unary operation" ~expected ~own)
+      (* `-` of an integer is JavaScript's number (`-0`); `+` keeps its
+         value; `~` answers an i32. *)
+      let numeric own_of =
+        match natural facts operand with
+        | None -> None
+        | Some k as expected -> operator_kind facts Typing_facts.Unary_operation position ~what:"a unary operation" ~expected ~own:(own_of k)
+      in
+      match operator with
+      | Not -> Some Value_kind.Boolean_i32
+      | Type_of -> Some Value_kind.Text_boxed
+      | Bit_not -> numeric (fun _ -> Value_kind.I64)
+      | Negate -> numeric own_arithmetic
+      | Plus -> numeric (fun k -> k))
   | Binary { operator; _ } when is_comparison operator -> Some Value_kind.Boolean_i32
   | Binary { operator; left; right; position; _ } ->
       binary_kind facts operator position ~left ~right (lazy (natural facts left)) (lazy (natural facts right))
