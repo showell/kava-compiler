@@ -100,7 +100,7 @@ let () =
   check "near miss: && whose right side compares strings (a runtime call): a branch"
     (shape (plant "boolean" "return t && s === \"a\";")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: && whose right side's remainder could trap: a branch"
-    (shape (plant "boolean" "return y !== 0 && x % y === 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (plant "boolean" "return y !== 0 && x % y === 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   check "|| on a boolean item, its right side light: i32.or after the item's check"
     (shape (plant "boolean" "return bs[0] || x < y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 1";
   check "nested: a || b && c, its right side a logical: a branch outside, i32.and inside"

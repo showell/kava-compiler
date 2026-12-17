@@ -1,8 +1,8 @@
 // division.kava: the first focused race (benchmark_races/README.md, "Focused races"),
 // timing one optimization alone: kava's integer divisions, divTrunc, divFloor
-// and `%`, on i32 and on i64 values. W10 writes them as i32 divisions where
-// that gives the same answers (wasm/lowering/narrow_division.ml): an i32's
-// always, an i64's when both operands lie in [-2^30, 2^30), its guard. Each
+// and `%`, on i32 and on i64 values (wasm/lowering/narrow_division.ml): an
+// i32's as i32s; an i64's as i32s, until 2026-12-17, when both operands lay
+// in [-2^30, 2^30), the run-time guard, and as i64s since then. Each
 // round makes 3 i32 divisions and 12 i64 ones: 3 with a dividend past the
 // guard (past 2^31, of both signs), 8 inside it (the 3 on `inside`, of both
 // signs, and the 5 `%`s that make the operands from i, at most 25,000,000),

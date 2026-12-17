@@ -1,8 +1,8 @@
 (* Narrow_division (wasm/lowering/narrow_division.ml, W10): each division's
    instructions, written into a bare builder, held to the rule: an I32
    division divides as i32s alone, its quotient's -2^31 / -1 tested before
-   the divide, a remainder with no such test; an I64 division guarded, its
-   i32 path beside its i64 one; the zero test first in each. Then the trap
+   the divide, a remainder with no such test; an I64 division as i64s
+   alone, with no run-time guard; the zero test first in each. Then the trap
    census of divisions the inliner copies. Its line:
    `WASM NARROW DIVISION: N of N cases`. *)
 
@@ -66,12 +66,11 @@ let () =
   check "an i32's divTrunc: i32s alone, zero then overflow" (shape (written (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, guard 0; traps zero,overflow";
   check "an i32's divFloor: i32s alone, zero then overflow" (shape (written (quotient true) I32)) "i32 div 1, i32 rem 1, i64 div 0, i64 rem 0, guard 0; traps zero,overflow";
   check "an i32's %: i32s alone, no overflow test (-2^31 % -1 is 0)" (shape (written Remainder I32)) "i32 div 0, i32 rem 1, i64 div 0, i64 rem 0, guard 0; traps zero";
-  check "an i64's divTrunc: guarded, both paths" (shape (written (quotient false) I64)) "i32 div 1, i32 rem 0, i64 div 1, i64 rem 0, guard 1; traps zero";
-  check "an i64's divFloor: guarded, both paths" (shape (written (quotient true) I64)) "i32 div 1, i32 rem 1, i64 div 1, i64 rem 1, guard 1; traps zero";
-  check "an i64's %: guarded, both paths" (shape (written Remainder I64)) "i32 div 0, i32 rem 1, i64 div 0, i64 rem 1, guard 1; traps zero";
-  check "the guard is on" (string_of_bool Narrow_division.is_i64_guarded) "true";
-  (* The order: the zero test before any divide, an i32's overflow test
-     before its divide, and the guard's 31-bit bound. *)
+  check "an i64's divTrunc: i64s alone, no guard" (shape (written (quotient false) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 0, guard 0; traps zero";
+  check "an i64's divFloor: i64s alone, no guard" (shape (written (quotient true) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 1, guard 0; traps zero";
+  check "an i64's %: i64s alone, no guard" (shape (written Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, guard 0; traps zero";
+  (* The order: the zero test before any divide, and an i32's overflow
+     test before its divide. *)
   let instructions, _ = written (quotient false) I32 in
   let unreachable = first instructions Wasm_instr.Unreachable and divide = first instructions (numeric I32_div_s) in
   check "an i32's two tests come before its divide"
@@ -79,10 +78,8 @@ let () =
   check "an i32's overflow test names -2^31 and -1"
     (Printf.sprintf "%d %d" (count instructions (Wasm_instr.I64_const (-2147483648L))) (count instructions (Wasm_instr.I64_const (-1L)))) "1 1";
   let instructions, _ = written Remainder I64 in
-  check "the i64 guard: each operand biased by 2^30, the or below 2^31"
-    (Printf.sprintf "%d %d %d" (count instructions (Wasm_instr.I64_const 0x4000_0000L)) (count instructions (Wasm_instr.I64_const 0x8000_0000L)) (count instructions (numeric I64_lt_u))) "2 1 1";
-  check "the i64 zero test comes before the guard"
-    (string_of_bool (first instructions Wasm_instr.Unreachable < first instructions (Wasm_instr.If (Block_type.Value Value_type.I64)))) "true";
+  check "the i64 zero test comes before its divide"
+    (string_of_bool (let unreachable = first instructions Wasm_instr.Unreachable in unreachable >= 0 && unreachable < first instructions (numeric I64_rem_s))) "true";
   (* The census of divisions the inliner copies: one trap each, checked once. *)
   check "an i32's divisions copied twice: one trap each, checked once"
     (census "function q(a: i32, b: i32): i32 { return divFloor(a, b) + a % b; }\nfunction main(): void { console.log(q(9, 2), q(-9, 2)); }\nmain();")

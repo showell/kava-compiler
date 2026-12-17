@@ -1,6 +1,7 @@
-(* Kava's integer divisions narrowed to wasm's i32 divisions wherever they
-   give the same answers and the same traps (W10): divTrunc, divFloor and
-   `%` (and `%=`), the one home of that rule. Lower_traps records each
+(* Kava's integer divisions, divTrunc, divFloor and `%` (and `%=`), with
+   their traps (W10): an i32's divided as wasm i32s, which give the same
+   answers and the same traps, and an i64's as i64s; the one home of that
+   rule. Lower_traps records each
    division's trap and finds its messages, then calls [divided] here.
 
    Integers are i64 at run time, and a 32-bit divide is cheaper than a
@@ -15,17 +16,12 @@
    0 for -2^31 % -1 and can't trap, which is kava's answer, so a remainder
    has no such test.
 
-   An I64 division has no proof its operands fit, so it is guarded at run
-   time: when both operands lie in [-2^30, 2^30) it takes the i32 path, else
-   the i64 one. The bound is 31 bits, not i32's 32, on purpose: an i64's
-   -2^31 / -1 is 2^31, a legal i64 answer, which i32.div_s would trap on, and
-   a 31-bit bound leaves no operand at -2^31, so the i32 path can't trap and
-   needs no test of its own. The test is one sum each, an or and one unsigned
-   compare: x + 2^30 is in [0, 2^31) exactly when x is in [-2^30, 2^30) (no
-   operand is near i64's ends, so the sum doesn't wrap, and a negative one is
-   past 2^31 unsigned), and the or of two values in [0, 2^31) is below 2^31
-   exactly when both are. [is_i64_guarded] is the guard's one switch: off,
-   an I64 division is today's i64 code alone.
+   An I64 division divides as i64s. W10 first guarded it at run time,
+   taking the i32 path when both operands lay in [-2^30, 2^30); on the prod
+   box (2026-12-17, the q201 measurement) plain i64 division made nibble 14%
+   faster than the guard, and the focused division race moved inside its
+   spread, so the guard is gone. The prod box divides i64s fast enough that
+   the guard's test and branch cost more than they save.
 
    A zero divisor traps first in each, as before. A divFloor takes 1 from
    the truncated quotient when the division wasn't exact and its operands'
@@ -36,9 +32,6 @@
 type operation =
   | Quotient of { floored : bool; overflow : string }  (* divTrunc or divFloor, with the division's overflow message *)
   | Remainder
-
-(* The I64 guard's switch: the races decide whether it stays. *)
-let is_i64_guarded : bool = true
 
 (* What a division needs of the function it is written into. *)
 type writer = {
@@ -115,15 +108,4 @@ let divided w operation (integer_type : Kava_integers.integer_type) ~zero =
            w.trapped_when overflow
        | Remainder -> ());
       narrow w operation ~a ~b
-  | I64 when is_i64_guarded ->
-      local_get w a; add w (Wasm_instr.I64_const 0x4000_0000L); numeric w Numeric_op.I64_add;
-      local_get w b; add w (Wasm_instr.I64_const 0x4000_0000L); numeric w Numeric_op.I64_add;
-      numeric w Numeric_op.I64_or;
-      add w (Wasm_instr.I64_const 0x8000_0000L);
-      numeric w Numeric_op.I64_lt_u;
-      let label = Code.if_ w.code (Block_type.Value Value_type.I64) in
-      narrow w operation ~a ~b;
-      Code.else_ w.code label;
-      wide w operation ~a ~b;
-      Code.end_ w.code label
   | I64 -> wide w operation ~a ~b
