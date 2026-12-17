@@ -136,6 +136,20 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### Bank and rocco against Roc, on the prod box, after x86's middle-layer fixes (X2.0) (2026-12-17)
+
+kava-compiler c840fd6d (X2.0: a literal's kind decided once in Node_kinds; top-level constants read as literals through Constant_bindings, so a division by a constant such as bank's `MODULUS` needs no guard and an inlined call passing one gets a constant parameter; i64 negation unchecked, an i64 being held to ±(2^53−1); a case's declarations are its own). Roc 0.1.0_RC1; node v22.23.2; `run_wasm_race.shale race=<race> base=repos:kava-compiler` (base: master 27e6333b). Every run matched. fib, nibble, squares and city count the same instructions on both sides, so they were not timed.
+
+| race | flags | roc-wasm median | kava-wasm median | verdict | kava instructions, this against base |
+|---|---|---|---|---|---|
+| bank, 110,000,000 transfers | `--no-liftoff` | 54.56 s | 29.26 s | 46% faster | 3.0% fewer |
+| bank, 110,000,000 transfers | defaults | 68.76 s | 28.37 s | 59% faster | |
+| rocco, 60,000 rounds (9 rounds) | `--no-liftoff` | 0.87 s | 1.17 s | 34% slower, inside the spread | 0.0% fewer |
+| rocco, 60,000 rounds (9 rounds) | defaults | 1.51 s | 1.15 s | 24% faster, inside the spread | |
+
+- **Bank:** 3.0% fewer instructions and about 20% less wall time than an hour earlier (36.82 s to 29.26 s under `--no-liftoff`, 36.49 s to 28.37 s under the defaults, the same box): the guards removed were i64 divisions by `MODULUS` and `PRIME` in the transfer loop, where one guarded division costs far more than its instruction count.
+- **Rocco:** the count is unchanged; this run's `--no-liftoff` gap (34%) against the hour before's (62%) is the box's noise.
+
 ### The six races against Roc, on the prod box, after string reference counting (2026-12-17)
 
 kava-compiler c8011c84 (string-rc: kava-wasm's runtime counts string references as Roc does, so strings are freed instead of leaked); Roc 0.1.0_RC1, the same Roc sources; node v22.23.2; `run_wasm_race.shale race=<race> base=repos:kava-compiler` on the prod box (base: master 273bd330, before the change), one after another, the four runs taking turns. Every run matched its oracle. City at its middle size, the others at full size. The instruction counts are the exact counted runs of the two kava modules at the race's size.
