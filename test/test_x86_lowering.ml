@@ -162,6 +162,29 @@ let () =
   check "refused: a string binding" (refused_with "let s: string = \"a\";\nconsole.log(s);" "a binding of a kind other than an integer or a boolean (X3)")
     "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";
   check "near miss: a string literal printed" (ran "let one: i64 = 1;\nconsole.log(\"a\", one, true);") "a 1 true\n[exit 0]";
+  check "refused: a function's result of a kind other than an integer or a boolean"
+    (refused_with "function s(): string { return \"a\"; }\nconsole.log(\"x\");" "a function's result of a kind other than an integer or a boolean (X3)")
+    "not compiled yet: a function's result of a kind other than an integer or a boolean (X3);";
+  check "near miss: an integer result" (ran "function s(): i64 { return 1; }\nconsole.log(\"x\", s());") "x 1\n[exit 0]";
+  check "console.log of a void call's value: typing refuses it (Typing_texts.void_value_refusal)"
+    (ran "function a(): void { }\nconsole.log(a());")
+    "kava refused: type: `a`'s result is `void`, so its call gives no value to use here: call it as a statement of its own, or give `a` its result's type (line 2, column 13)";
+  check "near miss: the void call as a statement of its own" (ran "function a(): void { console.log(\"a\"); }\na();") "a\n[exit 0]";
+  check "a trap 50 frames deep: its message and place, the frames never unwound"
+    (ran "function down(n: i64, x: i64): i64 {\n  if (n === 0) return x * x;\n  return down(n - 1, x) + 1;\n}\nconsole.log(down(3, 3));\nconsole.log(down(50, 4294967296));")
+    "12\nkava: i64 overflow: `*` (plant.kava, line 2, column 25)\n[exit 1]";
+  check "calls inside a call's arguments, one among its stack arguments"
+    (ran
+       "function g(x: i64): i64 { return x * 3; }\nfunction h(y: i64): i64 { return y - 7; }\nfunction f(a: i64, b: i64): i64 { return a * 1000 + b; }\n\
+        function k(a: i64, b: i64, c: i64, d: i64, e: i64, ff: i64, gg: i64): i64 { return a + 2 * b + 3 * c + 4 * d + 5 * e + 6 * ff + 7 * gg; }\n\
+        console.log(k(g(1), h(2), g(3), h(4), g(5), h(6), f(g(7), h(8))));")
+    "147084\n[exit 0]";
+  check "a global's compound whose right side calls a writer of it: the target read first"
+    (ran
+       "let g: i64 = 1;\nfunction inc(): i64 { g = g + 10; return g; }\ng += inc();\nconsole.log(g);\ng = g * inc();\nconsole.log(g);\ng -= inc() - g;\nconsole.log(g);\n\
+        function three(a: i64, b: i64, c: i64): i64 { return a * 1000000 + b * 1000 + c; }\ng = 1;\nconsole.log(three(g++, ++g, g), g);\n\
+        function inner(): i64 { g += inc(); return g; }\ng = 2;\nconsole.log(inner(), g);")
+    "12\n264\n264\n1003003 3\n14 14\n[exit 0]";
   check "a function named _start compiles: the entry's symbol holds a `.` (Elf.entry), so no kava name meets it"
     (ran "function _start(n: i64): i64 { return n + 1; }\nconsole.log(_start(41));") "42\n[exit 0]";
   (* Program_facts.named_by_functions, the one home both backends read

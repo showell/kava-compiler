@@ -276,16 +276,17 @@ let rec expression ctx (e : expression) : value =
       (match before with Some b -> b | None -> after)
   | Assign { position; _ } -> refuse "an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)" (Some position)
   | Update { position; _ } -> refuse "a step of anything but a local binding" (Some position)
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ } when Hashtbl.mem ctx.functions (Binding.to_int binding) ->
-      called ctx (Hashtbl.find ctx.functions (Binding.to_int binding)) arguments position
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Hashtbl.mem ctx.functions (Binding.to_int binding) ->
+      called ctx (Hashtbl.find ctx.functions (Binding.to_int binding)) arguments
   | Call { position; _ } -> refuse "a call of something other than the program's own functions and console.log (divTrunc, divFloor, wrapI32 and Math's next)" (Some position)
   | Text _ | Template _ -> refuse "a string other than a literal console.log prints (X3)" (expression_place e)
   | _ -> refuse "an expression other than an integer's or a boolean's" (expression_place e)
 
 (* A call of [f]: its arguments in order, each kept from what a later one
    writes, then the call; its result's register, or Nothing for a void. *)
-and called ctx (f : callee) arguments position : value =
-  if List.length arguments <> List.length f.parameters then refuse "a call with other than one argument for each parameter" (Some position);
+and called ctx (f : callee) arguments : value =
+  (* Typing refuses a missing or an extra argument first. *)
+  if List.length arguments <> List.length f.parameters then kava_bug "a call past typing without one argument for each parameter";
   let rec values acc laters arguments =
     match (arguments, laters) with
     | [], _ -> List.rev acc
@@ -418,7 +419,7 @@ let printed ctx (arguments : element list) position =
       match piece with
       | `Text s -> Buffer.add_string pending s
       | `Value (Bool b) -> flush (); Ir.print_boolean ctx.ir b
-      | `Value Nothing -> refuse "console.log of a void call's value" (Some position)
+      | `Value Nothing -> kava_bug "console.log of a void call's value past typing (Typing_texts.void_value_refusal)"
       | `Value v -> flush (); Ir.print_integer ctx.ir (as_integer ctx v))
     pieces;
   Buffer.add_char pending '\n';
@@ -585,11 +586,13 @@ let top_level_names (statements : statement list) : (int, string) Hashtbl.t =
    result has no class in X2, or it binds its parameters by a pattern. *)
 let declared_callee (facts : Program_facts.t) binding (definition : declared_function) : callee =
   let position = Some definition.position in
-  (match definition.parameters.binding with Plain -> () | Patterned _ -> refuse "a function's parameter pattern or default" position);
+  (* Typing refuses a parameter's default or pattern and gives every
+     function a signature, one entry a parameter, before x86 meets them. *)
+  (match definition.parameters.binding with Plain -> () | Patterned _ -> kava_bug "a parameter pattern or default past typing");
   let f = snd (Program_facts.Binding_table.find facts.functions binding) in
-  let signature = match f.signature with Some s -> s | None -> refuse "a function kava gave no signature" position in
+  let signature = match f.signature with Some s -> s | None -> kava_bug "a function past typing with no signature" in
   let kinds = Program_facts.parameter_kinds f in
-  if List.length kinds <> List.length definition.parameters.names then refuse "a function kava gave no signature for each parameter" position;
+  if List.length kinds <> List.length definition.parameters.names then kava_bug "a signature without one entry for each parameter";
   let parameters =
     Long_lists.map
       (fun (k, (p : parameter_name)) ->
