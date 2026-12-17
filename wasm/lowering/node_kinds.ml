@@ -112,6 +112,8 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> Some Value_kind.F64
   | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object_boxed _) -> true | _ -> false) ->
       site_kind facts Typing_facts.Member_read position ~what:"a field read" ~expected:None
+  | Member { receiver; key = "size"; position; _ } when Map_forms.is_collection (natural facts receiver) ->
+      site_kind facts Typing_facts.Member_read position ~what:"a size" ~expected:(Some Value_kind.I64)
   | Member { key = "length"; position; _ } ->
       site_kind facts Typing_facts.Member_read position ~what:"a length" ~expected:(Some Value_kind.I64)
   (* An array literal's kind is its typed place's, which typing keeps at its
@@ -146,6 +148,9 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
       | Some _, Some _ -> failwith "kava bug: a conditional's arms are a boolean and a number")
 
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when Program_facts.result_kind facts binding = None -> None
+  (* A Map's keys(), values() or entries() is walked in place, never a
+     value: typing keeps no shape at it (Map_forms.map_iterator). *)
+  | Call _ when Map_forms.map_iterator ~kind_of:(natural facts) e <> None -> None
   | Call { position; callee; _ } ->
       (* A method's answer by its receiver's kind: a string's, an array's;
          any other's is typing's alone (Lower_refusals names it). *)

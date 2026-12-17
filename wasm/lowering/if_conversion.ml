@@ -49,7 +49,7 @@ type plan =
   | Guarded_read  (* `l && a[k]`: the guard l kept, a's item read under it (the header), then i32.and *)
 
 let is_scalar (kind : Value_kind.t option) : bool =
-  match kind with Some (I64 | F64 | Boolean_i32) -> true | Some (Text_boxed | Array_boxed _ | Object_boxed _) | None -> false
+  match kind with Some (I64 | F64 | Boolean_i32) -> true | Some (Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _) | None -> false
 
 (* Whether every trap kava proved at [position] has its check elided at
    the node's [operator] (true where there is none), so the node writes no

@@ -51,6 +51,9 @@ let rec is_lowered_kind (kind : Value_kind.t) : bool =
           let lowered = List.for_all (fun (_, field) -> is_lowered_shape field) fields in
           Value_kind.Fields_memo.replace fields_lowered fields lowered;
           lowered)
+  (* A Map's values are kept as an array's items are (Maps_runtime). *)
+  | Map_boxed (_, value) -> Item_layout.of_item value <> None && is_lowered_shape value
+  | Set_boxed _ -> true
   | F64 | I64 | Boolean_i32 | Text_boxed -> true
 
 let array_kind_refused position =
@@ -76,7 +79,7 @@ let lowered_items facts (e : expression) ~what position =
    Untyped code reaches here with any kind (`~true`, `"7" | 0`,
    `"abcd".slice("1", 4)`): refused by [what], never kava's bug in the
    lowering. *)
-let is_numeric (kind : Value_kind.t) : bool = match kind with F64 | I64 -> true | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> false
+let is_numeric (kind : Value_kind.t) : bool = match kind with F64 | I64 -> true | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> false
 
 let rec is_bare_number (e : expression) : bool =
   match e with
@@ -204,6 +207,10 @@ let rec expression facts own ~at (e : expression) =
       (* A page supplies no arguments, nor the imports that read them (Module_imports). *)
       if Program_facts.is_exported facts then refuse "process.argv in a module with exports (a page passes no arguments)" (Some position)
   | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> ()
+  | Call { position; _ } when Map_forms.map_iterator ~kind_of:(Node_kinds.natural facts) e <> None ->
+      refuse "a Map's keys(), values() or entries() anywhere but a for-of's head" (Some position)
+  | Call { position; _ } when Map_forms.collection_method ~kind_of:(Node_kinds.natural facts) e <> None ->
+      refuse (Printf.sprintf "the Map or Set method `%s`" (Option.get (Map_forms.collection_method ~kind_of:(Node_kinds.natural facts) e))) (Some position)
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
       let item = lowered_items facts receiver ~what:"" (Some member_at) in
@@ -265,6 +272,8 @@ let rec expression facts own ~at (e : expression) =
       refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or String of one value, or a string's methods" (Some position)
   | Text _ -> ()
   | Template (_, expressions, _) -> List.iter (expression facts own ~at) expressions
+  | Member { position; _ } when Map_forms.size_receiver ~kind_of:(Node_kinds.natural facts) e <> None ->
+      refuse "a Map's or a Set's size" (Some position)
   | Member { receiver; key = "length"; position; _ } -> (
       match Node_kinds.natural facts receiver with
       | Some Value_kind.Text_boxed -> expression facts own ~at receiver
@@ -313,6 +322,8 @@ let rec expression facts own ~at (e : expression) =
   | Chain _ -> refuse "an optional chain" at
   | Function f -> refuse "a function value (closures come later)" (Some f.position)
   | Destructure (_, _, position) -> refuse "a destructuring" (Some position)
+  | New (_, _, position) when Map_forms.is_made e -> refuse "a Map or a Set made with `new`" (Some position)
+  | New (_, _, position) when Map_forms.is_made_with_source e -> refuse "a Map or a Set made from items (`new Set(xs)`)" (Some position)
   | New (_, _, position) -> refuse "`new` (classes come at W9)" (Some position)
   | Instance _ -> refuse "a class instance (classes come at W9)" at
   | Instance_of (_, _, _, position) -> refuse "`instanceof`" (Some position)
@@ -431,6 +442,8 @@ let rec statement facts own ~result ~top ~at (s : statement) =
   | Break None | Continue None | Empty -> ()
   | Break (Some _) | Continue (Some _) -> ()
   | Labelled _ -> refuse "a label on a statement that is not a loop" at
+  | For_of { iterable; position; _ } when Map_forms.walked ~kind_of:(Node_kinds.natural facts) iterable <> None ->
+      refuse "a for-of over a Map or a Set" (Some position)
   | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, name_at)); iterable; body; _ }
     when Node_kinds.natural facts iterable = Some Value_kind.Text_boxed ->
       expression facts own ~at iterable;

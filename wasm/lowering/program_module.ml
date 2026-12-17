@@ -27,7 +27,7 @@ let aligned_8 n = (n + 7) land lnot 7
 let zero_of_kind (kind : Value_kind.t) =
   match kind with
   | F64 -> Initial_f64 0.0
-  | I64 | Text_boxed | Array_boxed _ | Object_boxed _ -> Initial_i64 0L
+  | I64 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> Initial_i64 0L
   | Boolean_i32 -> Initial_i32 (Wasm_i32.of_int32 0l)
 
 (* The module, with its trap census's counts (Lower_traps) and the exports

@@ -135,6 +135,15 @@
  (libraries wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; Map and Set in the wasm lowering (wasm/lowering/map_forms.ml,
+; wasm/maps_runtime.ml): each refusal beside its near miss, and the hash
+; held to Roc's vectors. It prints `WASM MAPS: N of N cases`.
+(test
+ (name test_wasm_maps)
+ (modules test_wasm_maps)
+ (libraries wasm_lowering wasm_backend)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The wasm inliner (wasm/lowering/inlining.ml): each verdict beside its
 ; near miss, and the lowering's copies beside calls kept. It prints
 ; `WASM INLINING: N of N cases`.

@@ -373,7 +373,7 @@ let truth ctx kind =
       add ctx (Wasm_instr.F64_const 0.0);
       numeric ctx Numeric_op.F64_gt
   | I64 -> add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ne
-  | Array_boxed _ | Object_boxed _ -> add ctx Wasm_instr.Drop; i32_const ctx 1  (* an array or an object is always true *)
+  | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> add ctx Wasm_instr.Drop; i32_const ctx 1  (* an array or an object is always true *)
   | F64 ->
       let x = new_local ctx Value_kind.F64 in
       add ctx (Wasm_instr.Local_tee (Local_index.of_int x));
@@ -402,7 +402,7 @@ let comparison (kind : Value_kind.t) operator : Numeric_op.t =
   | Boolean_i32, Less -> I32_lt_u | Boolean_i32, Less_or_equal -> I32_le_u
   | Boolean_i32, Greater -> I32_gt_u | Boolean_i32, Greater_or_equal -> I32_ge_u
   (* An array's `===` is its identity: its boxed value. *)
-  | (Array_boxed _ | Object_boxed _), Strict_equal -> I64_eq | (Array_boxed _ | Object_boxed _), Strict_not_equal -> I64_ne
+  | (Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _), Strict_equal -> I64_eq | (Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _), Strict_not_equal -> I64_ne
   | _ -> invalid_arg "Lower: not a comparison"
 
 (* The bitwise operators (LANGUAGE.md 2.3: i32s alone, never a trap), on
@@ -482,7 +482,7 @@ let piece_made ctx (kind : Value_kind.t) =
       local_get ctx b;
       add ctx Wasm_instr.Select;
       let l = new_local ctx Value_kind.Text_boxed in local_set ctx l; Piece_text l
-  | Array_boxed _ | Object_boxed _ -> invalid_arg "Lower: an array or an object joined to a string"
+  | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> invalid_arg "Lower: an array or an object joined to a string"
 
 (* [left] ++ [right] ++ [after] (a constant), a string on the stack. *)
 let pieces_joined ctx left right ~after =
@@ -602,7 +602,7 @@ let field_loaded ctx (kind : Value_kind.t) ~offset =
     match kind with
     | F64 -> (Memory_access.F64_load, 3)
     | Boolean_i32 -> (Memory_access.I32_load, 2)
-    | I64 | Text_boxed | Array_boxed _ | Object_boxed _ -> (Memory_access.I64_load, 3)
+    | I64 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> (Memory_access.I64_load, 3)
   in
   record_load ctx op ~align ~offset
 
@@ -611,7 +611,7 @@ let field_stored ctx (kind : Value_kind.t) ~offset =
     match kind with
     | F64 -> (Memory_access.F64_store, 3)
     | Boolean_i32 -> (Memory_access.I32_store, 2)
-    | I64 | Text_boxed | Array_boxed _ | Object_boxed _ -> (Memory_access.I64_store, 3)
+    | I64 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> (Memory_access.I64_store, 3)
   in
   add ctx (Wasm_instr.Store (Memory_access.store op ~align ~offset))
 
@@ -717,7 +717,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
           if Float.of_int (Float.to_int f) <> f || Float.abs f > 9007199254740991.0 then
             failwith (Printf.sprintf "kava bug: the literal %h in an integer's place" f);
           add ctx (Wasm_instr.I64_const (Int64.of_float f)); Some Value_kind.I64
-      | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64)
+      | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64)
   | Text s -> string_constant ctx s; Some Value_kind.Text_boxed
   | Template (parts, expressions, _) -> templated ctx parts expressions; Some Value_kind.Text_boxed
   | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean_i32
@@ -1091,7 +1091,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
            | I64 -> numeric ctx Numeric_op.I64_extend_i32_u
            | F64 -> numeric ctx Numeric_op.F64_convert_i32_u
            | Boolean_i32 -> ()
-           | Text_boxed | Array_boxed _ | Object_boxed _ -> failwith "kava bug: If_conversion planned a boxed conditional")
+           | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> failwith "kava bug: If_conversion planned a boxed conditional")
        | Selected -> (
            (* The arms lowered and judged first, then written again in their
               form: the test's local is made only for a select. *)
@@ -1173,7 +1173,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
            | "fround" -> numeric ctx F32_demote_f64; numeric ctx F64_promote_f32
            | _ -> invalid_arg "Lower: a Math method Lower_refusals refuses");
           Some Value_kind.F64
-      | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> failwith "kava bug: a Math method's answer is no number")
+      | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> failwith "kava bug: a Math method's answer is no number")
   (* kava's conversions, their traps at the name. toNumber keeps its value
      (exact: kava's integers are inside ±(2^53 - 1)); so do toI32 and toI64
      of an integer that fits, the same i64. A narrowing one (Converted) is
@@ -1612,7 +1612,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments =
    first. *)
 let print_routine (kind : Value_kind.t) ~is_last =
   match kind, is_last with
-  | (Array_boxed _ | Object_boxed _), _ -> invalid_arg "Lower: an array or an object printed"
+  | (Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _), _ -> invalid_arg "Lower: an array or an object printed"
   | (F64 | I64), true -> own_routine Runtime.print_number_routine
   | (F64 | I64), false -> own_routine Runtime.write_number_routine
   | Boolean_i32, true -> own_routine Runtime.print_boolean_routine

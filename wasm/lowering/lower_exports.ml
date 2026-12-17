@@ -69,6 +69,8 @@ let crossing (kind : Value_kind.t) =
       | Some (Doubles | Integer_doubles) -> Ok ()
       | _ -> Error (Printf.sprintf "an array of %s" (Kava_types.spelling item)))
   | Object_boxed _ -> Error "an object"
+  | Map_boxed _ -> Error "a Map"
+  | Set_boxed _ -> Error "a Set"
   | Boolean_i32 -> Error "a boolean"
   | Text_boxed -> Error "a string"
 

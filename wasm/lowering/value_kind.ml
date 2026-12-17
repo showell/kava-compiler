@@ -6,7 +6,9 @@
    items are laid out (Item_layout), and an object its NaN-boxed i64
    (Objects_runtime: the tag 0xFFFC over its record's address), carrying
    its record's fields, whose entries Record_layout orders. The one home of
-   that rule; every other
+   that rule. A Map or a Set is its NaN-boxed i64 (Maps_runtime: the tag
+   0xFFFE over its record's address), carrying its key's shape (a string or
+   an integer, LANGUAGE.md 2.14) and a Map its values' shape. Every other
    shape has no kind yet and is refused by Lower_refusals before lowering. *)
 
 (* A Boolean_i32 is always exactly 0 (false) or 1 (true): every producer
@@ -14,7 +16,15 @@
    runtime's equal and compare tests) writes one of the two. The one home of
    that rule; truth passes a boolean through unchanged, and If_conversion's
    i32.and, i32.or and widened test rely on it. *)
-type t = F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed of Kava_types.shape | Object_boxed of (string * Kava_types.shape) list
+type t =
+  | F64
+  | I64
+  | Boolean_i32
+  | Text_boxed
+  | Array_boxed of Kava_types.shape
+  | Object_boxed of (string * Kava_types.shape) list
+  | Map_boxed of Kava_types.shape * Kava_types.shape  (* its key's shape, its values' *)
+  | Set_boxed of Kava_types.shape  (* its items' shape, each a key *)
 
 (* A record's fields list, by its physical identity, held weakly: typing
    hands a named type's one value to its every use, so whether every field
@@ -46,11 +56,20 @@ let rec of_shape (shape : Kava_types.shape) : t option =
             kinded
       in
       if kinded then Some (Object_boxed fields) else None
-  | Big | Instance _ | Map_of _ | Set_of _ -> None
+  | Map_of (key, value) -> if is_key key && of_shape value <> None then Some (Map_boxed (key, value)) else None
+  | Set_of item -> if is_key item then Some (Set_boxed item) else None
+  | Big | Instance _ -> None
+
+(* A key's or a Set's item's shape: a string or an integer, kava's only
+   keys (LANGUAGE.md 2.14). *)
+and is_key (shape : Kava_types.shape) : bool =
+  match shape with
+  | Text | Whole _ -> true
+  | Number | Boolean | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ -> false
 
 let value_type = function
   | F64 -> Value_type.F64
-  | I64 | Text_boxed | Array_boxed _ | Object_boxed _ -> Value_type.I64
+  | I64 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> Value_type.I64
   | Boolean_i32 -> Value_type.I32
 
 (* Whether two kinds are one: an array's or an object's by kava's equality
@@ -62,4 +81,6 @@ let equal a b =
   match a, b with
   | Array_boxed x, Array_boxed y -> Kava_types.equal x y
   | Object_boxed x, Object_boxed y -> x == y || Kava_types.equal (Record x) (Record y)
-  | (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _), _ -> a = b
+  | Map_boxed (k, v), Map_boxed (k2, v2) -> Kava_types.equal (Map_of (k, v)) (Map_of (k2, v2))
+  | Set_boxed x, Set_boxed y -> Kava_types.equal x y
+  | (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _), _ -> a = b
