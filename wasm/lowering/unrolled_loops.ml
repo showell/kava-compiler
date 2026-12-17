@@ -32,7 +32,7 @@
    decision a copy's lowering makes about a trap reads the node's facts
    (Range_facts gives x the items' hull, never one copy's item), so each
    copy's outcome is the same; Lower lowers copies 2..N inside the census's
-   copy (Lower_traps.copy_entered), which holds them to copy 1's.
+   copy (Trap_census.copy_entered), which holds them to copy 1's.
    Inlining.plan's is_constant and If_conversion's constant_kind read x as
    the copy's literal (Lower's ctx.constants): what they choose is code,
    never an outcome.

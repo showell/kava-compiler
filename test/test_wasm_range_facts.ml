@@ -1,6 +1,6 @@
 (* Range_facts (wasm/lowering/range_facts.ml): each fact beside its near
    miss, by which of a plant's traps Range_facts proves can't fire
-   (is_safe, the question Lower_traps.is_written asks), each named by its
+   (is_safe, the question Trap_census.is_written asks), each named by its
    kind and place, so a case proves the traps it means; then a compiled
    plant's census. The runs at the edges of i64's range (a step of 2, <=
    and >= at the type's ends, a limit the body lowers) are oracles/wasm/extra's

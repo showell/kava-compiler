@@ -34,7 +34,7 @@ let zero_of_kind (kind : Value_kind.t) =
 
 (* The module, with its trap census's counts (Lower_traps) and the exports
    whose integer answer crosses as an f64 (Lower_exports' wrappers). *)
-let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_module.t * Lower_traps.counts * string list, Lower_refusals.refusal) result =
+let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_module.t * Trap_census.counts * string list, Lower_refusals.refusal) result =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports read in
   let exported = Program_facts.is_exported facts in
@@ -65,7 +65,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) read.compilers_tree.statements in
       let ranges = Range_facts.of_program facts ~arrays read.compilers_tree.statements in
       let products = Small_products.of_statements ranges read.compilers_tree.statements in
-      let census = Lower_traps.census_of_traps ~messages:(Trap_texts.messages ~file tokens) ~products ~ranges read.program_traps in
+      let census = Trap_census.census_of_traps ~messages:(Trap_texts.messages ~file tokens) ~products ~ranges read.program_traps in
       let unrolled =
         Unrolled_loops.of_program ~arrays ~inlining
           ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.liveness, f.passes, f.scalars)) frees)
@@ -135,7 +135,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
         + (if maps_present then Maps_runtime.count else 0)
       in
       let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
-      let counts = Lower_traps.counted census in
+      let counts = Trap_census.counted census in
       let first = shared.runtime_first in
       (* The owned plans' table (Owned_release's header says its words), among
          the constants, 4-aligned: each plan's descriptor address, then the
@@ -367,7 +367,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
 type compiled_module = {
   wasm : Wasm_module.t;
   bytes : string;
-  census : Lower_traps.counts;
+  census : Trap_census.counts;
   expect_traps : int;
   integer_answers : string list;  (* the exports whose integer answer crosses as an f64 *)
   read : Kava_program.read;  (* kava's read of the text, for a second build of it (Poisoning) *)

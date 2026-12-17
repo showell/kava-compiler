@@ -297,7 +297,7 @@ let () =
       let module_lines = Buffer.create 4096 in
       let counted_rows = Buffer.create 4096 in
       let lacked_seen = ref [] in
-      let total = ref { Wasm_lowering.Lower_traps.traps = 0; checked = 0; kept = 0; elided = 0 } in
+      let total = ref { Lowering_facts.Trap_census.traps = 0; checked = 0; kept = 0; elided = 0 } in
       let expected_traps = ref 0 in
       let middle_programs = Filename.concat (Filename.dirname oracles) "middle/programs" in
       let programs_prefix = Filename.concat oracles "programs/" in

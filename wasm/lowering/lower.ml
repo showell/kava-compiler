@@ -72,7 +72,7 @@ type shared = {
   maps_called : bool array;  (* each Maps_runtime routine a code calls *)
   mutable arguments_called : bool;  (* process.argv is read *)
   mutable number_text_at : int option;  (* Number(s) is called: its stop text's address *)
-  census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
+  census : Trap_census.census;  (* each trap's outcome, as the checks are written *)
   frees : frees option;  (* the escape and liveness facts, in a module that frees; None with exports *)
   frees_called : bool array;  (* each Frees_runtime routine a code calls *)
   released_sites : (string, int * Escapes.form) Hashtbl.t;  (* a function's sites whose value never leaves it (find_all) *)
@@ -358,11 +358,11 @@ let emitter ctx : Lower_traps.emitter =
   }
 
 (* The trap kava proved at [position] that [is_wanted] picks, recorded. *)
-let trap_found ctx position ~is_wanted = Lower_traps.found ctx.shared.census position ~is_wanted
+let trap_found ctx position ~is_wanted = Trap_census.found ctx.shared.census position ~is_wanted
 
 let kept_recorded ctx position =
   match trap_found ctx position ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
-  | Some trap -> Lower_traps.kept ctx.shared.census trap
+  | Some trap -> Trap_census.kept ctx.shared.census trap
   | None -> ()
 
 (* An inlined copy's parameter read as its call's literal (Inlining's
@@ -516,7 +516,7 @@ let binary_applied ~(divisor : expression option) ctx (kind : Value_kind.t) oper
   else
   let constant_divisor : bool = match divisor with Some e -> is_carried_constant ctx e | None -> false in
   match (match kind with Integer -> trap_found ctx position ~is_wanted | _ -> None) with
-  | Some trap when not (Lower_traps.is_written ctx.shared.census trap (Some operator)) ->
+  | Some trap when not (Trap_census.is_written ctx.shared.census trap (Some operator)) ->
       Lower_traps.elided ~constant_divisor (emitter ctx) ctx.shared.census trap operator
   | Some trap -> Lower_traps.binary_checked ~constant_divisor (emitter ctx) ctx.shared.census trap operator
   | None ->
@@ -2344,7 +2344,7 @@ and templated ctx parts expressions =
    result's type for Block, ended by Unreachable where a result is owed
    (as finished ends a function); or straight through for Falls_through.
    Around the body, the caller's loops are hidden (a copy's break can't
-   reach them) and the census copies (Lower_traps.copy_entered). *)
+   reach them) and the census copies (Trap_census.copy_entered). *)
 and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
   let f = plan.copy.callee in
   let d = f.definition in
@@ -2398,7 +2398,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
   ctx.loops <- [];
   ctx.walks <- [];
   ctx.inline_context <- plan.context;
-  Lower_traps.copy_entered ctx.shared.census;
+  Trap_census.copy_entered ctx.shared.census;
   (match plan.copy.exit with
    | Falls_through ->
        ctx.return_to <- Copy_end { exit = None; kind = result; slots = into };
@@ -2414,7 +2414,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
        List.iter (!copy_statement ctx) d.statements;
        if result <> None then add ctx Wasm_instr.Unreachable;
        Code.end_ ctx.code exit);
-  Lower_traps.copy_left ctx.shared.census;
+  Trap_census.copy_left ctx.shared.census;
   ctx.loops <- loops;
   ctx.walks <- walks;
   ctx.return_to <- return_to;
@@ -2863,10 +2863,10 @@ and plain_statement ctx (s : statement) =
       ctx.unrolled_copies <- ctx.unrolled_copies + 1;
       List.iteri
         (fun k item ->
-          if k > 0 then Lower_traps.copy_entered ctx.shared.census;
+          if k > 0 then Trap_census.copy_entered ctx.shared.census;
           B.replace ctx.constants plan.name (item, Value_kind.Integer);
           statement ctx body;
-          if k > 0 then Lower_traps.copy_left ctx.shared.census)
+          if k > 0 then Trap_census.copy_left ctx.shared.census)
         plan.items;
       ctx.unrolled_copies <- ctx.unrolled_copies - 1;
       (match had with Some c -> B.replace ctx.constants plan.name c | None -> B.remove ctx.constants plan.name)
@@ -3083,9 +3083,9 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
               failwith (Printf.sprintf "kava bug: the proved access at byte %d is one node with two arrays" offset)
           | Some _ | None -> Program_facts.Node_table.replace ctx.proved_items access local)
         plan.accesses;
-      Lower_traps.copy_entered ctx.shared.census;
+      Trap_census.copy_entered ctx.shared.census;
       loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;
-      Lower_traps.copy_left ctx.shared.census;
+      Trap_census.copy_left ctx.shared.census;
       Program_facts.Node_table.reset ctx.proved_items;
       Code.else_ ctx.code label;
       loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;

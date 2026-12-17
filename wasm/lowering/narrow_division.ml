@@ -75,14 +75,15 @@ type plan = { zero_tested : bool; overflow_tested : bool; i64_guarded : bool }
    wasm carries the divisor as a constant in the lowering context it is
    written in (Lower's: a whole literal, or a name bound to a constant, an
    unrolled copy's item or an inlined copy's constant parameter). The tests
-   read the range alone, the tree's fact, the same in every context (the
-   census's outcome); only the guard reads the context. *)
+   read the range alone, the tree's fact, the same in every context and for
+   every backend (Trap_census.range_division_tests, their one home); only the
+   guard reads the context. *)
 let planned (integer_type : Kava_integers.integer_type) operation ~(divisor : Range_facts.range option) ~(constant_divisor : bool) : plan =
-  let holds n : bool = match divisor with Some r -> r.low <= n && n <= r.high | None -> true in
-  let overflow_tested : bool = match integer_type, operation with I32, Quotient _ -> holds (-1) | _ -> false in
+  let is_quotient : bool = match operation with Quotient _ -> true | Remainder -> false in
+  let tests = Trap_census.range_division_tests integer_type ~is_quotient divisor in
   let is_one_value : bool = match divisor with Some r -> r.low = r.high | None -> false in
   let i64_guarded : bool = integer_type = I64 && not (is_one_value || constant_divisor) in
-  { zero_tested = holds 0; overflow_tested; i64_guarded }
+  { zero_tested = tests.zero_tested; overflow_tested = tests.overflow_tested; i64_guarded }
 
 (* What a division needs of the function it is written into. *)
 type writer = {

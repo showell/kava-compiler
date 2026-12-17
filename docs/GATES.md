@@ -618,7 +618,7 @@ poison. The poisoned module must print the oracle too. Its line:
 compare holds the poison itself: a plant there uses a string after its
 free, which the listing free answers stale and the poisoned free answers
 as 2^64 - 1 units.
-The trap census (wasm/lowering/lower_traps.ml: one outcome per trap,
+The trap census (lowering_facts/trap_census.ml: one outcome per trap,
 checked, kept, or elided where Small_products or Range_facts proves it can't fire) is held too: `oracles/wasm/census.txt` byte for byte, and
 each program's count against its `.proved` trap count; a difference in
 either counts in `d`. Its line: `TRAPS: n of n recorded; c checked, k

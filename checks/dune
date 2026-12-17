@@ -78,7 +78,7 @@
 (executable
  (name compare_wasm_programs)
  (modules compare_wasm_programs)
- (libraries compiler wasm_lowering oracle_texts)
+ (libraries compiler lowering_facts wasm_lowering oracle_texts)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The no-crashes sweep (scripts/wasm_no_crashes.shale): every `.kava`

@@ -11,7 +11,7 @@
    only of literals, scalar locals and an inlined copy's scalar constants,
    combined by `!` of a boolean or an integer, unary `-` and `+`,
    `+ - *` and the comparisons of numbers, integers and booleans, where no
-   trap's check is written (Lower_traps.is_written, which the range of a
+   trap's check is written (Trap_census.is_written, which the range of a
    small product, say, makes false). So running a light part on a path the
    branch would have skipped prints nothing, stores nothing, calls nothing
    and can't trap. The test, or a logical's left side, runs once, first,
@@ -55,7 +55,7 @@ let is_scalar (kind : Value_kind.t option) : bool =
    the node's [operator] (true where there is none), so the node writes no
    check. *)
 let every_check_elided census (position : Lexer.source_position) operator : bool =
-  List.for_all (fun trap -> not (Lower_traps.is_written census trap operator)) (Lower_traps.traps_at census position)
+  List.for_all (fun trap -> not (Trap_census.is_written census trap operator)) (Trap_census.traps_at census position)
 
 (* Whether [e] is light (the header). [constant_kind] is an inlined copy's
    parameter's kind when Lower reads it as its call's literal. *)
