@@ -81,7 +81,8 @@ let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item l
   in
   (code, selected.texts, selected, stub_branches selected allocation.items)
 
-(* The executable of [program]: the entry (Elf.entry) makes its frame (rbp, the spill
+(* The executable of [program]: the entry (Elf.entry) installs the
+   runtime's guard (Runtime.guard: a SIGSEGV flushes the buffer first), makes its frame (rbp, the spill
    slots and stack arguments, rsp 16-aligned; it never returns, so it
    saves nothing) and pins the range test's constants (r14 = 2^53 - 1, r15
    = 2^54 - 2), then runs the top-level statements, its stubs after it;
@@ -96,6 +97,7 @@ let executable (program : Walk.program) ~(census : Trap_census.census) : executa
     Assembly.
       [
         Function Elf.entry;
+        Instruction (Call "rt.guard");
         Instruction (Mov_rr (Register.Rbp, Register.Rsp));
         Instruction (Alu_ri (Sub, Register.Rsp, Int32.of_int frame));
         Instruction (Movabs (Select.range_offset, 0x1FFFFFFFFFFFFFL));

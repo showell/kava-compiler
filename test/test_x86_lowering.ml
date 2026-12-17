@@ -232,6 +232,16 @@ let () =
   check "near miss: the loop short of the range" (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 30; i++) { v = step(v); }\nconsole.log(v);") "205891132094649\n[exit 0]";
   check "a boolean top-level constant, read as its literal (and so a Constant argument of a copy)"
     (ran "const on: boolean = true;\nfunction pick(b: boolean, x: i64): i64 { return b ? x : 0; }\nconsole.log(on, pick(on, 5), pick(false, 5));") "true 5 0\n[exit 0]";
+  (* A stack overflow (deep recursion stays a plain segfault in X2) loses
+     no text printed before it: Runtime.guard's handler flushes, then the
+     program dies by SIGSEGV (the x24 review's F-pre). *)
+  (let got = ran "function down(n: i64): i64 {\n  if (n === 0) return 0;\n  return down(n - 1) + 1;\n}\nconsole.log(\"start\");\nconsole.log(down(100000));\nconsole.log(down(100000000));\nconsole.log(\"never\");" in
+   (* The shell that runs it says 128 + 11, after its own words on the
+      signal, which differ by the box's core settings. *)
+   check "a stack overflow: the text printed before it, then death by SIGSEGV"
+     (if String.starts_with ~prefix:"start\n100000\n" got && String.ends_with ~suffix:"[exit 139]" got && not (String.ends_with ~suffix:"never\n[exit 139]" got) then "the text, then SIGSEGV" else got)
+     "the text, then SIGSEGV");
+  check "near miss: the same recursion shallow enough" (ran "function down(n: i64): i64 {\n  if (n === 0) return 0;\n  return down(n - 1) + 1;\n}\nconsole.log(\"start\");\nconsole.log(down(100000));") "start\n100000\n[exit 0]";
   check "a function named _start compiles: the entry's symbol holds a `.` (Elf.entry), so no kava name meets it"
     (ran "function _start(n: i64): i64 { return n + 1; }\nconsole.log(_start(41));") "42\n[exit 0]";
   (* Global_uses.is_named, the fact's one home both backends ask (x22
