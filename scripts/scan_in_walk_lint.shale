@@ -48,9 +48,12 @@
 -- fix). The class's usual shape, a scan written in the walk's own body, is
 -- what it holds.
 --
--- allowed() lists the sites held, each by its file and the top-level
--- binding (a line starting let or and) the scan is in, with its reason: a
--- list short by construction, never as long as the input. A scan anywhere
+-- allowed() lists the sites held, each by its file, the top-level binding
+-- (a line starting let or and) the scan is in, and the scanned list as
+-- written there, with its reason: a list short by construction, never as
+-- long as the input. An entry exempts that list's scans in that binding
+-- and nothing else (the post-merge review, 12-17: a binding alone exempted
+-- all 278 lines of select.ml's selected). A scan anywhere
 -- else fails the run, and so does an allowed entry that no hit uses any
 -- more, a folder that is gone, or a run that reads no file. Before the
 -- folders, SELF_CHECKS runs the reading on its plants, each refused one
@@ -67,11 +70,13 @@ const WALKS = "^(map|mapi|map2|rev_map|iter|iteri|iter2|fold_left|fold_left2|fol
 -- Words that end an application's arguments.
 const KEYWORDS = {["in"] = true, ["then"] = true, ["else"] = true, ["with"] = true, ["do"] = true, ["done"] = true, ["to"] = true, ["downto"] = true, ["begin"] = true, ["end"] = true, ["let"] = true, ["match"] = true, ["fun"] = true, ["function"] = true, ["if"] = true, ["when"] = true, ["and"] = true, ["or"] = true, ["mod"] = true, ["land"] = true, ["lor"] = true, ["lxor"] = true, ["lsl"] = true, ["lsr"] = true, ["asr"] = true, ["of"] = true, ["try"] = true, ["as"] = true, ["rec"] = true, ["open"] = true, ["struct"] = true, ["sig"] = true, ["val"] = true, ["type"] = true, ["module"] = true, ["while"] = true, ["for"] = true}
 
--- "<file> <binding>" -> why the list is short. Exact, never patterns.
+-- "<file> <binding> <list>" -> why the list is short: the site exactly,
+-- the scanned list as written in that binding, so an entry exempts that
+-- list's scans there and nothing else. Exact, never patterns.
 function allowed()
   return {
-    ["wasm/lowering/lower.ml loop_depth"] = "the loops open at a place (their nesting, short); and its length is taken once, where the walk stops",
-    ["x86/lowering/select.ml selected"] = "argument_registers: the six System V argument registers, a constant list",
+    ["wasm/lowering/lower.ml loop_depth rest"] = "the loops open at a place (their nesting, short); and its length is taken once, where the walk stops",
+    ["x86/lowering/select.ml selected argument_registers"] = "the six System V argument registers, a constant list",
   }
 end
 
@@ -217,7 +222,8 @@ function scans_in(text, from, limit, aliases)
         if #args > 0 then
           local list = args[#args]
           if name == "nth" or name == "nth_opt" then list = args[1] end
-          push(found, {at = at, names = closure(list_names(list), aliases)})
+          local spelled = list_names(list)
+          push(found, {at = at, list = spelled[1], names = closure(spelled, aliases)})
         end
       end
     end
@@ -265,7 +271,7 @@ function matching_done(text, open)
 end
 
 -- The places of the refused scans in [text] (comments and strings
--- blanked), a set of "at<position>".
+-- blanked): "at<position>" -> the scanned list as written.
 function refused_places(text)
   local places = {}
   local aliases = aliases_of(text)
@@ -298,7 +304,7 @@ function refused_places(text)
           if #lists > 0 then
             local walked = closure(lists, aliases)
             for s in scans_in(text, body.at, body.last, aliases) do
-              if overlaps(s.names, walked) then places["at" .. s.at] = true end
+              if overlaps(s.names, walked) then places["at" .. s.at] = s.list end
             end
           end
         end
@@ -321,7 +327,7 @@ function refused_places(text)
     local walked = closure(tails, aliases)
     local by_index = index_walked(text, at, stop, aliases)
     for s in scans_in(text, at, stop, aliases) do
-      if overlaps(s.names, walked) or overlaps(s.names, by_index) then places["at" .. s.at] = true end
+      if overlaps(s.names, walked) or overlaps(s.names, by_index) then places["at" .. s.at] = s.list end
     end
     at = next_match_at(text, "let rec ", stop)
   end
@@ -334,7 +340,7 @@ function refused_places(text)
     if close == nil then break end
     local by_index = index_walked(text, at, close, aliases)
     for s in scans_in(text, open, close, aliases) do
-      if overlaps(s.names, by_index) then places["at" .. s.at] = true end
+      if overlaps(s.names, by_index) then places["at" .. s.at] = s.list end
     end
     at = next_match_at(text, "(?:^|[^A-Za-z0-9_'])(?:for|while)[ \t\r\n]", at + 4)
   end
@@ -370,14 +376,47 @@ function lines_of(text, places)
   return found
 end
 
+-- The refused scans of one file not in [allow], each a line to print;
+-- each entry of [allow] they use is set in [used].
+function unallowed(path, source, allow, used)
+  local found = {}
+  local text = without_strings(without_comments(source))
+  local refused = refused_places(text)
+  local places = {}
+  local lists = {}
+  for k in keys(refused) do
+    local p = parse_int(sub(k, 3))
+    push(places, p)
+    lists["at" .. p] = refused[k]
+  end
+  places = sort(places)
+  if #places == 0 then return found end
+  local by_line = bindings_by_line(text)
+  local source_lines = lines(source)
+  local where = lines_of(text, places)
+  for i = 1, #places do
+    local line = where[i]
+    local key = path .. " " .. by_line[line] .. " " .. lists["at" .. places[i]]
+    if has_key(allow, key) then used[key] = true
+    else push(found, path .. ":" .. line .. " (in " .. by_line[line] .. ", of " .. lists["at" .. places[i]] .. "): " .. trim(source_lines[line])) end
+  end
+  return found
+end
+
 function self_checks()
   local wrong = {}
   for c in SELF_CHECKS do
     local refused = #keys(refused_places(c.text)) > 0
     if refused ~= c.refused then push(wrong, c.name) end
   end
+  -- An entry exempts its own list's scans in its binding, and nothing
+  -- else there (the post-merge review's plant beside the allowed site).
+  local allow = {["lab.ml selected short"] = "a plant's"}
+  local lab = "let selected bs =\n  List.iter (fun b -> ignore (b + List.length bs)) bs;\n  for i = 0 to 5 do g (List.nth short i) done\n"
+  local hits = unallowed("lab.ml", lab, allow, {})
+  if #hits ~= 1 or not contains(hits[1], "of bs)") then push(wrong, "an allowed entry exempting more than its list: " .. join(hits, "; ")) end
   if #wrong > 0 then fail(WHO .. ": the reading fails its own plants: " .. join(wrong, "; ")) end
-  return #SELF_CHECKS
+  return #SELF_CHECKS + 1
 end
 
 function main()
@@ -392,30 +431,17 @@ function main()
     if #paths == 0 then fail(WHO .. ": no .ml file under " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
     for path in paths do
       files = files + 1
-      local source = read(path)
-      local text = without_strings(without_comments(source))
-      local places = {}
-      for k in keys(refused_places(text)) do push(places, parse_int(sub(k, 3))) end
-      places = sort(places)
-      if #places > 0 then
-        local by_line = bindings_by_line(text)
-        local source_lines = lines(source)
-        for line in lines_of(text, places) do
-          local key = path .. " " .. by_line[line]
-          if has_key(allow, key) then used[key] = true
-          else push(found, path .. ":" .. line .. " (in " .. by_line[line] .. "): " .. trim(source_lines[line])) end
-        end
-      end
+      for h in unallowed(path, read(path), allow, used) do push(found, h) end
       yield()
     end
   end
   if files == 0 then fail(WHO .. ": read no file under " .. join(FOLDERS, "/ and ") .. "/: run it from the repository's root") end
   for k in sort(keys(allow)) do
-    if not has_key(used, k) then push(found, k .. ": allowed, but no refused scan is in that binding (gone or renamed: drop the entry)") end
+    if not has_key(used, k) then push(found, k .. ": allowed, but no refused scan of that list is in that binding (gone or renamed: drop the entry)") end
   end
   if #found > 0 then
     for f in found do print(f) end
-    fail(WHO .. ": " .. #found .. " scans of a list inside a walk over it (a table or a length taken once; or hold a short list in allowed() with its file, binding and reason)")
+    fail(WHO .. ": " .. #found .. " scans of a list inside a walk over it (a table or a length taken once; or hold a short list in allowed() with its file, binding, list and reason)")
   end
   local held = "none allowed"
   if #keys(allow) > 0 then held = #keys(allow) .. " allowed (" .. join(sort(keys(allow)), ", ") .. ")" end
