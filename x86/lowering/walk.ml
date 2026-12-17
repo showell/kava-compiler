@@ -121,36 +121,39 @@ let ir_comparison (operator : binary_operator) : Ir.comparison =
   | _ -> kava_bug "a comparison of no comparing operator"
 
 (* [a op b] of integers, unchecked. *)
-let plain ctx (operator : binary_operator) a b position : value =
+let plain ?into ctx (operator : binary_operator) a b position : value =
   match arithmetic_operation operator, operator with
-  | Some op, _ -> Int (Ir.arithmetic ctx.ir op (as_integer ctx a) (as_source ctx b))
-  | None, Remainder -> Int (Ir.remainder ctx.ir (as_integer ctx a) (as_integer ctx b))
+  | Some op, _ -> Int (Ir.arithmetic ?into ctx.ir op (as_integer ctx a) (as_source ctx b))
+  | None, Remainder -> Int (Ir.remainder ?into ctx.ir (as_integer ctx a) (as_integer ctx b))
   | None, _ -> refuse "an integer operator other than + - * % and the bitwise ones" (Some position)
 
 (* [a op b] of integers at [position], checked by the trap kava proved
    there that [is_wanted] picks: elided (recorded here) where the census
-   says no check is written, else its check's branch (Ir.trap_branch). *)
-let integer_operation ctx (operator : binary_operator) a b position ~is_wanted : value =
+   says no check is written, else its check's branch (Ir.trap_branch).
+   The result goes [into] a variable when one is given (a compound
+   assignment's or a step's binding: a trap ends the program, so writing
+   it before the check changes nothing a run can see). *)
+let integer_operation ?into ctx (operator : binary_operator) a b position ~is_wanted : value =
   match bitwise_operation operator with
-  | Some op -> Int (Ir.bitwise ctx.ir op (as_integer ctx a) (as_source ctx b))
+  | Some op -> Int (Ir.bitwise ?into ctx.ir op (as_integer ctx a) (as_source ctx b))
   | None -> (
       match Trap_census.found ctx.census position ~is_wanted with
-      | None -> plain ctx operator a b position
+      | None -> plain ?into ctx operator a b position
       | Some trap when not (Trap_census.is_written ctx.census trap (Some operator)) ->
           Trap_census.recorded ctx.census trap Trap_census.Elided;
-          plain ctx operator a b position
+          plain ?into ctx operator a b position
       | Some trap -> (
           let integer_type = Trap_census.trap_integer_type trap in
           match operator, integer_type with
           | (Add | Subtract), _ | Multiply, I32 ->
-              let d = Ir.arithmetic ctx.ir (Option.get (arithmetic_operation operator)) (as_integer ctx a) (as_source ctx b) in
+              let d = Ir.arithmetic ?into ctx.ir (Option.get (arithmetic_operation operator)) (as_integer ctx a) (as_source ctx b) in
               Ir.trap_branch ctx.ir ctx.census trap ~message:(overflow_message ctx trap) (Outside (d, integer_type));
               Int d
-          | Multiply, I64 -> Int (Ir.checked_product ctx.ir ctx.census trap ~message:(overflow_message ctx trap) (as_integer ctx a) (as_source ctx b))
+          | Multiply, I64 -> Int (Ir.checked_product ?into ctx.ir ctx.census trap ~message:(overflow_message ctx trap) (as_integer ctx a) (as_source ctx b))
           | Remainder, _ ->
               let divisor = as_integer ctx b in
               Ir.trap_branch ctx.ir ctx.census trap ~message:(zero_message ctx trap) (Zero divisor);
-              Int (Ir.remainder ctx.ir (as_integer ctx a) divisor)
+              Int (Ir.remainder ?into ctx.ir (as_integer ctx a) divisor)
           | _ -> refuse "an integer operator other than + - * % and the bitwise ones" (Some position)))
 
 let read ctx binding position : value =
@@ -163,9 +166,17 @@ let read ctx binding position : value =
       | Some (Boolean_local r) -> Bool r
       | None -> refuse "a binding of a kind other than an integer or a boolean" (Some position))
 
+(* The integer variable of [binding], for an operation to write [into]. *)
+let integer_variable ctx binding : Ir.integer option =
+  match Hashtbl.find_opt ctx.locals (Binding.to_int binding) with Some (Integer_local r) -> Some r | _ -> None
+
 let stored ctx binding (v : value) position =
   match Hashtbl.find_opt ctx.locals (Binding.to_int binding) with
-  | Some (Integer_local r) -> Ir.move ctx.ir r (as_integer ctx v)
+  | Some (Integer_local r) -> (
+      match v with
+      | Known n -> ignore (Ir.constant ~into:r ctx.ir n)
+      | Int d when Ir.integer_number d = Ir.integer_number r -> ()
+      | _ -> Ir.move ctx.ir r (as_integer ctx v))
   | Some (Boolean_local r) -> Ir.boolean_move ctx.ir r (as_boolean v)
   | None -> refuse "a write to a binding X2 doesn't compile" (Some position)
 
@@ -210,14 +221,14 @@ let rec expression ctx (e : expression) : value =
   | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine operator; value; position; _ } ->
       let current = kept ctx (expression ctx (Name (name, slot, place))) ~later:value in
       let v = expression ctx value in
-      let result = integer_operation ctx operator current v position ~is_wanted:is_compound_trap in
+      let result = integer_operation ?into:(integer_variable ctx binding) ctx operator current v position ~is_wanted:is_compound_trap in
       stored ctx binding result position;
       result
   | Update { target = To_name (name, (Local { binding; _ } as slot), place); step; fixity; position; _ } ->
       let current = expression ctx (Name (name, slot, place)) in
       let before = match fixity with Postfix -> Some (copied ctx current) | Prefix -> None in
       let operator = match step with Increment -> Add | Decrement -> Subtract in
-      let after = integer_operation ctx operator current (Known 1L) position ~is_wanted:is_step_trap in
+      let after = integer_operation ?into:(integer_variable ctx binding) ctx operator current (Known 1L) position ~is_wanted:is_step_trap in
       stored ctx binding after position;
       (match before with Some b -> b | None -> after)
   | Assign { position; _ } -> refuse "an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)" (Some position)
@@ -359,8 +370,8 @@ let declared ctx (d : declarator) =
           | Some Value_kind.Integer ->
               let v = expression ctx init in
               let r = Ir.integer_variable ctx.ir in
-              Ir.move ctx.ir r (as_integer ctx v);
-              Hashtbl.replace ctx.locals (Binding.to_int binding) (Integer_local r)
+              Hashtbl.replace ctx.locals (Binding.to_int binding) (Integer_local r);
+              stored ctx binding v d.position
           | Some Value_kind.Boolean ->
               let v = expression ctx init in
               let r = Ir.boolean_variable ctx.ir in
@@ -368,6 +379,13 @@ let declared ctx (d : declarator) =
               Hashtbl.replace ctx.locals (Binding.to_int binding) (Boolean_local r)
           | _ -> refuse "a binding of a kind other than an integer or a boolean (X3)" (Some d.position)))
   | _ -> refuse "a declaration other than one name with its value" (Some d.position)
+
+(* [e] for its effect alone, its value unread: a step in its prefix form,
+   so no copy of the value before is kept. *)
+let effect ctx (e : expression) =
+  match e with
+  | Update u -> ignore (expression ctx (Update { u with fixity = Prefix }))
+  | _ -> ignore (expression ctx e)
 
 let labelled ctx label =
   match List.find_opt (fun l -> List.mem label l.labels) ctx.loops with
@@ -377,7 +395,7 @@ let labelled ctx label =
 let rec statement ctx (s : statement) =
   match s with
   | Expression (Call { callee; arguments; position; _ }) when is_console_log callee -> printed ctx arguments position
-  | Expression e -> ignore (expression ctx e)
+  | Expression e -> effect ctx e
   | Declare ((Let | Const), declarators) -> List.iter (declared ctx) declarators
   | If (test, yes, no) -> (
       let is_target_local binding : bool = Hashtbl.mem ctx.locals (Binding.to_int binding) in
@@ -386,7 +404,7 @@ let rec statement ctx (s : statement) =
           let c = Ir.integer_of_boolean ctx.ir (tested ctx test) in
           let current = expression ctx (Name (name, slot, place)) in
           let operator = match step with Increment -> Add | Decrement -> Subtract in
-          stored ctx binding (integer_operation ctx operator current (Int c) position ~is_wanted:is_step_trap) position
+          stored ctx binding (integer_operation ?into:(integer_variable ctx binding) ctx operator current (Int c) position ~is_wanted:is_step_trap) position
       | _ ->
           let t = tested ctx test in
           let yes_label = Ir.new_label ctx.ir and no_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
@@ -432,7 +450,7 @@ and loop ctx ~labels ~test_first ~body ~update ~test_after =
   statement ctx body;
   ctx.loops <- List.tl ctx.loops;
   place ctx continue_label;
-  Option.iter (fun u -> ignore (expression ctx u)) update;
+  Option.iter (effect ctx) update;
   (match test_after with
    | Some test -> Ir.terminate ctx.ir (Branch (tested ctx test, top, exit_label))
    | None -> Ir.terminate ctx.ir (Jump top));

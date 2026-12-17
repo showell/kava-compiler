@@ -57,23 +57,48 @@ let constant_instruction r (n : int64) : X86_instr.t =
 
 let move d s = instruction ~uses:[ s ] ~defs:[ d ] ~move:(d, s) (fun m -> Mov_rr (m d, m s))
 
+(* An instruction's second operand, by its virtual register's number. *)
+type operand = Virtual of int | Immediate of int32
+
+let operand (s : Ir.source) : operand = match s with Register r -> Virtual (Ir.integer_number r) | Immediate n -> Immediate n
+
 (* d op= b, two-address, 64 bits. *)
-let alu op d (b : Ir.source) =
+let alu op d (b : operand) =
   match b with
-  | Register r -> instruction ~uses:[ d; Ir.integer_number r ] ~defs:[ d ] (fun m -> Alu_rr (op, m d, m (Ir.integer_number r)))
+  | Virtual r -> instruction ~uses:[ d; r ] ~defs:[ d ] (fun m -> Alu_rr (op, m d, m r))
   | Immediate n -> instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Alu_ri (op, m d, n))
 
-let alu32 op d (b : Ir.source) =
+let alu32 op d (b : operand) =
   match b with
-  | Register r -> instruction ~uses:[ d; Ir.integer_number r ] ~defs:[ d ] (fun m -> Alu32_rr (op, m d, m (Ir.integer_number r)))
+  | Virtual r -> instruction ~uses:[ d; r ] ~defs:[ d ] (fun m -> Alu32_rr (op, m d, m r))
   | Immediate n -> instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Alu32_ri (op, m d, n))
 
-let compare_instruction a (b : Ir.source) =
+let multiplied d (b : operand) =
   match b with
-  | Register r -> instruction ~uses:[ a; Ir.integer_number r ] (fun m -> Alu_rr (Cmp, m a, m (Ir.integer_number r)))
+  | Virtual r -> instruction ~uses:[ d; r ] ~defs:[ d ] (fun m -> Imul_rr (m d, m r))
+  | Immediate n -> instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Imul_rri (m d, m d, n))
+
+let compare_instruction a (b : operand) =
+  match b with
+  | Virtual r -> instruction ~uses:[ a; r ] (fun m -> Alu_rr (Cmp, m a, m r))
   | Immediate n -> instruction ~uses:[ a ] (fun m -> Alu_ri (Cmp, m a, n))
 
 let sign_extended d = instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Movsxd (m d, m d))
+
+(* d = a op b, two-address: `mov d, a; op d, b`. When b is d itself (and a
+   isn't), a commutative op is `op d, a`; another goes through a
+   temporary, so the move doesn't overwrite b first. *)
+let two_address emit ~temporary ~commutative d a (b : operand) operated =
+  match b with
+  | Virtual r when r = d && a <> d ->
+      if commutative then emit (operated d (Virtual a))
+      else begin
+        let t = temporary () in
+        emit (move t a);
+        emit (operated t b);
+        emit (move d t)
+      end
+  | _ -> emit (move d a); emit (operated d b)
 
 let selected ~(part : string) (graph : Ir.graph) : selected =
   let next = ref graph.registers in
@@ -104,9 +129,29 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
         b.instructions;
       match b.terminator with Branch (t, _, _) -> read (Ir.boolean_number t) | Jump _ | Exit -> ())
     graph.blocks;
+  (* Jumps threaded past empty blocks that only jump on (an `if` with no
+     else, a loop's continue point with no update), which are then not
+     placed; the entry block always is. *)
+  let by_label = Hashtbl.create 64 in
+  List.iter (fun (b : Ir.block) -> Hashtbl.replace by_label b.label b) graph.blocks;
+  let rec target l hops =
+    match Hashtbl.find_opt by_label l with
+    | Some { instructions = []; terminator = Jump next; _ } when next <> l && hops < 64 -> target next (hops + 1)
+    | _ -> l
+  in
+  let target l = target l 0 in
+  let is_passed (b : Ir.block) : bool = match b.instructions, b.terminator with [], Jump next -> target next <> b.label | _ -> false in
+  let placed = match graph.blocks with entry :: rest -> entry :: List.filter (fun b -> not (is_passed b)) rest | [] -> [] in
+  let threaded (b : Ir.block) : Ir.block =
+    match b.terminator with
+    | Jump l -> { b with terminator = Jump (target l) }
+    | Branch (t, yes, no) -> { b with terminator = Branch (t, target yes, target no) }
+    | Exit -> b
+  in
   let rec select_blocks acc = function
     | [] -> List.rev acc
     | (b : Ir.block) :: rest ->
+        let b = threaded b in
         let following = match rest with (n : Ir.block) :: _ -> Some n.label | [] -> None in
         let code = ref [] in
         let emit m = code := m :: !code in
@@ -125,24 +170,29 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
             | Integer_move (d, s) -> emit (move (Ir.integer_number d) (Ir.integer_number s))
             | Arithmetic (op, d, a, b) -> (
                 let d = Ir.integer_number d and a = Ir.integer_number a in
+                let operated d b = match op with Multiply -> multiplied d b | Add -> alu Add d b | Subtract -> alu Sub d b in
                 match op, b with
                 | Multiply, Immediate n -> emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Imul_rri (m d, m a, n)))
-                | Multiply, Register r ->
-                    emit (move d a);
-                    emit (instruction ~uses:[ d; Ir.integer_number r ] ~defs:[ d ] (fun m -> Imul_rr (m d, m (Ir.integer_number r))))
-                | Add, _ -> emit (move d a); emit (alu Add d b)
-                | Subtract, _ -> emit (move d a); emit (alu Sub d b))
+                | _ -> two_address emit ~temporary ~commutative:(op <> Subtract) d a (operand b) operated)
             | Negated (d, a) ->
                 let d = Ir.integer_number d in
                 emit (move d (Ir.integer_number a));
                 emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Neg (m d)))
             | Bitwise (op, d, a, b) -> (
                 let d = Ir.integer_number d in
+                let b =
+                  (* d = a op d: b kept in a temporary before d is written. *)
+                  match operand b with
+                  | Virtual r when r = d && Ir.integer_number a <> d ->
+                      let t = temporary () in
+                      emit (move t d);
+                      Virtual t
+                  | b -> b
+                in
                 emit (move d (Ir.integer_number a));
                 let shift s =
                   match b with
-                  | Register r ->
-                      let r = Ir.integer_number r in
+                  | Virtual r ->
                       emit (instruction ~uses:[ r ] ~clobbers:[ Register.Rcx ] (fun m -> Mov_rr (Register.Rcx, m r)));
                       emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Shift32_cl (s, m d)))
                   | Immediate n ->
@@ -176,7 +226,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (instruction ~uses:[ d; y ] ~defs:[ d ] (fun m -> Cmov (Ne, m d, m y)))
             | Compare (d, c, a, b) ->
                 let d = Ir.boolean_number d in
-                emit (compare_instruction (Ir.integer_number a) b);
+                emit (compare_instruction (Ir.integer_number a) (operand b));
                 emit (instruction ~defs:[ d ] (fun m -> Setcc (jump_condition c, m d)));
                 emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Movzx_r32_r8 (m d, m d)))
             | Boolean_constant (d, v) -> let d = Ir.boolean_number d in emit (instruction ~defs:[ d ] (fun m -> Mov_r32_imm (m d, if v then 1l else 0l)))
@@ -215,9 +265,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                     let p = Ir.integer_number product and l = Ir.integer_number left in
                     (match right with
                      | Immediate n -> emit (instruction ~uses:[ l ] ~defs:[ p ] (fun m -> Imul_rri (m p, m l, n)))
-                     | Register r ->
-                         emit (move p l);
-                         emit (instruction ~uses:[ p; Ir.integer_number r ] ~defs:[ p ] (fun m -> Imul_rr (m p, m (Ir.integer_number r)))));
+                     | Register _ -> two_address emit ~temporary ~commutative:true p l (operand right) multiplied);
                     emit (fixed (Jcc (O, target)));
                     range_tested p
                 | Zero v ->
@@ -246,7 +294,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           | Branch (t, yes, no) ->
               let c =
                 match fused with
-                | Some (c, a, s) -> emit (compare_instruction a s); c
+                | Some (c, a, s) -> emit (compare_instruction a (operand s)); c
                 | None -> let t = Ir.boolean_number t in emit (instruction ~uses:[ t ] (fun m -> Test_rr (m t, m t))); Ne
               in
               if following = Some yes then emit (fixed (Jcc (inverted c, block_label no)))
@@ -258,7 +306,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
         in
         select_blocks ({ label = block_label b.label; depth = b.depth; code = List.rev !code; successors } :: acc) rest
   in
-  let blocks = select_blocks [] graph.blocks in
+  let blocks = select_blocks [] placed in
   let stubs =
     Long_lists.concat_map
       (fun (s : Ir.stub) ->

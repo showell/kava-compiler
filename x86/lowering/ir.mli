@@ -107,13 +107,15 @@ val terminate : t -> terminator -> unit
    next [place]). *)
 val is_open : t -> bool
 
-val constant : t -> int64 -> integer
+val constant : ?into:integer -> t -> int64 -> integer
 val move : t -> integer -> integer -> unit
-val arithmetic : t -> arithmetic -> integer -> source -> integer
+(* An operation's result goes to a fresh register, or [into] a variable
+   (a compound assignment's or a step's own binding), so no move follows. *)
+val arithmetic : ?into:integer -> t -> arithmetic -> integer -> source -> integer
 val negated : t -> integer -> integer
-val bitwise : t -> bitwise -> integer -> source -> integer
+val bitwise : ?into:integer -> t -> bitwise -> integer -> source -> integer
 val bit_not : t -> integer -> integer
-val remainder : t -> integer -> integer -> integer
+val remainder : ?into:integer -> t -> integer -> integer -> integer
 val integer_of_boolean : t -> boolean -> integer
 val integer_select : t -> boolean -> yes:integer -> no:integer -> integer
 val compare : t -> comparison -> integer -> source -> boolean
@@ -127,7 +129,7 @@ val boolean_select : t -> boolean -> yes:boolean -> no:boolean -> boolean
 
 (* The product of [left] and [right] (i64), its trap Checked: the
    machine's overflow and the range, one check. *)
-val checked_product : t -> Trap_census.census -> Trap.t -> message:string -> integer -> source -> integer
+val checked_product : ?into:integer -> t -> Trap_census.census -> Trap.t -> message:string -> integer -> source -> integer
 
 (* [check]'s branch to [trap]'s stub printing [message], the trap recorded
    Checked: the one place a check is recorded (the header). *)

@@ -94,13 +94,15 @@ let is_open t : bool = t.current <> None
 let add t i =
   match t.current with Some b -> b.reversed <- i :: b.reversed | None -> failwith "x86 bug: an instruction with no block open"
 
-let constant t n = let d = fresh t in add t (Integer_constant (d, n)); d
+let destination t into = match into with Some d -> d | None -> fresh t
+
+let constant ?into t n = let d = destination t into in add t (Integer_constant (d, n)); d
 let move t d s = add t (Integer_move (d, s))
-let arithmetic t op a b = let d = fresh t in add t (Arithmetic (op, d, a, b)); d
+let arithmetic ?into t op a b = let d = destination t into in add t (Arithmetic (op, d, a, b)); d
 let negated t a = let d = fresh t in add t (Negated (d, a)); d
-let bitwise t op a b = let d = fresh t in add t (Bitwise (op, d, a, b)); d
+let bitwise ?into t op a b = let d = destination t into in add t (Bitwise (op, d, a, b)); d
 let bit_not t a = let d = fresh t in add t (Bit_not (d, a)); d
-let remainder t a b = let d = fresh t in add t (Remainder (d, a, b)); d
+let remainder ?into t a b = let d = destination t into in add t (Remainder (d, a, b)); d
 let integer_of_boolean t b = let d = fresh t in add t (Integer_of_boolean (d, b)); d
 let integer_select t test ~yes ~no = let d = fresh t in add t (Integer_select { destination = d; test; yes; no }); d
 let compare t op a b = let d = fresh t in add t (Compare (d, op, a, b)); d
@@ -118,8 +120,8 @@ let trap_branch t census trap ~message check =
   t.stubs <- stub :: t.stubs;
   add t (Trap_if (check, stub))
 
-let checked_product t census trap ~message left right =
-  let product = fresh t in
+let checked_product ?into t census trap ~message left right =
+  let product = destination t into in
   trap_branch t census trap ~message (Product_outside { product; left; right });
   product
 

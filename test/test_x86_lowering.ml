@@ -64,6 +64,9 @@ let () =
   check "evaluation order: an operand read before the right side writes it"
     (ran "let x: i64 = 1;\nconsole.log(x + (x = 5), x);\nlet i: i64 = 0;\nconsole.log(i++, i++, i, --i);")
     "6 5\n0 1 2 1\n[exit 0]";
+  check "a compound whose right side steps its own target: the target read first, the step's value after"
+    (ran "let x: i64 = 5;\nx -= ++x;\nlet y: i64 = 5;\ny += ++y;\nlet z: i32 = 12;\nz &= ++z;\nlet w: i64 = 3;\nw *= ++w;\nconsole.log(x, y, z, w);")
+    "-1 11 12 12\n[exit 0]";
   check "fourteen values live around a loop: some spilled, every one right"
     (ran
        "let a1: i64 = 1; let a2: i64 = 2; let a3: i64 = 3; let a4: i64 = 4; let a5: i64 = 5; let a6: i64 = 6; let a7: i64 = 7;\n\
