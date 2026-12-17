@@ -190,9 +190,10 @@ let division_plan census (trap : Trap.t) =
   let operation, _ = division census trap in
   Narrow_division.planned (trap_integer_type trap) operation ~divisor:(Range_facts.divisor_range census.ranges trap)
 
-(* The division of the two i64s on the stack checked by [trap], its
-   outcome already recorded: written by Narrow_division with its plan. *)
-let division_written e census (trap : Trap.t) =
+(* The instructions of the division of the two i64s on the stack, by
+   [trap]'s plan, from Narrow_division: written only; its caller records
+   the outcome (divided_recorded, binary_checked, elided). *)
+let division_instructions e census (trap : Trap.t) =
   let operation, zero = division census trap in
   Narrow_division.divided (division_writer e) operation (trap_integer_type trap) (division_plan census trap) ~zero
 
@@ -219,7 +220,7 @@ let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
       numeric e Numeric_op.F64_gt;
       trapped_when e (overflow_text census trap);
       local_get e a; local_get e b; numeric e Numeric_op.I64_mul
-  | Remainder, _ -> division_written e census trap
+  | Remainder, _ -> division_instructions e census trap
   | _ -> failwith "lowering bug: a checked operator with no check"
 
 (* Whether [trap]'s check is written where it is met, at the binary
@@ -244,7 +245,7 @@ let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : 
    instruction, its trap recorded Elided, since no check could fire. *)
 let elided e census trap (operator : Ast.binary_operator) =
   recorded census trap Elided;
-  if operator = Remainder then division_written e census trap
+  if operator = Remainder then division_instructions e census trap
   else
   numeric e
     (match operator with
@@ -267,10 +268,10 @@ let negated_checked e census trap =
    [trap], left as an i64: written by Narrow_division, the one home of the
    division's instructions (its zero test, an i32's overflow, the i32
    path), with the tests its plan names; recorded Checked, or Elided when
-   it writes none (is_written). *)
-let divided e census (trap : Trap.t) =
+   it writes none (is_written): recorded, then written. *)
+let divided_recorded e census (trap : Trap.t) =
   recorded census trap (if is_written census trap None then Checked else Elided);
-  division_written e census trap
+  division_instructions e census trap
 
 (* toI32 or toI64 of the f64 on the stack: whole and in range, else the
    trap with its value; left as an i64. *)

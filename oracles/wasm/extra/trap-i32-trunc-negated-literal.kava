@@ -1,0 +1,5 @@
+// An i32's divTrunc by a negated literal, -1: kava has no fact for it (a
+function f(a: i32): i32 { return divTrunc(a, -1); }
+// Range_facts literal is a whole number alone), so its overflow test stays.
+console.log(f(-2147483647));
+console.log(f(-2147483648));

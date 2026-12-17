@@ -183,6 +183,26 @@ kava-compiler dfd49b6f; Roc 0.1.0_RC1, the Roc sources as the 12-15 verdicts'; n
   the start): spreads under 1%, where this box's runs of the same modules
   differ by about 15%.
 
+### q201: W10's run-time i64 guard removed, nibble 14% faster (2026-12-17)
+
+| race, contestant | median | spread |
+|---|---|---|
+| nibble middle, guard on (master 7ce3e598) | 1.65 s | 7.9% |
+| nibble middle, guard off (the same, `is_i64_guarded = false`) | 1.42 s | 6.3% |
+| focused division, guard on | 1.47 s | 11.6% |
+| focused division, guard off | 1.41 s | 1.4% |
+
+- **Verdict:** on the prod box (run_focused_race.shale box=prod, medians of
+  3, --no-liftoff), plain i64 division makes nibble 14% faster than the
+  guard (31.4% fewer instructions), and the focused division race 4%
+  faster, inside the spread. So the guard goes, switch and all: an i64
+  division divides as i64s (Narrow_division). It supersedes the W10
+  entries below, whose "the guard stays" was this box's verdict before the
+  races moved to the prod box.
+- **The lane's own run of the removal** (nibble lane d8c384c8 against master
+  7ce3e598, the same race): 1.62 s (spread 10.5%) to 1.38 s (7.2%), 15%
+  faster.
+
 ### nibble, 2,500 rounds (middle size), kava against kava: W10 23% faster (2026-12-16)
 
 | contestant | median | min | max | spread |
@@ -211,6 +231,7 @@ kava-compiler dfd49b6f; Roc 0.1.0_RC1, the Roc sources as the 12-15 verdicts'; n
 - **What the guard costs in counts:** COUNTED fell from 57 to 50 of 78 at or
   below Roc (seven division programs above), and nibble's counted
   instructions rose 53%; the timed races decide, so the guard stays.
+  Superseded on 2026-12-17: the prod box's q201 run (above) removed it.
 - **Box:** steal at most 0.2%, others on core 1 at most 0.0%, load 0.28 to
   0.60; both printed `817015169 -451446`.
 

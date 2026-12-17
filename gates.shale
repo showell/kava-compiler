@@ -83,8 +83,9 @@ const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' 
 -- (12-17: 44 plants: oracles/wasm/extra's seven if-conversion trap plants and
 -- its three range-step ones, range-step-past-two, -at-most and -at-least,
 -- steps that keep their check and trap. 45: outlining-trap.kava, a trap in
--- a moved round.)
-const PLANT_TRAPS = "plant traps: 45 of 45 plants that trap print a line in kava's trap form, its operation the source's at its place"
+-- a moved round.) 45 became 46: trap-i32-trunc-negated-literal.kava, an
+-- i32's divTrunc of -2^31 by -1 written as a negated literal.
+const PLANT_TRAPS = "plant traps: 46 of 46 plants that trap print a line in kava's trap form, its operation the source's at its place"
 -- U8's compilers' tree (C3): each program's top-level expects dropped,
 -- checked against the reparse with expects cut, and every function visited.
 const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the reparse's statements by start; 1026 programs' functions all visited; 0 differ"
@@ -102,8 +103,9 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- outlining-*.kava; so POISONED, NO CRASHES and TRAPS too.)
 -- NO CRASHES and TRAPS.) 242 became 243: the literal-divisor plant
 -- (division-literal-divisors.kava, Narrow_division.planned); so POISONED and
--- NO CRASHES.
-const WASM_RUNS = "WASM RUNS: 244 of 248 run and match; 4 refused not compiled yet; 0 differ"
+-- NO CRASHES. 248 became 249: trap-i32-trunc-negated-literal.kava, an i32's
+-- divTrunc by -1 written as a negated literal, which keeps its overflow test.
+const WASM_RUNS = "WASM RUNS: 245 of 249 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -118,7 +120,7 @@ const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 19 n, wo
 -- naming each above), and every program and page run again under the
 -- poisoned free, which fills a freed block and never reuses it.
 const WASM_PAGES = "PAGES: 77 of 81 at or below Roc; 4 above (campfire_digest.kava, array-free.kava, owned-free.kava, string-utf16.kava)"
-const WASM_POISONED = "POISONED: 244 of 244 run and match under the poisoned free"
+const WASM_POISONED = "POISONED: 245 of 245 run and match under the poisoned free"
 -- 118 became 121: exports-integers.kava's three calls past an i64
 -- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"
@@ -126,7 +128,7 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- accepts compiles or is refused by name; none crashes (scripts/wasm_no_crashes.shale).
 -- 1438 became 1442: the four range-step plants. 1449 became 1454: the five
 -- outlining plants.
-const WASM_NO_CRASHES = "NO CRASHES: 1455 of 1455 programs kava accepts compile or are refused by name"
+const WASM_NO_CRASHES = "NO CRASHES: 1456 of 1456 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -143,8 +145,12 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refu
 -- 2038 traps became 2056 (the literal-divisor plant's 18), and 308 elided
 -- became 400: each division by a nonzero whole literal writes no zero test
 -- (nor an i32 quotient's overflow test, its literal never -1), so it can't
--- trap (Narrow_division.planned); the plant's 10 among them.
-const WASM_TRAPS = "TRAPS: 2103 of 2103 recorded; 1541 checked, 141 kept; 0 moved, 421 elided"
+-- trap (Narrow_division.planned). That is 82 of the corpus's divisions and
+-- the plant's 10: its 9 divisions by a nonzero literal and its loop's i++,
+-- a step Range_facts proves; 1589 checked became 1515 (82 fewer, and the
+-- plant's 8). 2056 became 2057 and 1515 checked 1516: the negated-literal
+-- trap plant's one division.
+const WASM_TRAPS = "TRAPS: 2104 of 2104 recorded; 1542 checked, 141 kept; 0 moved, 421 elided"
 const WASM_RUNTIME_RUN = "validated 12 of 12 modules; ran 6636 of 6636 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token

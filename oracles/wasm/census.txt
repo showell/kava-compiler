@@ -208,6 +208,7 @@ oracles/wasm/extra/trap-i32-negate.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-i32-product.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-i32-step.kava	2 traps: 2 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-i32-subtract.kava	1 traps: 1 checked, 0 kept, 0 elided
+oracles/wasm/extra/trap-i32-trunc-negated-literal.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-i32-trunc-overflow.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-i64-add.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-i64-compound-product.kava	2 traps: 2 checked, 0 kept, 0 elided

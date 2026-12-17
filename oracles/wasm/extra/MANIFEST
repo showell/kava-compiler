@@ -88,6 +88,7 @@ trap-i32-negate.kava
 trap-i32-product.kava
 trap-i32-step.kava
 trap-i32-subtract.kava
+trap-i32-trunc-negated-literal.kava
 trap-i32-trunc-overflow.kava
 trap-i64-add.kava
 trap-i64-compound-product.kava

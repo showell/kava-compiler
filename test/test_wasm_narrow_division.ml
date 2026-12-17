@@ -46,9 +46,10 @@ let first instructions wanted =
 let numeric op = Wasm_instr.Numeric op
 
 (* The divisions' counts: i32.div_s, i32.rem_s, i64.div_s, i64.rem_s, and
-   the guard's if. *)
+   the ifs with an i64 value, the shape of W10's removed run-time guard,
+   held at 0 so none comes back. *)
 let shape (instructions, messages) =
-  Printf.sprintf "i32 div %d, i32 rem %d, i64 div %d, i64 rem %d, guard %d; traps %s"
+  Printf.sprintf "i32 div %d, i32 rem %d, i64 div %d, i64 rem %d, i64 if %d; traps %s"
     (count instructions (numeric I32_div_s)) (count instructions (numeric I32_rem_s))
     (count instructions (numeric I64_div_s)) (count instructions (numeric I64_rem_s))
     (count instructions (Wasm_instr.If (Block_type.Value Value_type.I64)))
@@ -68,12 +69,12 @@ let census text =
   | Lowering_refused r -> r.what
 
 let () =
-  check "an i32's divTrunc: i32s alone, zero then overflow" (shape (written (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, guard 0; traps zero,overflow";
-  check "an i32's divFloor: i32s alone, zero then overflow" (shape (written (quotient true) I32)) "i32 div 1, i32 rem 1, i64 div 0, i64 rem 0, guard 0; traps zero,overflow";
-  check "an i32's %: i32s alone, no overflow test (-2^31 % -1 is 0)" (shape (written Remainder I32)) "i32 div 0, i32 rem 1, i64 div 0, i64 rem 0, guard 0; traps zero";
-  check "an i64's divTrunc: i64s alone, no guard" (shape (written (quotient false) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 0, guard 0; traps zero";
-  check "an i64's divFloor: i64s alone, no guard" (shape (written (quotient true) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 1, guard 0; traps zero";
-  check "an i64's %: i64s alone, no guard" (shape (written Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, guard 0; traps zero";
+  check "an i32's divTrunc: i32s alone, zero then overflow" (shape (written (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, i64 if 0; traps zero,overflow";
+  check "an i32's divFloor: i32s alone, zero then overflow" (shape (written (quotient true) I32)) "i32 div 1, i32 rem 1, i64 div 0, i64 rem 0, i64 if 0; traps zero,overflow";
+  check "an i32's %: i32s alone, no overflow test (-2^31 % -1 is 0)" (shape (written Remainder I32)) "i32 div 0, i32 rem 1, i64 div 0, i64 rem 0, i64 if 0; traps zero";
+  check "an i64's divTrunc: i64s alone, no i64 if" (shape (written (quotient false) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 0, i64 if 0; traps zero";
+  check "an i64's divFloor: i64s alone, no i64 if" (shape (written (quotient true) I64)) "i32 div 0, i32 rem 0, i64 div 1, i64 rem 1, i64 if 0; traps zero";
+  check "an i64's %: i64s alone, no i64 if" (shape (written Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, i64 if 0; traps zero";
   (* The order: the zero test before any divide, and an i32's overflow
      test before its divide. *)
   let instructions, _ = written (quotient false) I32 in
@@ -99,8 +100,8 @@ let () =
   check "a divisor of -1 alone: an i32 quotient's overflow test, no zero test" (plan_text (Narrow_division.planned I32 (quotient true) ~divisor:(Some (only (-1))))) "zero false, overflow true";
   check "a divisor of -1 alone: an i32 remainder has no overflow test" (plan_text (Narrow_division.planned I32 Remainder ~divisor:(Some (only (-1))))) "zero false, overflow false";
   check "a divisor of -1 alone: an i64 quotient has no overflow test" (plan_text (Narrow_division.planned I64 (quotient false) ~divisor:(Some (only (-1))))) "zero false, overflow false";
-  check "an i32's divTrunc by a literal 4: i32s alone, no test" (shape (written ~divisor:(only 4) (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, guard 0; traps ";
-  check "an i64's % by a literal 4: i64s alone, no test" (shape (written ~divisor:(only 4) Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, guard 0; traps ";
+  check "an i32's divTrunc by a literal 4: i32s alone, no test" (shape (written ~divisor:(only 4) (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, i64 if 0; traps ";
+  check "an i64's % by a literal 4: i64s alone, no test" (shape (written ~divisor:(only 4) Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, i64 if 0; traps ";
   (* The census: a nonzero literal divisor's division is Elided, a
      variable's and a literal 0's Checked. *)
   check "a % by a literal 4, divTrunc by 3, divFloor by 2: elided (the two sums checked)"
