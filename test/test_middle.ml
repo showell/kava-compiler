@@ -699,7 +699,7 @@ let () =
   check "renew makes a variable live again" (status_of (Ownership_paths.renew left (binding 0)) 0 = Some Live);
   check "near miss: renew of a variable not tracked changes nothing" (Ownership_paths.is_same (Ownership_paths.renew left (binding 5)) left);
   (* A loop whose pass spends v0: its head settles with v0 maybe spent. *)
-  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~binding_count:4 in
+  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~global_loans:(Ownership_global_loans.none ()) ~binding_count:4 in
   let entry : Ownership_paths.flow = { path = path_of [ tracked 0 Live ]; walk } in
   let passes = ref 0 in
   let out =
@@ -716,7 +716,7 @@ let () =
   (* A scope with no name shares its base with the next scope (F7): open
      around a `try`, it doesn't make a variable of that next scope, closed
      at the `try`, the catch's. *)
-  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~binding_count:4 in
+  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~global_loans:(Ownership_global_loans.none ()) ~binding_count:4 in
   let empty_open = Ownership_paths.scope_entered walk { base = binding 2; count = 0 } in
   let inner = Ownership_paths.scope_entered empty_open { base = binding 2; count = 1 } in
   let before = Ownership_paths.spent_count inner in
@@ -2256,6 +2256,27 @@ let () =
   same_text "global loans: the repro (p03b), the function above the variable"
     (outcome "function a(): i64 { g.push(9); return g.length; }\nown let g: i64[] = [1, 2];\nown let h = g;\nconsole.log(a(), h.length);\n")
     "found 3:13 `g` is read by the top-level function `a`, a loan for the program's whole run, so it can't be handed over: lend it (`lent g`), or build a new value from it";
+  (* F2: only the top-level function's own read is a loan; a closure's
+     capture of the variable is a handover, refused before the function
+     and after it. *)
+  List.iter
+    (fun (order_name, place, text) ->
+      same_text ("global loans: a closure's capture of a loaned variable, " ^ order_name) (outcome text)
+        ("found " ^ place ^ " `g` is read by the top-level function `a`, a loan for the program's whole run, so it can't be captured: lend it (`lent g`), or build a new value from it"))
+    [ ("the function first (fn_then_cap)", "6:11", declared ^ reader ^ "const f = (): i64 => g.length;\nconsole.log(a(), f());\n");
+      ("the closure first (cap_before_fn)", "2:11", declared ^ "const f = (): i64 => g.length;\n" ^ reader ^ "console.log(f(), a());\n") ];
+  (* F1 and F3: a loan of the variable across a call that may change it
+     (scripts/global_loan_class.shale holds the class, run against node). *)
+  same_text "global loans: an item lent across a call that changes the variable"
+    (outcome
+       "type R = { s: string, xs: string[] };\nown let g: R[] = [{ s: \"a\", xs: [\"p\"] }, { s: \"b\", xs: [\"q\"] }];\nfunction swap(): void {\n  g[1] = { s: \"z\", xs: [] };\n}\nfunction f(lent it: R): i64 {\n  swap();\n  return it.xs.length;\n}\nconsole.log(f(lent g[1]));\n")
+    "found 10:20 `lent g[1]` lends `g` across a call that may reach `swap`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
+  same_text "global loans: `inout g` to a function that changes g by name too (F3)"
+    (outcome (declared ^ "function f(inout xs: i64[]): i64 {\n  g.push(1);\n  xs.push(2);\n  return xs.length;\n}\nconsole.log(f(inout g));\n"))
+    "found 7:21 `inout g` lends `g` across a call that may reach `f`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
+  same_text "near miss: global loans: a loan across a call that only reads the variable"
+    (outcome (declared ^ "function n(): i64 {\n  return g.length;\n}\nfunction f(lent xs: i64[]): i64 {\n  return xs.length + n();\n}\nconsole.log(f(lent g));\n"))
+    "accepted";
   same_text "near miss: global loans: two functions read one owned variable, and the top level reads it after them"
     (outcome (declared ^ reader ^ "function b(): i64 {\n  return g.length;\n}\nconsole.log(a(), b(), g.length);\n"))
     "accepted";

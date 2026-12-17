@@ -5,6 +5,10 @@
    other is refused, naming it and what would share it, with a fix that
    compiles. *)
 
+(* Every method name of an Array, a Map, a Set, a string and an Object
+   (ECMAScript 2025's, and kava's `take`). *)
+val builtin_methods : string list
+
 (* Whether a type's values hold a part that can change beneath their top
    (T5 judges a loan of one): an array of what can change, a record with a
    field that can, a Map of such values, an instance. *)

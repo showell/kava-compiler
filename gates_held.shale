@@ -408,6 +408,14 @@ const STRING_DROP_CLASS = "STRING DROP CLASS: 7 of 7 programs (236 positions) ru
 -- set and add, then 24 + 48 = 72 with re-review 2's string and top-level
 -- forms.)
 const WALK_OWNER_CLASS = "WALK OWNER CLASS: 24 of 24 accepted programs run and match, plain and poisoned; 48 of 72 pairs refused by kava"
+-- The global loans' class check (scripts/global_loan_class.shale; the
+-- global-loans review's F1 and F3): 6 loan forms (lent name, lent item,
+-- lent field, inout, a top-level for-of, a for-of in a function) x 4
+-- changes (item store, field store, push, pop) x 2 orders (the variable
+-- first, the changing function first) = 48 pairs, all refused; each loan
+-- form's read-only near miss in both orders, 6 x 2 = 12, run plain and
+-- poisoned against node.
+const GLOBAL_LOAN_CLASS = "GLOBAL LOAN CLASS: 12 of 12 near misses run and match, plain and poisoned; 48 of 48 pairs refused as global loans"
 -- The fire checks (scripts/fire_checks.shale): that the optimizations won
 -- still fire, read from the wasm of three plants under oracles/wasm/extra,
 -- both sides of each boundary. The division guard (Narrow_division.planned):

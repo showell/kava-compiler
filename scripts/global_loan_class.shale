@@ -1,0 +1,129 @@
+-- scripts/global_loan_class.shale: the global loans' class check (the
+-- global-loans review's F1 and F3, a use after free, as a class): a
+-- top-level owned variable that a top-level function changes by name
+-- (a global loan, Ownership_global_loans), lent, or a part of it, across a
+-- call that may reach that function. From the repository's root:
+--
+--   shale scripts/global_loan_class.shale
+--
+-- It writes one program for each loan form crossed with each change and
+-- each order of the lines: the loans are `lent g`, `lent g[1]`, `lent
+-- g[1].xs`, `inout g`, a top-level for-of over g and a for-of over g in a
+-- function, each calling `swap` while the loan is live; the changes, in
+-- `swap`, store an item, store a field of an item, push (growing g) and
+-- pop; the orders declare g first or `swap` first. Each pair must be
+-- refused with the global loan's text. Each loan form's near miss, whose
+-- `swap` only reads g, in both orders, must be accepted: its expected
+-- output is node's over its strip (kava_strip), and
+-- checks/compare_wasm_programs.exe compiles it plain and poisoned, and
+-- checks/wasm_programs.mjs runs both and holds each to node's. Prints
+-- `GLOBAL LOAN CLASS: a of a near misses run and match, plain and
+-- poisoned; r of r pairs refused as global loans`, and fails on any
+-- difference.
+
+const WHO = "scripts/global_loan_class.shale"
+const WANT = "global-loan-class: node runs the generated programs and their strips"
+const LOAN_TEXT = "(it reads `g` as a global loan), so the loan could read a value already freed"
+
+const DECLARED = "own let g: R[] = [{ s: \"aaaa\", xs: [\"p\", \"pp\"] }, { s: \"bbbbbbbb\", xs: [\"qqqqqqqqqqqq\", \"r\"] }];\n"
+
+-- Each change: its name and `swap`'s body; the last only reads g.
+const CHANGES = {
+  {"item_store", "g[1] = { s: \"z\", xs: [] };"},
+  {"field_store", "g[1].xs = [\"w\"];"},
+  {"push", "for (let i: i64 = 0; i < 40; i++) {\n    g.push({ s: \"n\", xs: [] });\n  }"},
+  {"pop", "if (g.length > 5) {\n    g.pop();\n  }"},
+}
+const READ_ONLY = "console.log(g.length);"
+
+-- Each loan: its name and the top-level code that makes it.
+const LOANS = {
+  {"lent_name", "console.log(useAll(lent g));\n"},
+  {"lent_item", "console.log(useItem(lent g[1]));\n"},
+  {"lent_field", "console.log(useXs(lent g[1].xs));\n"},
+  {"inout", "console.log(useInout(inout g));\n"},
+  {"for_of_top", "let t: i64 = 0;\nfor (const it of g) {\n  swap();\n  const pad: string[] = [];\n  pad.push(\"yyyyyyyyyyyyyyyyyyyy\");\n  t = t + it.xs.length;\n}\nconsole.log(t);\n"},
+  {"for_of_function", "console.log(walkAll());\n"},
+}
+
+const USERS = "function pad(): i64 {\n  const p: string[] = [];\n  p.push(\"yyyyyyyyyyyyyyyyyyyy\");\n  return p.length;\n}\n"
+  .. "function useAll(lent it: R[]): i64 {\n  swap();\n  return pad() + it.length + useXs(lent it[0].xs);\n}\n"
+  .. "function useItem(lent it: R): i64 {\n  swap();\n  return pad() + it.xs.length + it.xs[0].length;\n}\n"
+  .. "function useXs(lent xs: string[]): i64 {\n  swap();\n  return pad() + xs.length + xs[0].length;\n}\n"
+  .. "function useInout(inout it: R[]): i64 {\n  swap();\n  it.push({ s: \"m\", xs: [] });\n  return pad() + it.length;\n}\n"
+  .. "function walkAll(): i64 {\n  let t: i64 = 0;\n  for (const it of g) {\n    swap();\n    t = t + pad() + it.xs.length;\n  }\n  return t;\n}\n"
+
+function program(loan, change_body, is_swap_first, title)
+  local swap = "function swap(): void {\n  " .. change_body .. "\n}\n"
+  local head = "// The global loans' class check (scripts/global_loan_class.shale): " .. title .. ".\ntype R = { s: string, xs: string[] };\n"
+  if is_swap_first then return head .. swap .. DECLARED .. USERS .. loan[2] end
+  return head .. DECLARED .. swap .. USERS .. loan[2]
+end
+
+function strip_of(root, name, text)
+  create(root .. "/" .. name, text)
+  return run({"dune", "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(root .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000})
+end
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
+  local root = fresh_dir("scratch:", "global-loan-class")
+  mkdir(root .. "/extra")
+  mkdir(root .. "/programs")
+  create(root .. "/MANIFEST", "runs\t0\n")
+  local accepted = {}
+  local refused = 0
+  local pairs = 0
+  local wrong = {}
+  for loan in LOANS do
+    for order in {"declared_first", "swap_first"} do
+      local is_swap_first = order == "swap_first"
+      for change in CHANGES do
+        pairs = pairs + 1
+        local name = "global-loan-" .. loan[1] .. "-" .. change[1] .. "-" .. order .. ".kava"
+        local strip = strip_of(root, name, program(loan, change[2], is_swap_first, loan[1] .. " across " .. change[1] .. ", " .. order))
+        if strip.code == 1 and contains(strip.out, LOAN_TEXT) then
+          refused = refused + 1
+        else
+          push(wrong, name .. ": " .. trim(sub(strip.out, 1, 200)))
+        end
+      end
+      local name = "global-loan-" .. loan[1] .. "-read-only-" .. order .. ".kava"
+      local text = program(loan, READ_ONLY, is_swap_first, loan[1] .. " across a read, " .. order .. " (a near miss)")
+      local strip = strip_of(root, name, text)
+      if strip.code ~= 0 then
+        push(wrong, name .. " (a near miss) is refused: " .. trim(sub(strip.out, 1, 200)))
+      else
+        create(root .. "/extra/" .. name, text)
+        create(root .. "/extra/" .. name .. ".js", strip.out)
+        local r = must(run({"node", real(root .. "/extra/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
+        create(root .. "/extra/" .. name .. ".wasm-run", r.out .. "[exit 0]\n")
+        push(accepted, name)
+      end
+    end
+  end
+  if #wrong > 0 then
+    for w in wrong do print(w) end
+    fail(WHO .. ": " .. #wrong .. " programs not judged as the class says (above)")
+  end
+  create(root .. "/extra/MANIFEST", join(accepted, "\n") .. "\n")
+  local out = fresh_dir("scratch:", "global-loan-class-out")
+  local compiled = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", real(root), real(out)}, {timeout_ms = 120000, tail = 40})
+  if not exists(out .. "/manifest.txt") then
+    print(compiled.out)
+    fail(WHO .. ": compiling the generated programs failed (above)")
+  end
+  local r = run({"node", checks_dir() .. "/wasm_programs.mjs", real(out)}, {timeout_ms = 120000, tail = 120, want = WANT})
+  local runs = re_find(r.out, "WASM RUNS: (\\d+) of (\\d+) run and match")
+  local poisoned = re_find(r.out, "POISONED: (\\d+) of (\\d+) run and match")
+  local n = #accepted
+  local held = runs ~= nil and poisoned ~= nil and parse_int(runs.groups[1]) == n and parse_int(runs.groups[2]) == n
+    and parse_int(poisoned.groups[1]) == n and parse_int(poisoned.groups[2]) == n
+  if not held then
+    print(r.out)
+    fail(WHO .. ": a generated program's run differs from node's (above)")
+  end
+  print("GLOBAL LOAN CLASS: " .. n .. " of " .. n .. " near misses run and match, plain and poisoned; " .. refused .. " of " .. pairs .. " pairs refused as global loans")
+end
+
+main()

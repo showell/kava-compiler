@@ -59,7 +59,7 @@ and statement (code : Ast.statement) (flow : flow) : out =
            let flow = match declarator.init with Some tree -> expression tree (Moved (pattern_into declarator.pattern)) flow | None -> flow in
            pattern_declared declarator.pattern flow)
          flow declarators)
-  | Function_declaration { definition; _ } -> falling (function_made ~declared:definition.name definition flow None)
+  | Function_declaration { definition; _ } -> falling (function_made definition flow None)
   | If (test, yes, no) ->
     let tested = expression test Test flow in
     let consequent_out = statement yes tested in
@@ -407,8 +407,8 @@ and pattern_into (code : Ast.pattern) : Ownership_facts.into =
 
 (* A function made here: its body judged in a walk of its own, and each
    owned variable it captures taken by it, spent here. *)
-and function_made : 'name. ?declared:string -> 'name Ast.function_shape -> flow -> Ownership_holds.visiting option -> flow =
- fun ?declared definition flow lent_items ->
+and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.visiting option -> flow =
+ fun definition flow lent_items ->
   let outer_path = flow.path and outer_walk = flow.walk in
   let fact = Ownership_facts.parameters_at (facts outer_walk) definition.position in
   let scope = Ownership_scopes.scope definition.base definition.locals in
@@ -429,20 +429,16 @@ and function_made : 'name. ?declared:string -> 'name Ast.function_shape -> flow 
       let flow = List.fold_left (fun flow (item : Ast.defaulted_pattern) -> pattern_declared item.pattern flow) inside items in
       (match rest with Some inner -> pattern_declared inner flow | None -> flow)
   in
-  let opened = open_top_function outer_walk in
-  (match declared with Some name when is_top_function outer_walk definition.position -> top_function_opened outer_walk (Some name) | _ -> ());
+  let loans = global_loans outer_walk in
+  let outer_function = Ownership_global_loans.function_entered loans definition.position in
   let _body : out = statements definition.statements bound in
-  top_function_opened outer_walk opened;
-  let is_global_loan binding : bool =
-    match declared with Some function_name -> global_loan outer_walk definition.position ~function_name binding | None -> false
-  in
+  Ownership_global_loans.function_left loans outer_function;
   List.fold_left
     (fun (after : flow) binding ->
       match tracked outer_path binding with
-      | _ when is_global_loan binding ->
+      | _ when Ownership_global_loans.is_loan loans ~function_at:definition.position binding ->
         (* A global loan: read in place for the program's whole run, never
-           spent here; a handover of it anywhere is refused after the walk
-           (Ownership.found). *)
+           spent here (Ownership_global_loans judges it). *)
         after
       | Some held when held.owner = outer_walk.function_scope ->
         (match spent_why held.name held.status with

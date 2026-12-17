@@ -29,11 +29,12 @@ let name_used ~name ~slot ~(at : Lexer.source_position) ~handling (flow : flow) 
   let refused why = refuse at why in
   match variable slot with
   | None -> flow
-  | Some binding when (match handling with Moved _ | Handed _ -> is_top_variable walk binding | _ -> false) && open_top_function walk <> None ->
-    (* A global loan's variable handed over in a top-level function: noted,
-       and refused after the walk, whatever the order of the lines. *)
-    let is_returned : bool = match handling with Moved Returned | Handed Returned -> true | _ -> false in
-    handed_in_top_function walk at ~name ~function_name:(Option.get (open_top_function walk)) ~is_returned;
+  | Some binding
+    when match handling with
+         | Moved into | Handed into -> Ownership_global_loans.handed_inside (global_loans walk) binding ~name ~at ~into
+         | _ -> false ->
+    (* A loaned variable handed over in a top-level function: noted there,
+       refused after the walk, whatever the order of the lines. *)
     flow
   | Some binding -> (
     match tracked flow.path binding with

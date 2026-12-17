@@ -509,6 +509,17 @@ function walk_owner_class(misses)
   if held_in(misses, "WALK_OWNER_CLASS", r.out, WALK_OWNER_CLASS) then print("ok   3 " .. WALK_OWNER_CLASS .. " (" .. r.ms .. " ms)") end
 end
 
+-- Gate 3's class check for the global loans (scripts/global_loan_class.shale):
+-- the script failing stops the run; its line, GLOBAL_LOAN_CLASS, held.
+function global_loan_class(misses)
+  local r = run({"shale", "scripts/global_loan_class.shale"}, {timeout_ms = 120000, tail = 60})
+  if r.ended ~= "exit" or r.code ~= 0 then
+    print(r.out)
+    fail(WHO .. ": 3 global loan class failed (above)")
+  end
+  if held_in(misses, "GLOBAL_LOAN_CLASS", r.out, GLOBAL_LOAN_CLASS) then print("ok   3 " .. GLOBAL_LOAN_CLASS .. " (" .. r.ms .. " ms)") end
+end
+
 -- Gate 3's fire checks (scripts/fire_checks.shale), that the optimizations
 -- won still fire: the script failing stops the run; its line, FIRE_CHECKS,
 -- held.
@@ -623,6 +634,7 @@ function gate_three(misses)
   wasm_no_crashes(misses)
   string_drop_class(misses)
   walk_owner_class(misses)
+  global_loan_class(misses)
   fire_checks(misses)
   x86_checks(misses)
   -- The browser targets (scripts/browser_targets.shale): the compares and

@@ -76,7 +76,7 @@ type pass = { leaving_paths : path list; back_paths : path list; out : out }
 (* The walk at a program's start: nothing gathered, at the top level, no
    scope open. [binding_count] is the program's (Resolve's); [classes] are
    its classes as A1's allow-list reads them. *)
-val started : Ownership_facts.facts -> classes:Ownership_classes.t -> binding_count:int -> walk
+val started : Ownership_facts.facts -> classes:Ownership_classes.t -> global_loans:Ownership_global_loans.t -> binding_count:int -> walk
 
 val facts : walk -> Ownership_facts.facts
 
@@ -122,37 +122,9 @@ val is_made_once : walk -> Lexer.source_position -> bool
 val plain_bound_noted : walk -> Lexer.source_position -> string -> unit
 val plain_bound : walk -> (Lexer.source_position * string) option
 
-(* Global loans (Steve, 2026-12-17): a top-level function's read of a
-   top-level owned variable is a loan for the program's whole run, not a
-   capture. Ownership notes the program's top-level function declarations
-   (by their definitions' places) and its top-level owned variables before
-   the walk. *)
-val add_top_function : walk -> Lexer.source_position -> unit
-val add_top_variable : walk -> Binding.t -> unit
-
-(* Whether the function defined at [at], named [function_name], reading
-   the outer variable [binding], is a global loan: a top-level function
-   and a top-level variable. A loan is noted, the first function by name. *)
-val global_loan : walk -> Lexer.source_position -> function_name:string -> Binding.t -> bool
-
-(* The first top-level function that reads [binding], when one does. *)
-val global_lender : walk -> Binding.t -> string option
-
-(* Whether a function defined at this place is a top-level declaration,
-   and whether a variable is a top-level owned one. *)
-val is_top_function : walk -> Lexer.source_position -> bool
-val is_top_variable : walk -> Binding.t -> bool
-
-(* The top-level function whose body the walk is in (set by
-   [top_function_opened] as its body is walked, None outside one). *)
-val open_top_function : walk -> string option
-val top_function_opened : walk -> string option -> unit
-
-(* A top-level variable handed over (or returned, [is_returned]) at [at]
-   in the top-level function [function_name]: a global loan's, refused
-   after the walk whatever the order of the lines. In written order. *)
-val handed_in_top_function : walk -> Lexer.source_position -> name:string -> function_name:string -> is_returned:bool -> unit
-val handed_in_top_functions : walk -> (Lexer.source_position * string * string * bool) list
+(* Global loans (Steve, 2026-12-17): the rule's facts and its record of
+   the walk (Ownership_global_loans, its one home). *)
+val global_loans : walk -> Ownership_global_loans.t
 
 val tracked : path -> Binding.t -> tracked option
 val with_tracked : path -> tracked -> path
