@@ -65,6 +65,15 @@ type value = Static | Stable | Local_held | Heap_read | Owned
 (* Where a node's value goes. *)
 type place = Take | Use | Argument of string | Hold | Inert | Arm_share
 
+(* How a counted name's append is written (String_counts' one decision,
+   which Lower and Frees_runtime only carry out): [in_place], by append
+   with the name's own string as its site, in place when the runtime finds
+   the block on the heap and its count 0 (Roc's rule; whether a string is a
+   constant is the runtime's half of the test); else joined into a new
+   string, the old one dropped, and [old_held] when the old one takes a unit
+   while the right side runs (a global whose right side may drop it). *)
+type append_plan = { in_place : bool; old_held : bool }
+
 type t = {
   counting : bool;
   actions : action Nodes.t;
@@ -75,12 +84,14 @@ type t = {
   mutable needs_plans : bool;  (* a slotted array or object site may hold strings *)
   taken : (int, unit) Hashtbl.t;  (* a string site whose value a store takes at once: it keeps no slot *)
   slot_borrowed : (int, unit) Hashtbl.t;  (* a string site whose value a Borrowed local may name: its slot keeps it until a release *)
-  risky : unit Nodes.t;  (* a statement's expression that may drop a string while it runs (a dropping call, a drop point) *)
+  under_risk : unit Nodes.t;  (* a node of an expression that may drop a string while it runs (a dropping call, a drop point) *)
+  appends : append_plan Nodes.t;  (* a counted name's append, by its statement's expression: how Lower writes it *)
 }
 
 let none =
   { counting = false; actions = Nodes.create 1; holding = B.create 1; owned_conditionals = Nodes.create 1; site_kinds = Hashtbl.create 1;
-    drops = Hashtbl.create 1; needs_plans = false; taken = Hashtbl.create 1; slot_borrowed = Hashtbl.create 1; risky = Nodes.create 1 }
+    drops = Hashtbl.create 1; needs_plans = false; taken = Hashtbl.create 1; slot_borrowed = Hashtbl.create 1; under_risk = Nodes.create 1;
+    appends = Nodes.create 1 }
 
 (* Whether site [n] keeps a slot in its function (its newest value in a
    local, released at each return and at a statement's end): Escapes'
@@ -135,7 +146,7 @@ type walk = {
   locals : unit B.t;  (* every string local and parameter met *)
   called : (string, string list) Hashtbl.t;
   dropping : (string, unit) Hashtbl.t;  (* a function with a drop point of its own *)
-  mutable risky_now : bool;  (* the statement's expression being placed may drop a string while it runs *)
+  appends : (fn * expression * Binding.t * expression) list ref;  (* each `s += x` or `s = s + x` on a string name: its function, its statement's expression, s and x *)
 }
 
 (* A node's kind (Node_kinds), but a call typing keeps no shape for (a
@@ -223,11 +234,6 @@ let is_own_append binding (e : expression) : bool =
 
 let rec scanned w (f : fn) (e : expression) =
   (match e with
-   (* A global's append keeps no slot: the global holds its one unit. *)
-   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; _ } when is_global w f binding && is_text_binding w binding -> taken w e
-   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } when is_global w f binding && is_text_binding w binding && is_own_append binding value -> taken w value
-   | _ -> ());
-  (match e with
    | Assign { target = To_member _ | To_index _; operator = Set; value; _ } -> taken w value
    | Assign { target = To_member _; operator = Combine _; _ } -> taken w e
    | Array_lit (items, _) -> List.iter (function Single x -> taken w x | Spread _ -> ()) items
@@ -271,6 +277,14 @@ let given w (f : fn) binding source =
 
 let rec scanned_statement w (f : fn) (s : statement) =
   let expr = scanned w f in
+  (* A string name's append, kept for its plan (of_program). *)
+  (match s with
+   | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value; _ } as e) when is_text_binding w binding ->
+       w.appends := (f, e, binding, value) :: !(w.appends)
+   | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { right; _ } as value; _ } as e)
+     when is_text_binding w binding && is_own_append binding value ->
+       w.appends := (f, e, binding, right) :: !(w.appends)
+   | _ -> ());
   match s with
   | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator; value; _ } as e)
     when is_text_binding w binding && not (is_global w f binding) ->
@@ -332,7 +346,7 @@ let joined a b = if rank a >= rank b then a else b
 
 let rec value_class w (f : fn) (e : expression) : value =
   match e with
-  | Text _ | Template (_, [], _) -> Static
+  | _ when Constant_texts.is_constant e -> Static
   | Conditional (_, a, b) -> joined (value_class w f a) (value_class w f b)
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem w.facts.functions binding -> Owned
   | Name (_, Local { binding; _ }, _) ->
@@ -372,19 +386,19 @@ let rec contains_drop w (f : fn) (e : expression) : bool =
 
 let recorded w e action = if action <> Nothing then Nodes.replace w.t.actions e action
 
-let action_at w (place : place) (v : value) =
+let action_at w ~(risky : bool) (place : place) (v : value) =
   match place, v with
   | (Take | Arm_share), Owned -> Nothing
   | (Take | Arm_share), Static -> Nothing
   | (Take | Arm_share), _ -> Share
   | Use, Owned -> Drop_after
-  | Use, Heap_read when w.risky_now -> Share_drop_after
+  | Use, Heap_read when risky -> Share_drop_after
   | Use, _ -> Nothing
   | Argument _, Owned -> Drop_after
   (* A heap read given to a callee that may drop it, or in a statement that
      may drop it while it runs (a sibling argument's call): a unit for the
      statement. *)
-  | Argument g, Heap_read when drops w g || w.risky_now -> Share_drop_after
+  | Argument g, Heap_read when drops w g || risky -> Share_drop_after
   | Argument _, _ -> Nothing
   (* A string a for-of walks or a switch dispatches on outlives its
      statement: any but a constant or a new one takes a unit for the scope,
@@ -398,7 +412,7 @@ let action_at w (place : place) (v : value) =
 let rec placed w (f : fn) (place : place) (e : expression) =
   if is_text w e then begin
     let v = value_class w f e in
-    recorded w e (action_at w place v);
+    recorded w e (action_at w ~risky:(Nodes.mem w.t.under_risk e) place v);
     match e with
     | Conditional (test, a, b) ->
         placed w f Use test;
@@ -443,31 +457,56 @@ and inner w (f : fn) (e : expression) =
 and bound w (f : fn) binding value =
   if is_global w f binding || B.mem w.t.holding binding then placed w f Take value else placed w f Inert value
 
+(* The expressions a statement runs itself (its nested statements apart),
+   each a root of the risk rule: a node is under risk when its root may drop
+   a string while it runs (contains_drop). A statement's own last write to
+   a name is no drop under its reads: an assignment's root is its value. *)
+let roots (s : statement) : expression list =
+  let of_expression (e : expression) = match e with Assign { target = To_name _; value; _ } -> value | _ -> e in
+  match s with
+  | Expression e -> [ of_expression e ]
+  | Declare (_, declarators) -> List.filter_map (fun (d : declarator) -> d.init) declarators
+  | If (test, _, _) | While { test; _ } -> [ test ]
+  | For { test; update; _ } -> Long_lists.append (Option.to_list test) (Option.to_list (Option.map of_expression update))
+  | For_of { iterable; _ } -> [ iterable ]
+  | Return e -> [ e ]
+  | Switch { discriminant; cases; _ } -> discriminant :: List.filter_map (fun (c : case) -> c.test) cases
+  | Block_statement _ | Labelled _ | Function_declaration _ | Break _ | Continue _ | Empty | Throw _ | Try _ -> []
+
+(* The statements directly inside [s]. *)
+let inner_statements (s : statement) : statement list =
+  match s with
+  | If (_, yes, no) -> [ yes; no ]
+  | While { body; _ } | For_of { body; _ } -> [ body ]
+  | For { init; body; _ } -> [ init; body ]
+  | Block_statement { statements; _ } -> statements
+  | Switch { cases; _ } -> Long_lists.concat_map (fun (c : case) -> c.statements) cases
+  | Labelled (_, s) -> [ s ]
+  | Expression _ | Declare _ | Return _ | Function_declaration _ | Break _ | Continue _ | Empty | Throw _ | Try _ -> []
+
+(* Every node under a root that may drop, marked under risk. *)
+let rec risk_marked w (f : fn) (s : statement) =
+  List.iter
+    (fun root ->
+      if contains_drop w f root then begin
+        let rec mark (e : expression) = Nodes.replace w.t.under_risk e (); List.iter mark (children e) in
+        mark root
+      end)
+    (roots s);
+  List.iter (risk_marked w f) (inner_statements s)
+
 let rec placed_statement w (f : fn) ~result_text (s : statement) =
-  (* Each expression a statement runs, placed with its own riskiness. *)
-  let top ?key root place_it =
-    w.risky_now <- contains_drop w f root;
-    if w.risky_now then Nodes.replace w.t.risky (Option.value ~default:root key) ();
-    place_it ();
-    w.risky_now <- false
-  in
-  let use e = top e (fun () -> placed w f Use e) in
+  let use = placed w f Use in
   let statement = placed_statement w f ~result_text in
   match s with
-  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { operator = Add; right; _ } as value; _ } as e)
-    when is_text_binding w binding && is_own_append binding value ->
-      top ~key:e right (fun () -> bound w f binding value)
-  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } as e) -> top e (fun () -> bound w f binding value)
-  (* An append's own write is no drop under its right side: its risk is
-     its right side's. *)
-  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; value; _ } as e) when is_text_binding w binding ->
-      top ~key:e value (fun () -> placed w f Use value)
+  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> bound w f binding value
+  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; value; _ }) when is_text_binding w binding -> use value
   | Expression e -> use e
   | Declare (_, declarators) ->
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
-          | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> top init (fun () -> bound w f binding init)
+          | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> bound w f binding init
           | _, Some init -> use init
           | _, None -> ())
         declarators
@@ -479,12 +518,12 @@ let rec placed_statement w (f : fn) ~result_text (s : statement) =
       Option.iter (fun u -> statement (Expression u)) update;
       statement body
   | For_of { iterable; body; _ } ->
-      top iterable (fun () -> placed w f (if is_text w iterable then Hold else Use) iterable);
+      placed w f (if is_text w iterable then Hold else Use) iterable;
       statement body
   | Block_statement { statements; _ } -> List.iter statement statements
-  | Return e -> top e (fun () -> placed w f (if result_text then Take else Use) e)
+  | Return e -> placed w f (if result_text then Take else Use) e
   | Switch { discriminant; cases; _ } ->
-      top discriminant (fun () -> placed w f (if is_text w discriminant then Hold else Use) discriminant);
+      placed w f (if is_text w discriminant then Hold else Use) discriminant;
       List.iter (fun (c : case) -> Option.iter use c.test; List.iter statement c.statements) cases
   | Labelled (_, s) -> statement s
   | Function_declaration _ | Break _ | Continue _ | Empty | Throw _ | Try _ -> ()
@@ -492,13 +531,14 @@ let rec placed_statement w (f : fn) ~result_text (s : statement) =
 let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~passes ~scalars ~owned ~values : t =
   let t =
     { counting = true; actions = Nodes.create 256; holding = B.create 16; owned_conditionals = Nodes.create 4; site_kinds = Hashtbl.create 16;
-      drops = Hashtbl.create 16; needs_plans = false; taken = Hashtbl.create 16; slot_borrowed = Hashtbl.create 16; risky = Nodes.create 16 }
+      drops = Hashtbl.create 16; needs_plans = false; taken = Hashtbl.create 16; slot_borrowed = Hashtbl.create 16; under_risk = Nodes.create 64;
+      appends = Nodes.create 16 }
   in
   let sites = Array.of_list (Escapes.sites escapes) in
   let slotted_all = Array.mapi (fun n site -> is_slotted ~passes ~scalars ~owned n site) sites in
   let slotted n = slotted_all.(n) in
   let w =
-    { facts; escapes; values; owned; passes; sites; slotted; t; given = ref []; locals = B.create 16; called = Hashtbl.create 16; dropping = Hashtbl.create 16; risky_now = false }
+    { facts; escapes; values; owned; passes; sites; slotted; t; given = ref []; locals = B.create 16; called = Hashtbl.create 16; dropping = Hashtbl.create 16; appends = ref [] }
   in
   let start = { name = "_start"; is_start = true; statements = read.compilers_tree.statements; parameters = [] } in
   let functions =
@@ -540,17 +580,21 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~pa
         end)
       !(w.given)
   done;
-  (* A Holding local's append (`s += x`, `s = s + x`) is written in place
-     by Roc's rule (append, its count 0): its site keeps no slot, the local
-     holds the one unit. *)
+  (* Each counted name's append (a Holding local's, a global's): its plan,
+     the one decision of how it is written, and its site keeps no slot (the
+     name holds the one unit). In place unless its right side is no string,
+     or the name is a global whose right side may drop it (then the old
+     string holds a unit while the right side runs). *)
   List.iter
-    (fun (binding, source, _) ->
-      match source with
-      | Value (Assign { target = To_name _; operator = Combine Add; _ } as e)
-      | Value (Binary { operator = Add; left = Name (_, Local { binding = _; _ }, _); _ } as e)
-        when B.mem t.holding binding && is_own_append binding e -> taken w e
-      | _ -> ())
-    !(w.given);
+    (fun ((f : fn), (e : expression), binding, (right : expression)) ->
+      if is_global w f binding || B.mem t.holding binding then begin
+        let site = match e with Assign { operator = Set; value; _ } -> value | _ -> e in
+        taken w site;
+        let old_held = is_global w f binding && contains_drop w f right in
+        Nodes.replace t.appends e { in_place = is_text w right && not old_held; old_held }
+      end)
+    !(w.appends);
+  List.iter (fun (f : fn) -> List.iter (risk_marked w f) f.statements) all;
   (* The sites a Borrowed local may name (its value, an arm of it): their
      slots keep each value until a release (Escapes' frees). Every other
      slotted string site's slot drops its old value when it takes a new one
@@ -573,7 +617,9 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~pa
    a site a store takes at once keeps none. Lower's slots ask this. *)
 let is_slotted_site t ~passes ~scalars ~owned n site : bool = is_slotted ~passes ~scalars ~owned n site && not (Hashtbl.mem t.taken n)
 let is_taken t n : bool = Hashtbl.mem t.taken n
-let is_risky t e : bool = t.counting && Nodes.mem t.risky e
+(* The plan of a counted name's append, by its statement's expression; None
+   for any other statement. *)
+let append_plan t e = if t.counting then Nodes.find_opt t.appends e else None
 
 (* Whether site [n]'s slot drops its old string when it takes a new one: a
    string site no Borrowed local may name. *)

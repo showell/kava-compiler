@@ -2766,16 +2766,17 @@ let scalar_bound ctx binding (v : expression) =
 let scalar_slot ctx (slot : slot) =
   match slot with Local { binding; _ } when scalar_site ctx binding <> None -> Some binding | _ -> None
 
-let combined ?(counted = false) ctx place operator value_expression ~site ~position ~is_wanted =
+let combined ?(counted = false) ?(old_held = false) ctx place operator value_expression ~site ~position ~is_wanted =
   let kind = place_kind place in
   if kind = Value_kind.Text then begin
     (* `s += e`: s read first, then e, joined. A counted place takes the
        joined string as its holder (one more when its site's slot holds it
        too) and drops its old one. *)
     place_read ctx place;
-    (* A global's old value takes a unit while the right side runs (a call
-       there may give the global a new one), dropped by counted_written. *)
-    let is_global : bool = counted && (match place with Global_place _ -> true | Local_place _ -> false) in
+    (* The old value takes a unit while the right side runs when
+       String_counts' plan says so (a global a call there may give a new
+       value), the unit dropped once joined. *)
+    let is_global : bool = counted && old_held in
     if is_global then text_shared ctx;
     let a = piece_made ctx Value_kind.Text in
     let b = piece ctx value_expression in
@@ -2818,10 +2819,8 @@ let appended_site ctx (e : expression) =
   | None -> None
   | Some frees -> (
       match appended_shape ctx.shared.facts e with
-      | Some _ when (match e with
-                     | Assign { target = To_name (_, (Local { binding; _ } as slot), _); _ } ->
-                         String_counts.is_holding (counts ctx) binding || is_global_binding ctx (slot_binding slot)
-                     | _ -> false) -> None
+      (* A counted name's append is String_counts' to plan (append_plan). *)
+      | Some _ when String_counts.append_plan (counts ctx) e <> None -> None
       | Some (site, right) -> (
           let n = Escapes.site_index frees.escapes site in
           copy_answered ctx "Escapes.site_index" (n <> None);
@@ -2884,17 +2883,13 @@ let owner_given ctx binding right =
   local_get ctx fresh;
   place_written ctx place
 
-(* `s += x` or `s = s + x` on a counted place (a Holding local, or a
-   global the statement can't drop under it): append(s, x, s), the place's
-   own value its site, so the block is written in place when its count says
-   the place is its one holder, and else copied and the old one dropped
-   (Roc's rule; String_counts keeps the site no slot). *)
+(* `s += x` or `s = s + x` String_counts planned in place (its one
+   decision, append_plan): append(s, x, s), the place's own value its site;
+   append writes the block in place when it is on the heap and its count
+   says the place is its one holder, and else copies and drops the old. *)
 let counted_append ctx (e : expression) =
-  match appended_shape ctx.shared.facts e, e with
-  | Some (_, right), Assign { target = To_name (_, (Local { binding; _ } as slot), _); _ } ->
-      let place = place_of_binding ctx (slot_binding slot) in
-      if is_counted_place ctx binding place && not (is_global_binding ctx binding && String_counts.is_risky (counts ctx) e) then Some (place, right)
-      else None
+  match String_counts.append_plan (counts ctx) e, appended_shape ctx.shared.facts e, e with
+  | Some { in_place = true; _ }, Some (_, right), Assign { target = To_name (_, slot, _); _ } -> Some (place_of_binding ctx (slot_binding slot), right)
   | _ -> None
 
 let statement_expression ctx (e : expression) =
@@ -2934,7 +2929,8 @@ let statement_expression ctx (e : expression) =
           if is_counted_place ctx (slot_binding slot) place then counted_written ctx place else place_written ctx place
       | Combine op ->
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
-          combined ~counted:(is_counted_place ctx (slot_binding slot) place) ctx place op right ~site:(Some e) ~position ~is_wanted
+          let old_held = match String_counts.append_plan (counts ctx) e with Some p -> p.old_held | None -> false in
+          combined ~counted:(is_counted_place ctx (slot_binding slot) place) ~old_held ctx place op right ~site:(Some e) ~position ~is_wanted
       | Logically _ -> invalid_arg "Lower: a logical assignment")
   | Update { target = To_name (_, slot, _); step; position; _ } ->
       let place = place_of_binding ctx (slot_binding slot) in

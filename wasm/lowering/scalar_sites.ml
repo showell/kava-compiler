@@ -248,7 +248,6 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
          string field is given anything but a constant is never replaced:
          its field would be a local holding a counted string no scope drops.
          A constant needs no count (the code review's finding 3). *)
-      let is_constant (v : expression) : bool = match v with Text _ | Template (_, [], _) -> true | _ -> false in
       let text_keys b =
         match Program_facts.binding_kind facts b with
         | Some (Value_kind.Object fields) -> List.filter_map (fun (k, shape) -> if shape = Kava_types.Text then Some k else None) fields
@@ -262,10 +261,10 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
         && (List.exists
               (fun s ->
                 match s with
-                | Object_lit parts -> List.exists (function Field { key; value } -> List.mem key keys && not (is_constant value) | Object_spread _ -> true) parts
+                | Object_lit parts -> List.exists (function Field { key; value } -> List.mem key keys && not (Constant_texts.is_constant value) | Object_spread _ -> true) parts
                 | _ -> true)
               sites
-           || List.exists (fun (k, v) -> List.mem k keys && not (is_constant v)) (Option.value ~default:[] (B.find_opt w.field_values b)))
+           || List.exists (fun (k, v) -> List.mem k keys && not (Constant_texts.is_constant v)) (Option.value ~default:[] (B.find_opt w.field_values b)))
       in
       let is_refused : bool = List.exists (fun b -> B.mem w.refused b || is_owner b || has_counted_text_field b) group_list in
       match sites with

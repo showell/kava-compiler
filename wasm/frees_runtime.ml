@@ -157,7 +157,8 @@ let append_instructions ~allocate ~text_dropped ~heap_start =
     [ local_get sa; load_units; local_get xa; load_units; num I64_add; local_set units ];
     (* In place: s is the site's block, a heap block (never a constant, which
        a counted place's own value may be), its one holder (its count 0),
-       and its power of two holds both. *)
+       and its power of two holds both. The runtime half of String_counts'
+       append plan: which string a place holds is known only here. *)
     [ local_get s; local_get site; num I64_eq; local_get sa; load_count; num I32_eqz; num I32_and;
       local_get sa; i32_const heap_start; num I32_ge_u; num I32_and ];
     size joined;
