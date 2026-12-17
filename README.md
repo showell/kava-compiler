@@ -16,6 +16,8 @@ deleted on 2026-12-14 and are in git history (docs/PLAN.md).
 - `front_end/`: the lexer, parser, class desugaring, scope layout and
   name resolution, owned by hand.
 - `middle/`: kava's middle, written by hand (docs/MIDDLE.md).
+- `lowering_facts/`: the lowering's facts every backend reads (docs/X86.md).
+- `wasm/`: the wasm backend; `x86/`: the x86-64 backend (docs/X86.md).
 - `vm/`: the VM, owned by hand (docs/VM.md).
 - `commands/`: the programs a person runs (`tree`, `resolve_corpus`,
   `js_vm`, `js_canvas`); `checks/`: the oracle compares and invariant
@@ -37,6 +39,8 @@ deleted on 2026-12-14 and are in git history (docs/PLAN.md).
   roc-js-interpreter checkout; `scripts/oracle_coverage.shale` reports
   which token and node kinds they reach.
 - `docs/PLAN.md`: the plan for the port. `docs/GATES.md`: the gates.
+- `docs/X86.md`: the x86-64 backend: what it is, the facts it shares with
+  wasm and the obligations they put on every backend, and its steps.
 - `docs/LANGUAGE.md`: the reference for Kava as a language: what a program
   may write, what the compiler proves, what each refusal asks for, and
   whether each rule is built here, held by the oracles, or decided.
