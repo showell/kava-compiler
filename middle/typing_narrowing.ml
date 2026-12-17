@@ -25,7 +25,7 @@ let refined (facts : facts) (extra : facts) : facts =
 
 let joined (one : facts) (other : facts) : facts =
   B.merge
-    (fun _ a b -> match (a, b) with Some a, Some b -> Some (List.sort_uniq String.compare (a @ b)) | _ -> None)
+    (fun _ a b -> match (a, b) with Some a, Some b -> Some (List.sort_uniq String.compare (Long_lists.append a b)) | _ -> None)
     one other
 
 let killed (facts : facts) binding : facts = B.remove binding facts

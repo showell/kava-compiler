@@ -617,7 +617,7 @@ and union_field (state : State.t) ~code ~receiver ~key ~here (union : Kava_types
     match receiver with
     | Name (local, Local { binding; _ }, _) when Typing_narrowing.is_narrowable state binding -> (
       let tags = Typing_narrowing.tags_now state binding union in
-      let fields = List.map (fun tag -> Option.bind (Kava_types.tagged_variant union tag) (fun (v : Kava_types.variant) -> List.assoc_opt key v.payload)) tags in
+      let fields = Long_lists.map (fun tag -> Option.bind (Kava_types.tagged_variant union tag) (fun (v : Kava_types.variant) -> List.assoc_opt key v.payload)) tags in
       match fields with
       | Some first :: rest when List.for_all (fun field -> match field with Some each -> Kava_types.equal each first | None -> false) rest -> Declared first
       | _ -> refuse (Typing_texts.union_unnarrowed_refusal ~text:(spelling code) ~local ~key ~having union))
@@ -1940,7 +1940,7 @@ and statement (state : State.t) (code : Ast.statement) =
        | false, true -> after_yes
        | false, false -> Typing_narrowing.joined after_yes after_no)
   | While loop ->
-    let entry = loop_entered state (Typing_narrowing.assigned_in_expression loop.test @ Typing_narrowing.assigned [ loop.body ]) in
+    let entry = loop_entered state (Typing_narrowing.assigned [ Expression loop.test; loop.body ]) in
     ignore (free state loop.test);
     let proof = Typing_narrowing.proves state loop.test in
     if loop.order = Test_first then state.narrowed <- Typing_narrowing.refined state.narrowed proof.when_true else state.narrowed <- entry;
@@ -1948,8 +1948,8 @@ and statement (state : State.t) (code : Ast.statement) =
     state.narrowed <- entry
   | For loop ->
     statement state loop.init;
-    let parts = Option.to_list loop.test @ Option.to_list loop.update in
-    let entry = loop_entered state (List.concat_map Typing_narrowing.assigned_in_expression parts @ Typing_narrowing.assigned [ loop.body ]) in
+    let parts = List.filter_map (Option.map (fun (part : Ast.expression) : Ast.statement -> Expression part)) [ loop.test; loop.update ] in
+    let entry = loop_entered state (Typing_narrowing.assigned (loop.body :: parts)) in
     Option.iter (fun test -> ignore (free state test)) loop.test;
     (match loop.test with Some test -> state.narrowed <- Typing_narrowing.refined state.narrowed (Typing_narrowing.proves state test).when_true | None -> ());
     let in_body = state.narrowed in
