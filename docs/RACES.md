@@ -100,6 +100,23 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### The three races against Roc, full size, on the prod box, both flag sets (2026-12-17, night)
+
+kava-compiler 40f26b8d (if-conversion, range facts, outlining, the nibble lane's division and unroll, the division guard by divisor kind; f919db03 since, which changes no generated code); Roc 0.1.0_RC1, the same Roc sources; node v22.23.2; `run_wasm_race.shale race=<race>` (full size) on the prod box, one after another, a warm-up and 3 rounds each, the four runs taking turns. Every run matched its oracle.
+
+| race | size | flags | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|---|---|
+| nibble | 21,000 rounds | `--no-liftoff` | 10.88 s (2.8%) | 5.07 s (12.4%) | 53% faster |
+| nibble | 21,000 rounds | defaults | 16.51 s (3.0%) | 6.06 s (23.8%) | 63% faster |
+| squares | 400 maps | `--no-liftoff` | 8.83 s (7.2%) | 4.50 s (6.9%) | 49% faster |
+| squares | 400 maps | defaults | 10.61 s (12.5%) | 4.86 s (32.5%) | 54% faster |
+| fib | F(740,000) | `--no-liftoff` | 56.71 s (11.4%) | 25.56 s (10.9%) | 55% faster |
+| fib | F(740,000) | defaults | 98.28 s (1.9%) | 24.60 s (10.2%) | 75% faster |
+
+- **What moved since the 12-16 full-size verdicts** (same box, `--no-liftoff`): nibble from 97% slower to 53% faster, fib from 73% slower to 55% faster, squares from 2% slower (inside the spread) to 49% faster.
+- **Spreads:** the wide ones come from one round each (kava's nibble defaults 4.64 s against 6.06 and 6.08; squares defaults 6.09 s against 4.51 and 4.86); the medians are the verdicts.
+- **A regression found and fixed tonight:** removing W10's division guard (A0) made squares 47% slower; the guard is back for divisors the wasm doesn't carry as a constant (the division-guard entry below). These verdicts are after the fix.
+
 ### Outlining, kava against kava, on the prod box, both flag sets (2026-12-17)
 
 kava-this df4cb631 (Outlining, wasm/lowering/outlining.ml) against kava-base f9ec2f6d (the commit before); `run_focused_race.shale race=<race> base=<a checkout of f9ec2f6d>`, a warm-up and 3 rounds each, medians. Every run printed the same as the base's (nibble: its oracle).
