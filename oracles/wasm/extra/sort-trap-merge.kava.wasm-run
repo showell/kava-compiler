@@ -1,0 +1,3 @@
+100
+kava: toI32 of 2242927477 traps: no i32 holds it (sort-trap-merge.kava, line 8, column 20)
+[exit 1]

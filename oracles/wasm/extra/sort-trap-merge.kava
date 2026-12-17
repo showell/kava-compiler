@@ -1,0 +1,9 @@
+// A comparator that traps, at 64 items or more: kava's merge sort, the VM's,
+// whose comparisons are not V8's there, so the first that traps is the
+// VM's. toI32's message names the pair compared, a * 23860930 + b; it traps
+// once a is 90 or more.
+const xs: i64[] = [];
+for (let i: i64 = 0; i < 100; i++) xs.push((i * 37) % 101);
+console.log(xs.length);
+xs.sort((a, b) => (toI32(a * 23860930 + b) > -1 ? a - b : b - a));
+console.log("never printed");

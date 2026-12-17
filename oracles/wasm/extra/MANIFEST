@@ -81,6 +81,9 @@ range-step-past-two.kava
 set-has-built-keys.kava
 set-walk-live-string.kava
 short-circuit.kava
+sort-comparators.kava
+sort-trap-merge.kava
+sort-trap-short.kava
 string-joins.kava
 string-methods-stop-case.kava
 string-methods-stop-repeat-fraction.kava

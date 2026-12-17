@@ -201,6 +201,9 @@ oracles/wasm/extra/range-step-past-two.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/set-has-built-keys.kava	7 traps: 2 checked, 0 kept, 5 elided
 oracles/wasm/extra/set-walk-live-string.kava	1 traps: 0 checked, 0 kept, 1 elided
 oracles/wasm/extra/short-circuit.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/sort-comparators.kava	29 traps: 20 checked, 2 kept, 7 elided
+oracles/wasm/extra/sort-trap-merge.kava	8 traps: 6 checked, 0 kept, 2 elided
+oracles/wasm/extra/sort-trap-short.kava	8 traps: 6 checked, 0 kept, 2 elided
 oracles/wasm/extra/string-joins.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-methods-stop-case.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-methods-stop-repeat-fraction.kava	0 traps: 0 checked, 0 kept, 0 elided
