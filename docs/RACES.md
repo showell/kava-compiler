@@ -108,6 +108,20 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### Rocco against Roc, middle and full size, on the prod box, after value records phase 2 (2026-12-17)
+
+kava-compiler c5577427 (value records: records whose identity no program can observe live as wasm values, and arrays of them inline; a frame allocates nothing, memory flat at 0.5 MiB after the run at both sizes); Roc 0.1.0_RC1; node v22.23.2; `run_wasm_race.shale race=rocco [size=middle]`. Every run matched its oracle. Modules: roc-wasm 22,490 bytes, kava-wasm 32,829.
+
+| size | flags | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|---|
+| 3,000 rounds | `--no-liftoff` | 0.18 s (22.2%) | 0.18 s (38.9%) | the same, inside the spread |
+| 3,000 rounds | defaults | 0.14 s (28.6%) | 0.11 s (18.2%) | 21% faster, inside the spread |
+| 60,000 rounds | `--no-liftoff` | 0.96 s (26.0%) | 1.29 s (8.5%) | 34% slower |
+| 60,000 rounds | defaults | 1.52 s (7.2%) | 1.30 s (16.9%) | 14% faster, inside the spread |
+
+- **What moved today:** at 3,000 rounds kava-wasm took about 2.7 s on this box before value records; the full size could not run (out of memory at 4,500 rounds). The full size is now the verdict.
+- **The remaining `--no-liftoff` gap:** roc-wasm's frame uses SIMD (70 `f64x2` instructions); kava-wasm has none. Disclosed in benchmark_races/rocco/README.md as Roc's own speed-up.
+
 ### Rocco against Roc, middle size, on the prod box, after value records (2026-12-17)
 
 kava-compiler a5fc66a6 (value records, phase 1: records whose identity no program can observe kept off the heap); otherwise as the entry below. Every run matched.
