@@ -1,27 +1,67 @@
 -- product_purity_lint.shale: the product writes every byte itself, so no
--- code under x86/ or lowering_facts/ starts a program (the x86 design's
--- X1, "No toolchain in the product"; its X0/X1 review's finding 10). From
--- the repository's root:
+-- code under x86/ or lowering_facts/ can start a program or reach the
+-- system (the x86 design's X1, "No toolchain in the product"; the X0/X1
+-- review's finding 10, made allow-lists by the x21 review's F3). From the
+-- repository's root:
 --
 --   shale scripts/product_purity_lint.shale
 --
--- It reads each .ml under those folders (subfolders included) with its
--- comments blanked (scripts/ocaml_comments.shale, as the other lints read
--- them) and refuses `Sys.command`, any `Unix.` and `open_process`: GNU as
--- and objdump are the encoder's oracle in the checks (checks/), never in
--- the product. A folder that is gone, or a run that reads no file, fails
--- too. It prints `ok   product-purity lint: ...`, or each hit and fails.
+-- budget: steps=20000000
+-- (It spent about 2.6M steps over 32 files, most of it the per-line Sys
+-- search; the budget leaves room as the code grows.)
+--
+-- Two allow-lists, both failing closed:
+--
+-- - Every dune file under those folders (subfolders included): each name
+--   in its `(libraries ...)` must be in LIBRARIES, so unix, threads or any
+--   library that reaches the system can't arrive by a dune edit.
+-- - Every .ml under them, its comments blanked (scripts/ocaml_comments.shale,
+--   as the other lints read them): no `Sys` as a word at all (`Sys.`,
+--   `open Sys`, `module S = Sys`), so Stdlib's Sys.command can't be
+--   reached by another name. The allowed uses of Sys are none.
+--
+-- A folder that is gone, or a run that reads no file, fails too. GNU as
+-- and objdump stay the checks' oracle (checks/), never the product's. It
+-- prints `ok   product-purity lint: ...`, or each hit and fails.
 
 const WHO = "scripts/product_purity_lint.shale"
 use("./ocaml_comments.shale")
 const FOLDERS = {"x86", "lowering_facts"}
-const REFUSED = {"Sys.command", "Unix.", "open_process"}
+-- The libraries the product's code under FOLDERS may link: the front end,
+-- the middle, the lowering's facts and x86's own encoder.
+const LIBRARIES = {"compiler", "middle", "lowering_facts", "x86_backend"}
+
+-- Whether [list] holds [item].
+function contains_item(list, item)
+  for x in list do if x == item then return true end end
+  return false
+end
+
+-- The names in [text]'s (libraries ...) stanzas.
+function libraries_named(text)
+  local names = {}
+  local at = find(text, "(libraries")
+  while at ~= nil do
+    local close = find(text, ")", at)
+    if close == nil then fail(WHO .. ": a (libraries with no closing parenthesis") end
+    for w in words(sub(text, at + 10, close - 1)) do push(names, w) end
+    at = find(text, "(libraries", close)
+  end
+  return names
+end
 
 function main()
   local found = {}
   local files = 0
+  local dunes = 0
   for folder in FOLDERS do
     if not is_dir(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    for path in sort(glob(folder .. "/**/dune")) do
+      dunes = dunes + 1
+      for name in libraries_named(without_comments(read(path))) do
+        if not contains_item(LIBRARIES, name) then push(found, path .. ": links " .. name .. ", which LIBRARIES doesn't allow") end
+      end
+    end
     local paths = sort(glob(folder .. "/**/*.ml"))
     if #paths == 0 then fail(WHO .. ": no .ml file under " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
     for path in paths do
@@ -29,19 +69,17 @@ function main()
       local number = 0
       for l in lines(without_comments(read(path))) do
         number = number + 1
-        for word in REFUSED do
-          if contains(l, word) then push(found, path .. ":" .. number .. ": " .. trim(l) .. " (" .. word .. ")") end
-        end
+        if re_find(l, "(^|[^A-Za-z0-9_'.])Sys([^A-Za-z0-9_']|$)") ~= nil then push(found, path .. ":" .. number .. ": " .. trim(l) .. " (Sys)") end
       end
       yield()
     end
   end
-  if files == 0 then fail(WHO .. ": read no file: run it from the repository's root") end
+  if files == 0 or dunes == 0 then fail(WHO .. ": read no file: run it from the repository's root") end
   if #found > 0 then
     for f in found do print(f) end
-    fail(WHO .. ": " .. #found .. " sites start a program from the product (binutils belongs in checks/)")
+    fail(WHO .. ": " .. #found .. " sites reach past the product's allow-lists")
   end
-  print("ok   product-purity lint: no Sys.command, Unix. or open_process in " .. files .. " files of " .. join(FOLDERS, "/ and ") .. "/")
+  print("ok   product-purity lint: " .. dunes .. " dune files of " .. join(FOLDERS, "/ and ") .. "/ link only " .. join(LIBRARIES, ", ") .. "; no Sys in " .. files .. " files")
   return nil
 end
 

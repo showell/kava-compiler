@@ -679,10 +679,10 @@ function main()
     fail(WHO .. ": 2 stack-safe lint failed")
   end
   print("ok   2 " .. sub(stack_line.text, 6))
-  -- The product-purity lint (scripts/product_purity_lint.shale): no code
-  -- under x86/ or lowering_facts/ starts a program (Sys.command, Unix.,
-  -- open_process), so binutils stays the checks' oracle, never the
-  -- product's; about 0.1 s.
+  -- The product-purity lint (scripts/product_purity_lint.shale): code
+  -- under x86/ and lowering_facts/ links only an allow-list of libraries
+  -- and names no Sys, so binutils stays the checks' oracle, never the
+  -- product's; about 0.3 s.
   local purity = run({"shale", "scripts/product_purity_lint.shale"}, {timeout_ms = 60000, tail = 40})
   local purity_line = re_find(purity.out, "ok   [^\n]*")
   if purity.ended ~= "exit" or purity.code ~= 0 or purity_line == nil then
