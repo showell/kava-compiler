@@ -1,0 +1,16 @@
+// Master's split hole (the code review's finding 5, fixed by Pass_reset taking a
+// split off a pass's list): on master this prints 2999 in the plain build, every
+// pass reading a piece its pass handed back.
+// A split's piece the loop keeps in a name, read in the next pass.
+function main(): void {
+  let prev: string = "start";
+  let bad: i64 = 0;
+  for (let i: i64 = 0; i < 3000; i++) {
+    const p: string[] = ("x" + i + ",y").split(",");
+    const q = "QQ" + prev;
+    if (i > 0 && q !== "QQx" + (i - 1)) bad = bad + 1;
+    prev = p[0];
+  }
+  console.log(bad, prev);
+}
+main();

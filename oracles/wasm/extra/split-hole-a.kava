@@ -1,0 +1,16 @@
+// Master's split hole (the code review's finding 5, fixed by Pass_reset taking a
+// split off a pass's list): on master its poisoned build reads 0xFF bytes.
+// A split's piece kept in a name the loop outlives, then more strings made.
+function main(): void {
+  let a: string = "";
+  let bad: i64 = 0;
+  for (let i: i64 = 0; i < 3000; i++) {
+    const q = "QQQQQQQQQQ" + i;
+    if (i > 0 && a !== "x" + (i - 1)) bad = bad + 1;
+    const p: string[] = ("x" + i + ",y,z").split(",");
+    a = p[0];
+    bad = bad + q.length - q.length;
+  }
+  console.log(bad, a);
+}
+main();

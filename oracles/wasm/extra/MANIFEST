@@ -103,6 +103,8 @@ sort-comparators.kava
 sort-scratch-poison.kava
 sort-trap-merge.kava
 sort-trap-short.kava
+split-hole-a.kava
+split-hole-c.kava
 string-joins.kava
 string-methods-stop-case.kava
 string-methods-stop-repeat-fraction.kava
