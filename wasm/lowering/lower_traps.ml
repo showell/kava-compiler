@@ -199,7 +199,7 @@ let division_instructions e census (trap : Trap.t) ~constant_divisor =
 
 (* `a op b` of two i64s on the stack, checked by [trap]: `+`, `-`, `*`, `%`
    and their compound assignments. *)
-let binary_checked ?(constant_divisor = false) e census (trap : Trap.t) (operator : Ast.binary_operator) =
+let binary_checked ~constant_divisor e census (trap : Trap.t) (operator : Ast.binary_operator) =
   recorded census trap Checked;
   let integer_type = trap_integer_type trap in
   match operator, integer_type with
@@ -244,7 +244,7 @@ let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : 
 
 (* `a op b` of the two i64s on the stack, whose trap's check is not written (is_written): the plain
    instruction, its trap recorded Elided, since no check could fire. *)
-let elided ?(constant_divisor = false) e census trap (operator : Ast.binary_operator) =
+let elided ~constant_divisor e census trap (operator : Ast.binary_operator) =
   recorded census trap Elided;
   if operator = Remainder then division_instructions e census trap ~constant_divisor
   else

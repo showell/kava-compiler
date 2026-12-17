@@ -1,8 +1,9 @@
 (* Kava's integer divisions, divTrunc, divFloor and `%` (and `%=`), with
    their traps (W10): an i32's divided as wasm i32s, which give the same
-   answers and the same traps, and an i64's as i64s or, by a divisor that
-   isn't a literal, behind a run-time guard taking the i32 path when both
-   operands fit; the one home of that rule. Lower_traps records each
+   answers and the same traps, and an i64's as i64s or, by a divisor the
+   wasm doesn't carry as a constant where it is lowered, behind a run-time
+   guard taking the i32 path when both operands fit; the one home of that
+   rule. Lower_traps records each
    division's trap and finds its messages, then calls [divided] here.
 
    Integers are i64 at run time, and a 32-bit divide is cheaper than a
@@ -21,8 +22,8 @@
    2026-12-17, docs/RACES.md):
    - by a constant (below): as i64s alone. V8's TurboFan strength-reduces a
      constant divisor to a multiply and shifts, so there is no idiv for a
-     guard to save, and the guard's test and branch only cost (nibble 15%
-     faster without it);
+     guard to save, and the guard's test and branch only cost (nibble 14%
+     faster without it, docs/RACES.md's q201 entry);
    - by anything else: guarded at run time (W10): when both operands lie
      in [-2^30, 2^30) it takes the i32 path, else the i64 one. An i32 idiv
      is cheaper than an i64 one, and removing the guard made squares, which
@@ -46,10 +47,12 @@
 
    Which tests a division writes, and whether an I64 one is guarded, is
    one decision, [planned], from its divisor's range
-   (Range_facts.divisor_range; a whole literal's today): the zero test
-   only when the divisor may be 0, an I32 quotient's overflow test only
-   when it may be -1, and an I64 division guarded unless its divisor is
-   one known value. A division with neither test
+   (Range_facts.divisor_range; a whole literal's today) and the lowering
+   context's [constant_divisor] (Lower.is_carried_constant: a name bound
+   to a literal there): the zero test only when the range holds 0, an I32
+   quotient's overflow test only when it holds -1, and an I64 division
+   guarded unless its divisor is one known value or the wasm carries it
+   as a constant. A division with neither test
    can't trap, and Lower_traps records it Elided; [divided] writes what
    the plan says and never decides again.
 

@@ -285,7 +285,9 @@ item is a name in the tree.
 - **What the guard costs in counts:** COUNTED fell from 57 to 50 of 78 at or
   below Roc (seven division programs above), and nibble's counted
   instructions rose 53%; the timed races decide, so the guard stays.
-  Superseded on 2026-12-17: the prod box's q201 run (above) removed it.
+  Superseded on 2026-12-17: the prod box's q201 run (above) removed it, and
+  the same day it came back for divisors the wasm doesn't carry as a
+  constant (the entry "Division guard re-decided by the divisor's kind").
 - **Box:** steal at most 0.2%, others on core 1 at most 0.0%, load 0.28 to
   0.60; both printed `817015169 -451446`.
 

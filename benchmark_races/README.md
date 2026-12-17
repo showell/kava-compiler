@@ -29,7 +29,7 @@ run to run, so a small step shows in the count before it shows in the time:
 
 | program | what it times |
 |---|---|
-| `focused/division.kava` | divTrunc, divFloor and `%` on i32s and i64s, the i64s inside and past the 31-bit bound of W10's run-time guard, removed 2026-12-17 (wasm/lowering/narrow_division.ml) |
+| `focused/division.kava` | divTrunc, divFloor and `%` on i32s and i64s, the i64s inside and past the 31-bit bound of W10's run-time guard, which an i64 division by a divisor the wasm doesn't carry as a constant takes (wasm/lowering/narrow_division.ml) |
 | `focused/outlined_short_inner.kava` | Outlining's cost where it costs most: a main that runs once, its outer loop's every pass a call to the moved round, an inner loop of 2 passes over a tiny body (wasm/lowering/outlining.ml) |
 | `focused/outlined_few_rounds.kava` | Outlining searched again: 3 outer passes around a long middle loop, so the moved round's own middle loop moves too and leaves Liftoff |
 | `focused/array_stores.kava` | an i64[]'s item stores and reads in a hot loop, `a[i] = a[i] + b[i]` with no push: the fib study's cost (each store a call to the runtime's `array_word_store`, each read its header reloaded and its bounds checked) |

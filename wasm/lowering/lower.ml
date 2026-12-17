@@ -398,13 +398,13 @@ let bitwise ctx operator =
      | _ -> invalid_arg "Lower: not a bitwise operator");
   numeric ctx (if operator = Shift_right_unsigned then Numeric_op.I64_extend_i32_u else Numeric_op.I64_extend_i32_s)
 
-(* Whether the wasm carries [e] as a constant where it is lowered: a whole
-   literal, or a name bound to a literal (an unrolled copy's item, an
+(* Whether [e] is a name the wasm carries as a constant where it is
+   lowered: one bound to a whole literal (an unrolled copy's item, an
    inlined copy's Constant parameter: ctx.constants). The fact
-   Narrow_division.planned reads for its guard. *)
+   Narrow_division.planned reads for its guard; a literal divisor itself
+   is its range's one value there, so it has no arm here. *)
 let is_carried_constant ctx (e : expression) : bool =
   match e with
-  | Number (f, _) -> Float.is_integer f
   | Name (_, Local { binding; _ }, _) -> (match B.find_opt ctx.constants binding with Some (Number (f, _), _) -> Float.is_integer f | _ -> false)
   | _ -> false
 
@@ -413,7 +413,7 @@ let is_carried_constant ctx (e : expression) : bool =
    [is_wanted] picks (its operator's, or its compound assignment's or
    step's), when there is one. A division's [divisor], the right's
    expression, says whether the wasm carries it as a constant. *)
-let binary_applied ?divisor ctx (kind : Value_kind.t) operator ~position ~is_wanted =
+let binary_applied ~(divisor : expression option) ctx (kind : Value_kind.t) operator ~position ~is_wanted =
   if Node_kinds.is_bitwise operator then bitwise ctx operator
   else
   let constant_divisor : bool = match divisor with Some e -> is_carried_constant ctx e | None -> false in
@@ -721,7 +721,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       local_get ctx l;
       let before = match fixity with Postfix -> let b = new_local ctx field in add ctx (Wasm_instr.Local_tee (Local_index.of_int b)); Some b | Prefix -> None in
       known ctx ~kind:field (Number (1.0, Lexer.Integer));
-      binary_applied ctx field operator ~position ~is_wanted;
+      binary_applied ~divisor:None ctx field operator ~position ~is_wanted;
       (match before with
        | Some b -> local_set ctx l; local_get ctx b
        | None -> add ctx (Wasm_instr.Local_tee (Local_index.of_int l)));
@@ -738,7 +738,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
        end
        else begin
          known ctx ~kind:field right;
-         binary_applied ~divisor:right ctx field operator ~position ~is_wanted
+         binary_applied ~divisor:(Some right) ctx field operator ~position ~is_wanted
        end);
       add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
       Some field
@@ -945,7 +945,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       known ctx ~kind left;
       known ctx ~kind right;
       let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap ((Overflow | Remainder), _) -> true | _ -> false in
-      binary_applied ~divisor:right ctx kind operator ~position ~is_wanted;
+      binary_applied ~divisor:(Some right) ctx kind operator ~position ~is_wanted;
       Some kind
   (* If_conversion plans the form: both sides and i32.and or i32.or (booleans
      are 0 or 1, Value_kind), or the branch. *)
@@ -1336,7 +1336,7 @@ and field_combined ctx ~receiver ~key operator right ~position ~is_wanted =
    else begin
      local_get ctx before;
      known ctx ~kind:field right;
-     binary_applied ~divisor:right ctx field operator ~position ~is_wanted
+     binary_applied ~divisor:(Some right) ctx field operator ~position ~is_wanted
    end);
   let after = new_local ctx field in
   local_set ctx after;
@@ -1575,7 +1575,7 @@ let combined ctx place operator value_expression ~site ~position ~is_wanted =
   else begin
   place_read ctx place;
   known ctx ~kind value_expression;
-  binary_applied ~divisor:value_expression ctx kind operator ~position ~is_wanted;
+  binary_applied ~divisor:(Some value_expression) ctx kind operator ~position ~is_wanted;
   place_written ctx place
   end
 
@@ -1746,7 +1746,7 @@ let rec statement ctx (s : statement) =
       let place = place_of_binding ctx (slot_binding slot) in
       place_read ctx place;
       local_get ctx c;
-      binary_applied ctx Value_kind.I64 (match step with Increment -> Add | Decrement -> Subtract) ~position ~is_wanted:is_stepped_trap;
+      binary_applied ~divisor:None ctx Value_kind.I64 (match step with Increment -> Add | Decrement -> Subtract) ~position ~is_wanted:is_stepped_trap;
       place_written ctx place
   | If (test, yes, no) ->
       tested ctx test;

@@ -2,8 +2,9 @@
    instructions, written into a bare builder, held to the rule: an I32
    division divides as i32s alone, its quotient's -2^31 / -1 tested before
    the divide, a remainder with no such test; an I64 division by a
-   variable guarded at run time, its i32 path beside its i64 one, and by a
-   literal as i64s alone; the zero test first in each. Then the trap
+   divisor the wasm doesn't carry as a constant guarded at run time, its
+   i32 path beside its i64 one, and by a literal, an unrolled item or an
+   inlined constant parameter as i64s alone; the zero test first in each. Then the trap
    census of divisions the inliner copies. Its line:
    `WASM NARROW DIVISION: N of N cases`. *)
 
@@ -145,6 +146,10 @@ let () =
     (guards "function main(): void { const ds: i64[] = [1, 2, 3]; let t: i64 = 0; for (const d of ds) t = t + divTrunc(100, d); console.log(t); }\nmain();") "0";
   check "a divisor in a counted loop: guarded (main itself and its inlined copy in _start)"
     (guards "function main(): void { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + 100 % d; console.log(t); }\nmain();") "2";
+  check "an inlined constant parameter as the divisor: no guard in the copies (q itself, lowered alone, keeps its 1)"
+    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): void { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(x, 7); console.log(t); }\nmain();") "1";
+  check "near miss: the same called with a variable: guarded in q itself, main's copy and _start's"
+    (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): void { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(9, x); console.log(t); }\nmain();") "3";
   check "a literal divisor: no guard"
     (guards "function main(): void { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % 7; console.log(t); }\nmain();") "0";
   Printf.printf "WASM NARROW DIVISION: %d of %d cases\n" (!checks - !failures) !checks;
