@@ -58,11 +58,12 @@ let rec plain_chain (code : Ast.expression) : Ast.expression =
 let method_receiver (code : Ast.expression) =
   match code with Call { callee = Member { receiver = Name (name, _, _); _ }; _ } -> Some name | _ -> None
 
-(* A string or template literal's type: in typed code it is a `string`, as
-   a typed string is, so a local it starts infers `string`, a comparison
-   with a number is refused, and its methods' answers are typed; in untyped
-   code it stays JavaScript's own. *)
-let text_literal (state : State.t) : known = if State.is_typed_code state then Declared Text else Plain Text
+(* The type of a value that is text by construction (a string or template
+   literal, `String(n)`'s answer, `typeof`'s answer): in typed code it is a
+   `string`, as a typed string is, so a local it starts infers `string`, a
+   comparison with a number is refused, and its methods' answers are typed;
+   in untyped code it stays JavaScript's own. *)
+let made_text (state : State.t) : known = if State.is_typed_code state then Declared Text else Plain Text
 
 (* The answer of a method of an array written with no typed place whose
    items agree on one scalar type kava proves (Typing_reads.agreed_item):
@@ -286,7 +287,7 @@ and elements_walked state (items : Ast.element list) = List.iter (fun (item : As
 and expression (state : State.t) (code : Ast.expression) (want : want) : known =
   match code with
   | Number (value, spelling) -> Typing_reads.literal state ~value ~spelling ~want
-  | Text _ -> text_literal state
+  | Text _ -> made_text state
   | Template (_, parts, _) ->
     let here = state.here in
     List.iter
@@ -294,7 +295,7 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
         let known = free state part in
         Typing_arguments.operands_coerced state ~site:Slot ~operands:[ (part, known) ] ~at:(start_place part here))
       parts;
-    text_literal state
+    made_text state
   | Boolean _ -> Plain Boolean
   | Null -> unknown (Named "null") Fits_no_type
   | Undefined -> unknown (Named "undefined") Fits_no_type
@@ -812,7 +813,7 @@ and unary (state : State.t) ~(operator : Ast.unary_operator) ~operand ~at ~span 
     Plain Boolean
   | Type_of, _ ->
     ignore (free state operand);
-    Plain Text
+    made_text state
   | Plus, _ -> (
     let known = free state operand in
     Typing_arguments.operands_coerced state ~site:Signed ~operands:[ (operand, known) ] ~at;
@@ -1286,7 +1287,7 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
        | Global _ | Undeclared -> ignore (builtin_read state ~builtin:(Of_global name) ~arguments ~at ~receiver:Unspelled)
        | _ -> untyped_reached state ~values:arguments ~place:(Untyped_code name));
       match (name, slot) with
-      | "String", Global _ -> Plain Text
+      | "String", Global _ -> made_text state
       | "Number", Global _ -> Plain Number
       | _, (Global _ | Undeclared) -> (
         match Builtin_table.answer (Of_global name) with Some shape -> Plain shape | None -> unknown (Written code) (Unanswered name))

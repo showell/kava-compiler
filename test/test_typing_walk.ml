@@ -458,6 +458,15 @@ let () =
   same_text "a string literal subtracted is refused, naming no conversion" (outcome (typed "  console.log(\"a\" - 1);\n"))
     "kava: type: `\"a\" - 1` subtracts string and number, two types, and an operator takes two values of one type: give both values one type (line 2, column 19)";
   same_text "near miss: a string literal plus a number concatenates" (outcome (typed "  console.log(\"a\" + n);\n")) "ok";
+  same_text "String(n) compared with a number is refused" (outcome (typed "  console.log(String(n) === 1);\n"))
+    "kava: type: `String(n) === 1` compares string and number: convert one (`String(1)`) (line 2, column 15)";
+  same_text "near miss: String(n) compared with a string compiles" (outcome (typed "  console.log(String(n) === \"1\");\n")) "ok";
+  same_text "a local String(n) starts infers string" (outcome (typed "  let t = String(n);\n  t = 1;\n"))
+    "kava: type: `1` is an integer literal, and `t` is string, the type its declaration at line 2 gave it: write the value to a local of its own (line 3, column 3)";
+  same_text "typeof's answer compared with a number is refused" (outcome (typed "  console.log(typeof n === 1);\n"))
+    "kava: type: `typeof n === 1` compares string and number: convert one (`String(1)`) (line 2, column 15)";
+  same_text "near miss: typeof's answer compared with a string compiles" (outcome (typed "  console.log(typeof n === \"number\");\n")) "ok";
+  same_text "near miss: in untyped code, String(n) and typeof compare as JavaScript's" (outcome "let n = 1;\nconsole.log(String(n) === 1, typeof n === 1);\n") "ok";
   same_text "a string literal passed to an i64 parameter is refused"
     (outcome "function h(a: i64): i64 {\n  return a;\n}\nconsole.log(h(\"a\"));\n")
     "kava: type: `\"a\"` is string, and `h`'s parameter `a` is i64: type `h`'s parameter `a` as `string` (line 4, column 14)";
