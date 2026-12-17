@@ -177,6 +177,7 @@ type state = {
   local_inits : expression Program_facts.Binding_table.t;  (* a function's local: its declaration's value *)
   reassigned : unit Program_facts.Binding_table.t;  (* every binding an assignment writes *)
   mutable returns : (int * expression) list;  (* each function's returned values: its unit and the value *)
+  mutable arguments_given : (int * int * expression) list;  (* each argument of a call of a top-level function: the callee's unit, the parameter's number, the argument *)
   mutable growths : (int * expression) list;  (* each growth site (a push's, an unshift's, the frames' walk's Map or Set put's): its node and its receiver *)
   is_frames : bool;  (* the frames' walk (of_frames), which alone makes a Map's or Set's growth a site *)
 }
@@ -564,6 +565,7 @@ and plain_value st u (e : expression) : int option =
       end;
       let parameters = st.units.(callee).parameter_nodes in
       elements_walked arguments ~each:(fun number a ->
+          st.arguments_given <- (callee, number, a) :: st.arguments_given;
           (match value st u a with
            | Some v ->
                me.passed <- v :: me.passed;
@@ -808,7 +810,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
     { facts; values; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
       bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; written_by_functions = Program_facts.Binding_table.create 8; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64; boxes = Physical.create 16; near = None; lent = Program_facts.Binding_table.create 8;
-      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; growths = [];
+      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; arguments_given = []; growths = [];
       is_frames = (match context with Whole_program -> false | Frames_only _ -> true) }
   in
   (* Every function's parameters and return class first: calls name them. *)
@@ -899,12 +901,25 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
   (match context with
    | Whole_program -> ()
    | Frames_only _ ->
-       (* A block the call itself makes, whatever its class: a literal, a
-          new Map or Set, a call of a function whose every answer is one,
-          or a local declared as one and never assigned. The functions
-          found least fixed point first: a function joins once each of
-          its answers is new, so a recursive one is never assumed. *)
+       (* A block a frame's call made, whatever its class: a literal, a new
+          Map or Set, a call of a function whose every answer is one, a
+          local declared as one and never assigned, or a parameter every
+          call in the frames gives one (never an export's: the page calls
+          those). The answers are found least fixed point: a function joins
+          once each of its answers is new, so a recursive one is never
+          assumed. The parameters greatest: every parameter given at least
+          one argument starts new, and one leaves when an argument isn't;
+          what remains is sound, since a value reaching a parameter came
+          into the cycle of calls through some argument outside it, and
+          every such argument is new. Each round of parameters may add
+          answers, so the two repeat until the answers stop growing. *)
        let new_answers = Hashtbl.create 16 in
+       let new_parameters = Hashtbl.create 16 in
+       let parameter_at = Program_facts.Binding_table.create 16 in
+       Array.iteri
+         (fun i (f : Program_facts.top_function) ->
+           List.iteri (fun number _ -> Program_facts.Binding_table.replace parameter_at (Binding.nth f.definition.base number) (i + 1, number)) f.definition.parameters.names)
+         functions;
        let rec is_new_block (e : expression) : bool =
          match e with
          | Array_lit _ | Object_lit _ | New _ -> true
@@ -912,22 +927,48 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
              match Program_facts.Binding_table.find_opt st.function_units binding with Some c -> Hashtbl.mem new_answers c | None -> false)
          | Name (_, Local { binding; _ }, _) -> (
              (not (Program_facts.Binding_table.mem st.reassigned binding))
-             && match Program_facts.Binding_table.find_opt st.local_inits binding with Some init -> is_new_block init | None -> false)
+             &&
+             match Program_facts.Binding_table.find_opt parameter_at binding with
+             | Some key -> Hashtbl.mem new_parameters key
+             | None -> ( match Program_facts.Binding_table.find_opt st.local_inits binding with Some init -> is_new_block init | None -> false))
          | _ -> false
        in
        let returns = Hashtbl.create 16 in
        List.iter (fun (u, e) -> Hashtbl.add returns u e) st.returns;
-       let added = ref 1 in
-       while !added > 0 do
-         added := 0;
-         Array.iteri
-           (fun u _ ->
-             let answers = Hashtbl.find_all returns u in
-             if u > 0 && answers <> [] && (not (Hashtbl.mem new_answers u)) && List.for_all is_new_block answers then begin
-               Hashtbl.replace new_answers u ();
-               incr added
-             end)
-           st.units
+       let given = Hashtbl.create 16 in
+       let given_keys = Hashtbl.create 16 in
+       List.iter (fun (c, number, a) -> Hashtbl.add given (c, number) a; Hashtbl.replace given_keys (c, number) ()) st.arguments_given;
+       let candidates =
+         Hashtbl.fold (fun ((c, _) as key) () keys -> if List.mem st.units.(c).name facts.exports then keys else key :: keys) given_keys []
+       in
+       let answers_before = ref (-1) in
+       while Hashtbl.length new_answers > !answers_before do
+         answers_before := Hashtbl.length new_answers;
+         Hashtbl.reset new_parameters;
+         List.iter (fun key -> Hashtbl.replace new_parameters key ()) candidates;
+         let removed = ref 1 in
+         while !removed > 0 do
+           removed := 0;
+           List.iter
+             (fun key ->
+               if Hashtbl.mem new_parameters key && not (List.for_all is_new_block (Hashtbl.find_all given key)) then begin
+                 Hashtbl.remove new_parameters key;
+                 incr removed
+               end)
+             candidates
+         done;
+         let added = ref 1 in
+         while !added > 0 do
+           added := 0;
+           Array.iteri
+             (fun u _ ->
+               let answers = Hashtbl.find_all returns u in
+               if u > 0 && answers <> [] && (not (Hashtbl.mem new_answers u)) && List.for_all is_new_block answers then begin
+                 Hashtbl.replace new_answers u ();
+                 incr added
+               end)
+             st.units
+         done
        done;
        List.iter (fun (grown, receiver) -> if not (is_new_block receiver) then Hashtbl.replace growths_of_start_blocks grown ()) st.growths;
        List.iter

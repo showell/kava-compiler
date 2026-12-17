@@ -39,7 +39,9 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
   let facts = Program_facts.of_read ~exports read in
   let exported = Program_facts.is_exported facts in
   match
-    Result.bind (Lower_refusals.check facts read.compilers_tree read.program_traps) (fun () -> Lower_exports.check facts)
+    Result.bind
+      (Result.bind (Lower_refusals.check facts read.compilers_tree read.program_traps) (fun () -> Lower_exports.check facts))
+      (fun () -> Lower_exports.page_checked read facts)
   with
   | Error refusal -> Error refusal
   | Ok () ->
@@ -392,8 +394,9 @@ let compiled ~file ~exports ~free_body text =
 (* The analyses' facts of a program the lowering accepts (its refusals and
    the export boundary's checks passed), for the review dump and the unit
    plants: the program read, its facts and its escape facts; or the text
-   of what stopped it. Lower_exports.page_checked is not called by
-   module_of_read yet (it waits on corner's fonts built in `_start`). *)
+   of what stopped it. The page contract (Lower_exports.page_checked,
+   which module_of_read holds a module with exports to) is left out, so a
+   plant can read its verdict apart. *)
 let analysed ~file ~exports text =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) -> Error ("kava refused: " ^ refusal.why)

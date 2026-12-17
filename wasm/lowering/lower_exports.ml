@@ -29,7 +29,7 @@
    function), `memory`; then each name the caller gave and, with any,
    `heap` (global 0, the heap's next address).
 
-   The page's contract, which the lowering doesn't yet check. The page
+   The page's contract, which the lowering checks. The page
    calls `_start` once, reads `heap`, makes its buffer once a size, and
    before each frame sets `heap` back to just past the buffer (to `_start`'s
    mark for a new size). So:
@@ -43,11 +43,8 @@
    - W8's page_checked (below, from Escapes' frames context) finds what
      breaks it: a site in a function an export reaches whose value may be
      kept where `_start`'s values live (Into_global), a push's growth of
-     a `_start` array among them. The lowering doesn't call it yet: it
-     refuses corner_page's font path (font_ready's growth, under a guard
-     that is false after `_start`), until corner builds its fonts in
-     `_start`. Until then the page convention is the programmer's to
-     keep. *)
+     a `_start` array, or a put's of a `_start` Map or Set, among them.
+     Program_module refuses such a module. *)
 
 type refusal = Lower_refusals.refusal
 
@@ -202,7 +199,7 @@ let section ~start_index (boundary : boundary) : Wasm_module.export list =
          (Long_lists.map (fun (name, index) -> { Wasm_module.export_name = name; target = Function (Func_index.of_int index) }) boundary.named)
          [ { export_name = heap_name; target = Global (Global_index.of_int 0) } ])
 
-(* Not called yet (the header says why). It reads the frames' own escape
+(* Program_module's check of every module with exports. It reads the frames' own escape
    facts (Escapes.of_frames), never the whole program's: there a function
    `_start` calls to build a global (campfire's vec3, queens' beat_event)
    has its return class joined with that global, and every frame's call

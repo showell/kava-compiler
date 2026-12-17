@@ -227,6 +227,12 @@ let refusal_of text =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
+let lowered_page text ~exports =
+  match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing text with
+  | Compiled _ -> "compiled"
+  | Kava_refused why -> "kava refused: " ^ why
+  | Lowering_refused refusal -> refusal.what
+
 let page text ~exports =
   let read, facts, _ = analysed ~exports text in
   match Lower_exports.page_checked read facts with Ok () -> "kept" | Error r -> r.what
@@ -425,8 +431,8 @@ let () =
   check_text "an inner loop's site sees what the outer loop's next pass reads first" (live_names outer ~owner:"f" Text_joined) "held";
   let outer_written = "function f(n: number): i64 {\n  let held: string = \"h\";\n  let t: i64 = 0;\n  for (let i: number = 0; i < n; i++) {\n    held = \"g\";\n    t = t + held.length;\n    for (let j: number = 0; j < 2; j++) {\n      const s: string = \"x\" + j;\n      t = t + s.length;\n    }\n  }\n  return t;\n}\nconsole.log(f(3));" in
   check_text "near miss: written before it is read on the next pass, it is not live" (live_names outer_written ~owner:"f" Text_joined) "";
-  (* The page contract (Lower_exports.page_checked; not yet called by the
-     lowering, which waits on corner's fonts built in `_start`). *)
+  (* The page contract (Lower_exports.page_checked, which the lowering
+     holds every module with exports to). *)
   check_text "a frame's push onto a `_start` array is refused"
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
@@ -495,16 +501,33 @@ let () =
   check_text "near miss: a maker that may answer the global, its answer written, is refused"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { if (t > 5) return G; return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `make`: returned, into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  (* The corpus's pages: campfire's and queens' frames keep the contract;
-     corner's fonts are built in `_start` now, and its next refusal is
-     codes_digits' growth of its parameter, which the frames' calls give
-     only new arrays but which shares its class with REPLAY_CODES. *)
+  (* A parameter every call in the frames gives a new block (greatest
+     fixed point, so a recursive helper's own pass-through stays new), its
+     class one with a global's through another helper: corner's
+     codes_digits. *)
+  check_text "a recursive helper growing its parameter, which the frames give only a new array: kept"
+    (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction fill(out: number[], n: number): void { if (n > 0) fill(out, n - 1); out.push(n); }\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(t: number): number { const mine: number[] = []; fill(mine, 2); return len(mine) + len(G) + t; }\nconsole.log(draw(1));")
+    "kept";
+  check_text "near miss: a frame also giving it the global is refused"
+    (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction fill(out: number[], n: number): void { if (n > 0) fill(out, n - 1); out.push(n); }\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(t: number): number { const mine: number[] = []; fill(mine, 2); fill(G, 1); return len(mine) + len(G) + t; }\nconsole.log(draw(1));")
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `fill`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: an export's own parameter is the page's, never new"
+    (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(xs: number[]): number { xs.push(1); return len(xs) + len(G); }\nconsole.log(draw([2]));")
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  (* The lowering holds a module with exports to the contract. *)
+  check_text "the lowering refuses a page breaking the contract"
+    (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nconsole.log(draw(1));")
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: the lowering compiles a page keeping it"
+    (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [1];\nfunction draw(t: number): number { const xs: number[] = []; xs.push(t); return HELD[0] + toNumber(xs.length); }\nconsole.log(draw(1));")
+    "compiled";
+  (* The corpus's pages: each one's frames keep the contract (corner's
+     fonts built in `_start`; its codes_digits grows a parameter the
+     frames give only new arrays, one class with REPLAY_CODES). *)
   let corpus_page name = page (read_text ("../oracles/wasm/programs/canvas/" ^ name ^ ".kava")) in
   check_text "campfire_page keeps the page contract" (corpus_page "campfire_page" ~exports:[ "buffer"; "draw" ]) "kept";
   check_text "queens_page keeps the page contract" (corpus_page "queens_page" ~exports:[ "state_numbers"; "plan_numbers" ]) "kept";
-  check_text "corner_page's digits parameter, one class with a global"
-    (corpus_page "corner_page" ~exports:[ "buffer"; "draw" ])
-    "a value made during a page's call and kept where `_start`'s values live (a push growth in `codes_digits`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "corner_page keeps the page contract" (corpus_page "corner_page" ~exports:[ "buffer"; "draw" ]) "kept";
   check_text "a frame storing a global's value into its own object is kept"
     (page ~exports:[ "draw" ]
        "type W = { xs: number[] };\nconst G: number[] = [1];\nfunction draw(t: number): number { const w: W = { xs: G }; return w.xs[0] + t; }\nconsole.log(draw(1));")
