@@ -20,10 +20,10 @@ wasm race's own record.
 |---|---|
 | `benchmark_kava_programs/rocco.kava` | the kava contestant, a port of roc-js-interpreter's benchmark_roc_programs/rocco.roc with RoccoVector.roc, RoccoRotation.roc and RoccoPose.roc (Rocco's packages/linalg/ Vec3, Quat and Pose at b1194ae, in F64), a copy of its corpus program `oracles/wasm/extra/rocco.kava` (held to it byte for byte by run_wasm_race.shale) |
 | `benchmark_roc_programs/rocco_wasm.roc`, `RoccoVector.roc`, `RoccoRotation.roc`, `RoccoPose.roc` | the Roc contestant: rocco.roc's definitions byte for byte, its `main!` made `race_bytes` on wasm_platform/, and its three Rocco files byte for byte (benchmark_races/README.md, "What is where") |
-| `benchmark_races/wasm_race_contestants.shale` | the RACES entry (`40 63 1000`, `3000 63 1000`, `60000 63 1000`) and `ROCCO_CHECKSUMS`, the oracle |
+| `benchmark_races/wasm_race_contestants.shale` | the RACES entry (`40 63 1000`, `300 63 1000`, `60000 63 1000`) and `ROCCO_CHECKSUMS`, the oracle |
 
     shale benchmark_races/run_wasm_race.shale race=rocco size=small    # a check
-    shale benchmark_races/run_wasm_race.shale race=rocco size=middle   # 3,000 rounds: a provisional verdict, until the full size
+    shale benchmark_races/run_wasm_race.shale race=rocco size=middle   # 300 rounds: a provisional verdict, until the full size
 
 The port compiles since item loans part B landed (master d9133a7f). The
 corpus copy runs at `2 63 1000` in scripts/wasm_programs_compare.shale.
@@ -35,7 +35,8 @@ the run is the full size.
 | size | arguments | checksum |
 |---|---|---|
 | small | `40 63 1000` | -27649710216 |
-| medium (the race's `middle`) | `3000 63 1000` | -2182098052971 |
+| middle | `300 63 1000` | -205615632042 |
+| roc-js-interpreter's medium, not raced (memory, below) | `3000 63 1000` | -2182098052971 |
 | full | `60000 63 1000` | -42564921633626 |
 
 **The oracle** is node over the port's strip (each run prints
@@ -59,26 +60,32 @@ about 1 MB a round: node's peak was 93 MB at 40 rounds, 364 MB at 300,
 1.1 GB at 1,000, 2.1 GB at 2,000, 3.1 GB at 3,000 and 3.7 GB at 3,500, and
 at 4,500 the module stops, `kava: out of memory: the heap can't grow past
 what wasm32's memory holds` (/usr/bin/time, `--no-liftoff`, 2026-12-17).
-roc-wasm's peak is 53 MB at every size, 60,000 rounds included. The middle
-size is 3,000 rounds, roc-js-interpreter's medium and the most that fits;
-60,000 waits on kava-wasm's frees of a call's result (or small records
+roc-wasm's peak is 53 MB at every size, 60,000 rounds included. **The
+middle size is 300 rounds** (kava-wasm's peak 355 MiB), not roc-js-interpreter's
+medium of 3,000, which fits wasm32 but peaks at 3.1 GB: the prod box, where
+verdicts are timed, also serves a live site, so no run there takes
+gigabytes until kava-wasm frees returned records. 60,000 waits on kava-wasm's frees of a call's result (or small records
 returned without the heap), and the frees at the store.
 
-**The middle size carries little start-up.** roc-wasm's module is 22 KB and
-kava-wasm's 29 KB, so neither side's compile is a large share; roc-wasm's
-whole run at 3,000 rounds is 0.14 s, about 0.12 s of it the process's
-start (its time at 1 round).
+**The middle size is mostly roc-wasm's start-up.** roc-wasm's module is 22
+KB and kava-wasm's 29 KB, so neither side's compile is a large share, but
+roc-wasm's whole run at 300 rounds is 0.13 s, about 0.12 s of it the
+process's start (its time at 1 round). So the middle verdict understates
+the gap; each is read beside the per-round figure (below), and the full
+size is the honest verdict.
 
 ## A first timing, on this box (2026-12-17, not the verdict)
 
-`run_wasm_race.shale race=rocco size=middle box=here` at b9e5ffcf (Roc
-0.1.0_RC1, node v22.23.2, load 0.44 to 0.56, steal at most 0.3%), a
-warm-up and 3 rounds each, every run matched. Medians of 3:
+`run_wasm_race.shale race=rocco size=middle box=here` (Roc 0.1.0_RC1,
+node v22.23.2, steal at most 0.3%), a warm-up and 3 rounds each, every
+run matched. Medians of 3:
 
-| flags | roc-wasm median (spread) | kava-wasm median (spread) | ratio |
-|---|---|---|---|
-| `--no-liftoff` | 0.14 s (45.8%) | 2.85 s (22.4%) | kava-wasm 20.06x slower |
-| defaults | 0.15 s (4.7%) | 2.77 s (1.5%) | kava-wasm 18.72x slower |
+| rounds | flags | roc-wasm median (spread) | kava-wasm median (spread) | ratio |
+|---|---|---|---|---|
+| 300 (the middle) | `--no-liftoff` | 0.13 s (9.2%) | 0.48 s (19.3%) | kava-wasm 3.66x slower |
+| 300 (the middle) | defaults | 0.12 s (31.4%) | 0.40 s (42.3%) | kava-wasm 3.36x slower |
+| 3,000 (an earlier middle, at b9e5ffcf) | `--no-liftoff` | 0.14 s (45.8%) | 2.85 s (22.4%) | kava-wasm 20.06x slower |
+| 3,000 (an earlier middle, at b9e5ffcf) | defaults | 0.15 s (4.7%) | 2.77 s (1.5%) | kava-wasm 18.72x slower |
 
 Past the start-up the gap is wider: roc-wasm ran 60,000 rounds in 1.08 s
 (about 16 µs a round), kava-wasm about 0.9 ms a round (its 3,000-round
@@ -123,5 +130,5 @@ and their order; the parent's index, `divTrunc(i - 1, 2)` against Roc's
 6. **The routines the race doesn't call** (`subtract`, `negate`, `lerp`, `conjugate`, `from_yaw`, `from_axis_angle`, `relative`, the constants) and the three files' expects are not ported; Roc's build drops what `main!` doesn't reach.
 7. **The arguments' error paths.** With none, Roc crashes with its usage line; kava runs the full size, as city's and bank's ports do. kava reads each size with `toI64(Number(...))`, so it accepts `1e3`, `0x10` and spaces around the digits, which Roc's `U64.from_str` refuses, and a fraction traps where Roc crashes. A size below 1, a negative one included: Roc crashes (`U64.from_str` refuses a negative); typed kava can't exit, so it prints the usage line and runs no frame. The race always gives three plain whole numbers, so only error paths differ.
 8. **Index checks.** Roc's `item_at` crashes on a miss, kava's read traps; both check every read. A loan keeps the read's bounds test (ITEM_LOANS.md, "Cost").
-9. **Floats.** Both are F64; `Math.sqrt` and `F64.sqrt` are wasm's `f64.sqrt`, `Math.abs` and `F64.abs` its `f64.abs`, and wasm has no fused multiply-add. Whether Roc's wasm32 build uses simd128 (its x86 build vectorised the point loop with AVX2) is to be checked when its contestant is built.
+9. **Floats.** Both are F64; `Math.sqrt` and `F64.sqrt` are wasm's `f64.sqrt`, `Math.abs` and `F64.abs` its `f64.abs`, and wasm has no fused multiply-add. **Roc's wasm32 build uses simd128; kava-wasm's doesn't.** In roc-wasm's module (wasm-dis, 2026-12-17) the whole race is inlined into one function, which holds 70 `f64x2` arithmetic instructions (35 `mul`, 21 `add`, 14 `sub`), with 45 `v128` loads and stores and 13 shuffles, beside 449 scalar `f64` ones: LLVM's vectoriser pairs lanes of the vector math, as its x86 build did with AVX2. Which loops the pairs sit in was not traced. kava-wasm's module has no `v128` instruction. Each `f64x2` lane rounds as its scalar twin does and none is fused (no relaxed-SIMD), so the checksums agree; it is Roc's compiler's own speed-up, part of the race, and a cost to kava.
 10. **Output.** kava prints each line with `console.log`; Roc answers its bytes at the end. Two lines, so neither costs.
