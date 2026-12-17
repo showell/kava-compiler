@@ -1,0 +1,33 @@
+-- x86_encodings.shale: the x86 encoder (x86/encode.ml) held to GNU
+-- binutils both ways, binutils being the oracle here and never in the
+-- product (the x86 design's X1). From the repository's root:
+--
+--   shale scripts/x86_encodings.shale
+--
+-- checks/x86_encodings.exe writes its cases into a fresh scratch folder:
+-- the Intel-syntax text of each case GNU as can assemble (cases.s), our
+-- bytes for each (forward.txt), and our assembled block of every case
+-- (cases.bin, the label cases reaching its first byte). as assembles
+-- cases.s; objdump lists that object (as.dump) and disassembles our block
+-- (ours.dump); the check then holds as's bytes to ours and objdump's text
+-- to each case's, and prints `X86 ENCODINGS: f of F assembled by as to
+-- our bytes; b of B disassembled by objdump to their text`.
+
+const WHO = "scripts/x86_encodings.shale"
+const WANT = "x86-encodings: GNU as and objdump are the encoder's oracle"
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./" .. checks_dir() .. "/x86_encodings.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "x86-encodings")
+  must(run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/x86_encodings.exe", "--", "write", real(folder)}, {timeout_ms = 60000, tail = 20}))
+  must(run({"as", "--64", "-o", real(folder .. "/cases.o"), real(folder .. "/cases.s")}, {timeout_ms = 60000, tail = 20, want = WANT}))
+  local as_dump = must(run({"objdump", "-d", "-M", "intel", "--insn-width=16", real(folder .. "/cases.o")}, {timeout_ms = 60000, whole = 8000000, want = WANT}))
+  create(folder .. "/as.dump", as_dump.out)
+  local ours_dump = must(run({"objdump", "-D", "-b", "binary", "-m", "i386:x86-64", "-M", "intel", "--insn-width=16", real(folder .. "/cases.bin")}, {timeout_ms = 60000, whole = 8000000, want = WANT}))
+  create(folder .. "/ours.dump", ours_dump.out)
+  local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/x86_encodings.exe", "--", "compare", real(folder)}, {timeout_ms = 60000, tail = 60})
+  print(trim(r.out))
+  if r.code ~= 0 then fail(WHO .. ": the encoder differs from binutils (above)") end
+end
+
+main()

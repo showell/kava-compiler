@@ -1,0 +1,53 @@
+-- x86_programs_compare.shale: kava programs compiled to x86-64
+-- executables and run, held to their `.wasm-run` oracles (what a program
+-- prints, the same on every target; the x86 design's X1 and on). From the
+-- repository's root:
+--
+--   shale scripts/x86_programs_compare.shale
+--
+-- It builds checks/compare_x86_programs.exe, which compiles every program
+-- with a `.wasm-run` oracle under oracles/wasm/programs and
+-- oracles/wasm/extra into a fresh scratch folder (a refusal counted by its
+-- reason, printed; kava's refusal, kava's bug and a program needing
+-- arguments are differences), then runs each executable (no arguments),
+-- what it printed and `[exit <n>]` held to the oracle byte for byte. A run
+-- that ends by a signal or past its guard is a difference. It prints
+-- `X86 RUNS: r of T run and match; k refused not compiled yet; d differ`
+-- and fails on any difference.
+
+const WHO = "scripts/x86_programs_compare.shale"
+const RUN_WANT = "x86-programs: the compare runs the executables kava_to_x86's lowering wrote"
+const GUARD_MS = 20000
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./" .. checks_dir() .. "/compare_x86_programs.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "x86-programs")
+  local written = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_x86_programs.exe", "--", oracles_wasm(), real(folder)}, {timeout_ms = 120000, tail = 80})
+  if trim(written.out) ~= "" then print(trim(written.out)) end
+  if written.code ~= 0 then fail(WHO .. ": compiling the programs failed (above)") end
+  local manifest = lines(read(folder .. "/manifest.txt"))
+  local header = words(manifest[1])
+  local total = parse_int(header[2])
+  local refused = parse_int(header[4])
+  local differ = parse_int(header[6])
+  local matched = 0
+  for i = 2, #manifest do
+    local row = manifest[i]
+    if row ~= "" then
+      local fields = split(row, "\t")
+      local r = run({real(folder .. "/" .. fields[1])}, {timeout_ms = GUARD_MS, whole = 4000000, want = RUN_WANT})
+      local got = r.out .. "[exit " .. get(r, "code", -1) .. "]\n"
+      local expected = read(fields[2])
+      if r.ended == "exit" and got == expected then
+        matched = matched + 1
+      else
+        differ = differ + 1
+        print("DIFFER " .. fields[2] .. " (ended " .. r.ended .. ")\n--- got\n" .. got .. "--- expected\n" .. expected)
+      end
+    end
+  end
+  print("X86 RUNS: " .. matched .. " of " .. total .. " run and match; " .. refused .. " refused not compiled yet; " .. differ .. " differ")
+  if differ > 0 then fail(WHO .. ": " .. differ .. " differ (above)") end
+end
+
+main()

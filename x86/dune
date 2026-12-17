@@ -1,0 +1,11 @@
+; The x86-64 backend's first layer (the x86 design's X1): Register, the
+; instructions the lowering writes (X86_instr), their encoding (Encode),
+; the assembler that places them and patches each label's rel32
+; (Assembly), the static ELF executable around them (Elf), and the runtime
+; routines every executable carries (Runtime). The encoder is held by
+; scripts/x86_encodings.shale (GNU as assembles each case to our bytes;
+; objdump disassembles our bytes to each case's text). It depends on no
+; library: the standard library alone.
+(library
+ (name x86_backend)
+ (flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))

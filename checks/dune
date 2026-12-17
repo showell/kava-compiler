@@ -81,6 +81,23 @@
  (libraries compiler lowering_facts wasm_lowering oracle_texts)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The x86 programs' compare (scripts/x86_programs_compare.shale): each
+; `.wasm-run` oracle's program compiled by x86/lowering, for the script to
+; run and hold.
+(executable
+ (name compare_x86_programs)
+ (modules compare_x86_programs)
+ (libraries x86_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The x86 encoder's check (scripts/x86_encodings.shale): its cases, and
+; their compare against GNU as's and objdump's listings.
+(executable
+ (name x86_encodings)
+ (modules x86_encodings)
+ (libraries compiler x86_backend)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The no-crashes sweep (scripts/wasm_no_crashes.shale): every `.kava`
 ; under oracles/ compiled by wasm/lowering, none stopping on kava's bug.
 (executable

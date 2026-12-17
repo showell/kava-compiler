@@ -192,6 +192,13 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- refuses an `): own` result bound to a plain name (Steve 12-17, Q8; test/test_middle.ml
 -- holds the refusal); so POISONED, HELD PAGES, NO CRASHES and TRAPS.
 const WASM_RUNS = "WASM RUNS: 299 of 303 run and match; 4 refused not compiled yet; 0 differ"
+-- Gate 3's x86 lines (the x86 design's X1): the encoder held to GNU as and
+-- objdump both ways (scripts/x86_encodings.shale), and the programs with a
+-- `.wasm-run` oracle compiled to executables, run and held to it
+-- (scripts/x86_programs_compare.shale). X1 compiles console.log of string
+-- literals: one program of 303.
+const X86_ENCODINGS = "X86 ENCODINGS: 1780 of 1780 assembled by as to our bytes; 1801 of 1801 disassembled by objdump to their text"
+const X86_RUNS = "X86 RUNS: 1 of 303 run and match; 302 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -714,57 +721,38 @@ function warnings_off()
   return join(parts, "; ")
 end
 
--- Gate 1's check that the wasm backend stands on the hand-written layers
--- alone (the design's 3.2): every dune file under wasm/ names only libraries
--- in WASM_LIBRARIES, an allow-list, so `roc` (the Roc support library) and
--- `vm` can't come in by a dune edit. `wasm_backend` is wasm/'s own encoder
--- and runtime, which wasm/lowering builds on, and `lowering_facts` the
--- lowering's facts, which every backend reads.
+-- Gate 1's checks that each backend and the lowering's facts stand on
+-- the layers they are allowed (the wasm design's 3.2, the x86 design's
+-- X0): every dune file under a folder names only libraries in its
+-- allow-list, so `roc` (the Roc support library) and `vm` can't come in
+-- by a dune edit, no backend reads another's, and no target's library
+-- comes into lowering_facts/. The other way round needs no rule: a library
+-- that names lowering_facts and is named by it is a cycle dune refuses.
+-- wasm/: the front end, the middle, the lowering's facts and its own
+-- encoder and runtime (`wasm_backend`, which wasm/lowering builds on).
 const WASM_LIBRARIES = {"compiler", "middle", "lowering_facts", "wasm_backend"}
-function wasm_library_allowed(name)
-  for allowed in WASM_LIBRARIES do if allowed == name then return true end end
-  return false
-end
-function wasm_independent()
-  local files = 0
-  for p in sort(lines(trim(must(run({"git", "ls-files", "wasm/*dune", "wasm/**/dune"}, {timeout_ms = 10000, whole = 100000})).out))) do
-    files = files + 1
-    for m in re_lines(read(p), "\\(libraries [^)]*\\)") do
-      local listed = split(trim(sub(m.text, find(m.text, "(libraries ") + 11, find(m.text, ")") - 1)), " ")
-      for name in listed do
-        if name ~= "" and not wasm_library_allowed(name) then fail(WHO .. ": 1 wasm independent: " .. p .. " names the library `" .. name .. "`, which WASM_LIBRARIES doesn't allow") end
-      end
-    end
-  end
-  if files == 0 then fail(WHO .. ": 1 wasm independent: no dune file under wasm/") end
-  print("ok   1 wasm independent: " .. files .. " dune file(s) under wasm/ name only " .. join(WASM_LIBRARIES, " and ") .. " or nothing")
-end
-
--- Gate 1's check that the lowering's facts are written for no target (the
--- x86 design's X0): every dune file under lowering_facts/ names only
--- libraries in FACTS_LIBRARIES, the front end and the middle, so no
--- backend's library (wasm_backend, wasm_lowering, x86's) can come in by a
--- dune edit, and no module there can name a target's instructions or
--- runtime. The other way round needs no rule: a library that names
--- lowering_facts and is named by it is a cycle dune refuses.
+-- lowering_facts/: the front end and the middle alone.
 const FACTS_LIBRARIES = {"compiler", "middle"}
-function facts_library_allowed(name)
-  for allowed in FACTS_LIBRARIES do if allowed == name then return true end end
+-- x86/: the front end, the middle, the lowering's facts and its own
+-- encoder and runtime (`x86_backend`, which x86/lowering builds on).
+const X86_LIBRARIES = {"compiler", "middle", "lowering_facts", "x86_backend"}
+function library_allowed(allowed, name)
+  for a in allowed do if a == name then return true end end
   return false
 end
-function lowering_facts_independent()
+function libraries_held(label, folder, allowed)
   local files = 0
-  for p in sort(lines(trim(must(run({"git", "ls-files", "lowering_facts/dune", "lowering_facts/**/dune"}, {timeout_ms = 10000, whole = 100000})).out))) do
+  for p in sort(lines(trim(must(run({"git", "ls-files", folder .. "/dune", folder .. "/**/dune"}, {timeout_ms = 10000, whole = 100000})).out))) do
     files = files + 1
     for m in re_lines(read(p), "\\(libraries [^)]*\\)") do
       local listed = split(trim(sub(m.text, find(m.text, "(libraries ") + 11, find(m.text, ")") - 1)), " ")
       for name in listed do
-        if name ~= "" and not facts_library_allowed(name) then fail(WHO .. ": 1 lowering facts independent: " .. p .. " names the library `" .. name .. "`, which FACTS_LIBRARIES doesn't allow") end
+        if name ~= "" and not library_allowed(allowed, name) then fail(WHO .. ": 1 " .. label .. ": " .. p .. " names the library `" .. name .. "`, which its allow-list doesn't allow") end
       end
     end
   end
-  if files == 0 then fail(WHO .. ": 1 lowering facts independent: no dune file under lowering_facts/") end
-  print("ok   1 lowering facts independent: " .. files .. " dune file(s) under lowering_facts/ name only " .. join(FACTS_LIBRARIES, " and ") .. " or nothing")
+  if files == 0 then fail(WHO .. ": 1 " .. label .. ": no dune file under " .. folder .. "/") end
+  print("ok   1 " .. label .. ": " .. files .. " dune file(s) under " .. folder .. "/ name only " .. join(allowed, " and ") .. " or nothing")
 end
 
 -- Gate 3's wasm encoder check (scripts/wasm_validate.shale): sample modules
@@ -807,6 +795,18 @@ function wasm_no_crashes()
   print("ok   3 " .. WASM_NO_CRASHES .. " (" .. r.ms .. " ms)")
 end
 
+-- Gate 3's x86 checks: each script's line held exactly.
+function x86_checks()
+  for check in {{script = "scripts/x86_encodings.shale", line = X86_ENCODINGS}, {script = "scripts/x86_programs_compare.shale", line = X86_RUNS}} do
+    local r = run({"shale", check.script}, {timeout_ms = 300000, tail = 80})
+    if r.ended ~= "exit" or r.code ~= 0 or not contains(r.out, check.line) then
+      print(r.out)
+      fail(WHO .. ": 3 x86: " .. check.script .. " no longer prints gates.shale's\n  " .. check.line)
+    end
+    print("ok   3 " .. check.line .. " (" .. r.ms .. " ms)")
+  end
+end
+
 function wasm_programs()
   local r = run({"shale", "scripts/wasm_programs_compare.shale"}, {timeout_ms = 300000, tail = 120})
   local m = re_find(r.out, "WASM RUNS: [^\n]*")
@@ -837,8 +837,9 @@ end
 
 function main()
   gate("1 build", {"dune", "build"})
-  wasm_independent()
-  lowering_facts_independent()
+  libraries_held("wasm independent", "wasm", WASM_LIBRARIES)
+  libraries_held("lowering facts independent", "lowering_facts", FACTS_LIBRARIES)
+  libraries_held("x86 independent", "x86", X86_LIBRARIES)
   print("--   1 warnings off: " .. warnings_off())
   gate("2 tests (dune test: support library, compiler, middle, VM)", {"dune", "test", "--force"})
   -- The name lint (scripts/name_lint.shale): a gate, fast; its header
@@ -935,6 +936,7 @@ function main()
   wasm_runtime()
   wasm_programs()
   wasm_no_crashes()
+  x86_checks()
   -- The browser targets (scripts/browser_targets.shale): the compares and
   -- two unit tests built for js_of_ocaml (32-bit int) and wasm_of_ocaml
   -- (31), failing on any integer constant past either int, a unit test
