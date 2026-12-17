@@ -39,8 +39,7 @@ let visited_parameters method_name count =
   | "reduce" | "reduceRight" -> if count > 1 then Some [ 1 ] else Some [ 0; 1 ]
   | _ -> None
 
-let is_value (shape : Kava_types.shape option) : bool =
-  match shape with Some (Number | Whole _ | Text | Boolean | Big) -> true | _ -> false
+let is_value (shape : Kava_types.shape option) : bool = Ownership_paths.is_value shape
 
 (* What a method that gives a part back (is_part_method) gives, by its
    receiver's type: a Map's `get` its value, a Map's `values()` an array of

@@ -909,6 +909,17 @@ let () =
   same_text "near miss: an array got from an owned Map is lent by it"
     (ownership_outcome "own const m: Map<string, string[]> = new Map();\nm.set(\"a\", []);\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n")
     "found 3:11 `m.get(...)` is lent by `m`, and this use would keep it: use it in place, or take it out (`m.take(k)`)";
+  (* A function gives no new value to an owned name of the code around it
+     (the orchestrator's decision, LANGUAGE.md 2.10): the review's swap(). *)
+  same_text "an outer owned name given a new value inside a function is refused"
+    (ownership_outcome "own let a: number[] = [1];\nown let b: number[] = [2];\nfunction swap(): void {\n  const t = a.length;\n  a = [t];\n}\nswap();\nconsole.log(a.length, b.length);\n")
+    "found 5:3 wrong: `a` is owned by the code around this function, and a function changes nothing it didn't create: give it a new value there, from this function's result (`): own T`), or lend it for change (`inout`) and change it in place";
+  same_text "near miss: an outer owned string appended inside a closure (a value)"
+    (ownership_outcome "own let s = \"\";\nconst add = () => {\n  s += \"b\";\n  return s.length;\n};\nconsole.log(add());\n")
+    "moves [] appends [] takes []";
+  same_text "near miss: the new value made by the function and given there"
+    (ownership_outcome "own let a: number[] = [1];\nfunction made(): own number[] {\n  own const t: number[] = [a.length];\n  return t;\n}\na = made();\nconsole.log(a.length);\n")
+    "moves [4:10] appends [] takes []";
   (* Ownership_scopes: an owned declaration declares one name. *)
   same_text "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nconsole.log(a, b);\n")
     "found 1:9 `own let` and `own const` declare one name";

@@ -83,6 +83,8 @@ Anything else is refused, naming the value and what would share it: a Plain name
 
 *As built, beside the text above:* a variable whose type isn't written, handed over with `own` into a place of no type (`keep(own items)`, `box.items = own more`), is accepted and poisoned in the checked build, as "A store into an untyped held value is judged, and checked mode poisons it" says; the value's type decides, so a typed variable is held to F8 wherever it goes. A copy's or a `map`'s rule holds only on a builtin's receiver: an array, a string, a Map or a Set by its type, or one of no known type when no class or object literal of the program writes a method of that name. `splice`'s inserted items are T3 transfers too, beside `push`, `unshift` and `fill`. Each new refusal starts with its kind (`fact left out:`, `not built yet:`, `wrong:`; middle/refusal_kinds.ml).
 
+*Decided 2026-12-17 (the orchestrator, on Steve's "pure from the outside" style; Steve may reverse it):* a function gives no new value to an owned name of the code around it that holds a record, an array, a Map or a Set (`own let a` at the top level, `a = v` inside a function): refused (`wrong:`), since the owner's free at its last use (the owned-frees lane) must not miss a value given from inside a call; middle/ownership_names.ml's name_assigned, test/test_middle.ml.
+
 **Left outside A1**, recorded in LANGUAGE.md section 3 when A1 is built: records and arrays of scalars given to `lent` or `inout` parameters by a Plain name (open question 1), and a loop's item live across a call that lends its array for change (A4).
 
 ### A2. A call can't lend a loop's item and lend its array for change

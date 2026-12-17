@@ -30,6 +30,10 @@ type tracked = { binding : Binding.t; name : string; mode : mode; status : statu
 
 type path
 
+(* Whether a type's values are never changed in place: a number, a string,
+   a boolean or a bigint. *)
+val is_value : Kava_types.shape option -> bool
+
 val empty_path : path
 
 (* A scope a node opens: its base and how many names it declares. *)

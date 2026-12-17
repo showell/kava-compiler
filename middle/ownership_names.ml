@@ -81,6 +81,15 @@ let name_assigned ~name ~slot ~at (flow : flow) : flow =
     | Some { mode = Owned_const; _ } -> refuse at (named ^ " is an owned `const`: it can't be given a new value")
     | Some { mode = In_out; _ } ->
       refuse at (named ^ " is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place")
+    (* A function changes nothing it didn't create (Steve's style, "pure
+       from the outside"; the orchestrator's decision of 2026-12-17, which
+       Steve may reverse: LANGUAGE.md 2.10): an owned name of the code
+       around it gets no new value there, unless it holds a value (a
+       string, a number), which nothing frees and anything may share. *)
+    | Some { mode = Owned; owner; shape; _ } when owner <> flow.walk.function_scope && not (is_value shape) ->
+      refuse at
+        (Refusal_kinds.said Wrong
+           (named ^ " is owned by the code around this function, and a function changes nothing it didn't create: give it a new value there, from this function's result (`): own T`), or lend it for change (`inout`) and change it in place"))
     | Some _ -> { flow with path = renew flow.path binding }
     | None -> flow)
 
