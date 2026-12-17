@@ -295,7 +295,7 @@ A closure that takes an owned value owns it and may run again, so it can't hand 
 | keep an item | `const a = xs[i]`, `return m.get(k)`, a kept `find` | refused: use it in place or take it out | `refused/item-kept.kava`, `refused/item-map-kept.kava`, `refused/item-found-kept.kava`, `refused/item-field-kept.kava`, `refused/item-lent-kept.kava` |
 | spread the items | `[...rows]` | refused: it would share them | `refused/item-spread.kava` |
 | take an item out | `m.take(k)`, `xs.take(i)` | moved out to the caller; refused on a `lent` container | `refused/take-lent.kava` |
-| a loop's item | `for (const row of rows)` | lent: used in place, never kept or captured | `refused/item-loop-kept.kava`, `refused/item-captured.kava` |
+| a loop's item | `for (const row of rows)` | lent: used in place, never kept or captured; while an item that can change is still in use, nothing changes `rows` (A4) | `refused/item-loop-kept.kava`, `refused/item-captured.kava`, test/test_middle.ml |
 | a callback's item | `rows.map((row) => ...)` | the same; the callback is written in place | `refused/item-callback-kept.kava`, `refused/item-callback-named.kava` |
 | items that are values | `own const counts: number[]` | shared freely: `const n = counts[i]` holds | `kava/tests/containers.kava` |
 
@@ -562,7 +562,7 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ### What a held value may still share
 
-**[Status: Decided]** A1 (section 2.10) leaves two holes open for now (ITEM_LOANS.md): a record or an array of scalars given to a `lent` or `inout` parameter by a Plain name (a canvas scene's `inout NEXT`, a Plain Vec3 lent to a helper), and a loop's item live across a call that lends its array for change, which A4 closes.
+**[Status: Decided]** A1 (section 2.10) leaves two holes open for now (ITEM_LOANS.md): a record or an array of scalars given to a `lent` or `inout` parameter by a Plain name (a canvas scene's `inout NEXT`, a Plain Vec3 lent to a helper), and a loop's item live across a call that lends its array for change, which A4 (section 2.10) has closed.
 
 ### Index reads of arrays and records
 

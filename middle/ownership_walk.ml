@@ -150,6 +150,7 @@ and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
    | Leaf (To_name (_, slot, _)) -> (
      match variable slot with Some binding -> add_loop_item flow.walk binding (Expression_text.spelling loop.iterable) | None -> ())
    | _ -> ());
+  frozen_items_met loop walked;
   let pass (head : flow) : pass =
     let declared = pattern_declared loop.pattern head in
     let bound =
@@ -161,6 +162,87 @@ and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
     { leaving_paths = [ head.path ]; back_paths = falls_paths body; out = body }
   in
   prune_out (loop_out ~entry:(entered walked scope) ~labels:loop.labels ~pass) scope
+
+(* A4: a for-of's array is unchanged while an item of it that can change
+   is live (docs/ITEM_LOANS.md, A4; Ownership_freeze holds what changes a
+   root). A scalar item is a copy, so it is no reason to freeze. *)
+and frozen_items_met (loop : Ast.for_of_loop) (flow : flow) =
+  match Ownership_freeze.path loop.iterable with
+  | None -> ()
+  | Some frozen -> (
+    let rec path_shape (code : Ast.expression) : Kava_types.shape option =
+      match code with
+      | Name (_, slot, _) -> (
+        match variable slot with
+        | Some binding -> ( match tracked flow.path binding with Some held when held.shape <> None -> held.shape | _ -> declared_shape flow.walk binding)
+        | None -> None)
+      | Member { receiver; key; _ } | Optional_member { receiver; key; _ } -> Ownership_holds.reached_shape (path_shape receiver) (Field key)
+      | Index { receiver; _ } | Optional_index { receiver; _ } -> Ownership_holds.reached_shape (path_shape receiver) Item
+      | Chain inner -> path_shape inner
+      | Call { callee = Member { receiver; key; _ }; _ } -> (
+        match (path_shape receiver, key) with
+        | Some (Map_of _ as map), "entries" -> Some map
+        | Some (Map_of (_, value)), "values" -> Some (Array_of value)
+        | Some (Map_of (key_shape, _)), "keys" -> Some (Array_of key_shape)
+        | _ -> None)
+      | _ -> None
+    in
+    let iterable_shape = path_shape loop.iterable in
+    (* A Map's key is a string or an integer (Kava_types.is_key), so a copy,
+       whether or not the Map's type is declared. *)
+    let is_map : bool =
+      match (iterable_shape, loop.iterable) with
+      | Some (Map_of _), _ -> true
+      | _, Name (_, slot, _) -> ( match variable slot with Some binding -> is_untyped_map flow.walk binding | None -> false)
+      | _ -> false
+    in
+    let item_shape : Kava_types.shape option =
+      match iterable_shape with
+      | Some (Map_of _) -> iterable_shape
+      | Some Text -> Some Text
+      | _ -> Ownership_holds.reached_shape iterable_shape Item
+    in
+    let rec named (pattern : Ast.pattern) (shape : Kava_types.shape option) found =
+      match pattern with
+      | Leaf (To_name (_, slot, _)) -> (
+        match variable slot with Some binding when not (Ownership_holds.is_value shape) -> binding :: found | _ -> found)
+      | Leaf _ -> found
+      | Array_pattern (items, rest) ->
+        let inner number : Kava_types.shape option =
+          match shape with
+          | Some (Map_of (key, value)) -> ( match number with 0 -> Some key | 1 -> Some value | _ -> None)
+          | _ when is_map && number = 0 -> Some Text
+          | _ when is_map -> None
+          | _ -> Ownership_holds.reached_shape shape Item
+        in
+        let _, found =
+          List.fold_left
+            (fun (number, found) (item : Ast.array_item) ->
+              match item with Item { pattern; _ } -> (number + 1, named pattern (inner number) found) | Hole -> (number + 1, found))
+            (0, found) items
+        in
+        (match rest with Some inner_rest -> named inner_rest None found | None -> found)
+      | Object_pattern (properties, rest) ->
+        let found =
+          List.fold_left
+            (fun found (property : Ast.property_pattern) -> named property.value.pattern (Ownership_holds.reached_shape shape (Field property.key)) found)
+            found properties
+        in
+        (match rest with Some inner_rest -> named inner_rest None found | None -> found)
+    in
+    match named loop.pattern item_shape [] with
+    | [] -> ()
+    | items -> (
+      let changes = Ownership_freeze.changes ~frozen ~argument_hold:(argument_hold flow.walk) [ loop.body ] in
+      match Ownership_freeze.live_change ~items ~changes loop.body with
+      | None -> ()
+      | Some live ->
+        let root_name = Expression_text.spelling loop.iterable in
+        refuse live.change.at
+          (Refusal_kinds.said Wrong
+             (Printf.sprintf
+                "%s changes `%s` while its item `%s` is still in use (line %d): make the change after the loop, or keep what you need of `%s` in a new value before it"
+                live.change.what root_name live.item live.used_at.line live.item))))
 
 and try_statement (code : Ast.try_statement) (flow : flow) : out =
   let spent_before = spent_count flow.walk in

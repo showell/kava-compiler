@@ -9,7 +9,7 @@ This is the design for lending an array's item to a call, `f(lent worlds[k])`, a
 | A1 | anything put into a held value is new | built (middle/ownership_fresh.ml), in LANGUAGE.md 2.10 |
 | A2 | one call can't lend a loop's item and lend its array for change | built (Ownership_handlings.root_shared), in LANGUAGE.md 2.9 |
 | A3 | `inout` on a `const` number is refused | built as C's D4c |
-| A4 | for-of keeps its array unchanged while its item is live | designed; its own lane, not built |
+| A4 | for-of keeps its array unchanged while its item is live | built (middle/ownership_freeze.ml), in LANGUAGE.md 2.10 |
 | B | the loan, `f(lent xs[i])` | designed; not built |
 | C | no ownership words on numbers | built (middle/typing_hold_words.ml), in LANGUAGE.md 2.9 |
 
@@ -96,6 +96,8 @@ A number changes only by being reassigned, and a `const` can't be, so `inout` on
 ### A4. for-of keeps its array unchanged (its own lane)
 
 `for (const p of xs) { xs[0] = v; ... }` is accepted today, and so is `for (const p of xs) { bump(inout xs); console.log(p.x) }`, where `bump` changes `p` under the loop. The design: the same freeze B uses (nothing changes the root while the item is live), applied to a loop's item. Until it is built, B refuses a loop's item as a loan root (R10); once it is, R10 stays only for a callback's item and a loop's item A4 does not freeze (a scalar, below).
+
+*As built:* Ownership_freeze is the one home of "what changes a root" (a store through it at any depth, a changing method on it or a part of it, the root passed `inout` or `own`), which B's check 4 reads too. An item is live from the loop's head until its last use in the body, and through any loop inside the body that holds both a use and the change, since that loop comes round again. Giving the array's name a new value changes nothing the loop walks, so it is no change; nor is a store into a sibling field of the array's holder (`s.keeper = ...` under `for (const p of s.players)`): a change counts where its path starts the array's, or the array's starts it. An item of a scalar type is a copy (decision 2); its type is the array's as declared, or as an array literal of numbers or strings, or a `new Map([...])` of scalar entries, starts it, and an item of no known type is frozen. A Map's key is a string or an integer, so a copy, typed or not. A Plain array is frozen by its name alone: another name sharing it is A1's to close.
 
 ## B. The loan: `f(lent xs[i])` (needs A1 and A2)
 

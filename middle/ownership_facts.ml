@@ -33,6 +33,7 @@ type result = { is_owned : bool; shape : Kava_types.shape option; written : stri
 
 type facts = {
   owned : (int, owned) Hashtbl.t;
+  declared_types : (int, Kava_types.shape) Hashtbl.t;
   results : (int, result) Hashtbl.t;
   parameters : (int, parameters) Hashtbl.t;
   arguments : (int, Kava_types.hold) Hashtbl.t;
@@ -97,10 +98,15 @@ let facts (reader : Reader_facts.t) : facts =
       let unknown = { is_owned = true; shape = None; written = None } in
       Hashtbl.replace results offset { (Option.value (Hashtbl.find_opt results offset) ~default:unknown) with is_owned = true })
     reader.owned_results;
-  { owned; results; parameters; arguments;
+  let declared_types = Hashtbl.create 64 in
+  List.iter (fun (typed : Reader_facts.typed_name) -> Hashtbl.replace declared_types typed.name_offset typed.shape) reader.typed_names;
+  List.iter (fun (typed : Reader_facts.typed_parameter) -> Hashtbl.replace declared_types typed.name_offset typed.shape) reader.typed_parameters;
+  { owned; declared_types; results; parameters; arguments;
     parameter_offsets = Long_lists.map (fun (held : Reader_facts.parameter_holds) -> held.function_offset) reader.parameter_holds }
 
 let owned_at facts offset = Hashtbl.find_opt facts.owned offset
+
+let declared_type_at facts offset = Hashtbl.find_opt facts.declared_types offset
 
 let result_at facts (position : Lexer.source_position) =
   let unknown = { is_owned = false; shape = None; written = None } in

@@ -27,12 +27,71 @@ let parse_blanked reader expects =
   | Ok resolved -> Ok resolved
   | Error (fault : Lexer.fault) -> Error { Refusal.rule = Parse; why = subset_refusal ^ ": " ^ fault.why; position = fault.position }
 
+(* Each variable's declared type (Ownership_facts.declared_type_at), or an
+   array literal's of number or string literals alone, noted for A4. *)
+let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
+  let facts = Ownership_paths.facts walk in
+  let literal_items (items : Ast.element list) : Kava_types.shape option =
+    let is_number (item : Ast.element) : bool = match item with Single (Number _) -> true | _ -> false in
+    let is_text (item : Ast.element) : bool = match item with Single (Text _) -> true | _ -> false in
+    if items = [] then None
+    else if List.for_all is_number items then Some (Array_of Number)
+    else if List.for_all is_text items then Some (Array_of Text)
+    else None
+  in
+  let note binding (at : Lexer.source_position) (init : Ast.expression option) =
+    let shape =
+      match (Ownership_facts.declared_type_at facts at.offset, init) with
+      | Some shape, _ -> Some shape
+      | None, Some (Array_lit (items, _)) -> literal_items items
+      | None, Some (New (Name ("Map", Global _, _), [ Single (Array_lit (entries, _)) ], _)) -> (
+        (* A Map written with literal entries of scalars: its keys' and
+           values' types are the literals'. *)
+        let pair (entry : Ast.element) : (Kava_types.shape * Kava_types.shape) option =
+          let scalar (code : Ast.expression) : Kava_types.shape option = match code with Number _ -> Some Number | Text _ -> Some Text | _ -> None in
+          match entry with
+          | Single (Array_lit ([ Single key; Single value ], _)) -> (
+            match (scalar key, scalar value) with Some key, Some value -> Some (key, value) | _ -> None)
+          | _ -> None
+        in
+        match Long_lists.map pair entries with
+        | Some first :: rest when List.for_all (fun each -> each = Some first) rest -> Some (Map_of (fst first, snd first))
+        | _ -> None)
+      | None, _ -> None
+    in
+    (match (shape, init) with
+     | None, Some (New (Name ("Map", Global _, _), _, _)) -> Ownership_paths.add_untyped_map walk binding
+     | _ -> ());
+    match shape with Some shape -> Ownership_paths.add_declared_shape walk binding shape | None -> ()
+  in
+  let parameters : 'name. 'name Ast.function_shape -> unit =
+   fun definition ->
+    match definition.parameters.binding with
+    | Plain -> List.iteri (fun number (named : Ast.parameter_name) -> note (Binding.nth definition.base number) named.position None) definition.parameters.names
+    | Patterned _ -> ()
+  in
+  Tree_nodes.iter
+    (fun node ->
+      match node with
+      | A_statement (Declare (_, declarators)) ->
+        List.iter
+          (fun (declarator : Ast.declarator) ->
+            match declarator.pattern with
+            | Leaf (To_name (_, slot, at)) -> ( match Ownership_names.variable slot with Some binding -> note binding at declarator.init | None -> ())
+            | _ -> ())
+          declarators
+      | An_expression (Function definition) -> parameters definition
+      | A_statement (Function_declaration { definition; _ }) -> parameters definition
+      | _ -> ())
+    resolved.tree.statements
+
 let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
   let facts = Ownership_facts.facts reader in
   let classes =
     Ownership_classes.of_program resolved reader ~is_owned_result:(fun position -> (Ownership_facts.result_at facts position).is_owned)
   in
   let walk = Ownership_paths.started facts ~classes ~binding_count:resolved.binding_count in
+  declared_shapes_noted resolved walk;
   try
     let _out : Ownership_paths.out = Ownership_walk.block resolved.tree { path = Ownership_paths.empty_path; walk } in
     match List.find_opt (fun offset -> not (Ownership_paths.is_matched walk offset)) (Ownership_facts.parameter_offsets facts) with

@@ -2007,9 +2007,9 @@ let () =
     "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nconsole.log(grid.length);\n"
     "found 9:39 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2: an item of an item, counted by the outer array"
-    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\nfor (const row of grid) for (const c of row) f(lent c, inout grid);\nconsole.log(grid.length);\n"
+    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\ngrid.forEach((row) => row.forEach((c) => f(lent c, inout grid)));\nconsole.log(grid.length);\n"
     "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\nown const other: C[][] = [];\nfor (const row of grid) for (const c of row) f(lent c, inout other);\nconsole.log(grid.length, other.length);\n"
-    "found 6:62 wrong: `c` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+    "found 6:58 wrong: `c` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   pair "A2: a callback's item lent beside its array lent for change"
     "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => f(lent r, inout grid));\nconsole.log(grid.length);\n"
     "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nconsole.log(grid.length);\n"
@@ -2064,6 +2064,36 @@ let () =
     "const x: number = 1;\ng(inout x);\nfunction g(inout v) {\n  console.log(v);\n}\n"
     "const xs = [1];\ng(inout xs);\nfunction g(inout v) {\n  v.push(2);\n}\n"
     "typing 2:9 wrong: `inout x` lends a `const` number for change, and nothing can change it: drop `inout` here and on `g`'s parameter";
+  ()
+
+(* ---- A4: a for-of keeps its array unchanged while an item of it that can change is in use (docs/ITEM_LOANS.md, A4; a scalar item is a copy) ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  pair "A4: a store into the array while its item is in use"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  xs[0] = { x: 2, tags: [] };\n  console.log(p.x);\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  console.log(p.x);\n}\nxs[0] = { x: 2, tags: [] };\n"
+    "found 7:3 wrong: this assignment changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "A4: the array lent for change while its item is in use"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  bump(inout xs);\n  console.log(p.x);\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nown const later: P[] = [];\nfor (const p of xs) {\n  console.log(p.x);\n  bump(inout later);\n}\n"
+    "found 7:14 wrong: `inout xs` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "A4: a change in an inner loop that uses the item comes round again"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (let i: i64 = 0; i < 2; i++) {\n    console.log(p.x);\n    xs.push({ x: 0, tags: [] });\n  }\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  console.log(p.x);\n  for (let i: i64 = 0; i < 2; i++) xs.push({ x: 0, tags: [] });\n}\n"
+    "found 9:7 wrong: `push` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "A4: a scalar item is a copy, so its array may change"
+    "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  xs.pop();\n  console.log(p.x);\n}\n"
+    "const ns: number[] = [1, 2];\nfor (const n of ns) {\n  ns.pop();\n  console.log(n);\n}\n"
+    "found 7:5 wrong: `pop` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
   ()
 
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)

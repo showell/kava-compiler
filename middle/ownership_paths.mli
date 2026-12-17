@@ -83,6 +83,16 @@ val classes : walk -> Ownership_classes.t
 val add_loop_item : walk -> Binding.t -> string -> unit
 val loop_item : walk -> Binding.t -> string option
 
+(* A variable's type as declared, or as a literal array of numbers or of
+   strings starts it, noted; and read. *)
+val add_declared_shape : walk -> Binding.t -> Kava_types.shape -> unit
+val declared_shape : walk -> Binding.t -> Kava_types.shape option
+
+(* A variable a `new Map(...)` of no declared type starts, noted; and
+   whether a variable is one. *)
+val add_untyped_map : walk -> Binding.t -> unit
+val is_untyped_map : walk -> Binding.t -> bool
+
 (* A function's parameter's variable, noted; and whether a variable is one. *)
 val add_parameter : walk -> Binding.t -> unit
 val is_parameter : walk -> Binding.t -> bool

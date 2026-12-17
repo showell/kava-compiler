@@ -104,6 +104,10 @@ val facts : Reader_facts.t -> facts
    type for one with no signature, or a Desugared one. *)
 val result_at : facts -> Lexer.source_position -> result
 
+(* The type declared for the local or the parameter whose name starts at
+   byte [offset], if one is written. *)
+val declared_type_at : facts -> int -> Kava_types.shape option
+
 (* The owned declaration whose name starts at byte [offset]. *)
 val owned_at : facts -> int -> owned option
 
