@@ -81,6 +81,24 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### The three races against Roc, middle size, on the prod box, both flag sets (2026-12-17)
+
+kava-compiler 9bbeebd5 (if-conversion and range facts landed; raced from the tier-up lane's checkout at f9ec2f6d, which is 9bbeebd5 plus the race script's second flag set and no compiler change); Roc 0.1.0_RC1, the same Roc sources; node v22.23.2; `run_wasm_race.shale race=<race> size=middle` on the prod box, one after another, a warm-up and 3 rounds each, the four runs taking turns in each round. Every run matched its oracle.
+
+| race | size | flags | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|---|---|
+| fib | F(140,000) | `--no-liftoff` | 1.88 s (21.8%) | 0.86 s (27.9%) | 54% faster |
+| fib | F(140,000) | defaults | 3.26 s (6.7%) | 0.86 s (1.2%) | 74% faster |
+| squares | 100 maps | `--no-liftoff` | 2.20 s (0.9%) | 1.23 s (4.9%) | 44% faster |
+| squares | 100 maps | defaults | 2.64 s (1.9%) | 1.27 s (11.8%) | 52% faster |
+| nibble | 2,500 rounds | `--no-liftoff` | 1.30 s (0.8%) | 1.65 s (1.8%) | 27% slower |
+| nibble | 2,500 rounds | defaults | 1.93 s (1.0%) | 4.35 s (3.0%) | 2.25x slower |
+
+- **What moved since 12-16** (same box, same size, `--no-liftoff`): fib from 71% slower to 54% faster, squares from a tie to 44% faster, nibble from 90% to 27% slower. The changes: conditionals and `&&`/`||` of light parts lowered without branches, guarded boolean reads and `if (c) x++` as `x + c` (If_conversion); range checks as one unsigned compare, and steps, sums and differences the ranges prove left unchecked (Range_facts).
+- **fib's spreads** at `--no-liftoff` come from one slow first round each (2.23 s and 1.09 s); the other rounds are within 3%.
+- **Defaults:** nibble's hot loop sits in a function called once, which V8 never moves to its optimizing tier (no wasm on-stack replacement); the tier-up lane outlines such loop bodies. Roc's fib is slower under defaults for the same reason.
+- **Not yet run:** the full sizes.
+
 ### The three races against Roc, middle and full size, on the prod box (2026-12-16)
 
 kava-compiler dfd49b6f; Roc 0.1.0_RC1, the Roc sources as the 12-15 verdicts'; node v22.23.2, `--no-liftoff`; `run_wasm_race.shale race=<race> [size=middle] box=prod`, run one after another, a warm-up and 3 rounds each. Modules: roc-wasm 8488 (nibble), 19371 (fib) and 7759 (squares) bytes; kava-wasm 22078, 24742 and 23391. Every run matched its oracle.
