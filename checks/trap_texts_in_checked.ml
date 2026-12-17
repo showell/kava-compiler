@@ -98,14 +98,14 @@ let passed_text = function Quoted_and_place text | Place_alone text -> text | No
    a difference. *)
 let refused_verdict path (port : (Middle.Kava_program.read, Middle.Refusal.t) result) =
   let proved =
-    match Strip_refusals.proved_outcome (read (path ^ ".proved")) with
+    match Strip_refusals.proved_outcome (Beyond_roc.as_held ~path (read (path ^ ".proved"))) with
     | Some proved -> proved
     | None ->
       Printf.printf "trap texts: %s.proved is no `kava-proved 1` oracle\n" path;
       exit 2
   in
   let middle = match port with Error (r : Middle.Refusal.t) -> Some (Printf.sprintf "kava: %s (line %d, column %d)\n" r.why r.position.line r.position.column) | Ok _ -> None in
-  Strip_refusals.verdict ~strip:(read (path ^ ".checked.refusal")) ~proved ~middle
+  Strip_refusals.verdict ~strip:(Beyond_roc.as_held ~path (read (path ^ ".checked.refusal"))) ~proved ~middle
 
 let checked_builds folder =
   let held = ref 0 and with_texts = ref 0 and no_text = ref 0 and checked_programs = ref 0 and later_layer = ref 0 and refused_alike = ref 0 and beyond = ref 0 in

@@ -29,8 +29,14 @@ let typed_root_fix root = "type `" ^ root ^ "` where it is declared: `let " ^ ro
 
 let passed_function_fix = "call the function it stands for by its own name"
 
+(* Why an i64 meets a number only through `toNumber` (Steve, 12-17): an
+   i64 is held to ±(2^53 - 1), so the conversion is exact, and it is
+   written out so the change of arithmetic shows. Roc-held oracles print
+   the Roc's older words; checks/beyond_roc.ml's [reworded] holds them. *)
+let i64_to_number_why = "an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code"
+
 (* Why an i64 doesn't meet a number, after what `is` it. *)
-let rounded_i64_text what = "is " ^ what ^ ", and an i64 can exceed 2^53, where a number may round it"
+let rounded_i64_text what = "is " ^ what ^ ", and " ^ i64_to_number_why
 
 let reason = function
   | Fits_no_type -> "fits no type"
@@ -119,7 +125,7 @@ let rounding_fix ~text ~is_division ~convert =
 (* The conversion a number type's value needs for another's place. *)
 let conversion_fix ~(found : Kava_types.shape) fitting ~convert =
   match (found, fitting.shape) with
-  | Whole I64, Number -> "an i64 can exceed 2^53, where a number may round it: write `toNumber(" ^ fitting.text ^ ")`"
+  | Whole I64, Number -> i64_to_number_why ^ ": write `toNumber(" ^ fitting.text ^ ")`"
   | Number, Whole _ -> rounding_fix ~text:fitting.text ~is_division:fitting.is_division ~convert
   | Whole I64, Whole I32 -> "an i64 may be past an i32's range: write `toI32(" ^ fitting.text ^ ")`, which traps when it is"
   | _ -> "convert it: `" ^ convert ^ "(" ^ fitting.text ^ ")`"
@@ -486,7 +492,7 @@ let mixed_refusal ~text ~operator ~(narrow : string) one other =
   else
   let convert = if one = Kava_types.Number || other = Kava_types.Number then "toNumber" else "toI64" in
   let is_rounded : bool = (one = Whole I64 || other = Whole I64) && (one = Number || other = Number) in
-  let reason = if is_rounded then ", and an i64 can exceed 2^53, where a number may round it" else "" in
+  let reason = if is_rounded then ", and " ^ i64_to_number_why else "" in
   "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ reason ^ ": convert one (`" ^ convert ^ "(" ^ narrow ^ ")`)"
 
 (* A `typeof` compared with a string it never answers (Typeof_answers). *)

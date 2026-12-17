@@ -204,9 +204,9 @@ let () =
   (* A string literal's integer answer is refused as a typed string's is,
      the same words but for the operand's spelling. *)
   check "const z: number = 1;\nconsole.log(\"abc\".length + 0.5);"
-    "kava refused: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(\"abc\".length)`) (line 2, column 18)";
+    "kava refused: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 18)";
   check "const s: string = \"abc\";\nconsole.log(s.length + 0.5);"
-    "kava refused: type: `s.length + 0.5` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(s.length)`) (line 2, column 13)";
+    "kava refused: type: `s.length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(s.length)`) (line 2, column 13)";
   check "const z: number = 1;\nconsole.log(\"abcd\".indexOf(\"d\") / 2);"
     "kava refused: type: `\"abcd\".indexOf(\"d\") / 2` divides i64s, and its answer is a fraction: write `divTrunc(\"abcd\".indexOf(\"d\"), 2)`, or convert both (`toNumber`) (line 2, column 19)";
   check "const s: string = \"abcd\";\nconsole.log(s.indexOf(\"d\") / 2);"

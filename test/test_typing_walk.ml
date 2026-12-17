@@ -418,7 +418,7 @@ let () =
     "kava: type: `p === q` compares { x: i64, y: i64 } and { x: i64 }, two types, and an operator takes two values of one type: give both values one type (line 3, column 13)";
   same_text "near miss: two numbers are still told their conversion"
     (outcome "const a: i64 = 1;\nconst b: number = 2;\nconsole.log(a < b);\n")
-    "kava: type: `a < b` compares i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(a)`) (line 3, column 13)";
+    "kava: type: `a < b` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(a)`) (line 3, column 13)";
   (* A boolean beside a number: its suggested fix, a choice of 1 or 0, compiles. *)
   let coerced value = "function f(b: boolean): i64 {\n  const z = " ^ value ^ ";\n  return 1;\n}\nconsole.log(f(true));\n" in
   same_text "a boolean times a number is told the choice that makes it one" (outcome (coerced "b * 2"))
@@ -450,7 +450,7 @@ let () =
     "kava: type: `a template !== 1` compares string and number: convert one (`String(1)`) (line 2, column 22)";
   same_text "near miss: in untyped code, the comparison is JavaScript's" (outcome "console.log(\"1\" === 1);\nlet t = \"\";\nt = 1;\nconsole.log(t);\n") "ok";
   same_text "a string literal's length is a typed i64" (outcome (typed "  console.log(\"abc\".length + 0.5);\n"))
-    "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(\"abc\".length)`) (line 2, column 20)";
+    "kava: type: `\"abc\".length + 0.5` adds i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(\"abc\".length)`) (line 2, column 20)";
   same_text "near miss: in untyped code, its length is JavaScript's" (outcome "console.log(\"abc\".length + 0.5);\n") "ok";
   same_text "a string literal ordered against a number is refused" (outcome (typed "  console.log(\"a\" < n);\n"))
     "kava: type: `\"a\" < n` compares string and i64: convert one (`String(n)`) (line 2, column 19)";

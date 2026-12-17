@@ -173,7 +173,7 @@ let () =
         let got = reader_strip ~file:(Filename.basename path) (read path) in
         let js = path ^ ".strip.js" and refusal = path ^ ".strip.refusal" in
         let oracle_is_refusal = Sys.file_exists refusal in
-        let oracle = if oracle_is_refusal then read refusal else if Sys.file_exists js then read js else "(no strip oracle)\n" in
+        let oracle = if oracle_is_refusal then Beyond_roc.as_held ~path (read refusal) else if Sys.file_exists js then read js else "(no strip oracle)\n" in
         match got with
         | Broke why -> differing := (path, "the reader broke: " ^ why) :: !differing
         | Refusal got when got = oracle ->
@@ -184,7 +184,7 @@ let () =
           incr matched_text
         | Strip _ when oracle_is_refusal -> (
           let proved =
-            match Strip_refusals.proved_outcome (read (path ^ ".proved")) with
+            match Strip_refusals.proved_outcome (Beyond_roc.as_held ~path (read (path ^ ".proved"))) with
             | Some proved -> proved
             | None ->
               Printf.printf "reader strips: %s.proved is no `kava-proved 1` oracle: neither a refusal nor a `judged` line after its header\n" path;

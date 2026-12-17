@@ -139,7 +139,7 @@ let () =
     let differ path detail = differing := (path, detail) :: !differing in
     List.iter
       (fun path ->
-        let oracle = oracle_outcome (path ^ ".proved") (read (path ^ ".proved")) in
+        let oracle = oracle_outcome (path ^ ".proved") (Beyond_roc.as_held ~path (read (path ^ ".proved"))) in
         match port_outcome ~file:(Filename.basename path) (read path) with
         | Error why -> differ path ("the run broke: " ^ why)
         | Ok got -> (

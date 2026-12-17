@@ -106,7 +106,7 @@ let () =
     (proved (plant "const big: number = 1e300;\nfor (let i: i32 = 0; i < big; i++) { t = t + xs[0]; }")) "none";
   check "an i64 compared as a double: kava refuses it first"
     (proved (plant "for (let i: i64 = 0; i < 2.5; i++) { t = t + xs[0]; }"))
-    "kava refused: type: `i < 2.5` compares i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(i)`)";
+    "kava refused: type: `i < 2.5` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(i)`)";
   check "a limit the body writes: proved (only its value at the test matters)"
     (proved (plant "let e: i64 = n;\nfor (let i: i64 = 0; i < e; i++) { e = e - 1; t = t + xs[0]; }")) "step 4:29";
   check "i-- under i >= 0: proved"

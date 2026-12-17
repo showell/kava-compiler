@@ -206,7 +206,7 @@ let () =
   same_text "a division for an i32: divTrunc named too" (refusal ~is_division:true ~text:"n / 2" (Declared Number) "`half`'s result" (Whole I32))
     "`n / 2` is number, and `half`'s result is i32: a number may hold a fraction or NaN, so name the rounding: `toI32(Math.floor(n / 2))`, or `divTrunc(a, b)` for a division rounded toward zero";
   same_text "an i64 for a number: toNumber" (refusal ~text:"n" (Declared (Whole I64)) "`x`" Number)
-    "`n` is i64, and `x` is number: an i64 can exceed 2^53, where a number may round it: write `toNumber(n)`";
+    "`n` is i64, and `x` is number: an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: write `toNumber(n)`";
   same_text "an array for an array of another item: exact" (refusal ~text:"a" (Declared (Array_of (Whole I32))) "`b`" (Array_of Number))
     "`a` is i32[], and `b` is number[]: an array changes in place, so its item type is exact: type `b` as `i32[]`";
   same_text "near miss: a declared i32 fits an i64 place" (refusal ~text:"a" (Declared (Whole I32)) "`b`" (Whole I64)) "fits";
@@ -217,7 +217,7 @@ let () =
     "`Array(3)` has no known type (it has no known type: `Array` has no known answer), and `xs` is i64[]: annotate where `Array(3)` comes from as `i64[]`";
   let sqrt_call = call (member (name "Math") "sqrt") [ name "n" ] in
   same_text "Math on an i64, for a number place" (refusal ~text:(spelled sqrt_call) (Known.unknown (Written sqrt_call) (Math_on_i64 "sqrt")) "`r`" Number)
-    "`Math.sqrt(n)` has no known type (it is `Math.sqrt` on an i64, and an i64 can exceed 2^53, where a number may round it), and `r` is number: convert it to its type where it comes from: `toNumber(...)` of a number, or annotate its source as `number`";
+    "`Math.sqrt(n)` has no known type (it is `Math.sqrt` on an i64, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code), and `r` is number: convert it to its type where it comes from: `toNumber(...)` of a number, or annotate its source as `number`";
   same_text "a part taken apart, the subject the value itself" (refusal ~text:"a" (Known.unknown (Named "a") Taken_apart) "`first`'s result" (Whole I64))
     "`a` has no known type (it is a part of a typed value, taken apart), and `first`'s result is i64: a pattern's names have no type: read the part from the typed value itself, a field `<value>.a` or an item `<array>[i]`";
   let sum = binary Add (name "first") (member (name "rest") "length") in
