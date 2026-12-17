@@ -66,7 +66,7 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
       in
       all_scalar || keeps_nothing
   in
-  let classes = String_set.of_list (List.map (fun (entry : Class_desugaring.class_entry) -> entry.class_name) entries) in
+  let classes = String_set.of_list (Long_lists.map (fun (entry : Class_desugaring.class_entry) -> entry.class_name) entries) in
   let makes_new = String_set.filter is_made_new classes in
   let owned, plain =
     List.fold_left

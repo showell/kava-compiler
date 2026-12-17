@@ -8,10 +8,10 @@ This is the design for lending an array's item to a call, `f(lent worlds[k])`, a
 |---|---|---|
 | A1 | anything put into a held value is new | built (middle/ownership_fresh.ml), in LANGUAGE.md 2.10 |
 | A2 | one call can't lend a loop's item and lend its array for change | built (Ownership_handlings.root_shared), in LANGUAGE.md 2.9 |
-| A3 | `inout` on a `const` number is refused | designed; not built (C's D4c replaces it) |
+| A3 | `inout` on a `const` number is refused | built as C's D4c |
 | A4 | for-of keeps its array unchanged while its item is live | designed; its own lane, not built |
 | B | the loan, `f(lent xs[i])` | designed; not built |
-| C | no ownership words on numbers | designed; not built |
+| C | no ownership words on numbers | built (middle/typing_hold_words.ml), in LANGUAGE.md 2.9 |
 
 A1 and A2 were built once, in the Roc seed, on a branch that never merged, so the oracles hold today's rules without them. The reviews of that build are folded into A1 below.
 
@@ -189,6 +189,8 @@ Each accepted case beside its near miss: `lent worlds[k]` beside R1's bare read;
 | D5 | `own` on these types | drop it |
 
 **Corpus impact:** none; the corpus's only typed scalar hold is `own text: string`, which stays.
+
+*As built:* C is judged once the type rules have proved their types (Typing.proved_program, after the walk's own faults), since only they know a Plain local's type and that a bare integer literal has none yet; a program the type rules don't judge (one with no type written) is not held to C.
 
 ## What a pose-tree port needs
 

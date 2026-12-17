@@ -2016,6 +2016,56 @@ let () =
     "found 9:37 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   ()
 
+(* ---- C: no ownership words on numbers (docs/ITEM_LOANS.md, part C; D4c replaces A3): each refused beside its fix ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  pair "D1: `lent` on a number parameter"
+    "function f(lent n: number): number {\n  return n + 1;\n}\nconsole.log(f(1));\n"
+    "function f(n: number): number {\n  return n + 1;\n}\nconsole.log(f(1));\n"
+    "typing 1:17 wrong: `lent` on `n`, a number, does nothing, since a scalar is copied: drop it, `n: number`";
+  pair "D3: `inout` on a number parameter"
+    "function f(inout n: number): void {\n  console.log(n);\n}\nlet x: number = 1;\nf(inout x);\n"
+    "function f(n: number): number {\n  return n + 1;\n}\nlet x: number = 1;\nx = f(x);\nconsole.log(x);\n"
+    "typing 1:18 wrong: `inout` on `n`, a number, can't reach the caller, since a call can't change a scalar: drop `inout` and return the new value, `f(n: number): number`";
+  pair "D5: `own` on an i64 parameter; a string's `own` stays"
+    "function f(own n: i64): i64 {\n  return n;\n}\nconsole.log(f(1));\n"
+    "function f(own s: string): i64 {\n  return s.length;\n}\nconsole.log(f(\"ab\"));\n"
+    "typing 1:16 wrong: `own` on `n`, an i64, does nothing, since a scalar is copied: drop it, `n: i64`";
+  pair "D5: an owned declaration of a declared number"
+    "own let x: number = 2.5;\nx = x + 1;\nconsole.log(x);\n"
+    "let x: number = 2.5;\nx = x + 1;\nconsole.log(x);\n"
+    "typing 1:9 wrong: `own` on `x`, a number, does nothing, since a scalar is copied: drop it, `let x`";
+  pair "D5: an owned declaration typed by its value; a bare integer literal has no type yet"
+    "const k: number = 1;\nown let x = 2.5;\nconsole.log(x, k);\n"
+    "const k: number = 1;\nown let n = 0;\nconsole.log(n, k);\n"
+    "typing 2:9 wrong: `own` on `x`, a number, does nothing, since a scalar is copied: drop it, `let x`";
+  pair "D2: `lent` on a number argument"
+    "function k(lent a) {\n  return 1;\n}\nconst x: number = 1;\nconsole.log(k(lent x));\n"
+    "function k(lent a) {\n  return 1;\n}\nconst x: number = 1;\nconsole.log(k(x));\n"
+    "typing 5:20 wrong: `lent x` on a number does nothing, since a scalar is copied: drop it, `k(x)`";
+  pair "D2s: `lent` on a string item"
+    "function k(lent a) {\n  return 1;\n}\nconst names: string[] = [\"a\"];\nconsole.log(k(lent names[0]));\n"
+    "function k(lent a) {\n  return 1;\n}\nconst names: string[] = [\"a\"];\nconsole.log(k(names[0]));\n"
+    "typing 5:20 wrong: `lent names[0]` lends a string item, which is copied and isn't owned: drop it, `k(names[0])`";
+  pair "D4: `inout` on a number `let`"
+    "let x: number = 1;\ng(inout x);\nconsole.log(x);\nfunction g(inout v) {\n  console.log(v);\n}\n"
+    "let x: number = 1;\nx = g(x);\nconsole.log(x);\nfunction g(v: number): number {\n  return v + 1;\n}\n"
+    "typing 2:9 wrong: `inout x` lends a number for change, which a call can't change: drop `inout` here and on `g`'s parameter, return the new value, and write `x = g(x)`";
+  pair "D4c: `inout` on a number `const`; an untyped `const` keeps it (A3's near miss)"
+    "const x: number = 1;\ng(inout x);\nfunction g(inout v) {\n  console.log(v);\n}\n"
+    "const xs = [1];\ng(inout xs);\nfunction g(inout v) {\n  v.push(2);\n}\n"
+    "typing 2:9 wrong: `inout x` lends a `const` number for change, and nothing can change it: drop `inout` here and on `g`'s parameter";
+  ()
+
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)
 
 let () =

@@ -120,7 +120,8 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
   | fault :: _, _, _ -> Error fault
   | [], Some (_, at), _ -> Error (refusal Typing_texts.unmet_expect_refusal at)
   | [], None, fault :: _ -> Error fault
-  | [], None, [] -> Ok (proved_tables reader state flat)
+  | [], None, [] -> (
+    match Typing_hold_words.refusal reader resolved state with Some refused -> Error refused | None -> Ok (proved_tables reader state flat))
 
 let proved_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods =
   match reserved_name_refusal reader with

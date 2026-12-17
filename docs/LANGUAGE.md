@@ -280,6 +280,8 @@ A spent variable's use is refused on every path that reaches it, through `if`, l
 
 An `inout` parameter is changed in place and never reassigned, handed over or captured (`refused/inout-assigned.kava`, `refused/inout-handed-over.kava`, `refused/inout-captured.kava`). Loans are exclusive: an `inout a` argument is used nowhere else in its call (`refused/inout-twice.kava`). **[Status: Built]** Counted by its root (ITEM_LOANS.md, A2): an argument lent for change or handed over (`inout grid`, `own grid`) excludes, in the same call, a loop's or a callback's item of it, an item of such an item, and the container it is itself an item of; the fix passes `inout grid` and the index (test/test_middle.ml).
 
+**[Status: Built]** No ownership words on scalars (ITEM_LOANS.md, part C): `lent`, `inout` and `own` on a number, an i32, an i64, a boolean or a bigint are refused wherever the type rules know the type (a parameter, an owned declaration, `own let x = 2.5`, a call's argument), and so is `lent` on a string item; each message says the word to drop, and for `inout` to return the new value instead (`x = f(x)`). A string keeps `lent` and `own`, and `own let n = 0` stays, since a bare integer literal has no type yet. test/test_middle.ml holds each beside its fix.
+
 A closure that takes an owned value owns it and may run again, so it can't hand the value over (`refused/owned-closure-hands-over.kava`). Capturing an owned value spends it outside (`refused/owned-captured.kava`).
 
 ### 2.10 Deep ownership and `take`
