@@ -89,6 +89,25 @@ let () =
   (* Untyped arithmetic on a builtin's answer is JavaScript's own, a number
      (Node_kinds.operator_kind), in an unjudged program and in a judged
      one's untyped code; `| 0` an integer. *)
+  (* Top-level constants (Constant_bindings): a `const` of a literal, read as
+     its number; near misses: a `let`, an operation, a function's own. *)
+  let constants text =
+    match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+    | Error why -> why
+    | Ok (read, facts, _) ->
+        String.concat ","
+          (List.filter_map
+             (fun (s : Ast.statement) ->
+               match s with
+               | Declare (_, [ { pattern = Leaf (To_name (name, Local { binding; _ }, _)); _ } ]) ->
+                   Option.map (fun v -> Printf.sprintf "%s=%g" name v) (Constant_bindings.value facts.constant_bindings binding)
+               | _ -> None)
+             read.compilers_tree.statements)
+  in
+  check_value "a top-level const of a literal is a constant, negated too"
+    (constants "const BASE: i64 = 10000000;\nconst N: i64 = -3;\nconst H: number = 0.5;\nconsole.log(BASE + N, H);") "BASE=1e+07,N=-3,H=0.5";
+  check_value "near miss: a let, and a const of an operation, are no constants"
+    (constants "let B: i64 = 5;\nconst C: i64 = 2 * 3;\nB = B + C;\nconsole.log(B, C);") "";
   let natural_kind text =
     match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
     | Error why -> why

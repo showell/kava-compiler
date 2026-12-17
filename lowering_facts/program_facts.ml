@@ -62,6 +62,7 @@ type t = {
   records : Record_layout.t;  (* each record's entry order *)
   exports : string list;  (* the top-level functions the module exports, in the order given *)
   kinds : Value_kind.t option Node_table.t;  (* each node's kind, found once (Node_kinds.natural) *)
+  constant_bindings : Constant_bindings.t;  (* the top-level constants every read sees as their literal *)
 }
 
 (* A declaration's or a for-of's names: a plain name, or a Map's entry
@@ -137,7 +138,8 @@ let of_read ~exports (read : Kava_program.read) : t =
     !comparator_order;
   { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; functions; function_order = List.rev !order;
     comparators; comparator_order = List.rev !comparator_order; comparator_parameters;
-    records = Record_layout.of_typing typing; exports; kinds = Node_table.create 256 }
+    records = Record_layout.of_typing typing; exports; kinds = Node_table.create 256;
+    constant_bindings = Constant_bindings.of_statements program.statements }
 
 let is_exported facts : bool = facts.exports <> []
 

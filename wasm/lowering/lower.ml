@@ -448,6 +448,14 @@ let place_written ctx = function
   | Local_place (i, _) -> add ctx (Wasm_instr.Local_set (Local_index.of_int i))
   | Global_place (i, _) -> add ctx (Wasm_instr.Global_set (Global_index.of_int i))
 
+(* A top-level constant's kind as wasm writes it: an integer's whole value,
+   or a number's; any other kind is read from its place. *)
+let top_constant_kind ctx binding : Value_kind.t option =
+  match Program_facts.binding_kind ctx.shared.facts binding, Constant_bindings.value ctx.shared.facts.constant_bindings binding with
+  | Some Integer, Some value when Float.is_integer value -> Some Value_kind.Integer
+  | Some Number, Some _ -> Some Value_kind.Number
+  | _ -> None
+
 let slot_binding = function Local { binding; _ } -> binding | _ -> invalid_arg "Lower: a name with no local slot"
 
 (* A node's kind, or JavaScript's number for one with none of its own: a
@@ -1424,6 +1432,14 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       let literal, kind = B.find ctx.constants binding in
       known ctx ~kind literal;
       Some kind
+  (* A top-level constant (Constant_bindings): its number, never its place's
+     load. *)
+  | Name (_, Local { binding; _ }, _) when Option.is_some (Constant_bindings.value facts.constant_bindings binding)
+                                         && top_constant_kind ctx binding <> None ->
+      let value = Option.get (Constant_bindings.value facts.constant_bindings binding) in
+      (match top_constant_kind ctx binding with
+       | Some Integer -> add ctx (Wasm_instr.I64_const (Int64.of_float value)); Some Value_kind.Integer
+       | _ -> add ctx (Wasm_instr.F64_const value); Some Value_kind.Number)
   | Name (_, slot, position) ->
       let binding = slot_binding slot in
       let place = place_of_binding ctx binding in
