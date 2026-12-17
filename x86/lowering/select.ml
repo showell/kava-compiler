@@ -272,6 +272,42 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (instruction ~clobbers:[ Register.Rdx ] (fun _ -> Cqo));
                 emit (instruction ~uses:[ b ] ~clobbers:[ Register.Rax; Register.Rdx ] (fun m -> Idiv (m b)));
                 emit (instruction ~defs:[ d ] ~fixed_source:(d, Register.Rdx) (fun m -> Mov_rr (m d, Register.Rdx)))
+            | Quotient { destination; dividend; divisor; floored } ->
+                (* A 64-bit cqo; idiv on the sign-extended operands (an i32's
+                   -2^31 / -1 can't fault; its overflow is the check after).
+                   divFloor: a nonzero remainder of the divisor's other sign
+                   takes 1 from the quotient, branch-free: t = (r ^ b) >> 63,
+                   0 when r is (cmovz), added. *)
+                let d = Ir.integer_number destination and a = Ir.integer_number dividend and b = Ir.integer_number divisor in
+                emit (into_fixed Register.Rax a);
+                emit (instruction ~clobbers:[ Register.Rdx ] (fun _ -> Cqo));
+                emit (instruction ~uses:[ b ] ~clobbers:[ Register.Rax; Register.Rdx ] (fun m -> Idiv (m b)));
+                if floored then begin
+                  let t = temporary () in
+                  let fixed = Register.[ Rax; Rdx ] in
+                  emit (instruction ~defs:[ t ] ~clobbers:fixed (fun m -> Mov_rr (m t, Register.Rdx)));
+                  emit (instruction ~uses:[ t; b ] ~defs:[ t ] ~clobbers:fixed (fun m -> Alu_rr (Xor, m t, m b)));
+                  emit (instruction ~uses:[ t ] ~defs:[ t ] ~clobbers:fixed (fun m -> Shift_ri (Sar, m t, 63)));
+                  emit (instruction ~clobbers:fixed (fun _ -> Test_rr (Register.Rdx, Register.Rdx)));
+                  emit (instruction ~uses:[ t ] ~defs:[ t ] ~clobbers:fixed (fun m -> Cmov (E, m t, Register.Rdx)));
+                  emit (instruction ~uses:[ t ] ~clobbers:fixed (fun m -> Alu_rr (Add, Register.Rax, m t)))
+                end;
+                emit (instruction ~defs:[ d ] ~fixed_source:(d, Register.Rax) (fun m -> Mov_rr (m d, Register.Rax)))
+            | Absolute (d, a) ->
+                (* d = -a, then a where -a is negative (a positive): cmovl. *)
+                let d = Ir.integer_number d and a = Ir.integer_number a in
+                if d = a then failwith "x86 bug: an absolute value written over its operand";
+                emit (move d a);
+                emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Neg (m d)));
+                emit (instruction ~uses:[ d; a ] ~defs:[ d ] (fun m -> Cmov (L, m d, m a)))
+            | Wrapped_product (d, a, b) ->
+                let d = Ir.integer_number d in
+                emit (move d (Ir.integer_number a));
+                (match operand b with
+                 | Virtual r -> emit (instruction ~uses:[ d; r ] ~defs:[ d ] (fun m -> Imul32_rr (m d, m r)))
+                 | Immediate n -> emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Imul32_rri (m d, m d, n))));
+                emit (sign_extended d)
+            | Low_word (d, a) -> let d = Ir.integer_number d and a = Ir.integer_number a in emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Movsxd (m d, m a)))
             | Integer_of_boolean (d, b) -> emit (move (Ir.integer_number d) (Ir.boolean_number b))
             | Integer_select { destination; test; yes; no } ->
                 let d = Ir.integer_number destination and t = Ir.boolean_number test and y = Ir.integer_number yes in

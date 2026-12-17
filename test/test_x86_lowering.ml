@@ -88,7 +88,7 @@ let () =
      here its if's test, the === at line 3, column 13. *)
   check "refused with its place: a labelled break out of a block"
     (ran "let i: i64 = 0;\nblock: {\n  if (i === 0) break block;\n  console.log(i);\n}")
-    "not compiled yet: a labelled `break` out of a statement other than a loop; X2 compiles a program's top-level statements and functions: integers and booleans, their operators but division's and Math's calls, if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and string literals (line 3, column 13)";
+    "not compiled yet: a labelled `break` out of a statement other than a loop; X2 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, wrapI32 and Math's integer methods, if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and string literals (line 3, column 13)";
   check "near miss: a labelled break out of a loop"
     (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nconsole.log(i);") "0\n[exit 0]";
   check "refused: a number's conditional, as a number (f64)"
@@ -155,10 +155,30 @@ let () =
   check "refused: a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(z);" "a binding of a kind other than an integer or a boolean (X3)")
     "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";
   check "near miss: an integer binding" (ran "let z: i64 = 1;\nconsole.log(z);") "1\n[exit 0]";
-  check "refused: divTrunc (a call of no function of the program's)"
-    (refused_with "let a: i64 = 7;\nconsole.log(divTrunc(a, 2));" "a call of something other than the program's own functions and console.log (divTrunc, divFloor, wrapI32 and Math's next)")
-    "not compiled yet: a call of something other than the program's own functions and console.log (divTrunc, divFloor, wrapI32 and Math's next);";
-  check "near miss: a remainder" (ran "let a: i64 = 7;\nconsole.log(a % 2);") "1\n[exit 0]";
+  check "divTrunc and divFloor: the quotient cut toward 0, or floored by a remainder of the divisor's other sign"
+    (ran
+       "let p: i64 = -7;\nlet q: i64 = 2;\nlet r: i64 = 7;\nlet s: i64 = -8;\n\
+        console.log(divTrunc(p, q), divTrunc(r, -q), divFloor(p, q), divFloor(r, -q), divFloor(s, q), divFloor(r, q), divFloor(0, -q));")
+    "-3 -3 -4 -4 -4 3 0\n[exit 0]";
+  check "an i32's -2^31 / -1 traps with the quotient's overflow (no fault)"
+    (ran "let a: i32 = -2147483648;\nlet b: i32 = -1;\nconsole.log(divTrunc(a, 2));\nconsole.log(divFloor(a, b));")
+    "-1073741824\nkava: i32 overflow: `divFloor` (plant.kava, line 4, column 13)\n[exit 1]";
+  check "a divisor of 0 traps with the division's message"
+    (ran "let a: i64 = 7;\nlet b: i64 = 0;\nconsole.log(divTrunc(a, b));")
+    "kava: i64 division by zero: `divTrunc` (plant.kava, line 3, column 13)\n[exit 1]";
+  check "Math's integer methods: min, max, abs, the roundings, imul"
+    (ran "let a: i64 = -5;\nlet b: i32 = 65537;\nconsole.log(Math.min(3, a), Math.max(Math.max(3, a), 9), Math.abs(a), Math.abs(-a), Math.floor(a), Math.imul(b, b), Math.imul(b, 3));")
+    "-5 9 5 5 -5 131073 196611\n[exit 0]";
+  check "Math.abs of an i32's -2^31 traps (it leaves i32)"
+    (ran "let a: i32 = -2147483648;\nconsole.log(Math.abs(a));") "kava: i32 overflow: `Math.abs` (plant.kava, line 2, column 13)\n[exit 1]";
+  check "wrapI32 of an integer: its low word, sign-extended"
+    (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nconsole.log(wrapI32(a), wrapI32(b));") "1 -2147483648\n[exit 0]";
+  check "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(wrapI32(z));" "a binding of a kind other than an integer or a boolean (X3)")
+    "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";
+  check "refused: a call of a builtin X2 doesn't compile"
+    (refused_with "let a: i64 = 7;\nconsole.log(toI32(a));" "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods")
+    "not compiled yet: a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods;";
+  check "near miss: divTrunc" (ran "let a: i64 = 7;\nconsole.log(divTrunc(a, 2));") "3\n[exit 0]";
   check "refused: a string binding" (refused_with "let s: string = \"a\";\nconsole.log(s);" "a binding of a kind other than an integer or a boolean (X3)")
     "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";
   check "near miss: a string literal printed" (ran "let one: i64 = 1;\nconsole.log(\"a\", one, true);") "a 1 true\n[exit 0]";

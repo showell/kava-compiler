@@ -12,8 +12,8 @@ type refusal = Refusals.refusal = { what : string; position : Lexer.source_posit
 type outcome = Compiled of string | Kava_refused of string | Lowering_refused of refusal
 
 let supported =
-  "X2 compiles a program's top-level statements and functions: integers and booleans, their operators but division's and Math's calls, if, \
-   while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and string literals"
+  "X2 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, \
+   wrapI32 and Math's integer methods, if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and string literals"
 
 (* A refusal's text, as the wasm lowering's (Lower_refusals.text) reads. *)
 let refusal_text (r : refusal) =

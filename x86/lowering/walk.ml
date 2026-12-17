@@ -10,8 +10,8 @@
 
    X2 walks a program's top-level statements (the entry, Elf.entry) and
    its top-level functions, each its own graph: integers and booleans in
-   its bindings, parameters and results, every integer operator but the
-   calls (divTrunc, divFloor, wrapI32, Math's), comparisons, the logicals
+   its bindings, parameters and results, every integer operator,
+   divTrunc, divFloor, wrapI32 and Math's integer methods, comparisons, the logicals
    and conditionals, if, while, do, for, break, continue, switch, return,
    calls of the program's own functions (recursion included) and
    console.log of integers, booleans and string literals. A local is a
@@ -278,7 +278,18 @@ let rec expression ctx (e : expression) : value =
   | Update { position; _ } -> refuse "a step of anything but a local binding" (Some position)
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Hashtbl.mem ctx.functions (Binding.to_int binding) ->
       called ctx (Hashtbl.find ctx.functions (Binding.to_int binding)) arguments
-  | Call { position; _ } -> refuse "a call of something other than the program's own functions and console.log (divTrunc, divFloor, wrapI32 and Math's next)" (Some position)
+  | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single a; Single b ]; _ } ->
+      integer_only ctx e (fun () -> divided ctx ~floored:(name = "divFloor") a b at)
+  | Call { callee = Name ("wrapI32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
+      match Node_kinds.natural ctx.facts a with
+      | Some Value_kind.Integer ->
+          (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Integer_trap (Wrapped, _) -> true | _ -> false) with
+           | Some trap -> Trap_census.recorded ctx.census trap Trap_census.Kept  (* it can't fire: Lower_traps.wrapped's outcome *)
+           | None -> kava_bug "a wrapI32 with no trap proved");
+          Int (Ir.low_word ctx.ir (as_integer ctx (expression ctx a)))
+      | _ -> refuse "wrapI32 of a number (f64) (X3)" (Some at))
+  | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } -> integer_only ctx e (fun () -> math ctx key arguments position)
+  | Call { position; _ } -> refuse "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods" (Some position)
   | Text _ | Template _ -> refuse "a string other than a literal console.log prints (X3)" (expression_place e)
   | _ -> refuse "an expression other than an integer's or a boolean's" (expression_place e)
 
@@ -298,6 +309,60 @@ and called ctx (f : callee) arguments : value =
   in
   let arguments = Long_lists.map (fun (c, v) -> as_register ctx c v) (Long_lists.combine f.parameters (values [] (writes_later arguments) arguments)) in
   match Ir.call ctx.ir f.label arguments ~result:f.result with Some r -> of_register r | None -> Nothing
+
+(* divTrunc(a, b) or divFloor(a, b) of integers, the trap kava proved at
+   the name: the tests Trap_census.division_tests names (the divisor's zero
+   test, an i32 quotient's overflow), recorded Checked once with them, or
+   Elided when it writes none. *)
+and divided ctx ~floored a b at : value =
+  let a = as_integer ctx (kept ctx (expression ctx a) ~later:b) in
+  let b = as_integer ctx (expression ctx b) in
+  let is_wanted (operation : Trap.operation) : bool =
+    match operation with Trap.Integer_trap (Divided, _) -> not floored | Trap.Integer_trap (Floored, _) -> floored | _ -> false
+  in
+  match Trap_census.found ctx.census at ~is_wanted with
+  | None -> kava_bug "a division with no trap proved"
+  | Some trap when not (Trap_census.is_written ctx.census trap None) ->
+      Trap_census.recorded ctx.census trap Trap_census.Elided;
+      Int (Ir.quotient ctx.ir ~floored a b)
+  | Some trap ->
+      let tests = Trap_census.division_tests ctx.census trap in
+      let overflow, zero =
+        match ctx.census.messages trap with
+        | Trap_texts.Division_messages { overflow; zero } -> (overflow, zero)
+        | _ -> kava_bug "a division trap with no division messages"
+      in
+      let zero = if tests.zero_tested then Some zero else None and overflow = if tests.overflow_tested then Some overflow else None in
+      Int (Ir.checked_quotient ctx.ir ctx.census trap ~floored ~zero ~overflow a b)
+
+(* Math's methods of integers (typing proved the answer an integer): min
+   and max by compare and select, in argument order; abs by a negation and
+   a select, its Absolute trap checked on the answer (an i32's |-2^31|
+   leaves its range); the roundings the integer itself; imul the low
+   words' i32 product. *)
+and math ctx key arguments position : value =
+  let singles = Long_lists.map (function Single a -> a | Spread (_, p) -> refuse "a spread argument of Math's" (Some p)) arguments in
+  let rec values acc = function
+    | [] -> List.rev acc
+    | a :: rest -> let v = expression ctx a in values ((if List.exists writes rest then copied ctx v else v) :: acc) rest
+  in
+  match key, values [] singles with
+  | ("min" | "max"), first :: rest ->
+      let comparison : Ir.comparison = if key = "min" then Less else Greater in
+      Int
+        (List.fold_left
+           (fun x y -> let y = as_integer ctx y in Ir.integer_select ctx.ir (Ir.compare ctx.ir comparison x (Register y)) ~yes:x ~no:y)
+           (as_integer ctx first) rest)
+  | ("floor" | "ceil" | "round" | "trunc"), [ a ] -> Int (as_integer ctx a)
+  | "abs", [ a ] -> (
+      let d = Ir.absolute ctx.ir (as_integer ctx a) in
+      match Trap_census.found ctx.census position ~is_wanted:(function Trap.Integer_trap (Absolute, _) -> true | _ -> false) with
+      | Some trap ->
+          Ir.trap_branch ctx.ir ctx.census trap ~message:(overflow_message ctx trap) (Outside (d, Trap_census.trap_integer_type trap));
+          Int d
+      | None -> Int d)
+  | "imul", [ a; b ] -> Int (Ir.wrapped_product ctx.ir (as_integer ctx a) (as_source ctx b))
+  | _ -> refuse ("Math." ^ key ^ " of integers") (Some position)
 
 (* [run ()], where [e] is an integer: a number's or another kind's is X3's. *)
 and integer_only ctx e run : value =

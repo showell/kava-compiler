@@ -64,6 +64,10 @@ type instruction = private
   | Bitwise of bitwise * integer * integer * source
   | Bit_not of integer * integer
   | Remainder of integer * integer * integer  (* d = a % b, truncated; b nonzero (its check before) *)
+  | Quotient of { destination : integer; dividend : integer; divisor : integer; floored : bool }  (* d = a / b truncated (divTrunc), or floored (divFloor); b nonzero *)
+  | Absolute of integer * integer  (* d = |a|, no check *)
+  | Wrapped_product of integer * integer * source  (* d = the low words' i32 product, sign-extended (Math.imul) *)
+  | Low_word of integer * integer  (* d = a's low word, sign-extended (wrapI32) *)
   | Integer_of_boolean of integer * boolean
   | Integer_select of { destination : integer; test : boolean; yes : integer; no : integer }
   | Compare of boolean * comparison * integer * source
@@ -144,6 +148,20 @@ val boolean_select : t -> boolean -> yes:boolean -> no:boolean -> boolean
 (* The product of [left] and [right] (i64), its trap Checked: the
    machine's overflow and the range, one check. *)
 val checked_product : ?into:integer -> t -> Trap_census.census -> Trap.t -> message:string -> integer -> source -> integer
+
+(* divTrunc's or divFloor's quotient (i64 or an i32 sign-extended), its
+   trap recorded Checked once with each test it writes: [zero]'s message,
+   the divisor's zero test before the division; [overflow]'s, an i32
+   quotient's (-2^31 / -1) after it, the quotient outside i32. *)
+val checked_quotient :
+  ?into:integer -> t -> Trap_census.census -> Trap.t -> floored:bool -> zero:string option -> overflow:string option -> integer -> integer -> integer
+
+(* The same, no test written (the trap Elided by the caller). *)
+val quotient : ?into:integer -> t -> floored:bool -> integer -> integer -> integer
+
+val absolute : t -> integer -> integer
+val wrapped_product : t -> integer -> source -> integer
+val low_word : t -> integer -> integer
 
 (* [check]'s branch to [trap]'s stub printing [message], the trap recorded
    Checked: the one place a check is recorded (the header). *)

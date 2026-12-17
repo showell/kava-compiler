@@ -37,6 +37,10 @@ type instruction =
   | Bitwise of bitwise * integer * integer * source
   | Bit_not of integer * integer
   | Remainder of integer * integer * integer
+  | Quotient of { destination : integer; dividend : integer; divisor : integer; floored : bool }
+  | Absolute of integer * integer
+  | Wrapped_product of integer * integer * source
+  | Low_word of integer * integer
   | Integer_of_boolean of integer * boolean
   | Integer_select of { destination : integer; test : boolean; yes : integer; no : integer }
   | Compare of boolean * comparison * integer * source
@@ -124,11 +128,27 @@ let boolean_or t a b = let d = fresh t in add t (Boolean_or (d, a, b)); d
 let boolean_equal t a b = let d = fresh t in add t (Boolean_equal (d, a, b)); d
 let boolean_select t test ~yes ~no = let d = fresh t in add t (Boolean_select { destination = d; test; yes; no }); d
 
-let trap_branch t census trap ~message check =
-  Trap_census.recorded census trap Trap_census.Checked;
+let stub_made t message =
   let stub = { stub = List.length t.stubs; message } in
   t.stubs <- stub :: t.stubs;
-  add t (Trap_if (check, stub))
+  stub
+
+let trap_branch t census trap ~message check =
+  Trap_census.recorded census trap Trap_census.Checked;
+  add t (Trap_if (check, stub_made t message))
+
+let quotient ?into t ~floored a b = let d = destination t into in add t (Quotient { destination = d; dividend = a; divisor = b; floored }); d
+
+let checked_quotient ?into t census trap ~floored ~(zero : string option) ~(overflow : string option) a b =
+  Trap_census.recorded census trap Trap_census.Checked;
+  Option.iter (fun message -> add t (Trap_if (Zero b, stub_made t message))) zero;
+  let d = quotient ?into t ~floored a b in
+  Option.iter (fun message -> add t (Trap_if (Outside (d, Kava_integers.I32), stub_made t message))) overflow;
+  d
+
+let absolute t a = let d = fresh t in add t (Absolute (d, a)); d
+let wrapped_product t a b = let d = fresh t in add t (Wrapped_product (d, a, b)); d
+let low_word t a = let d = fresh t in add t (Low_word (d, a)); d
 
 let checked_product ?into t census trap ~message left right =
   let product = destination t into in

@@ -240,7 +240,9 @@ const X86_ENCODINGS = "X86 ENCODINGS: 3295 of 3295 assembled by as to our bytes;
 -- 322 - 34 = 288 refused.
 -- 339 + 1 = 340, 288 + 1 = 289 refused: the eager-fonts lane's exports-page-append.kava (WASM_RUNS).
 -- 340 + 2 = 342, 289 + 2 = 291 refused: the eager-fonts re-review's exports-start-grows-through-frame-step.kava and exports-start-fills-through-helper.kava (WASM_RUNS).
-const X86_RUNS = "X86 RUNS: 51 of 342 run and match; 291 refused not compiled yet; 0 differ"
+-- x86 lane X2 step 4b (divTrunc, divFloor, wrapI32 and Math's integer
+-- methods): 51 + 20 = 71 run and match, 291 - 20 = 271 refused.
+const X86_RUNS = "X86 RUNS: 71 of 342 run and match; 271 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
