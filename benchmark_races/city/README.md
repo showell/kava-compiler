@@ -24,17 +24,23 @@ run_city_race.shale held for that count. At 1,000 rounds, the middle
 size, the hash is node's alone (no old ledger held that count). Both
 contestants must match it, every run. The corpus copy runs at `2 10` in scripts/wasm_programs_compare.shale.
 
-**The full size waits on memory.** kava-wasm hands back none of a day's
-values across the rounds loop (the loop keeps `lastCity` and stores a
-ledger as an item, so Pass_reset can't prove it), so its memory grows with
-the rounds: 16 MB at 30, 256 MB at 300, 512 MB at 1,000 (the memory as
-node's wasm grew it, by doubling, measured 2026-12-17). 15,000 days would
-near wasm32's 4 GiB. Roc frees by reference counting. The middle size,
-1,000 rounds (512 MB), gives a provisional verdict until the frees land.
+**The full size waits on memory.** kava-wasm now frees each day's held
+values (its residents, streets, closed corners, walks and sums: item 8 of
+the audit), but not the plain locals of `day` (the census text and its
+pieces, the district counts, the registry, the sort's places, keys and
+slices, the newsletter's word counts) nor strings, so its memory still grows
+with the rounds: 16 MB at 30, 128 MB at 300, 512 MB at 1,000 and 2 GB at
+3,000 (the memory as node's wasm grew it, by doubling; node's peak 68 MB,
+178 MB, 459 MB and 1.27 GB; measured 2026-12-17, against master's 16, 256
+and 512 MB at 30, 300 and 1,000). About 430 KB a day, so 15,000 days would
+pass wasm32's 4 GiB: the full size is not reachable yet. Roc frees by
+reference counting (8.5 MB at 1,000 rounds). Holding `day`'s remaining
+locals and freeing strings are the next steps. The middle size, 1,000
+rounds (512 MB), gives a provisional verdict until then.
 
 **The middle size still carries Roc's start-up.** Under `--no-liftoff` V8
 compiles every function of a module before it runs; roc-wasm's module is
-1.29 MB, about 1.5 s of compiling, kava-wasm's 74 KB. At 1,000 rounds that
+1.29 MB, about 1.5 s of compiling, kava-wasm's 79 KB. At 1,000 rounds that
 start-up is still a large share of roc-wasm's time, so the middle verdict
 overstates kava-wasm's lead; each verdict is reported beside the per-day
 figure (the difference between the middle and small sizes' medians, over
@@ -86,5 +92,5 @@ named.
 4. **Memory: a kava-wasm gap, not forced by either language.** Roc frees each day's values by reference counting; kava's wasm frees none across the rounds (above), so it pays the memory's growth and no frees, where Roc pays its frees and no growth. Which way the cost leans is not measured. Every city verdict is provisional until kava-wasm's frees land.
 5. **Maps and Sets.** kava's wasm Map and Set follow Roc's Dict (the same index, probe, growth and wyhash, wasm/maps_runtime.ml), keyed here by strings and i64s, so the lookups and hashes are the same work. kava asks `has` then `get` where Roc asks `contains` then `get` (item 9); a corner's streets are appended in place in kava and inserted back in Roc (item 1), so Roc hashes each street's corner once more (`contains`, `get`, `insert` against kava's `has`, `get`). **Not forced:** Roc's Dict has `update` (`Dict.update(dict, key, alter)`, one find, the entry replaced in place; read in the local Roc checkout's src/build/roc/Builtin.roc, not the pin's source), which would make Roc's hashes one a street, fewer than kava's two; the port keeps `contains`, `get` and `insert` to mirror kava's lookups (roc-js-interpreter's item 1). The extra hash costs Roc. The Roc program is unchanged here, pending the maintainer's call.
 6. **Integers.** kava's are i32 and i64, every overflow and every `toI32` checked; Roc's are U64 and I64, its arithmetic checked too. `ageRefusal`'s `age < 0` test is kava's alone (Roc's age is a U64).
-7. **Start-up.** Roc's module is 1.29 MB, kava's 74 KB; under `--no-liftoff` V8 compiles every function first, about 1.5 s for Roc's. The small size is nearly all start-up, the middle size (1,000 rounds) still carries it (above), and only the full size gives the honest verdict; until then each verdict is read beside the per-day figure.
+7. **Start-up.** Roc's module is 1.29 MB, kava's 79 KB; under `--no-liftoff` V8 compiles every function first, about 1.5 s for Roc's. The small size is nearly all start-up, the middle size (1,000 rounds) still carries it (above), and only the full size gives the honest verdict; until then each verdict is read beside the per-day figure.
 8. **Residents by place, on both sides (2026-12-17).** So kava can hold each day's residents (`own const residents`, and `day(...): own Day`) and free them, nothing else may keep a resident record (LANGUAGE.md 2.10: a held value's parts are read in place, never kept). Steve's decision (12-17, Q5): change both programs the same way, mirrored and disclosed. In both, the census keeps the oldest as its place in `residents`, not the record; the clerk's registry maps an id to a place; the merge sort sorts places, lent the residents to compare them (`mergeSort(lent residents, places)`, Roc's `merge_sort(residents, places)`), and the stage reads each resident in place by its place; the check by the builtin sort sorts each resident's order key (`orderKey`, Roc's `order_key`: the district's place in DISTRICTS, written in the order of the names, then the eldest first, then the id, one number), since a kava sort callback can't reach into a held array. The same comparisons, the same O(n log n) sorts, the same output (CITY_HASHES at 30 and 1,000 rounds, both contestants). kava keeps the last day whole (`lastCity = own today`; Steve 12-17, Q3: a field's loan waits), Roc its residents, the same value. Then kava's ownership words alone, no change of algorithm: `own const streets`, `own const closed` with `connect(inout streets, lent closed, ...)`, `shortestWalks(lent streets, ...): own Walks` with its maps owned, `own const sums`, `own const walks`, `own const today`, and `litIn(lent residents, ...)`.

@@ -1,0 +1,1 @@
+kava: fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...` (line 7, column 13)

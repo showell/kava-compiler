@@ -266,7 +266,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- 1501 + 6 = 1507: the owned-frees lane's slice 2 plants. 1507 + 2 = 1509:
 -- its review's two. 1509 + 1 = 1510: its focused review's one.
 -- 1510 + 1 = 1511: trap-inline-hot-cold-copies.kava.
-const WASM_NO_CRASHES = "NO CRASHES: 1511 of 1511 programs kava accepts compile or are refused by name"
+-- 1511 - 1 = 1510: owned-result-plain.kava taken away (Q8).
+const WASM_NO_CRASHES = "NO CRASHES: 1510 of 1510 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -342,7 +343,11 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- kept, 594 + 1 = 595 elided): owned-walk-inlined-break.kava's 2.
 -- 2777 + 56 = 2833 recorded (1982 + 53 = 2035 checked, 595 + 3 = 598 elided):
 -- trap-inline-hot-cold-copies.kava's 56 traps.
-const WASM_TRAPS = "TRAPS: 2833 of 2833 recorded; 2035 checked, 200 kept; 0 moved, 598 elided"
+-- 2833 - 8 = 2825 recorded (2035 - 2 = 2033 checked, 200 - 3 = 197 kept,
+-- 598 - 3 = 595 elided): owned-result-plain.kava taken away (Q8).
+-- 2825 + 27 = 2852 recorded (2033 + 24 = 2057 checked, 197 + 1 = 198 kept,
+-- 595 + 2 = 597 elided): city.kava's residents by place, 138 traps to 165.
+const WASM_TRAPS = "TRAPS: 2852 of 2852 recorded; 2057 checked, 198 kept; 0 moved, 597 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold
