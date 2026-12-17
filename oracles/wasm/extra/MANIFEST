@@ -46,6 +46,13 @@ literal-fold.kava
 loop-spans-alias.kava
 loop-spans-exits.kava
 loops-labelled.kava
+map-basics.kava
+map-churn.kava
+map-delete-growth.kava
+map-get-missing-chained.kava
+map-get-missing-inlined.kava
+map-memory-drop.kava
+map-set-value-order.kava
 math-constants-division.kava
 math-integers.kava
 math-round-edges.kava
@@ -70,6 +77,7 @@ range-step-at-least.kava
 range-step-at-most.kava
 range-step-edges.kava
 range-step-past-two.kava
+set-walk-live-string.kava
 short-circuit.kava
 string-joins.kava
 string-methods-stop-case.kava

@@ -1,0 +1,15 @@
+// Delete and add churn on one Map (the review's finding 11): tombstones
+// are never reclaimed in this lane (no compaction), so its entries grow
+// with the deletes; the pages the run ends with are held as a number
+// (map-churn.kava.wasm-pages).
+function main(): void {
+  const m: Map<i64, i64> = new Map();
+  for (let i: i64 = 0; i < 100000; i++) {
+    m.set(i, i);
+    if (i >= 10) m.delete(i - 10);
+  }
+  let t: i64 = 0;
+  for (const v of m.values()) t += v;
+  console.log(m.size, t);
+}
+main();

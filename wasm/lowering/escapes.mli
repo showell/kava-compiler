@@ -26,6 +26,7 @@ type form =
   | Remade  (* a string method's new text: trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll *)
   | Split  (* `s.split(sep)`: a new string[] (its pieces have no site) *)
   | Array_sliced  (* `xs.slice(a, b)`: a new array of xs's items, shared *)
+  | Collection  (* `new Map()` or `new Set()`: its record; its entries and buckets hang off it *)
 
 (* Why a site's value may outlive its function, or be reached from where
    `_start`'s values live: the Roc's one "escape", split (the plan's Q7). *)
@@ -95,6 +96,9 @@ val holders : t -> Ast.expression -> holder list
 
 (* The review aid, not held: one line a site, `owner form place -> outcome`. *)
 val dump : t -> string
+
+(* Whether a value of a kind is on the heap: the one home of the answer. *)
+val is_heap : Value_kind.t option -> bool
 
 val reason_text : reason -> string
 val form_text : form -> string

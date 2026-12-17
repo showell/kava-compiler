@@ -70,11 +70,20 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       (* The boundary's wrappers, after every other code: lowered here,
          before the constants and the runtime's calls are read, since an i32
          parameter's check adds its text and calls the trap routine. *)
+      (* A module calling a Maps routine carries the groups before it,
+         String_reads', String_methods' and Array_methods' (each routine a
+         stub where none calls it), so the Maps group's index is fixed while
+         the codes are lowered (Lower.maps_first). *)
+      let maps_present : bool = Array.exists Fun.id shared.maps_called in
+      let array_methods_present : bool = shared.array_methods_called || maps_present in
+      let methods_present : bool = shared.methods_called || array_methods_present in
+      let reads_present : bool = shared.reads_called || methods_present in
       let first_wrapper =
         Lower.frees_first shared + Frees_runtime.count
-        + (if shared.reads_called then Array.length String_reads.names else 0)
-        + (if shared.methods_called then String_methods.count else 0)
-        + (if shared.array_methods_called then Array_methods.count else 0)
+        + (if reads_present then Array.length String_reads.names else 0)
+        + (if methods_present then String_methods.count else 0)
+        + (if array_methods_present then Array_methods.count else 0)
+        + (if maps_present then Maps_runtime.count else 0)
       in
       let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
       let counts = Lower_traps.counted census in
@@ -154,25 +163,28 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                 ~table:(area + Memory_layout.free_lists_offset ~table_kept:block.flags.number_text_kept)
                 ~heap:Runtime.heap_global ~free_body))
       in
-      (* String_reads' group, after the frees', only where a code calls one. *)
+      (* String_reads' group, after the frees', where a code calls one or a
+         later group's routine (then each a stub unless a code calls a read). *)
       let read_codes =
-        if not shared.reads_called then []
+        if not reads_present then []
         else
           Array.to_list
             (Array.mapi
                (fun index (routine : Runtime_routine.t) ->
+                 let routine = Runtime_routine.module_routine (Runtime_routine.chosen ~wanted:shared.reads_called routine) in
                  { code_type_index = type_index routine.signature; locals = routine.locals;
                    body = Array.of_list routine.body; code_name = Some String_reads.names.(index) })
                (Runtime.reads ~first))
       in
       (* String_methods' group, after String_reads' (which a module calling
-         one gets too), only where a code calls one. *)
+         one gets too), where a code calls one or a later group's routine (then each a stub). *)
       let method_codes =
-        if not shared.methods_called then []
+        if not methods_present then []
         else
           Array.to_list
             (Array.mapi
                (fun index (routine : Runtime_routine.t) ->
+                 let routine = Runtime_routine.module_routine (Runtime_routine.chosen ~wanted:shared.methods_called routine) in
                  { code_type_index = type_index routine.signature; locals = routine.locals;
                    body = Array.of_list routine.body; code_name = Some String_methods.names.(index) })
                (String_methods.routines ~allocate:(first + Runtime.allocate_routine)
@@ -181,19 +193,40 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                   ~value_push:(first + Runtime.arrays_offset + Runtime.value_push_routine)))
       in
       (* Array_methods' group, after String_methods' (which a module calling
-         one gets too), only where a code calls one. *)
+         one gets too), where a code calls one or a Maps routine (then each a stub). *)
       let array_method_codes =
-        if not shared.array_methods_called then []
+        if not array_methods_present then []
         else
           Array.to_list
             (Array.mapi
                (fun index (routine : Runtime_routine.t) ->
+                 let routine = Runtime_routine.module_routine (Runtime_routine.chosen ~wanted:shared.array_methods_called routine) in
                  { code_type_index = type_index routine.signature; locals = routine.locals;
                    body = Array.of_list routine.body; code_name = Some Array_methods.names.(index) })
                (Array_methods.routines ~new_array:(first + Runtime.arrays_offset + Runtime.new_array_routine)
                   ~reserve:(first + Runtime.arrays_offset + Runtime.reserve_routine)))
       in
-      let method_codes = Long_lists.append method_codes array_method_codes in
+      (* The Maps group, after Array_methods', where a code calls one: each
+         routine its body where a code or another of the group calls it
+         (Maps_runtime.reached), else its stub. *)
+      let map_codes =
+        if not maps_present then []
+        else
+          let reached = Maps_runtime.reached shared.maps_called in
+          let calls : Maps_runtime.calls =
+            { first = Lower.maps_first shared; allocate = first + Runtime.allocate_routine;
+              free = (if exported then Arrays_runtime.Kept else Arrays_runtime.Freeing (first + Runtime.free_routine));
+              equal = first + Runtime.equal_routine; high_product = first + Runtime.own_offset + Runtime.high_product_routine }
+          in
+          Array.to_list
+            (Array.mapi
+               (fun index routine ->
+                 let routine = Runtime_routine.module_routine (Runtime_routine.chosen ~wanted:reached.(index) routine) in
+                 { code_type_index = type_index routine.signature; locals = routine.locals;
+                   body = Array.of_list routine.body; code_name = Some Maps_runtime.names.(index) })
+               (Maps_runtime.routines calls))
+      in
+      let method_codes = Long_lists.append method_codes (Long_lists.append array_method_codes map_codes) in
       if first_wrapper <> shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes + List.length frees_codes + List.length read_codes + List.length method_codes
       then failwith "lowering bug: the export wrappers' first index is not past every other code";
       let wrapper_codes =

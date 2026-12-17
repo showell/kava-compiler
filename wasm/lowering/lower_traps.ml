@@ -379,11 +379,24 @@ let item_read_guarded e census (trap : Trap.t) ~guard ~array ~index ~address ~lo
   let stop = Code.length e.code in
   { start; stop; cold_start; cold_stop; address_start; address_stop }
 
+(* A Map's `get`, checked by [trap]: the entry's address in the i32 local
+   [found] (Maps_runtime's find), 0 when the Map doesn't hold the key, which
+   traps. Leaves nothing. *)
+let missing_checked e census (trap : Trap.t) ~found =
+  recorded census trap Checked;
+  let message = match census.messages trap with
+    | Trap_texts.Missing_message text -> text
+    | _ -> failwith "lowering bug: a Map's get trap with no missing message"
+  in
+  local_get e found;
+  numeric e Numeric_op.I32_eqz;
+  trapped_when e message
+
 (* Which kinds the lowering checks, the one allow-list Lower_refusals reads:
    any other trap refuses its program. *)
 let is_lowered (operation : Trap.operation) : bool =
   match operation with
   | Kept _ -> true
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _) -> true
-  | Item_trap (Indexed | Stored) -> true
-  | Integer_trap (Powered, _) | Item_trap Missing -> false
+  | Item_trap (Indexed | Stored | Missing) -> true
+  | Integer_trap (Powered, _) -> false

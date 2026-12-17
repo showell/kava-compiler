@@ -27,12 +27,25 @@ let compiled text = check text (outcome text) "compiled"
 let () =
   (* A Map's values() walked in a record's field: typing keeps no shape at
      the walk's call, which once crashed Node_kinds ("kava bug: a call has no
-     shape typing proved"); the near miss walks the record's array. *)
+     shape typing proved"); it compiles, as the record's array's walk does. *)
   let walks loop = "type Walks = { distance: Map<string, i64>, ds: i64[] };\nfunction g(w: Walks): i64 {\n  let t: i64 = 0;\n  " ^ loop ^ "\n  return t;\n}\nconsole.log(1);" in
-  refused (walks "for (const d of w.distance.values()) t += d;") "a for-of over a Map or a Set";
+  compiled (walks "for (const d of w.distance.values()) t += d;");
   compiled (walks "for (const d of w.ds) t += d;");
-  (* A Set made from a Map's keys: a made-from-items refusal, never a crash. *)
-  refused "function f(m: Map<string, i64>): void {\n  const s: Set<string> = new Set(m.keys());\n}\nconsole.log(1);" "a Map or a Set made from items (`new Set(xs)`)";
+  compiled (walks "for (const [k, d] of w.distance) t += d + k.length;");
+  compiled (walks "for (const k of w.distance.keys()) t += k.length;");
+  (* A Set made from a Map's keys (the review's finding 7): refused by name,
+     never a crash; the near miss adds each key. *)
+  let in_function body = "function f(m: Map<string, i64>): i64 {\n" ^ body ^ "\n}\nconsole.log(1);" in
+  refused (in_function "  const s: Set<string> = new Set(m.keys());\n  return s.size;") "a Map or a Set made from items (`new Set(xs)`)";
+  compiled (in_function "  const s: Set<string> = new Set();\n  for (const k of m.keys()) s.add(k);\n  return s.size;");
+  (* A method the lowering doesn't write, beside one it does. *)
+  refused (in_function "  return m.take(\"a\");") "the Map or Set method `take` (the lowering writes a Map's get, set, has, delete and size, a Set's add, has, delete and size)";
+  compiled (in_function "  return m.get(\"a\");");
+  (* Printing a Map, beside printing its size. *)
+  refused "const m: Map<string, i64> = new Map();\nconsole.log(m);" "printing a Map or a Set";
+  compiled "const m: Map<string, i64> = new Map();\nconsole.log(m.size);";
+  (* Integer keys and a Set's items, beside string keys. *)
+  compiled "const m: Map<i64, string> = new Map();\nm.set(-1, \"a\");\nconst s: Set<i32> = new Set();\ns.add(3);\nconsole.log(m.get(-1), s.has(3));";
 
   Printf.printf "WASM MAPS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

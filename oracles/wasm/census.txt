@@ -166,6 +166,13 @@ oracles/wasm/extra/literal-fold.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/loop-spans-alias.kava	10 traps: 8 checked, 0 kept, 2 elided
 oracles/wasm/extra/loop-spans-exits.kava	20 traps: 16 checked, 0 kept, 4 elided
 oracles/wasm/extra/loops-labelled.kava	7 traps: 4 checked, 0 kept, 3 elided
+oracles/wasm/extra/map-basics.kava	27 traps: 17 checked, 1 kept, 9 elided
+oracles/wasm/extra/map-churn.kava	3 traps: 1 checked, 0 kept, 2 elided
+oracles/wasm/extra/map-delete-growth.kava	7 traps: 3 checked, 0 kept, 4 elided
+oracles/wasm/extra/map-get-missing-chained.kava	2 traps: 2 checked, 0 kept, 0 elided
+oracles/wasm/extra/map-get-missing-inlined.kava	1 traps: 1 checked, 0 kept, 0 elided
+oracles/wasm/extra/map-memory-drop.kava	8 traps: 4 checked, 0 kept, 4 elided
+oracles/wasm/extra/map-set-value-order.kava	4 traps: 3 checked, 0 kept, 1 elided
 oracles/wasm/extra/math-constants-division.kava	3 traps: 1 checked, 1 kept, 1 elided
 oracles/wasm/extra/math-integers.kava	7 traps: 5 checked, 1 kept, 1 elided
 oracles/wasm/extra/math-round-edges.kava	0 traps: 0 checked, 0 kept, 0 elided
@@ -190,6 +197,7 @@ oracles/wasm/extra/range-step-at-least.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/range-step-at-most.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/range-step-edges.kava	4 traps: 1 checked, 0 kept, 3 elided
 oracles/wasm/extra/range-step-past-two.kava	1 traps: 1 checked, 0 kept, 0 elided
+oracles/wasm/extra/set-walk-live-string.kava	1 traps: 0 checked, 0 kept, 1 elided
 oracles/wasm/extra/short-circuit.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-joins.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-methods-stop-case.kava	0 traps: 0 checked, 0 kept, 0 elided

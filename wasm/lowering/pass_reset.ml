@@ -121,6 +121,12 @@ let rec expression w (e : expression) =
   | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       elements arguments
+  (* A Map or a Set: made, or its methods, even a read, are off the list
+     (Map_forms), so a pass that calls `has` loses its reset: a set's
+     growth and a key it keeps would outlive a reset pass, and no rule here
+     yet tells a read from a write. *)
+  | New _ when Map_forms.is_made e -> met w Off_list
+  | Call _ when Map_forms.method_call ~kind_of:(Node_kinds.natural w.facts) e <> None -> met w Off_list
   | Call { callee = Member { receiver; key = "push" | "unshift" | "lastIndexOf" | "join" | "slice" | "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } ->
       expression w receiver;
       elements arguments
@@ -160,6 +166,9 @@ and statement w (s : statement) =
           Option.iter (expression w) test;
           Option.iter (expression w) update;
           statement w body)
+  (* A walk of a Map or a Set (Map_forms.walked) is off the list: its
+     collection is the pass's to keep. *)
+  | For_of { iterable; _ } when Map_forms.walked ~kind_of:(Node_kinds.natural w.facts) iterable <> None -> met w Off_list
   | For_of { pattern; iterable; body; position; _ } ->
       expression w iterable;
       Hashtbl.replace w.iterations position (w.name, w.node);

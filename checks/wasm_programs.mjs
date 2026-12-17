@@ -13,6 +13,10 @@
 // and one above is named with both figures. A program above is no
 // difference: the line holds how many.
 //
+// Held pages: a plant with a `.wasm-pages` beside its oracle (one number)
+// has the memory's pages after its run held at or below it; one above is a
+// difference.
+//
 // The poisoned free (the design's F7): each row's fourth field is the same
 // program built with Strings_runtime's Poisoning free, whose freed blocks
 // are 0xFF and never handed out again; it must print what the plain module
@@ -32,7 +36,7 @@ const folder = process.argv[2];
 const [header, ...rows] = readFileSync(join(folder, "manifest.txt"), "utf8").split("\n");
 const [, total, , refused, , kavaRefused, , kavaBugs, , censusDiffer] = header.split(" ");
 let matched = 0, differ = Number(kavaRefused) + Number(kavaBugs) + Number(censusDiffer);
-let pagesHeld = 0, poisonedRuns = 0, poisonedMatched = 0;
+let pagesHeld = 0, poisonedRuns = 0, poisonedMatched = 0, heldPagesRuns = 0, heldPagesMatched = 0;
 const above = [];
 
 for (const row of rows) {
@@ -53,6 +57,16 @@ for (const row of rows) {
     if (ours <= roc) pagesHeld++;
     else above.push({ program: oracle.replace(/\.wasm-run$/, ""), ours, roc });
   }
+  // A plant of ours may hold its pages after the run (`.wasm-pages`, one
+  // number): at or below it, so a leak a plant exists to show fails here.
+  const pagesBound = oracle.replace(/\.wasm-run$/, ".wasm-pages");
+  if (existsSync(pagesBound)) {
+    heldPagesRuns++;
+    const bound = Number(readFileSync(pagesBound, "utf8").trim());
+    const ours = instance ? instance.exports.memory.buffer.byteLength / 65536 : NaN;
+    if (ours <= bound) heldPagesMatched++;
+    else { differ++; console.log(`DIFFER ${pagesBound}: ${ours} pages after the run, past the held ${bound}`); }
+  }
   poisonedRuns++;
   const poisonedPath = join(folder, poisonedFile ?? "");
   if (!poisonedFile || !existsSync(poisonedPath)) { differ++; console.log(`DIFFER ${oracle}: no poisoned build`); continue; }
@@ -67,4 +81,5 @@ for (const a of above) console.log(`pages above ${a.program}: ${a.ours} against 
 console.log(`WASM RUNS: ${matched} of ${total} run and match; ${refused} refused not compiled yet; ${differ} differ`);
 console.log(`PAGES: ${pagesHeld} of ${pagesHeld + above.length} at or below Roc; ${above.length} above${above.length ? ` (${above.map((a) => a.program.split("/").pop()).join(", ")})` : ""}`);
 console.log(`POISONED: ${poisonedMatched} of ${poisonedRuns} run and match under the poisoned free`);
+console.log(`HELD PAGES: ${heldPagesMatched} of ${heldPagesRuns} plants at or below their held pages`);
 process.exit(differ === 0 ? 0 : 1);

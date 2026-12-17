@@ -1,0 +1,22 @@
+// Deletes, then adds past room (the review's finding 4): growth hashes the
+// live keys only, keeps each entry's place (tombstones kept), and the walk
+// sees insertion order with the deleted keys gone.
+function main(): void {
+  const m: Map<string, i64> = new Map();
+  for (let i: i64 = 0; i < 6; i++) m.set("k" + String(i), i);
+  m.delete("k1");
+  m.delete("k4");
+  for (let i: i64 = 6; i < 30; i++) m.set("k" + String(i), i);
+  m.set("k1", 100);
+  let order = "";
+  let t: i64 = 0;
+  for (const [k, v] of m) { order += k + " "; t += v; }
+  console.log(m.size, t, m.has("k4"), m.get("k1"));
+  console.log(order);
+  const s: Set<i64> = new Set();
+  for (let i: i64 = 0; i < 100; i++) { s.add(i); if (i % 3 === 0) s.delete(i); }
+  let n: i64 = 0;
+  for (const x of s) n += x;
+  console.log(s.size, n);
+}
+main();

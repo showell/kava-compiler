@@ -38,7 +38,7 @@
 
 open Ast
 
-type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split | Array_sliced
+type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split | Array_sliced | Collection
 
 type reason =
   | Returned
@@ -70,6 +70,7 @@ let form_text = function
   | Remade -> "string method"
   | Split -> "split"
   | Array_sliced -> "array slice"
+  | Collection -> "Map or Set"
 
 let reason_text = function
   | Returned -> "returned"
@@ -112,7 +113,7 @@ end)
 
 let form_number = function
   | Array_literal -> 0 | Object_literal -> 1 | Text_joined -> 2 | Text_appended -> 3
-  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10 | Array_sliced -> 11
+  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Collection -> 12
 
 type made = {
   made_form : form;
@@ -237,8 +238,17 @@ let joined st a b = match a, b with Some x, Some y -> union st x y; a | Some _, 
 
 (* ---- Kinds. ---- *)
 
+(* Whether a value of [kind] is on the heap: the one home of the answer
+   (Liveness asks it too), every kind named. *)
 let is_heap (kind : Value_kind.t option) : bool =
-  match kind with Some (Text_boxed | Array_boxed _ | Object_boxed _) -> true | _ -> false
+  match kind with
+  | Some (Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _) -> true
+  | Some (F64 | I64 | Boolean_i32) | None -> false
+
+(* The field a Map's or a Set's keys are held in, beside its values' ""
+   (an array's items' field): no identifier, so no record's field shares
+   it. *)
+let key_field = "[key]"
 
 let operation_kind (facts : Program_facts.t) operation position =
   match Typing_facts.Site_map.find_opt { operation; position } facts.typing.operation_shapes with
@@ -530,6 +540,24 @@ let rec value st u (e : expression) : int option =
       ignore (value st u receiver);
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
       None
+  (* A Map's or a Set's method (Map_forms): set's key and value held in
+     the collection's fields, add's item in its keys'; get's answer is its
+     values' field, set's and add's the collection itself. Each argument
+     is checked as a call's of no known function would be. *)
+  | Call { position; _ } when Map_forms.method_call ~kind_of:(Node_kinds.natural facts) e <> None -> (
+      st.near <- Some position;
+      let c = Option.get (Map_forms.method_call ~kind_of:(Node_kinds.natural facts) e) in
+      let r = value st u c.receiver in
+      let kept field x =
+        (match value st u x, r with Some v, Some r -> stored st v r ~key:field | _ -> ());
+        direct st x Use_argument ~is_known:false ~is_top_target:false
+      in
+      kept key_field c.key;
+      Option.iter (kept "") c.value;
+      match c.operation, r with
+      | Get, Some r when is_heap_value facts e -> Some (contents_class st r ~key:"")
+      | (Put | Add), _ -> r
+      | (Get | Has | Delete), _ -> None)
   (* Off the allow-list (Lower_refusals refuses every other call today):
      every heap argument is marked, and a heap answer may be any of them. *)
   | Call { callee; arguments; _ } ->
@@ -543,6 +571,7 @@ let rec value st u (e : expression) : int option =
   | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ -> refused_form "an optional form"
   | Function f -> refused_form (Printf.sprintf "a function value (line %d)" f.position.line)
   | Destructure (_, _, p) -> refused_form (Printf.sprintf "a destructuring (line %d)" p.line)
+  | New (_, _, p) when Map_forms.is_made e -> Some (site st u Collection ~position:(Some p) e ~keys:[])
   | New (_, _, p) -> refused_form (Printf.sprintf "`new` (line %d)" p.line)
   | Instance _ -> refused_form "a class instance"
   | Instance_of (_, _, _, p) -> refused_form (Printf.sprintf "`instanceof` (line %d)" p.line)
@@ -569,6 +598,25 @@ let rec statement st u (s : statement) =
       statement st u init;
       Option.iter (fun e -> ignore (value st u e)) test;
       Option.iter (fun e -> ignore (value st u e)) update;
+      statement st u body
+  (* A Map's or a Set's walk (Map_forms.walked): the loop holds the
+     collection; a key's or an item's name is its keys' field, a value's
+     name its values'. *)
+  | For_of { pattern; iterable; body; position = at; _ } when Map_forms.walked ~kind_of:(Node_kinds.natural st.facts) iterable <> None ->
+      let walk, collection = Option.get (Map_forms.walked ~kind_of:(Node_kinds.natural st.facts) iterable) in
+      st.near <- Some at;
+      let r = value st u collection in
+      Option.iter (fun r -> st.iterations <- (at, r) :: st.iterations) r;
+      let bound (t : Map_forms.target) field =
+        match t.slot, r with
+        | Local { binding; _ }, Some r -> Option.iter (fun x -> union st x (contents_class st r ~key:field)) (binding_node st u binding)
+        | _ -> ()
+      in
+      (match walk, Map_forms.named pattern, Map_forms.entry_targets pattern with
+       | (Keys | Items), Some t, _ -> bound t key_field
+       | Values, Some t, _ -> bound t ""
+       | Entries, _, Some (k, v) -> bound k key_field; bound v ""
+       | _ -> refused_form (Printf.sprintf "a walk of a Map or a Set into a pattern (line %d)" at.line));
       statement st u body
   | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, position)); iterable; body; position = at; _ } ->
       st.near <- Some position;
@@ -845,6 +893,7 @@ let site_number t (e : expression) =
       match at Sliced position with Some n -> Some n | None -> at Array_sliced position)
   | Call { callee = Member { key = "split"; _ }; position; _ } -> at Split position
   | Call { callee = Member { key; _ }; position; _ } when String_methods.is_remade key -> at Remade position
+  | New (_, _, position) -> at Collection position
   | _ -> None
 
 let site_at t e = Option.map (fun n -> t.all.(n)) (site_number t e)

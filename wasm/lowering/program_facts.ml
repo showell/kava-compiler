@@ -45,10 +45,10 @@ type t = {
   kinds : Value_kind.t option Node_table.t;  (* each node's kind, found once (Node_kinds.natural) *)
 }
 
+(* A declaration's or a for-of's names: a plain name, or a Map's entry
+   `[key, value]` (Map_forms.pattern_bindings). *)
 let add_pattern table (pattern : pattern) =
-  match pattern with
-  | Leaf (To_name (_, Local { binding; _ }, position)) -> Binding_table.replace table binding position
-  | _ -> ()
+  List.iter (fun (binding, _, position) -> Binding_table.replace table binding position) (Map_forms.pattern_bindings pattern)
 
 let rec statement_declarations table (s : statement) =
   match s with

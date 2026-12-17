@@ -179,6 +179,25 @@ let variant_calls ~first ~every_call =
    for each offset, this port's routine where it has one; then [after],
    named, each exported (Strings' reads by default, where Arguments'
    routines would be in a module that has none), and [constants]' data. *)
+(* A Map's hashes (Maps_runtime's hash_text and hash_whole) held to Roc's
+   own: each answer is what Roc's src/builtins/hash.zig at the pin
+   (15177e9) gives, hasher_finish of hasher_write_bytes (domain 0x10) of a
+   text or of hasher_write_u64 (domain 0x0a, 8 bytes) of an integer, from
+   the seed Maps_runtime.seed, run once by Zig 0.17 over a copy of that
+   file. The texts are checks/wasm_runtime.mjs's TEXTS from 25 on: 0 to 40
+   bytes (a zero byte among them from 4 bytes on, every length through the
+   rounds and every case of wyhash's final), then past ASCII, two keys city
+   makes, and 100 bytes (three rounds). *)
+let map_hash_texts_first = 25
+let map_hash_text_answers = [ "1851953479792705235"; "-856263486281859080"; "361272922866898106"; "-4998680791510180000"; "2020262028519599928"; "2540710255731506290"; "-804779167581732848"; "292259147152677785"; "-3427336360426162928"; "-6635811915828611712"; "-1451335732915884792"; "8413496010710457988"; "8897100540567464510"; "2957932567248111574"; "298207157307686434"; "2193477230753263832"; "9040605587010589459"; "2306076491195330902"; "-3175720972299766975"; "-673285858144699503"; "5689379226144695908"; "6640165694617685128"; "2555821460030321187"; "-2416239969591496946"; "-7767977383517610056"; "-4469596397108008908"; "1681025336139983611"; "2905752304674859888"; "752468194947154917"; "8277603772586252041"; "3586700044020967711"; "7643971679930262415"; "-4092420581280033816"; "9203373497139695289"; "7927135238347528551"; "-4184005887121688314"; "3179055505106072281"; "5896016571707967794"; "8379931792756359662"; "8143985728973314607"; "-5002720548877504121"; "-1434019152937042041"; "4982208441650136222"; "3705458412099875099"; "-5169065443155300305"; "-2271693721862648391" ]
+let map_hash_whole_answers = [ ("0", "-1822419192767409710"); ("1", "-2205552015755518868"); ("-1", "-6564700826885854872"); ("1000003", "8445744773255351300"); ("-5000015", "3626848977893459144"); ("9007199254740991", "3827696392801442696"); ("-9007199254740991", "-6200397825941988575"); ("-9223372036854775808", "-3923564463554893661") ]
+
+let map_hash_cases ~file =
+  if Maps_runtime.seed <> 0x8000000000000001L then failwith "compare_wasm_runtime: Roc's hashes here were taken from the seed 0x8000000000000001";
+  Long_lists.append
+    (Long_lists.mapi (fun k answer -> Printf.sprintf "call\t%s\tmap_hash_text\ts%d\t\t\t0\t%s" file (map_hash_texts_first + k) answer) map_hash_text_answers)
+    (Long_lists.map (fun (v, answer) -> Printf.sprintf "call\t%s\tmap_hash_whole\ti%s\t\t\t0\t%s" file v answer) map_hash_whole_answers)
+
 let variant_module ?after ?(constants = []) ~first ~area ~(block : Runtime.t) () =
   let types = ref [] in
   let type_index signature =
@@ -644,6 +663,21 @@ let () =
           ~after:(Long_lists.mapi (fun index routine -> (Arguments_runtime.names.(index), Runtime_routine.module_routine routine)) arguments)
           ~constants:[ (number_text_at, constant) ] ()));
   Buffer.add_string manifest (Printf.sprintf "module\t%s\narguments\t%s\n" arguments_file arguments_file);
+  (* The Maps group after the block (Maps_runtime), its hashes held to
+     Roc's: map_hash_cases. *)
+  let maps_file = "runtime-maps.wasm" in
+  let maps_block =
+    Runtime.block ~first ~area ~heap:true ~frees:true ~free_body:Strings_runtime.Listing ~calls:(variant_calls ~first ~every_call:true) in
+  let maps =
+    Maps_runtime.routines
+      { first = first + Runtime.count; allocate = first + Runtime.allocate_routine; free = Arrays_runtime.Freeing (first + Runtime.free_routine);
+        equal = first + Runtime.equal_routine; high_product = first + Runtime.own_offset + Runtime.high_product_routine }
+  in
+  write_file (Filename.concat folder maps_file)
+    (Encode.module_bytes
+       (variant_module ~first ~area ~block:maps_block ~after:(Array.to_list (Array.mapi (fun index routine -> (Maps_runtime.names.(index), routine)) maps)) ()));
+  Buffer.add_string manifest (Printf.sprintf "module\t%s\n" maps_file);
+  List.iter (fun l -> Buffer.add_string manifest (l ^ "\n")) (map_hash_cases ~file:maps_file);
   List.iter (fun l -> Buffer.add_string manifest (l ^ "\n"))
     (unit_cases ~area ~file:(variant_file false true) ~every_call_file:(variant_file true true)
        ~sequence_file ~numbers:(oracle_numbers "oracles/vm/numbers"));

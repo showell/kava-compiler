@@ -69,6 +69,7 @@ type shared = {
   mutable reads_called : bool;  (* a String_reads routine is called *)
   mutable methods_called : bool;  (* a String_methods routine is called *)
   mutable array_methods_called : bool;  (* an Array_methods routine is called *)
+  maps_called : bool array;  (* each Maps_runtime routine a code calls *)
   mutable arguments_called : bool;  (* process.argv is read *)
   mutable number_text_at : int option;  (* Number(s) is called: its stop text's address *)
   census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
@@ -112,6 +113,7 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled =
     reads_called = false;
     methods_called = false;
     array_methods_called = false;
+    maps_called = Array.make Maps_runtime.count false;
     arguments_called = false;
     number_text_at = None;
     frees;
@@ -257,6 +259,20 @@ let array_method_call ctx index =
     (Wasm_instr.Call
        (Func_index.of_int
           (frees_first ctx.shared + Frees_runtime.count + Array.length String_reads.names + String_methods.count + index)))
+
+(* A Maps_runtime routine: its group follows Array_methods', and a module
+   calling one carries the groups before it (Program_module; each routine a
+   stub where none calls it), so its index is fixed while the codes are
+   lowered. Its bodies allocate and hash (allocate and
+   high_product, marked called here). *)
+let maps_first shared =
+  frees_first shared + Frees_runtime.count + Array.length String_reads.names + String_methods.count + Array_methods.count
+
+let maps_call ctx offset =
+  ctx.shared.maps_called.(offset) <- true;
+  Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + Runtime.allocate_routine) ();
+  Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + Runtime.own_offset + Runtime.high_product_routine) ();
+  add ctx (Wasm_instr.Call (Func_index.of_int (maps_first ctx.shared + offset)))
 
 (* An Arguments routine (process.argv's array, Number of a string), in its
    group just past the block. *)
@@ -653,6 +669,7 @@ let slot_released ctx slot (form : Escapes.form) =
   (* A split's record and items; its pieces are left (no site of their own). *)
   | Array_literal | Split | Array_sliced -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
   | Object_literal -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
+  | Collection -> maps_call ctx Maps_runtime.release_routine
   | Grown -> invalid_arg "Lower: a push's growth released"
 
 (* Each slot released, before a `return` or a void function's end. *)
@@ -806,6 +823,19 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
      string constant of the module's. *)
   (* String(n) of a number or an integer: its text, as `${n}` makes it
      (JavaScript's String(n) and template give one text for a number). *)
+  (* A Map or a Set (Map_forms, Lower_maps): made at its typed place's kind,
+     its methods, its size. *)
+  | New _ when Map_forms.is_made e -> (
+      match hint with
+      | Map_boxed _ | Set_boxed _ -> maps_call ctx Maps_runtime.new_routine; Some hint
+      | F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> invalid_arg "Lower: a Map or a Set made with no typed place")
+  | Call _ when Map_forms.method_call ~kind_of:(Node_kinds.natural facts) e <> None ->
+      Some (Lower_maps.called (maps_writer ctx) (Option.get (Map_forms.method_call ~kind_of:(Node_kinds.natural facts) e)))
+  | Member _ when Map_forms.size_receiver ~kind_of:(Node_kinds.natural facts) e <> None ->
+      let receiver = Option.get (Map_forms.size_receiver ~kind_of:(Node_kinds.natural facts) e) in
+      known ctx ~kind:(Option.get (Node_kinds.natural facts receiver)) receiver;
+      Lower_maps.size (maps_writer ctx);
+      Some Value_kind.I64
   | Call _ when Option.is_some (Global_conversions.called e) -> (
       match Global_conversions.called e with
       | Some (Number_of s) ->
@@ -1299,6 +1329,20 @@ and known ctx ~kind e =
   | Some k, _ when Value_kind.equal k kind -> ()
   | Some Value_kind.I64, Value_kind.F64 -> numeric ctx Numeric_op.F64_convert_i64_s
   | _ -> failwith "kava bug: an operand's kind is not its operation's"
+
+(* What Lower_maps needs of this function. *)
+and maps_writer ctx : Lower_maps.writer =
+  {
+    code = ctx.code;
+    known = (fun kind e -> known ctx ~kind e);
+    local = new_typed_local ctx;
+    call = maps_call ctx;
+    missing =
+      (fun position ~found ->
+        match trap_found ctx position ~is_wanted:(fun op -> op = Trap.Item_trap Trap.Missing) with
+        | Some trap -> Lower_traps.missing_checked (emitter ctx) ctx.shared.census trap ~found
+        | None -> failwith "kava bug: a Map's get with no trap proved");
+  }
 
 (* `l && a[k]`'s right side, If_conversion's Guarded_read, with l's i32 on
    the stack: l kept in a local as the guard, a and k into locals, the read
@@ -1918,6 +1962,39 @@ let rec statement ctx (s : statement) =
         plan.items;
       ctx.unrolled_copies <- ctx.unrolled_copies - 1;
       (match had with Some c -> B.replace ctx.constants plan.name c | None -> B.remove ctx.constants plan.name)
+  | For_of { pattern; iterable; body; labels; _ } when Map_forms.walked ~kind_of:(Node_kinds.natural ctx.shared.facts) iterable <> None ->
+      (* A Map's keys, values or entries, a Set's items, walked in place by
+         an entry's place from 0 (Lower_maps.walk_step), each name written
+         before the body runs; never a proved loop (Pass_reset). *)
+      let walk, collection = Option.get (Map_forms.walked ~kind_of:(Node_kinds.natural ctx.shared.facts) iterable) in
+      let kind = Option.get (Node_kinds.natural ctx.shared.facts collection) in
+      let w = maps_writer ctx in
+      known ctx ~kind collection;
+      let r = new_local ctx kind and place = new_typed_local ctx Value_type.I32 and entry = new_typed_local ctx Value_type.I32 in
+      local_set ctx r;
+      i32_const ctx 0;
+      local_set ctx place;
+      let target (t : Map_forms.target) = place_of_binding ctx (slot_binding t.slot) in
+      let key_target, value_target =
+        match walk, Map_forms.named pattern, Map_forms.entry_targets pattern with
+        | (Keys | Items), Some t, _ -> (Some (target t), None)
+        | Values, Some t, _ -> (None, Some (target t))
+        | Entries, _, Some (k, v) -> (Some (target k), Some (target v))
+        | _ -> invalid_arg "Lower: a Map's walk Lower_refusals refuses"
+      in
+      let exit_label = Code.block ctx.code Block_type.Empty in
+      let top = Code.loop ctx.code Block_type.Empty in
+      Lower_maps.walk_step w kind ~record:r ~place ~entry ~exit:(fun () -> Code.br_if ctx.code exit_label) ~skip:(fun () -> Code.br_if ctx.code top);
+      Option.iter (fun t -> Lower_maps.key_loaded w ~entry; place_written ctx t) key_target;
+      Option.iter (fun t -> local_get ctx entry; Lower_maps.value_loaded w kind; place_written ctx t) value_target;
+      let continue_label = Code.block ctx.code Block_type.Empty in
+      ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
+      statement ctx body;
+      ctx.loops <- List.tl ctx.loops;
+      Code.end_ ctx.code continue_label;
+      Code.br ctx.code top;
+      Code.end_ ctx.code top;
+      Code.end_ ctx.code exit_label
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ }
     when (match Node_kinds.natural ctx.shared.facts iterable with Some (Array_boxed _) -> true | _ -> false) ->
       (* An array's items by a counted loop: an i32 place from 0, below the

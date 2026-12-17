@@ -30,6 +30,15 @@ let is_collection (kind : Value_kind.t option) : bool =
   | Some (Map_boxed _ | Set_boxed _) -> true
   | Some (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _) | None -> false
 
+(* A Map's or a Set's key kind (a string's or an integer's), and a Map's
+   values' kind. *)
+let kinds (collection : Value_kind.t) : Value_kind.t * Value_kind.t option =
+  let kind shape = match Value_kind.of_shape shape with Some k -> k | None -> invalid_arg "Map_forms: a key or a value of no kind" in
+  match collection with
+  | Map_boxed (key, value) -> (kind key, Some (kind value))
+  | Set_boxed item -> (kind item, None)
+  | F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> invalid_arg "Map_forms: the kinds of no Map or Set"
+
 (* `m.keys()`, `m.values()` or `m.entries()` of a typed Map: the walk and
    the Map. Typing keeps no shape at such a call (it is walked in place,
    never a value: LANGUAGE.md 2.14), so its kind is never asked. *)
@@ -95,6 +104,34 @@ let is_made_with_source (e : expression) : bool =
   match e with
   | New (Name (("Map" | "Set"), Global _, _), _ :: _, _) -> true
   | _ -> false
+
+(* A name a walk binds: its text, its slot and its place. *)
+type target = { name : string; slot : slot; at : Lexer.source_position }
+
+let named (pattern : pattern) : target option =
+  match pattern with
+  | Leaf (To_name (name, slot, at)) -> Some { name; slot; at }
+  | Leaf (To_member _ | To_index _) | Array_pattern _ | Object_pattern _ -> None
+
+(* An entries walk's `[key, value]`: two plain names, no default, no
+   rest (typing's own rule for a Map's entry, Typing_walk's For_of). *)
+let entry_targets (pattern : pattern) : (target * target) option =
+  match pattern with
+  | Array_pattern ([ Item { pattern = key; default = None }; Item { pattern = value; default = None } ], None) -> (
+      match named key, named value with
+      | Some k, Some v -> Some (k, v)
+      | _ -> None)
+  | _ -> None
+
+(* Each binding a for-of's pattern names when it is a plain name or a
+   Map's `[key, value]`: the declarations' one rule for both
+   (Program_facts, Liveness). *)
+let pattern_bindings (pattern : pattern) : (Binding.t * string * Lexer.source_position) list =
+  let bound (t : target) = match t.slot with Local { binding; _ } -> [ (binding, t.name, t.at) ] | _ -> [] in
+  match named pattern, entry_targets pattern with
+  | Some t, _ -> bound t
+  | None, Some (k, v) -> bound k @ bound v
+  | None, None -> []
 
 (* `m.size` or `s.size`. *)
 let size_receiver ~kind_of (e : expression) : expression option =

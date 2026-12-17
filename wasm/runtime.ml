@@ -106,6 +106,9 @@ type flags = {
      area are kept: a number is printed or joined to a string, or a trap is
      reached (it prints its value). *)
   number_text_kept : bool;
+  (* high_product is called by a Map's hash (Maps_runtime), which a
+     module with no printed number may still call. *)
+  high_product_called : bool;
 }
 
 let decided_flags ~first ~heap ~calls =
@@ -122,6 +125,7 @@ let decided_flags ~first ~heap ~calls =
     booleans_printed = called (own + print_boolean_routine) || called (own + write_boolean_routine);
     trap_reached;
     number_text_kept = number_printed || trap_reached;
+    high_product_called = called (own + high_product_routine);
   }
 
 (* Whether the routine at [offset] gets its body (else a stub). *)
@@ -133,6 +137,7 @@ let wanted ~heap flags offset =
     else if index = trap_routine then flags.trap_reached
     else if index = remainder_routine then flags.remainder_called
     else if index = print_boolean_routine || index = write_boolean_routine then flags.booleans_printed
+    else if index = high_product_routine then flags.number_text_kept || flags.high_product_called
     else flags.number_text_kept
 
 (* The block's routines, each as wanted chose it. *)

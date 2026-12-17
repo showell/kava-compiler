@@ -126,6 +126,7 @@ let rec expr w ~recording (e : expression) live =
   | Object_lit parts ->
       before_all (List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)) live
   | Chain inner -> expr w ~recording inner live
+  | New _ when Map_forms.is_made e -> live
   | Function _ | Destructure _ | New _ | Instance _ | Instance_of _ -> invalid_arg "Liveness: a form Lower_refusals refuses"
 
 let jump_target targets ~is_continue (label : label option) =
@@ -216,7 +217,7 @@ and head_given w ~recording targets (s : statement) ~head ~exit =
       w.iterating <- position :: enclosing;
       let body_live = stmt w ~recording (frame :: targets) body head in
       w.iterating <- enclosing;
-      let body_live = match pattern with Leaf (To_name (_, Local { binding; _ }, _)) -> killed w binding body_live | _ -> body_live in
+      let body_live = List.fold_left (fun live (binding, _, _) -> killed w binding live) body_live (Map_forms.pattern_bindings pattern) in
       Bits.union exit body_live
   | _ -> invalid_arg "Liveness: not a loop"
 
@@ -268,7 +269,7 @@ let rec declared add (s : statement) =
   | While { body; _ } -> declared add body
   | For { init; body; _ } -> declared add init; declared add body
   | For_of { pattern; body; _ } ->
-      (match pattern with Leaf (To_name (name, Local { binding; _ }, _)) -> add binding name | _ -> ());
+      List.iter (fun (binding, name, _) -> add binding name) (Map_forms.pattern_bindings pattern);
       declared add body
   | Block_statement { statements; _ } -> List.iter (declared add) statements
   | Switch { cases; _ } -> List.iter (fun (c : case) -> List.iter (declared add) c.statements) cases
@@ -284,7 +285,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
     let index = Program_facts.Binding_table.create 32 in
     let order = ref [] in
     let add binding name =
-      if (match Program_facts.binding_kind facts binding with Some (Text_boxed | Array_boxed _ | Object_boxed _) -> true | _ -> false)
+      if Escapes.is_heap (Program_facts.binding_kind facts binding)
          && not (Program_facts.Binding_table.mem index binding)
       then begin
         Program_facts.Binding_table.replace index binding (Program_facts.Binding_table.length index);

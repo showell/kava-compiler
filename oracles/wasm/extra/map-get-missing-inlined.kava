@@ -1,0 +1,12 @@
+// get's trap inside a function the lowering copies at its call (the
+// review's finding 9): one trap in the census, checked once.
+function at(m: Map<string, i64>, k: string): i64 {
+  return m.get(k);
+}
+function main(): void {
+  const m: Map<string, i64> = new Map();
+  m.set("a", 7);
+  console.log(at(m, "a"));
+  console.log(at(m, "b"));
+}
+main();
