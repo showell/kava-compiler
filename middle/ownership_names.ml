@@ -79,6 +79,13 @@ let name_assigned ~name ~slot ~at (flow : flow) : flow =
     let named = "`" ^ name ^ "`" in
     match tracked flow.path binding with
     | Some { mode = Owned_const; _ } -> refuse at (named ^ " is an owned `const`: it can't be given a new value")
+    | Some { mode = In_out; shape = Some (Union union); _ } ->
+      (* A union can't change in place (LANGUAGE.md, "Tagged unions"), so
+         "change it in place" is no fix for one. *)
+      refuse at
+        (Refusal_kinds.said Wrong
+           (named ^ " is lent for change (`inout`), and a `" ^ union.name
+          ^ "` is a union, which can't change in place: drop `inout` here and at the call, return the new value, and give it to the name at the call"))
     | Some { mode = In_out; _ } ->
       refuse at (named ^ " is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place")
     (* A function changes nothing it didn't create (Steve's style, "pure

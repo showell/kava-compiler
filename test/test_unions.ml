@@ -212,6 +212,16 @@ let () =
     ("type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: number };\nfunction f(t: T): i64 {\n  return t.n;\n}\nconsole.log(f({ tag: \"A\", n: 1 }));\n")
     "typing 3:10 type: fact left out: `t.n`: the variants of `T` give `n` different types: test `t.tag` first, and read `t.n` where the variants left give it one type"
 
+(* ---- inout on a union the function gives a new value (ownership's message) ---- *)
+
+let () =
+  refused "inout on a union the function gives a new value"
+    (fit_type ^ "function f(inout k: Fit): void {\n  k = { tag: \"NoRoom\" };\n}\nlet k: Fit = { tag: \"Prefix\", len: 1 };\nf(inout k);\nconsole.log(k.tag);\n")
+    "found 3:3 wrong: `k` is lent for change (`inout`), and a `Fit` is a union, which can't change in place: drop `inout` here and at the call, return the new value, and give it to the name at the call";
+  refused "near miss: inout on a record given a new value keeps \"change it in place\""
+    ("type P = { x: number };\nfunction f(inout p: P): void {\n  p = { x: 2 };\n}\nlet p: P = { x: 1 };\nf(inout p);\nconsole.log(p.x);\n")
+    "found 3:3 `p` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place"
+
 let () =
   Printf.printf "UNIONS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
