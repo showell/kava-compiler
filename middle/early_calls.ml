@@ -330,3 +330,70 @@ let early_calls_held (resolved : Resolve.resolved_program) =
     incr step
   done;
   match !refusal with Some refused -> Error refused | None -> Ok ()
+
+
+(* The case rule (Steve, 12-17): a `let` or `const` declared in a switch's
+   case is that case's own. JavaScript scopes it to the whole switch, so
+   another case may name it, but a case the dispatch enters past the
+   declaration reads it before it has run, and JavaScript throws there;
+   kava has no not-yet-declared state, so the read would see 0. So a read
+   or a write of one case's declaration from another case (its test, its
+   statements, a function written there) is refused, naming the line that
+   declares it. A declaration in a block of its own case's is that block's
+   already, and a read in its own case is after it in that case, or the
+   early read the other rules refuse. *)
+let case_declarations_held (resolved : Resolve.resolved_program) : (unit, Refusal.t) result =
+  let refusal = ref None in
+  let refuse (position : position) why =
+    match !refusal with
+    | Some (kept : Refusal.t) when kept.position.offset <= position.offset -> ()
+    | _ -> refusal := Some ({ Refusal.rule = Early_calls; position; why } : Refusal.t)
+  in
+  let switch_held (cases : Ast.case list) =
+    (* Each case's declared bindings, by Binding.to_int: its case's index,
+       and where it is declared. *)
+    let owners = Hashtbl.create 8 in
+    List.iteri
+      (fun index (case : Ast.case) ->
+        let label = match case.test with Some test -> "case " ^ Expression_text.spelling test ^ ":" | None -> "default:" in
+        let rec declared (bound : Ast.pattern) =
+          match bound with
+          | Leaf (To_name (_, Local { binding; _ }, position)) -> Hashtbl.replace owners (Binding.to_int binding) (index, position, label)
+          | Leaf _ -> ()
+          | Array_pattern (items, rest) ->
+            List.iter (fun (item : Ast.array_item) -> match item with Item inner -> declared inner.pattern | Hole -> ()) items;
+            Option.iter declared rest
+          | Object_pattern (properties, rest) ->
+            List.iter (fun (property : Ast.property_pattern) -> declared property.value.pattern) properties;
+            Option.iter declared rest
+        in
+        List.iter
+          (fun (s : Ast.statement) -> match s with Declare (_, declarators) -> List.iter (fun (d : Ast.declarator) -> declared d.pattern) declarators | _ -> ())
+          case.statements)
+      cases;
+    if Hashtbl.length owners > 0 then
+      List.iteri
+        (fun index (case : Ast.case) ->
+          let named name binding (position : position) ~verb =
+            match Hashtbl.find_opt owners (Binding.to_int binding) with
+            | Some (owner, (declared_at : position), label) when owner <> index ->
+              refuse position
+                (Printf.sprintf
+                   "`%s` is %s here, but it is declared in another case of this switch, `%s` (line %d): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `%s` above the switch"
+                   name verb label declared_at.line name)
+            | _ -> ()
+          in
+          let parts = match case.test with Some test -> Ast.Expression test :: case.statements | None -> case.statements in
+          Tree_nodes.iter
+            (fun (node : Tree_nodes.node) ->
+              match node with
+              | An_expression (Name (name, Local { binding; _ }, position)) -> named name binding position ~verb:"read"
+              | An_expression (Assign { target = To_name (name, Local { binding; _ }, position); _ })
+              | An_expression (Update { target = To_name (name, Local { binding; _ }, position); _ }) ->
+                named name binding position ~verb:"written"
+              | _ -> ())
+            parts)
+        cases
+  in
+  Tree_nodes.iter (fun (node : Tree_nodes.node) -> match node with A_statement (Switch { cases; _ }) -> switch_held cases | _ -> ()) resolved.tree.statements;
+  match !refusal with Some refused -> Error refused | None -> Ok ()

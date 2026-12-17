@@ -23,6 +23,8 @@
    - later layer: the oracle refuses at the contracts, and the port passes
      every step before them (it may refuse at arity, the step after them,
      which it can't yet order against them);
+   - beyond the Roc: the oracle reads it, and the port refuses it by a rule
+     of kava's own the Roc lacks, as checks/beyond_roc.ml lists it;
    - differs: anything else, each named with both lines.
 
    An oracle that is neither a refusal nor a read, as the format writes
@@ -105,6 +107,9 @@ let oracle_outcome path oracle =
 
 let step_word line = match String.split_on_char '\t' line with "refused" :: step :: _ -> step | _ -> ""
 
+(* A refusal line's text, its fifth field. *)
+let refusal_why line = match String.split_on_char '\t' line with "refused" :: _ :: _ :: _ :: why :: _ -> why | _ -> ""
+
 (* An outcome as a difference names it: a refusal's line, or a read's
    first line that differs from the other's. *)
 let said (outcome : outcome) ~(other : outcome) =
@@ -130,7 +135,7 @@ let () =
        Printf.printf "proved rules: the steps given (%s) don't name %s\n" steps (String.concat ", " missing);
        exit 2);
     let all = programs folder in
-    let reads = ref 0 and refusals = ref 0 and later_layer = ref 0 and differing = ref [] in
+    let reads = ref 0 and refusals = ref 0 and later_layer = ref 0 and beyond = ref 0 and differing = ref [] in
     let differ path detail = differing := (path, detail) :: !differing in
     List.iter
       (fun path ->
@@ -147,11 +152,12 @@ let () =
               differ path (Printf.sprintf "the port refuses before the oracle's %s, which kava reached:\n    port:   %s" (step_word line) port_line)
             | Refused _ | Read _ -> incr later_layer)
           | _ when got = oracle -> ( match oracle with Read _ -> incr reads | Refused _ -> incr refusals)
+          | Read _ when (match got with Refused line -> Beyond_roc.is_beyond ~path ~step:(step_word line) ~why:(refusal_why line) | Read _ -> false) -> incr beyond
           | _ -> differ path (Printf.sprintf "\n    oracle: %s\n    port:   %s" (said oracle ~other:got) (said got ~other:oracle))))
       all;
     let differing = List.rev !differing in
-    Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d refused by a later layer (%s); %d differ\n"
-      (!reads + !refusals) (List.length all) !reads !refusals !later_layer (String.concat ", " later_steps) (List.length differing);
+    Printf.printf "proved rules: %d of %d match (%d reads, %d refusals); %d refused by a later layer (%s); %d refused beyond the Roc (Beyond_roc); %d differ\n"
+      (!reads + !refusals) (List.length all) !reads !refusals !later_layer (String.concat ", " later_steps) !beyond (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     let read_faults = List.rev !read_faults in
     Printf.printf "compilers' trees: %d programs with expects, each C3 the reparse's statements by start; %d programs' functions all visited; %d differ\n"

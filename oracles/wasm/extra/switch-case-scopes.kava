@@ -1,0 +1,22 @@
+// A switch case's declarations are its own (docs/LANGUAGE.md 2.5, "A
+// case's declarations are its own"): each read here is in the case that
+// declares it, or in a block of its own case. The refused form, a read or
+// a write from another case, is held by test/test_middle.ml
+// (Early_calls.case_declarations_held).
+function pick(k: i64): i64 {
+  switch (k) {
+    case 0:
+      let x: i64 = 10;
+      x = x + 1;
+      return x;
+    case 1: {
+      const y: i64 = 20;
+      return y;
+    }
+    default: {
+      const y: i64 = 30;
+      return y + k;
+    }
+  }
+}
+console.log(pick(0), pick(1), pick(5));

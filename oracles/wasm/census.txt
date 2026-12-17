@@ -259,6 +259,7 @@ oracles/wasm/extra/strings-counted-share-then-drop.kava	14 traps: 13 checked, 0 
 oracles/wasm/extra/strings-counted-split-item.kava	3 traps: 2 checked, 0 kept, 1 elided
 oracles/wasm/extra/strings-counted-temporaries.kava	10 traps: 9 checked, 0 kept, 1 elided
 oracles/wasm/extra/sum-i32-fraction.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/switch-case-scopes.kava	2 traps: 2 checked, 0 kept, 0 elided
 oracles/wasm/extra/switch-edges.kava	8 traps: 4 checked, 0 kept, 4 elided
 oracles/wasm/extra/to-number.kava	6 traps: 0 checked, 6 kept, 0 elided
 oracles/wasm/extra/trap-field-compound.kava	2 traps: 2 checked, 0 kept, 0 elided

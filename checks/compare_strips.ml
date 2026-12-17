@@ -18,6 +18,8 @@
    - later layer: the oracle is a refusal of kava's cost step (U6) or of
      the contracts (U7), steps the middle doesn't have yet, never compared
      (strip_refusals.ml states the rule and why it is sound);
+   - beyond the Roc: the oracle is a strip text, and the middle refuses it
+     by a rule of kava's own the Roc lacks, as checks/beyond_roc.ml lists;
    - differs: anything else, each named with its first differing line.
 
    It prints one line of counts and the first differences, and exits 1
@@ -45,12 +47,18 @@ let middle_strip ~file text =
     | Strip_text js -> Strip js
   with e -> Broke (Printexc.to_string e)
 
+(* Whether the middle's refusal line ("kava: <why> (line l, column c)") is
+   one Beyond_roc lists for [path], by its text (the line names no step). *)
+let is_beyond ~path line : bool =
+  let why = if String.starts_with ~prefix:"kava: " line then String.sub line 6 (String.length line - 6) else line in
+  Beyond_roc.is_beyond_text ~path ~why
+
 let () =
   match Sys.argv with
   | [| _; folder |] ->
     let all = programs folder in
     let texts = ref 0 and texts_matched = ref 0 and refusals = ref 0 and refusals_matched = ref 0 in
-    let later_cost = ref 0 and later_contracts = ref 0 and differing = ref [] in
+    let later_cost = ref 0 and later_contracts = ref 0 and beyond = ref 0 and differing = ref [] in
     let differs path detail = differing := (path, detail) :: !differing in
     let first_difference path oracle got =
       match Oracle_compare.first_difference oracle got with
@@ -67,6 +75,7 @@ let () =
         match got with
         | Broke why -> differs path ("the middle broke: " ^ why)
         | Strip got when not oracle_is_refusal -> if got = oracle then incr texts_matched else first_difference path oracle got
+        | Refusal got when (not oracle_is_refusal) && is_beyond ~path got -> incr beyond
         | Refusal got when not oracle_is_refusal -> first_difference path oracle got
         | Strip _ | Refusal _ -> (
           let proved =
@@ -85,8 +94,8 @@ let () =
           | Differs -> first_difference path oracle (Option.value ~default:"(the middle reads the program)\n" middle)))
       all;
     let differing = List.rev !differing in
-    Printf.printf "strip: %d of %d strip texts match; %d of %d refusals match; %d refusals a later layer, not compared (%d cost (U6), %d contracts (U7)); %d differ\n" !texts_matched !texts !refusals_matched !refusals
-      (!later_cost + !later_contracts) !later_cost !later_contracts (List.length differing);
+    Printf.printf "strip: %d of %d strip texts match; %d of %d refusals match; %d refusals a later layer, not compared (%d cost (U6), %d contracts (U7)); %d refused beyond the Roc (Beyond_roc); %d differ\n" !texts_matched !texts !refusals_matched !refusals
+      (!later_cost + !later_contracts) !later_cost !later_contracts !beyond (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->

@@ -26,3 +26,10 @@
    the tree, then one walk of the functions, each visited once. *)
 
 val early_calls_held : Resolve.resolved_program -> (unit, Refusal.t) result
+
+(* The case rule: a `let` or `const` declared in a switch's case is that
+   case's own; a read or a write of it from another case is refused at
+   [Early_calls], naming the line that declares it (JavaScript throws
+   there, and kava has no not-yet-declared state). The first such use in
+   written order is named. *)
+val case_declarations_held : Resolve.resolved_program -> (unit, Refusal.t) result

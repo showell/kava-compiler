@@ -108,7 +108,7 @@ let refused_verdict path (port : (Middle.Kava_program.read, Middle.Refusal.t) re
   Strip_refusals.verdict ~strip:(read (path ^ ".checked.refusal")) ~proved ~middle
 
 let checked_builds folder =
-  let held = ref 0 and with_texts = ref 0 and no_text = ref 0 and checked_programs = ref 0 and later_layer = ref 0 and refused_alike = ref 0 in
+  let held = ref 0 and with_texts = ref 0 and no_text = ref 0 and checked_programs = ref 0 and later_layer = ref 0 and refused_alike = ref 0 and beyond = ref 0 in
   List.iter
     (fun path ->
       let file = Filename.basename path in
@@ -120,6 +120,7 @@ let checked_builds folder =
         | Later_cost | Later_contracts -> incr later_layer
         | Matched _ -> incr refused_alike
         | Differs | Oracles_apart -> differ path ("checked mode refused it, and the port doesn't say so: " ^ String.trim (read (path ^ ".checked.refusal"))))
+      | Ok (Error (refusal : Middle.Refusal.t)) when Beyond_roc.is_beyond ~path ~step:(Middle.Refusal.step_word refusal.rule) ~why:refusal.why -> incr beyond
       | Ok (Error (refusal : Middle.Refusal.t)) -> differ path ("the port refuses what checked mode built: " ^ refusal.why)
       | Ok (Ok program) ->
         incr checked_programs;
@@ -136,8 +137,8 @@ let checked_builds folder =
           wanted;
         List.iter (fun got -> if not (List.mem got wanted) then differ path ("its .checked.js passes strings no trap gives: " ^ passed_text got)) found)
     (programs folder);
-  Printf.sprintf "trap texts: %d of %d traps' strings in %d programs' checked builds (%d traps print nothing); %d programs the port refuses alike; %d programs a later layer" !held !with_texts
-    !checked_programs !no_text !refused_alike !later_layer
+  Printf.sprintf "trap texts: %d of %d traps' strings in %d programs' checked builds (%d traps print nothing); %d programs the port refuses alike; %d programs a later layer; %d refused beyond the Roc (Beyond_roc)" !held !with_texts
+    !checked_programs !no_text !refused_alike !later_layer !beyond
 
 (* Whether a printed line is one of [messages]. *)
 let is_message line (messages : Middle.Trap_texts.messages) : bool =

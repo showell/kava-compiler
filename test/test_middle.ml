@@ -1354,6 +1354,24 @@ let () =
   same_text "the earliest later `const` is named"
     (ruled_outcome "function f() {\n  return J + K;\n}\nconsole.log(f());\nconst K = 1;\nconst J = 2;\n")
     "early-calls 4:13 `f` reads `K`, which is declared at line 5; JavaScript throws if it's read before then: move the declaration above this call";
+  (* Early_calls.case_declarations_held: a case's `let` or `const` is its
+     own, so another case's read or write is refused; near misses: a read
+     in its own case, a case's declaration in a block of its own. *)
+  let switch_of cases = "const k = 1;\nswitch (k) {\n" ^ cases ^ "}\n" in
+  same_text "a case reads another case's `let`"
+    (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    break;\n  case 1:\n    console.log(x);\n"))
+    "early-calls 7:17 `x` is read here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
+  same_text "a case writes another case's `let`"
+    (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    console.log(x);\n    break;\n  default:\n    x = 2;\n"))
+    "early-calls 8:5 `x` is written here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
+  same_text "a function written in another case reads it"
+    (ruled_outcome (switch_of "  case 0:\n    const x = 1;\n    break;\n  case 1:\n    console.log([1].map((v) => v + x));\n"))
+    "early-calls 7:36 `x` is read here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch";
+  same_text "near miss: a `let` read in its own case" (ruled_outcome (switch_of "  case 0:\n    let x = 1;\n    console.log(x);\n    break;\n  case 1:\n    console.log(2);\n")) "read";
+  same_text "near miss: each case's declaration in a block of its own"
+    (ruled_outcome (switch_of "  case 0: {\n    let x = 1;\n    console.log(x);\n    break;\n  }\n  case 1: {\n    let x = 2;\n    console.log(x);\n  }\n"))
+    "read";
+  same_text "near miss: declared above the switch" (ruled_outcome ("let x = 0;\n" ^ switch_of "  case 0:\n    x = 1;\n    break;\n  case 1:\n    console.log(x);\n")) "read";
   (* Early_calls: every function that may run before a top-level
      declaration, each hole the Roc's rule missed beside its near miss,
      the declaration first *)
