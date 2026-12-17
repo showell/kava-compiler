@@ -108,6 +108,19 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### Rocco against Roc, full size, on the prod box, after wrapped remainders and per-site inlining (2026-12-17)
+
+kava-compiler a44ff4a6 (since c5577427: `i % n` of a loop index kept as a wrapping counter; the inliner decides per call site, so `rotationRotate` is copied into the hot points loop; owned values freed). 60,000 rounds, 63 nodes, 1,000 points; load 0.00 before; every run matched.
+
+| flags | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|
+| `--no-liftoff` | 0.86 s (26.7%) | 1.09 s (26.6%) | 27% slower, inside the spread |
+| defaults | 1.57 s (38.9%) | 1.25 s (16.0%) | 20% faster, inside the spread |
+
+- **kava-wasm's own move:** 1.29 s at c5577427 to 1.09 s here under `--no-liftoff` (both on the prod box), about 15%.
+- **The SIMD finding:** roc-wasm's 70 `f64x2` instructions explain none of the gap: rewriting its points loop as scalar left its time unchanged, and adding the same pairing to kava-wasm gained nothing (measured on the development box). What remains is where the time goes, not SIMD.
+- Spreads are wide at these times (one slow round per side); a verdict at this size needs repeated runs before it is quoted.
+
 ### Rocco against Roc, middle and full size, on the prod box, after value records phase 2 (2026-12-17)
 
 kava-compiler c5577427 (value records: records whose identity no program can observe live as wasm values, and arrays of them inline; a frame allocates nothing, memory flat at 0.5 MiB after the run at both sizes); Roc 0.1.0_RC1; node v22.23.2; `run_wasm_race.shale race=rocco [size=middle]`. Every run matched its oracle. Modules: roc-wasm 22,490 bytes, kava-wasm 32,829.
