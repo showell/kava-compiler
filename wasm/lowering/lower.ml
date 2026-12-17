@@ -96,6 +96,7 @@ type shared = {
   unrolled : Unrolled_loops.t;  (* which for-ofs are written once per item (Unrolled_loops' decision) *)
   values : Value_records.t;  (* which records are kept as slots (Value_records' decision) *)
   wrapped : Wrapped_remainders.t;  (* which loop index remainders are kept as counters (Wrapped_remainders' decision) *)
+  trapped_appends : unit Program_facts.Node_table.t;  (* a page's item stores whose append traps (Lower_exports.page_checked), each its node *)
   owned_release : bool;  (* the module has an owner to release (Owned_frees): Owned_release's group is present *)
   plans : (Value_kind.t * plan_family, int) Hashtbl.t;  (* each owned plan's id, by its kind and its family *)
   plan_words : (int, int list) Hashtbl.t;  (* each plan's descriptor words (Owned_release's table) *)
@@ -125,7 +126,7 @@ let sort_index (shared : shared) binding =
   | Some order -> shared.start_index + 1 + List.length shared.facts.function_order + (2 * order)
   | None -> invalid_arg "Lower: a sort of no lifted comparator"
 
-let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped =
+let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped ~trapped_appends =
   let start_index = Module_imports.start_index ~exported:(Program_facts.is_exported facts) in
   {
     facts;
@@ -150,6 +151,10 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped =
     unrolled;
     values;
     wrapped;
+    trapped_appends =
+      (let stores = Program_facts.Node_table.create 8 in
+       List.iter (fun store -> Program_facts.Node_table.replace stores store ()) trapped_appends;
+       stores);
     owned_release = (match frees with Some f -> f.owned.owners <> [] || String_counts.needs_plans f.counts | None -> false);
     plans = Hashtbl.create 8;
     plan_words = Hashtbl.create 8;
@@ -2439,7 +2444,11 @@ and item_stored ctx ~store ~receiver ~key ~stored ~position =
   let writer : Item_stores.writer =
     { code = ctx.code;
       address = (fun () -> item_address ?items:proved ctx ~array:a ~index:(Index_i64 i) layout);
-      push = (fun () -> array_call ctx (Item_layout.push_routine layout)) }
+      push = (fun () -> array_call ctx (Item_layout.push_routine layout));
+      append_trap =
+        (if Program_facts.Node_table.mem ctx.shared.trapped_appends store then
+           Some (fun () -> Lower_traps.trap_called (emitter ctx) ~before:Item_stores.page_append_trap_text ~value:None ~after:"")
+         else None) }
   in
   Item_stores.stored writer layout ~proved:(proved <> None) ~array:a ~index:i ~value:x;
   Option.iter (fun old -> local_get ctx old; text_dropped ctx) old;

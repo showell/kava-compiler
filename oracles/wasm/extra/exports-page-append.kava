@@ -1,0 +1,23 @@
+// exports: grow,fill_in,appended,sum
+// export-calls-json: [{"calls":[["sum",[0]]]},{"calls":[["fill_in",[5]]]},{"calls":[["appended",[3]]]},{"calls":[["sum",[0]]]},{"calls":[["grow",[7],null,"kava: a page's call stored an item at the length of an array it didn't make, growing it: the page's heap reset would hand the new room out again, so make the array's room in `_start`"]]}]
+// The page contract's runtime half: an item stored at the length of an
+// array a frame didn't make appends to it, and the page's next heap reset
+// would hand the new room out again (the eager-fonts review's idx_page:
+// a later call's array overwrote it, so sum read 594 for 70). No fact
+// bounds such a store's index below the length, so its append traps;
+// stored in place, below the length, it writes as before (fill_in), and a
+// frame's own array appends as before (appended).
+const G: number[] = [1, 2, 3];
+function grow(t: number): number { G[G.length] = t; return toNumber(G.length); }
+function fill_in(t: number): number { G[0] = t; return G[0]; }
+function appended(t: number): number {
+	const xs: number[] = [];
+	for (let i: number = 0; i < t; i++) xs[xs.length] = t;
+	return toNumber(xs.length);
+}
+function sum(t: number): number {
+	let s: number = 0;
+	for (const v of G) s += v;
+	return s + t;
+}
+console.log(sum(0));

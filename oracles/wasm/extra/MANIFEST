@@ -35,6 +35,7 @@ evaluation-order.kava
 exports-arrays.kava
 exports-integers.kava
 exports-numbers.kava
+exports-page-append.kava
 fc-combine.kava
 fire-division-constant.kava
 fire-division-variable.kava

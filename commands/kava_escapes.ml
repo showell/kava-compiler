@@ -32,6 +32,6 @@ let () =
            let passes = Wasm_lowering.Pass_reset.proved_loops read facts escapes scalars in
            print_string (Wasm_lowering.String_counts.dump facts (Wasm_lowering.String_counts.of_program read facts ~escapes ~passes ~scalars ~owned ~values)));
           match Wasm_lowering.Lower_exports.page_checked read facts with
-          | Ok () -> print_endline "page contract: kept"
+          | Ok trapped -> print_endline (Printf.sprintf "page contract: kept (%d item stores' appends trap)" (List.length trapped))
           | Error refusal -> print_endline ("page contract: " ^ Wasm_lowering.Lower_refusals.text refusal))
   | _ -> prerr_endline "usage: kava_escapes <file.kava> [exports=a,b]"; exit 2

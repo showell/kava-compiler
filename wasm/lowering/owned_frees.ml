@@ -45,10 +45,10 @@ let is_owned_block (form : Escapes.form) : bool =
    `H.get(k)`, `(c ? H : K).f` all reach `H`). *)
 let is_in_held held_bindings (e : Ast.expression) : bool = List.exists (fun b -> B.mem held_bindings b) (Ownership_freeze.roots e)
 
-(* The methods that put their arguments into their receiver (A1's T3): an
-   array's push, unshift, splice and fill, a Map's set, a Set's add. *)
+(* The methods that put their arguments into their receiver (A1's T3):
+   Receiver_writes' list, the one home of what writes into a receiver. *)
 let is_storing_method key : bool =
-  match key with "push" | "unshift" | "splice" | "fill" | "set" | "add" -> true | _ -> false
+  match Receiver_writes.of_method key with Some w -> w.stores_arguments | None -> false
 
 let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) : t =
   let found = read.typed.ruled.owned.found in

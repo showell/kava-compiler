@@ -213,9 +213,16 @@ let section ~start_index (boundary : boundary) : Wasm_module.export list =
    exports, no site in a function an export reaches (its own or any it
    calls, `_start` aside) may be kept where `_start`'s values live, since
    the page's next heap reset hands its bytes out again. The first such
-   site in written order is refused, with its form, its function and why. *)
-let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (unit, refusal) result =
-  if not (Program_facts.is_exported facts) then Ok ()
+   site in written order is refused, with its form, its function and why.
+
+   Its answer when kept: the item stores (`a[i] = v`) whose receiver the
+   frames' walk can't show a frame made (Escapes.trapped_appends). Such a
+   store writes in place below the length, as every page in the corpus
+   does into its `_start` scratch arrays, but no fact here bounds its
+   index below the length, so its append arm, at the length, traps with
+   Item_stores.page_append_trap_text (Lower's item_stored): the contract's runtime half. *)
+let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (Ast.expression list, refusal) result =
+  if not (Program_facts.is_exported facts) then Ok []
   else begin
     (* A module with exports keeps every record an object (Program_module).
        The whole program's call graph finds what the exports reach; the
@@ -244,7 +251,7 @@ let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (unit, r
           && match s.outcome with Escapes reasons -> List.exists is_kept_globally reasons | Local | Passed_down -> false)
         (Escapes.sites escapes)
     with
-    | None -> Ok ()
+    | None -> Ok (Escapes.trapped_appends escapes)
     | Some s ->
         let reasons = match s.outcome with Escapes reasons -> reasons | Local | Passed_down -> [] in
         Error

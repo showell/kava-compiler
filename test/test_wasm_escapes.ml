@@ -233,9 +233,17 @@ let lowered_page text ~exports =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
+(* A page's item stores whose append traps (page_checked's answer), each
+   by its owner, the line its store is on. *)
+let trapped_appends text ~exports =
+  let read, facts, _ = analysed ~exports text in
+  match Lower_exports.page_checked read facts with
+  | Ok stores -> String.concat " " (List.map (fun (e : Ast.expression) -> match e with Assign { position; _ } -> Printf.sprintf "line %d" position.line | _ -> "?") stores)
+  | Error r -> r.what
+
 let page text ~exports =
   let read, facts, _ = analysed ~exports text in
-  match Lower_exports.page_checked read facts with Ok () -> "kept" | Error r -> r.what
+  match Lower_exports.page_checked read facts with Ok _ -> "kept" | Error r -> r.what
 
 (* ---- Pass_reset: which loops' passes hand their heap back. ---- *)
 
@@ -514,6 +522,17 @@ let () =
   check_text "near miss: an export's own parameter is the page's, never new"
     (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(xs: number[]): number { xs.push(1); return len(xs) + len(G); }\nconsole.log(draw([2]));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  (* The contract's runtime half: an item store appends at the length, which
+     no fact bounds, so a page's store into an array a frame can't show it
+     made keeps its in-place write and traps at its append
+     (oracles/wasm/extra/exports-page-append.kava runs both). *)
+  let idx = "const G: number[] = [1, 2, 3];\nfunction grow(t: number): number { G[G.length] = t; return toNumber(G.length); }\nfunction clobber(t: number): number { const xs: number[] = []; for (let i: number = 0; i < 512; i++) xs.push(t); return toNumber(xs.length); }\nfunction sum(t: number): number { let s: number = 0; for (const v of G) s += v; return s + t; }\nconsole.log(sum(0));" in
+  check_text "the review's idx_page compiles, its store at G's length trapping at the append"
+    (lowered_page ~exports:[ "grow"; "clobber"; "sum" ] idx ^ "; " ^ trapped_appends ~exports:[ "grow"; "clobber"; "sum" ] idx) "compiled; line 2";
+  check_text "near miss: an append to the frame's own array keeps its append"
+    (trapped_appends ~exports:[ "appended" ] "function appended(t: number): number { const xs: number[] = []; for (let i: number = 0; i < t; i++) xs[xs.length] = t; return toNumber(xs.length); }\nconsole.log(appended(2));") "";
+  check_text "near miss: a store `_start` makes is `_start`'s own, never trapped"
+    (trapped_appends ~exports:[ "draw" ] "const G: number[] = [];\nfor (let i: number = 0; i < 3; i++) G[G.length] = i;\nfunction draw(t: number): number { return G[0] + t; }\nconsole.log(draw(1));") "";
   (* The lowering holds a module with exports to the contract. *)
   check_text "the lowering refuses a page breaking the contract"
     (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nconsole.log(draw(1));")

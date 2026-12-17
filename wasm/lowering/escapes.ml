@@ -178,6 +178,7 @@ type state = {
   reassigned : unit Program_facts.Binding_table.t;  (* every binding an assignment writes *)
   mutable returns : (int * expression) list;  (* each function's returned values: its unit and the value *)
   mutable arguments_given : (int * int * expression) list;  (* each argument of a call of a top-level function: the callee's unit, the parameter's number, the argument *)
+  mutable item_stores : (expression * expression) list;  (* each item store, `a[i] = v`: the store and its receiver *)
   mutable growths : (int * expression) list;  (* each growth site (a push's, an unshift's, the frames' walk's Map or Set put's): its node and its receiver *)
   is_frames : bool;  (* the frames' walk (of_frames), which alone makes a Map's or Set's growth a site *)
 }
@@ -392,6 +393,22 @@ let mutated st value container ~key ~(receiver : expression) ~(stored_value : ex
   in
   st.mutations <- { container; field = key; receiver; is_global_stored } :: st.mutations
 
+(* A write into a receiver, by Receiver_writes' answer for its form (the
+   one home of what grows a receiver): one that always may grow makes
+   [growth_site] (a push's Grown, in every walk; a Map's or a Set's put's
+   Collection_grown, in the frames' walk alone), joined to the receiver's
+   class [r], for the frames' walk to judge; an item store, which grows
+   only at the length, is noted for the frames' walk, which decides whether
+   its append must trap (of_program); a write that never grows, nothing. *)
+let receiver_written st u (e : expression) ~(receiver : expression) ~(r : int option) ~position ~(growth_site : form option) (w : Receiver_writes.write) =
+  match w.grows, growth_site, r with
+  | Always, Some form, Some r ->
+      let grown = site st u form ~position e ~keys:[] in
+      st.growths <- (grown, receiver) :: st.growths;
+      union st r grown
+  | At_the_length, _, _ -> st.item_stores <- (e, receiver) :: st.item_stores
+  | (Always | Never), _, _ -> ()
+
 let elements_walked arguments ~each =
   List.iteri
     (fun number argument ->
@@ -432,12 +449,12 @@ and collection_method st u (e : expression) (c : Map_forms.call) =
      its own, as a push grows an array; one into a collection `_start`
      made is kept there (of_program). The whole program's walk frees no
      such block, so it makes no site. *)
-  (match c.operation, r with
-   | (Put | Add), Some r when st.is_frames ->
-       let grown = site st u Collection_grown ~position:(Some c.position) e ~keys:[] in
-       st.growths <- (grown, c.receiver) :: st.growths;
-       union st r grown
-   | _ -> ());
+  (match c.operation with
+   | Put | Add ->
+       Option.iter
+         (receiver_written st u e ~receiver:c.receiver ~r ~position:(Some c.position) ~growth_site:(if st.is_frames then Some Collection_grown else None))
+         (Receiver_writes.of_method (match c.operation with Put -> "set" | _ -> "add"))
+   | Get | Has | Delete -> ());
   match c.operation, r with
   | Get, Some r when is_heap_value st.facts e -> Some (contents_class st r ~key:"")
   | (Put | Add), _ -> r
@@ -503,6 +520,7 @@ and plain_value st u (e : expression) : int option =
       ignore (value st u key);
       let v = value st u right in
       (match r, v with Some r, Some v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some right) | _ -> ());
+      receiver_written st u e ~receiver ~r ~position:(Some position) ~growth_site:None Receiver_writes.item_store;
       plain st right Use_stored;
       v
   | Assign { position; _ } -> refused_form (Printf.sprintf "an assignment (line %d)" position.line)
@@ -577,25 +595,21 @@ and plain_value st u (e : expression) : int option =
       st.near <- Some position;
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); plain st a Use_printed);
       None
-  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; position; _ }
+  | Call { callee = Member { receiver; key = ("push" as key); _ }; arguments = [ Single pushed ]; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
       Option.iter (fun v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some pushed)) (value st u pushed);
       plain st pushed Use_stored;
-      let grown = site st u Grown ~position:(Some position) e ~keys:[] in
-      st.growths <- (grown, receiver) :: st.growths;
-      union st r grown;
+      Option.iter (receiver_written st u e ~receiver ~r:(Some r) ~position:(Some position) ~growth_site:(Some Grown)) (Receiver_writes.of_method key);
       None
-  | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; position; _ }
+  | Call { callee = Member { receiver; key = ("unshift" as key); _ }; arguments = [ Single pushed ]; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
       Option.iter (fun v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some pushed)) (value st u pushed);
       plain st pushed Use_stored;
-      let grown = site st u Grown ~position:(Some position) e ~keys:[] in
-      st.growths <- (grown, receiver) :: st.growths;
-      union st r grown;
+      Option.iter (receiver_written st u e ~receiver ~r:(Some r) ~position:(Some position) ~growth_site:(Some Grown)) (Receiver_writes.of_method key);
       None
   (* A sort statement (Comparators lifted its comparator): its items move
      inside the array; nothing is kept or answered. *)
@@ -774,6 +788,7 @@ type holder = Named of Binding.t | Iterated of Lexer.source_position
 
 type t = {
   all : site array;
+  trapped_appends : expression list;  (* the frames' walk: each item store whose append must trap (of_frames) *)
   at_place : (int * int, int) Hashtbl.t;
   at_object : int Physical.t;
   at_boxed : int Physical.t;
@@ -810,7 +825,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
     { facts; values; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
       bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; written_by_functions = Program_facts.Binding_table.create 8; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64; boxes = Physical.create 16; near = None; lent = Program_facts.Binding_table.create 8;
-      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; arguments_given = []; growths = [];
+      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; arguments_given = []; item_stores = []; growths = [];
       is_frames = (match context with Whole_program -> false | Frames_only _ -> true) }
   in
   (* Every function's parameters and return class first: calls name them. *)
@@ -898,6 +913,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
      shares a class with `_start`'s value (a function returning its
      parameter or a new value) is not stored anywhere by that. *)
   let growths_of_start_blocks = Hashtbl.create 8 in
+  let trapped_appends = ref [] in
   (match context with
    | Whole_program -> ()
    | Frames_only _ ->
@@ -971,6 +987,11 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
          done
        done;
        List.iter (fun (grown, receiver) -> if not (is_new_block receiver) then Hashtbl.replace growths_of_start_blocks grown ()) st.growths;
+       (* An item store appends only at the length, which no fact here
+          bounds, so it is no site: its append traps instead, where its
+          receiver may be a block made before the frame (Lower's
+          item_stored; the page contract's runtime half). *)
+       List.iter (fun (store, receiver) -> if not (is_new_block receiver) then trapped_appends := store :: !trapped_appends) st.item_stores;
        List.iter
          (fun (m : mutation) ->
            if st.flags.items.(find st m.container) land flag_global_read <> 0 && not (is_new_block m.receiver) && not m.is_global_stored then
@@ -1117,7 +1138,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
   let site_roots = Array.map (fun m -> find st m.made_node) made in
   let called = Hashtbl.create 16 in
   Array.iter (fun (f : unit_facts) -> Hashtbl.replace called f.name (List.rev_map (fun c -> units.(c).name) f.callee_order)) units;
-  { all; at_place = st.positioned; at_object = st.objects; at_boxed = st.boxes; site_roots; members; parents; iterated; kept_parameters; called;
+  { all; trapped_appends = !trapped_appends; at_place = st.positioned; at_object = st.objects; at_boxed = st.boxes; site_roots; members; parents; iterated; kept_parameters; called;
     named_by_functions = st.read_by_functions }
 
 let of_program read facts ~values = walked Whole_program read facts ~values
@@ -1154,6 +1175,8 @@ let site_at t e = Option.map (fun n -> t.all.(n)) (site_number t e)
 let site_class t e = Option.map (fun n -> t.site_roots.(n)) (site_number t e)
 let site_index = site_number
 let sites t = Array.to_list t.all
+
+let trapped_appends t = t.trapped_appends
 
 let kept t name number =
   match Hashtbl.find_opt t.kept_parameters name with

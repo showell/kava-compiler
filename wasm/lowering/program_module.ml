@@ -44,7 +44,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       (fun () -> Lower_exports.page_checked read facts)
   with
   | Error refusal -> Error refusal
-  | Ok () ->
+  | Ok trapped_appends ->
       (* The escape facts only where values are freed: a module with exports
          frees nothing (below). *)
       (* The value records (Value_records): none in a module with exports,
@@ -73,7 +73,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           read.compilers_tree.statements
       in
       let wrapped = Wrapped_remainders.of_program facts ranges read.compilers_tree.statements in
-      let shared = Lower.shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped in
+      let shared = Lower.shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped ~trapped_appends in
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.map (Lower.top_function shared) facts.function_order in
       (* Each comparator's two sort routines (Sort_runtime), just past the

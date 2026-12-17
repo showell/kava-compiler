@@ -75,6 +75,12 @@ val site_at : t -> Ast.expression -> site option
 (* Every site, in each function's written order, `_start`'s last. *)
 val sites : t -> site list
 
+(* The frames' walk's item stores (`a[i] = v`, Receiver_writes'
+   At_the_length) whose receiver it can't show a frame made: each one's
+   append, at the length, traps in a module with exports (Lower's
+   item_stored). Empty for the whole program's walk. *)
+val trapped_appends : t -> Ast.expression list
+
 (* [e]'s site's class's number: two sites of one class have the same
    holders, so a client asking holders of many sites (Pass_reset) asks once
    a class. None for a node that is no site. *)

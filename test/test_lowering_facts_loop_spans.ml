@@ -119,7 +119,7 @@ let lowered_checks text ~twin =
       let products = Small_products.of_statements ranges statements in
       let census = Trap_census.census_of_traps ~messages:(Trap_texts.messages ~file:"plant.kava" read.typed.ruled.owned.reader.tokens) ~products ~ranges read.program_traps in
       let unrolled = Unrolled_loops.of_program ~arrays ~inlining ~frees:None statements in
-      let shared = Lower.shared_of_facts facts ~census ~frees:None ~inlining ~unrolled ~values:Value_records.none ~wrapped:Wrapped_remainders.none in
+      let shared = Lower.shared_of_facts facts ~census ~frees:None ~inlining ~unrolled ~values:Value_records.none ~wrapped:Wrapped_remainders.none ~trapped_appends:[] in
       Trap_census.copy_entered census;
       let lowered = Lower.top_function shared f in
       let trap_routine = shared.runtime_first + Lower.own_routine Wasm_backend.Runtime.trap_routine in

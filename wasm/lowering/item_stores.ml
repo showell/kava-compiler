@@ -13,8 +13,15 @@
 
 (* What a store needs of the function being lowered: its code, the
    instructions that leave the item's address (Lower's item_address, the
-   one home of an item's place), and the call of the layout's push. *)
-type writer = { code : Code.t; address : unit -> unit; push : unit -> unit }
+   one home of an item's place), the call of the layout's push, and, for a
+   store in a page whose array a frame may not have made
+   (Lower_exports.page_checked), the trap its append becomes. *)
+type writer = { code : Code.t; address : unit -> unit; push : unit -> unit; append_trap : (unit -> unit) option }
+
+(* The append's trap in a page (append_trap): the page contract's runtime
+   half. Proposed text, the owner's to approve. *)
+let page_append_trap_text =
+  "kava: a page's call stored an item at the length of an array it didn't make, growing it: the page's heap reset would hand the new room out again, so make the array's room in `_start`"
 
 let add (w : writer) instruction = Code.add w.code instruction
 let local_get w n = add w (Wasm_instr.Local_get (Local_index.of_int n))
@@ -46,9 +53,12 @@ let stored (w : writer) layout ~proved ~array ~index ~value =
   held w layout value;
   add w (Wasm_instr.Store (Item_layout.store layout ~offset:0));
   Code.else_ w.code inside;
-  local_get w array;
-  held w layout value;
-  w.push ();
-  add w Wasm_instr.Drop;
+  (match w.append_trap with
+   | Some trap -> trap ()
+   | None ->
+       local_get w array;
+       held w layout value;
+       w.push ();
+       add w Wasm_instr.Drop);
   Code.end_ w.code inside
   end

@@ -155,6 +155,7 @@ oracles/wasm/extra/evaluation-order.kava	11 traps: 11 checked, 0 kept, 0 elided
 oracles/wasm/extra/exports-arrays.kava	5 traps: 2 checked, 1 kept, 2 elided
 oracles/wasm/extra/exports-integers.kava	5 traps: 2 checked, 2 kept, 1 elided
 oracles/wasm/extra/exports-numbers.kava	1 traps: 0 checked, 1 kept, 0 elided
+oracles/wasm/extra/exports-page-append.kava	6 traps: 4 checked, 2 kept, 0 elided
 oracles/wasm/extra/fc-combine.kava	1 traps: 0 checked, 0 kept, 1 elided
 oracles/wasm/extra/fire-division-constant.kava	5 traps: 3 checked, 0 kept, 2 elided
 oracles/wasm/extra/fire-division-variable.kava	5 traps: 3 checked, 0 kept, 2 elided
