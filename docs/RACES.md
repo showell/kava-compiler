@@ -108,9 +108,19 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
-### The bank race against Roc (2026-12-17)
+### Bank against Roc, middle and full size, on the prod box, both flag sets (2026-12-17)
 
-The prod box's verdicts, middle and full size, both flag sets, follow. benchmark_races/bank/README.md has the race, its fair-fight audit and a check timed on this box.
+kava-compiler dbe45119; Roc 0.1.0_RC1 (bank_race_wasm.roc: roc-js-interpreter's bank_race.roc with only its platform wrapper changed); node v22.23.2; `run_wasm_race.shale race=bank [size=middle]`, one after another, a warm-up and 3 rounds each, the four runs taking turns. Every run matched its oracle (verify.js's checksum at each size). Modules: roc-wasm 103,678 bytes, kava-wasm 30,870. Peak memory flat on both sides (kava-wasm about 52 MB, roc-wasm about 72 MB at full size, measured on this box).
+
+| size | flags | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|---|
+| 5,000,000 transfers | `--no-liftoff` | 2.35 s (1.3%) | 1.51 s (4.6%) | 36% faster |
+| 5,000,000 transfers | defaults | 2.94 s (14.6%) | 1.50 s (4.7%) | 49% faster |
+| 110,000,000 transfers | `--no-liftoff` | 49.22 s (3.4%) | 31.88 s (1.3%) | 35% faster |
+| 110,000,000 transfers | defaults | 61.71 s (7.2%) | 31.98 s (10.5%) | 48% faster |
+
+- **What the margin holds:** benchmark_races/bank/README.md's audit. Two differences cost Roc and are kept from the original, not forced: Roc looks accounts up and re-inserts them into its Dict (4 hashed lookups per transfer that moves money, 3 per decline, against kava's 2; Roc's Dict has `update`), and Roc multiplies in U64, which on wasm32 goes through a 128-bit helper (I64 untested). Kava's Account is a record taking `inout` where the JS original uses a class (decided 12-17).
+- **The defaults column** nearly equals `--no-liftoff` for kava-wasm: bank's hot loop is not in a once-run function's body that outlining would need.
 
 ### City against Roc, middle size, on the prod box, both flag sets: provisional (2026-12-17)
 
