@@ -63,7 +63,9 @@ benchmark_races/README.md, "Focused races".
   round, each round starting one run further along (since 12-17), and no
   run ever following itself; on the prod box too. What's left
   (race_order): over 3 rounds the fourth run never leads a round, and each
-  run follows the same one in all rounds but at most one.
+  run follows the same one in all rounds but at most one; over 9, the
+  first run leads three rounds and the others two each, and each run
+  follows the same one in every round it doesn't lead.
 - **Each flag set's verdict is the median of its wall times, its min
   beside** (since 12-17): every column prints each side's median with its
   min, max and spread, and the verdict words the mins' gap after the
