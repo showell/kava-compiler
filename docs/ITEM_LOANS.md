@@ -7,7 +7,7 @@ This is the design for lending an array's item to a call, `f(lent worlds[k])`, a
 | part | what | state |
 |---|---|---|
 | A1 | anything put into a held value is new | built (middle/ownership_fresh.ml), in LANGUAGE.md 2.10 |
-| A2 | one call can't lend a loop's item and lend its array for change | designed; not built here |
+| A2 | one call can't lend a loop's item and lend its array for change | built (Ownership_handlings.root_shared), in LANGUAGE.md 2.9 |
 | A3 | `inout` on a `const` number is refused | designed; not built (C's D4c replaces it) |
 | A4 | for-of keeps its array unchanged while its item is live | designed; its own lane, not built |
 | B | the loan, `f(lent xs[i])` | designed; not built |

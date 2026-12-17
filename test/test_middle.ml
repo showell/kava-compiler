@@ -1990,6 +1990,32 @@ let () =
     "found 5:16 fact left out: `other.tags` is part of a value that isn't held, so `q` would share it: build a new value from its fields";
   ()
 
+(* ---- A2: a call lends no item beside its container lent for change or handed over (docs/ITEM_LOANS.md, A2): the item counted by its array, through an item of an item and a callback's item, refused beside its fix ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  pair "A2: a loop's item lent beside its array lent for change"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nfor (const r of grid) f(lent r, inout grid);\nconsole.log(grid.length);\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nconsole.log(grid.length);\n"
+    "found 9:39 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+  pair "A2: an item of an item, counted by the outer array"
+    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\nfor (const row of grid) for (const c of row) f(lent c, inout grid);\nconsole.log(grid.length);\n"
+    "type C = { n: number[] };\nfunction f(lent c: C, inout g: C[][]): void {\n  g.push([]);\n}\nown const grid: C[][] = [[{ n: [1] }]];\nown const other: C[][] = [];\nfor (const row of grid) for (const c of row) f(lent c, inout other);\nconsole.log(grid.length, other.length);\n"
+    "found 6:62 wrong: `c` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+  pair "A2: a callback's item lent beside its array lent for change"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => f(lent r, inout grid));\nconsole.log(grid.length);\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, inout g: R[]): void {\n  g.push({ xs: [] });\n}\nfunction h(inout g: R[], i: i64): void {\n  if (i >= 0) g.push({ xs: [] });\n}\nown const grid: R[] = [{ xs: [1] }];\nconst n: i64 = grid.length;\nfor (let i: i64 = 0; i < n; i++) h(inout grid, i);\nconsole.log(grid.length);\n"
+    "found 9:37 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+  ()
+
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)
 
 let () =

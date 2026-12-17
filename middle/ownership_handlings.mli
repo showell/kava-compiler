@@ -36,6 +36,19 @@ val argument_handling :
   into:Ownership_facts.into ->
   (Ownership_names.handling, string) result
 
+(* A variable and the containers it is an item of, nearest first, each with
+   its name: itself, then a loop's or a callback's item's array, and so on. *)
+val item_chain : Binding.t -> Ownership_paths.flow -> (Binding.t * string) list
+
+(* An item and the container it is lent by, named for a message. *)
+type shared_root = { item : string; container : string }
+
+(* A2: whether [code], another argument of a call that lends [lent] for
+   change or hands it over, names an item of it, or the container it is an
+   item of ([lent_chain] is [item_chain lent]); the same variable named
+   again is is_lent_twice's. *)
+val root_shared : Ast.expression -> lent:Binding.t -> lent_chain:(Binding.t * string) list -> Ownership_paths.flow -> shared_root option
+
 (* Variables by their binding ids. *)
 module Id_set : Set.S with type elt = int
 

@@ -602,6 +602,30 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
                  refused (Printf.sprintf "`%s` is lent for change in this call, and used in it again" written)
                | _ -> ())
              | _ -> ());
+            (* A2: an argument lent for change or handed over excludes every
+               other argument with its root, a loop's or a callback's item
+               counted by its array. *)
+            (match (hold, tree) with
+             | (In_out | Owned), Name (written, slot, _) -> (
+               match variable slot with
+               | Some lent ->
+                 let lent_chain = Ownership_handlings.item_chain lent walked in
+                 let how = if hold = In_out then "lends for change (`inout " ^ written ^ "`)" else "hands over (`own " ^ written ^ "`)" in
+                 List.iteri
+                   (fun other (element : Ast.element) ->
+                     if other <> number then
+                       let code = match element with Single code | Spread (code, _) -> code in
+                       match Ownership_handlings.root_shared code ~lent ~lent_chain walked with
+                       | Some shared ->
+                         refused
+                           (Refusal_kinds.said Wrong
+                              (Printf.sprintf
+                                 "`%s` is an item of `%s`, and this call %s: pass `inout %s` and the index, and reach the item inside by a loop that counts to it"
+                                 shared.item shared.container how shared.container))
+                       | None -> ())
+                   arguments
+               | None -> ())
+             | _ -> ());
             (* T5: an argument to an `own` parameter, or lent to one whose
                type holds a part that can change, is new. *)
             (match (parameter, declared) with

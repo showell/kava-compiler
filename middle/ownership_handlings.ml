@@ -76,6 +76,40 @@ let argument_handling ~(tree : Ast.expression) ~(hold : Kava_types.hold) ~parame
   | Shared, _ when is_log -> Ok Lent
   | Shared, _ -> Ok Kept
 
+(* A variable and the containers it is an item of, nearest first: a
+   loop's or a callback's item names its array, and an item of an item its
+   array's array (A2). *)
+let item_chain binding (flow : Ownership_paths.flow) =
+  let rec up binding chain =
+    match Ownership_paths.tracked flow.path binding with
+    | Some { mode = Part container; name; _ } -> up container.binding ((binding, name) :: chain)
+    | Some { name; _ } -> List.rev ((binding, name) :: chain)
+    | None -> List.rev ((binding, "") :: chain)
+  in
+  up binding []
+
+type shared_root = { item : string; container : string }
+
+let root_shared (code : Ast.expression) ~(lent : Binding.t) ~(lent_chain : (Binding.t * string) list) (flow : Ownership_paths.flow) =
+  let same a b : bool = Binding.compare a b = 0 in
+  let chain_name chain binding = Option.map snd (List.find_opt (fun (each, _) -> same each binding) chain) in
+  let head_name chain = match chain with (_, name) :: _ -> name | [] -> "" in
+  let found = ref None in
+  let _ : bool =
+    names_met code (fun named ->
+        if not (same named lent) then begin
+          let chain = item_chain named flow in
+          (* [named] is an item of the argument lent, or the container the
+             argument lent is an item of. *)
+          match (chain_name chain lent, chain_name lent_chain named) with
+          | Some container, _ -> found := Some { item = head_name chain; container }
+          | None, Some container -> found := Some { item = head_name lent_chain; container }
+          | None, None -> ()
+        end;
+        !found <> None)
+  in
+  !found
+
 module Id_set = Set.Make (Int)
 
 type call_names = { callee_ids : Id_set.t; naming_arguments : (int, int) Hashtbl.t; arguments : Ast.element array }

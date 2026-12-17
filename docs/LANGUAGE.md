@@ -278,7 +278,7 @@ An owned value may be lent (read a property, call a method that can't keep it, a
 
 A spent variable's use is refused on every path that reaches it, through `if`, loops, `switch` and `catch` (`refused/spent-after-move.kava`, `refused/spent-after-if.kava`, `refused/own-in-loop.kava`, `refused/spent-in-catch.kava`). **[Status: Held]** A use the static rules can't see is poisoned in the checked build and throws (`kava/tests/ownership.kava`).
 
-An `inout` parameter is changed in place and never reassigned, handed over or captured (`refused/inout-assigned.kava`, `refused/inout-handed-over.kava`, `refused/inout-captured.kava`). Loans are exclusive: an `inout a` argument is used nowhere else in its call (`refused/inout-twice.kava`).
+An `inout` parameter is changed in place and never reassigned, handed over or captured (`refused/inout-assigned.kava`, `refused/inout-handed-over.kava`, `refused/inout-captured.kava`). Loans are exclusive: an `inout a` argument is used nowhere else in its call (`refused/inout-twice.kava`). **[Status: Built]** Counted by its root (ITEM_LOANS.md, A2): an argument lent for change or handed over (`inout grid`, `own grid`) excludes, in the same call, a loop's or a callback's item of it, an item of such an item, and the container it is itself an item of; the fix passes `inout grid` and the index (test/test_middle.ml).
 
 A closure that takes an owned value owns it and may run again, so it can't hand the value over (`refused/owned-closure-hands-over.kava`). Capturing an owned value spends it outside (`refused/owned-captured.kava`).
 
