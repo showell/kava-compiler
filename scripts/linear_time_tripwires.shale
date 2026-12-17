@@ -10,35 +10,27 @@
 -- probe once at N and once at 4N, and compares the two runs' growth from N
 -- to 4N: a linear loop's grows 4 times, a quadratic one's 16.
 --
--- The main measure is the words the OCaml runtime allocated
--- (OCAMLRUNPARAM=v=0x400 prints them at exit), less the empty program's.
--- They are the same on every run and immune to load on the box, so one
--- pair of runs at a small N decides a probe: a linear probe's words grow
--- 4.0 times, and it fails above MAX_WORDS_RATIO_TENTHS / 10. A faster VM
--- changes the words an operation allocates, not their growth, so a
--- words-only probe's N needs no retuning as the VM speeds up (a timed
--- probe's may, once its CPU time at N falls under MIN_NET_MS).
+-- The measure is the instructions the VM executes, counted by valgrind's
+-- callgrind (its `Collected` line), less the empty program's. A count is
+-- the same on every run, whatever else the box is doing, so one pair of
+-- runs decides a probe, and a probe's N need only be large enough for its
+-- loop to outweigh the VM's start-up, not for a clock to read it. It sees
+-- what words (the runtime's allocations) missed: a scan that allocates
+-- nothing a step (a text's length counted byte by byte, an indexOf
+-- searched from the start). A probe fails when its count grows more than
+-- MAX_RATIO_TENTHS / 10 times from N to 4N (linear is 4 and quadratic 16,
+-- so the bar sits far from both). Time is read nowhere in the verdict.
 --
--- Words miss a quadratic that only reads: a scan inside a builtin that
--- allocates nothing a step (a text's length counted byte by byte, an
--- indexOf searched from the start). A probe whose hazard is such a scan
--- is `timed`: its pair's CPU times, each less the empty program's, must
--- also grow at most MAX_TIME_RATIO_TENTHS / 10 (linear is 4 and quadratic
--- 16, so the bar sits far from both). A timed pair above the bar is run
--- TIMED_ROUNDS - 1 more times and the median of the rounds decides, so a
--- burst of load does not fail it alone. A timed probe whose CPU time at N
--- falls under MIN_NET_MS fails, asking for a larger N.
---
--- Bounds stop a quadratic run in seconds rather than minutes: an N run may
--- take N_BOUND_MS of CPU, a 4N run LINEAR_GROWTH_BOUND t(N) + SLACK_MS
--- (a known cliff's, CLIFF_GROWTH_BOUND t(N) + SLACK_MS); past either, the
--- run stops, naming the probe.
+-- The one clock: a run under callgrind is stopped after RUNAWAY_MS of wall
+-- time, so a quadratic regression ends in minutes rather than never. A
+-- linear probe's 4N run takes a few seconds under callgrind, so the stop
+-- sits far past any load the box sees; a stopped run fails, naming the
+-- probe as a runaway, not as slow.
 --
 -- A known cliff (KNOWN_CLIFFS) is a shape the VM is quadratic on by
--- decision. It stays a cliff while either measure it is held by is above
--- its bar (a timed cliff's CPU ratio is the median of TIMED_ROUNDS rounds
--- once one round is at or under the bar), and it fails only when every
--- measure is linear, so the list is updated rather than left stale.
+-- decision. It stays a cliff while its count grows above the bar, and it
+-- fails only when it is linear, so the list is updated rather than left
+-- stale.
 --
 -- One `ok` line a probe, then one summary line; nothing is written but a
 -- line of output. Every probe must exit 0, so a probe the VM refuses fails
@@ -47,155 +39,101 @@
 const WHO = "scripts/linear_time_tripwires.shale"
 const PROBES_DIR = checks_linear_time()
 const JS_VM = build_default() .. "/" .. commands_dir() .. "/js_vm.exe"
-const WANT = "measure: the VM's linear-time tripwires, run on purpose"
-const GC_STATS = {OCAMLRUNPARAM = "v=0x400"}
--- A linear probe's words grow 4.0 times from N to 4N; a quadratic one's
--- about 16 (the known cliffs show 8.5 and 11.7 at their small N). The
--- appends' 4.0 rests on Text_value growing a store by doubling: N to 4N is
--- two doublings. Another growth factor moves their ratio (about 2.7 to 6
--- at 1.5), and this bar with it.
-const MAX_WORDS_RATIO_TENTHS = 50
-const MAX_TIME_RATIO_TENTHS = 80
-const TIMED_ROUNDS = 3
-const N_BOUND_MS = 2000
-const SLACK_MS = 500
-const MIN_NET_MS = 20
--- A 4N run may take this many times t(N), plus SLACK_MS: 4 is linear and
--- 16 quadratic, so a linear probe gone quadratic is stopped early, and a
--- known cliff is not.
-const LINEAR_GROWTH_BOUND = 8
-const CLIFF_GROWTH_BOUND = 32
+-- linear 4.0, quadratic 16; the known cliff reads about 8.5 to 16 at its N.
+const MAX_RATIO_TENTHS = 80
+const RUNAWAY_MS = 180000
 
--- Each linear probe: its file under PROBES_DIR, its N, and whether its
--- hazard is a scan that allocates nothing (timed). A words-only probe's N
--- is small, its N run about 30 ms; a timed probe's N run takes 50 to 140 ms,
--- so the noise in a CPU time stays small beside it.
+-- Each linear probe: its file under PROBES_DIR and its N, the smallest
+-- round N whose loop's count is many times the VM's start-up (about 2
+-- million instructions), so the ratio reads the loop.
 const PROBES = {
-  {file = "array_walk.js", n = 5000, timed = false},
-  {file = "length_walk.js", n = 60000, timed = true},
-  {file = "index_walk.js", n = 30000, timed = true},
-  {file = "char_code_walk.js", n = 50000, timed = true},
-  -- Its UTF-16 index is built once; a rebuild a read shows in words, a
-  -- scan a read only in time.
-  {file = "char_code_walk_non_ascii.js", n = 50000, timed = true},
+  {file = "array_walk.js", n = 2000},
+  {file = "length_walk.js", n = 6000},
+  {file = "index_walk.js", n = 3000},
+  {file = "char_code_walk.js", n = 3000},
+  -- Its UTF-16 index is built once; a rebuild or a scan a read shows in
+  -- the count.
+  {file = "char_code_walk_non_ascii.js", n = 2500},
   -- The index is the store's: an append then a read indexes the new bytes.
-  {file = "append_then_char_code.js", n = 20000, timed = true},
-  {file = "append_local.js", n = 15000, timed = false},
-  {file = "append_assign.js", n = 15000, timed = false},
-  {file = "append_captured.js", n = 7500, timed = false},
-  {file = "append_field.js", n = 10000, timed = false},
-  {file = "append_template.js", n = 7500, timed = false},
-  {file = "index_of_scan.js", n = 100000, timed = true},
-  {file = "built_text_method_walk.js", n = 3750, timed = false},
-  {file = "array_early_hit.js", n = 12000, timed = true},
+  {file = "append_then_char_code.js", n = 2000},
+  {file = "append_local.js", n = 7500},
+  {file = "append_assign.js", n = 6000},
+  {file = "append_captured.js", n = 3000},
+  {file = "append_field.js", n = 4000},
+  {file = "append_template.js", n = 2000},
+  {file = "index_of_scan.js", n = 6000},
+  {file = "built_text_method_walk.js", n = 1500},
+  {file = "array_early_hit.js", n = 1200},
   -- 4N is exactly the 1000-level limit of nesting an array may have to
   -- become text; the old ancestor scan showed in words (7.6). The probe
-  -- converts 40 times so the build's first collection is noise.
-  {file = "array_text_nesting.js", n = 250, timed = false},
+  -- converts 40 times so the build's start-up is noise.
+  {file = "array_text_nesting.js", n = 250},
   -- Linear since P6's key index (a cliff until then); its hazard is the
-  -- key scan, which allocates nothing, so it is timed too.
-  {file = "object_dictionary.js", n = 5000, timed = true},
+  -- key scan.
+  {file = "object_dictionary.js", n = 600},
 }
 
--- Each known cliff: its file under PROBES_DIR, its N, whether it is timed
--- (a cliff whose scan allocates nothing could fall to linear in words while
--- its time stays quadratic), and why it stays.
+-- Each known cliff: its file under PROBES_DIR, its N, and why it stays.
 const KNOWN_CLIFFS = {
-  {file = "append_with_temporary.js", n = 500, timed = false, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
+  {file = "append_with_temporary.js", n = 500, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
 }
-
-function median(values)
-  return sort(values)[(#values + 1) // 2]
-end
 
 -- [n] tenths as `a.b`.
 function tenths(n)
   return tostring(n // 10) .. "." .. tostring(n % 10)
 end
 
--- One run of [text], which must exit 0, held to [cpu_budget] ms of CPU:
--- its CPU time and the words it allocated. `run` judges a CPU budget only
--- once the program ends, so a wall-time timeout of twice the budget (plus
--- a second) stops a runaway quadratic run early.
-function run_once(text, stage, cpu_budget)
-  local r = run({JS_VM, text}, {timeout_ms = 2 * cpu_budget + 1000, tail = 16, want = WANT, env = GC_STATS, cpu_budget_ms = cpu_budget, stage = stage})
-  if r.ended == "timeout" then fail(WHO .. ": " .. stage .. ": stopped after " .. r.ms .. " ms of wall time, past twice its CPU bound") end
+-- The instructions one run of [text] executes, counted by callgrind; the
+-- run must exit 0.
+function counted(text, stage)
+  local r = run({"valgrind", "--tool=callgrind", "--callgrind-out-file=/dev/null", JS_VM, text}, {timeout_ms = RUNAWAY_MS, tail = 40})
+  if r.ended == "timeout" then fail(WHO .. ": " .. stage .. ": a runaway, stopped after " .. RUNAWAY_MS .. " ms under callgrind (a linear probe takes seconds)") end
   if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": " .. stage .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. r.out) end
-  local found = re_lines(r.out, "^allocated_words: [0-9]+$")
-  if #found ~= 1 then fail(WHO .. ": " .. stage .. ": no allocated_words line in its output: " .. r.out) end
-  return {cpu_ms = r.cpu_ms, words = tonumber(split(found[1].text, ": ")[2])}
+  local found = re_lines(r.out, "Collected : [0-9]+$")
+  if #found ~= 1 then fail(WHO .. ": " .. stage .. ": no callgrind Collected line in its output: " .. r.out) end
+  return parse_int(re_find(found[1].text, "[0-9]+$").text)
 end
 
--- One round: [probe] at N and at 4N, each less the empty program.
-function round(probe, texts, empty, growth_bound)
-  local at_n = run_once(texts.at_n, probe.file .. " at N = " .. probe.n .. " (bound " .. N_BOUND_MS .. " ms of CPU)", N_BOUND_MS + empty.cpu_ms)
-  local n_ms = at_n.cpu_ms - empty.cpu_ms
-  local bound_4n = growth_bound * n_ms + SLACK_MS
-  local at_4n = run_once(texts.at_4n, probe.file .. " at 4N = " .. (4 * probe.n) .. " (bound " .. growth_bound .. " t(N) + " .. SLACK_MS .. " ms = " .. bound_4n .. " ms of CPU)", bound_4n + empty.cpu_ms)
-  local n_words = at_n.words - empty.words
-  local n4_words = at_4n.words - empty.words
-  local n4_ms = at_4n.cpu_ms - empty.cpu_ms
-  local divisor = n_ms
-  if divisor < 1 then divisor = 1 end
-  return {n_ms = n_ms, n4_ms = n4_ms, words_tenths = (n4_words * 10) // n_words, time_tenths = (n4_ms * 10) // divisor}
-end
-
--- A probe's measure: its words ratio from one round and, when [timed], its
--- time ratio, in tenths. The time ratio is the median of TIMED_ROUNDS rounds
--- once one round looks wrong: above the bar for a linear probe, at or under
--- it for a cliff ([is_cliff]).
-function measure(probe, empty, growth_bound, timed, is_cliff)
+-- [probe]'s instructions at N and at 4N, each less the empty program's, and
+-- their ratio in tenths.
+function measure(probe, empty)
   local path = PROBES_DIR .. "/" .. probe.file
   local source = read(path)
   if not contains(source, "__N__") then fail(WHO .. ": " .. path .. " holds no __N__") end
-  local texts = {at_n = re_replace(source, "__N__", tostring(probe.n)), at_4n = re_replace(source, "__N__", tostring(4 * probe.n))}
-  local first = round(probe, texts, empty, growth_bound)
-  local m = {words_tenths = first.words_tenths, time_tenths = first.time_tenths, n_ms = first.n_ms, n4_ms = first.n4_ms, rounds = 1}
-  if not timed then return m end
-  if first.n_ms < MIN_NET_MS then fail(WHO .. ": " .. probe.file .. " takes " .. first.n_ms .. " ms at N = " .. probe.n .. ", under " .. MIN_NET_MS .. " ms: raise its N so it takes 50 to 140 ms") end
-  if (first.time_tenths > MAX_TIME_RATIO_TENTHS) == is_cliff then return m end
-  local ratios = {first.time_tenths}
-  for k = 2, TIMED_ROUNDS do push(ratios, round(probe, texts, empty, growth_bound).time_tenths) end
-  m.time_tenths = median(ratios)
-  m.rounds = TIMED_ROUNDS
-  return m
+  local at_n = counted(re_replace(source, "__N__", tostring(probe.n)), probe.file .. " at N = " .. probe.n) - empty
+  local at_4n = counted(re_replace(source, "__N__", tostring(4 * probe.n)), probe.file .. " at 4N = " .. (4 * probe.n)) - empty
+  if at_n < 10 * empty then fail(WHO .. ": " .. probe.file .. " executes " .. at_n .. " instructions at N = " .. probe.n .. ", under 10 times the empty program's " .. empty .. ": raise its N") end
+  return {at_n = at_n, at_4n = at_4n, tenths = (at_4n * 10) // at_n}
+end
+
+function said_of(probe, m)
+  return probe.file .. ": instructions grow " .. tenths(m.tenths) .. " times from N = " .. probe.n .. " to 4N (" .. m.at_n .. " to " .. m.at_4n .. ")"
 end
 
 function main()
   must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/js_vm.exe"}, {timeout_ms = 300000, tail = 20}))
-  local empties = {}
-  for k = 1, TIMED_ROUNDS do push(empties, run_once("", "the empty program", 2000)) end
-  local empty_cpus = {}
-  for e in empties do push(empty_cpus, e.cpu_ms) end
-  local empty = {cpu_ms = median(empty_cpus), words = empties[1].words}
+  local empty = counted("", "the empty program")
   local failed = {}
   for probe in PROBES do
-    local m = measure(probe, empty, LINEAR_GROWTH_BOUND, probe.timed, false)
-    local said = probe.file .. ": words grow " .. tenths(m.words_tenths) .. " times from N = " .. probe.n .. " to 4N"
-    if probe.timed then said = said .. "; CPU " .. m.n_ms .. " ms to " .. m.n4_ms .. " ms, " .. tenths(m.time_tenths) .. " times" .. (m.rounds > 1 and (" (median of " .. m.rounds .. " rounds)") or "") end
-    local bad = {}
-    if m.words_tenths > MAX_WORDS_RATIO_TENTHS then push(bad, "words above " .. tenths(MAX_WORDS_RATIO_TENTHS)) end
-    if probe.timed and m.time_tenths > MAX_TIME_RATIO_TENTHS then push(bad, "CPU above " .. tenths(MAX_TIME_RATIO_TENTHS)) end
-    if #bad > 0 then
-      print("FAIL " .. said .. ": " .. join(bad, ", ") .. " (linear is 4, quadratic 16)")
+    local m = measure(probe, empty)
+    if m.tenths > MAX_RATIO_TENTHS then
+      print("FAIL " .. said_of(probe, m) .. ": above " .. tenths(MAX_RATIO_TENTHS) .. " (linear is 4, quadratic 16)")
       push(failed, probe.file)
     else
-      print("ok   " .. said)
+      print("ok   " .. said_of(probe, m))
     end
   end
   for cliff in KNOWN_CLIFFS do
-    local m = measure(cliff, empty, CLIFF_GROWTH_BOUND, cliff.timed, true)
-    local said = cliff.file .. ": words grow " .. tenths(m.words_tenths) .. " times from N = " .. cliff.n .. " to 4N"
-    if cliff.timed then said = said .. "; CPU " .. m.n_ms .. " ms to " .. m.n4_ms .. " ms, " .. tenths(m.time_tenths) .. " times" .. (m.rounds > 1 and (" (median of " .. m.rounds .. " rounds)") or "") end
-    if m.words_tenths > MAX_WORDS_RATIO_TENTHS or (cliff.timed and m.time_tenths > MAX_TIME_RATIO_TENTHS) then
-      print("ok   known cliff " .. said .. " (" .. cliff.why .. ")")
+    local m = measure(cliff, empty)
+    if m.tenths > MAX_RATIO_TENTHS then
+      print("ok   known cliff " .. said_of(cliff, m) .. " (" .. cliff.why .. ")")
     else
-      print("FAIL known cliff " .. said .. ": linear now; move it to PROBES")
+      print("FAIL known cliff " .. said_of(cliff, m) .. ": linear now; move it to PROBES")
       push(failed, cliff.file)
     end
   end
   if #failed > 0 then fail(WHO .. ": " .. #failed .. " probe(s) failed: " .. join(failed, ", ")) end
-  print("linear-time tripwires: " .. #PROBES .. " linear, " .. #KNOWN_CLIFFS .. " known cliffs, all as expected (empty program " .. empty.words .. " words, " .. empty.cpu_ms .. " ms)")
+  print("linear-time tripwires: " .. #PROBES .. " linear, " .. #KNOWN_CLIFFS .. " known cliffs, all as expected (empty program " .. empty .. " instructions, counted)")
   return nil
 end
 

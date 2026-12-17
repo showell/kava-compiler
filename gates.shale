@@ -641,12 +641,11 @@ function gate_three(misses)
   for h in re_lines(browser.out, "^ok   ") do push(browser_said, "ok   3 " .. sub(h.text, 6)) end
   print(join(browser_said, "\n") .. " (" .. browser.ms .. " ms in all)")
   -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
-  -- checks/linear_time/): each probe at N and 4N, held by the words the
-  -- OCaml runtime allocates (linear 4, quadratic 16; fails past 5), and a
-  -- probe whose hazard is a scan that allocates nothing by CPU time too
-  -- (fails past 8); a known cliff must stay quadratic on one of its
-  -- measures until it is fixed. About 5 s.
-  local trip = run({"shale", "scripts/linear_time_tripwires.shale"}, {timeout_ms = 300000, tail = 60})
+  -- checks/linear_time/): each probe at N and 4N, held by the instructions
+  -- the VM executes, counted by callgrind (linear 4, quadratic 16; fails
+  -- past 8), so load on the box cannot move a verdict; a known cliff must
+  -- stay quadratic until it is fixed. About 90 s, callgrind's cost.
+  local trip = run({"shale", "scripts/linear_time_tripwires.shale"}, {timeout_ms = 600000, tail = 60})
   if trip.ended ~= "exit" or trip.code ~= 0 then
     print(trip.out)
     fail(WHO .. ": 3 linear-time tripwires failed")
