@@ -35,10 +35,21 @@ module Function_map : Map.S with type key = Ast.function_number
    for `this`), its type when proved, and the range U7 requires of it. *)
 type parameter = { name : string; position : position; shape : Kava_types.shape option; required_range : Kava_integers.bounds option }
 
+(* A function's result, as typing judged it, the one answer every
+   backend reads (the x24 review's F4): a value of its type (its result
+   type written); Void, no value (`: void` written, or no result type
+   and every `return` gives none: `return;`, or a void call passed on,
+   Typing_walk.is_valueless); or Untyped, no result type and a value of
+   no known type. Each backend decides what of each it compiles. *)
+type result = Value of Kava_types.shape | Void | Untyped
+
 (* A function's signature: its name, if it has one (wasm prints none as
    ""), its position, its parameters in order (a typed class's `this`
-   first), and its result's type, None for `void` and for none written. *)
-type signature = { name : string option; position : position; parameters : parameter list; result : Kava_types.shape option }
+   first), and its result. *)
+type signature = { name : string option; position : position; parameters : parameter list; result : result }
+
+(* A result's type: Value's; None for Void and Untyped. *)
+val result_shape : result -> Kava_types.shape option
 
 type t = {
   binding_shapes : Kava_types.shape Position_map.t;  (* each typed local and written parameter, by its declaring name *)

@@ -23,7 +23,11 @@ module Function_map = Map.Make (Int)
 
 type parameter = { name : string; position : position; shape : Kava_types.shape option; required_range : Kava_integers.bounds option }
 
-type signature = { name : string option; position : position; parameters : parameter list; result : Kava_types.shape option }
+type result = Value of Kava_types.shape | Void | Untyped
+
+type signature = { name : string option; position : position; parameters : parameter list; result : result }
+
+let result_shape = function Value shape -> Some shape | Void | Untyped -> None
 
 type t = {
   binding_shapes : Kava_types.shape Position_map.t;

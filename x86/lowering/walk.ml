@@ -25,7 +25,12 @@ open Refusals
 (* An expression's value: an integer register, an integer known when
    compiling (a literal or a constant, written as an immediate where one
    fits), or a boolean register. *)
-type value = Int of Ir.integer | Known of int64 | Bool of Ir.boolean | Nothing  (* a void call's: typing refuses its use *)
+type value =
+  | Int of Ir.integer
+  | Known of int64
+  | Bool of Ir.boolean
+  | Nothing  (* a void call's: typing refuses its use *)
+  | Unkept  (* a call's of a function with no result type (Typing_facts.Untyped): X2 keeps no value of one *)
 
 type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean
 
@@ -33,9 +38,11 @@ type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean
    goes (a switch has none), and the source's labels it carries. *)
 type loop = { exit_label : Ir.label; continue_label : Ir.label option; labels : int list }
 
-(* A function the walk compiles: its label (its name) and its
-   parameters' and result's classes (None for a void). *)
-type callee = { label : string; parameters : Ir.register_class list; result : Ir.register_class option }
+(* A function the walk compiles: its label (its name), its parameters'
+   and result's classes (None for no value), and whether it has no result
+   type and gives a value (typing's Untyped: a call's value is Unkept,
+   where a void's is Nothing). *)
+type callee = { label : string; parameters : Ir.register_class list; result : Ir.register_class option; is_untyped : bool }
 
 (* A top-level binding a function names: its .bss word and its class. *)
 type global = { word : string; class_of : Ir.register_class }
@@ -84,15 +91,19 @@ let ended ctx terminator =
    (Typing_texts.void_value_refusal); a later hole meets this refusal. *)
 let void_read () = refuse "a void call's value read as a value" None
 
+(* An untyped function's value: typing lets it past, X2 keeps none. *)
+let unkept_read () = refuse "a value of a function with no result type" None
+
 let as_integer ctx (v : value) : Ir.integer =
   match v with
   | Int r -> r
   | Known n -> Ir.constant ctx.ir n
   | Bool _ -> kava_bug "a boolean where an integer was wanted"
   | Nothing -> void_read ()
+  | Unkept -> unkept_read ()
 
 let as_boolean (v : value) : Ir.boolean =
-  match v with Bool r -> r | Int _ | Known _ -> kava_bug "an integer where a boolean was wanted" | Nothing -> void_read ()
+  match v with Bool r -> r | Int _ | Known _ -> kava_bug "an integer where a boolean was wanted" | Nothing -> void_read () | Unkept -> unkept_read ()
 
 let as_register ctx (c : Ir.register_class) (v : value) : Ir.register =
   match c with Integer_class -> Integer_register (as_integer ctx v) | Boolean_class -> Boolean_register (as_boolean v)
@@ -125,7 +136,7 @@ let copied ctx (v : value) : value =
   match v with
   | Int r -> let d = Ir.integer_variable ctx.ir in Ir.move ctx.ir d r; Int d
   | Bool r -> let d = Ir.boolean_variable ctx.ir in Ir.boolean_move ctx.ir d r; Bool d
-  | Known _ | Nothing -> v
+  | Known _ | Nothing | Unkept -> v
 
 (* [v] kept as it is now, when [later] could write what it reads. *)
 let kept ctx (v : value) ~(later : expression) : value = if writes later then copied ctx v else v
@@ -323,7 +334,7 @@ and called ctx (f : callee) arguments : value =
     | Single _ :: _, [] -> invalid_arg "Walk: an argument with no later-writes flag"
   in
   let arguments = Long_lists.map (fun (c, v) -> as_register ctx c v) (Long_lists.combine f.parameters (values [] (writes_later arguments) arguments)) in
-  match Ir.call ctx.ir f.label arguments ~result:f.result with Some r -> of_register r | None -> Nothing
+  match Ir.call ctx.ir f.label arguments ~result:f.result with Some r -> of_register r | None -> if f.is_untyped then Unkept else Nothing
 
 (* A copy of [f]'s body where it is called (Inlining's plan, the one home
    of which calls are copied, wasm's too): each argument by its plan, in
@@ -391,7 +402,7 @@ and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
   ctx.copy_exit <- outer_exit;
   place ctx exit_label;
   List.iter (fun (binding, before) -> match before with Some c -> Constant_bindings.carry ctx.carried binding c | None -> Constant_bindings.dropped ctx.carried binding) !carried_before;
-  match result with Some r -> of_register r | None -> Nothing
+  match result with Some r -> of_register r | None -> if f.is_untyped then Unkept else Nothing
 
 (* divTrunc(a, b) or divFloor(a, b) of integers, the trap kava proved at
    the name: the tests Trap_census.division_tests names (the divisor's zero
@@ -565,6 +576,7 @@ and printed ctx (arguments : element list) position =
       | `Text s -> Buffer.add_string pending s
       | `Value (Bool b) -> flush (); Ir.print_boolean ctx.ir b
       | `Value Nothing -> refuse "console.log of a void call's value" (Some position)
+      | `Value Unkept -> refuse "console.log of a value of a function with no result type" (Some position)
       | `Value v -> flush (); Ir.print_integer ctx.ir (as_integer ctx v))
     pieces;
   Buffer.add_char pending '\n';
@@ -742,8 +754,9 @@ let top_level_names (statements : statement list) : (int, string) Hashtbl.t =
 
 (* A top-level function's callee: refused by name when a parameter or its
    result has no class in X2, it binds its parameters by a rest or a
-   pattern, or it has no signature (an untyped function: typing gives one
-   only to a function that writes a type). *)
+   pattern, or it has no signature. Its result is typing's (Typing_facts.
+   result): a Value's class, or none for Void and for Untyped, whose
+   `return`s X2 compiles as effects and whose calls' values it refuses. *)
 let declared_callee (facts : Program_facts.t) binding (definition : declared_function) : callee =
   let position = Some definition.position in
   (match definition.parameters.binding with
@@ -762,13 +775,13 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   in
   let result =
     match signature.result with
-    | None -> None
-    | Some shape -> (
+    | Void | Untyped -> None
+    | Value shape -> (
         match class_of_kind (Value_kind.of_shape shape) with
         | Some c -> Some c
         | None -> refuse "a function's result of a kind other than an integer or a boolean (X3)" position)
   in
-  { label = definition.name; parameters; result }
+  { label = definition.name; parameters; result; is_untyped = signature.result = Typing_facts.Untyped }
 
 let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) (statements : statement list) : program =
   let carried = Constant_bindings.carried_table () in

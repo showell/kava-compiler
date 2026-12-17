@@ -212,9 +212,9 @@ let parameter_kinds (f : top_function) =
   | None -> []
   | Some s -> Long_lists.map (fun (p : Typing_facts.parameter) -> Option.bind p.shape Value_kind.of_shape) s.parameters
 
-(* A top-level function's result kind; None for void, or for a binding
-   that is no function. *)
+(* A top-level function's result kind; None for Void and Untyped, or for
+   a binding that is no function. *)
 let result_kind facts binding =
   match Binding_table.find_opt facts.functions binding with
-  | Some (_, { signature = Some { result = Some shape; _ }; _ }) -> Value_kind.of_shape shape
+  | Some (_, { signature = Some { result = Value shape; _ }; _ }) -> Value_kind.of_shape shape
   | _ -> None

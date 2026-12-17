@@ -97,7 +97,7 @@ let boundary_refused name what position =
     (Printf.sprintf "%s crossing the export `%s` (a page passes and reads numbers, integers and arrays of number or i32)" what name)
     position
 
-let result_shape (f : Program_facts.top_function) = match f.signature with Some { result; _ } -> result | None -> None
+let result_shape (f : Program_facts.top_function) = match f.signature with Some { result; _ } -> Typing_facts.result_shape result | None -> None
 
 (* Each export names a top-level function, once, whose parameters and
    result cross the boundary; or the first refusal. *)

@@ -2586,7 +2586,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
   let f = plan.copy.callee in
   let d = f.definition in
   let kinds = Array.of_list (Program_facts.parameter_kinds f) in
-  let result = match f.signature with Some { result = Some shape; _ } -> Value_kind.of_shape shape | _ -> None in
+  let result = match f.signature with Some { result = Value shape; _ } -> Value_kind.of_shape shape | _ -> None in
   let parameter_kind i = if i < Array.length kinds then kinds.(i) else None in
   let bound =
     Long_lists.mapi
@@ -3564,7 +3564,7 @@ let start shared (program : program) =
 let top_function shared (f : Program_facts.top_function) =
   let definition = f.definition in
   let kinds = Array.of_list (Program_facts.parameter_kinds f) in
-  let result = match f.signature with Some { result = Some shape; _ } -> Value_kind.of_shape shape | _ -> None in
+  let result = match f.signature with Some { result = Value shape; _ } -> Value_kind.of_shape shape | _ -> None in
   let values = shared.values in
   let records = shared.facts.records in
   (* Each parameter's kinds: a flat one's slots' (Value_records), in order. *)

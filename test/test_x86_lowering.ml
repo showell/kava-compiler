@@ -260,5 +260,35 @@ let () =
     (named_by_a_function "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet own: i64 = 4;\nfunction f(): void { console.log(r); w = 5; s++; }\nf();\nown = r + w + s;\nconsole.log(own);")
     "r s w";
   check "near miss: no function names one" (named_by_a_function "let own: i64 = 4;\nfunction f(): void { console.log(1); }\nf();\nown++;\nconsole.log(own);") "";
+  (* Typing_facts.result, typing's one answer both backends read (x24
+     review F4): Value of a written type, Void (`: void` written, or no
+     result type and no `return` giving a value), Untyped (no result type,
+     a value). Each function's, in written order. *)
+  let results text =
+    match Middle.Kava_program.read ~file:"plant.kava" text with
+    | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
+    | Ok read ->
+        let facts = Lowering_facts.Program_facts.of_read ~exports:[] ~keep:[] read in
+        String.concat " "
+          (List.map
+             (fun (f : Lowering_facts.Program_facts.top_function) ->
+               f.definition.name ^ "="
+               ^ match f.signature with
+                 | Some { result = Value shape; _ } -> Middle.Kava_types.spelling shape
+                 | Some { result = Void; _ } -> "Void"
+                 | Some { result = Untyped; _ } -> "Untyped"
+                 | None -> "none")
+             facts.function_order)
+  in
+  check "each function's result: a written type, void written or found, untyped"
+    (results "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction a(): void { n += 1; }\nfunction w() { return u(); }\nfunction k() { return n; }\nfunction t(): i64 { return n; }\nu();\na();\nw();\nk();\nconsole.log(t());")
+    "u=Void a=Void w=Void k=Untyped t=i64";
+  check "an untyped function's value printed: refused by its own rule, not as a void's"
+    (refused_with "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction k() { return n; }\nconsole.log(k());" "console.log of a value of a function with no result type")
+    "not compiled yet: console.log of a value of a function with no result type;";
+  check "near miss: the untyped call as a statement of its own, its value dropped" (ran "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction k() { n += 2; return n; }\nk();\nconsole.log(n);") "2\n[exit 0]";
+  check "a function found void passes on a void call (`return u()`), called as a statement"
+    (ran "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction w1() { return u(); }\nfunction w2() { return w1(); }\nw2();\nw2();\nconsole.log(n);") "2\n[exit 0]";
+  check "near miss: a typed function's value printed" (ran "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction t(): i64 { u(); return n; }\nconsole.log(t(), t());") "1 2\n[exit 0]";
   Printf.printf "X86 LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

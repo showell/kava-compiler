@@ -38,6 +38,14 @@ let compiled text = check text "compiled"
 let () =
   (* Each refusal, then its near miss. *)
   compiled "function f(s: string[]): void { }\nconsole.log(1);";
+  (* Typing_facts.result's three (x24 review F4), as wasm decides each: a
+     Value compiles; Void compiles as a statement (wasm keeps refusing a
+     `return` that passes a void call on, a function with no result type
+     returning a value); Untyped's value is refused. *)
+  compiled "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction t(): i64 { u(); return n; }\nconsole.log(t());";
+  compiled "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction a(): void { n += 1; }\nu();\na();\nconsole.log(n);";
+  refused "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction w() { return u(); }\nw();\nconsole.log(n);" "a value returned from a function with no result type";
+  refused "let n: i64 = 0;\nfunction u() { n += 1; }\nfunction k() { return n; }\nk();\nconsole.log(n);" "a value returned from a function with no result type";
   compiled "const s: string[] = [\"a\", \"b\"];\nconsole.log(s.join(\", \"));";
   compiled "const z: number = 1;\nconsole.log([\"a\", \"b\"].join(\", \"), z);";
   refused "const z: number = 1;\nconsole.log([\"a\", \"b\"].push(\"c\"), z);" "a method of an array written with no typed place";

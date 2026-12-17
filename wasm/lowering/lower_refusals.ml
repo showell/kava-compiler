@@ -613,7 +613,7 @@ and function_checked facts (f : declared_function) =
     f.parameters.names;
   let result =
     match Typing_facts.Function_map.find_opt f.number facts.typing.signatures with
-    | Some { result = Some shape; _ } -> Value_kind.of_shape shape
+    | Some { result = Value shape; _ } -> Value_kind.of_shape shape
     | _ -> None
   in
   List.iter (statement facts own ~result ~top:false ~at) f.statements;

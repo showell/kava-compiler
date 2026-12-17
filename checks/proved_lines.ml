@@ -66,7 +66,7 @@ let signature_text (signature : Typing_facts.signature) =
   let parameters =
     Long_lists.map (fun (parameter : Typing_facts.parameter) -> "(" ^ Reader_lines.quoted parameter.name ^ ", " ^ proof_text parameter.shape ^ ")") signature.parameters
   in
-  place signature.position ^ "\t" ^ Reader_lines.name_text signature.name ^ "\t" ^ proof_text signature.result ^ "\t" ^ Reader_lines.listed parameters
+  place signature.position ^ "\t" ^ Reader_lines.name_text signature.name ^ "\t" ^ proof_text (Typing_facts.result_shape signature.result) ^ "\t" ^ Reader_lines.listed parameters
 
 let by_place (one : Lexer.source_position) (other : Lexer.source_position) = compare (one.line, one.column) (other.line, other.column)
 

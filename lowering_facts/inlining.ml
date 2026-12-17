@@ -193,7 +193,7 @@ let exit_shape (f : Program_facts.top_function) =
   let returns = ref 0 in
   Tree_nodes.iter (function Tree_nodes.A_statement (Return _) -> incr returns | _ -> ()) d.statements;
   let last_returns : bool = match List.rev d.statements with Return _ :: _ -> true | _ -> false in
-  let is_void : bool = match f.signature with Some { result = Some _; _ } -> false | _ -> true in
+  let is_void : bool = match f.signature with Some { result = Value _; _ } -> false | _ -> true in
   if (!returns = 0 && is_void) || (!returns = 1 && last_returns) then Falls_through else Block
 
 (* [statements]' call sites of top-level functions, each with its loop

@@ -213,7 +213,7 @@ and statement_returns_only gives (code : Ast.statement) : bool =
    its `return`s gives none (`return;`) or passes on a call of a function
    that returns none, its `: void` written or found here. A function met
    again inside its own question returns what its other returns give. *)
-let is_valueless (state : State.t) variable : bool =
+let valueless_asked (state : State.t) (asked : [ `Function of Binding.t | `Body of Ast.statement list ]) : bool =
   (* The functions whose question is open, a table (the scan-in-walk lint):
      each added while its returns are asked, removed after. *)
   let visiting = Hashtbl.create 8 in
@@ -236,7 +236,14 @@ let is_valueless (state : State.t) variable : bool =
       | _ -> false)
     | _ -> false
   in
-  valueless variable
+  match asked with `Function variable -> valueless variable | `Body statements -> returns_only gives_none statements
+
+let is_valueless state variable : bool = valueless_asked state (`Function variable)
+
+(* Whether a body with no result type returns no value, as [is_valueless]
+   asks of a named function's: the walk's answer for an unnamed one too
+   (a function's own call inside it is met as any other). *)
+let is_body_valueless state statements : bool = valueless_asked state (`Body statements)
 
 let edits_span (span : Ast.span) : Edits.span = { start = span.start_offset; stop = span.end_offset }
 
@@ -2186,7 +2193,12 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
         { name = parameter.name; position = parameter.position; shape = (match binding with Typed shape -> Some shape | _ -> None); required_range = None })
       definition.parameters.names
   in
-  let result = match signature.result with Typed_result shape -> Some shape | Void_result | Untyped_result -> None in
+  let result : Typing_facts.result =
+    match signature.result with
+    | Typed_result shape -> Value shape
+    | Void_result -> Void
+    | Untyped_result -> if is_body_valueless state definition.statements then Void else Untyped
+  in
   state.facts <- Typing_facts.signature_added state.facts definition.number { name = definition.name; position = definition.position; parameters = proofs; result };
   state.frames <- { function_name; role = (match placed with Some _ -> Comparator_role | None -> Written_role); result = signature.result } :: state.frames;
   (* No fact enters a function: it may run after the name is given a new value. *)

@@ -98,7 +98,7 @@ let of_typing (typing : Typing_facts.t) : t =
   Typing_facts.Function_map.iter
     (fun _ (signature : Typing_facts.signature) ->
       List.iter (fun (p : Typing_facts.parameter) -> Option.iter (add p.position) p.shape) signature.parameters;
-      Option.iter (add signature.position) signature.result)
+      Option.iter (add signature.position) (Typing_facts.result_shape signature.result))
     typing.signatures;
   let layouts = Hashtbl.create 16 in
   Hashtbl.iter (fun set (_, order) -> Hashtbl.replace layouts set (ordered_layout order)) first;

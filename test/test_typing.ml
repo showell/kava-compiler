@@ -61,7 +61,7 @@ let () =
   refuses "an operation's site twice is refused" (fun () -> Typing_facts.operation_added member (site Member_read 3) Number);
   check "near miss: another operation at one offset is a new site (a compound's implied read beside its Binary)"
     (Typing_facts.Site_map.cardinal (Typing_facts.operation_added member (site Binary_operation 3) Number).operation_shapes = 2);
-  let signature : Typing_facts.signature = { name = Some "f"; position = written_at 0; parameters = []; result = None } in
+  let signature : Typing_facts.signature = { name = Some "f"; position = written_at 0; parameters = []; result = Void } in
   let signed = Typing_facts.signature_added facts 2 signature in
   refuses "a function's signature twice is refused" (fun () -> Typing_facts.signature_added signed 2 signature);
   check "near miss: a named function expression's wrapper and its inner function share a position, not a number"

@@ -638,7 +638,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~pa
   List.iter (fun f -> List.iter (placed_statement w f ~result_text:false) f.statements) [ start ];
   List.iter
     (fun ((f : fn), (top : Program_facts.top_function)) ->
-      let result_text = match top.signature with Some { result = Some shape; _ } -> Value_kind.of_shape shape = Some Value_kind.Text | _ -> false in
+      let result_text = match top.signature with Some { result = Value shape; _ } -> Value_kind.of_shape shape = Some Value_kind.Text | _ -> false in
       List.iter (placed_statement w f ~result_text) f.statements)
     functions;
   t
