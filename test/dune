@@ -160,7 +160,7 @@
 (test
  (name test_wasm_narrow_division)
  (modules test_wasm_narrow_division)
- (libraries wasm_lowering wasm_backend middle)
+ (libraries lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Loop_spans (wasm/lowering/loop_spans.ml): each verdict beside its near

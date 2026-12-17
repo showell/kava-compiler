@@ -17,8 +17,9 @@
    finds every write of every local, a closure's included (Local_writes).
 
    A top-level constant is such a binding too: declared once, by its
-   literal. A read before a binding's first write sees wasm's 0 (a local's
-   or a global's start), which Range_facts' ranges hold, so the rule needs
+   literal. A read before a binding's first write sees 0 (a local's or a
+   global's start, every backend's obligation: Range_facts says it), which
+   Range_facts' ranges hold, so the rule needs
    no order: the corners bound every value a read can see. *)
 
 open Ast

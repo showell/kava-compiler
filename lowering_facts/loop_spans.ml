@@ -45,7 +45,9 @@ let is_index i e : bool = Stepped_loops.is_index i e
 
 let is_whole_array facts binding : bool =
   match Program_facts.binding_kind facts binding with
-  | Some (Value_kind.Array item) -> Item_layout.of_item item <> None
+  | Some (Value_kind.Array item) -> (
+      (* An array of Maps or of Sets has no item layout in any backend yet. *)
+      match Value_kind.of_shape item with Some (Map _ | Set _) | None -> false | Some _ -> true)
   | _ -> false
 
 let is_integer facts binding : bool = Program_facts.binding_kind facts binding = Some Value_kind.Integer

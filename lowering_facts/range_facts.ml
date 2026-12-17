@@ -19,7 +19,10 @@
      b's largest size and at most a's), no fact for a divisor of only 0; a
      conditional, the hull of its arms.
    - a local declared by a declarator: the hull of 0 (a read before its
-     first write sees wasm's 0) and every value written to it anywhere in
+     first write sees 0: BACKENDS' OBLIGATION, every backend starts each
+     local and each global at 0, as wasm does by itself and x86 must by
+     its own code; this proof and Small_products' rest on it) and every
+     value written to it anywhere in
      the program (Local_writes, the one home of what writes a local), a
      closure's write and a top-level function's included; a
      step up (x++, x += c, x = x + c, c a whole literal at least 0) takes
