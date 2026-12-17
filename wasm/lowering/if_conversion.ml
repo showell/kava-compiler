@@ -30,6 +30,7 @@ type plan =
   | Branch  (* today's form: an if *)
   | Integer_of_test of { negated : bool }  (* `t ? 1 : 0`: the test's i32 itself, its eqz when negated, widened to the kind *)
   | Selected  (* both arms, then the test, then select *)
+  | Combined  (* `l && r` or `l || r`: both sides, then i32.and or i32.or *)
 
 let is_scalar (kind : Value_kind.t option) =
   match kind with Some (I64 | F64 | Boolean_i32) -> true | Some (Text_boxed | Array_boxed _ | Object_boxed _) | None -> false
@@ -72,9 +73,11 @@ let is_literal (kind : Value_kind.t) n (e : expression) =
   | Boolean_i32, Boolean b -> b = (n = 1)
   | _ -> false
 
-(* What Lower writes for [e] of [kind], its value's kind there. *)
+(* What Lower writes for [e] of [kind], its value's kind there (a
+   logical's is a boolean's). *)
 let planned (facts : Program_facts.t) census ~constant_kind ~(kind : Value_kind.t) (e : expression) =
   match e with
+  | Logical ((And | Or), _, right) when is_light facts census ~constant_kind right -> Combined
   | Conditional (_, yes, no) when is_scalar (Some kind) ->
       if is_literal kind 1 yes && is_literal kind 0 no then Integer_of_test { negated = false }
       else if is_literal kind 0 yes && is_literal kind 1 no then Integer_of_test { negated = true }

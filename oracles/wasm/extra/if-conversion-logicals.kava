@@ -1,0 +1,26 @@
+// Logicals If_conversion lowers as i32.and and i32.or
+// (wasm/lowering/if_conversion.ml), on every pair of truths: a light right
+// side, || after a boolean item and a record's field, and a guard whose
+// right side would trap if it ran (a remainder by 0), which stays a branch.
+type Cell = { on: boolean, size: i64 };
+function step(run: i64, op: i64): i64 {
+  if (run > 3) return run;
+  if (op === 1 && run === 0) return 4;
+  if (op === 2 && run === 0) return 5;
+  if (op === 2 || run < 0) return run - 1;
+  return run;
+}
+function divides(n: i64, d: i64): boolean { return d !== 0 && n % d === 0; }
+function either(t: boolean, u: boolean): boolean { return t || u; }
+function each(t: boolean, x: i64): void {
+  console.log(t && x === 0, t || x === 0, either(t, x > 0), step(x, 1), step(x, 2), step(x, 3));
+}
+each(true, 0);
+each(true, 1);
+each(false, 0);
+each(false, 1);
+console.log(divides(6, 3), divides(6, 4), divides(6, 0));
+const flags: boolean[] = [true, false];
+console.log(flags[0] || flags.length > 5, flags[1] || flags.length > 5, flags[1] || flags.length > 1);
+const cell: Cell = { on: false, size: 2 };
+console.log(cell.on || cell.size > 1, cell.on || cell.size > 2, cell.on && cell.size > 1);

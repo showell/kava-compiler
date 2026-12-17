@@ -913,14 +913,30 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap ((Overflow | Remainder), _) -> true | _ -> false in
       binary_applied ctx kind operator ~position ~is_wanted;
       Some kind
+  (* If_conversion plans the form: both sides and i32.and or i32.or (booleans
+     are 0 or 1, Value_kind), or the branch. *)
   | Logical (operator, left, right) ->
       known ctx ~kind:Value_kind.Boolean_i32 left;
-      let label = Code.if_ ctx.code (Block_type.Value Value_type.I32) in
-      (match operator with
-       | And -> known ctx ~kind:Value_kind.Boolean_i32 right; Code.else_ ctx.code label; i32_const ctx 0
-       | Or -> i32_const ctx 1; Code.else_ ctx.code label; known ctx ~kind:Value_kind.Boolean_i32 right
-       | Nullish -> invalid_arg "Lower: `??`");
-      Code.end_ ctx.code label;
+      let branched right_side =
+        let label = Code.if_ ctx.code (Block_type.Value Value_type.I32) in
+        (match operator with
+         | And -> right_side (); Code.else_ ctx.code label; i32_const ctx 0
+         | Or -> i32_const ctx 1; Code.else_ ctx.code label; right_side ()
+         | Nullish -> invalid_arg "Lower: `??`");
+        Code.end_ ctx.code label
+      in
+      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~kind:Value_kind.Boolean_i32 e with
+       | Combined -> (
+           let start = Code.length ctx.code in
+           known ctx ~kind:Value_kind.Boolean_i32 right;
+           let stop = Code.length ctx.code in
+           match If_conversion.span_checked (Code.span ctx.code ~start ~stop) with
+           | Converted -> numeric ctx (match operator with And -> Numeric_op.I32_and | Or -> Numeric_op.I32_or | Nullish -> invalid_arg "Lower: `??`")
+           | Too_costly ->
+               let span = Code.span ctx.code ~start ~stop in
+               Code.rewind ctx.code start;
+               branched (fun () -> Array.iter (add ctx) span))
+       | Branch | Integer_of_test _ | Selected -> branched (fun () -> known ctx ~kind:Value_kind.Boolean_i32 right));
       Some Value_kind.Boolean_i32
   (* If_conversion plans the form: the test's own 0 or 1, a select of
      both arms, or the branch. *)
@@ -936,7 +952,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       in
       let lowered_arm arm () = known ctx ~kind arm in
       (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~kind e with
-       | Branch -> branched ~yes:(lowered_arm yes) ~no:(lowered_arm no)
+       | Branch | Combined -> branched ~yes:(lowered_arm yes) ~no:(lowered_arm no)
        | Integer_of_test { negated } -> (
            if negated then numeric ctx Numeric_op.I32_eqz;
            match kind with

@@ -87,5 +87,21 @@ let () =
     "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: a division (another lane's): a branch"
     (shape (plant "number" "return t ? a / b : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "&& of a light right side: i32.and"
+    (shape (plant "boolean" "return t && x === 0;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 1, or 0";
+  check "|| of a light right side: i32.or"
+    (shape (plant "boolean" "return t || x < y;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 1";
+  check "near miss: && whose right side reads an item: a branch"
+    (shape (plant "boolean" "return t && bs[1];")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: && whose right side calls: a branch"
+    (shape (plant "boolean" "return t && g() > 1;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: && whose right side compares strings (a runtime call): a branch"
+    (shape (plant "boolean" "return t && s === \"a\";")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: && whose right side's remainder could trap: a branch"
+    (shape (plant "boolean" "return y !== 0 && x % y === 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "|| on a boolean item, its right side light: i32.or after the item's check"
+    (shape (plant "boolean" "return bs[0] || x < y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 1";
+  check "nested: a || b && c, its right side a logical: a branch outside, i32.and inside"
+    (shape (plant "boolean" "return t || x < y && y < 9;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 1, or 0";
   Printf.printf "WASM IF CONVERSION: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
