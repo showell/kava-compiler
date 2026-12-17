@@ -162,6 +162,8 @@ let () =
   check "refused: a string binding" (refused_with "let s: string = \"a\";\nconsole.log(s);" "a binding of a kind other than an integer or a boolean (X3)")
     "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";
   check "near miss: a string literal printed" (ran "let one: i64 = 1;\nconsole.log(\"a\", one, true);") "a 1 true\n[exit 0]";
+  check "a function named _start compiles: the entry's symbol holds a `.` (Elf.entry), so no kava name meets it"
+    (ran "function _start(n: i64): i64 { return n + 1; }\nconsole.log(_start(41));") "42\n[exit 0]";
   (* Program_facts.named_by_functions, the one home both backends read
      (x22 review D1): a top-level binding a function reads, assigns or
      steps, beside one only the entry names. *)

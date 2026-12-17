@@ -8,7 +8,7 @@
    x86's budget. Every form X2's walk doesn't compile yet is refused by
    name (Refusals).
 
-   X2 walks a program's top-level statements (the entry, `_start`) and
+   X2 walks a program's top-level statements (the entry, Elf.entry) and
    its top-level functions, each its own graph: integers and booleans in
    its bindings, parameters and results, every integer operator but the
    calls (divTrunc, divFloor, wrapI32, Math's), comparisons, the logicals
@@ -585,7 +585,6 @@ let top_level_names (statements : statement list) : (int, string) Hashtbl.t =
    result has no class in X2, or it binds its parameters by a pattern. *)
 let declared_callee (facts : Program_facts.t) binding (definition : declared_function) : callee =
   let position = Some definition.position in
-  if definition.name = "_start" then refuse "a function named _start, the executable's entry" position;
   (match definition.parameters.binding with Plain -> () | Patterned _ -> refuse "a function's parameter pattern or default" position);
   let f = snd (Program_facts.Binding_table.find facts.functions binding) in
   let signature = match f.signature with Some s -> s | None -> refuse "a function kava gave no signature" position in

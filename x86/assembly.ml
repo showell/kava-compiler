@@ -10,7 +10,7 @@
    Names (the X0/X1 review's finding 11): a Label holds a `.`
    (`rt.write_all.loop`, `f.loop3`), which no kava name can, so a label
    never meets a kava function's name; a Function keeps its name, kava's
-   (perf reads it), the runtime's (`rt.`) or `_start`.
+   (perf reads it), the runtime's (`rt.`) or the entry's (Elf.entry, `kava.start`).
 
    Bss items are zeroed read-write words, placed after the code from the
    first page boundary past it (the code starting [code_at] bytes into its

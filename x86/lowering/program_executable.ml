@@ -5,7 +5,7 @@
    program's top-level statements walked into the IR (Walk, the allow-list
    of what is compiled, every other form refused by name: "not compiled
    yet"), selected (Select), allocated (Allocate) and placed after
-   `_start`'s entry with the runtime (Runtime). *)
+   the entry's (Elf.entry) with the runtime (Runtime). *)
 
 type refusal = Refusals.refusal = { what : string; position : Lexer.source_position option }
 
@@ -51,7 +51,7 @@ let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item l
   in
   (code, selected.texts)
 
-(* The executable of [program]: `_start` makes its frame (rbp, the spill
+(* The executable of [program]: the entry (Elf.entry) makes its frame (rbp, the spill
    slots and stack arguments, rsp 16-aligned; it never returns, so it
    saves nothing) and pins the range test's constants (r14 = 2^53 - 1, r15
    = 2^54 - 2), then runs the top-level statements, its stubs after it;
@@ -59,13 +59,13 @@ let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item l
    runtime's and the top-level bindings' the functions name). *)
 let executable (program : Walk.program) =
   let open X86_instr in
-  let selected = Select.selected ~part:"_start" program.entry in
+  let selected = Select.selected ~part:Elf.entry program.entry in
   let allocation = Allocate.allocated selected in
   let frame = ((allocation.slots + selected.outgoing) * 8 + 15) / 16 * 16 in
   let entry =
     Assembly.
       [
-        Function "_start";
+        Function Elf.entry;
         Instruction (Mov_rr (Register.Rbp, Register.Rsp));
         Instruction (Alu_ri (Sub, Register.Rsp, Int32.of_int frame));
         Instruction (Movabs (Select.range_offset, 0x1FFFFFFFFFFFFFL));

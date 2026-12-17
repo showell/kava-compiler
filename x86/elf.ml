@@ -5,9 +5,14 @@
    read-write segment of them, nothing from the file, from the first page
    past the code; and PT_GNU_STACK, read-write, so the stack is never
    executable (the X0/X1 review's finding 8); then the sections a reader needs to name the code: .text,
-   .symtab and .strtab (each function a symbol, `_start` the one global,
+   .symtab and .strtab (each function a symbol, [entry] the one global,
    so perf and gdb name what runs) and .shstrtab. No libc, no
-   interpreter, no linker: the kernel maps it and jumps to `_start`. *)
+   interpreter, no linker: the kernel maps it and jumps to [entry]. *)
+
+(* The entry's symbol: it holds a `.`, as every label of the runtime's does
+   (Assembly's names), so no kava function's name meets it (a kava
+   `function _start` is its own symbol; the x22 review's L1). *)
+let entry = "kava.start"
 
 let base = 0x400000
 
@@ -51,16 +56,16 @@ let add_u32 b n = Buffer.add_int32_le b (Int32.of_int n)
 let add_u64 b n = Buffer.add_int64_le b (Int64.of_int n)
 
 (* The executable of [code] (Assembly's block), entered at its function
-   `_start`. *)
+   [entry]. *)
 let executable (code : Assembly.assembled) : string =
   let start =
-    match Hashtbl.find_opt code.labels "_start" with Some at -> at | None -> failwith "x86 bug: no _start"
+    match Hashtbl.find_opt code.labels entry with Some at -> at | None -> failwith ("x86 bug: no " ^ entry)
   in
   let address at = base + code_offset + at in
   let code_end = code_offset + String.length code.bytes in
-  (* The symbols: the null symbol, every function but _start (local), then _start (global). *)
-  let locals = List.filter (fun (name, _, _) -> name <> "_start") code.functions in
-  let started = List.filter (fun (name, _, _) -> name = "_start") code.functions in
+  (* The symbols: the null symbol, every function but the entry (local), then the entry (global). *)
+  let locals = List.filter (fun (name, _, _) -> name <> entry) code.functions in
+  let started = List.filter (fun (name, _, _) -> name = entry) code.functions in
   let symbols = List.rev_append (List.rev locals) started in
   let strtab, name_offsets = string_table (List.rev (List.rev_map (fun (name, _, _) -> name) symbols)) in
   let symtab = Buffer.create 256 in
@@ -68,7 +73,7 @@ let executable (code : Assembly.assembled) : string =
   List.iter2
     (fun (name, at, size) name_at ->
       add_u32 symtab name_at;
-      Buffer.add_char symtab (Char.chr (if name = "_start" then 0x12 else 0x02));  (* STB_GLOBAL or STB_LOCAL, STT_FUNC *)
+      Buffer.add_char symtab (Char.chr (if name = entry then 0x12 else 0x02));  (* STB_GLOBAL or STB_LOCAL, STT_FUNC *)
       Buffer.add_char symtab '\000';
       add_u16 symtab 1;  (* .text *)
       add_u64 symtab (address at);
