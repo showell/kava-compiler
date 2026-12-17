@@ -169,7 +169,12 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- wrapped-remainders.kava and trap-wrapped-remainder-zero.kava; so POISONED, NO CRASHES,
 -- TRAPS and PLANT TRAPS. 293 + 1 = 294, 289 + 1 = 290: its review's plant,
 -- wrapped-remainders-exits.kava; so POISONED, NO CRASHES and TRAPS.
-const WASM_RUNS = "WASM RUNS: 290 of 294 run and match; 4 refused not compiled yet; 0 differ"
+-- 294 + 6 = 300, 290 + 6 = 296: the owned-frees lane's slice 2 plants
+-- (owned-result-bound, owned-result-plain, owned-nf-bind, owned-reassigned,
+-- owned-handed-over, owned-walked-reassigned); so POISONED, HELD PAGES, NO
+-- CRASHES and TRAPS. 300 + 2 = 302, 296 + 2 = 298: its review's two,
+-- owned-walk-exits.kava and owned-walk-drops.kava; the same four.
+const WASM_RUNS = "WASM RUNS: 298 of 302 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -199,7 +204,9 @@ const WASM_PAGES = "PAGES: 78 of 81 at or below Roc; 3 above (array-free.kava, o
 -- 285 + 1 = 286: reassigned-nested-free.kava. 286 + 1 = 287: reassigned-nested-kept.kava.
 -- 287 + 2 = 289: wrapped-remainders.kava and trap-wrapped-remainder-zero.kava.
 -- 289 + 1 = 290: wrapped-remainders-exits.kava.
-const WASM_POISONED = "POISONED: 290 of 290 run and match under the poisoned free"
+-- 290 + 6 = 296: the owned-frees lane's slice 2 plants. 296 + 2 = 298: its
+-- review's two.
+const WASM_POISONED = "POISONED: 298 of 298 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -212,7 +219,13 @@ const WASM_POISONED = "POISONED: 290 of 290 run and match under the poisoned fre
 -- at their return, each block taken again: 1 page, held at 2; 1,024 before).
 -- reassigned-nested-free.kava (a binding written 100,000 times with nested
 -- literals, each part's previous value freed: 4 pages, held at 8; 512 before).
-const WASM_HELD_PAGES = "HELD PAGES: 7 of 7 plants at or below their held pages"
+-- The owned-frees lane's eight: owned-result-bound.kava (an own result bound
+-- to an owned name 100,000 times: 1 page) beside owned-result-plain.kava
+-- (bound to a plain name: 512, the leak's number), owned-nf-bind.kava (1),
+-- owned-reassigned.kava (16, the Map's tombstones), owned-handed-over.kava
+-- (1), owned-walked-reassigned.kava (1), owned-walk-exits.kava (1) and
+-- owned-walk-drops.kava (1).
+const WASM_HELD_PAGES = "HELD PAGES: 15 of 15 plants at or below their held pages"
 -- 118 became 121: exports-integers.kava's three calls past an i64
 -- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"
@@ -236,7 +249,9 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- 1496 + 1 = 1497: reassigned-nested-free.kava. 1497 + 1 = 1498: reassigned-nested-kept.kava.
 -- 1498 + 2 = 1500: wrapped-remainders.kava and trap-wrapped-remainder-zero.kava.
 -- 1500 + 1 = 1501: wrapped-remainders-exits.kava.
-const WASM_NO_CRASHES = "NO CRASHES: 1501 of 1501 programs kava accepts compile or are refused by name"
+-- 1501 + 6 = 1507: the owned-frees lane's slice 2 plants. 1507 + 2 = 1509:
+-- its review's two.
+const WASM_NO_CRASHES = "NO CRASHES: 1509 of 1509 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -304,7 +319,12 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- wrapped-remainders.kava's 38 traps and trap-wrapped-remainder-zero.kava's 2.
 -- 2693 + 18 = 2711 recorded (1959 + 9 = 1968 checked, 559 + 9 = 568 elided):
 -- wrapped-remainders-exits.kava's 18 traps.
-const WASM_TRAPS = "TRAPS: 2711 of 2711 recorded; 1968 checked, 175 kept; 0 moved, 568 elided"
+-- 2711 + 42 = 2753 recorded (1968 + 7 = 1975 checked, 175 + 16 = 191 kept,
+-- 568 + 19 = 587 elided): the owned-frees lane's six slice 2 plants'
+-- (oracles/wasm/census.txt). 2753 + 22 = 2775 recorded (1975 + 7 = 1982
+-- checked, 191 + 8 = 199 kept, 587 + 7 = 594 elided): owned-walk-exits.kava's
+-- 16 and owned-walk-drops.kava's 6.
+const WASM_TRAPS = "TRAPS: 2775 of 2775 recorded; 1982 checked, 199 kept; 0 moved, 594 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold
