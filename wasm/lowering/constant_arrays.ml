@@ -30,18 +30,18 @@
    parameter only its own cycle passes (no root reaches it) has none.
    Every value a qualifying parameter holds is a root's array, unchanged.
 
-   The namings' sets (allowed, and those inside a nested function) are
-   keyed by a Name's offset alone. That is sound while no two Name nodes
-   share an offset: today only the class desugaring reuses offsets, and
-   only inside methods, whose names are all nested here anyway. The same
-   hazard is queued for Local_writes. *)
+   The namings are counted, never keyed by offset: a binding keeps only
+   when its namings number exactly those its parents allowed, and no
+   naming of it is inside a nested function. So a tree whose Name nodes
+   share an offset (a desugaring's) can't hide a naming behind an allowed
+   one. *)
 
 open Ast
 module B = Program_facts.Binding_table
 
 (* A for-of Constant_arrays answers for (walked): its name and the items
    it takes, in order. *)
-type walk = { name : Binding.t; items : expression list }
+type walk = { name : Binding.t; array : Binding.t; items : expression list }
 
 type t = { items : expression list B.t; walks : (int, walk) Hashtbl.t  (* by the for-of's position's offset *) }
 
@@ -60,12 +60,12 @@ let literal_items (init : expression option) =
       if List.length items = List.length elements then Some items else None
   | _ -> None
 
-(* Each Name of a function nested inside another (a top-level function's
-   body is no nesting), by its offset: a capture's namings. *)
-let nested_offsets (facts : Program_facts.t) statements =
-  let nested = Hashtbl.create 16 in
+(* Each local binding named inside a function nested in another (a
+   top-level function's body is no nesting): a capture's namings, given to
+   [captured]. *)
+let captures (facts : Program_facts.t) (captured : Binding.t -> unit) statements =
   let mark (body : statement list) =
-    Tree_nodes.iter (function Tree_nodes.An_expression (Name (_, _, position)) -> Hashtbl.replace nested position.offset () | _ -> ()) body
+    Tree_nodes.iter (function Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) -> captured binding | _ -> ()) body
   in
   Tree_nodes.iter
     (function
@@ -73,8 +73,7 @@ let nested_offsets (facts : Program_facts.t) statements =
       | Tree_nodes.A_statement (Function_declaration { definition; slot = Local { binding; _ } }) when not (B.mem facts.functions binding) -> mark definition.statements
       | Tree_nodes.A_statement (Function_declaration { definition; slot = Global _ | Undeclared | Unresolved }) -> mark definition.statements
       | _ -> ())
-    statements;
-  nested
+    statements
 
 let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : statement list) : t =
   (* The candidates: roots with their items, parameters by (function, i). *)
@@ -106,11 +105,13 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
       | None -> ())
     facts.functions;
   let is_candidate b : bool = B.mem roots b || B.mem parameters b in
-  (* Every naming of a candidate, by its parent: the allowed ones by offset,
-     and the passes, a candidate given to a parameter. *)
-  let allowed = Hashtbl.create 32 and namings = ref [] and passes = ref [] in
-  let candidate_name (e : expression) = match e with Name (_, Local { binding; _ }, position) when is_candidate binding -> Some (binding, position.offset) | _ -> None in
-  let allow (e : expression) = Option.iter (fun (_, offset) -> Hashtbl.replace allowed offset ()) (candidate_name e) in
+  (* Every naming of a candidate, counted: by its parent when the parent
+     allows it, and as a Name; and the passes, a candidate given to a
+     parameter. *)
+  let allowed = B.create 16 and namings = B.create 16 and passes = ref [] in
+  let counted table b = B.replace table b (1 + Option.value ~default:0 (B.find_opt table b)) in
+  let candidate_name (e : expression) = match e with Name (_, Local { binding; _ }, _) when is_candidate binding -> Some binding | _ -> None in
+  let allow (e : expression) = Option.iter (counted allowed) (candidate_name e) in
   Tree_nodes.iter
     (function
       | Tree_nodes.A_statement (For_of { iterable; _ }) -> allow iterable
@@ -122,16 +123,16 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
               match argument with
               | Single a -> (
                   match candidate_name a with
-                  | Some (b, offset) -> Hashtbl.replace allowed offset (); passes := (b, g, i) :: !passes
+                  | Some b -> counted allowed b; passes := (b, g, i) :: !passes
                   | None -> ())
               | Spread _ -> ())
             arguments
-      | Tree_nodes.An_expression e -> Option.iter (fun named -> namings := named :: !namings) (candidate_name e)
+      | Tree_nodes.An_expression e -> Option.iter (counted namings) (candidate_name e)
       | _ -> ())
     statements;
-  let nested = nested_offsets facts statements in
   let dropped = B.create 16 in
-  List.iter (fun (b, offset) -> if (not (Hashtbl.mem allowed offset)) || Hashtbl.mem nested offset then B.replace dropped b ()) !namings;
+  B.iter (fun b count -> if B.find_opt allowed b <> Some count then B.replace dropped b ()) namings;
+  captures facts (fun b -> if is_candidate b then B.replace dropped b ()) statements;
   (* A parameter some call passes anything but a candidate's name drops. *)
   B.iter
     (fun p (g, i) ->
@@ -205,7 +206,7 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
     (function
       | Tree_nodes.A_statement (For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); position; _ })
         when B.find_opt writes name = Some 1 -> (
-          match B.find_opt items a with Some list -> Hashtbl.replace walks position.offset { name; items = list } | None -> ())
+          match B.find_opt items a with Some list -> Hashtbl.replace walks position.offset { name; array = a; items = list } | None -> ())
       | _ -> ())
     statements;
   { items; walks }
@@ -219,4 +220,11 @@ let items t binding = B.find_opt t.items binding
    items; None for any other for-of. Range_facts (x's range) and
    Unrolled_loops (x read as each item) both ask it. *)
 let walked t (s : statement) =
-  match s with For_of { position; _ } -> Hashtbl.find_opt t.walks position.offset | _ -> None
+  match s with
+  | For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); position; _ } -> (
+      (* Keyed by offset, so the walk is checked against the loop itself: a
+         for-of sharing the offset of another names other bindings. *)
+      match Hashtbl.find_opt t.walks position.offset with
+      | Some walk when Binding.compare walk.name name = 0 && Binding.compare walk.array a = 0 -> Some walk
+      | Some _ | None -> None)
+  | _ -> None

@@ -3,7 +3,9 @@
    decision, unrolled with its count of items or kept, each rule beside its
    near miss, held exactly; then the census of an unrolled plant. The runs
    (output, traps at the right copy) are oracles/wasm/extra's unroll
-   plants. Its line: `WASM UNROLLED LOOPS: N of N cases`. *)
+   plants. Last, identity by node: trees built with two name nodes at one
+   offset, each counted (Local_writes, Constant_arrays, Call_graph,
+   Unrolled_loops). Its line: `WASM UNROLLED LOOPS: N of N cases`. *)
 
 open Wasm_lowering
 
@@ -160,6 +162,100 @@ let () =
   check "the plain plant's array: 3 items" (array_items (plant sum) "ps") "3 items";
   check "near miss: spread into another array" (array_items (plant (sum ^ " const qs: i64[] = [...ps]; t = t + qs.length;")) "ps") "none";
   check "near miss: taken apart by a pattern" (array_items (plant (sum ^ " const [a] = ps; t = t + 1;")) "ps") "none";
-  check "near miss: printed" (array_items (plant (sum ^ " console.log(ps);")) "ps") "none";
+  check "near miss: printed" (array_items (plant (sum ^ " console.log(ps);")) "ps") "none"
+(* Identity by node, never by offset alone: trees built here as a future
+   desugaring would build them, two name nodes at one offset, each counted
+   (Local_writes, Constant_arrays, Call_graph, Unrolled_loops). *)
+let at offset : Lexer.source_position = { line = 1; column = 1; offset; origin = Written }
+
+let no_span : Ast.span = { start_offset = 0; end_offset = 0 }
+
+(* Local_writes' writes of the one local [x] of a tree it builds, `[x] = a;`
+   after `let x;` in Tree_nodes' order (it meets the last statement first),
+   with the destructuring's leaf at [offset] (0 is the declarator's). *)
+let writes_of_x offset =
+  let x = Binding.nth Binding.first 0 and a = Binding.nth Binding.first 1 in
+  let named b o = Ast.To_name ("x", Ast.Local { hops = 0; index = Binding.to_int b; binding = b }, at o) in
+  let statements =
+    [ Ast.Expression (Destructure (Array_pattern ([ Item { pattern = Leaf (named x offset); default = None } ], None), Name ("a", Local { hops = 0; index = 1; binding = a }, at 9), at offset));
+      Ast.Declare (Let, [ { pattern = Leaf (named x 0); init = None; position = at 0 } ]) ]
+  in
+  let found = ref [] in
+  Local_writes.iter
+    (fun b write -> if Binding.compare b x = 0 then found := (match write with Local_writes.Declared _ -> "declared" | Assigned _ -> "assigned" | Stepped _ -> "stepped" | Bound -> "bound") :: !found)
+    statements;
+  String.concat ", " (List.rev !found)
+
+(* The read plant of [text], and the first node [pick] finds in it. *)
+let first_found text pick =
+  match Middle.Kava_program.read ~file:"plant.kava" text with
+  | Error (refusal : Middle.Refusal.t) -> failwith ("kava refused: " ^ refusal.why)
+  | Ok read ->
+      let found = ref None in
+      Middle.Tree_nodes.iter (fun node -> if !found = None then found := pick node) read.compilers_tree.statements;
+      (match !found with Some node -> (read, node) | None -> failwith "no such node")
+
+(* The plain plant's for-of over ps, read. *)
+let plant_loop text =
+  first_found text (function Middle.Tree_nodes.A_statement (Ast.For_of loop) -> Some loop | _ -> None)
+
+(* Constant_arrays' items for ps in the plant [text], with [extra] built
+   from its for-of (ps's naming at the for-of's iterable) added to the
+   program's statements. *)
+let items_with text extra =
+  let read, loop = plant_loop text in
+  let facts = Program_facts.of_read ~exports:[] read in
+  let statements = read.compilers_tree.statements @ extra loop in
+  let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) statements in
+  match loop.iterable with
+  | Ast.Name (_, Local { binding; _ }, _) -> (match Constant_arrays.items arrays binding with Some items -> Printf.sprintf "%d items" (List.length items) | None -> "none")
+  | _ -> "no name"
+
+(* ps named again, at its iterable's very offset, as [parent] gives it. *)
+let renamed parent (loop : Ast.for_of_loop) = [ Ast.Expression (parent loop.iterable) ]
+
+let pushed receiver = Ast.Call { callee = Member { receiver; key = "push"; position = at 0; span = no_span }; arguments = []; position = at 0; span = no_span }
+let length_of receiver = Ast.Member { receiver; key = "length"; position = at 0; span = no_span }
+
+(* Unrolled_loops' plan of ps's for-of and of its twin: one at its offset
+   walking ps too, but by the name qs. *)
+let twin_plans text =
+  let read, loop = plant_loop text in
+  let _, qs = first_found text (function Middle.Tree_nodes.A_pattern (Ast.Leaf (Ast.To_name ("qs", slot, _))) -> Some slot | _ -> None) in
+  let twin = Ast.For_of { loop with pattern = Leaf (To_name ("qs", qs, (match loop.pattern with Leaf (To_name (_, _, p)) -> p | _ -> at 0))) } in
+  let facts = Program_facts.of_read ~exports:[] read in
+  let statements = read.compilers_tree.statements @ [ twin ] in
+  let inlining = Inlining.decided facts read.compilers_tree ~frees:None in
+  let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) statements in
+  let t = Unrolled_loops.of_program ~arrays ~inlining ~frees:None statements in
+  let said s = match Unrolled_loops.plan t s with Some p -> Printf.sprintf "%d items" (List.length p.items) | None -> "kept" in
+  said (Ast.For_of loop) ^ "; " ^ said twin
+
+(* Call_graph's word on tick, with [extra] built from tick's call's callee
+   added to the program. *)
+let direct_with extra =
+  let read, callee = first_found "function tick(): void { console.log(1); }\ntick();" (function Middle.Tree_nodes.An_expression (Ast.Call { callee = Ast.Name ("tick", _, _) as c; _ }) -> Some c | _ -> None) in
+  let facts = Program_facts.of_read ~exports:[] read in
+  let program = { read.compilers_tree with statements = read.compilers_tree.statements @ extra callee } in
+  let graph = Call_graph.of_program facts program in
+  let found = ref "no such function" in
+  Program_facts.Binding_table.iter
+    (fun binding (_, (f : Program_facts.top_function)) -> if f.definition.name = "tick" then found := (if Call_graph.directly_called graph binding <> None then "direct" else "not direct"))
+    facts.functions;
+  !found
+
+let () =
+  check "Local_writes: a destructuring's x at the declarator's own offset is still a write" (writes_of_x 0) "declared, bound";
+  check "near miss: the same at its own offset" (writes_of_x 5) "declared, bound";
+  check "Constant_arrays: ps pushed at its for-of's naming's offset drops it" (items_with (plant sum) (renamed pushed)) "none";
+  check "near miss: its length read there keeps it" (items_with (plant sum) (renamed length_of)) "3 items";
+  check "near miss: nothing added" (items_with (plant sum) (fun _ -> [])) "3 items";
+  let with_qs = plant (sum ^ " const qs: i64[] = [4, 5]; qs.push(6); t = t + qs.length;") in
+  check "Unrolled_loops: a twin for-of at one offset by another name is kept" (twin_plans with_qs) "3 items; kept";
+  check "Call_graph: tick named as a value at its call's offset is not direct" (direct_with (fun callee -> [ Ast.Expression callee ])) "not direct";
+  check "near miss: called again there, direct"
+    (direct_with (fun callee -> [ Ast.Expression (Call { callee; arguments = []; position = at 0; span = no_span }) ])) "direct"
+
+let () =
   Printf.printf "WASM UNROLLED LOOPS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

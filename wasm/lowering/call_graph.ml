@@ -99,13 +99,16 @@ let components (callees : int list array) =
    spread). Its parameters' values are then exactly its calls' arguments:
    Range_facts and Constant_arrays read them so. *)
 let direct_functions (facts : Program_facts.t) (program : program) =
-  let callee_at = Hashtbl.create 32 and named_at = B.create 16 and calls = B.create 16 in
+  (* Each function's namings and its namings as a callee, counted, never
+     keyed by offset: a tree whose Name nodes share an offset (a
+     desugaring's) can't hide a value naming behind a callee. *)
+  let named = B.create 16 and called = B.create 16 and calls = B.create 16 in
+  let counted table binding = B.replace table binding (1 + Option.value ~default:0 (B.find_opt table binding)) in
   Tree_nodes.iter
     (function
-      | Tree_nodes.An_expression (Name (_, Local { binding; _ }, position)) when B.mem facts.functions binding ->
-          B.replace named_at binding (position.offset :: Option.value ~default:[] (B.find_opt named_at binding))
-      | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding; _ }, position); arguments; _ }) when B.mem facts.functions binding ->
-          Hashtbl.replace callee_at position.offset ();
+      | Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) when B.mem facts.functions binding -> counted named binding
+      | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding; _ }, _); arguments; _ }) when B.mem facts.functions binding ->
+          counted called binding;
           B.replace calls binding (arguments :: Option.value ~default:[] (B.find_opt calls binding))
       | _ -> ())
     program.statements;
@@ -114,11 +117,10 @@ let direct_functions (facts : Program_facts.t) (program : program) =
     (fun binding (_, (f : Program_facts.top_function)) ->
       let d = f.definition in
       let count = List.length d.parameters.names in
-      let named = Option.value ~default:[] (B.find_opt named_at binding) in
       let calls = List.rev (Option.value ~default:[] (B.find_opt calls binding)) in
       let singles (arguments : element list) = List.filter_map (function Single e -> Some e | Spread _ -> None) arguments in
       let is_direct : bool =
-        List.for_all (fun offset -> Hashtbl.mem callee_at offset) named
+        B.find_opt named binding = B.find_opt called binding
         && (not (List.mem d.name facts.exports))
         && d.parameters.binding = Plain
         && List.for_all (fun (arguments : element list) -> List.length (singles arguments) = count && List.length arguments = count) calls

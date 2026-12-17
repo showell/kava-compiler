@@ -53,7 +53,18 @@ let most_nodes = 480
 
 type plan = { name : Binding.t; items : expression list }
 
-type t = { plans : (int, plan) Hashtbl.t }  (* by the for-of's position's offset *)
+(* A for-of's key: its position's offset with its name's and its array's
+   bindings, so two for-ofs sharing an offset (a desugaring's) are one key
+   only when they walk one array by one name. *)
+type key = int * int * int
+
+let loop_key (s : statement) : key option =
+  match s with
+  | For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = array; _ }, _); position; _ } ->
+      Some (position.offset, Binding.to_int name, Binding.to_int array)
+  | _ -> None
+
+type t = { plans : (key, plan) Hashtbl.t }
 
 (* Whether [body] holds a form the header refuses (its shape alone). *)
 let holds_a_refused_form (body : statement) : bool =
@@ -93,9 +104,9 @@ let of_program ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (st
   let plans = Hashtbl.create 8 and decided = Hashtbl.create 8 and function_sizes = B.create 8 in
   (* The plan of for-of [s], decided once. *)
   let rec planned (s : statement) =
-    match s, Constant_arrays.walked arrays s with
-    | For_of { labels = []; body; position; _ }, Some { name; items } -> (
-        match Hashtbl.find_opt decided position.offset with
+    match s, loop_key s, Constant_arrays.walked arrays s with
+    | For_of { labels = []; body; _ }, Some key, Some { name; items; _ } -> (
+        match Hashtbl.find_opt decided key with
         | Some answer -> answer
         | None ->
             let answer =
@@ -106,8 +117,8 @@ let of_program ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (st
               then Some { name; items }
               else None
             in
-            Hashtbl.replace decided position.offset answer;
-            Option.iter (fun p -> Hashtbl.replace plans position.offset p) answer;
+            Hashtbl.replace decided key answer;
+            Option.iter (fun p -> Hashtbl.replace plans key p) answer;
             answer)
     | _ -> None
   (* [statements]' size where they land: their nodes, each inlined callee's
@@ -142,4 +153,4 @@ let of_program ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (st
 
 (* The plan of for-of [s] when it is unrolled, else None. *)
 let plan t (s : statement) =
-  match s with For_of { position; _ } -> Hashtbl.find_opt t.plans position.offset | _ -> None
+  match loop_key s with Some key -> Hashtbl.find_opt t.plans key | None -> None
