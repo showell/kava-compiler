@@ -341,19 +341,19 @@ and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
      same parameters. *)
   let rec evaluated acc = function
     | [] -> List.rev acc
-    | ((argument : element), (p : Inlining.argument)) :: rest -> (
+    | (((argument : element), (p : Inlining.argument)), later) :: rest -> (
         match argument, p with
         | Spread (_, position), _ -> refuse "a call with a spread argument" (Some position)
         | Single e, Fresh ->
             let v = expression ctx e in
-            let later = List.exists (fun ((a : element), _) -> match a with Single x -> writes x | Spread _ -> true) rest in
             evaluated ((argument, p, Some (if later then copied ctx v else v)) :: acc) rest
         | Single _, (Aliased _ | Constant _) -> evaluated ((argument, p, None) :: acc) rest)
   in
-  let values = evaluated [] (Long_lists.combine arguments plan.arguments) in
+  let values = evaluated [] (Long_lists.combine (Long_lists.combine arguments plan.arguments) (writes_later arguments)) in
+  let classes = Array.of_list f.parameters in
   let carried_before = ref [] in
   let bind i ((argument : element), (p : Inlining.argument), (value : value option)) =
-    let binding = Binding.nth definition.base i and c = List.nth f.parameters i in
+    let binding = Binding.nth definition.base i and c = classes.(i) in
     let register_local (r : Ir.register) = match r with Integer_register r -> Integer_local r | Boolean_register r -> Boolean_local r in
     let fresh (v : value) =
       let r : Ir.register = match c with Integer_class -> Integer_register (Ir.integer_variable ctx.ir) | Boolean_class -> Boolean_register (Ir.boolean_variable ctx.ir) in
@@ -425,11 +425,8 @@ and divided ctx ~floored a b at : value =
    words' i32 product. *)
 and math ctx key arguments position : value =
   let singles = Long_lists.map (function Single a -> a | Spread (_, p) -> refuse "a spread argument of Math's" (Some p)) arguments in
-  let rec values acc = function
-    | [] -> List.rev acc
-    | a :: rest -> let v = expression ctx a in values ((if List.exists writes rest then copied ctx v else v) :: acc) rest
-  in
-  match key, values [] singles with
+  let values = Long_lists.map (fun (a, later) -> let v = expression ctx a in if later then copied ctx v else v) (Long_lists.combine singles (writes_later arguments)) in
+  match key, values with
   | ("min" | "max"), first :: rest ->
       let comparison : Ir.comparison = if key = "min" then Less else Greater in
       Int

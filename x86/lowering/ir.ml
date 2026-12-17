@@ -75,9 +75,10 @@ type t = {
   mutable placed : block list;  (* newest first *)
   mutable current : open_block option;
   mutable stubs : stub list;  (* newest first *)
+  mutable next_stub : int;  (* the next stub's number: a count kept, never the list's length *)
 }
 
-let create () = { next_register = 0; next_label = 0; placed = []; current = None; stubs = [] }
+let create () = { next_register = 0; next_label = 0; placed = []; current = None; stubs = []; next_stub = 0 }
 
 let fresh t =
   let r = t.next_register in
@@ -129,7 +130,8 @@ let boolean_equal t a b = let d = fresh t in add t (Boolean_equal (d, a, b)); d
 let boolean_select t test ~yes ~no = let d = fresh t in add t (Boolean_select { destination = d; test; yes; no }); d
 
 let stub_made t trap message =
-  let stub = { stub = List.length t.stubs; message; trap } in
+  let stub = { stub = t.next_stub; message; trap } in
+  t.next_stub <- t.next_stub + 1;
   t.stubs <- stub :: t.stubs;
   stub
 
