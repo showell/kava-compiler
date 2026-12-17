@@ -10,8 +10,9 @@
    order; every other binding it declares gets one local of its kind when
    first met. A top-level binding a function names is a global (index 0 is
    the runtime's heap global), so functions read it; one no function names
-   is `_start`'s local, in a module that frees (W8's Q1), else a global. A number literal takes its
-   context's kind (a hint): an integer context's literal is an i64.const.
+   is `_start`'s local, in a module that frees (W8's Q1), else a global. A number literal's
+   kind is typing's (Node_kinds.literal): an integer place's literal is an i64.const; an
+   integer literal in a number's place is its double (known folds the widening).
 
    Strings (W5): a string is the runtime's (String_layout), a NaN-boxed
    i64; a module that uses one gets the heap. An array's or an object's
@@ -449,7 +450,10 @@ let place_written ctx = function
 
 let slot_binding = function Local { binding; _ } -> binding | _ -> invalid_arg "Lower: a name with no local slot"
 
-let kind_or ~hint = function Some k -> k | None -> hint
+(* A node's kind, or JavaScript's number for one with none of its own: a
+   literal nothing settled, an operation of such literals alone, a
+   conditional of them (Node_kinds.literal). *)
+let number_or = function Some k -> k | None -> Value_kind.Number
 
 (* The i32 of the value on the stack's truth, JavaScript's: a number is
    true unless 0, -0 or NaN. *)
@@ -522,7 +526,7 @@ let bitwise ctx operator =
    is its range's one value there, so it has no arm here. *)
 let is_carried_constant ctx (e : expression) : bool =
   match e with
-  | Name (_, Local { binding; _ }, _) -> (match B.find_opt ctx.constants binding with Some (Number (f, _), _) -> Float.is_integer f | _ -> false)
+  | Name (_, Local { binding; _ }, _) -> (match B.find_opt ctx.constants binding with Some (Number (f, _, _), _) -> Float.is_integer f | _ -> false)
   | _ -> false
 
 (* [left op right] of [kind] on the stack, the right just pushed; an
@@ -1356,15 +1360,14 @@ let part_dropped ctx (kind : Value_kind.t) =
 
 let copy_statement : (context -> statement -> unit) ref = ref (fun _ _ -> invalid_arg "Lower: copy_statement read before it is set")
 
-(* Lowers [e], leaving its value; its kind, or None for a void call. A
-   bare literal takes [hint]. *)
-let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
-  let kind = lowered ctx ~hint e in
+(* Lowers [e], leaving its value; its kind, or None for a void call. *)
+let rec value ctx (e : expression) : Value_kind.t option =
+  let kind = lowered ctx e in
   site_kept ctx e;
   counted ctx e;
   kind
 
-and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
+and lowered ctx (e : expression) : Value_kind.t option =
   match Map_forms.form ~kind_of:(Node_kinds.natural ctx.shared.facts) e with
   | Some (Method c) ->
       (* A held Map's value a set or a delete drops is released there. *)
@@ -1390,9 +1393,9 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       Lower_maps.size (maps_writer ctx);
       Some Value_kind.Integer
   | Some (Iterator _ | Unwritten_method _) -> invalid_arg "Lower: a Map's form Lower_refusals refuses"
-  | None -> plain_lowered ctx ~hint e
+  | None -> plain_lowered ctx e
 
-and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
+and plain_lowered ctx (e : expression) : Value_kind.t option =
   let facts = ctx.shared.facts in
   match e with
   (* A value record boxed where its place holds an object (Value_records):
@@ -1401,16 +1404,15 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       let kind = Option.get (Value_records.record_kind ctx.shared.values e) in
       slots_boxed ctx kind (flat_lowered ctx ~kind e);
       Some kind
-  | Number (f, _) -> (
-      match hint with
-      | Number -> add ctx (Wasm_instr.F64_const f); Some Value_kind.Number
+  | Number (f, _, _) -> (
+      match Node_kinds.literal facts e with
       | Integer ->
-          (* kava proves an integer context's literal whole; a fraction
-             here is its bug, never truncated. *)
+          (* kava proves an integer literal whole; a fraction here is its
+             bug, never truncated. *)
           if Float.of_int (Float.to_int f) <> f || Float.abs f > 9007199254740991.0 then
             failwith (Printf.sprintf "kava bug: the literal %h in an integer's place" f);
           add ctx (Wasm_instr.I64_const (Int64.of_float f)); Some Value_kind.Integer
-      | Boolean | Text | Array _ | Object _ | Map _ | Set _ -> add ctx (Wasm_instr.F64_const f); Some Value_kind.Number)
+      | _ -> add ctx (Wasm_instr.F64_const f); Some Value_kind.Number)
   | Text s -> string_constant ctx s; Some Value_kind.Text
   | Template (parts, expressions, _) -> templated ctx parts expressions; Some Value_kind.Text
   | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean
@@ -1467,7 +1469,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       let l, field = scalar_field ctx receiver key in
       local_get ctx l;
       let before = match fixity with Postfix -> let b = new_local ctx field in add ctx (Wasm_instr.Local_tee (Local_index.of_int b)); Some b | Prefix -> None in
-      known ctx ~kind:field (Number (1.0, Lexer.Integer));
+      known ctx ~kind:field (Number (1.0, Lexer.Integer, position));
       binary_applied ~divisor:None ctx field operator ~position ~is_wanted;
       (match before with
        | Some b -> local_set ctx l; local_get ctx b
@@ -1490,12 +1492,12 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
       Some field
   | Unary { operator = Not; operand; _ } ->
-      let kind = kind_or ~hint:Value_kind.Number (value ctx ~hint:Value_kind.Number operand) in
+      let kind = number_or (value ctx operand) in
       truth ctx kind;
       numeric ctx Numeric_op.I32_eqz;
       Some Value_kind.Boolean
   | Unary { operator = Negate; operand; position; _ } -> (
-      let kind = kind_or ~hint (Node_kinds.natural facts e) in
+      let kind = number_or (Node_kinds.natural facts e) in
       match kind with
       | Integer -> (
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Negated, _) -> true | _ -> false in
@@ -1506,7 +1508,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
               Some Value_kind.Integer
           | None -> add ctx (Wasm_instr.I64_const 0L); known ctx ~kind operand; numeric ctx Numeric_op.I64_sub; Some Value_kind.Integer)
       | _ -> known ctx ~kind:Value_kind.Number operand; numeric ctx Numeric_op.F64_neg; Some Value_kind.Number)
-  | Unary { operator = Plus; operand; _ } -> value ctx ~hint operand
+  | Unary { operator = Plus; operand; _ } -> value ctx operand
   (* Math's constants, the doubles JavaScript's are, bit for bit. *)
   | Member { receiver = Name ("Math", Global _, _); key = ("PI" | "E") as key; _ } ->
       add ctx (Wasm_instr.F64_const (if key = "PI" then 0x1.921fb54442d18p+1 else 0x1.5bf0a8b145769p+1));
@@ -1526,29 +1528,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
      (JavaScript's String(n) and template give one text for a number). *)
   (* A Map or a Set (Map_forms, Lower_maps): made at its typed place's kind,
      its methods, its size. *)
-  | New _ when Map_forms.is_made e -> (
-      match hint with
-      | Map _ | Set _ ->
-          maps_call ctx Maps_runtime.new_routine;
-          (* Its texts word (Maps_runtime): which of its words are counted
-             strings, for its release. *)
-          let texts =
-            match hint with
-            | Map (k, v) -> (if k = Kava_types.Text then Maps_runtime.texts_keys else 0) + if v = Kava_types.Text then Maps_runtime.texts_values else 0
-            | Set k -> if k = Kava_types.Text then Maps_runtime.texts_keys + Maps_runtime.texts_set else 0
-            | _ -> 0
-          in
-          if texts <> 0 && String_counts.counting (counts ctx) then begin
-            ctx.shared.frees_called.(Frees_runtime.text_dropped_routine) <- true;
-            let m = new_typed_local ctx Value_type.I64 in
-            add ctx (Wasm_instr.Local_tee (Local_index.of_int m));
-            numeric ctx Numeric_op.I32_wrap_i64;
-            i32_const ctx texts;
-            add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I32_store ~align:2 ~offset:Maps_runtime.texts_offset));
-            local_get ctx m
-          end;
-          Some hint
-      | Number | Integer | Boolean | Text | Array _ | Object _ -> invalid_arg "Lower: a Map or a Set made with no typed place")
+  | New _ when Map_forms.is_made e -> invalid_arg "Lower: a Map or a Set made with no typed place (known makes one)"
   | Call _ when Option.is_some (Global_conversions.called e) -> (
       match Global_conversions.called e with
       | Some (Number_of s) ->
@@ -1606,10 +1586,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       field_loaded ctx field ~offset:(field_offset ctx kind key);
       Some field
   | Object_lit _ when Value_records.is_flat_literal ctx.shared.values e -> invalid_arg "Lower: a flat literal read as one value"
-  | Object_lit parts ->
-      let kind = match hint with Object _ -> hint | _ -> invalid_arg "Lower: an object with no typed place" in
-      object_made ctx kind parts;
-      Some kind
+  | Object_lit _ -> invalid_arg "Lower: an object with no typed place (known makes one)"
   | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } ->
       let kind = Option.get (Node_kinds.natural facts receiver) in
       known ctx ~kind receiver;
@@ -1646,7 +1623,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
   | Update { target = To_member (receiver, key); step; fixity; position; _ } ->
       let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
       let operator = match step with Increment -> Add | Decrement -> Subtract in
-      let before, after = field_combined ctx ~receiver ~key operator (Number (1.0, Lexer.Integer)) ~position ~is_wanted in
+      let before, after = field_combined ctx ~receiver ~key operator (Number (1.0, Lexer.Integer, position)) ~position ~is_wanted in
       let field = field_kind (Option.get (Node_kinds.natural facts receiver)) key in
       local_get ctx (match fixity with Postfix -> before | Prefix -> after);
       Some field
@@ -1667,7 +1644,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
           numeric ctx Numeric_op.I64_trunc_sat_f64_s;
           Some Value_kind.Integer)
   | Array_lit (items, _) ->
-      let kind = match Node_kinds.natural facts e with Some k -> k | None -> hint in
+      let kind = match Node_kinds.natural facts e with Some k -> k | None -> invalid_arg "Lower: an array literal with no kind" in
       array_made ctx kind items;
       Some kind
   | Index { receiver; _ } when (match Node_kinds.natural facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->
@@ -1839,7 +1816,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
        | None -> invalid_arg "Lower: a kept remainder with no trap");
       Some Value_kind.Integer
   | Binary { operator; left; right; position; _ } ->
-      let kind = kind_or ~hint (Node_kinds.natural facts e) in
+      let kind = number_or (Node_kinds.natural facts e) in
       (* A number's operand may be an i32, which kava widens exactly. *)
       known ctx ~kind left;
       known ctx ~kind right;
@@ -1876,7 +1853,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
      both arms, or the branch. *)
   | Conditional (test, yes, no) ->
       tested ctx test;
-      let kind = kind_or ~hint (Node_kinds.natural facts e) in
+      let kind = number_or (Node_kinds.natural facts e) in
       let branched ~yes ~no =
         let label = Code.if_ ctx.code (Block_type.Value (Kind_value_type.of_kind kind)) in
         yes ();
@@ -1929,7 +1906,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
      roundings are the integer itself; imul the low words' i32 product. *)
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } -> (
       let singles = Long_lists.map (function Single a -> a | Spread _ -> invalid_arg "Lower: a spread") arguments in
-      match kind_or ~hint:Value_kind.Number (Node_kinds.natural facts e) with
+      match number_or (Node_kinds.natural facts e) with
       | Value_kind.Integer ->
           let folded op =
             match singles with
@@ -2205,7 +2182,7 @@ and rounded ctx =
 (* [e] walked for what it does, its value dropped: a bare number literal
    as a number. *)
 and walked_dropped ctx e =
-  match value ctx ~hint:Value_kind.Number e with Some _ -> add ctx Wasm_instr.Drop | None -> ()
+  match value ctx e with Some _ -> add ctx Wasm_instr.Drop | None -> ()
 
 (* Lowers [e] as a value of [kind], the one home of how a value meets
    its place: of its own kind, or an integer where kava's types take it as
@@ -2215,7 +2192,49 @@ and walked_dropped ctx e =
    assignment, a returned value, an item and a field. Any other kind is
    kava's bug. *)
 and known ctx ~kind e =
-  match value ctx ~hint:kind e, kind with
+  match e, kind with
+  (* A Map, a Set or an object made for its place: typing keeps no type at
+     a `new` or an object literal (Map_forms), so the place's kind is
+     what it is made as. *)
+  | New _, (Map _ | Set _) when Map_forms.is_made e ->
+      maps_call ctx Maps_runtime.new_routine;
+      (* Its texts word (Maps_runtime): which of its words are counted
+         strings, for its release. *)
+      let texts =
+        match kind with
+        | Map (k, v) -> (if k = Kava_types.Text then Maps_runtime.texts_keys else 0) + if v = Kava_types.Text then Maps_runtime.texts_values else 0
+        | Set k -> if k = Kava_types.Text then Maps_runtime.texts_keys + Maps_runtime.texts_set else 0
+        | _ -> 0
+      in
+      if texts <> 0 && String_counts.counting (counts ctx) then begin
+        ctx.shared.frees_called.(Frees_runtime.text_dropped_routine) <- true;
+        let m = new_typed_local ctx Value_type.I64 in
+        add ctx (Wasm_instr.Local_tee (Local_index.of_int m));
+        numeric ctx Numeric_op.I32_wrap_i64;
+        i32_const ctx texts;
+        add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I32_store ~align:2 ~offset:Maps_runtime.texts_offset));
+        local_get ctx m
+      end;
+      site_kept ctx e
+  | Object_lit parts, Object _ when not (Value_records.is_flat_literal ctx.shared.values e) -> object_made ctx kind parts; site_kept ctx e
+  (* An integer literal in a number's place: its widening folded, the
+     double itself (exact: kava's integers are inside ±(2^53 - 1)). *)
+  | (Number (f, _, _) | Unary { operator = Negate; operand = Number (f, _, _); _ }), Value_kind.Number
+    when Node_kinds.natural ctx.shared.facts e = Some Value_kind.Integer ->
+      add ctx (Wasm_instr.F64_const f);
+      (match e with Number _ -> () | _ -> numeric ctx Numeric_op.F64_neg)
+  (* An unjudged program's literal (typing keeps no types there, so it is
+     JavaScript's number) in an integer's place (`~1`, `7 | 0`): its
+     ToInt32, an exact conversion for a whole literal, folded. *)
+  | Number (f, _, _), Value_kind.Integer when (not ctx.shared.facts.is_judged) && Float.is_integer f && Float.abs f <= 2147483648.0 ->
+      add ctx (Wasm_instr.I64_const (Int64.of_float f))
+  | Unary { operator = Negate; operand = Number (f, _, _); _ }, Value_kind.Integer
+    when (not ctx.shared.facts.is_judged) && Float.is_integer f && Float.abs f <= 2147483648.0 ->
+      add ctx (Wasm_instr.I64_const 0L);
+      add ctx (Wasm_instr.I64_const (Int64.of_float f));
+      numeric ctx Numeric_op.I64_sub
+  | _ ->
+  match value ctx e, kind with
   | Some k, _ when Value_kind.equal k kind -> ()
   | Some Value_kind.Integer, Value_kind.Number -> numeric ctx Numeric_op.F64_convert_i64_s
   | _ -> failwith "kava bug: an operand's kind is not its operation's"
@@ -2562,11 +2581,11 @@ and item_trap_checked ctx position operation ~array ~index =
 
 (* A test's truth as an i32. *)
 and tested ctx e =
-  let kind = kind_or ~hint:Value_kind.Number (value ctx ~hint:Value_kind.Number e) in
+  let kind = number_or (value ctx e) in
   truth ctx kind
 
 (* [e] as a piece of a string (a bare number literal is a number). *)
-and piece ctx e = piece_made ctx (kind_or ~hint:Value_kind.Number (value ctx ~hint:Value_kind.Number e))
+and piece ctx e = piece_made ctx (number_or (value ctx e))
 
 (* A template: its first text, then each substitution joined with the text
    after it, in order. *)
@@ -2738,7 +2757,7 @@ let printed ctx arguments =
         | Single (Text s) -> Printed_text s
         | Single e ->
             let kind =
-              match kind_or ~hint:Value_kind.Number (value ctx ~hint:Value_kind.Number e) with
+              match number_or (value ctx e) with
               | Integer -> numeric ctx Numeric_op.F64_convert_i64_s; Value_kind.Number
               | kind -> kind
             in
@@ -2951,7 +2970,7 @@ let statement_expression ctx (e : expression) =
       | Logically _ -> invalid_arg "Lower: a logical assignment")
   | Update { target = To_name (_, slot, _); step; position; _ } ->
       let place = place_of_binding ctx (slot_binding slot) in
-      combined ctx place (match step with Increment -> Add | Decrement -> Subtract) (Number (1.0, Lexer.Integer))
+      combined ctx place (match step with Increment -> Add | Decrement -> Subtract) (Number (1.0, Lexer.Integer, position))
         ~site:None ~position ~is_wanted:is_stepped_trap
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       printed ctx arguments
@@ -2970,7 +2989,7 @@ let statement_expression ctx (e : expression) =
       known ctx ~kind:(array_kind ctx.shared.facts receiver) receiver;
       add ctx (Wasm_instr.Call (Func_index.of_int (sort_index ctx.shared binding)))
   | _ -> (
-      match value ctx ~hint:Value_kind.Number e with
+      match value ctx e with
       | Some _ -> add ctx Wasm_instr.Drop
       | None -> ())
 
@@ -3359,7 +3378,7 @@ and labelled ctx label =
    JavaScript. *)
 and switched ctx discriminant cases =
   let facts = ctx.shared.facts in
-  let kind = kind_or ~hint:Value_kind.Number (Node_kinds.arm_kind facts discriminant) in
+  let kind = number_or (Node_kinds.arm_kind facts discriminant) in
   (* The switch's own scope: a held discriminant (String_counts' Held). *)
   scope_entered ctx;
   known ctx ~kind discriminant;

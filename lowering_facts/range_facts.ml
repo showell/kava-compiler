@@ -74,7 +74,7 @@ let safe = 9007199254740991
 
 let literal_range (e : expression) =
   match e with
-  | Number (f, _) when Float.is_integer f && Float.abs f <= Float.of_int safe ->
+  | Number (f, _, _) when Float.is_integer f && Float.abs f <= Float.of_int safe ->
       let n = Float.to_int f in
       Some { low = n; high = n }
   | _ -> None

@@ -29,7 +29,7 @@ module Node_table = Hashtbl.Make (struct
      down: hashed by shape, every `{ x: 1 }` would share one bucket. *)
   let rec place depth (e : Ast.expression) : Lexer.source_position option =
     match e with
-    | Name (_, _, position) | Array_lit (_, position) | Binary { position; _ } | Unary { position; _ } | Member { position; _ }
+    | Number (_, _, position) | Name (_, _, position) | Array_lit (_, position) | Binary { position; _ } | Unary { position; _ } | Member { position; _ }
     | Index { position; _ } | Call { position; _ } | Assign { position; _ } ->
         Some position
     | (Object_lit _ | Conditional _) when depth = 0 -> None

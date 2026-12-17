@@ -107,7 +107,7 @@ let rec is_light facts census ~(budget : budget) ~constant_kind (e : expression)
    the value Lower would have written (never a name, never a mixed one). *)
 let is_literal (kind : Value_kind.t) n (e : expression) : bool =
   match kind, e with
-  | (Integer | Number), Number (f, _) -> f = Float.of_int n
+  | (Integer | Number), Number (f, _, _) -> f = Float.of_int n
   | Boolean, Boolean b -> b = (n = 1)
   | _ -> false
 

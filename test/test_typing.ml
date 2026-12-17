@@ -66,6 +66,10 @@ let () =
   refuses "a function's signature twice is refused" (fun () -> Typing_facts.signature_added signed 2 signature);
   check "near miss: a named function expression's wrapper and its inner function share a position, not a number"
     (Typing_facts.Function_map.cardinal (Typing_facts.signature_added signed 3 signature).signatures = 2);
+  let literal = Typing_facts.literal_added facts (written_at 6) (Whole I64) in
+  check "a literal's type again is no change (a literal walked twice)"
+    (Typing_facts.Position_map.cardinal (Typing_facts.literal_added literal (written_at 6) (Whole I64)).literal_shapes = 1);
+  refuses "near miss: a literal given another type is refused" (fun () -> Typing_facts.literal_added literal (written_at 6) Number);
   let fielded = Typing_facts.declared_field_met (Typing_facts.declared_field_met facts (written_at 10)) (written_at 20) in
   check "the first declared field met is kept" (Option.map (fun (p : Lexer.source_position) -> p.offset) fielded.first_declared_field = Some 10);
   let anchor : Trap.anchor = { span = { start = 0; stop = 5 }; operator = written_at 2 } in
@@ -118,7 +122,7 @@ let () =
   check "i32 holds 2147483647" (Typing_shapes.is_literal_value 2147483647.0 (Whole I32));
   check "near miss: i32 doesn't hold 2147483648, i64 does" (not (Typing_shapes.is_literal_value 2147483648.0 (Whole I32)) && Typing_shapes.is_literal_value 2147483648.0 (Whole I64));
   check "near miss: a string holds no number literal" (not (Typing_shapes.is_literal_value 1.0 Text));
-  let number value spelling : Ast.expression = Number (value, spelling) in
+  let number value spelling : Ast.expression = Number (value, spelling, written_at 0) in
   check "a number's default may be any number literal" (Typing_shapes.is_literal_default (number 2.5 Decimal) Number);
   check "near miss: an i32's default may not be `2.0`" (not (Typing_shapes.is_literal_default (number 2.0 Decimal) (Whole I32)));
   check "a string's and a boolean's defaults" (Typing_shapes.is_literal_default (Text "s") Text && Typing_shapes.is_literal_default (Boolean true) Boolean);
@@ -181,7 +185,7 @@ let call callee arguments : Ast.expression = Call { callee; arguments = List.map
 let member receiver key : Ast.expression = Member { receiver; key; position = written_at 0; span = no_span }
 let index receiver key : Ast.expression = Index { receiver; key; position = written_at 0; span = no_span }
 let binary operator left right : Ast.expression = Binary { operator; left; right; position = written_at 0; span = no_span }
-let integer value : Ast.expression = Number (value, Integer)
+let integer value : Ast.expression = Number (value, Integer, written_at 0)
 
 (* The refusal of [known] held to [place], [shape], its text the
    expression's spelling. *)

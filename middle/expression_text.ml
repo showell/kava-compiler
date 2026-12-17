@@ -60,7 +60,7 @@ type piece = Written of string | Whole of Ast.expression | Inner of Ast.expressi
 (* An expression's pieces, one level down. *)
 let pieces (code : Ast.expression) : piece list =
   match code with
-  | Number (value, _) -> [ Written (number_text value) ]
+  | Number (value, _, _) -> [ Written (number_text value) ]
   | Text written -> [ Written (Check_texts.string_literal written) ]
   | Template _ -> [ Written "a template" ]
   | Boolean true -> [ Written "true" ]

@@ -52,7 +52,7 @@ type t = { items : expression list B.t; walks : walk B.t }
 let is_integer_array facts binding : bool =
   match Program_facts.binding_kind facts binding with Some (Value_kind.Array (Kava_types.Whole _)) -> true | _ -> false
 
-let is_whole_literal (e : expression) : bool = match e with Number (f, _) -> Float.is_integer f | _ -> false
+let is_whole_literal (e : expression) : bool = match e with Number (f, _, _) -> Float.is_integer f | _ -> false
 
 (* A root's items: its declarator's array literal, every item a whole
    literal. *)
@@ -179,7 +179,7 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
   B.iter (fun b list -> if not (B.mem dropped b) then B.replace items b list) roots;
   let conflicted = B.create 8 in
   let same (a : expression list) (b : expression list) : bool =
-    List.length a = List.length b && List.for_all2 (fun (x : expression) (y : expression) -> match x, y with Number (m, _), Number (n, _) -> m = n | _ -> false) a b
+    List.length a = List.length b && List.for_all2 (fun (x : expression) (y : expression) -> match x, y with Number (m, _, _), Number (n, _, _) -> m = n | _ -> false) a b
   in
   let changed = ref true in
   while !changed do

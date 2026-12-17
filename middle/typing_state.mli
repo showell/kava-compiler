@@ -107,6 +107,10 @@ val add_operation_shape :
   t ->
   Typing_facts.operation ->
   Typing_facts.position -> Known.known -> unit
+
+(* A number literal's type kept at its token, when the walk settled one
+   (Declared or Plain); a bare Literal keeps none. *)
+val add_literal_shape : t -> Typing_facts.position -> Known.known -> unit
 val signature_at : t -> position -> Typing_shapes.function_types
 val is_typed_code : t -> bool
 val is_held_code : t -> bool

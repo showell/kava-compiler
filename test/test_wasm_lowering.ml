@@ -106,9 +106,17 @@ let () =
   let own_line = "console.log(\"ab\".length % 0, \"ab\".indexOf(\"x\") / 2, \"ab\".length * 1e300, -\"ab\".indexOf(\"a\"), \"ab\".length | 0);" in
   check_value "untyped arithmetic, unjudged" (natural_kind own_line) "f64,f64,f64,f64,i64";
   check_value "untyped arithmetic, judged" (natural_kind ("console.log(indexOfFrom(\"a\", \"b\", 0));\n" ^ own_line)) "f64,f64,f64,f64,i64";
+  (* A literal's kind is typing's (Typing_facts.literal_shapes): settled by
+     kava's rule for a bitwise operand, none for one nothing settles. *)
+  let judged = "console.log(indexOfFrom(\"a\", \"b\", 0));\n" in
+  check_value "a bitwise operation of literals is an integer's" (natural_kind (judged ^ "console.log(1 << 31, ~0);")) "i64,i64";
+  check_value "near miss: an arithmetic of literals nothing settles has no kind" (natural_kind (judged ^ "console.log(2 * 3, 7);")) "none,none";
+  check_value "a fractional literal is a number's" (natural_kind (judged ^ "console.log(2.5);")) "f64";
+  check_value "a literal beside an integer is the integer's" (natural_kind (judged ^ "const n: i64 = 4;\nconsole.log(n + 1, 1 + n);")) "i64,i64";
   check_value "typed arithmetic keeps its integer" (natural_kind "console.log(indexOfFrom(\"a\", \"b\", 0));\nconst s: string = \"ab\";\nconsole.log(s.length % 2);") "i64";
   refused "console.log(~true);" "`~` of a value that is not an integer";
   compiled "console.log(~1);";
+  compiled "console.log(~-1, -1 | 0, 1 << 31);";
   refused "console.log(\"7\" | 0);" "a bitwise operator of a value that is not an integer";
   refused "console.log(Math.floor(1.5) | 0);" "a bitwise operator of a value that is not an integer";
   compiled "console.log(7 | 0);";

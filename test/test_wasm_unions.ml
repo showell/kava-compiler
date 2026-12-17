@@ -63,12 +63,12 @@ let () =
   check_text "a tag never meets an integer: a union's kind is no i64"
     (string_of_bool (Value_kind.equal (Option.get (Value_kind.of_shape (Union piece_union))) Value_kind.Integer)) "false";
   (* A literal's parts: the tag's number, the written fields, then 0s. *)
-  let parts = Union_facts.literal_parts (Union_facts.record_fields piece_union) [ Field { key = "tag"; value = Text "Break" }; Field { key = "start"; value = Number (3.0, Integer) } ] in
+  let parts = Union_facts.literal_parts (Union_facts.record_fields piece_union) [ Field { key = "tag"; value = Text "Break" }; Field { key = "start"; value = Number (3.0, Integer, { line = 1; column = 1; offset = 0; origin = Written }) } ] in
   check_text "a literal's parts as its union record's"
     (String.concat ", "
        (List.map
           (function
-            | Ast.Field { key; value = Number (f, _) } -> Printf.sprintf "%s %g" key f
+            | Ast.Field { key; value = Number (f, _, _) } -> Printf.sprintf "%s %g" key f
             | Ast.Field { key; value = Boolean b } -> Printf.sprintf "%s %b" key b
             | Ast.Field { key; _ } -> key ^ " ?"
             | Ast.Object_spread _ -> "spread")

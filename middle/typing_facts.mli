@@ -45,6 +45,11 @@ type t = {
   operation_shapes : Kava_types.shape Site_map.t;
   signatures : signature Function_map.t;
   first_declared_field : position option;  (* only the first is read (KavaTyping.roc:358) *)
+  literal_shapes : Kava_types.shape Position_map.t;
+      (* each number literal's type, by its token's position, where a want
+         or a sibling settled it (a step's 1 at its Update's position); a
+         literal nothing settled has none and is JavaScript's number
+         (Node_kinds). Not the Roc's: no oracle prints it. *)
 }
 
 (* Every table empty: an unjudged program's (KavaTypingProved.nothing_proved). *)
@@ -55,6 +60,11 @@ val nothing_proved : t
 val binding_added : t -> position -> Kava_types.shape -> t
 val operation_added : t -> site -> Kava_types.shape -> t
 val signature_added : t -> Ast.function_number -> signature -> t
+
+(* [t] with a literal's type at its position; the same type again is no
+   change (a literal walked twice), another type is refused
+   (Invalid_argument), kava's bug. *)
+val literal_added : t -> position -> Kava_types.shape -> t
 
 (* [t] with a declared field met: the first one met is kept. *)
 val declared_field_met : t -> position -> t

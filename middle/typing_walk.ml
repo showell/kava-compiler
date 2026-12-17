@@ -286,7 +286,7 @@ and elements_walked state (items : Ast.element list) = List.iter (fun (item : As
 
 and expression (state : State.t) (code : Ast.expression) (want : want) : known =
   match code with
-  | Number (value, spelling) -> Typing_reads.literal state ~value ~spelling ~want
+  | Number (value, spelling, at) -> Typing_reads.literal state ~at ~value ~spelling ~want
   | Text _ -> made_text state
   | Template (_, parts, _) ->
     let here = state.here in
@@ -480,6 +480,8 @@ and index_known (state : State.t) ~code ~receiver ~key ~at ~span ~here (object_k
      State.said_refused state (start_place receiver here) (Typing_texts.shared_item_refusal ~text:(spelling code) ~is_bare_loan (Array_of item))
    | _ -> ());
   let key_known = free state key in
+  (* A literal key is an integer's (item_read): kept as an i64. *)
+  if key_known = Literal then literal_kept state key (Kava_types.Whole I64);
   Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
   Typing_reads.item_read state ~code ~object_known ~key ~key_known ~at ~span:(edits_span span) ~is_loan
 
@@ -789,19 +791,31 @@ and either (state : State.t) ~left ~left_known ~right ~right_known ~want ~operat
       | _ -> unknown Unnamed Sides_differ)
     | agreed -> agreed)
 
+(* A bare literal leaf (a number, or one negated) kept as [shape] where
+   kava's rule gives a literal no want typing walks with: an index key, a
+   case on an integer, a bitwise operand, a comparator's answer (a
+   conditional's arms each). Only the literal's type is kept:
+   no refusal and no site, so typing's verdicts and its Roc-held tables
+   are unchanged. *)
+and literal_kept (state : State.t) (code : Ast.expression) shape =
+  match code with
+  | Number (_, _, at) | Unary { operator = Negate; operand = Number (_, _, at); _ } -> State.add_literal_shape state at (Declared shape)
+  | Conditional (_, yes, no) -> literal_kept state yes shape; literal_kept state no shape
+  | _ -> ()
+
 (* A literal operand typed [shape] once its sibling decides, as the Roc's
    second walk types it (the U4/U5 design's 4.2): each node of the literal
    part visited once, [here] set where that walk sets it. *)
 and settle (state : State.t) (code : Ast.expression) shape : known =
   let want = Want shape in
   match code with
-  | Number (value, spelling) -> Typing_reads.literal state ~value ~spelling ~want
+  | Number (value, spelling, at) -> Typing_reads.literal state ~at ~value ~spelling ~want
   | Name (local, slot, at) -> Typing_reads.name_read state ~local ~slot ~at ~want
   | Unary { operator; operand; position; span } ->
     State.move_here state position;
     let known =
       match (operator, operand) with
-      | Negate, Number (value, spelling) -> Typing_reads.literal state ~value:(-.value) ~spelling ~want
+      | Negate, Number (value, spelling, at) -> Typing_reads.literal state ~at ~value:(-.value) ~spelling ~want
       | Negate, _ ->
         let known = settle state operand shape in
         signed state ~operand ~known ~at:position ~span
@@ -870,12 +884,14 @@ and bit_not (state : State.t) ~operand ~(known : known) ~at =
 and unary (state : State.t) ~(operator : Ast.unary_operator) ~operand ~at ~span ~want =
   State.move_here state at;
   match (operator, operand) with
-  | Negate, Number (value, spelling) -> Typing_reads.literal state ~value:(-.value) ~spelling ~want
+  | Negate, Number (value, spelling, literal_at) -> Typing_reads.literal state ~at:literal_at ~value:(-.value) ~spelling ~want
   | Negate, _ ->
     let known = expression state operand want in
     signed state ~operand ~known ~at ~span
   | Bit_not, _ ->
     let known = expression state operand want in
+    (* `~`'s operand is an i32's (LANGUAGE.md 2.3). *)
+    if known = Literal then literal_kept state operand (Kava_types.Whole I32);
     bit_not state ~operand ~known ~at
   | Not, _ ->
     ignore (free state operand);
@@ -913,10 +929,11 @@ and operand_walked (state : State.t) (operand : operand) : known =
     known
 
 (* A literal operand typed [shape] once its sibling decides. *)
-and operand_settled (state : State.t) (operand : operand) shape =
+and operand_settled (state : State.t) ~at (operand : operand) shape =
   match operand with
   | Code code | Code_walked { code; _ } -> ignore (settle state code shape)
-  | Step_one -> ignore (Typing_reads.literal state ~value:1.0 ~spelling:Integer ~want:(Want shape))
+  (* A step's 1, kept at its Update's position (the step's [at]). *)
+  | Step_one -> ignore (Typing_reads.literal state ~at ~value:1.0 ~spelling:Integer ~want:(Want shape))
   (* A local that starts as a literal, read again as the literal it holds. *)
   | Walked { read; _ } -> ignore (read (Want shape))
 
@@ -988,8 +1005,8 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
   else
     let decimal_whole operand =
       match operand_code operand with
-      | Some (Number (value, Decimal)) when Float.trunc value = value -> Some value
-      | Some (Unary { operator = Negate; operand = Number (value, Decimal); _ }) when Float.trunc value = value -> Some (-.value)
+      | Some (Number (value, Decimal, _)) when Float.trunc value = value -> Some value
+      | Some (Unary { operator = Negate; operand = Number (value, Decimal, _); _ }) when Float.trunc value = value -> Some (-.value)
       | _ -> None
     in
     let integer_shape (known : known) = match known with Declared shape when Typing_shapes.is_integer shape -> Some shape | _ -> None in
@@ -1017,14 +1034,14 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
           | None -> `Loose)
         | `Shaped (one, declared), `Literally ->
           if Typing_shapes.is_numeric one then begin
-            operand_settled state right one;
+            operand_settled state ~at right one;
             `Settled (one, declared)
           end
           else if declared then `Mixed (one, Kava_types.Number)
           else `Loose
         | `Literally, `Shaped (other, declared) ->
           if Typing_shapes.is_numeric other then begin
-            operand_settled state left other;
+            operand_settled state ~at left other;
             `Settled (other, declared)
           end
           else if declared then `Mixed (Kava_types.Number, other)
@@ -1032,10 +1049,17 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
         | `Literally, `Literally -> (
           match numeric_want want with
           | Some shape when not compares ->
-            operand_settled state left shape;
-            operand_settled state right shape;
+            operand_settled state ~at left shape;
+            operand_settled state ~at right shape;
             `Settled (shape, true)
-          | _ -> `Literals)
+          | _ ->
+            (* A bitwise operator's literal operands are i32s (LANGUAGE.md
+               2.3), whatever the place. *)
+            if is_bitwise operator then begin
+              Option.iter (fun code -> literal_kept state code (Kava_types.Whole I32)) (operand_code left);
+              Option.iter (fun code -> literal_kept state code (Kava_types.Whole I32)) (operand_code right)
+            end;
+            `Literals)
         | _ -> `Loose
       in
       if operator = Power then begin
@@ -1063,7 +1087,7 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
           let quoted operand source = match operand_code operand with Some (Number _) when source <> "" -> source | _ -> operand_text operand in
           let power_text = quoted left (fst written) ^ " ** " ^ quoted right (snd written) in
           let safe = Kava_integers.safe_integer_range in
-          let is_past operand : bool = match operand_code operand with Some (Number (value, _)) -> value > safe.high || value < safe.low | _ -> false in
+          let is_past operand : bool = match operand_code operand with Some (Number (value, _, _)) -> value > safe.high || value < safe.low | _ -> false in
           let out_of_range =
             match (left_shape, right_shape) with
             | `Shaped (Whole integer_type, true), _ when is_past right -> Some (integer_type, quoted right (snd written))
@@ -1318,6 +1342,8 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
 and item_written (state : State.t) ~receiver ~key ~bracket_at ~target_span ~change ~at =
   let object_known = free state receiver in
   let key_known = free state key in
+  (* A literal key is an integer's (item_read): kept as an i64. *)
+  if key_known = Literal then literal_kept state key (Kava_types.Whole I64);
   Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
   let written = spelling receiver ^ "[" ^ spelling key ^ "]" in
   match (object_known, change) with
@@ -1862,6 +1888,8 @@ let check_return (state : State.t) value =
   match state.frames with
   | { role = Comparator_role; result = Typed_result shape; _ } :: _ ->
     let known = free state value in
+    (* A comparator's literal answer is its result's (kept, not settled). *)
+    if known = Literal then literal_kept state value shape;
     let is_integer : bool = match known with Declared found | Plain found -> Typing_shapes.is_integer found | _ -> false in
     if not (Typing_shapes.is_fit known shape || known = Literal || is_integer) then
       State.refused state (start_place value state.here) (Typing_texts.comparator_answer_refusal (spelling value))
@@ -2043,7 +2071,14 @@ and statement (state : State.t) (code : Ast.statement) =
     List.iter
       (fun (each : Ast.case) ->
         state.narrowed <- entry;
-        Option.iter (fun test -> ignore (free state test)) each.test;
+        Option.iter
+          (fun test ->
+            (* A literal case on an integer discriminant is compared as its
+               integer (Node_kinds.compared). *)
+            match free state test, discriminant_known with
+            | Literal, (Declared shape | Plain shape) when Typing_shapes.is_integer shape -> literal_kept state test shape
+            | _ -> ())
+          each.test;
         statements state each.statements)
       switch.cases;
     state.narrowed <- entry

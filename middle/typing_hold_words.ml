@@ -92,7 +92,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
            literal has no type yet (it may be an i32, an i64 or a number). *)
         let literal_shape : Kava_types.shape option =
           match Hashtbl.find_opt initializers owned.name_offset with
-          | Some (Number (value, _)) when not (Float.is_integer value) -> Some Number
+          | Some (Number (value, _, _)) when not (Float.is_integer value) -> Some Number
           | _ -> None
         in
         let shape =

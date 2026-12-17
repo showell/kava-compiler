@@ -352,7 +352,7 @@ and print_form printer ~parent ~field (expression : Ast.expression) =
   match expression with
   | Binary _ | Logical _ | Member _ | Index _ | Call _ | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ ->
     print_spine printer ~parent ~field expression []
-  | Number (number, spelling) ->
+  | Number (number, spelling, _) ->
     let id = print_node printer ~parent ~field "Number" in
     print_attribute printer ~parent:id ~field:"1" [ f64_bits number ];
     print_attribute printer ~parent:id ~field:"2" [ spelling_text spelling ]

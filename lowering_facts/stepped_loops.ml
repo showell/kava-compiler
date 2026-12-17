@@ -44,8 +44,8 @@ let step_direction i (e : expression) : direction option =
   let unit_step = function Add -> Some Up | Subtract -> Some Down | _ -> None in
   match e with
   | Update { target = To_name (_, Local { binding; _ }, _); step; _ } when same binding i -> Some (match step with Increment -> Up | Decrement -> Down)
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine op; value = Number (1.0, _); _ } when same binding i -> unit_step op
-  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { operator = op; left; right = Number (1.0, _); _ }; _ }
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine op; value = Number (1.0, _, _); _ } when same binding i -> unit_step op
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { operator = op; left; right = Number (1.0, _, _); _ }; _ }
     when same binding i && is_index i left ->
       unit_step op
   | _ -> None

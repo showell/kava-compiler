@@ -375,7 +375,7 @@ let is_plain_local (reached : reached) : bool =
 
 let rec is_pure (expression : Ast.expression) : bool =
 (match expression with
-| Ast.Number (_, _) -> (true)
+| Ast.Number (_, _, _) -> (true)
 | Ast.Text (_) -> (true)
 | Ast.Boolean (_) -> (true)
 | Ast.Null -> (true)
@@ -712,7 +712,7 @@ end))
 (* port-suspect 4 long-function: 150 lines (Roc line 1182) *)
 and expression_compiled (state : state) (tree : Ast.expression) : compiled =
 (match tree with
-| Ast.Number (number, _) -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_number (number)) ]))))
+| Ast.Number (number, _, _) -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_number (number)) ]))))
 | Ast.Text (text) -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_text (text)) ]))))
 | Ast.Boolean (truth) -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_boolean (truth)) ]))))
 | Ast.Null -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_null) ]))))

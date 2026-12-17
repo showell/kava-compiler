@@ -96,7 +96,8 @@ let collection_method ~kind_of (e : expression) : string option =
   | _ -> None
 
 (* `new Map()` or `new Set()`, with no source: the kind its typed place
-   gives it (typing keeps none at a `new`, so the lowering's hint). *)
+   gives it (typing keeps none at a `new`, so the place's kind: wasm's
+   Lower.known makes it there). *)
 let is_made (e : expression) : bool =
   match e with
   | New (Name (("Map" | "Set"), Global _, _), [], _) -> true

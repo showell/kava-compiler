@@ -261,7 +261,7 @@ let rec add_source_text (buffer : Buffer.t) (expression : Ast.expression) : unit
     add_source_text buffer callee;
     add "?.(...)"
   | Ast.Chain chain -> add_source_text buffer chain
-  | Ast.Number (number, _) -> add (Number_text.number_text number)
+  | Ast.Number (number, _, _) -> add (Number_text.number_text number)
   | Ast.Text text ->
     add "\"";
     add text;

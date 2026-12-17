@@ -78,6 +78,10 @@ let slot_conflict (union : Kava_types.union) : string option =
         v.payload)
     union.variants
 
+(* The place of a literal made here, no token's: Desugared, so its kind is
+   its spelling's (Node_kinds.literal: Integer an integer, Decimal a number). *)
+let made_here : Lexer.source_position = { line = 0; column = 0; offset = -1; origin = Desugared }
+
 (* A union literal's parts as its union record's: the tag as its number,
    the variant's fields in written order, then 0 (or false) for each other
    field. Any other record's parts as they are. *)
@@ -90,15 +94,15 @@ let literal_parts fields (parts : Ast.object_part list) : Ast.object_part list =
       let zero (shape : Kava_types.shape) : Ast.expression =
         match shape with
         | Boolean -> Boolean false
-        | Number -> Number (0.0, Decimal)
-        | Whole _ -> Number (0.0, Integer)
+        | Number -> Number (0.0, Decimal, made_here)
+        | Whole _ -> Number (0.0, Integer, made_here)
         | Text | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ | Union _ ->
           invalid_arg ("Union_facts: the payload field of no scalar type " ^ Kava_types.spelling shape)
       in
       let missing =
         List.filter_map (fun (name, shape) -> if name = "tag" || List.mem name written then None else Some (Ast.Field { key = name; value = zero shape })) fields
       in
-      Long_lists.append (Ast.Field { key = "tag"; value = Number (float_of_int (tag_number union tag), Integer) } :: rest) missing
+      Long_lists.append (Ast.Field { key = "tag"; value = Number (float_of_int (tag_number union tag), Integer, made_here) } :: rest) missing
   | _ -> parts
 
 (* A shape with every union in it written as its union record; a shape

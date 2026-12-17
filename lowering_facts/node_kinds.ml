@@ -8,10 +8,14 @@
    operator's, which is JavaScript's own (operator_kind). An
    unjudged program has no tables, so its operations take the rule alone,
    its operators JavaScript's own.
-   A number literal, and an operation of literals alone (`2 * 3`, `-1`),
-   has no kind of its own: typing keeps it as a literal (Known.Literal,
-   which keys no site; Typing_state.add_operation_shape) and it takes its
-   context's kind ([None] here). A conditional has no site: its kind is
+   A number literal's kind is the type typing settled it to, kept at its
+   token (Typing_facts.literal_shapes): its place's want, its sibling's
+   type, or kava's rule where no want reaches it (Typing_walk.literal_kept).
+   An operation of literals alone (`2 * 3`) in a typed place has the site
+   typing keeps for it (settle). A literal nothing settled, and an
+   operation of such literals, has [None] here (a comparison's literal
+   takes the other side's kind), and is JavaScript's number as a value
+   (literal). A conditional has no site: its kind is
    its arms' (the design's 3.3, the either rule), a number where one arm
    is a number and the other an integer. *)
 
@@ -72,6 +76,14 @@ let operator_kind (facts : Program_facts.t) operation position ~what ~expected ~
    a number for a number or an integer. *)
 let own_arithmetic (k : Value_kind.t) : Value_kind.t = match k with Integer -> Number | k -> k
 
+(* A number literal's kind: the type typing settled it to (a want, or its
+   sibling's), kept at its token (Typing_facts.literal_shapes); a literal
+   nothing settled has none here. *)
+let literal_kind (facts : Program_facts.t) position : Value_kind.t option =
+  match Typing_facts.Position_map.find_opt position facts.typing.literal_shapes with
+  | Some shape -> Value_kind.of_shape shape
+  | None -> None
+
 (* A node's kind, found once a node: the memo in facts (keyed by the
    node itself) holds each answer, so a walk asking every node's kind
    costs each node once, not its subtree's size (a chain of n `+`s n^2). *)
@@ -86,7 +98,13 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
 (* A node's kind by the rule, its operands' read through natural. *)
 and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t option =
   match e with
-  | Number _ -> None
+  (* A literal the lowering made (Union_facts' zeros and tags), at no
+     token: its spelling's kind. *)
+  | Number (_, spelling, { origin = Desugared; _ }) -> Some (match spelling with Lexer.Integer -> Value_kind.Integer | Lexer.Decimal -> Value_kind.Number)
+  | Number (_, _, position) -> literal_kind facts position
+  (* A negated literal is a literal (typing keeps its type at the number,
+     and no unary site): its kind is the literal's. *)
+  | Unary { operator = Negate; operand = Number _ as literal; _ } -> natural facts literal
   | Boolean _ -> Some Value_kind.Boolean
   | Text _ | Template _ -> Some Value_kind.Text
   | Name (("NaN" | "Infinity"), Global _, _) -> Some Value_kind.Number
@@ -251,9 +269,19 @@ and arm_kind facts (e : expression) = arm_kind_from_natural e (lazy (natural fac
    that is no number literal. *)
 and arm_kind_from_natural (e : expression) (k : Value_kind.t option Lazy.t) =
   match e with
-  | Number (f, _) | Unary { operator = Negate | Plus; operand = Number (f, _); _ } ->
-      if Float.is_integer f then None else Some Value_kind.Number
+  | Number (f, _, _) | Unary { operator = Negate | Plus; operand = Number (f, _, _); _ } ->
+      if Float.is_integer f then Lazy.force k else Some Value_kind.Number
   | _ -> Lazy.force k
+
+(* A number literal's kind as a value, the one home of the rule: the type
+   typing settled it to (natural: a want, a sibling, or kava's rule for an
+   index key, an integer case, a bitwise operand, a comparator's answer),
+   and JavaScript's number for one nothing settled (a statement's value, a
+   template's piece, an argument of console.log). [natural] keeps None for
+   that one, since a comparison's literal takes the other side's kind. *)
+let literal (facts : Program_facts.t) (e : expression) : Value_kind.t =
+  match natural facts e with Some k -> k | None -> Value_kind.Number
+
 (* What a comparison or a switch's case compares at, the one home of the
    rule: the two sides' kinds (a bare integer literal takes the other's, a
    fractional one is a number's, arm_kind), one kind where they agree, a

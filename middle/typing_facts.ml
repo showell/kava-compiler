@@ -30,10 +30,11 @@ type t = {
   operation_shapes : Kava_types.shape Site_map.t;
   signatures : signature Function_map.t;
   first_declared_field : position option;
+  literal_shapes : Kava_types.shape Position_map.t;
 }
 
 let nothing_proved =
-  { binding_shapes = Position_map.empty; operation_shapes = Site_map.empty; signatures = Function_map.empty; first_declared_field = None }
+  { binding_shapes = Position_map.empty; operation_shapes = Site_map.empty; signatures = Function_map.empty; first_declared_field = None; literal_shapes = Position_map.empty }
 
 let written_key table (position : position) =
   match position.origin with
@@ -49,6 +50,13 @@ let operation_added facts (site : site) shape =
   written_key "operation_added" site.position;
   if Site_map.mem site facts.operation_shapes then invalid_arg (Printf.sprintf "Typing_facts.operation_added: byte %d holds that operation" site.position.offset);
   { facts with operation_shapes = Site_map.add site shape facts.operation_shapes }
+
+let literal_added facts position shape =
+  written_key "literal_added" position;
+  match Position_map.find_opt position facts.literal_shapes with
+  | Some held when Kava_types.equal held shape -> facts
+  | Some _ -> invalid_arg (Printf.sprintf "Typing_facts.literal_added: the literal at byte %d holds another type" position.offset)
+  | None -> { facts with literal_shapes = Position_map.add position shape facts.literal_shapes }
 
 let signature_added facts number signature =
   if Function_map.mem number facts.signatures then invalid_arg (Printf.sprintf "Typing_facts.signature_added: function %d holds a signature" number);

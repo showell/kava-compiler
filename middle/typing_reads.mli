@@ -13,6 +13,7 @@ type agreed = Agreed of Kava_types.shape | Literals_alone | Disagreed
 val agreed_item : Ast.element list -> Known.known list -> agreed
 val literal :
   Typing_state.t ->
+  at:Typing_facts.position ->
   value:float ->
   spelling:Lexer.spelling -> want:Known.want -> Known.known
 val literal_local :

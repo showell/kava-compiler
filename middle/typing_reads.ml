@@ -43,7 +43,7 @@ let agreed_item (items : Ast.element list) (given : known list) =
     | (element : Ast.element) :: items, (known : known) :: given -> (
       let scalar = match known with (Declared shape | Plain shape) when not (Typing_shapes.is_changeable shape) -> Some shape | _ -> None in
       match (element, scalar) with
-      | Single (Number (value, _)), _ when known = Literal -> agree agreed (value :: literals) items given
+      | Single (Number (value, _, _)), _ when known = Literal -> agree agreed (value :: literals) items given
       | Single _, Some shape -> (
         match agreed with
         | None -> agree (Some shape) literals items given
@@ -53,8 +53,14 @@ let agreed_item (items : Ast.element list) (given : known list) =
   in
   agree None [] items given
 
-(* A number literal with the type its place wants. *)
-let literal (state : State.t) ~value ~(spelling : Lexer.spelling) ~(want : want) =
+(* A number literal with the type its place wants, kept at [at], the
+   literal's token (State.add_literal_shape). *)
+let rec literal (state : State.t) ~at ~value ~(spelling : Lexer.spelling) ~(want : want) =
+  let known = literal_known state ~value ~spelling ~want in
+  State.add_literal_shape state at known;
+  known
+
+and literal_known (state : State.t) ~value ~(spelling : Lexer.spelling) ~(want : want) =
   if not (Typing_shapes.is_integer_literal value spelling) then begin
     let is_whole_decimal : bool = spelling = Decimal && Float.trunc value = value in
     match want with

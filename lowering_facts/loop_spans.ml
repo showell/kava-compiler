@@ -77,7 +77,7 @@ let of_loop (facts : Program_facts.t) (s : statement) : t option =
         let steady b = not (Program_facts.Binding_table.mem written b) && not (same b i) in
         let limit_steady =
           match limit with
-          | Number (f, _) -> Float.is_integer f
+          | Number (f, _, _) -> Float.is_integer f
           | Name (_, Local { binding; _ }, _) -> steady binding && is_integer facts binding
           | Member { receiver; key = "length"; _ } -> (
               match named receiver with Some x -> steady x && is_whole_array facts x | None -> false)

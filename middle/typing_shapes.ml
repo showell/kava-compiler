@@ -48,7 +48,7 @@ let is_literal_value value shape : bool =
 let is_literal_default (code : Ast.expression) shape : bool =
   match code with
   | Number _ when shape = Number -> true
-  | Number (value, spelling) -> is_integer_literal value spelling && is_literal_value value shape
+  | Number (value, spelling, _) -> is_integer_literal value spelling && is_literal_value value shape
   | Text _ -> shape = Text
   | Boolean _ -> shape = Boolean
   | _ -> false

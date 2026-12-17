@@ -678,7 +678,7 @@ and primary parser : Ast.expression * state =
   match current.kind with
   | Name "this" -> this_expression parser
   | Name "super" -> super_expression parser
-  | Number (number, spelling) -> (Ast.Number (number, spelling), after)
+  | Number (number, spelling) -> (Ast.Number (number, spelling, site), after)
   | Text text -> (Ast.Text text, after)
   | Template_whole text -> (Ast.Template ([ text ], [], []), after)
   | Template_head (text, substitution_place) -> template_rest after ~head:text ~substitution_place
