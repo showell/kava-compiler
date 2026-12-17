@@ -26,7 +26,8 @@ let verdicts ?(exports = []) text =
           let scalars = Scalar_sites.of_program read facts escapes in
           Some (escapes, Pass_reset.proved_loops read facts escapes scalars, scalars)
       in
-      String.concat "; " (Inlining.verdict_lines (Inlining.decided facts read.compilers_tree ~frees))
+      let values = if Program_facts.is_exported facts then Value_records.none else Value_records.of_program read facts in
+      String.concat "; " (Inlining.verdict_lines (Inlining.decided facts read.compilers_tree ~values ~frees))
 
 let verdict ?exports what text expected = check_text what (verdicts ?exports text) expected
 
@@ -90,7 +91,7 @@ let planned text ~caller =
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) -> (
       let scalars = Scalar_sites.of_program read facts escapes in
-      let t = Inlining.decided facts read.compilers_tree ~frees:(Some (escapes, Pass_reset.proved_loops read facts escapes scalars, scalars)) in
+      let t = Inlining.decided facts read.compilers_tree ~values:(Value_records.of_program read facts) ~frees:(Some (escapes, Pass_reset.proved_loops read facts escapes scalars, scalars)) in
       let f = List.find (fun (f : Program_facts.top_function) -> f.definition.name = caller) facts.function_order in
       let first = ref None in
       Middle.Tree_nodes.iter
@@ -139,6 +140,20 @@ let () =
   verdict "a loop no pass of which allocates"
     "function mk(i: i64): i64 { return i + 1; }\nfunction h(n: i64): i64 { let c: i64 = 0; for (let i: i64 = 0; i < n; i++) c = c + mk(i); return c; }\nconsole.log(h(3));"
     "mk: inlined (4 nodes); h: inlined (22 nodes)";
+  (* The size measure after value records: a value record's field read is
+     its receiver's one local read, and its literal is its fields, so each
+     body measures as its scalar twin; a reference record's beside it
+     counts both. *)
+  verdict "a value record's field reads: the scalar twin's size"
+    "type V = { x: number, y: number };\nfunction g(lent v: V): number { return v.x + v.y; }\nconsole.log(g({ x: 1, y: 2 }));"
+    "g: inlined (4 nodes)";
+  verdict "the scalar twin" "function g(x: number, y: number): number { return x + y; }\nconsole.log(g(1, 2));" "g: inlined (4 nodes)";
+  verdict "near miss: a reference record's field reads count"
+    "type W = { x: number, s: string };\nfunction g(lent w: W): number { return w.x + w.x; }\nconsole.log(g({ x: 1, s: \"a\" }));"
+    "g: inlined (6 nodes)";
+  verdict "a value record's literal: its fields alone"
+    "type V = { x: number, y: number };\nfunction mk(a: number): own V { return { x: a, y: a }; }\nconst v: V = mk(2);\nconsole.log(v.x);"
+    "mk: inlined (3 nodes)";
   (* The race this was made for: step and f inlined, main owning sites. *)
   verdict "nibble" (read_file "../benchmark_kava_programs/nibble_machine.kava")
     "step: inlined (49 nodes); f: inlined (77 nodes); main: owns an allocation site (181 nodes)";

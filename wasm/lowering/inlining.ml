@@ -5,7 +5,8 @@
 
    The prepared inputs, each made once:
    - the call graph and its SCCs, callee first (Call_graph);
-   - each function's size: its statement and expression nodes, plus, for
+   - each function's size: its statement and expression nodes (but the
+     field reads and literals value records make free, own_size), plus, for
      each call it makes of a function inlined, that function's size (so a
      copy's copies are counted where they land);
    - what a body holds: in a module that frees, an Escapes site the
@@ -71,10 +72,21 @@ type t = {
   copies : copy option array;  (* by unit: Some for each function inlined *)
 }
 
-(* A body's own size: its statements and expressions. *)
-let own_size statements =
+(* A body's own size: its statements and expressions, each one, but for
+   what value records (Value_records) make free: a field read of a flat
+   form is the receiver's one local read (the receiver is counted, the read
+   is not), and a flat record literal is its fields' values (they are
+   counted, the literal is not). So a record's code is measured as the
+   same code over scalars is. *)
+let own_size values statements =
   let n = ref 0 in
-  Tree_nodes.iter (function Tree_nodes.An_expression _ | Tree_nodes.A_statement _ -> incr n | Tree_nodes.A_pattern _ -> ()) statements;
+  Tree_nodes.iter
+    (function
+      | Tree_nodes.An_expression (Member { receiver; _ }) when Value_records.is_flat_form values receiver -> ()
+      | Tree_nodes.An_expression (Object_lit _ as e) when Value_records.is_flat_literal values e -> ()
+      | Tree_nodes.An_expression _ | Tree_nodes.A_statement _ -> incr n
+      | Tree_nodes.A_pattern _ -> ())
+    statements;
   !n
 
 let holds_a_proved_loop passes statements : bool =
@@ -108,7 +120,7 @@ let exit_shape (f : Program_facts.top_function) =
   let is_void : bool = match f.signature with Some { result = Some _; _ } -> false | _ -> true in
   if (!returns = 0 && is_void) || (!returns = 1 && last_returns) then Falls_through else Block
 
-let decided (facts : Program_facts.t) (program : program) ~(frees : (Escapes.t * Pass_reset.t * Scalar_sites.t) option) : t =
+let decided (facts : Program_facts.t) (program : program) ~(values : Value_records.t) ~(frees : (Escapes.t * Pass_reset.t * Scalar_sites.t) option) : t =
   let graph = Call_graph.of_program facts program in
   let count = Array.length graph.names in
   let functions = Array.of_list facts.function_order in
@@ -121,7 +133,7 @@ let decided (facts : Program_facts.t) (program : program) ~(frees : (Escapes.t *
         let f = functions.(u - 1) in
         let d = f.definition in
         let size =
-          List.fold_left (fun size c -> match copies.(c) with Some _ -> size + sizes.(c) | None -> size) (own_size d.statements) graph.calls.(u)
+          List.fold_left (fun size c -> match copies.(c) with Some _ -> size + sizes.(c) | None -> size) (own_size values d.statements) graph.calls.(u)
         in
         sizes.(u) <- size;
         let verdict =
