@@ -43,18 +43,22 @@ let is_value (shape : Kava_types.shape option) : bool =
   match shape with Some (Number | Whole _ | Text | Boolean | Big) -> true | _ -> false
 
 (* What a method that gives a part back (is_part_method) gives, by its
-   receiver's type: a Map's `get` its value, an array's `find` an item, a
-   method that gives a copy of the array the array's type, `values()` an
-   array of the items it walks. A method whose part has no type here
-   (`entries`, `flat`) gives none, so what it reaches is held as a part. *)
+   receiver's type: a Map's `get` its value, a Map's `values()` an array of
+   its values, its `entries()` the Map itself (walked as `[key, value]`,
+   Ownership_scopes.items_declared), an array's `find` an item. The rest give
+   none, so what they reach is held as a part: typing refuses them on a typed
+   receiver (an array's or a Set's `values()`, `findLast`, `toSorted` and the
+   other copies), or leaves them untyped (`flat`). The first three rows
+   repeat typing's own (Typing_walk.map_method, iterator_items), which this
+   pass can't read: it runs before typing (Kava_program: owned, then
+   ruled, then typed), and typing reads its bindings. `find` typing leaves
+   unknown. *)
 let got_shape (shape : Kava_types.shape) method_name : Kava_types.shape option =
   match (shape, method_name) with
   | Map_of (_, value), "get" -> Some value
   | Map_of (_, value), "values" -> Some (Array_of value)
-  | Set_of item, "values" -> Some (Array_of item)
-  | Array_of item, ("find" | "findLast") -> Some item
-  | Array_of item, "values" -> Some (Array_of item)
-  | Array_of _, ("filter" | "toSorted" | "toReversed" | "toSpliced" | "with") -> Some shape
+  | Map_of _, "entries" -> Some shape
+  | Array_of item, "find" -> Some item
   | _ -> None
 
 let reached_shape (shape : Kava_types.shape option) reach : Kava_types.shape option =
@@ -69,8 +73,9 @@ let are_items_values (shape : Kava_types.shape option) : bool =
   match shape with
   | Some (Array_of item) -> is_value (Some item)
   | Some (Record fields) -> List.for_all (fun (_, field) -> is_value (Some field)) fields
-  | Some _ -> true
-  | None -> false
+  | Some (Map_of (_, value)) -> is_value (Some value)
+  | Some (Set_of _ | Text | Number | Whole _ | Boolean | Big) -> true
+  | Some (Instance _) | None -> false
 
 (* The held variable a name names. *)
 let held_name (tree : Ast.expression) (flow : flow) =

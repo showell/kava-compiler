@@ -123,7 +123,14 @@ and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
   let items =
     match Ownership_holds.held loop.iterable flow with
     | Some held when not (Ownership_holds.are_items_values held.shape) ->
-      Some ({ name = held.root.name; binding = held.root.binding } : container), Ownership_holds.reached_shape held.shape Item
+      (* A Map's walk gives its entries, `[key, value]`, which
+         Ownership_scopes.items_declared takes apart by the Map's type. *)
+      let items_shape =
+        match held.shape with
+        | Some (Map_of _) -> held.shape
+        | _ -> Ownership_holds.reached_shape held.shape Item
+      in
+      Some ({ name = held.root.name; binding = held.root.binding } : container), items_shape
     | _ -> (None, None)
   in
   let pass (head : flow) : pass =

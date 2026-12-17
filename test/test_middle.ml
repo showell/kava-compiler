@@ -884,6 +884,27 @@ let () =
   same_text "near miss: an array field of it, kept by an owned array"
     (ownership_outcome (lent_streets "paths.push(street.path);"))
     "found 9:53 `street.path` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
+  (* values() of a lent Map, and find over a lent array: their item's string
+     field shared, a record field kept refused. *)
+  let lent_values loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Map<string, Street>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  for (const street of streets.values()) " ^ loop ^ "\n  return d.size + kept.length;\n}\nconsole.log(1);\n" in
+  same_text "a string field of a lent Map's values() item, as a Map's key" (ownership_outcome (lent_values "d.set(street.to, 1);")) "moves [] appends [] takes []";
+  same_text "near miss: its record field, kept by an owned array"
+    (ownership_outcome (lent_values "kept.push(street.inner);"))
+    "found 6:52 `street.inner` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
+  let lent_found use = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner };\nfunction f(lent streets: Street[]): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  " ^ use ^ "\n  return d.size + kept.length;\n}\nconsole.log(1);\n" in
+  same_text "a string field of a lent array's find, as a Map's key"
+    (ownership_outcome (lent_found "d.set(streets.find((s) => s.to === \"x\").to, 1);")) "moves [] appends [] takes []";
+  same_text "near miss: its record field, kept by an owned array"
+    (ownership_outcome (lent_found "kept.push(streets.find((s) => s.to === \"x\").inner);"))
+    "found 6:13 `streets.inner` is lent by `streets`, which is lent, and this use would keep it: use it in place";
+  (* are_items_values names each type: an owned Map of arrays lends its
+     values to a loop (a value kept is refused), and its keys, strings, are
+     shared freely; a Map of numbers lends nothing. *)
+  same_text "an owned Map's entry's key kept" (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last = \"\";\nfor (const [key, row] of m) last = key;\nconsole.log(last, m.size);\n") "moves [] appends [] takes []";
+  same_text "near miss: its value, an array, kept"
+    (ownership_outcome "own const m: Map<string, number[]> = new Map();\nlet last: number[] = [];\nfor (const [key, row] of m) last = row;\nconsole.log(last, m.size);\n")
+    "found 3:36 `row` is an item lent by `m`, and this use would keep it: use it in place, or take it out of `m` (`m.take(...)`)";
+  same_text "an owned Map of numbers' value kept" (ownership_outcome "own const m: Map<string, number> = new Map();\nlet last = 0;\nfor (const [key, n] of m) last = n;\nconsole.log(last, m.size);\n") "moves [] appends [] takes []";
   same_text "a string got from an owned Map is a value" (ownership_outcome "own const m: Map<string, string> = new Map();\nm.set(\"a\", \"b\");\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n") "moves [] appends [] takes []";
   same_text "near miss: an array got from an owned Map is lent by it"
     (ownership_outcome "own const m: Map<string, string[]> = new Map();\nm.set(\"a\", []);\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n")
