@@ -871,6 +871,23 @@ let () =
     "found 3:12 `first` is owned, and this use would share it: hand it over (`own first`) or lend it (`lent first`)";
   same_text "near miss: handed over with `own`, it is spent there"
     (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(own first);\nconsole.log(queue.length);\n") "moves [] appends [] takes []";
+  (* Ownership_holds.reached_shape: what a part method gives has its
+     receiver's type's part (a Map's get its value, values() its items), so
+     a string field of a lent Map's item is a value, shared freely, as a
+     lent array's item's is; a record or array field is still a part. *)
+  let lent_streets loop = "type Inner = { n: i64 };\ntype Street = { to: string, inner: Inner, path: string[] };\nfunction g(s: string): i64 { return 1; }\nfunction f(lent streets: Map<string, Street[]>): i64 {\n  own const d: Map<string, i64> = new Map();\n  own const kept: Inner[] = [];\n  own const paths: string[][] = [];\n  let t: i64 = 0;\n  for (const street of streets.get(\"x\")) " ^ loop ^ "\n  return t + d.size + kept.length + paths.length;\n}\nconsole.log(1);\n" in
+  same_text "a string field of a lent Map's item, as a Map's key" (ownership_outcome (lent_streets "d.set(street.to, 1);")) "moves [] appends [] takes []";
+  same_text "a string field of a lent Map's item, as an argument" (ownership_outcome (lent_streets "t += g(street.to);")) "moves [] appends [] takes []";
+  same_text "near miss: a record field of it, kept by an owned array"
+    (ownership_outcome (lent_streets "kept.push(street.inner);"))
+    "found 9:52 `street.inner` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
+  same_text "near miss: an array field of it, kept by an owned array"
+    (ownership_outcome (lent_streets "paths.push(street.path);"))
+    "found 9:53 `street.path` is lent by `street`, and this use would keep it: use it in place, or hand `street` over whole";
+  same_text "a string got from an owned Map is a value" (ownership_outcome "own const m: Map<string, string> = new Map();\nm.set(\"a\", \"b\");\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n") "moves [] appends [] takes []";
+  same_text "near miss: an array got from an owned Map is lent by it"
+    (ownership_outcome "own const m: Map<string, string[]> = new Map();\nm.set(\"a\", []);\nconst s = m.get(\"a\");\nconsole.log(s, m.size);\n")
+    "found 3:11 `m.get(...)` is lent by `m`, and this use would keep it: use it in place, or take it out (`m.take(k)`)";
   (* Ownership_scopes: an owned declaration declares one name. *)
   same_text "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nconsole.log(a, b);\n")
     "found 1:9 `own let` and `own const` declare one name";

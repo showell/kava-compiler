@@ -42,11 +42,27 @@ let visited_parameters method_name count =
 let is_value (shape : Kava_types.shape option) : bool =
   match shape with Some (Number | Whole _ | Text | Boolean | Big) -> true | _ -> false
 
+(* What a method that gives a part back (is_part_method) gives, by its
+   receiver's type: a Map's `get` its value, an array's `find` an item, a
+   method that gives a copy of the array the array's type, `values()` an
+   array of the items it walks. A method whose part has no type here
+   (`entries`, `flat`) gives none, so what it reaches is held as a part. *)
+let got_shape (shape : Kava_types.shape) method_name : Kava_types.shape option =
+  match (shape, method_name) with
+  | Map_of (_, value), "get" -> Some value
+  | Map_of (_, value), "values" -> Some (Array_of value)
+  | Set_of item, "values" -> Some (Array_of item)
+  | Array_of item, ("find" | "findLast") -> Some item
+  | Array_of item, "values" -> Some (Array_of item)
+  | Array_of _, ("filter" | "toSorted" | "toReversed" | "toSpliced" | "with") -> Some shape
+  | _ -> None
+
 let reached_shape (shape : Kava_types.shape option) reach : Kava_types.shape option =
   match (shape, reach) with
   | Some (Array_of item), Item -> Some item
   | Some Text, Item -> Some Text
   | Some (Record fields), Field key -> Option.map snd (List.find_opt (fun (field_name, _) -> field_name = key) fields)
+  | Some shape, Got method_name -> got_shape shape method_name
   | _ -> None
 
 let are_items_values (shape : Kava_types.shape option) : bool =
