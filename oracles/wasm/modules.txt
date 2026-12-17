@@ -155,7 +155,9 @@ oracles/wasm/extra/evaluation-order.kava	19972 bytes, md5 a142f43abdb2be88092ca8
 oracles/wasm/extra/exports-arrays.kava	18961 bytes, md5 ebdb1772f96f4cfba2a7dd3c9ae112b8
 oracles/wasm/extra/exports-integers.kava	14435 bytes, md5 636c965b98f8674b60a49dc5e203de1a
 oracles/wasm/extra/exports-numbers.kava	13509 bytes, md5 dbcd7123a97a932a9d2aa0000f409aae
-oracles/wasm/extra/exports-page-append.kava	18535 bytes, md5 00ada99f82e1b34a4a1635197b121415
+oracles/wasm/extra/exports-page-append.kava	18569 bytes, md5 88dd70d56d3d5b6b170213fd7c3a942e
+oracles/wasm/extra/exports-start-fills-through-helper.kava	18135 bytes, md5 c554111ea57b4b7f669433992a42c783
+oracles/wasm/extra/exports-start-grows-through-frame-step.kava	18499 bytes, md5 fe1ceed61225d8547154528562834a19
 oracles/wasm/extra/fc-combine.kava	19183 bytes, md5 37f0ec94b8dba964eb97767231135d9a
 oracles/wasm/extra/fire-division-constant.kava	18261 bytes, md5 3495b50cb3212dd5b186532f3434c12d
 oracles/wasm/extra/fire-division-variable.kava	14119 bytes, md5 61c9fa7499795252599ba263ab2749e3

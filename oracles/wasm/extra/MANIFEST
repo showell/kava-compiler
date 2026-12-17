@@ -36,6 +36,8 @@ exports-arrays.kava
 exports-integers.kava
 exports-numbers.kava
 exports-page-append.kava
+exports-start-fills-through-helper.kava
+exports-start-grows-through-frame-step.kava
 fc-combine.kava
 fire-division-constant.kava
 fire-division-variable.kava

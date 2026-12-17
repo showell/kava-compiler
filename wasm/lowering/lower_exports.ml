@@ -219,7 +219,7 @@ let section ~start_index (boundary : boundary) : Wasm_module.export list =
    frames' walk can't show a frame made (Escapes.trapped_appends). Such a
    store writes in place below the length, as every page in the corpus
    does into its `_start` scratch arrays, but no fact here bounds its
-   index below the length, so its append arm, at the length, traps with
+   index below the length, so its append arm, at the length, traps during a frame (never in `_start`, which runs the same code) with
    Item_stores.page_append_trap_text (Lower's item_stored): the contract's runtime half. *)
 let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (Ast.expression list, refusal) result =
   if not (Program_facts.is_exported facts) then Ok []

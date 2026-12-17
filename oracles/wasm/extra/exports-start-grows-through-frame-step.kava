@@ -1,0 +1,15 @@
+// exports: draw,grow
+// export-calls-json: [{"calls":[["draw",[5]]]},{"calls":[["draw",[7]]]},{"calls":[["grow",[9],null,"kava: a page's call stored an item at the length of an array it didn't make, growing it: the page's heap reset would hand the new room out again, so make the array's room in `_start`"]]}]
+// The page contract is about when: `_start` fills G through step, a
+// function the frames call too, its store at the length appending, as
+// `_start` may (the eager-fonts re-review's start_calls_frame_fn_inbounds,
+// which trapped at load when the trap was the store's alone). A frame's
+// step in place runs as before; the same store at the length in a frame
+// (grow) traps.
+const G: number[] = [0, 0];
+function step(i: i64, t: number): void { G[i] = t; }
+function build(): void { for (let i: i64 = 0; i < 4; i++) step(i, 1); }
+build();
+function draw(t: number): number { step(1, t); return G[1] + toNumber(G.length); }
+function grow(t: number): number { step(G.length, t); return toNumber(G.length); }
+console.log(G.length);

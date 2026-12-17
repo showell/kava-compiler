@@ -96,7 +96,8 @@ type shared = {
   unrolled : Unrolled_loops.t;  (* which for-ofs are written once per item (Unrolled_loops' decision) *)
   values : Value_records.t;  (* which records are kept as slots (Value_records' decision) *)
   wrapped : Wrapped_remainders.t;  (* which loop index remainders are kept as counters (Wrapped_remainders' decision) *)
-  trapped_appends : unit Program_facts.Node_table.t;  (* a page's item stores whose append traps (Lower_exports.page_checked), each its node *)
+  trapped_appends : unit Program_facts.Node_table.t;  (* a page's item stores whose append traps during a frame (Lower_exports.page_checked), each its node *)
+  mutable frame_flag : int option;  (* with any trapped append: the i32 global `_start` sets to 1 as it ends, so a frame runs with it 1 *)
   owned_release : bool;  (* the module has an owner to release (Owned_frees): Owned_release's group is present *)
   plans : (Value_kind.t * plan_family, int) Hashtbl.t;  (* each owned plan's id, by its kind and its family *)
   plan_words : (int, int list) Hashtbl.t;  (* each plan's descriptor words (Owned_release's table) *)
@@ -155,6 +156,7 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped ~t
       (let stores = Program_facts.Node_table.create 8 in
        List.iter (fun store -> Program_facts.Node_table.replace stores store ()) trapped_appends;
        stores);
+    frame_flag = None;
     owned_release = (match frees with Some f -> f.owned.owners <> [] || String_counts.needs_plans f.counts | None -> false);
     plans = Hashtbl.create 8;
     plan_words = Hashtbl.create 8;
@@ -2445,10 +2447,16 @@ and item_stored ctx ~store ~receiver ~key ~stored ~position =
     { code = ctx.code;
       address = (fun () -> item_address ?items:proved ctx ~array:a ~index:(Index_i64 i) layout);
       push = (fun () -> array_call ctx (Item_layout.push_routine layout));
-      append_trap =
-        (if Program_facts.Node_table.mem ctx.shared.trapped_appends store then
-           Some (fun () -> Lower_traps.trap_called (emitter ctx) ~before:Item_stores.page_append_trap_text ~value:None ~after:"")
-         else None) }
+      append_guard =
+        (match ctx.shared.frame_flag with
+         | Some flag when Program_facts.Node_table.mem ctx.shared.trapped_appends store ->
+             Some
+               (fun () ->
+                 add ctx (Wasm_instr.Global_get (Global_index.of_int flag));
+                 let during_frame = Code.if_ ctx.code Block_type.Empty in
+                 Lower_traps.trap_called (emitter ctx) ~before:Item_stores.page_append_trap_text ~value:None ~after:"";
+                 Code.end_ ctx.code during_frame)
+         | _ -> None) }
   in
   Item_stores.stored writer layout ~proved:(proved <> None) ~array:a ~index:i ~value:x;
   Option.iter (fun old -> local_get ctx old; text_dropped ctx) old;
@@ -3531,9 +3539,24 @@ let slots_made ctx ~owner =
       ctx.released <- (slot, n, form) :: ctx.released)
     (List.rev (Hashtbl.find_all ctx.shared.released_sites owner))
 
+(* `_start`. In a page with a trapped append (Lower_exports.page_checked),
+   the frame flag first, an i32 global past the program's first: 0 while
+   `_start` runs, where growing `_start`'s own arrays is right, and set to
+   1 as it ends, so every later call, a frame, runs with it 1 and a trapped
+   store's append traps then alone (the contract is about when). *)
 let start shared (program : program) =
   let ctx = context shared ~is_start:true ~result:None ~next_local:0 in
+  if Program_facts.Node_table.length shared.trapped_appends > 0 then begin
+    shared.frame_flag <- Some (first_program_global + shared.global_count);
+    shared.global_kinds <- Value_kind.Boolean :: shared.global_kinds;
+    shared.global_count <- shared.global_count + 1
+  end;
   List.iter (statement ctx) program.statements;
+  Option.iter
+    (fun flag ->
+      i32_const ctx 1;
+      add ctx (Wasm_instr.Global_set (Global_index.of_int flag)))
+    shared.frame_flag;
   finished ctx ~parameters:[]
 
 let top_function shared (f : Program_facts.top_function) =

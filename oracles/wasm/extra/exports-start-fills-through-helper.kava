@@ -1,0 +1,10 @@
+// exports: draw
+// export-calls-json: [{"calls":[["draw",[5]]]},{"calls":[["draw",[8]]]}]
+// `_start` fills G through put, a helper the frames give G too (the
+// eager-fonts re-review's start_fill_via_shared_helper): its appends are
+// `_start`'s to make, and a frame's store in place runs as before.
+const G: number[] = [];
+function put(xs: number[], i: i64, t: number): void { xs[i] = t; }
+for (let i: i64 = 0; i < 3; i++) put(G, i, 1);
+function draw(t: number): number { put(G, 0, t); return G[0] + toNumber(G.length); }
+console.log(G.length);
