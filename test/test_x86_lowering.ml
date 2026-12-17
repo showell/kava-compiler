@@ -81,6 +81,16 @@ let () =
      | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
      | exception Failure why -> why)
     "compiled";
+  (* A break keeps no place: the refusal names the last one met before it,
+     here its if's test, the === at line 3, column 13. *)
+  check "refused with its place: a labelled break out of a block"
+    (ran "let i: i64 = 0;\nblock: {\n  if (i === 0) break block;\n  console.log(i);\n}")
+    "not compiled yet: a labelled `break` out of a statement other than a loop; X2 compiles a program's top-level statements: integers and booleans, their operators but division's and Math's calls, if, while, do, for, switch, break, continue and console.log of integers, booleans and string literals (line 3, column 13)";
+  check "near miss: a labelled break out of a loop"
+    (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nconsole.log(i);") "0\n[exit 0]";
+  check "refused: a number's conditional, as a number (f64)"
+    (refused_with "let i: i64 = 3;\nconsole.log(i > 2 ? 10 : 20);" "a number (f64) conditional (X3)") "not compiled yet: a number (f64) conditional (X3);";
+  check "near miss: an integer's conditional" (ran "let i: i64 = 3;\nlet j: i64 = i > 2 ? 10 : 20;\nconsole.log(j);") "10\n[exit 0]";
   check "fourteen values live around a loop: some spilled, every one right"
     (ran
        "let a1: i64 = 1; let a2: i64 = 2; let a3: i64 = 3; let a4: i64 = 4; let a5: i64 = 5; let a6: i64 = 6; let a7: i64 = 7;\n\

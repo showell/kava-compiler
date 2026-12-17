@@ -39,6 +39,7 @@ type context = {
   locals : (int, local) Hashtbl.t;  (* by Binding.to_int *)
   mutable loops : loop list;  (* innermost first *)
   mutable depth : int;  (* loop depth *)
+  mutable place : Lexer.source_position option;  (* the last place met: a node that keeps none (`break`, `continue`) is refused there *)
 }
 
 (* x86's If_conversion budget: an integer's and a boolean's truth are a
@@ -185,6 +186,7 @@ let is_console_log (e : expression) : bool =
 
 let rec expression ctx (e : expression) : value =
   let facts = ctx.facts in
+  (match expression_place e with Some p -> ctx.place <- Some p | None -> ());
   match e with
   | Number _ -> (
       match Node_kinds.literal facts e with
@@ -293,7 +295,8 @@ and conditional ctx e test yes no : value =
   let kind =
     match Node_kinds.natural ctx.facts e with
     | Some ((Value_kind.Integer | Value_kind.Boolean) as k) -> k
-    | _ -> refuse "a conditional of something other than integers or booleans" (expression_place e)
+    | Some Value_kind.Number | None -> refuse "a number (f64) conditional (X3)" (expression_place e)
+    | Some _ -> refuse "a conditional of something other than integers, booleans or numbers (X3)" (expression_place e)
   in
   let as_kind (v : value) : value = if kind = Value_kind.Integer then Int (as_integer ctx v) else v in
   match If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind e with
@@ -390,9 +393,10 @@ let effect ctx (e : expression) =
 let labelled ctx label =
   match List.find_opt (fun l -> List.mem label l.labels) ctx.loops with
   | Some l -> l
-  | None -> refuse "a labelled `break` out of a statement other than a loop" None
+  | None -> refuse "a labelled `break` out of a statement other than a loop" ctx.place
 
 let rec statement ctx (s : statement) =
+  (match snd (statement_form s) with Some p -> ctx.place <- Some p | None -> ());
   match s with
   | Expression (Call { callee; arguments; position; _ }) when is_console_log callee -> printed ctx arguments position
   | Expression e -> effect ctx e
@@ -427,7 +431,7 @@ let rec statement ctx (s : statement) =
       match List.find_opt (fun l -> l.continue_label <> None) ctx.loops with
       | Some { continue_label = Some c; _ } -> ended ctx (Jump c)
       | _ -> kava_bug "a continue outside a loop")
-  | Continue (Some _) -> refuse "a labelled `continue` (no program needs one)" None
+  | Continue (Some _) -> refuse "a labelled `continue` (no program needs one)" ctx.place
   | Labelled (_, inner) -> statement ctx inner
   | Switch { discriminant; cases; _ } -> switched ctx discriminant cases
   | Empty -> ()
@@ -491,7 +495,7 @@ and switched ctx discriminant cases =
 
 (* The program's top-level statements as one graph, ending in Exit. *)
 let program ~(facts : Program_facts.t) ~(census : Trap_census.census) (statements : statement list) : Ir.graph =
-  let ctx = { ir = Ir.create (); facts; census; carried = Constant_bindings.carried_table (); locals = Hashtbl.create 32; loops = []; depth = 0 } in
+  let ctx = { ir = Ir.create (); facts; census; carried = Constant_bindings.carried_table (); locals = Hashtbl.create 32; loops = []; depth = 0; place = None } in
   Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
   List.iter (statement ctx) statements;
   Ir.terminate ctx.ir Exit;
