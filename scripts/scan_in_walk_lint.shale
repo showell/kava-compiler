@@ -38,6 +38,9 @@
 --   (each (x :: seen) rest), which, scanned at each step, is the same
 --   quadratic; and likewise a fold's accumulator, its function's first
 --   parameter (fold_right's, its last), scanned in its body;
+-- - a for or while loop stepping down a list by List.tl (rest := List.tl
+--   !rest): L is the list stepped, and the list its reference was made
+--   from (let rest = ref xs in);
 -- - a for or while loop, a let rec, or an init's function (List.init
 --   (List.length xs) (fun i -> ... List.nth xs i)), whose text holds
 --   List.nth of L: L walked by index.
@@ -54,7 +57,9 @@
 -- What it does not see, said plainly: a walk given a named function
 -- (List.iter check xs, where check scans xs); a scan inside a function the
 -- walk's body calls; a list passed on under another name as an argument,
--- or reached through an accessor function (order facts); a record taken
+-- or reached through an accessor function (order facts), or made by a
+-- call written over several lines; a loop stepping down a list other than
+-- by List.tl (match !rest with _ :: tl -> rest := tl); a record taken
 -- apart in a function's parameters (fun { order; _ } -> ...) or a tuple
 -- taken apart (let (a, b) = ...); a walk or scan through a module alias
 -- (module L = List) or a local open (List.(...)), which the stack-safe
@@ -162,6 +167,12 @@ const SELF_CHECKS = {
    text = "let m xs =\n  List.to_seq xs |> Seq.iter (fun x -> if List.mem x xs then g x)\n"},
   {name = "near miss: a Seq walk of another list", refused = false,
    text = "let m xs ys =\n  List.to_seq ys |> Seq.iter (fun x -> if List.mem x xs then g x)\n"},
+  {name = "a while loop stepping down its list by List.tl (the re-review's n11)", refused = true,
+   text = "let m xs =\n  let rest = ref xs in\n  while !rest <> [] do\n    g (List.length xs);\n    rest := List.tl !rest\n  done\n"},
+  {name = "near miss: two references made from [], one stepped, the other scanned", refused = false,
+   text = "let m () =\n  let rest = ref [] and seen = ref [] in\n  while !rest <> [] do\n    g (List.length !seen);\n    rest := List.tl !rest\n  done\n"},
+  {name = "near miss: a while loop by List.tl scanning another list", refused = false,
+   text = "let m xs ys =\n  let rest = ref xs in\n  while !rest <> [] do\n    g (List.length ys);\n    rest := List.tl !rest\n  done\n"},
   {name = "near miss: a for loop over an array", refused = false,
    text = "let m xs a =\n  for i = 0 to Array.length a - 1 do\n    g a.(i) (List.length xs)\n  done\n"},
 }
@@ -249,12 +260,26 @@ function aliases_of(text)
       local m = re_find(hit.text, "let ([a-z_][A-Za-z0-9_']*) *= *(?:List|Long_lists|Array)\\.[a-z_]+[ \t]", {from = from})
       if m == nil then break end
       local args = arguments_at(hit.text, m.at + #m.text, #hit.text)
-      if #args > 0 then
+      if #args > 0 and re_find(args[#args].text, "^(?:!?[a-z_]|\\()") ~= nil then
         local name = m.groups[1]
         if not has_key(found, name) then found[name] = {} end
         for n in list_names(args[#args]) do push(found[name], n) end
       end
       from = m.at + #m.text
+    end
+  end
+  -- A reference to a list: let rest = ref xs in, rest and !rest standing
+  -- for xs.
+  for hit in re_lines(text, "let [a-z_][A-Za-z0-9_']* *= *ref[ \t]") do
+    local m = re_find(hit.text, "let ([a-z_][A-Za-z0-9_']*) *= *ref[ \t]")
+    local args = arguments_at(hit.text, m.at + #m.text, #hit.text)
+    -- A literal ([], a number) stands for no list: two refs made from []
+    -- are not the same list.
+    if #args > 0 and re_find(args[1].text, "^(?:!?[a-z_]|\\()") ~= nil then
+      for key in {m.groups[1], "!" .. m.groups[1]} do
+        if not has_key(found, key) then found[key] = {} end
+        for n in list_names(args[1]) do push(found[key], n) end
+      end
     end
   end
   -- A record taken apart: let { order; b = c; _ } = facts in, order
@@ -551,8 +576,18 @@ function refused_places(text)
     local close = matching_done(text, open)
     if close == nil then break end
     local by_index = index_walked(text, at, close, aliases)
+    -- A loop stepping down a list by List.tl (rest := List.tl !rest)
+    -- walks it, and the list its reference was made from.
+    local stepped = {}
+    local tl = next_match_at(text, "List\\.tl[^A-Za-z0-9_']", at)
+    while tl ~= nil and tl <= close do
+      local args = arguments_at(text, tl + 7, close)
+      if #args > 0 then for n in list_names(args[1]) do push(stepped, n) end end
+      tl = next_match_at(text, "List\\.tl[^A-Za-z0-9_']", tl + 7)
+    end
+    local walked = closure(stepped, aliases)
     for s in scans_in(text, open, close, aliases) do
-      if overlaps(s.names, by_index) then places["at" .. s.at] = s.list end
+      if overlaps(s.names, by_index) or overlaps(s.names, walked) then places["at" .. s.at] = s.list end
     end
     at = next_match_at(text, "(?:^|[^A-Za-z0-9_'])(?:for|while)[ \t\r\n]", at + 4)
   end
