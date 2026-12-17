@@ -562,7 +562,7 @@ function wasm_programs(misses)
     fail(WHO .. ": 3 wasm programs failed: a compiled program differs from its .wasm-run (above)")
   end
   local t = re_find(r.out, "TRAPS: [^\n]*")
-  local all = held(misses, "WASM_TRAPS", WASM_TRAPS, t == nil and "missing" or t.text)
+  local all = held(misses, "WASM_TRAPS", derived_wasm_traps(), t == nil and "missing" or t.text)
   local f = re_find(r.out, "REFUSALS: [^\n]*")
   if not held(misses, "WASM_REFUSALS", WASM_REFUSALS, f == nil and "missing" or f.text) then all = false end
   for counted in re_lines(r.out, "^COUNTED: ") do print("--   3 counted against Roc, reported: " .. sub(counted.text, 10)) end
