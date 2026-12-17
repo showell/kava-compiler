@@ -358,6 +358,9 @@ and class_declaration parser : Ast.statement * state =
 (* A class's members up to its `}`: the constructor, the methods and the
    static methods, each parsed as a function with its receiver. *)
 and class_body parser parent : Class_desugaring.class_body * state =
+  (* The statics' keys so far, in a table: not a scan of the statics at
+     each static. *)
+  let static_keys = Hashtbl.create 8 in
   let rec more state ~constructor ~methods ~statics ~supers =
     if is_punct state "}" then
       let body : Class_desugaring.class_body =
@@ -386,7 +389,8 @@ and class_body parser parent : Class_desugaring.class_body * state =
         more state ~constructor:(Class_desugaring.Declared written) ~methods ~statics ~supers
       | In_method made -> more state ~constructor ~methods:((key, written) :: methods) ~statics ~supers:(Long_lists.append supers made.supers)
       | In_static ->
-        if List.mem_assoc key statics then refuse (Two_statics key);
+        if Hashtbl.mem static_keys key then refuse (Two_statics key);
+        Hashtbl.replace static_keys key ();
         more state ~constructor ~methods ~statics:((key, written) :: statics) ~supers
       | Outside_class_members -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
     end
