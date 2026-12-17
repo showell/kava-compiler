@@ -36,7 +36,11 @@ flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
 and 30 in front_end/); the gate's line lists each folder's, read from its
 dune file, so the claim can't drift. With 70 off, a module without an
 .mli exports everything, so warning 32 (an unused value) can't fire there.
-No formatter gate.
+No formatter gate. Two dependency rules run with it, each an allow-list
+read from the dune files: wasm/ names only the front end, the middle,
+lowering_facts/ and its own encoder, and lowering_facts/ (the lowering's
+facts, which every backend reads) names only the front end and the middle,
+so no target's library or code comes into it.
 
 **2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
 hand-owned compiler's (test/test_compiler.ml), the hand middle's

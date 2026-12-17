@@ -13,7 +13,7 @@
 -- overflows the stack under them: the stack audit's findings 1 and 2.
 -- front_end/long_lists.ml is their one home, walked without the stack;
 -- this lint keeps the List forms out of every .ml under front_end/,
--- middle/, vm/, checks/, commands/ and wasm/ (subfolders included), so the class
+-- middle/, lowering_facts/, vm/, checks/, commands/ and wasm/ (subfolders included), so the class
 -- can't come back one site at a time.
 --
 -- What it reads, exactly: each file with its comments, strings and
@@ -37,7 +37,7 @@ const WHO = "scripts/stack_safe_lint.shale"
 -- without_comments, char_literal_close and quoted_string_close, shared
 -- with name_lint.shale and fault_texts.shale.
 use("./ocaml_comments.shale")
-const FOLDERS = {"front_end", "middle", "vm", "checks", "commands", "wasm"}
+const FOLDERS = {"front_end", "middle", "lowering_facts", "vm", "checks", "commands", "wasm"}
 -- The names after `List.` that are refused, as a pattern for the text
 -- after the dot.
 const REFUSED_NAME = "^(map|mapi|map2|concat|flatten|append|fold_right|fold_right2|split|combine|merge|remove_assoc)([^A-Za-z0-9_']|$)"

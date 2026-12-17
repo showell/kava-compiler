@@ -226,7 +226,7 @@
  (name test_wasm_unrolled_loops)
  (modules test_wasm_unrolled_loops)
  (deps ../oracles/wasm/extra/unroll-items.kava)
- (libraries wasm_lowering middle compiler)
+ (libraries lowering_facts wasm_lowering middle compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and
@@ -246,5 +246,5 @@
  (name test_wasm_escapes)
  (modules test_wasm_escapes)
  (deps ../benchmark_kava_programs/rocco.kava)
- (libraries wasm_lowering)
+ (libraries lowering_facts wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

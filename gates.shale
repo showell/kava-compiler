@@ -718,8 +718,9 @@ end
 -- alone (the design's 3.2): every dune file under wasm/ names only libraries
 -- in WASM_LIBRARIES, an allow-list, so `roc` (the Roc support library) and
 -- `vm` can't come in by a dune edit. `wasm_backend` is wasm/'s own encoder
--- and runtime, which wasm/lowering builds on.
-const WASM_LIBRARIES = {"compiler", "middle", "wasm_backend"}
+-- and runtime, which wasm/lowering builds on, and `lowering_facts` the
+-- lowering's facts, which every backend reads.
+const WASM_LIBRARIES = {"compiler", "middle", "lowering_facts", "wasm_backend"}
 function wasm_library_allowed(name)
   for allowed in WASM_LIBRARIES do if allowed == name then return true end end
   return false
@@ -737,6 +738,33 @@ function wasm_independent()
   end
   if files == 0 then fail(WHO .. ": 1 wasm independent: no dune file under wasm/") end
   print("ok   1 wasm independent: " .. files .. " dune file(s) under wasm/ name only " .. join(WASM_LIBRARIES, " and ") .. " or nothing")
+end
+
+-- Gate 1's check that the lowering's facts are written for no target (the
+-- x86 design's X0): every dune file under lowering_facts/ names only
+-- libraries in FACTS_LIBRARIES, the front end and the middle, so no
+-- backend's library (wasm_backend, wasm_lowering, x86's) can come in by a
+-- dune edit, and no module there can name a target's instructions or
+-- runtime. The other way round needs no rule: a library that names
+-- lowering_facts and is named by it is a cycle dune refuses.
+const FACTS_LIBRARIES = {"compiler", "middle"}
+function facts_library_allowed(name)
+  for allowed in FACTS_LIBRARIES do if allowed == name then return true end end
+  return false
+end
+function lowering_facts_independent()
+  local files = 0
+  for p in sort(lines(trim(must(run({"git", "ls-files", "lowering_facts/dune", "lowering_facts/**/dune"}, {timeout_ms = 10000, whole = 100000})).out))) do
+    files = files + 1
+    for m in re_lines(read(p), "\\(libraries [^)]*\\)") do
+      local listed = split(trim(sub(m.text, find(m.text, "(libraries ") + 11, find(m.text, ")") - 1)), " ")
+      for name in listed do
+        if name ~= "" and not facts_library_allowed(name) then fail(WHO .. ": 1 lowering facts independent: " .. p .. " names the library `" .. name .. "`, which FACTS_LIBRARIES doesn't allow") end
+      end
+    end
+  end
+  if files == 0 then fail(WHO .. ": 1 lowering facts independent: no dune file under lowering_facts/") end
+  print("ok   1 lowering facts independent: " .. files .. " dune file(s) under lowering_facts/ name only " .. join(FACTS_LIBRARIES, " and ") .. " or nothing")
 end
 
 -- Gate 3's wasm encoder check (scripts/wasm_validate.shale): sample modules
@@ -810,6 +838,7 @@ end
 function main()
   gate("1 build", {"dune", "build"})
   wasm_independent()
+  lowering_facts_independent()
   print("--   1 warnings off: " .. warnings_off())
   gate("2 tests (dune test: support library, compiler, middle, VM)", {"dune", "test", "--force"})
   -- The name lint (scripts/name_lint.shale): a gate, fast; its header

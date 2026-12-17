@@ -7,5 +7,5 @@
 ; its own, so wasm_backend keeps depending on no library.
 (library
  (name wasm_lowering)
- (libraries wasm_backend middle compiler)
- (flags (:standard -open Middle -open Wasm_backend -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))
+ (libraries lowering_facts wasm_backend middle compiler)
+ (flags (:standard -open Middle -open Lowering_facts -open Wasm_backend -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))

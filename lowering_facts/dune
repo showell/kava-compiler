@@ -1,0 +1,11 @@
+; The lowering's facts (the x86 design's X0, 2026-12-17; the name is
+; Steve's): what a backend's lowering reads of a typed kava program beyond
+; the middle's own facts, each the one home of its decision, written for no
+; target. Moved out of wasm/lowering, which reads them from here, as the x86
+; lowering will. It depends on the front end and the middle alone: no
+; backend's library, no target's instructions or runtime
+; (gates.shale's lowering_facts_independent).
+(library
+ (name lowering_facts)
+ (libraries middle compiler)
+ (flags (:standard -open Middle -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))
