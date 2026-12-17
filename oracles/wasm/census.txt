@@ -219,6 +219,8 @@ oracles/wasm/extra/owned-result-bound.kava	8 traps: 2 checked, 3 kept, 3 elided
 oracles/wasm/extra/owned-walk-drops.kava	6 traps: 3 checked, 2 kept, 1 elided
 oracles/wasm/extra/owned-walk-exits.kava	16 traps: 4 checked, 6 kept, 6 elided
 oracles/wasm/extra/owned-walk-inlined-break.kava	2 traps: 0 checked, 1 kept, 1 elided
+oracles/wasm/extra/owned-walk-map-set.kava	12 traps: 6 checked, 4 kept, 2 elided
+oracles/wasm/extra/owned-walk-set-add.kava	8 traps: 2 checked, 2 kept, 4 elided
 oracles/wasm/extra/owned-walked-reassigned.kava	3 traps: 1 checked, 1 kept, 1 elided
 oracles/wasm/extra/pose_tree.kava	25 traps: 13 checked, 2 kept, 10 elided
 oracles/wasm/extra/print-i64-edges.kava	0 traps: 0 checked, 0 kept, 0 elided

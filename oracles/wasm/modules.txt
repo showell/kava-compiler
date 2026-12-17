@@ -219,6 +219,8 @@ oracles/wasm/extra/owned-result-bound.kava	19449 bytes, md5 e225690b5435e7eb719d
 oracles/wasm/extra/owned-walk-drops.kava	24664 bytes, md5 6f517bb88bf01f4a80c73fa7221e4c32
 oracles/wasm/extra/owned-walk-exits.kava	20961 bytes, md5 0897df57148d7b0ded8a20f27e94bdb6
 oracles/wasm/extra/owned-walk-inlined-break.kava	19261 bytes, md5 bf8b159f0a67721ead9a4770011549f5
+oracles/wasm/extra/owned-walk-map-set.kava	22918 bytes, md5 47c979c80b7ff86665dc37dbf82a493d
+oracles/wasm/extra/owned-walk-set-add.kava	22000 bytes, md5 9e2b4dea835335446139d40f4507f2f5
 oracles/wasm/extra/owned-walked-reassigned.kava	19351 bytes, md5 225f93bb3a07de37b907ee44509bd63a
 oracles/wasm/extra/pose_tree.kava	24915 bytes, md5 3c97b6924d8aa5bada42eb7531079010
 oracles/wasm/extra/print-i64-edges.kava	13131 bytes, md5 219f9cb807f61c199a70ecd2b6f04562

@@ -244,6 +244,8 @@ and frozen_path_met (loop : Ast.for_of_loop) frozen (flow : flow) =
       | Member { receiver; key; _ } | Optional_member { receiver; key; _ } -> Ownership_holds.reached_shape (path_shape receiver) (Field key)
       | Index { receiver; _ } | Optional_index { receiver; _ } -> Ownership_holds.reached_shape (path_shape receiver) Item
       | Chain inner -> path_shape inner
+      (* Typing gives a conditional's arms one type, so the yes arm's shape
+         is the conditional's. *)
       | Conditional (_, yes, _) -> path_shape yes
       | Call { callee = Member { receiver; key; _ }; _ } -> (
         match (path_shape receiver, key) with

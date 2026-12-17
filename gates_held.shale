@@ -195,7 +195,11 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- (an owner given a new value while a loop walks a part of it) and
 -- owned-case-unbraced.kava (an owner in a case written without braces); so
 -- POISONED, HELD PAGES, NO CRASHES, TRAPS and X86 RUNS.
-const WASM_RUNS = "WASM RUNS: 333 of 337 run and match; 4 refused not compiled yet; 0 differ"
+-- 337 + 2 = 339, 333 + 2 = 335: the leaks lane's owned-walk-map-set.kava and
+-- owned-walk-set-add.kava (the re-review's R1: a walk of what a Map's set or a
+-- Set's add answers, its owner given a new value inside); so POISONED, NO
+-- CRASHES, TRAPS and X86 RUNS.
+const WASM_RUNS = "WASM RUNS: 335 of 339 run and match; 4 refused not compiled yet; 0 differ"
 -- Gate 3's x86 lines (the x86 design's X1): the encoder held to GNU as and
 -- objdump both ways (scripts/x86_encodings.shale), and the programs with a
 -- `.wasm-run` oracle compiled to executables, run and held to it
@@ -226,7 +230,8 @@ const X86_ENCODINGS = "X86 ENCODINGS: 3295 of 3295 assembled by as to our bytes;
 -- top-level statements of integers and booleans): 1 + 16 = 17 run and
 -- match, 334 - 16 = 318 refused.
 -- 335 + 2 = 337, 318 + 2 = 320: the leaks lane's two plants (WASM_RUNS), each refused.
-const X86_RUNS = "X86 RUNS: 17 of 337 run and match; 320 refused not compiled yet; 0 differ"
+-- 337 + 2 = 339, 320 + 2 = 322: the re-review's two plants (WASM_RUNS), each refused.
+const X86_RUNS = "X86 RUNS: 17 of 339 run and match; 322 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -270,7 +275,8 @@ const WASM_PAGES = "PAGES: 79 of 81 at or below Roc; 2 above (array-free.kava, o
 -- x86 lane X2.0: 326 + 4 = 330: WASM_RUNS' four plants.
 -- 330 + 1 = 331: the middle-tidy lane's plant (WASM_RUNS).
 -- 331 + 2 = 333: the leaks lane's two plants (WASM_RUNS).
-const WASM_POISONED = "POISONED: 333 of 333 run and match under the poisoned free"
+-- 333 + 2 = 335: the re-review's two plants (WASM_RUNS).
+const WASM_POISONED = "POISONED: 335 of 335 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -339,7 +345,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- 1539 + 1 = 1540: the middle-tidy lane's plant (WASM_RUNS), which crashed
 -- the lowering before (q223).
 -- 1540 + 2 = 1542: the leaks lane's two plants (WASM_RUNS).
-const WASM_NO_CRASHES = "NO CRASHES: 1542 of 1542 programs kava accepts compile or are refused by name"
+-- 1542 + 2 = 1544: the re-review's two plants (WASM_RUNS).
+const WASM_NO_CRASHES = "NO CRASHES: 1544 of 1544 programs kava accepts compile or are refused by name"
 -- The string counts' class check (scripts/string_drop_class.shale): a string
 -- read, then dropped by something evaluated before the read is used, in
 -- every position the language reads a string in, each program compiled
@@ -352,17 +359,18 @@ const WASM_NO_CRASHES = "NO CRASHES: 1542 of 1542 programs kava accepts compile 
 -- appends, 2. 222 + 12 + 2 = 236.
 const STRING_DROP_CLASS = "STRING DROP CLASS: 7 of 7 programs (236 positions) run and match, plain and poisoned"
 -- The owned walks' class check (scripts/walk_owner_class.shale; the leaks
--- lane review's F1): 14 iterable forms crossed with 4 writes to the walked
--- owner inside the walk, 56 pairs. Accepted, 16: the owner given a new
--- value and the other owner given one (2 writes) under an owner's name, a
--- part, a part in parentheses, a conditional of parts, of names, of a part
--- and a name, a member of a conditional and a Map's values() (8 forms);
--- each runs plain and poisoned as node runs its strip. Refused, 40: a
--- store into the walked part and a push into it (2 writes) under those 8
--- forms, 16, by A4's freeze; and every write (4) under || of two parts, a
--- slice, a concat, Array.from, a spread and a call (6 forms), 24, by the
--- loans. 16 + 40 = 56.
-const WALK_OWNER_CLASS = "WALK OWNER CLASS: 16 of 16 accepted programs run and match, plain and poisoned; 40 of 56 pairs refused by kava"
+-- lane review's F1 and re-review's R1): 16 iterable forms crossed with 4
+-- writes to the walked owner inside the walk, 64 pairs. Accepted, 20: the
+-- owner given a new value and the other owner given one (2 writes) under an
+-- owner's name, a part, a part in parentheses, a conditional of parts, of
+-- names, of a part and a name, a member of a conditional, a Map's set's
+-- values(), a Set's add and a Map's values() (10 forms); each runs plain and
+-- poisoned as node runs its strip. Refused, 44: a store into the walked part
+-- and a push into it (2 writes) under those 10 forms, 20, by A4's freeze;
+-- and every write (4) under || of two parts, a slice, a concat, Array.from,
+-- a spread and a call (6 forms), 24, by the loans. 20 + 44 = 64. (16 + 40 =
+-- 56 became 20 + 44 = 64: R1's two forms, set and add.)
+const WALK_OWNER_CLASS = "WALK OWNER CLASS: 20 of 20 accepted programs run and match, plain and poisoned; 44 of 64 pairs refused by kava"
 -- The fire checks (scripts/fire_checks.shale): that the optimizations won
 -- still fire, read from the wasm of three plants under oracles/wasm/extra,
 -- both sides of each boundary. The division guard (Narrow_division.planned):
@@ -474,7 +482,10 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- 3042 + 28 = 3070 recorded (2190 + 3 = 2193 checked, 201 + 11 = 212 kept, 651 +
 -- 14 = 665 elided): the leaks lane's owned-case-unbraced.kava's 8 (2 checked, 3
 -- kept, 3 elided) and owned-part-walked-reassigned.kava's 20 (1, 8, 11).
-const WASM_TRAPS = "TRAPS: 3070 of 3070 recorded; 2193 checked, 212 kept; 0 moved, 665 elided"
+-- 3070 + 20 = 3090 recorded (2193 + 8 = 2201 checked, 212 + 6 = 218 kept, 665 + 6
+-- = 671 elided): the re-review's owned-walk-map-set.kava's 12 (6 checked, 4
+-- kept, 2 elided) and owned-walk-set-add.kava's 8 (2, 2, 4).
+const WASM_TRAPS = "TRAPS: 3090 of 3090 recorded; 2201 checked, 218 kept; 0 moved, 671 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold

@@ -18,10 +18,15 @@ type step = Field of string | Item
    `||`, `??` and `&&` may be either side, so each side's paths; an
    array literal, each item's and each spread's; a copy of a receiver's
    items (`slice`, `filter`, `concat`, `toSorted`, ...) its receiver's
-   (and concat's arguments'). A scalar, a string, a global's name and any
-   other call's answer reach none (the loans keep a lent value from being
-   kept or returned, and spend one handed over). Any other form (`new`, a
-   closure, an assignment, ...) is Undecided: a loop walking one that names
+   (and concat's arguments'). Any other method reaches its receiver's
+   places and their items (it may answer the receiver itself: a Map's
+   `set`, a Set's `add`), but one on the closed allow-list
+   is_fresh_method (ownership_freeze.ml), whose answer is a scalar or a new
+   value: it reaches none. A scalar, a string, a global's name and a call
+   of a declared function by its name reach none (the loans keep a lent
+   value from being kept or returned, and spend one handed over). Any
+   other form (`new`, a closure or its call, an assignment, ...) is
+   Undecided: a loop walking one that names
    a held value is refused (Ownership_walk), though today the loans refuse
    each such form first (scripts/walk_owner_class.shale holds the forms). *)
 type reach = Paths of (Binding.t * step list) list | Undecided

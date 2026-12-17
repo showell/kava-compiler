@@ -99,6 +99,8 @@ owned-result-bound.kava
 owned-walk-drops.kava
 owned-walk-exits.kava
 owned-walk-inlined-break.kava
+owned-walk-map-set.kava
+owned-walk-set-add.kava
 owned-walked-reassigned.kava
 pose_tree.kava
 print-i64-edges.kava

@@ -12,6 +12,29 @@ let is_items_method key : bool =
   | "slice" | "filter" | "concat" | "toSorted" | "toReversed" | "sort" | "reverse" | "flat" -> true
   | _ -> false
 
+(* The closed allow-list of methods whose answer holds no part of their
+   receiver, so a call of one reaches nothing; every other method reaches
+   its receiver's places (an unknown one costs a release deferred to a
+   walk's end, never an early one). Each group, and why:
+   - a number or a boolean: `indexOf`, `lastIndexOf`, `findIndex`,
+     `includes`, `some`, `every`, `has`, `delete`, `push` and `unshift`
+     (the new length), `charCodeAt`, `codePointAt`, `startsWith`,
+     `endsWith`, `localeCompare`;
+   - a string, a value counted apart (LANGUAGE.md 2.10), never an owner's
+     block: `join`, `toString`, `toFixed`, `charAt`, `trim`,
+     `trimStart`, `trimEnd`, `toUpperCase`, `toLowerCase`, `repeat`,
+     `padStart`, `padEnd`, `replace`, `replaceAll`, `substring`;
+   - a new array of new strings: `split`;
+   - nothing: `clear`, `forEach`. *)
+let is_fresh_method key : bool =
+  match key with
+  | "indexOf" | "lastIndexOf" | "findIndex" | "includes" | "some" | "every" | "has" | "delete" | "push" | "unshift" | "charCodeAt"
+  | "codePointAt" | "startsWith" | "endsWith" | "localeCompare" | "join" | "toString" | "toFixed" | "charAt" | "trim" | "trimStart"
+  | "trimEnd" | "toUpperCase" | "toLowerCase" | "repeat" | "padStart" | "padEnd" | "replace" | "replaceAll" | "substring" | "split"
+  | "clear" | "forEach" ->
+    true
+  | _ -> false
+
 (* Each form from its parts' reach, so a chain over a conditional
    (`(c ? a : b).parts`) reaches both. A path's steps are in order from
    its root. *)
@@ -45,9 +68,18 @@ let rec reached (code : Ast.expression) : reach =
   | Logical (_, left, right) -> union [ reached left; reached right ]
   | Array_lit (items, _) -> union (elements items)
   | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Unary _ | Binary _ | Update _ -> Paths []
-  (* Any other call's answer holds no part of a held value: the rules keep
-     a lent value from being kept or returned, and spend one handed over. *)
-  | Call _ | Optional_call _ -> Paths []
+  (* Any other method: nothing when its answer is fresh or a scalar
+     (is_fresh_method), else its receiver's places and their items, since
+     it may answer the receiver itself (a Map's `set`, a Set's `add`) or a
+     part of it. *)
+  | Call { callee = Member { receiver; key; _ } | Optional_member { receiver; key; _ }; _ }
+  | Optional_call { callee = Member { receiver; key; _ } | Optional_member { receiver; key; _ }; _ } ->
+    if is_fresh_method key then Paths []
+    else union [ reached receiver; stepped receiver Item ]
+  (* A call of a declared function by its name holds no part of a held
+     value: the loans keep a lent value from being kept or returned, and
+     spend one handed over. *)
+  | Call { callee = Name _; _ } | Optional_call { callee = Name _; _ } -> Paths []
   | _ -> Undecided
 
 (* Every root an expression may reach, each once; none when undecided. *)
