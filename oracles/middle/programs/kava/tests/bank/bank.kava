@@ -121,7 +121,7 @@ function deposited(inout bank: Bank, payee: i64, amount: i64): boolean {
 
 // The bank after the transfers numbered from + 1 to `to`. An audit follows
 // every AUDIT_EVERY-th transfer.
-function transfers(own bank: Bank, from: i64, to: i64): Bank {
+function transfers(own bank: Bank, from: i64, to: i64): own Bank {
   let step: i64 = from;
   while (step < to) {
     const payer: i64 = bank.random.next() % COUNT;

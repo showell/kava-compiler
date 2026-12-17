@@ -29,7 +29,10 @@ let parse_blanked reader expects =
 
 let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
   let facts = Ownership_facts.facts reader in
-  let walk = Ownership_paths.started facts ~binding_count:resolved.binding_count in
+  let classes =
+    Ownership_classes.of_program resolved reader ~is_owned_result:(fun position -> (Ownership_facts.result_at facts position).is_owned)
+  in
+  let walk = Ownership_paths.started facts ~classes ~binding_count:resolved.binding_count in
   try
     let _out : Ownership_paths.out = Ownership_walk.block resolved.tree { path = Ownership_paths.empty_path; walk } in
     match List.find_opt (fun offset -> not (Ownership_paths.is_matched walk offset)) (Ownership_facts.parameter_offsets facts) with

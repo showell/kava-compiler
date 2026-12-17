@@ -1,0 +1,28 @@
+(* What the ownership rules know of a program's classes, for A1's
+   allow-list (docs/ITEM_LOANS.md, A1's rule 4, and rule 7's own methods):
+   the classes the program declares at its top level (the desugaring's
+   class table), each one's declared fields (the reader's), its methods and
+   its constructor (the tree's functions by number). *)
+
+type t
+
+(* The program's classes; [is_owned_result] says whether a function's
+   result is written `): own T` (Ownership_facts.result_at). *)
+val of_program : Resolve.resolved_program -> Reader_facts.t -> is_owned_result:(Lexer.source_position -> bool) -> t
+
+(* A program with no class. *)
+val none : t
+
+(* Whether the program declares a class of the name. *)
+val is_class : t -> string -> bool
+
+(* Whether `new C(...)` is a new value (rule 4): every declared field of
+   the class and its parents is a scalar, or none of them has an instance
+   method and each constructor does nothing; a class whose parent the
+   program doesn't declare is never new. *)
+val makes_new : t -> string -> bool
+
+(* Whether every instance method of the name the program's classes write
+   is declared `): own T`. A builtin's method of the same name is the
+   caller's to rule out (Ownership_fresh). *)
+val is_owned_method : t -> string -> bool

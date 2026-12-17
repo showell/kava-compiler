@@ -297,6 +297,8 @@ A closure that takes an owned value owns it and may run again, so it can't hand 
 | a callback's item | `rows.map((row) => ...)` | the same; the callback is written in place | `refused/item-callback-kept.kava`, `refused/item-callback-named.kava` |
 | items that are values | `own const counts: number[]` | shared freely: `const n = counts[i]` holds | `kava/tests/containers.kava` |
 
+**[Status: Built]** **Anything put into a held value is new** (ITEM_LOANS.md, A1): a value nothing else names, every item and field of it too, so a held value never shares its insides with a Plain one. The rule is judged where a value goes into something held: an `own` declaration's value; a value given to an owned `let` (`=`, `&&=`, `||=`, `??=`); a store into a held value at any depth (`H[i] = v`, `H.f = v`, each argument of `push`, `unshift`, `fill` and `splice`'s inserted items, a Map's `set`'s value); each `return` of a function declared `): own T`; an argument to an `own` parameter, or to a `lent` or `inout` one whose type holds a part that can change. New is an allow-list, middle/ownership_fresh.ml its one home: a scalar; a held name (handed over or lent); an array or record literal of new values (a spread only of scalars, or a record of scalars); `new Map()`, `new Set()`, or one whose every entry is new; `new C(...)` of a class whose fields are all scalars, or that has no method and a constructor that does nothing; `take` from a held container; a copy (`slice`, `filter`, `map`, `Array.from`, ...) of scalars; `c ? a : b`, `a || b`, `a ?? b` of new values, `a && b` by `b`; a call of a function or arrow declared `): own T`, or of a method every class declares so under a name no builtin has; an owned array's own `filter`, `slice`, `toSorted` or `toReversed` given back to it. A value of no known type handed over with `own` is accepted and poisoned in the checked build. Anything else is refused, naming the value and what would share it, with a fix that compiles (`fact left out: `x` isn't held, ...: hold it (`own let x = ...`) and hand it over`). test/test_middle.ml holds each refusal beside its fix.
+
 `take` is kava's method on a Map and an Array, plain JavaScript in meaning: a Map's `take(k)` is `get` then `delete`, and an Array's `take(i)` is `xs.splice(i, 1)[0]`. A program may not declare a method named `take` (`refused/take-method-named.kava`), and it is called with its arguments at once (`refused/take-optional.kava`).
 
 The loan of one item, `f(lent xs[i])`, and the fixes to these rules it rests on, are designed in [ITEM_LOANS.md](ITEM_LOANS.md) (section 3, "Index reads of arrays and records").
@@ -555,6 +557,10 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 ### Integer operations
 
 **[Status: Built]** `wrapI32` and `divFloor` are typed, and `wrapI64` is refused by decision (section 2.3); **[Status: Held]** what they compute is checked mode's. **[Status: Built]** `Math.imul` on `i32`s, a 32-bit wrapping multiply (section 2.3). **[Status: Planned]** An opaque wrapping 64-bit type, only once a real program needs one (section 2.1).
+
+### What a held value may still share
+
+**[Status: Decided]** A1 (section 2.10) leaves two holes open for now (ITEM_LOANS.md): a record or an array of scalars given to a `lent` or `inout` parameter by a Plain name (a canvas scene's `inout NEXT`, a Plain Vec3 lent to a helper), and a loop's item live across a call that lends its array for change, which A4 closes.
 
 ### Index reads of arrays and records
 

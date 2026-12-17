@@ -66,7 +66,7 @@ let rec without_id id tree =
     else branch_rebuilt tree prefix bit zero (without_id id one)
 
 type scope = { base : Binding.t; count : int }
-type callee = { name : string; holds : Ownership_facts.parameter_hold list }
+type callee = { name : string; holds : Ownership_facts.parameter_hold list; shapes : Kava_types.shape option list; result : Ownership_facts.result }
 
 (* A list grown at its end, held newest first with its length, so a pass
    can go back to an earlier length and a suffix can be read. *)
@@ -96,6 +96,12 @@ type captured_frame = { used : Binding.t appender; seen : (int, unit) Hashtbl.t 
 
 type gathered = {
   facts : Ownership_facts.facts;
+  classes : Ownership_classes.t;
+  (* Each for-of loop's item, by its binding's id: the loop's iterable as
+     written, for A1's messages. *)
+  loop_items : (int, string) Hashtbl.t;
+  (* Every function's parameters' variables, by id, for A1's fixes. *)
+  parameters : (int, unit) Hashtbl.t;
   moves : Lexer.source_position appender;
   appends : Ownership_facts.append appender;
   appended : (int * int, unit) Hashtbl.t;
@@ -115,7 +121,7 @@ type gathered = {
   scope_bases : Binding.t option array;
 }
 
-type walk = { gathered : gathered; function_scope : owner; open_scopes : Int_set.t }
+type walk = { gathered : gathered; function_scope : owner; open_scopes : Int_set.t; result : Ownership_facts.result option }
 type flow = { path : path; walk : walk }
 type jump_kind = Breaks | Continues
 type jump = { kind : jump_kind; label : Ast.label option; path : path }
@@ -124,14 +130,14 @@ type pass = { leaving_paths : path list; back_paths : path list; out : out }
 
 let captured_frame () = { used = appender (); seen = Hashtbl.create 8 }
 
-let started facts ~binding_count =
+let started facts ~classes ~binding_count =
   let gathered =
-    { facts; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
+    { facts; classes; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
       held = appender (); held_seen = Hashtbl.create 16; handovers = appender (); handover_seen = Hashtbl.create 16; spent = appender ();
       callees = Hashtbl.create 16; matched = Hashtbl.create 16; captured_frames = [ captured_frame () ];
       scope_bases = Array.make binding_count None }
   in
-  { gathered; function_scope = Top_level; open_scopes = Int_set.empty }
+  { gathered; function_scope = Top_level; open_scopes = Int_set.empty; result = None }
 
 let facts walk = walk.gathered.facts
 
@@ -148,7 +154,13 @@ let scope_entered walk scope =
     { walk with open_scopes = Int_set.add base walk.open_scopes }
   end
 
-let in_function walk number = { walk with function_scope = In_function number }
+let in_function walk number ~result = { walk with function_scope = In_function number; result = Some result }
+
+let classes walk = walk.gathered.classes
+let add_loop_item walk binding iterable = Hashtbl.replace walk.gathered.loop_items (Binding.to_int binding) iterable
+let loop_item walk binding = Hashtbl.find_opt walk.gathered.loop_items (Binding.to_int binding)
+let add_parameter walk binding = Hashtbl.replace walk.gathered.parameters (Binding.to_int binding) ()
+let is_parameter walk binding : bool = Hashtbl.mem walk.gathered.parameters (Binding.to_int binding)
 
 let tracked path binding = found_tracked (Binding.to_int binding) path
 let with_tracked path (tracked : tracked) = with_id (Binding.to_int tracked.binding) tracked path

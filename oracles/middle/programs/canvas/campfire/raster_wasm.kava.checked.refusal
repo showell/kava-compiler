@@ -1,1 +1,1 @@
-kava: type: `Poly` names no class of this program: declare `class Poly`, or name a class it declares (line 27, column 8)
+kava: fact left out: `raster_black(w, h)` calls a function this program doesn't declare, so kava can't see its result is new, and this function's `own` result could share it: declare the function in this program with its result `): own T`, or build a new value here (line 41, column 9)

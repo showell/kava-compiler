@@ -6,7 +6,7 @@ This is the design for lending an array's item to a call, `f(lent worlds[k])`, a
 
 | part | what | state |
 |---|---|---|
-| A1 | anything put into a held value is new | designed; not built here |
+| A1 | anything put into a held value is new | built (middle/ownership_fresh.ml), in LANGUAGE.md 2.10 |
 | A2 | one call can't lend a loop's item and lend its array for change | designed; not built here |
 | A3 | `inout` on a `const` number is refused | designed; not built (C's D4c replaces it) |
 | A4 | for-of keeps its array unchanged while its item is live | designed; its own lane, not built |
@@ -79,7 +79,11 @@ Anything else is refused, naming the value and what would share it: a Plain name
 
 **Corpus impact:** two signatures. `kava/tests/bank/bank.kava`'s `transfers` would declare `): own Bank`, and `kava/tests/bank/ids.kava`'s `): own Account[]`; three refused tests would hold their arrays `own`. (These paths are under `oracles/middle/programs/`, and changing them is an oracle edit: oracles/README.md.)
 
-**Left outside A1**, to be recorded in LANGUAGE.md section 3 when A1 is built: records and arrays of scalars given to `lent` or `inout` parameters by a Plain name (open question 1), and a loop's item live across a call that lends its array for change (A4).
+*As built* (a census over every middle program, the whole programs and the wasm and race programs found these, each an oracle edit): those five, and `kava/tests/appends.kava`'s `own let t = literal`, which becomes `own let t: string = literal`; and three canvas files judged alone (`canvas/campfire/kava_scene.kava`, `canvas/corner/kava_scene.kava`, `canvas/campfire/raster_wasm.kava`), already refused alone, whose refusal moves earlier: `return raster_black(w, h)` calls a function only their whole program declares (`kava/lib/raster.kava`, `): own Pixel[]`), so alone it is a call of an unknown function. Their whole programs are unchanged.
+
+*As built, beside the text above:* a value of no known type handed over with `own` (`keep(own items)`, `box.items = own more`, an untyped place) is accepted and poisoned in the checked build, as "A store into an untyped held value is judged, and checked mode poisons it" says; a typed one is held to F8. `splice`'s inserted items are T3 transfers too, beside `push`, `unshift` and `fill`. Each new refusal starts with its kind (`fact left out:`, `not built yet:`, `wrong:`; middle/refusal_kinds.ml).
+
+**Left outside A1**, recorded in LANGUAGE.md section 3 when A1 is built: records and arrays of scalars given to `lent` or `inout` parameters by a Plain name (open question 1), and a loop's item live across a call that lends its array for change (A4).
 
 ### A2. A call can't lend a loop's item and lend its array for change
 
@@ -91,7 +95,7 @@ A number changes only by being reassigned, and a `const` can't be, so `inout` on
 
 ### A4. for-of keeps its array unchanged (its own lane)
 
-`for (const p of xs) { xs[0] = v; ... }` is accepted today, and so is `for (const p of xs) { bump(inout xs); console.log(p.x) }`, where `bump` changes `p` under the loop. The design: the same freeze B uses (nothing changes the root while the item is live), applied to a loop's item. Until it is built, B refuses a loop's item as a loan root (R10).
+`for (const p of xs) { xs[0] = v; ... }` is accepted today, and so is `for (const p of xs) { bump(inout xs); console.log(p.x) }`, where `bump` changes `p` under the loop. The design: the same freeze B uses (nothing changes the root while the item is live), applied to a loop's item. Until it is built, B refuses a loop's item as a loan root (R10); once it is, R10 stays only for a callback's item and a loop's item A4 does not freeze (a scalar, below).
 
 ## B. The loan: `f(lent xs[i])` (needs A1 and A2)
 
@@ -162,7 +166,7 @@ A loan reads in place: one bounds test and one load, with no copy. The cost chec
 | R7 | a method or value callee | 2 | call a declared function whose parameter is `lent` |
 | R8 | `lent xs?.[k]` | 4 | write `lent xs[k]`: a typed array is never `undefined` |
 | R9 | `lent m.get(k)` | 2 | lend the Map, `lent m`, and pass the key |
-| R10 | the root is a loop's or callback's item | 2 | loop by index, `f(lent rows[i][k])` |
+| R10 | the root is a callback's item, or (until A4) a loop's | 2 | loop by index, `f(lent rows[i][k])` |
 
 Every fix chain ends in a program that compiles: R2's fix meets T1 or T5, whose fixes compile; R3's meets today's `lent-changed` refusal (`refused/lent-changed.kava`) and then R3i; R4 is reached only by owned and parameter roots, since R10 bars loop items.
 
@@ -214,6 +218,13 @@ function frame(inout locals: Pose[], lent spins: Quat[], lent axes: Vec3[],
 ```
 
 Under A1, each store in the frame is a T3 transfer, and each value stored is a call stated `): own Pose`.
+
+## Decisions since approval
+
+The orchestrator's, on 12-17, at the build plan's review; Steve may reverse either.
+
+1. **A1's rule 4 widens** from `new Map()` and `new Set()` to `new Map(entries)` and `new Set(items)` whose every entry or item is itself new (a literal, a new value), as "anything put into a held value is new" reads; an entry that is not new is refused with its fix. So `kava/tests/loop-take.kava` and four found-extra programs stay accepted.
+2. **A4 freezes only items that can change** (a record, an array, a Map): a scalar item is a copy, so nothing changes it under the loop. A4 is not limited to held containers, and the freeze lasts while the item is live, as written above.
 
 ## Open questions, decided
 

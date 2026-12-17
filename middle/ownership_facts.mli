@@ -89,12 +89,20 @@ type owned = { is_fixed : bool; shape : Kava_types.shape option }
    the parameters' order (the types empty for an untyped function). *)
 type parameters = { holds : parameter_hold list; shapes : Kava_types.shape option list }
 
+(* A function's result as written: whether it is `own` (`): own T`), and
+   its declared type, if any, and that type as written. *)
+type result = { is_owned : bool; shape : Kava_types.shape option; written : string option }
+
 type facts
 
 (* The reader's facts as tables, each offset taken once: two facts at one
    offset are two nodes sharing it, kava's fault (Invalid_argument), never
    one hiding the other. A lookup never consumes a fact. *)
 val facts : Reader_facts.t -> facts
+
+(* The result of the function written at [position]: not owned and of no
+   type for one with no signature, or a Desugared one. *)
+val result_at : facts -> Lexer.source_position -> result
 
 (* The owned declaration whose name starts at byte [offset]. *)
 val owned_at : facts -> int -> owned option

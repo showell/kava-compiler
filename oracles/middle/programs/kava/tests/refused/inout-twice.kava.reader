@@ -1,56 +1,73 @@
 kava-reader 1
 file	"inout-twice.kava"
-strip_edits	2
+strip_edits	7
 strip_edits	0	{start=110, end=116, text=""}
-strip_edits	1	{start=186, end=192, text=""}
-checked_edits	2
+strip_edits	1	{start=118, end=128, text=""}
+strip_edits	2	{start=132, end=142, text=""}
+strip_edits	3	{start=143, end=149, text=""}
+strip_edits	4	{start=188, end=192, text=""}
+strip_edits	5	{start=201, end=211, text=""}
+strip_edits	6	{start=226, end=232, text=""}
+checked_edits	8
 checked_edits	0	{start=110, end=116, text=""}
-checked_edits	1	{start=186, end=192, text=""}
+checked_edits	1	{start=118, end=128, text=""}
+checked_edits	2	{start=132, end=142, text=""}
+checked_edits	3	{start=143, end=149, text=""}
+checked_edits	4	{start=188, end=192, text=""}
+checked_edits	5	{start=201, end=211, text=""}
+checked_edits	6	{start=218, end=218, text=" if (!((Array.isArray(items) && items.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type items: number[] failed (inout-twice.kava, line 5)\");"}
+checked_edits	7	{start=226, end=232, text=""}
 body_wraps	0
 uses	12
 uses	0	{name="append", index=1, line=2, column=10, role=Bound, code=Ordinary}
 uses	1	{name="xs", index=4, line=2, column=23, role=Bound, code=Ordinary}
-uses	2	{name="ys", index=6, line=2, column=27, role=Bound, code=Ordinary}
-uses	3	{name="y", index=12, line=3, column=14, role=Bound, code=Ordinary}
-uses	4	{name="ys", index=14, line=3, column=19, role=Read, code=Ordinary}
-uses	5	{name="xs", index=16, line=3, column=23, role=Read, code=Ordinary}
-uses	6	{name="push", index=18, line=3, column=26, role=Field, code=Ordinary}
-uses	7	{name="y", index=20, line=3, column=31, role=Read, code=Ordinary}
-uses	8	{name="items", index=25, line=5, column=5, role=Bound, code=Ordinary}
-uses	9	{name="append", index=31, line=6, column=1, role=Read, code=Ordinary}
-uses	10	{name="items", index=34, line=6, column=14, role=Read, code=Ordinary}
-uses	11	{name="items", index=36, line=6, column=21, role=Read, code=Ordinary}
+uses	2	{name="ys", index=10, line=2, column=37, role=Bound, code=Ordinary}
+uses	3	{name="y", index=22, line=3, column=14, role=Bound, code=Ordinary}
+uses	4	{name="ys", index=24, line=3, column=19, role=Read, code=Ordinary}
+uses	5	{name="xs", index=26, line=3, column=23, role=Read, code=Ordinary}
+uses	6	{name="push", index=28, line=3, column=26, role=Field, code=Ordinary}
+uses	7	{name="y", index=30, line=3, column=31, role=Read, code=Ordinary}
+uses	8	{name="items", index=36, line=5, column=9, role=Bound, code=Ordinary}
+uses	9	{name="append", index=46, line=6, column=1, role=Read, code=Ordinary}
+uses	10	{name="items", index=49, line=6, column=14, role=Read, code=Ordinary}
+uses	11	{name="items", index=51, line=6, column=21, role=Read, code=Ordinary}
 constants	1
-constants	0	12
+constants	0	22
 ghost_names	0
 ghost_fields	0
 loops	1
-loops	0	{first=9, past=23}
+loops	0	{first=19, past=33}
 bodies	1
-bodies	0	{first=9, past=23}
+bodies	0	{first=19, past=33}
 loop_bodies	1
-loop_bodies	0	{line=3, first=16, past=23}
+loop_bodies	0	{line=3, first=26, past=33}
 sites	1
-sites	0	{index=18, kind=Called("push")}
+sites	0	{index=28, kind=Called("push")}
 cost_claims	0
 loop_claims	0
 sizes	0
 functions	1
-functions	0	{name="append", first=9, past=23}
+functions	0	{name="append", first=19, past=33}
 bodies_typed	1
-bodies_typed	0	{first=9, past=23, typed=false}
-edge_guards	0
-owned_declared	0
+bodies_typed	0	{first=19, past=33, typed=true}
+edge_guards	1
+edge_guards	0	{name="append", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=2}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type ys: number[]", line=2}]}
+owned_declared	1
+owned_declared	0	{index=36, fixed=false}
 parameter_holds	1
 parameter_holds	0	{site=0, holds=[{name="xs", hold=InOut}, {name="ys", hold=Shared}]}
 argument_holds	1
-argument_holds	0	{index=34, hold=InOut}
+argument_holds	0	{index=49, hold=InOut}
 drafted	0
 contracts	Proved
 contracted_functions	0
-typed_names	0
-signatures	0
-typed_parameters	0
+typed_names	1
+typed_names	0	{index=36, shape=Items(number), text="number[]"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}, {name="ys", shape=Typed(Items(number), "number[]"), rest=false}], result=Void}
+typed_parameters	2
+typed_parameters	0	{index=4, shape=Items(number)}
+typed_parameters	1	{index=10, shape=Items(number)}
 typed_fields	0
 tree_cuts	0
 expects	0

@@ -4,7 +4,7 @@ function push(own xs: number[], x: number): own number[] {
   return xs;
 }
 
-let a = [1, 2, 3];
+own let a = [1, 2, 3];
 let b = push(own a, 4);
 console.log(a);
 console.log(b);

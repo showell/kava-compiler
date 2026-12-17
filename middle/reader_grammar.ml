@@ -481,6 +481,11 @@ and method_rest st (placing : F.placing) =
    result's type read and said, its clauses read, and its contract. *)
 and contract_head st ~site ~name ~parameters ~invariants ~is_constructor =
   F.add_holds st ~site parameters;
+  (* `): own T`: the type reader skips the word, so it is noted here. *)
+  if S.is_punct st ":" && (S.next_token st).kind = Name "own" then begin
+    let offset = Tokens.start_offset (S.tokens st) site in
+    S.record st (fun b -> { b with owned_results = offset :: b.owned_results })
+  end;
   let result = Reader_annotations.result_type st in
   Reader_annotations.check_result_said st ~site ~name ~parameters ~result ~is_constructor;
   Reader_annotations.add_signature st ~site ~parameters ~result;

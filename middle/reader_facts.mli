@@ -188,6 +188,7 @@ type t = {
   owned_declared : owned_declaration list;
   parameter_holds : parameter_holds list;
   argument_holds : argument_hold list;
+  owned_results : int list;  (* each function whose result is written `): own T`, by its written offset *)
   drafted : draft list;
   contracted_functions : contracted list;
   typed_names : typed_name list;

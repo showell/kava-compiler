@@ -39,7 +39,7 @@ n	14	pattern	Leaf
 n	15	1	ToName
 a	16	1	a
 a	16	2	Local	0	1
-a	16	3	7	5
+a	16	3	7	9
 n	14	init	Initialized
 n	17	1	ArrayLit
 n	18	1	Single
@@ -54,8 +54,8 @@ n	18	1	Single
 n	23	1	Number
 a	24	1	4008000000000000
 a	24	2	Integer
-a	18	2	7	9
-a	14	at	7	5
+a	18	2	7	13
+a	14	at	7	9
 n	1	statements	Declare
 a	25	1	Let
 n	25	2	Declarator

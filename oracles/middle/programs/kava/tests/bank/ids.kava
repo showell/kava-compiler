@@ -52,7 +52,7 @@ function checksum(lent accounts: Account[]): i64 {
   return h;
 }
 
-function transfers(own accounts: Account[], inout ledger: Ledger, inout random: Random, from: i64, to: i64): Account[] {
+function transfers(own accounts: Account[], inout ledger: Ledger, inout random: Random, from: i64, to: i64): own Account[] {
   let step: i64 = from;
   while (step < to) {
     const payer: i64 = random.next() % COUNT;

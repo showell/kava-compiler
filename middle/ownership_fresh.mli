@@ -1,0 +1,22 @@
+(* A1's allow-list, its one home (docs/ITEM_LOANS.md, "A1. Anything put
+   into a held value is new"): a value put into a held one (a transfer, T1
+   to T5, which Ownership_walk finds) must be new, a value nothing else
+   names, every item and field of it too, by the design's eight rules; any
+   other is refused, naming it and what would share it, with a fix that
+   compiles. *)
+
+(* Whether a type's values hold a part that can change beneath their top
+   (T5 judges a loan of one): an array of what can change, a record with a
+   field that can, a Map of such values, an instance. *)
+val is_deep : Kava_types.shape option -> bool
+
+(* Rule 8's methods, whose answer an owned array may be given back to it
+   (`ys = ys.filter(...)`): `filter`, `slice`, `toSorted`, `toReversed`. *)
+val is_keeping_method : string -> bool
+
+(* A transfer: [code] put where a value of [shape] goes, [into] naming the
+   place (`ys`, `f`'s parameter `p`); refused unless it is new, at the
+   value's first place or [at]. [given_back] is the owned array an
+   assignment gives back to (rule 8). *)
+val transfer :
+  ?given_back:Binding.t -> into:string -> Ast.expression -> Kava_types.shape option -> at:Lexer.source_position -> Ownership_paths.flow -> unit

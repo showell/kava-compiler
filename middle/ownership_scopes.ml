@@ -57,8 +57,11 @@ let parameters_held (definition : 'name Ast.function_shape) (fact : Ownership_fa
 (* The flow knowing a function's parameters' holds, by its binding
    ([parameters_held]'s). *)
 let callee_known ~name ~slot ~(definition : 'name Ast.function_shape) (flow : flow) =
-  let holds = (parameters_held definition (Ownership_facts.parameters_at (facts flow.walk) definition.position)).holds in
-  (match Ownership_names.variable slot with Some binding -> add_callee flow.walk binding { name; holds } | None -> ());
+  let held = parameters_held definition (Ownership_facts.parameters_at (facts flow.walk) definition.position) in
+  let result = Ownership_facts.result_at (facts flow.walk) definition.position in
+  (match Ownership_names.variable slot with
+   | Some binding -> add_callee flow.walk binding { name; holds = held.holds; shapes = held.shapes; result }
+   | None -> ());
   flow
 
 let hoisted_flow statements flow =

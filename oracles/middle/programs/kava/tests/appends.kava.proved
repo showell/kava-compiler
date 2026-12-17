@@ -1,7 +1,35 @@
 kava-proved 1
-judged	false
+judged	true
 traps	0
 declared-fields	0
-bindings	0
-expressions	0
-signatures	0
+bindings	3
+binding	0	21	11	string
+binding	1	37	9	string
+binding	2	38	11	string
+expressions	20
+expression	0	12	21	Binary	boolean
+expression	1	12	45	Binary	string
+expression	2	24	21	Binary	boolean
+expression	3	25	11	Binary	string
+expression	4	26	16	Binary	boolean
+expression	5	28	19	Member	i64
+expression	6	28	40	Call	number
+expression	7	29	23	Member	i64
+expression	8	29	53	Call	i64
+expression	9	32	3	Binary	string
+expression	10	33	3	Binary	string
+expression	11	34	16	Member	i64
+expression	12	34	28	Member	i64
+expression	13	34	45	Member	i64
+expression	14	34	69	Binary	string
+expression	15	34	74	Member	i64
+expression	16	36	34	Binary	boolean
+expression	17	39	9	Binary	string
+expression	18	43	9	Binary	string
+expression	19	48	21	Binary	boolean
+signatures	5
+signature	0	7	1	"keep"	Unknown	[("text", Unknown)]
+signature	1	11	1	"grown"	Unknown	[("start", Unknown), ("n", Unknown)]
+signature	2	16	1	"lengths"	Unknown	[("table", Unknown)]
+signature	3	17	33	""	Unknown	[("k", Unknown)]
+signature	4	20	1	"main"	Unknown	[]

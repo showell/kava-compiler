@@ -43,7 +43,14 @@ and statement (code : Ast.statement) (flow : flow) : out =
   | Declare (_, declarators) ->
     falling
       (List.fold_left
-         (fun flow (declarator : Ast.declarator) ->
+         (fun (flow : flow) (declarator : Ast.declarator) ->
+           (* T1: an owned declaration's value is new. *)
+           (match (declarator.pattern, declarator.init) with
+            | Leaf (To_name (name, slot, _)), Some tree -> (
+              match Option.bind (variable slot) (tracked flow.path) with
+              | Some ({ mode = Owned | Owned_const; _ } as held) -> Ownership_fresh.transfer ~into:("`" ^ name ^ "`") tree held.shape ~at:declarator.position flow
+              | _ -> ())
+            | _ -> ());
            let flow = match declarator.init with Some tree -> expression tree (Moved (pattern_into declarator.pattern)) flow | None -> flow in
            pattern_declared declarator.pattern flow)
          flow declarators)
@@ -59,6 +66,12 @@ and statement (code : Ast.statement) (flow : flow) : out =
   | For_of loop -> item_loop_out loop flow
   | Block_statement inner -> block inner flow
   | Return tree ->
+    (* T4: a function declared `): own T` returns a new value. *)
+    (match flow.walk.result with
+     | Some { is_owned = true; shape; _ } ->
+       let at = match Ownership_holds.first_place tree with Some place -> place | None -> Lexer.{ line = 0; column = 0; offset = 0; origin = Desugared } in
+       Ownership_fresh.transfer ~into:"this function's `own` result" tree shape ~at flow
+     | _ -> ());
     let _given : flow = expression tree (Moved Returned) flow in
     { falls = None; jumps = [] }
   | Throw (tree, _) ->
@@ -133,6 +146,10 @@ and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
       Some ({ name = held.root.name; binding = held.root.binding } : container), items_shape
     | _ -> (None, None)
   in
+  (match loop.pattern with
+   | Leaf (To_name (_, slot, _)) -> (
+     match variable slot with Some binding -> add_loop_item flow.walk binding (Expression_text.spelling loop.iterable) | None -> ())
+   | _ -> ());
   let pass (head : flow) : pass =
     let declared = pattern_declared loop.pattern head in
     let bound =
@@ -244,9 +261,12 @@ and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.v
   let outer_path = flow.path and outer_walk = flow.walk in
   let fact = Ownership_facts.parameters_at (facts outer_walk) definition.position in
   let scope = Ownership_scopes.scope definition.base definition.locals in
-  let walk = in_function (scope_entered outer_walk scope) definition.number in
+  let walk = in_function (scope_entered outer_walk scope) definition.number ~result:(Ownership_facts.result_at (facts outer_walk) definition.position) in
   captures_entered walk;
   if fact <> None then add_matched walk definition.position.offset;
+  (match definition.parameters.binding with
+   | Plain -> List.iteri (fun number _ -> add_parameter walk (Binding.nth definition.base number)) (Ast.parameter_names definition.parameters)
+   | Patterned _ -> ());
   let inside = Ownership_scopes.parameters_tracked definition fact lent_items { path = outer_path; walk } in
   let bound =
     match definition.parameters.binding with
@@ -435,6 +455,7 @@ and owned_append ~name ~slot ~name_at ~appended_at ~piece ~append flow =
 
 and assignment (target : Ast.target) (operator : Ast.assignment_operator) given (at : Lexer.source_position) (flow : flow) : flow =
   let given_handling = match operator with Combine _ -> Lent | Set | Logically _ -> Moved Stored in
+  (match operator with Combine _ -> () | Set | Logically _ -> stored target given at flow);
   match target with
   | To_name (name, slot, name_at) -> (
     let owned = owned_variable slot flow in
@@ -444,6 +465,11 @@ and assignment (target : Ast.target) (operator : Ast.assignment_operator) given 
       owned_append ~name ~slot ~name_at ~appended_at ~piece ~append:{ name = appended_at; operator = operator_at } flow
     | Combine Add, _ when owned <> None ->
       owned_append ~name ~slot ~name_at ~appended_at:name_at ~piece:given ~append:{ name = name_at; operator = at } flow
+    (* Rule 8: an owned array given its own filter (a copy of some of its
+       items) back keeps what it owned, so the receiver is only read. *)
+    | Set, Call { callee = Member { receiver = Name (_, receiver_slot, _); key; _ }; _ }
+      when Ownership_fresh.is_keeping_method key && owned <> None && variable receiver_slot = owned ->
+      name_assigned ~name ~slot ~at:name_at (expression given Lent flow)
     | Set, _ -> name_assigned ~name ~slot ~at:name_at (expression given (Moved (Bound (variable slot))) flow)
     | Combine _, _ ->
       let read = name_used ~name ~slot ~at:name_at ~handling:Lent flow in
@@ -459,6 +485,59 @@ and assignment (target : Ast.target) (operator : Ast.assignment_operator) given 
     Ownership_holds.change_met ~receiver ~change:"this assignment" ~at flow;
     expression given given_handling (operands receiver Lent key Lent flow)
 
+(* T2 and T3: a value given to an owned variable, or stored into a held
+   value at any depth, is new. *)
+and stored (target : Ast.target) given at (flow : flow) =
+  let into_held receiver reach =
+    let reached =
+      match Ownership_holds.held receiver flow with
+      | Some held -> Some held
+      | None -> Option.map fst (Ownership_holds.part receiver flow)
+    in
+    match reached with
+    | Some reached ->
+      Ownership_fresh.transfer ~into:("`" ^ reached.root.name ^ "`") given (Ownership_holds.reached_shape reached.shape reach) ~at flow
+    | None -> ()
+  in
+  match target with
+  | To_name (name, slot, _) -> (
+    match owned_variable slot flow with
+    | Some binding -> (
+      match tracked flow.path binding with
+      | Some held -> Ownership_fresh.transfer ~given_back:binding ~into:("`" ^ name ^ "`") given held.shape ~at flow
+      | None -> ())
+    | None -> ())
+  | To_member (receiver, key) -> into_held receiver (Field key)
+  | To_index { receiver; _ } -> into_held receiver Item
+
+(* T3 by a method: each argument `push`, `unshift`, `fill` and `splice`
+   put into a held array, and a Map's `set`'s value. *)
+and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reaching) arguments at (flow : flow) =
+  match callee with
+  | Member { key = ("push" | "unshift" | "fill" | "splice" | "set") as method_name; _ } -> (
+    let reached = match receiver.held with Some held -> Some held | None -> Option.map fst receiver.part in
+    match reached with
+    | Some reached ->
+      let into = "`" ^ reached.root.name ^ "`" in
+      let shape : Kava_types.shape option =
+        match (reached.shape, method_name) with
+        | Some (Map_of (_, value)), "set" -> Some value
+        | Some (Array_of item), _ -> Some item
+        | _ -> None
+      in
+      let is_stored number : bool =
+        match method_name with "set" -> number = 1 | "splice" -> number >= 2 | "fill" -> number = 0 | _ -> true
+      in
+      List.iteri
+        (fun number (argument : Ast.element) ->
+          if is_stored number then
+            match argument with
+            | Single tree -> Ownership_fresh.transfer ~into tree shape ~at flow
+            | Spread (tree, spread_at) -> Ownership_fresh.transfer ~into (Array_lit ([ Spread (tree, spread_at) ], spread_at)) (Option.map (fun item -> Kava_types.Array_of item) shape) ~at flow)
+        arguments
+    | None -> ())
+  | _ -> ()
+
 (* A call after its callee is read ([called]; [receiver] is the reaching
    of the spine child the callee was walked by, [flow] the expression's
    entry): each argument in the handling its hold and the callee's
@@ -469,6 +548,8 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
   Ownership_holds.take_met ~callee ~call_at called;
   let visiting = Ownership_holds.visiting ~callee ~receiver ~count:(List.length arguments) in
   let names = lazy (Ownership_handlings.call_names ~callee_ids:(callee_ids ()) ~arguments) in
+  method_stored callee ~receiver arguments call_at called;
+  let declared = match callee with Name (_, slot, _) -> Option.bind (variable slot) (Ownership_paths.callee called.walk) | _ -> None in
   let _, walked =
     List.fold_left
       (fun (number, (walked : flow)) (argument : Ast.element) ->
@@ -520,6 +601,15 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
                | Some binding when Ownership_handlings.is_lent_twice (Lazy.force names) ~number binding ->
                  refused (Printf.sprintf "`%s` is lent for change in this call, and used in it again" written)
                | _ -> ())
+             | _ -> ());
+            (* T5: an argument to an `own` parameter, or lent to one whose
+               type holds a part that can change, is new. *)
+            (match (parameter, declared) with
+             | Some ({ hold = (Owned | Lent | In_out) as held_by; _ } as taking), Some known ->
+               let shape = Option.join (List.nth_opt known.shapes number) in
+               if held_by = Owned || Ownership_fresh.is_deep shape then
+                 let into = Printf.sprintf "`%s`'s parameter `%s`" taking.callee taking.name in
+                 Ownership_fresh.transfer ~into tree shape ~at:(Option.value place ~default:call_at) walked
              | _ -> ());
             expression tree handling walked)
         in

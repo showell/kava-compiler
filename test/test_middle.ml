@@ -699,7 +699,7 @@ let () =
   check "renew makes a variable live again" (status_of (Ownership_paths.renew left (binding 0)) 0 = Some Live);
   check "near miss: renew of a variable not tracked changes nothing" (Ownership_paths.is_same (Ownership_paths.renew left (binding 5)) left);
   (* A loop whose pass spends v0: its head settles with v0 maybe spent. *)
-  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~binding_count:4 in
+  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~binding_count:4 in
   let entry : Ownership_paths.flow = { path = path_of [ tracked 0 Live ]; walk } in
   let passes = ref 0 in
   let out =
@@ -716,7 +716,7 @@ let () =
   (* A scope with no name shares its base with the next scope (F7): open
      around a `try`, it doesn't make a variable of that next scope, closed
      at the `try`, the catch's. *)
-  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~binding_count:4 in
+  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~binding_count:4 in
   let empty_open = Ownership_paths.scope_entered walk { base = binding 2; count = 0 } in
   let inner = Ownership_paths.scope_entered empty_open { base = binding 2; count = 1 } in
   let before = Ownership_paths.spent_count inner in
@@ -918,7 +918,7 @@ let () =
      character read is a value, never a part it lends. *)
   same_text "an owned String(n)'s character is a value" (ownership_outcome "own let s = String(1);\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
   same_text "an owned typeof answer's character is a value" (ownership_outcome "own let s = typeof 1;\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
-  same_text "near miss: an owned name nothing types lends its item" (ownership_outcome "function g() { return \"1\"; }\nown let s = g();\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") 
+  same_text "near miss: an owned name nothing types lends its item" (ownership_outcome "const n = 1;\nown let s = \"\" + n;\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") 
     "found 3:11 `s[...]` is lent by `s`, and this use would keep it: use it in place, or take it out (`s.take(i)`)";
   (* Ownership_walk: an append's two forms, and a move in a loop's body. *)
   same_text "appends: `s = s + x` at its `s` and `+`; `s += x` at the target"
@@ -1896,6 +1896,99 @@ let () =
   same_text "a typed edit inside an expect goes with the expect; one beside it stays"
     (stripped "function h(n: i32): i32 { return divTrunc(n, 2); }\nconst nine: i32 = 9;\nexpect divTrunc(nine, 2) === 4;\nconsole.log(divTrunc(nine, 2));\n")
     "function h(n) { return Math.trunc((n) / ( 2)); }\nconst nine = 9;\n\nconsole.log(Math.trunc((nine) / ( 2)));\n"
+
+(* ---- Ownership_fresh: A1, anything put into a held value is new
+   (docs/ITEM_LOANS.md): each hole the design names (F1-F4, F7-F10) and each
+   case a build must cover, refused, beside its fix, which compiles through
+   the type rules. ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  pair "F1: a Plain parameter given to an owned const"
+    "type P = { n: number, tags: string[] };\nfunction f(xs: P[]): i64 {\n  own const ys: P[] = xs;\n  return ys.length;\n}\nconsole.log(f([]));\n"
+    "type P = { n: number, tags: string[] };\nfunction f(own xs: P[]): i64 {\n  own const ys: P[] = xs;\n  return ys.length;\n}\nconsole.log(f([]));\n"
+    "found 3:23 fact left out: `xs` isn't held, so another name may share it, and `ys` would share it too: take it as an `own` parameter (`own xs`), or build a new value from its fields";
+  pair "F2: a spread of records that can change"
+    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const ys: P[] = [...xs];\n  return ys.length;\n}\nconsole.log(f([]));\n"
+    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const ys: P[] = [];\n  for (const x of xs) ys.push({ n: x.n, tags: [] });\n  return ys.length;\n}\nconsole.log(f([]));\n"
+    "found 3:24 wrong: `...xs` copies items that can change, so `ys` would share them: build a new value from each";
+  pair "F3: a Plain array's loop item pushed into an owned one"
+    "type P = { n: number, tags: string[] };\nconst xs: P[] = [{ n: 1, tags: [] }];\nown const ys: P[] = [];\nfor (const e of xs) ys.push(e);\nconsole.log(ys.length);\n"
+    "type P = { n: number, tags: string[] };\nconst xs: P[] = [{ n: 1, tags: [] }];\nown const ys: P[] = [];\nfor (const e of xs) ys.push({ n: e.n, tags: [] });\nconsole.log(ys.length);\n"
+    "found 4:29 fact left out: `e` is an item of `xs`, which isn't held, so `ys` would share it: build a new value from its fields";
+  pair "F4: one Plain record pushed into a held array"
+    "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const a: P[] = [];\na.push(q);\nconsole.log(a.length);\n"
+    "type P = { n: number, tags: string[] };\nown let q: P = { n: 1, tags: [] };\nown const a: P[] = [];\na.push(own q);\nconsole.log(a.length);\n"
+    "found 4:8 fact left out: `q` isn't held, so another name may share it, and `a` would share it too: hold it (`own let q = ...`, with a new value) and hand it over (`own q`), or build a new value from its fields";
+  pair "F7: an own result that returns a Plain parameter"
+    "type P = { n: number, tags: string[] };\nfunction f(xs: P[]): own P[] {\n  return xs;\n}\nconsole.log(f([]).length);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(own xs: P[]): own P[] {\n  return xs;\n}\nconsole.log(f([]).length);\n"
+    "found 3:10 fact left out: `xs` isn't held, so another name may share it, and this function's `own` result would share it too: take it as an `own` parameter (`own xs`), or build a new value from its fields";
+  pair "F8: a Plain let handed to an own parameter"
+    "type P = { n: number, tags: string[] };\nfunction g(own xs: P[]): i64 {\n  return xs.length;\n}\nlet a: P[] = [];\nconsole.log(g(own a));\n"
+    "type P = { n: number, tags: string[] };\nfunction g(own xs: P[]): i64 {\n  return xs.length;\n}\nown let a: P[] = [];\nconsole.log(g(own a));\n"
+    "found 6:19 fact left out: `a` isn't held, so another name may share it, and `g`'s parameter `xs` would share it too: hold it (`own let a = ...`, with a new value) and hand it over (`own a`), or build a new value from its fields";
+  pair "F9: a spread argument of records that can change"
+    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const a: P[] = [];\n  a.push(...xs);\n  return a.length;\n}\nconsole.log(f([]));\n"
+    "type P = { n: number, tags: string[] };\nfunction f(lent xs: P[]): i64 {\n  own const a: P[] = [];\n  for (const x of xs) a.push({ n: x.n, tags: [] });\n  return a.length;\n}\nconsole.log(f([]));\n"
+    "found 4:10 wrong: `...xs` copies items that can change, so `a` would share them: build a new value from each";
+  pair "F10: an own result from a call whose result isn't own"
+    "type P = { n: number, tags: string[] };\nfunction f(n: i64): own P[] {\n  return n > 0 ? g(n - 1) : [];\n}\nfunction g(n: i64): P[] {\n  return f(n);\n}\nconsole.log(f(2).length);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(n: i64): own P[] {\n  return n > 0 ? g(n - 1) : [];\n}\nfunction g(n: i64): own P[] {\n  return f(n);\n}\nconsole.log(f(2).length);\n"
+    "found 3:18 fact left out: `g`'s result isn't declared new, so this function's `own` result would share it: declare it `): own P[]`";
+  pair "an untyped owned record given a Plain name"
+    "const shared = [1];\nown const r = { x: shared };\nconsole.log(r.x.length);\n"
+    "own const r = { x: [1] };\nconsole.log(r.x.length);\n"
+    "found 2:20 fact left out: `shared` isn't held, so another name may share it, and `r` would share it too: hold it (`own let shared = ...`, with a new value) and hand it over (`own shared`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
+  pair "a Plain let handed over with own: refused where typed (F8), poisoned where untyped"
+    "function keep(own xs: number[][]): i64 {\n  return xs.length;\n}\nlet ys: number[][] = [[1]];\nconsole.log(keep(own ys));\n"
+    "function keep(own xs) {\n  return xs.length;\n}\nlet ys = [[1]];\nconsole.log(keep(own ys));\n"
+    "found 5:22 fact left out: `ys` isn't held, so another name may share it, and `keep`'s parameter `xs` would share it too: hold it (`own let ys = ...`, with a new value) and hand it over (`own ys`), or build a new value from its fields";
+  pair "a logical assignment gives an owned name a Plain value"
+    "let g = [1];\nown let ys = [2];\nys &&= g;\nconsole.log(ys.length);\n"
+    "own let ys = [2];\nys &&= [3];\nconsole.log(ys.length);\n"
+    "found 3:8 fact left out: `g` isn't held, so another name may share it, and `ys` would share it too: hold it (`own let g = ...`, with a new value) and hand it over (`own g`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
+  pair "an own arrow's result counts as new; a Plain arrow's doesn't"
+    "type P = { n: number, tags: string[] };\nconst mk = (): P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nconsole.log(ys.length);\n"
+    "type P = { n: number, tags: string[] };\nconst mk = (): own P => ({ n: 1, tags: [] });\nown const ys: P[] = [];\nys.push(mk());\nconsole.log(ys.length);\n"
+    "found 4:9 fact left out: `mk`'s result isn't declared new, so `ys` would share it: declare it `): own P`";
+  pair "an own method's result counts as new, but not under a builtin's name"
+    "type P = { n: number, tags: string[] };\nclass M {\n  k: number = 0;\n  set(): own P {\n    return { n: this.k, tags: [] };\n  }\n}\nconst m: M = new M();\nown const ys: P[] = [];\nys.push(m.set());\nconsole.log(ys.length);\n"
+    "type P = { n: number, tags: string[] };\nclass M {\n  k: number = 0;\n  made(): own P {\n    return { n: this.k, tags: [] };\n  }\n}\nconst m: M = new M();\nown const ys: P[] = [];\nys.push(m.made());\nconsole.log(ys.length);\n"
+    "found 10:9 fact left out: `m.set()` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
+  pair "a class that may keep what it is given can't be owned"
+    "type P = { n: number, tags: string[] };\nclass Box {\n  items: P[] = [];\n  keep(q: P): void {\n    this.items.push(q);\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
+    "class Box {\n  count: number = 0;\n  bump(): void {\n    this.count += 1;\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
+    "found 9:16 wrong: `new Box(...)` may keep what it is given, since a field of `Box` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so `boxes` can't take it: keep the instance outside it";
+  pair "a Map's entries are each new (the orchestrator's 12-17 decision)"
+    "const xs: number[] = [1];\nown const m: Map<string, number[]> = new Map([[\"a\", xs]]);\nconsole.log(m.size);\n"
+    "own const m: Map<string, number[]> = new Map([[\"a\", [1]]]);\nconsole.log(m.size);\n"
+    "found 2:53 fact left out: `xs` isn't held, so another name may share it, and `m` would share it too: hold it (`own let xs = ...`, with a new value) and hand it over (`own xs`), or build a new value from its fields";
+  pair "a loan of a value that can change takes a held one"
+    "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nconst ps: P[] = [];\nconsole.log(f(lent ps));\n"
+    "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nown const ps: P[] = [];\nconsole.log(f(lent ps));\n"
+    "found 6:20 fact left out: `ps` isn't held, so another name may share it, and `f`'s parameter `ps` would share it too: hold it (`own let ps = ...`, with a new value) and hand it over (`own ps`), or build a new value from its fields";
+  pair "an owned array given another's filter"
+    "const zs = [[1]];\nown let ys = [[2]];\nys = zs.filter((z) => z.length > 0);\nconsole.log(ys.length);\n"
+    "own let ys = [[2]];\nys = ys.filter((y) => y.length > 0);\nconsole.log(ys.length);\n"
+    "found 3:6 fact left out: `zs.filter(a function)` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
+  pair "a store into a held record's field"
+    "type P = { n: number, tags: string[] };\nconst t: string[] = [];\nown const q: P = { n: 1, tags: [] };\nq.tags = t;\nconsole.log(q.tags.length);\n"
+    "type P = { n: number, tags: string[] };\nown const q: P = { n: 1, tags: [] };\nq.tags = [\"a\"];\nconsole.log(q.tags.length);\n"
+    "found 4:10 fact left out: `t` isn't held, so another name may share it, and `q` would share it too: hold it (`own let t = ...`, with a new value) and hand it over (`own t`), or build a new value from its fields";
+  pair "a store into a held record's part, from a part of a Plain value"
+    "type P = { n: number, tags: string[] };\ntype Q = { inner: P };\nconst other: P = { n: 1, tags: [] };\nown const q: Q = { inner: { n: 2, tags: [] } };\nq.inner.tags = other.tags;\nconsole.log(q.inner.n);\n"
+    "type P = { n: number, tags: string[] };\ntype Q = { inner: P };\nconst other: P = { n: 1, tags: [] };\nown const q: Q = { inner: { n: 2, tags: [] } };\nq.inner.tags = [\"a\"];\nconsole.log(q.inner.n);\n"
+    "found 5:16 fact left out: `other.tags` is part of a value that isn't held, so `q` would share it: build a new value from its fields";
+  ()
 
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)
 

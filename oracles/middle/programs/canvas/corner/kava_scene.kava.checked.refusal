@@ -1,1 +1,1 @@
-kava: `px[...]` is lent by `px`, and this use would keep it: use it in place, or take it out (`px.take(i)`) (line 111, column 45)
+kava: fact left out: `raster_black(w, h)` calls a function this program doesn't declare, so kava can't see its result is new, and this function's `own` result could share it: declare the function in this program with its result `): own T`, or build a new value here (line 13, column 9)

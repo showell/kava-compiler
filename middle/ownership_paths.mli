@@ -37,16 +37,17 @@ type scope = { base : Binding.t; count : int }
 
 (* A function the program declares, by its binding: its name and its
    parameters' holds. *)
-type callee = { name : string; holds : Ownership_facts.parameter_hold list }
+type callee = { name : string; holds : Ownership_facts.parameter_hold list; shapes : Kava_types.shape option list; result : Ownership_facts.result }
 
 (* What the walk gathers whatever way it takes: one record for the whole
    walk, never forked, since every branch hands it on to the next. *)
 type gathered
 
-(* Where the walk stands: what it gathers, the code it is in, and the bases
+(* Where the walk stands: what it gathers, the code it is in, the bases
    of the scopes with names open around it (each base its first binding's
-   id, so no two share one). *)
-type walk = private { gathered : gathered; function_scope : owner; open_scopes : Set.Make(Int).t }
+   id, so no two share one), and the result its function declares (None at
+   the top level). *)
+type walk = private { gathered : gathered; function_scope : owner; open_scopes : Set.Make(Int).t; result : Ownership_facts.result option }
 
 (* The walk at a place: its path, and where it stands. *)
 type flow = { path : path; walk : walk }
@@ -63,16 +64,28 @@ type out = { falls : path option; jumps : jump list }
 type pass = { leaving_paths : path list; back_paths : path list; out : out }
 
 (* The walk at a program's start: nothing gathered, at the top level, no
-   scope open. [binding_count] is the program's (Resolve's). *)
-val started : Ownership_facts.facts -> binding_count:int -> walk
+   scope open. [binding_count] is the program's (Resolve's); [classes] are
+   its classes as A1's allow-list reads them. *)
+val started : Ownership_facts.facts -> classes:Ownership_classes.t -> binding_count:int -> walk
 
 val facts : walk -> Ownership_facts.facts
 
 (* The walk inside a scope: the scope open, its bindings known as its. *)
 val scope_entered : walk -> scope -> walk
 
-(* The walk inside the function of this number. *)
-val in_function : walk -> Ast.function_number -> walk
+(* The walk inside the function of this number, whose result is [result]. *)
+val in_function : walk -> Ast.function_number -> result:Ownership_facts.result -> walk
+
+val classes : walk -> Ownership_classes.t
+
+(* A for-of loop's item, by its variable, and its loop's iterable as
+   written; and the iterable of the loop whose item a variable is. *)
+val add_loop_item : walk -> Binding.t -> string -> unit
+val loop_item : walk -> Binding.t -> string option
+
+(* A function's parameter's variable, noted; and whether a variable is one. *)
+val add_parameter : walk -> Binding.t -> unit
+val is_parameter : walk -> Binding.t -> bool
 
 val tracked : path -> Binding.t -> tracked option
 val with_tracked : path -> tracked -> path

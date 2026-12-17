@@ -26,6 +26,7 @@ type building = {
   owned_declared : Reader_facts.owned_declaration list;
   parameter_holds : Reader_facts.parameter_holds list;
   argument_holds : Reader_facts.argument_hold list;
+  owned_results : int list;
   drafted : Reader_facts.draft list;
   contracted_functions : Reader_facts.contracted list;
   typed_names : Reader_facts.typed_name list;
@@ -41,7 +42,7 @@ let nothing_built =
     strip_cuts = []; checked_edits = []; body_wraps = []; uses = []; results_named = []; constants = []; ghost_names = [];
     ghost_fields = []; loops = []; bodies = []; loop_bodies = []; sites = []; cost_claims = []; loop_claim_words = [];
     sized_functions = []; declared_functions = []; bodies_typed = []; edge_guards = []; owned_declared = []; parameter_holds = [];
-    argument_holds = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
+    argument_holds = []; owned_results = []; drafted = []; contracted_functions = []; typed_names = []; signatures = []; typed_parameters = [];
     typed_fields = []; tree_cuts = []; expects = [];
   }
 
@@ -200,7 +201,8 @@ let facts st : Reader_facts.t =
     sites = List.rev b.sites; cost_claims = List.rev b.cost_claims; loop_claim_words = List.rev b.loop_claim_words;
     sized_functions = List.rev b.sized_functions; declared_functions = List.rev b.declared_functions;
     bodies_typed = List.rev b.bodies_typed; edge_guards = List.rev b.edge_guards; owned_declared = List.rev b.owned_declared;
-    parameter_holds = List.rev b.parameter_holds; argument_holds = List.rev b.argument_holds; drafted = List.rev b.drafted;
+    parameter_holds = List.rev b.parameter_holds; argument_holds = List.rev b.argument_holds;
+    owned_results = List.rev b.owned_results; drafted = List.rev b.drafted;
     contracted_functions = List.rev b.contracted_functions; typed_names = List.rev b.typed_names; signatures = List.rev b.signatures;
     typed_parameters = List.rev b.typed_parameters; typed_fields = List.rev b.typed_fields; tree_cuts = List.rev b.tree_cuts;
     expects = List.rev b.expects;

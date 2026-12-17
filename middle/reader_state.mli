@@ -46,6 +46,7 @@ type building = {
   owned_declared : Reader_facts.owned_declaration list;
   parameter_holds : Reader_facts.parameter_holds list;
   argument_holds : Reader_facts.argument_hold list;
+  owned_results : int list;
   drafted : Reader_facts.draft list;
   contracted_functions : Reader_facts.contracted list;
   typed_names : Reader_facts.typed_name list;

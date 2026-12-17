@@ -10,12 +10,12 @@ printer	oracles/roc/ReaderLines.roc	b892f0c7935de9a559d99c50fb4053b31877f993
 printer	oracles/roc/ProvedLines.roc	0a37c368a8fef630722a1f73a4f67d9ad1215ba7
 programs	1602
 files	9612
-digest	241f3ff075289b96c9a5d3c90c59839c
+digest	ee020fe7dae56355d718ac268491f9ac
 strip-js	820
 strip-refusal	782
 checked-js	820
 checked-refusal	782
-found-found	1391
+found-found	1389
 found-refused	tokens	3
 found-refused	reader	54
 found-refused	claims	18
@@ -26,12 +26,12 @@ found-refused	defaults	39
 found-refused	math	9
 found-refused	searches	2
 found-refused	builtins	8
-found-refused	found	45
+found-refused	found	47
 reader-read	1545
 reader-refused	tokens	3
 reader-refused	reader	54
 proved-read	1000
-proved-judged	586
+proved-judged	587
 proved-refused	tokens	3
 proved-refused	reader	54
 proved-refused	claims	18
@@ -42,13 +42,13 @@ proved-refused	defaults	39
 proved-refused	math	9
 proved-refused	searches	2
 proved-refused	builtins	8
-proved-refused	found	45
+proved-refused	found	47
 proved-refused	handovers	2
 proved-refused	block-functions	1
 proved-refused	early-calls	4
 proved-refused	cost	0
 proved-refused	enforced-only	7
-proved-refused	typing	339
+proved-refused	typing	337
 proved-refused	contracts	26
 proved-refused	arity	12
 proved-refused	expects-cut	0

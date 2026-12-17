@@ -4,7 +4,7 @@ function push(    xs          , x        )               {
   return xs;
 }
 
-let a = [1, 2, 3];
+    let a = [1, 2, 3];
 let b = push(    a, 4);
 console.log(a);
 console.log(b);

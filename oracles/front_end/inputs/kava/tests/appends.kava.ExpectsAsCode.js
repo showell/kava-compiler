@@ -35,7 +35,7 @@ function main() {
   console.log(lengths(seen));
   console.log(seen["a"], seen[s] === undefined, counts.size);
   const literal = "kept";
-      let t = literal;
+      let t         = literal;
   t = t + "s";
   console.log(literal, t);
   const n = keep(    s);

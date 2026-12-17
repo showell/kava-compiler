@@ -600,7 +600,7 @@ n	233	init	Initialized
 n	236	1	Name
 a	237	1	literal
 a	237	2	Local	0	3
-a	237	3	38	15
+a	237	3	38	23
 a	233	at	38	11
 n	57	statements	Expression
 n	238	1	Assign

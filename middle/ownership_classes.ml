@@ -1,0 +1,88 @@
+(* What the ownership rules know of a program's classes, for A1's
+   allow-list (docs/ITEM_LOANS.md, rule 4 and rule 7's own methods):
+   ownership_classes.mli says what each part is. *)
+
+module String_set = Set.Make (String)
+
+type made = { statements : Ast.statement list; position : Lexer.source_position }
+
+type t = { makes_new : String_set.t; classes : String_set.t; owned_methods : String_set.t }
+
+(* Every function the tree writes, by its number. *)
+let functions_by_number (tree : Ast.program) =
+  let found = Hashtbl.create 64 in
+  Tree_nodes.iter
+    (fun node ->
+      match node with
+      | An_expression (Function definition) ->
+        Hashtbl.replace found definition.number { statements = definition.statements; position = definition.position }
+      | A_statement (Function_declaration { definition; _ }) ->
+        Hashtbl.replace found definition.number { statements = definition.statements; position = definition.position }
+      | _ -> ())
+    tree.statements;
+  found
+
+let is_scalar (shape : Kava_types.shape) : bool = match shape with Number | Whole _ | Text | Boolean | Big -> true | _ -> false
+
+let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~(is_owned_result : Lexer.source_position -> bool) : t =
+  let functions = functions_by_number resolved.tree in
+  let entries = Class_desugaring.Offset_map.fold (fun _ (entry : Class_desugaring.class_entry) all -> entry :: all) resolved.classes [] in
+  let entry_named name = List.find_opt (fun (entry : Class_desugaring.class_entry) -> entry.class_name = name) entries in
+  (* The class and its ancestors, nearest first; a parent the program
+     doesn't declare ends the list, and the class is then never new. *)
+  let rec lineage name seen =
+    if List.mem name seen then None
+    else
+      match entry_named name with
+      | None -> None
+      | Some entry -> (
+        match entry.parent_name with
+        | None -> Some [ entry ]
+        | Some parent -> Option.map (fun above -> entry :: above) (lineage parent (name :: seen)))
+  in
+  let class_fields name =
+    List.filter_map
+      (fun (field : Reader_facts.typed_field) -> if field.class_name = Some name then Some field.shape else None)
+      reader.typed_fields
+  in
+  let does_nothing number =
+    match Hashtbl.find_opt functions number with
+    | Some made -> made.position.origin = Desugared || made.statements = []
+    | None -> false
+  in
+  let instance_methods (entry : Class_desugaring.class_entry) =
+    List.filter (fun (each : Class_desugaring.class_method) -> not each.is_static) entry.own_methods
+  in
+  let is_made_new name : bool =
+    match lineage name [] with
+    | None -> false
+    | Some line ->
+      let fields = List.concat_map (fun (entry : Class_desugaring.class_entry) -> class_fields entry.class_name) line in
+      let all_scalar = fields <> [] && List.for_all is_scalar fields in
+      let keeps_nothing =
+        List.for_all
+          (fun (entry : Class_desugaring.class_entry) -> instance_methods entry = [] && does_nothing entry.constructor_number)
+          line
+      in
+      all_scalar || keeps_nothing
+  in
+  let classes = String_set.of_list (List.map (fun (entry : Class_desugaring.class_entry) -> entry.class_name) entries) in
+  let makes_new = String_set.filter is_made_new classes in
+  let owned, plain =
+    List.fold_left
+      (fun (owned, plain) (entry : Class_desugaring.class_entry) ->
+        List.fold_left
+          (fun (owned, plain) (each : Class_desugaring.class_method) ->
+            match Hashtbl.find_opt functions each.method_number with
+            | Some made when is_owned_result made.position -> (String_set.add each.method_name owned, plain)
+            | _ -> (owned, String_set.add each.method_name plain))
+          (owned, plain) (instance_methods entry))
+      (String_set.empty, String_set.empty) entries
+  in
+  { makes_new; classes; owned_methods = String_set.diff owned plain }
+
+let none = { makes_new = String_set.empty; classes = String_set.empty; owned_methods = String_set.empty }
+
+let is_class classes name : bool = String_set.mem name classes.classes
+let makes_new classes name = String_set.mem name classes.makes_new
+let is_owned_method classes name : bool = String_set.mem name classes.owned_methods
