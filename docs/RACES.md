@@ -108,6 +108,17 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### Rocco against Roc, middle size, on the prod box, after value records (2026-12-17)
+
+kava-compiler a5fc66a6 (value records, phase 1: records whose identity no program can observe kept off the heap); otherwise as the entry below. Every run matched.
+
+| flags | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|
+| `--no-liftoff` | 0.09 s (22.2%) | 0.11 s (45.5%) | 22% slower, inside the spread |
+| defaults | 0.08 s (25.0%) | 0.08 s (12.5%) | the same, inside the spread |
+
+- **From 3.92x and 5.00x slower to a tie** at this size, one commit apart. At 300 rounds both sides are now mostly start-up, so this size no longer separates them; the middle moves to 3,000 rounds (memory now about 41 KB a round: 128 MiB there), and the full size waits on phase 2 (arrays of values laid out inline), which makes memory flat.
+
 ### Rocco against Roc, middle size, on the prod box, both flag sets: provisional (2026-12-17)
 
 kava-compiler 51f354c4 (item loans part B landed: the frame reads poses by `lent worlds[k]`); Roc 0.1.0_RC1 (rocco_wasm.roc: rocco.roc's definitions with only `main!` made `race_bytes`); node v22.23.2; `run_wasm_race.shale race=rocco size=middle` (300 rounds, 63 nodes, 1000 points), a warm-up and 3 rounds. Every run matched its oracle. Modules: roc-wasm 22,490 bytes, kava-wasm 28,980.
