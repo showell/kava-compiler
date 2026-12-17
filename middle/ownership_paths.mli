@@ -113,6 +113,15 @@ val is_declared_typed : walk -> Binding.t -> bool
 val add_parameter : walk -> Binding.t -> unit
 val is_parameter : walk -> Binding.t -> bool
 
+(* Q8 (Steve, 2026-12-17): the program's own top-level declarations, by
+   their names' places, made once and so left alone; a plain name given an
+   `): own` result, noted (the first in written order is kept); and that
+   first, which Ownership refuses once the walk has refused nothing else. *)
+val add_made_once : walk -> Lexer.source_position -> unit
+val is_made_once : walk -> Lexer.source_position -> bool
+val plain_bound_noted : walk -> Lexer.source_position -> string -> unit
+val plain_bound : walk -> (Lexer.source_position * string) option
+
 val tracked : path -> Binding.t -> tracked option
 val with_tracked : path -> tracked -> path
 

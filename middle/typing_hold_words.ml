@@ -7,8 +7,6 @@ let is_scalar (shape : Kava_types.shape option) : bool = match shape with Some (
 
 let wrong at why : Refusal.t = { rule = Typing; why = Refusal_kinds.said Wrong why; position = at }
 
-let left_out at why : Refusal.t = { rule = Typing; why = Refusal_kinds.said Fact_left_out why; position = at }
-
 let spelled (shape : Kava_types.shape option) = match shape with Some known -> Kava_types.spelling known | None -> "?"
 
 (* A variable's type as typing proved it, if it did. *)
@@ -27,39 +25,19 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
   let functions = Hashtbl.create 32 in
   let calls = ref [] in
   let initializers = Hashtbl.create 32 in
-  (* The program's own top-level declarations, made once: Q8 leaves them
-     alone, since they live as long as the program. *)
-  let made_once = Hashtbl.create 32 in
-  List.iter
-    (fun (statement : Ast.statement) ->
-      match statement with
-      | Declare (_, declarators) ->
-        List.iter
-          (fun (declarator : Ast.declarator) -> match declarator.pattern with Leaf (To_name (_, _, at)) -> Hashtbl.replace made_once at.offset () | _ -> ())
-          declarators
-      | _ -> ())
-    resolved.tree.statements;
-  let declarations = ref [] in
-  let assignments = ref [] in
-  let declared_functions = Hashtbl.create 32 in
   Tree_nodes.iter
     (fun node ->
       match node with
       | An_expression (Function definition) ->
         Hashtbl.replace functions definition.position.offset { name = definition.name; names = definition.parameters.names }
-      | A_statement (Function_declaration { definition; slot }) ->
-        Hashtbl.replace functions definition.position.offset { name = Some definition.name; names = definition.parameters.names };
-        (match slot with Local { binding; _ } -> Hashtbl.replace declared_functions binding definition.position.offset | _ -> ())
-      | An_expression (Assign { target = To_name (name, Local { binding; _ }, _); operator = Set; value; position; _ }) ->
-        assignments := (name, binding, value, position) :: !assignments
+      | A_statement (Function_declaration { definition; _ }) ->
+        Hashtbl.replace functions definition.position.offset { name = Some definition.name; names = definition.parameters.names }
       | An_expression (Call { callee; arguments; _ }) -> calls := (callee, arguments) :: !calls
-      | A_statement (Declare (kind, declarators)) ->
+      | A_statement (Declare (_, declarators)) ->
         List.iter
           (fun (declarator : Ast.declarator) ->
             match (declarator.pattern, declarator.init) with
-            | Leaf (To_name (name, _, at)), Some init ->
-              Hashtbl.replace initializers at.offset init;
-              declarations := (kind, name, at, init) :: !declarations
+            | Leaf (To_name (_, _, at)), Some init -> Hashtbl.replace initializers at.offset init
             | _ -> ())
           declarators
       | _ -> ())
@@ -211,38 +189,6 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
               | _ -> ())))
         arguments)
     !calls;
-  (* Q8 (Steve, 2026-12-17): a call's `): own T` result is the caller's to
-     hold, and a plain name holds nothing, so no one would free it: a
-     declaration (but the program's own top-level ones, made once) or an
-     assignment that gives a plain name such a result is refused. *)
-  let owned_results = Hashtbl.create 32 in
-  List.iter (fun offset -> Hashtbl.replace owned_results offset ()) reader.owned_results;
-  let owned_names = Hashtbl.create 32 in
-  List.iter (fun (owned : Reader_facts.owned_declaration) -> Hashtbl.replace owned_names owned.name_offset ()) reader.owned_declared;
-  let plain_bound name (value : Ast.expression) (at : Lexer.source_position) fix =
-    match value with
-    | Call { callee = Name (called, Local { binding; _ }, _); _ } -> (
-      match Hashtbl.find_opt declared_functions binding with
-      | Some offset when Hashtbl.mem owned_results offset ->
-        add
-          (left_out
-             (Option.value (Ownership_holds.first_place value) ~default:at)
-             (Printf.sprintf "`%s`'s result is `own`, and the plain name `%s` doesn't hold it, so nothing would free it: hold it, %s" called name fix))
-      | _ -> ())
-    | _ -> ()
-  in
-  List.iter
-    (fun ((kind : Ast.binding), name, (at : Lexer.source_position), init) ->
-      if not (Hashtbl.mem owned_names at.offset || Hashtbl.mem made_once at.offset) then
-        plain_bound name init at (Printf.sprintf "`own %s %s = ...`" (match kind with Let -> "let" | Const | Self_name -> "const") name))
-    !declarations;
-  List.iter
-    (fun (name, binding, value, at) ->
-      match Hashtbl.find_opt state.declared_places binding with
-      | Some (place : Lexer.source_position) when not (Hashtbl.mem owned_names place.offset) ->
-        plain_bound name value at (Printf.sprintf "declare it `own let %s`" name)
-      | _ -> ())
-    !assignments;
   List.fold_left
     (fun first (refused : Refusal.t) -> match first with Some (best : Refusal.t) when best.position.offset <= refused.position.offset -> first | _ -> Some refused)
     None !found

@@ -95,6 +95,17 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
   in
   let walk = Ownership_paths.started facts ~classes ~binding_count:resolved.binding_count in
   declared_shapes_noted resolved walk;
+  (* Q8 leaves the program's own top-level declarations alone: made once,
+     they live as long as the program. *)
+  List.iter
+    (fun (statement : Ast.statement) ->
+      match statement with
+      | Declare (_, declarators) ->
+        List.iter
+          (fun (declarator : Ast.declarator) -> match declarator.pattern with Leaf (To_name (_, _, at)) -> Ownership_paths.add_made_once walk at | _ -> ())
+          declarators
+      | _ -> ())
+    resolved.tree.statements;
   try
     let _out : Ownership_paths.out = Ownership_walk.block resolved.tree { path = Ownership_paths.empty_path; walk } in
     match List.find_opt (fun offset -> not (Ownership_paths.is_matched walk offset)) (Ownership_facts.parameter_offsets facts) with
@@ -102,7 +113,10 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
       (* The reader read a function's holds where the parse finds no
          function: kava's bug, not the program's (C4). *)
       invalid_arg (Printf.sprintf "Ownership.found: the parameters' holds at byte %d match no function, a fault of kava's own" offset)
-    | None -> Ok (Ownership_paths.found walk, Ownership_paths.owned_spends walk)
+    | None -> (
+      match Ownership_paths.plain_bound walk with
+      | Some (at, why) -> Error { Refusal.rule = Ownership; why; position = at }
+      | None -> Ok (Ownership_paths.found walk, Ownership_paths.owned_spends walk))
   with Ownership_names.Refused refusal -> Error refusal
 
 let found reader resolved = Result.map fst (found_with_spends reader resolved)

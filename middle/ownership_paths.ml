@@ -141,6 +141,11 @@ type gathered = {
   mutable captured_frames : captured_frame list;
   (* Each binding's scope's base, filled as each scope is entered. *)
   scope_bases : Binding.t option array;
+  (* Q8: the program's own top-level declarations, by their names'
+     offsets, made once; and the first plain name given an `): own` result,
+     in written order, refused once the walk finds nothing else. *)
+  made_once : (int, unit) Hashtbl.t;
+  mutable plain_bound : (Lexer.source_position * string) option;
 }
 
 type walk = { gathered : gathered; function_scope : owner; open_scopes : Int_set.t; result : Ownership_facts.result option }
@@ -157,7 +162,7 @@ let started facts ~classes ~binding_count =
     { facts; classes; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; declared_shapes = Hashtbl.create 16; untyped_maps = Hashtbl.create 16; declared_typed = Hashtbl.create 16; loans = Hashtbl.create 16; bare_items = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
       held = appender (); held_seen = Hashtbl.create 16; handovers = appender (); handover_seen = Hashtbl.create 16; spent = appender ();
       callees = Hashtbl.create 16; matched = Hashtbl.create 16; captured_frames = [ captured_frame () ];
-      scope_bases = Array.make binding_count None }
+      scope_bases = Array.make binding_count None; made_once = Hashtbl.create 16; plain_bound = None }
   in
   { gathered; function_scope = Top_level; open_scopes = Int_set.empty; result = None }
 
@@ -189,6 +194,15 @@ let add_declared_typed walk binding = Hashtbl.replace walk.gathered.declared_typ
 let is_declared_typed walk binding : bool = Hashtbl.mem walk.gathered.declared_typed (Binding.to_int binding)
 let add_parameter walk binding = Hashtbl.replace walk.gathered.parameters (Binding.to_int binding) ()
 let is_parameter walk binding : bool = Hashtbl.mem walk.gathered.parameters (Binding.to_int binding)
+let add_made_once walk (at : Lexer.source_position) = Hashtbl.replace walk.gathered.made_once at.offset ()
+let is_made_once walk (at : Lexer.source_position) : bool = Hashtbl.mem walk.gathered.made_once at.offset
+
+let plain_bound_noted walk (at : Lexer.source_position) why =
+  match walk.gathered.plain_bound with
+  | Some ((first : Lexer.source_position), _) when first.offset <= at.offset -> ()
+  | _ -> walk.gathered.plain_bound <- Some (at, why)
+
+let plain_bound walk = walk.gathered.plain_bound
 
 let tracked path binding = found_tracked (Binding.to_int binding) path
 let with_tracked path (tracked : tracked) = with_id (Binding.to_int tracked.binding) tracked path

@@ -40,16 +40,20 @@ and statements codes (flow : flow) : out =
 and statement (code : Ast.statement) (flow : flow) : out =
   match code with
   | Expression tree -> falling (expression tree Lent flow)
-  | Declare (_, declarators) ->
+  | Declare (kind, declarators) ->
     falling
       (List.fold_left
          (fun (flow : flow) (declarator : Ast.declarator) ->
            (* T1: an owned declaration's value is new. *)
            (match (declarator.pattern, declarator.init) with
-            | Leaf (To_name (name, slot, _)), Some tree -> (
+            | Leaf (To_name (name, slot, name_at)), Some tree -> (
               match Option.bind (variable slot) (tracked flow.path) with
               | Some ({ mode = Owned | Owned_const; _ } as held) -> Ownership_fresh.transfer ~into:("`" ^ name ^ "`") tree held.shape ~at:declarator.position flow
-              | _ -> ())
+              | _ when is_made_once flow.walk name_at -> ()
+              | _ ->
+                (* Q8: a plain name given an `): own` result. *)
+                let word = match kind with Let -> "let" | Const | Self_name -> "const" in
+                Ownership_fresh.plain_bound ~name ~fix:(Printf.sprintf "`own %s %s = ...`" word name) tree ~at:declarator.position flow)
             | _ -> ());
            let flow = match declarator.init with Some tree -> expression tree (Moved (pattern_into declarator.pattern)) flow | None -> flow in
            pattern_declared declarator.pattern flow)
@@ -621,7 +625,12 @@ and stored (target : Ast.target) given at (flow : flow) =
       match tracked flow.path binding with
       | Some held -> Ownership_fresh.transfer ~given_back:binding ~into:("`" ^ name ^ "`") given held.shape ~at flow
       | None -> ())
-    | None -> ())
+    | None -> (
+      (* Q8: a plain variable (not a parameter) given an `): own` result. *)
+      match variable slot with
+      | Some binding when not (is_parameter flow.walk binding) ->
+        Ownership_fresh.plain_bound ~name ~fix:(Printf.sprintf "declare it `own let %s`" name) given ~at flow
+      | _ -> ()))
   | To_member (receiver, key) -> into_held receiver (Field key)
   | To_index { receiver; _ } -> into_held receiver Item
 

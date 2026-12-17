@@ -2163,19 +2163,23 @@ let () =
   pair "Q8: an own result bound to a plain const"
     (in_main "  const p = made(1);\n  console.log(p.tags.length);\n")
     (in_main "  own const p = made(1);\n  console.log(p.tags.length);\n")
-    "typing 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
+    "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   pair "Q8: an own result bound to a plain let"
     (in_main "  let p: P = made(1);\n  console.log(p.tags.length);\n")
     (in_main "  own let p: P = made(1);\n  console.log(p.tags.length);\n")
-    "typing 6:14 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own let p = ...`";
+    "found 6:14 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own let p = ...`";
   pair "Q8: an own result given to a plain let"
     (in_main "  let p: P = { tags: [] };\n  p = made(2);\n  console.log(p.tags.length);\n")
     (in_main "  own let p: P = { tags: [] };\n  p = made(2);\n  console.log(p.tags.length);\n")
-    "typing 7:7 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
+    "found 7:7 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
+  pair "Q8 comes after the walk's other refusals: a spent name refused first"
+    (made ^ "function keep(own ps: P[]): own P[] {\n  return ps;\n}\nfunction main(): void {\n  own const a: P[] = [];\n  const b = keep(own a);\n  console.log(a.length, b.length);\n}\nmain();\n")
+    (made ^ "function keep(own ps: P[]): own P[] {\n  return ps;\n}\nfunction main(): void {\n  own const a: P[] = [];\n  own const b = keep(own a);\n  console.log(b.length);\n}\nmain();\n")
+    "found 11:15 `a` is spent: it was handed over at line 10";
   pair "Q8: a top-level declaration is made once, but one in a top-level loop is made each pass"
     (made ^ "for (let i: i64 = 0; i < 2; i++) {\n  const p = made(i);\n  console.log(p.tags.length);\n}\n")
     (made ^ "const p = made(1);\nconsole.log(p.tags.length);\n")
-    "typing 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
+    "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   ()
 
 (* ---- Item loans review: the stores, loans, copies and C's arguments the first code review named, each refused beside its fix ---- *)

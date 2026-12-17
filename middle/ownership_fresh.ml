@@ -254,3 +254,20 @@ let transfer ?given_back ?lending ~into (code : Ast.expression) (shape : Kava_ty
   match shared_refusal ?given_back ?lending code shape ~into flow with
   | Some refused -> Ownership_names.refuse (Option.value refused.at ~default:at) refused.why
   | None -> ()
+
+(* Q8 (Steve, 2026-12-17): a call's `): own T` result is the caller's to
+   hold, and a plain name holds nothing, so nothing would free it. [code]
+   given to the plain name [name] is noted when it calls a function whose
+   result is `own` (Ownership_facts.result_at, through the callee the walk
+   knows), with [fix]; Ownership refuses the first noted once the walk has
+   refused nothing else, so every other ownership refusal comes first. *)
+let plain_bound ~name ~fix (code : Ast.expression) ~(at : Lexer.source_position) (flow : flow) =
+  match code with
+  | Call { callee = Name (called, slot, _); _ } -> (
+    match Option.bind (Ownership_names.variable slot) (callee flow.walk) with
+    | Some { result = { is_owned = true; _ }; _ } ->
+      plain_bound_noted flow.walk
+        (Option.value (Ownership_holds.first_place code) ~default:at)
+        (fact (Printf.sprintf "`%s`'s result is `own`, and the plain name `%s` doesn't hold it, so nothing would free it: hold it, %s" called name fix))
+    | _ -> ())
+  | _ -> ()

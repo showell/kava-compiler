@@ -22,3 +22,8 @@ val is_keeping_method : string -> bool
    over. *)
 val transfer :
   ?given_back:Binding.t -> ?lending:string -> into:string -> Ast.expression -> Kava_types.shape option -> at:Lexer.source_position -> Ownership_paths.flow -> unit
+
+(* Q8 (Steve, 2026-12-17): notes [code], given to the plain name [name],
+   when it calls a function declared `): own T`; [fix] says how to hold
+   it. Ownership refuses the first noted after the walk. *)
+val plain_bound : name:string -> fix:string -> Ast.expression -> at:Lexer.source_position -> Ownership_paths.flow -> unit
