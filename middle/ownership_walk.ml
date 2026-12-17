@@ -429,14 +429,14 @@ and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.v
       let flow = List.fold_left (fun flow (item : Ast.defaulted_pattern) -> pattern_declared item.pattern flow) inside items in
       (match rest with Some inner -> pattern_declared inner flow | None -> flow)
   in
-  let loans = global_loans outer_walk in
-  let outer_function = Ownership_global_loans.function_entered loans definition.position in
+  let hooks = loan_hooks outer_walk in
+  let outer_function = hooks.function_entered definition.position in
   let _body : out = statements definition.statements bound in
-  Ownership_global_loans.function_left loans outer_function;
+  hooks.function_left outer_function;
   List.fold_left
     (fun (after : flow) binding ->
       match tracked outer_path binding with
-      | _ when Ownership_global_loans.is_loan loans ~function_at:definition.position binding ->
+      | _ when hooks.loan_of_read ~function_at:definition.position binding ->
         (* A global loan: read in place for the program's whole run, never
            spent here (Ownership_global_loans judges it). *)
         after

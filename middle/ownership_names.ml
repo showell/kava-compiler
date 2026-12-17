@@ -31,7 +31,7 @@ let name_used ~name ~slot ~(at : Lexer.source_position) ~handling (flow : flow) 
   | None -> flow
   | Some binding
     when match handling with
-         | Moved into | Handed into -> Ownership_global_loans.handed_inside (global_loans walk) binding ~name ~at ~into
+         | Moved into | Handed into -> (loan_hooks walk).handed_inside binding ~name ~at ~into
          | _ -> false ->
     (* A loaned variable handed over in a top-level function: noted there,
        refused after the walk, whatever the order of the lines. *)

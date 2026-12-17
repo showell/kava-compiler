@@ -7,7 +7,9 @@ type t
 (* The facts of a program's top-level [statements], before the walk: its
    top-level functions and owned variables ([is_owned_at], by a name's
    offset), which functions name each variable (its lenders), and which may
-   change it, themselves or through the calls they make ([is_changing]: a
+   change it, themselves (Ownership_freeze.changes, through any route a
+   change may reach it by, a loop's or a callback's item included) or
+   through the calls they make ([is_changing]: a
    method that changes what it is called on; [is_builtin_method]: a method
    no program function answers; [argument_hold]: an argument's hold, by its
    first token's offset). *)
@@ -18,9 +20,6 @@ val made :
   is_builtin_method:(string -> bool) ->
   argument_hold:(int -> Kava_types.hold) ->
   t
-
-(* No program's facts: nothing is a loan (the unit tests' walks). *)
-val none : unit -> t
 
 (* Whether the read of [binding] by the function defined at [function_at]
    is a loan: a top-level function and a top-level owned variable. *)
@@ -34,7 +33,11 @@ val function_left : t -> string option -> unit
 (* Whether [binding], handed over at [at] into [into], is a top-level owned
    variable handed over inside a top-level function: noted, refused by
    [refusal] whatever the order of the lines. *)
-val handed_inside : t -> Binding.t -> name:string -> at:Lexer.source_position -> into:Ownership_facts.into -> bool
+val handed_inside_noted : t -> Binding.t -> name:string -> at:Lexer.source_position -> into:Ownership_facts.into -> bool
+
+(* The hooks the walk is given (Ownership_paths.loan_hooks): [is_loan],
+   [function_entered], [function_left], [handed_inside_noted]. *)
+val hooks : t -> Ownership_paths.loan_hooks
 
 (* The rule's refusal after the walk, the first in written order: a loaned
    variable's handover, return or capture ([handovers], the walk's, and

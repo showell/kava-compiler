@@ -105,6 +105,16 @@ let since appender length =
    each once. *)
 type captured_frame = { used : Binding.t appender; seen : (int, unit) Hashtbl.t }
 
+type loan_hooks = {
+  loan_of_read : function_at:Lexer.source_position -> Binding.t -> bool;
+  function_entered : Lexer.source_position -> string option;
+  function_left : string option -> unit;
+  handed_inside : Binding.t -> name:string -> at:Lexer.source_position -> into:Ownership_facts.into -> bool;
+}
+
+let loanless_hooks =
+  { loan_of_read = (fun ~function_at:_ _ -> false); function_entered = (fun _ -> None); function_left = (fun _ -> ()); handed_inside = (fun _ ~name:_ ~at:_ ~into:_ -> false) }
+
 type gathered = {
   facts : Ownership_facts.facts;
   classes : Ownership_classes.t;
@@ -145,8 +155,8 @@ type gathered = {
      in written order, refused once the walk finds nothing else. *)
   made_once : (int, unit) Hashtbl.t;
   mutable plain_bound : (Lexer.source_position * string) option;
-  (* Global loans (Steve, 2026-12-17): Ownership_global_loans' facts. *)
-  global_loans : Ownership_global_loans.t;
+  (* Global loans (Steve, 2026-12-17): Ownership_global_loans' hooks. *)
+  global_loan_hooks : loan_hooks;
 }
 
 type walk = { gathered : gathered; function_scope : owner; open_scopes : Int_set.t; result : Ownership_facts.result option }
@@ -158,13 +168,13 @@ type pass = { leaving_paths : path list; back_paths : path list; out : out }
 
 let captured_frame () = { used = appender (); seen = Hashtbl.create 8 }
 
-let started facts ~classes ~global_loans ~binding_count =
+let started facts ~classes ~loan_hooks ~binding_count =
   let gathered =
     { facts; classes; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; declared_shapes = Hashtbl.create 16; untyped_maps = Hashtbl.create 16; declared_typed = Hashtbl.create 16; loans = Hashtbl.create 16; bare_items = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
       held = appender (); held_seen = Hashtbl.create 16; handovers = appender (); handover_seen = Hashtbl.create 16; spent = appender ();
       callees = Hashtbl.create 16; matched = Hashtbl.create 16; captured_frames = [ captured_frame () ];
       scope_bases = Array.make binding_count None; made_once = Hashtbl.create 16; plain_bound = None;
-      global_loans }
+      global_loan_hooks = loan_hooks }
   in
   { gathered; function_scope = Top_level; open_scopes = Int_set.empty; result = None }
 
@@ -206,7 +216,7 @@ let plain_bound_noted walk (at : Lexer.source_position) why =
 
 let plain_bound walk = walk.gathered.plain_bound
 
-let global_loans walk = walk.gathered.global_loans
+let loan_hooks walk = walk.gathered.global_loan_hooks
 
 let tracked path binding = found_tracked (Binding.to_int binding) path
 let with_tracked path (tracked : tracked) = with_id (Binding.to_int tracked.binding) tracked path

@@ -76,7 +76,20 @@ type pass = { leaving_paths : path list; back_paths : path list; out : out }
 (* The walk at a program's start: nothing gathered, at the top level, no
    scope open. [binding_count] is the program's (Resolve's); [classes] are
    its classes as A1's allow-list reads them. *)
-val started : Ownership_facts.facts -> classes:Ownership_classes.t -> global_loans:Ownership_global_loans.t -> binding_count:int -> walk
+(* The walk's hooks into Ownership_global_loans, the global loans' one
+   home (Ownership_global_loans.hooks; [loanless_hooks] for none): whether a
+   function's read of a variable is a loan, the walk entering and leaving
+   a function, and a handover met inside a top-level function, noted there. *)
+type loan_hooks = {
+  loan_of_read : function_at:Lexer.source_position -> Binding.t -> bool;
+  function_entered : Lexer.source_position -> string option;
+  function_left : string option -> unit;
+  handed_inside : Binding.t -> name:string -> at:Lexer.source_position -> into:Ownership_facts.into -> bool;
+}
+
+val loanless_hooks : loan_hooks
+
+val started : Ownership_facts.facts -> classes:Ownership_classes.t -> loan_hooks:loan_hooks -> binding_count:int -> walk
 
 val facts : walk -> Ownership_facts.facts
 
@@ -122,9 +135,9 @@ val is_made_once : walk -> Lexer.source_position -> bool
 val plain_bound_noted : walk -> Lexer.source_position -> string -> unit
 val plain_bound : walk -> (Lexer.source_position * string) option
 
-(* Global loans (Steve, 2026-12-17): the rule's facts and its record of
-   the walk (Ownership_global_loans, its one home). *)
-val global_loans : walk -> Ownership_global_loans.t
+(* Global loans (Steve, 2026-12-17): what the walk asks and tells the
+   rule's one home, Ownership_global_loans (its hooks). *)
+val loan_hooks : walk -> loan_hooks
 
 val tracked : path -> Binding.t -> tracked option
 val with_tracked : path -> tracked -> path

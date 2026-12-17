@@ -108,7 +108,7 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
       ~is_owned_at:(fun offset -> Ownership_facts.owned_at facts offset <> None)
       ~is_changing:(fun name -> Ownership_holds.is_changing_method name || Ownership_classes.is_changing_method classes name) ~is_builtin_method ~argument_hold
   in
-  let walk = Ownership_paths.started facts ~classes ~global_loans ~binding_count:resolved.binding_count in
+  let walk = Ownership_paths.started facts ~classes ~loan_hooks:(Ownership_global_loans.hooks global_loans) ~binding_count:resolved.binding_count in
   declared_shapes_noted resolved walk;
   (* Q8 leaves the program's own top-level declarations alone: made once,
      they live as long as the program. *)

@@ -699,7 +699,7 @@ let () =
   check "renew makes a variable live again" (status_of (Ownership_paths.renew left (binding 0)) 0 = Some Live);
   check "near miss: renew of a variable not tracked changes nothing" (Ownership_paths.is_same (Ownership_paths.renew left (binding 5)) left);
   (* A loop whose pass spends v0: its head settles with v0 maybe spent. *)
-  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~global_loans:(Ownership_global_loans.none ()) ~binding_count:4 in
+  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
   let entry : Ownership_paths.flow = { path = path_of [ tracked 0 Live ]; walk } in
   let passes = ref 0 in
   let out =
@@ -716,7 +716,7 @@ let () =
   (* A scope with no name shares its base with the next scope (F7): open
      around a `try`, it doesn't make a variable of that next scope, closed
      at the `try`, the catch's. *)
-  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~global_loans:(Ownership_global_loans.none ()) ~binding_count:4 in
+  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~classes:Ownership_classes.none ~loan_hooks:Ownership_paths.loanless_hooks ~binding_count:4 in
   let empty_open = Ownership_paths.scope_entered walk { base = binding 2; count = 0 } in
   let inner = Ownership_paths.scope_entered empty_open { base = binding 2; count = 1 } in
   let before = Ownership_paths.spent_count inner in
@@ -2289,6 +2289,10 @@ let () =
     (outcome
        "type R = { s: string, xs: string[] };\nown let g: R[] = [{ s: \"a\", xs: [\"p\"] }, { s: \"b\", xs: [\"q\"] }];\nfunction swap(): void {\n  g[1] = { s: \"z\", xs: [] };\n}\nfunction f(lent it: R): i64 {\n  swap();\n  return it.xs.length;\n}\nconsole.log(f(lent g[1]));\n")
     "found 10:20 `lent g[1]` lends `g` across a call that may reach `swap`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
+  same_text "global loans: a change through a loop's item counts as a change of the global (R1)"
+    (outcome
+       "type R = { s: string, xs: string[] };\nown let g: R[] = [{ s: \"a\", xs: [\"p\"] }, { s: \"b\", xs: [\"q\"] }];\nfunction clear(inout r: R): void {\n  r.xs = [\"z\"];\n}\nfunction swap(): void {\n  for (const r of g) {\n    clear(inout r);\n  }\n}\nfunction f(lent xs: string[]): i64 {\n  swap();\n  return xs.length;\n}\nconsole.log(f(lent g[1].xs));\n")
+    "found 15:20 `lent g[1].xs` lends `g` across a call that may reach `swap`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
   same_text "global loans: `inout g` to a function that changes g by name too (F3)"
     (outcome (declared ^ "function f(inout xs: i64[]): i64 {\n  g.push(1);\n  xs.push(2);\n  return xs.length;\n}\nconsole.log(f(inout g));\n"))
     "found 7:21 `inout g` lends `g` across a call that may reach `f`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";

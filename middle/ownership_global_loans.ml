@@ -24,7 +24,7 @@ open Ast
 type t = {
   top_functions : (int, string) Hashtbl.t;  (* a top-level function's name, by its definition's offset *)
   function_names : (int, string) Hashtbl.t;  (* a top-level function's name, by its binding's id *)
-  owned : (int, string) Hashtbl.t;  (* a top-level owned variable's name, by its binding's id *)
+  owned : (int, string * Binding.t) Hashtbl.t;  (* a top-level owned variable's name and binding, by its binding's id *)
   lenders : (int, string) Hashtbl.t;  (* a loaned variable's first reader, by its id *)
   changers : (int * int, string) Hashtbl.t;  (* (function's binding id, variable's id): the function that changes it, which it reaches *)
   any_changer : (int, string) Hashtbl.t;  (* a variable some function changes: the first such function *)
@@ -60,33 +60,71 @@ let target t ~is_builtin_method (callee : expression) : target =
 
 let statements_of_expression code = [ Expression code ]
 
-(* The variables [statements] change themselves, given to [changed]. *)
-let direct_changes t ~is_changing ~argument_hold statements changed =
-  let part code = match owned_root t code with Some (_, binding, _) -> changed binding | None -> () in
+(* The containers each variable is an item of, nearest first, at any
+   depth: a for-of's item variable is an item of what its iterable may
+   reach, and a callback's first parameter an item of what its method's
+   receiver may reach (Ownership_freeze.roots, the one home of what an
+   expression may reach), so an item of an item reaches both. *)
+let item_containers (statements : statement list) : Binding.t -> Binding.t list =
+  let direct = Hashtbl.create 16 in
+  let add item containers = if containers <> [] then Hashtbl.replace direct (id item) (Long_lists.append containers (Option.value ~default:[] (Hashtbl.find_opt direct (id item)))) in
   Tree_nodes.iter
     (fun node ->
       match node with
-      | Tree_nodes.An_expression (Assign { target = To_name (_, slot, _); _ }) -> Option.iter (fun b -> if Hashtbl.mem t.owned (id b) then changed b) (local slot)
-      | An_expression (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; _ })
-      | An_expression (Update { target = To_member (receiver, _) | To_index { receiver; _ }; _ }) ->
-        part receiver
-      | An_expression (Call { callee = Member { receiver; key; _ }; _ }) when is_changing key -> part receiver
-      | An_expression (Call { arguments; _ }) ->
-        List.iter
-          (fun (argument : element) ->
-            match argument with
-            | Single code -> (
-              match owned_root t code with Some (_, binding, at) when argument_hold at.offset = Kava_types.In_out -> changed binding | _ -> ())
-            | Spread _ -> ())
-          arguments
+      | Tree_nodes.A_statement (For_of loop) -> (
+        match loop.pattern with Leaf (To_name (_, slot, _)) -> Option.iter (fun item -> add item (Ownership_freeze.roots loop.iterable)) (local slot) | _ -> ())
+      | An_expression (Call { callee; arguments; _ }) -> (
+        match Ownership_freeze.called_method callee with
+        | Some (receiver, _, _) ->
+          List.iter
+            (fun (argument : element) ->
+              match argument with
+              | Single (Function definition) when definition.parameters.names <> [] -> add (Binding.nth definition.base 0) (Ownership_freeze.roots receiver)
+              | _ -> ())
+            arguments
+        | None -> ())
       | _ -> ())
-    statements
+    statements;
+  fun binding ->
+    let seen = Hashtbl.create 8 and found = ref [] in
+    let rec up b =
+      List.iter
+        (fun container ->
+          if not (Hashtbl.mem seen (id container)) then begin
+            Hashtbl.add seen (id container) ();
+            found := container :: !found;
+            up container
+          end)
+        (Option.value ~default:[] (Hashtbl.find_opt direct (id b)))
+    in
+    up binding;
+    List.rev !found
+
+(* Whether [statements] change the top-level owned [variable] themselves:
+   a new value for its name, or any change Ownership_freeze.changes finds
+   of it (a store at any depth, a changing method, an `inout` or `own`
+   argument), through any route it may be reached by, its items' included. *)
+let changes_itself ~(judged : Ownership_freeze.judged) statements variable : bool =
+  let renamed = ref false in
+  Tree_nodes.iter
+    (fun node ->
+      match node with
+      | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); _ }) when Binding.compare binding variable = 0 -> renamed := true
+      | _ -> ())
+    statements;
+  !renamed || Ownership_freeze.changes ~frozen:(variable, []) ~judged statements <> []
 
 (* The calls [statements] make, each given to [called]. *)
 let calls statements called =
   Tree_nodes.iter (fun node -> match node with Tree_nodes.An_expression (Call { callee; _ } | Optional_call { callee; _ }) -> called callee | _ -> ()) statements
 
 let made ~(statements : statement list) ~(is_owned_at : int -> bool) ~(is_changing : string -> bool) ~(is_builtin_method : string -> bool) ~argument_hold : t =
+  let judged : Ownership_freeze.judged =
+    { argument_hold = (fun (at : Lexer.source_position) -> argument_hold at.offset);
+      item_roots = item_containers statements;
+      program_method_changes = is_changing;
+      may_change_bare = (fun ~callee:_ ~number:_ -> false) }
+  in
   let t =
     { top_functions = Hashtbl.create 16; function_names = Hashtbl.create 16; owned = Hashtbl.create 16; lenders = Hashtbl.create 16;
       changers = Hashtbl.create 16; any_changer = Hashtbl.create 16; open_function = None; handed_inside = [] }
@@ -99,7 +137,7 @@ let made ~(statements : statement list) ~(is_owned_at : int -> bool) ~(is_changi
         List.iter
           (fun (declarator : declarator) ->
             match declarator.pattern with
-            | Leaf (To_name (name, slot, at)) when is_owned_at at.offset -> Option.iter (fun b -> Hashtbl.replace t.owned (id b) name) (local slot)
+            | Leaf (To_name (name, slot, at)) when is_owned_at at.offset -> Option.iter (fun b -> Hashtbl.replace t.owned (id b) (name, b)) (local slot)
             | _ -> ())
           declarators
       | Function_declaration { definition; slot } ->
@@ -126,11 +164,23 @@ let made ~(statements : statement list) ~(is_owned_at : int -> bool) ~(is_changi
   (* Each function's own changes, then what its calls reach, to a fixed
      point: a function reaches a change when a function it calls does, or
      when it calls what this can't name and any function changes it. *)
+  (* Each function's own changes, of each variable it names. *)
   List.iter
     (fun (f, (definition : declared_function)) ->
-      direct_changes t ~is_changing ~argument_hold definition.statements (fun b ->
-          if not (Hashtbl.mem t.changers (f, id b)) then Hashtbl.replace t.changers (f, id b) definition.name;
-          if not (Hashtbl.mem t.any_changer (id b)) then Hashtbl.replace t.any_changer (id b) definition.name))
+      let named = Hashtbl.create 8 in
+      Tree_nodes.iter
+        (fun node ->
+          match node with
+          | Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) when Hashtbl.mem t.owned (id binding) -> Hashtbl.replace named (id binding) binding
+          | _ -> ())
+        definition.statements;
+      Hashtbl.iter
+        (fun v variable ->
+          if changes_itself ~judged definition.statements variable then begin
+            if not (Hashtbl.mem t.changers (f, v)) then Hashtbl.replace t.changers (f, v) definition.name;
+            if not (Hashtbl.mem t.any_changer v) then Hashtbl.replace t.any_changer v definition.name
+          end)
+        named)
     functions;
   (* The callers of each function, by its id, and the functions making a
      call this can't name. *)
@@ -165,10 +215,6 @@ let made ~(statements : statement list) ~(is_owned_at : int -> bool) ~(is_changi
     (Hashtbl.copy t.any_changer);
   t
 
-let none () : t =
-  { top_functions = Hashtbl.create 1; function_names = Hashtbl.create 1; owned = Hashtbl.create 1; lenders = Hashtbl.create 1;
-    changers = Hashtbl.create 1; any_changer = Hashtbl.create 1; open_function = None; handed_inside = [] }
-
 let is_loan t ~(function_at : Lexer.source_position) binding : bool = Hashtbl.mem t.top_functions function_at.offset && Hashtbl.mem t.owned (id binding)
 
 let function_entered t (definition_at : Lexer.source_position) =
@@ -178,7 +224,7 @@ let function_entered t (definition_at : Lexer.source_position) =
 
 let function_left t outer = t.open_function <- outer
 
-let handed_inside t binding ~name ~(at : Lexer.source_position) ~(into : Ownership_facts.into) : bool =
+let handed_inside_noted t binding ~name ~(at : Lexer.source_position) ~(into : Ownership_facts.into) : bool =
   match t.open_function with
   | Some function_name when Hashtbl.mem t.owned (id binding) ->
     let how = match into with Returned -> "returned" | Captured -> "captured" | _ -> "handed over" in
@@ -269,3 +315,6 @@ let refusal t ~is_builtin_method ~argument_hold ~(handovers : Ownership_facts.ha
   match List.sort (fun ((a : Lexer.source_position), _) ((b : Lexer.source_position), _) -> compare a.offset b.offset) all with
   | [] -> None
   | (at, why) :: _ -> Some { Refusal.rule = Ownership; why; position = at }
+
+let hooks t : Ownership_paths.loan_hooks =
+  { loan_of_read = is_loan t; function_entered = function_entered t; function_left = function_left t; handed_inside = handed_inside_noted t }
