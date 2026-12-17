@@ -148,7 +148,7 @@ and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
   in
   (match loop.pattern with
    | Leaf (To_name (_, slot, _)) -> (
-     match variable slot with Some binding -> add_loop_item flow.walk binding (Expression_text.spelling loop.iterable) | None -> ())
+     match variable slot with Some binding -> add_loop_item flow.walk binding loop.iterable | None -> ())
    | _ -> ());
   frozen_items_met loop walked;
   let pass (head : flow) : pass =
@@ -592,31 +592,43 @@ and stored (target : Ast.target) given at (flow : flow) =
   | To_member (receiver, key) -> into_held receiver (Field key)
   | To_index { receiver; _ } -> into_held receiver Item
 
-(* T3 by a method: each argument `push`, `unshift`, `fill` and `splice`
-   put into a held array, and a Map's `set`'s value. *)
+(* T3 by a method: each argument `push` and `unshift` put into a held
+   array, `splice`'s inserted items, a Set's `add`, and a Map's `set`'s
+   value; `fill` puts its one value in every item, so only a scalar. *)
 and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reaching) arguments at (flow : flow) =
   match callee with
-  | Member { key = ("push" | "unshift" | "fill" | "splice" | "set") as method_name; _ } -> (
+  | Member { key = ("push" | "unshift" | "fill" | "splice" | "set" | "add") as method_name; _ } -> (
     let reached = match receiver.held with Some held -> Some held | None -> Option.map fst receiver.part in
     match reached with
-    | Some reached ->
+    | Some reached -> (
       let into = "`" ^ reached.root.name ^ "`" in
-      let shape : Kava_types.shape option =
+      let shape : Kava_types.shape option option =
         match (reached.shape, method_name) with
-        | Some (Map_of (_, value)), "set" -> Some value
-        | Some (Array_of item), _ -> Some item
-        | _ -> None
+        | Some (Map_of (_, value)), "set" -> Some (Some value)
+        | Some (Set_of item), "add" -> Some (Some item)
+        | Some (Array_of item), ("push" | "unshift" | "fill" | "splice") -> Some (Some item)
+        | None, _ -> Some None
+        | Some _, _ -> None
       in
-      let is_stored number : bool =
-        match method_name with "set" -> number = 1 | "splice" -> number >= 2 | "fill" -> number = 0 | _ -> true
-      in
-      List.iteri
-        (fun number (argument : Ast.element) ->
-          if is_stored number then
-            match argument with
-            | Single tree -> Ownership_fresh.transfer ~into tree shape ~at flow
-            | Spread (tree, spread_at) -> Ownership_fresh.transfer ~into (Array_lit ([ Spread (tree, spread_at) ], spread_at)) (Option.map (fun item -> Kava_types.Array_of item) shape) ~at flow)
-        arguments
+      match shape with
+      | None -> ()
+      | Some shape ->
+        let is_stored number : bool =
+          match method_name with "set" -> number = 1 | "splice" -> number >= 2 | "fill" | "add" -> number = 0 | _ -> true
+        in
+        if method_name = "fill" && not (Ownership_holds.is_value shape) then
+          refuse at
+            (Refusal_kinds.said Wrong
+               (Printf.sprintf "`fill` puts one value in every item of %s, so its items would share it: push a new value for each item instead" into))
+        else
+          List.iteri
+            (fun number (argument : Ast.element) ->
+              if is_stored number then
+                match argument with
+                | Single tree -> Ownership_fresh.transfer ~into tree shape ~at flow
+                | Spread (tree, spread_at) ->
+                  Ownership_fresh.transfer ~into (Array_lit ([ Spread (tree, spread_at) ], spread_at)) (Option.map (fun item -> Kava_types.Array_of item) shape) ~at flow)
+            arguments)
     | None -> ())
   | _ -> ()
 
@@ -715,7 +727,8 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
                let shape = Option.join (List.nth_opt known.shapes number) in
                if held_by = Owned || Ownership_fresh.is_deep shape then
                  let into = Printf.sprintf "`%s`'s parameter `%s`" taking.callee taking.name in
-                 Ownership_fresh.transfer ~into tree shape ~at:(Option.value place ~default:call_at) walked
+                 let lending = match held_by with Lent -> Some "lent" | In_out -> Some "inout" | _ -> None in
+                 Ownership_fresh.transfer ?lending ~into tree shape ~at:(Option.value place ~default:call_at) walked
              | _ -> ());
             expression tree handling walked)
         in

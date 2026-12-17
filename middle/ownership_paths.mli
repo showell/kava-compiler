@@ -78,10 +78,11 @@ val in_function : walk -> Ast.function_number -> result:Ownership_facts.result -
 
 val classes : walk -> Ownership_classes.t
 
-(* A for-of loop's item, by its variable, and its loop's iterable as
-   written; and the iterable of the loop whose item a variable is. *)
-val add_loop_item : walk -> Binding.t -> string -> unit
-val loop_item : walk -> Binding.t -> string option
+(* A for-of loop's item, by its variable, and its loop's iterable; and the
+   iterable of the loop whose item a variable is (spelled only by a
+   refusal). *)
+val add_loop_item : walk -> Binding.t -> Ast.expression -> unit
+val loop_item : walk -> Binding.t -> Ast.expression option
 
 (* A variable's type as declared, or as a literal array of numbers or of
    strings starts it, noted; and read. *)
@@ -92,6 +93,11 @@ val declared_shape : walk -> Binding.t -> Kava_types.shape option
    whether a variable is one. *)
 val add_untyped_map : walk -> Binding.t -> unit
 val is_untyped_map : walk -> Binding.t -> bool
+
+(* A variable whose type is written where it is declared, noted; and
+   whether a variable is one. *)
+val add_declared_typed : walk -> Binding.t -> unit
+val is_declared_typed : walk -> Binding.t -> bool
 
 (* A function's parameter's variable, noted; and whether a variable is one. *)
 val add_parameter : walk -> Binding.t -> unit

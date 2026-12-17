@@ -62,6 +62,7 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
     (match (shape, init) with
      | None, Some (New (Name ("Map", Global _, _), _, _)) -> Ownership_paths.add_untyped_map walk binding
      | _ -> ());
+    if Ownership_facts.declared_type_at facts at.offset <> None then Ownership_paths.add_declared_typed walk binding;
     match shape with Some shape -> Ownership_paths.add_declared_shape walk binding shape | None -> ()
   in
   let parameters : 'name. 'name Ast.function_shape -> unit =

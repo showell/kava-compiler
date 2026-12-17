@@ -56,7 +56,8 @@ const COVERAGE = arg("coverage", false)
 -- roc-js-interpreter b7b17a31: 20 programs added, one taken away
 -- (1579 to 1598), every one compared and 0 differ. Item loans' A1 moved two
 -- canvas files judged alone (campfire/kava_scene, raster_wasm) from typing to
--- the ownership rules' earlier refusal.
+-- the ownership rules' earlier refusal: 337 - 2 = 335 at typing, 168 + 2 =
+-- 170 at the earlier steps.
 const READER = "reader: 1602 of 1602 match (1545 read, 57 refused); 0 differ"
 const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 the reader's refusals, 335 refused at typing, 12 at arity, 170 at the earlier steps); 37 match once the conversions the type rules prove are erased; 208 refused by a later layer, not compared (182 at cost, 26 at the contracts); 82 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's compare of the middle's unit U3, the ownership rules
@@ -67,11 +68,17 @@ const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 th
 -- About 1.5 s. U4-3 ported the last four steps (defaults, math, searches,
 -- builtins): their 53 refusals (39, 9, 2, 3) moved from later layer to match,
 -- so every step is the port's and none is a later layer's.
+-- Item loans' A1: 1391 - 2 = 1389 Founds, 211 + 2 = 213 refusals (the two
+-- canvas files judged alone; corner's kava_scene was refused here already).
 const FOUND = "found: 1602 of 1602 match (1389 Founds, 213 refusals); 0 refused by a later layer; 0 differ"
 -- W8 lane M: U3's handovers and holds, counted by kind over the corpus, each
 -- handover at an owned hold and each oracle move at a handover's place.
--- Item loans' A1 moved it: two canvas files judged alone are refused now, and
--- its oracle edits hold bank-take's two accounts and own-used-after's array.
+-- Item loans' A1 moved it from 76 handovers in 1391 programs: two canvas
+-- files judged alone are refused now (1391 - 2 = 1389 programs, their holds
+-- gone), and its oracle edits hold bank-take's two accounts and
+-- own-used-after's array; in all 76 + 1 = 77 handovers (returned 19 - 1 =
+-- 18, stored 14 + 2 = 16) and 174 - 3 = 171 holds (owned 105 - 1 = 104,
+-- inout 25 - 2 = 23).
 const HANDOVERS = "handovers: 77 in 1389 programs (18 returned, 0 thrown, 17 bound, 0 unpacked, 16 stored, 23 own arguments, 0 printed, 3 captured); holds 171 (104 owned, 29 owned const, 23 inout, 15 lent); 77 owned spends, each a handover's; 0 differ"
 -- Gate 3's compare of U4's rules after found_of (checks/compare_proved.ml):
 -- every program against its `kava-proved 1` oracle, up to the contracts,

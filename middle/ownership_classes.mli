@@ -18,11 +18,17 @@ val is_class : t -> string -> bool
 
 (* Whether `new C(...)` is a new value (rule 4): every declared field of
    the class and its parents is a scalar, or none of them has an instance
-   method and each constructor does nothing; a class whose parent the
+   method, each constructor does nothing and no field of a type that can
+   change is given a value where it is declared; a class whose parent the
    program doesn't declare is never new. *)
 val makes_new : t -> string -> bool
 
+(* Whether a class or an object literal of the program writes a method of
+   the name, so a call by the name alone may be the program's, not a
+   builtin's. *)
+val is_program_method : t -> string -> bool
+
 (* Whether every instance method of the name the program's classes write
-   is declared `): own T`. A builtin's method of the same name is the
+   is declared `): own T`, and no object literal writes one of the name. A builtin's method of the same name is the
    caller's to rule out (Ownership_fresh). *)
 val is_owned_method : t -> string -> bool

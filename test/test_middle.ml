@@ -1967,7 +1967,7 @@ let () =
   pair "a class that may keep what it is given can't be owned"
     "type P = { n: number, tags: string[] };\nclass Box {\n  items: P[] = [];\n  keep(q: P): void {\n    this.items.push(q);\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
     "class Box {\n  count: number = 0;\n  bump(): void {\n    this.count += 1;\n  }\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
-    "found 9:16 wrong: `new Box(...)` may keep what it is given, since a field of `Box` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so `boxes` can't take it: keep the instance outside it";
+    "found 9:16 not built yet: `new Box(...)` may keep what it is given, since a field of `Box` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so `boxes` can't take it: keep the instance outside it";
   pair "a Map's entries are each new (the orchestrator's 12-17 decision)"
     "const xs: number[] = [1];\nown const m: Map<string, number[]> = new Map([[\"a\", xs]]);\nconsole.log(m.size);\n"
     "own const m: Map<string, number[]> = new Map([[\"a\", [1]]]);\nconsole.log(m.size);\n"
@@ -1975,7 +1975,7 @@ let () =
   pair "a loan of a value that can change takes a held one"
     "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nconst ps: P[] = [];\nconsole.log(f(lent ps));\n"
     "type P = { n: number, tags: string[] };\nfunction f(lent ps: P[]): i64 {\n  return ps.length;\n}\nown const ps: P[] = [];\nconsole.log(f(lent ps));\n"
-    "found 6:20 fact left out: `ps` isn't held, so another name may share it, and `f`'s parameter `ps` would share it too: hold it (`own let ps = ...`, with a new value) and hand it over (`own ps`), or build a new value from its fields";
+    "found 6:20 fact left out: `ps` isn't held, so another name may share it, and `f`'s parameter `ps` would share it too: hold it (`own const ps = ...`, with a new value) and lend it (`lent ps`)";
   pair "an owned array given another's filter"
     "const zs = [[1]];\nown let ys = [[2]];\nys = zs.filter((z) => z.length > 0);\nconsole.log(ys.length);\n"
     "own let ys = [[2]];\nys = ys.filter((y) => y.length > 0);\nconsole.log(ys.length);\n"
@@ -2094,6 +2094,88 @@ let () =
     "type P = { x: number, tags: string[] };\nfunction bump(inout ps: P[]): void {\n  ps.push({ x: 0, tags: [] });\n}\nconst xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  xs.pop();\n  console.log(p.x);\n}\n"
     "const ns: number[] = [1, 2];\nfor (const n of ns) {\n  ns.pop();\n  console.log(n);\n}\n"
     "found 7:5 wrong: `pop` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
+  ()
+
+(* ---- Item loans review: the stores, loans, copies and C's arguments the first code review named, each refused beside its fix ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  pair "fill puts one value in every item"
+    "type P = { n: number, tags: string[] };\nown const xs: P[] = [{ n: 1, tags: [] }];\nxs.fill({ n: 0, tags: [] });\nconsole.log(xs.length);\n"
+    "own const ns: number[] = [1, 2];\nns.fill(0);\nconsole.log(ns.length);\n"
+    "found 3:8 wrong: `fill` puts one value in every item of `xs`, so its items would share it: push a new value for each item instead";
+  pair "a Set's add is a store"
+    "own const s = new Set();\nconst a = [1];\ns.add(a);\nconsole.log(s.size);\n"
+    "own const s = new Set();\ns.add([1]);\nconsole.log(s.size);\n"
+    "found 3:7 fact left out: `a` isn't held, so another name may share it, and `s` would share it too: hold it (`own let a = ...`, with a new value) and hand it over (`own a`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
+  pair "unshift is a store"
+    "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const xs: P[] = [];\nxs.unshift(q);\nconsole.log(xs.length);\n"
+    "type P = { n: number, tags: string[] };\nown const xs: P[] = [];\nxs.unshift({ n: 1, tags: [] });\nconsole.log(xs.length);\n"
+    "found 4:12 fact left out: `q` isn't held, so another name may share it, and `xs` would share it too: hold it (`own let q = ...`, with a new value) and hand it over (`own q`), or build a new value from its fields";
+  pair "an index store is a store"
+    "type P = { n: number, tags: string[] };\nconst q: P = { n: 1, tags: [] };\nown const xs: P[] = [{ n: 2, tags: [] }];\nxs[0] = q;\nconsole.log(xs.length);\n"
+    "type P = { n: number, tags: string[] };\nown const xs: P[] = [{ n: 2, tags: [] }];\nxs[0] = { n: 1, tags: [] };\nconsole.log(xs.length);\n"
+    "found 4:9 fact left out: `q` isn't held, so another name may share it, and `xs` would share it too: hold it (`own let q = ...`, with a new value) and hand it over (`own q`), or build a new value from its fields";
+  pair "an inout loan of a value that can change takes a held one"
+    "type P = { n: number, tags: string[] };\nfunction f(inout ps: P[]): void {\n  ps.push({ n: 1, tags: [] });\n}\nconst ps: P[] = [];\nf(inout ps);\nconsole.log(ps.length);\n"
+    "type P = { n: number, tags: string[] };\nfunction f(inout ps: P[]): void {\n  ps.push({ n: 1, tags: [] });\n}\nown const ps: P[] = [];\nf(inout ps);\nconsole.log(ps.length);\n"
+    "found 6:9 fact left out: `ps` isn't held, so another name may share it, and `f`'s parameter `ps` would share it too: hold it (`own const ps = ...`, with a new value) and lend it (`inout ps`)";
+  pair "a take from a Plain array isn't new"
+    "const zs = [[1]];\nown const xs = [];\nxs.push(zs.take(0));\nconsole.log(xs.length);\n"
+    "own const zs = [[1]];\nown const xs = [];\nxs.push(zs.take(0));\nconsole.log(xs.length);\n"
+    "found 3:9 fact left out: `zs.take(0)` is part of a value that isn't held, so `xs` would share it: build a new value from its fields";
+  pair "Array.from's answer is new by its callback"
+    "const xs = [[1]];\nown const ys = Array.from(xs);\nconsole.log(ys.length);\n"
+    "own const ys = Array.from([1, 2], () => [0]);\nconsole.log(ys.length);\n"
+    "found 2:16 fact left out: `Array.from(xs)` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
+  pair "a spread inside a new Map's entries"
+    "const es = [[\"a\", [1]]];\nown const m = new Map([...es]);\nconsole.log(m.size);\n"
+    "own const m = new Map([[\"a\", [1]]]);\nconsole.log(m.size);\n"
+    "found 2:24 wrong: `...es` copies entries that can change, so `m` would share them: write each entry in place";
+  pair "a class field given a value that can change, with no constructor"
+    "const SHARED: number[] = [1];\nclass Box {\n  items: number[] = SHARED;\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
+    "class Box {\n  count: number = 0;\n}\nown const boxes: Box[] = [];\nboxes.push(new Box());\nconsole.log(boxes.length);\n"
+    "found 6:16 not built yet: `new Box(...)` may keep what it is given, since a field of `Box` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so `boxes` can't take it: keep the instance outside it";
+  pair "a program's method named like a builtin's copy is no copy"
+    "class Bag {\n  kept: number[] = [];\n  slice(): number[] {\n    return this.kept;\n  }\n}\nconst b: Bag = new Bag();\nown const ys: number[] = b.slice();\nconsole.log(ys.length);\n"
+    "class Bag {\n  kept: number[] = [];\n  slice(): number[] {\n    return this.kept;\n  }\n}\nconst b: Bag = new Bag();\nconst ks: number[] = b.kept;\nown const ys: number[] = ks.slice(0, ks.length);\nconsole.log(ys.length);\n"
+    "found 8:26 fact left out: `b.slice()` isn't a value kava can see is new, so `ys` could share it: build a new value here, or call a declared function whose result is `own`";
+  pair "a typed value into an untyped place is held to F8"
+    "function keep(own xs) {\n  return xs.length;\n}\nlet ys: number[][] = [[1]];\nconsole.log(keep(own ys));\n"
+    "function keep(own xs) {\n  return xs.length;\n}\nlet ys = [[1]];\nconsole.log(keep(own ys));\n"
+    "found 5:22 fact left out: `ys` isn't held, so another name may share it, and `keep`'s parameter `xs` would share it too: hold it (`own let ys = ...`, with a new value) and hand it over (`own ys`), or build a new value from its fields, or type the place it goes if it holds a string or a number";
+  pair "A2: an item of a container handed over with own"
+    "type R = { xs: number[] };\nfunction f(lent r: R, own g: R[]): i64 {\n  return g.length;\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => console.log(f(lent r, own grid)));\n"
+    "type R = { xs: number[] };\nfunction f(lent r: R, own g: R[]): i64 {\n  return g.length;\n}\nown const a: R = { xs: [1] };\nown const other: R[] = [];\nconsole.log(f(lent a, own other));\n"
+    "found 6:47 wrong: `r` is an item of `grid`, and this call hands over (`own grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+  pair "A2 the other way: an item lent for change beside its container"
+    "type R = { xs: number[] };\nfunction f(inout r: R, lent g: R[]): void {\n  r.xs.push(1);\n}\nown const grid: R[] = [{ xs: [1] }];\ngrid.forEach((r) => f(inout r, lent grid));\n"
+    "type R = { xs: number[] };\nfunction f(inout r: R, lent g: R[]): void {\n  r.xs.push(1);\n}\nown const grid: R[] = [{ xs: [1] }];\nown const other: R[] = [];\nfor (const r of grid) f(inout r, lent other);\n"
+    "found 6:29 wrong: `r` is an item of `grid`, and this call lends for change (`inout r`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
+  pair "D2 on an item: f(lent ns[k])"
+    "function k(lent a) {\n  return 1;\n}\nconst ns: number[] = [1];\nconsole.log(k(lent ns[0]));\n"
+    "function k(lent a) {\n  return 1;\n}\nconst ns: number[] = [1];\nconsole.log(k(ns[0]));\n"
+    "typing 5:20 wrong: `lent ns[0]` on a number does nothing, since a scalar is copied: drop it, `k(ns[0])`";
+  pair "D2 on a field: f(lent p.x)"
+    "type Q = { x: number };\nfunction k(lent a) {\n  return 1;\n}\nconst p: Q = { x: 1 };\nconsole.log(k(lent p.x));\n"
+    "type Q = { x: number };\nfunction k(lent a) {\n  return 1;\n}\nconst p: Q = { x: 1 };\nconsole.log(k(p.x));\n"
+    "typing 6:20 wrong: `lent p.x` on a number does nothing, since a scalar is copied: drop it, `k(p.x)`";
+  pair "D2 on a call: f(lent g())"
+    "function g(): number {\n  return 1;\n}\nfunction k(lent a) {\n  return 1;\n}\nconsole.log(k(lent g()));\n"
+    "function g(): number {\n  return 1;\n}\nfunction k(lent a) {\n  return 1;\n}\nconsole.log(k(g()));\n"
+    "typing 7:20 wrong: `lent g()` on a number does nothing, since a scalar is copied: drop it, `k(g())`";
+  pair "D5 on a result: ): own number"
+    "function g(): own number {\n  return 1;\n}\nconsole.log(g());\n"
+    "function g(): number {\n  return 1;\n}\nconsole.log(g());\n"
+    "typing 1:1 wrong: `own` on a result of a number does nothing, since a scalar is copied: drop it, `): number`";
   ()
 
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)

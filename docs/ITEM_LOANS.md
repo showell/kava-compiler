@@ -51,7 +51,7 @@ Today a held array can share its insides with a Plain one, for example `own cons
 
 - **T1:** an `own const` or `own let` initializer.
 - **T2:** an assignment to an `own let`, and `&&=`, `||=` and `??=` on one.
-- **T3:** a store into a held value at any depth: `H[i] = v`, `H.f = v`, `H[i].f = v`, and every argument, spread ones included, of `push`, `unshift` and `fill` called on `H` or a part of it, and a Map's `set`'s value.
+- **T3:** a store into a held value at any depth: `H[i] = v`, `H.f = v`, `H[i].f = v`, and every argument, spread ones included, of `push`, `unshift` and `fill` called on `H` or a part of it, and a Map's `set`'s value. *As built:* a Set's `add` and `splice`'s inserted items too, and `fill` takes only a scalar, since it puts its one value in every item.
 - **T4:** every `return v` of a function declared `): own T`.
 - **T5:** an argument to an `own` parameter; and an argument to an `inout` or `lent` parameter whose type holds a changeable part beneath its top (an array of records or arrays, a record with such a field, a Map of such values, an instance of a class with such a field).
 
@@ -81,7 +81,7 @@ Anything else is refused, naming the value and what would share it: a Plain name
 
 *As built* (a census over every middle program, the whole programs and the wasm and race programs found these, each an oracle edit): those five, and `kava/tests/appends.kava`'s `own let t = literal`, which becomes `own let t: string = literal`; and three canvas files judged alone (`canvas/campfire/kava_scene.kava`, `canvas/corner/kava_scene.kava`, `canvas/campfire/raster_wasm.kava`), already refused alone, whose refusal moves earlier: `return raster_black(w, h)` calls a function only their whole program declares (`kava/lib/raster.kava`, `): own Pixel[]`), so alone it is a call of an unknown function. Their whole programs are unchanged.
 
-*As built, beside the text above:* a value of no known type handed over with `own` (`keep(own items)`, `box.items = own more`, an untyped place) is accepted and poisoned in the checked build, as "A store into an untyped held value is judged, and checked mode poisons it" says; a typed one is held to F8. `splice`'s inserted items are T3 transfers too, beside `push`, `unshift` and `fill`. Each new refusal starts with its kind (`fact left out:`, `not built yet:`, `wrong:`; middle/refusal_kinds.ml).
+*As built, beside the text above:* a variable whose type isn't written, handed over with `own` into a place of no type (`keep(own items)`, `box.items = own more`), is accepted and poisoned in the checked build, as "A store into an untyped held value is judged, and checked mode poisons it" says; the value's type decides, so a typed variable is held to F8 wherever it goes. A copy's or a `map`'s rule holds only on a builtin's receiver: an array, a string, a Map or a Set by its type, or one of no known type when no class or object literal of the program writes a method of that name. `splice`'s inserted items are T3 transfers too, beside `push`, `unshift` and `fill`. Each new refusal starts with its kind (`fact left out:`, `not built yet:`, `wrong:`; middle/refusal_kinds.ml).
 
 **Left outside A1**, recorded in LANGUAGE.md section 3 when A1 is built: records and arrays of scalars given to `lent` or `inout` parameters by a Plain name (open question 1), and a loop's item live across a call that lends its array for change (A4).
 

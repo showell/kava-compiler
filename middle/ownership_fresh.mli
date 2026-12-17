@@ -17,6 +17,8 @@ val is_keeping_method : string -> bool
 (* A transfer: [code] put where a value of [shape] goes, [into] naming the
    place (`ys`, `f`'s parameter `p`); refused unless it is new, at the
    value's first place or [at]. [given_back] is the owned array an
-   assignment gives back to (rule 8). *)
+   assignment gives back to (rule 8); [lending], `lent` or `inout`, says
+   the place is a loan, whose fix lends a held value rather than hand one
+   over. *)
 val transfer :
-  ?given_back:Binding.t -> into:string -> Ast.expression -> Kava_types.shape option -> at:Lexer.source_position -> Ownership_paths.flow -> unit
+  ?given_back:Binding.t -> ?lending:string -> into:string -> Ast.expression -> Kava_types.shape option -> at:Lexer.source_position -> Ownership_paths.flow -> unit

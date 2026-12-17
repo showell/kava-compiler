@@ -105,6 +105,42 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
                   (Typing_shapes.articled_name (Option.get shape)) (if owned.is_fixed then "const" else "let") name))
       | None -> ())
     reader.owned_declared;
+  (* An argument's type as typing proved it: a name's, or the read's or the
+     call's the walk kept (Typing_facts' operations by C1's sites). *)
+  let operation operation (position : Lexer.source_position) =
+    Typing_facts.Site_map.find_opt { operation; position } state.facts.operation_shapes
+  in
+  let rec expression_shape (tree : Ast.expression) : Kava_types.shape option =
+    match tree with
+    | Name (_, Local { binding; _ }, _) -> variable_shape state binding
+    | Name _ -> None
+    | Member { receiver; key; position; _ } -> (
+      match operation Member_read position with
+      | Some shape -> Some shape
+      | None -> ( match expression_shape receiver with Some (Record fields) -> List.assoc_opt key fields | _ -> None))
+    | Index { receiver; position; _ } -> (
+      match operation Index_read position with
+      | Some shape -> Some shape
+      | None -> ( match expression_shape receiver with Some (Array_of item) -> Some item | Some Text -> Some Text | _ -> None))
+    | Call { position; _ } -> operation Call position
+    | Chain inner -> expression_shape inner
+    | _ -> None
+  in
+  (* D5 on a result: `): own T` of a scalar type. *)
+  List.iter
+    (fun offset ->
+      match Hashtbl.find_opt signatures offset with
+      | Some { Reader_facts.result = Typed_result typed; _ } when is_scalar (Some typed.shape) -> (
+        match Tokens.index_at_offset reader.tokens offset with
+        | Some index ->
+          let at = (Tokens.get reader.tokens index).position in
+          add
+            (wrong at
+               (Printf.sprintf "`own` on a result of %s does nothing, since a scalar is copied: drop it, `): %s`"
+                  (Typing_shapes.articled_name typed.shape) (Kava_types.spelling typed.shape)))
+        | None -> ())
+      | _ -> ())
+    reader.owned_results;
   (* D2, D2s, D4 and D4c at a call. *)
   let holds = Hashtbl.create 32 in
   List.iter (fun (held : Reader_facts.argument_hold) -> Hashtbl.replace holds held.argument_offset held.hold) reader.argument_holds;
@@ -124,13 +160,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
               let hold = Option.value (Hashtbl.find_opt holds at.offset) ~default:Kava_types.Shared in
               let text () = Expression_text.spelling tree in
               let variable (slot : Ast.slot) = match slot with Local { binding; _ } -> Some binding | _ -> None in
-              let shape : Kava_types.shape option =
-                match tree with
-                | Name (_, slot, _) -> Option.bind (variable slot) (variable_shape state)
-                | Index { receiver = Name (_, slot, _); _ } -> (
-                  match Option.bind (variable slot) (variable_shape state) with Some (Array_of item) -> Some item | _ -> None)
-                | _ -> None
-              in
+              let shape = expression_shape tree in
               let is_item : bool = match tree with Index _ -> true | _ -> false in
               let call_with written = Printf.sprintf "`%s(%s)`" (callee_text ()) written in
               match (hold, shape) with

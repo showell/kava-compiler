@@ -50,6 +50,7 @@ let is_of_scalars (shape : Kava_types.shape option) : bool =
 
 let fact why = Refusal_kinds.said Fact_left_out why
 let wrong why = Refusal_kinds.said Wrong why
+let unbuilt why = Refusal_kinds.said Unbuilt why
 
 (* What a callback written in place as a call's first argument gives, when
    its body is one `return` (an arrow's expression body included). *)
@@ -60,9 +61,30 @@ let callback_answer (arguments : Ast.element list) =
 
 type refused = { at : Lexer.source_position option; why : string }
 
+(* Whether a method call's receiver is a builtin's (an array, a string, a
+   Map or a Set), so a builtin's rule for the method's name holds: by the
+   receiver's type where kava knows it, else only when no class or object
+   literal of the program writes a method of that name. *)
+let is_builtin_receiver (receiver : Ast.expression) method_name (flow : flow) : bool =
+  let known : Kava_types.shape option =
+    match receiver with
+    | Array_lit _ -> Some (Array_of Number)
+    | Text _ | Template _ -> Some Text
+    | Name (_, slot, _) -> (
+      match Ownership_names.variable slot with
+      | Some binding -> (
+        match tracked flow.path binding with Some held when held.shape <> None -> held.shape | _ -> declared_shape flow.walk binding)
+      | None -> None)
+    | _ -> ( match Ownership_holds.held receiver flow with Some reached -> reached.shape | None -> None)
+  in
+  match known with
+  | Some (Array_of _ | Text | Map_of _ | Set_of _) -> true
+  | Some _ -> false
+  | None -> not (Ownership_classes.is_program_method (classes flow.walk) method_name)
+
 (* Why [code], put where a value of [shape] goes, is not new; None when it
    is. [into] names the place for the message. *)
-let rec shared_refusal ?given_back (code : Ast.expression) (shape : Kava_types.shape option) ~into (flow : flow) : refused option =
+let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kava_types.shape option) ~into (flow : flow) : refused option =
   let is_given_back (receiver : Ast.expression) : bool =
     match (receiver, given_back) with
     | Name (_, slot, _), Some owner -> ( match Ownership_names.variable slot with Some binding -> Binding.compare binding owner = 0 | None -> false)
@@ -70,21 +92,21 @@ let rec shared_refusal ?given_back (code : Ast.expression) (shape : Kava_types.s
   in
   if is_value shape then None
   else
-    let text = Expression_text.spelling code in
+    let text () = Expression_text.spelling code in
     let placed why = Some { at = Ownership_holds.first_place code; why } in
     let unseen () =
       placed
         (fact
            (Printf.sprintf "`%s` isn't a value kava can see is new, so %s could share it: build a new value here, or call a declared function whose result is `own`"
-              text into))
+              (text ()) into))
     in
     let part_of_plain () =
-      placed (fact (Printf.sprintf "`%s` is part of a value that isn't held, so %s would share it: build a new value from its fields" text into))
+      placed (fact (Printf.sprintf "`%s` is part of a value that isn't held, so %s would share it: build a new value from its fields" (text ()) into))
     in
     let item_shape : Kava_types.shape option = match shape with Some (Array_of item) -> Some item | _ -> None in
     let first_found items each = List.fold_left (fun found item -> match found with Some _ -> found | None -> each item) None items in
     match code with
-    | Name (name, slot, _) -> named code name slot shape ~into flow
+    | Name (name, slot, _) -> named ?lending code name slot shape ~into flow
     | Array_lit (items, _) ->
       first_found items (fun (element : Ast.element) ->
           match element with
@@ -124,21 +146,22 @@ let rec shared_refusal ?given_back (code : Ast.expression) (shape : Kava_types.s
       match Ownership_holds.held receiver flow with Some _ -> None | None -> part_of_plain ())
     | Call { callee = Member { receiver = Name ("Array", Global _, _); key = "from"; _ }; arguments; _ } -> (
       match (callback_answer (List.filteri (fun i _ -> i > 0) arguments), item_shape) with
-      | Some made, _ when shape <> None -> shared_refusal made item_shape ~into flow
+      | Some made, _ -> shared_refusal made item_shape ~into flow
       | _ -> if is_of_scalars shape then None else unseen ())
-    | Call { callee = Member { key = "map"; _ }; arguments; _ } -> (
+    | Call { callee = Member { receiver; key = "map"; _ }; arguments; _ } when is_builtin_receiver receiver "map" flow -> (
       match callback_answer arguments with
-      | Some made when shape <> None -> shared_refusal made item_shape ~into flow
+      | Some made -> shared_refusal made item_shape ~into flow
       | _ -> if is_of_scalars shape then None else unseen ())
-    | Call { callee = Member { receiver; key; _ }; _ } when is_keeping_method key && is_given_back receiver -> None
-    | Call { callee = Member { key; _ }; _ } when is_copying_method key -> if is_of_scalars shape then None else unseen ()
+    | Call { callee = Member { receiver; key; _ }; _ } when is_keeping_method key && is_given_back receiver && is_builtin_receiver receiver key flow -> None
+    | Call { callee = Member { receiver; key; _ }; _ } when is_copying_method key && is_builtin_receiver receiver key flow ->
+      if is_of_scalars shape then None else unseen ()
     | Call { callee = Member { key; _ }; _ } ->
       if Ownership_classes.is_owned_method (classes flow.walk) key && not (List.mem key builtin_methods) then None else unseen ()
     | Call { callee = Name (called, _, _); _ } | New (Name (called, _, _), _, _) when Ownership_classes.is_class (classes flow.walk) called ->
       if Ownership_classes.makes_new (classes flow.walk) called then None
       else
         placed
-          (wrong
+          (unbuilt
              (Printf.sprintf
                 "`new %s(...)` may keep what it is given, since a field of `%s` can change and its constructor or a method may store into it, and an instance can't be declared new yet, so %s can't take it: keep the instance outside it"
                 called called into))
@@ -157,7 +180,7 @@ let rec shared_refusal ?given_back (code : Ast.expression) (shape : Kava_types.s
           (fact
              (Printf.sprintf
                 "`%s` calls a function this program doesn't declare, so kava can't see its result is new, and %s could share it: declare the function in this program with its result `): own T`, or build a new value here"
-                text into)))
+                (text ()) into)))
     | New (Name (("Map" | "Set") as made, Global _, _), arguments, _) -> (
       match arguments with
       | [] -> None
@@ -189,7 +212,7 @@ let rec shared_refusal ?given_back (code : Ast.expression) (shape : Kava_types.s
 
 (* A name put into a held value: new when it is held (an owned name is
    handed over, the rules about it judge the rest), else refused. *)
-and named code name slot shape ~into flow =
+and named ?lending code name slot shape ~into flow =
   let at = Ownership_holds.first_place code in
   match Ownership_names.variable slot with
   | None -> Some { at; why = fact (Printf.sprintf "`%s` isn't a variable of this program, so %s could share what it holds: build a new value here" name into) }
@@ -200,13 +223,21 @@ and named code name slot shape ~into flow =
        refused, or poisoned in the checked build (the design's "a store
        into an untyped held value is judged, and checked mode poisons it as
        it poisons a spent name"). *)
-    | _ when shape = None && (match at with Some place -> Ownership_names.argument_hold flow.walk place = Owned | None -> false) -> None
+    (* It is the value's type that decides: a typed value is held to F8
+       wherever it goes. *)
+    | _ when shape = None && (not (is_declared_typed flow.walk binding)) && (match at with Some place -> Ownership_names.argument_hold flow.walk place = Owned | None -> false) -> None
     | _ -> (
       let shares = Printf.sprintf "`%s` isn't held, so another name may share it, and %s would share it too" name into in
       let typed = if shape = None then ", or type the place it goes if it holds a string or a number" else "" in
       match loop_item flow.walk binding with
       | Some iterable ->
-        Some { at; why = fact (Printf.sprintf "`%s` is an item of `%s`, which isn't held, so %s would share it: build a new value from its fields" name iterable into) }
+        Some { at; why = fact (Printf.sprintf "`%s` is an item of `%s`, which isn't held, so %s would share it: build a new value from its fields" name (Expression_text.spelling iterable) into) }
+      | None when lending <> None -> (
+        (* A loan needs no hand-over: the value is held where it is, and lent. *)
+        let word = Option.value lending ~default:"lent" in
+        if is_parameter flow.walk binding then
+          Some { at; why = fact (Printf.sprintf "%s: take it as `%s %s` in this function too" shares word name) }
+        else Some { at; why = fact (Printf.sprintf "%s: hold it (`own const %s = ...`, with a new value) and lend it (`%s %s`)" shares name word name) })
       | None ->
         if is_parameter flow.walk binding then
           Some { at; why = fact (Printf.sprintf "%s: take it as an `own` parameter (`own %s`), or build a new value from its fields%s" shares name typed) }
@@ -215,7 +246,7 @@ and named code name slot shape ~into flow =
             { at;
               why = fact (Printf.sprintf "%s: hold it (`own let %s = ...`, with a new value) and hand it over (`own %s`), or build a new value from its fields%s" shares name name typed) }))
 
-let transfer ?given_back ~into (code : Ast.expression) (shape : Kava_types.shape option) ~(at : Lexer.source_position) (flow : flow) =
-  match shared_refusal ?given_back code shape ~into flow with
+let transfer ?given_back ?lending ~into (code : Ast.expression) (shape : Kava_types.shape option) ~(at : Lexer.source_position) (flow : flow) =
+  match shared_refusal ?given_back ?lending code shape ~into flow with
   | Some refused -> Ownership_names.refuse (Option.value refused.at ~default:at) refused.why
   | None -> ()
