@@ -106,7 +106,7 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- WASM RUNS is derived (gates_derived.shale): whole kava programs lowered to
 -- wasm, run under node, each held byte for byte to its .wasm-run oracle;
 -- the count of programs from the MANIFESTs, the ones refused "not compiled
--- yet" from oracles/wasm/not_compiled.txt, which the compare holds byte for byte.
+-- yet" from oracles/wasm/lowering_refused.txt, which the compare holds byte for byte.
 -- Gate 3's x86 lines (the x86 design's X1): the encoder held to GNU as and
 -- objdump both ways (scripts/x86_encodings.shale), and the programs with a
 -- `.wasm-run` oracle compiled to executables, run and held to it
@@ -159,7 +159,7 @@ const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 19 n, wo
 -- string counts freed its strings (the string-counts lane).
 const WASM_PAGES = "PAGES: 79 of 81 at or below Roc; 2 above (array-free.kava, owned-free.kava)"
 -- POISONED is derived (gates_derived.shale): every program compiled, from
--- the MANIFESTs and oracles/wasm/not_compiled.txt.
+-- the MANIFESTs and oracles/wasm/lowering_refused.txt.
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);

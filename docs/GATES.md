@@ -698,7 +698,7 @@ and args_get (each program's arguments from its `// arguments:` or
 MANIFEST's `race-input`): what it
 wrote to files 1 and 2, then `[exit <code>]`, byte for byte the oracle. A
 program the lowering doesn't compile yet is counted by its "not compiled
-yet" reason and held by name, one line each, in `oracles/wasm/not_compiled.txt`
+yet" reason and held by name, one line each, in `oracles/wasm/lowering_refused.txt`
 (byte for byte; a new plant adds its own line, and no held count moves); kava refusing a program with a run oracle, or the lowering
 stopping on kava's bug, is a difference. A missing oracle fails it.
 Argument 0 of every run has the length of the Roc's own runs'

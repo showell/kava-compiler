@@ -11,7 +11,7 @@
 -- - the programs run: oracles/wasm/MANIFEST's `runs` and
 --   oracles/wasm/extra/MANIFEST's lines (the compare checks both against
 --   the .wasm-run files);
--- - the programs wasm refuses "not compiled yet": oracles/wasm/not_compiled.txt;
+-- - the programs wasm refuses "not compiled yet": oracles/wasm/lowering_refused.txt;
 -- - the programs x86 compiles: oracles/wasm/x86_compiled.txt;
 -- - each program's traps: oracles/wasm/census.txt.
 --
@@ -41,12 +41,12 @@ end
 
 function derived_wasm_runs()
   local total = wasm_runs_total()
-  local refused = listed("oracles/wasm/not_compiled.txt")
+  local refused = listed("oracles/wasm/lowering_refused.txt")
   return "WASM RUNS: " .. (total - refused) .. " of " .. total .. " run and match; " .. refused .. " refused not compiled yet; 0 differ"
 end
 
 function derived_wasm_poisoned()
-  local compiled = wasm_runs_total() - listed("oracles/wasm/not_compiled.txt")
+  local compiled = wasm_runs_total() - listed("oracles/wasm/lowering_refused.txt")
   return "POISONED: " .. compiled .. " of " .. compiled .. " run and match under the poisoned free"
 end
 
