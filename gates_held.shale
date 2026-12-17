@@ -379,9 +379,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 134 of 134 page calls under the p
 -- 1542 + 2 = 1544: the re-review's two plants (WASM_RUNS).
 -- 1544 + 1 = 1545: the eager-fonts lane's exports-page-append.kava (WASM_RUNS).
 -- 1545 + 2 = 1547: the eager-fonts re-review's exports-start-grows-through-frame-step.kava and exports-start-fills-through-helper.kava (WASM_RUNS).
-const WASM_NO_CRASHES = "NO CRASHES: 1547 of 1547 programs kava accepts compile or are refused by name"
--- 1544 - 2 = 1542: typing refuses the two extra-argument programs (x23 F1, PROVED_RULES).
-const WASM_NO_CRASHES = "NO CRASHES: 1542 of 1542 programs kava accepts compile or are refused by name"
+-- 1547 - 2 = 1545: typing refuses the two extra-argument programs (x23 F1, PROVED_RULES).
+const WASM_NO_CRASHES = "NO CRASHES: 1545 of 1545 programs kava accepts compile or are refused by name"
 -- The string counts' class check (scripts/string_drop_class.shale): a string
 -- read, then dropped by something evaluated before the read is used, in
 -- every position the language reads a string in, each program compiled
