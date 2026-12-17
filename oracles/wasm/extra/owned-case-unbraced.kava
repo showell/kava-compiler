@@ -1,0 +1,29 @@
+// An owner declared in a switch's case written without braces, in a loop:
+// the switch's own scope holds it (Lower's switched), so it is released
+// each time the switch ends, as one in a braced case is at its block's end.
+// The run's pages are held (owned-case-unbraced.kava.wasm-pages); the
+// loop keeps an array, so Pass_reset proves it not. Beside it the near
+// miss, a braced case's owner, and a case left by its break.
+type R = { n: number, parts: number[] };
+function main(): void {
+  let t: number = 0;
+  const kept: number[] = [];
+  for (let i: i64 = 0; i < 100000; i++) {
+    switch (i % 3) {
+      case 0:
+        own const a: R = { n: toNumber(i), parts: [toNumber(i), 1, 2] };
+        t = t + a.n + a.parts[0];
+        break;
+      case 1: {
+        own const b: R = { n: 1, parts: [toNumber(i), 3] };
+        t = t + b.parts[1];
+        break;
+      }
+      default:
+        t = t + 1;
+    }
+    if (i % 1000 === 0) kept.push(t);
+  }
+  console.log(t, kept.length);
+}
+main();

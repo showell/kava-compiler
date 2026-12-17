@@ -191,7 +191,11 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- owned-global-read-by-function.kava (q223: a top-level function reading an
 -- owned top-level binding, kava's Captured handover, crashed Escapes); so
 -- POISONED, NO CRASHES, TRAPS and X86 RUNS.
-const WASM_RUNS = "WASM RUNS: 331 of 335 run and match; 4 refused not compiled yet; 0 differ"
+-- 335 + 2 = 337, 331 + 2 = 333: the leaks lane's owned-part-walked-reassigned.kava
+-- (an owner given a new value while a loop walks a part of it) and
+-- owned-case-unbraced.kava (an owner in a case written without braces); so
+-- POISONED, HELD PAGES, NO CRASHES, TRAPS and X86 RUNS.
+const WASM_RUNS = "WASM RUNS: 333 of 337 run and match; 4 refused not compiled yet; 0 differ"
 -- Gate 3's x86 lines (the x86 design's X1): the encoder held to GNU as and
 -- objdump both ways (scripts/x86_encodings.shale), and the programs with a
 -- `.wasm-run` oracle compiled to executables, run and held to it
@@ -221,7 +225,8 @@ const X86_ENCODINGS = "X86 ENCODINGS: 3295 of 3295 assembled by as to our bytes;
 -- x86 lane X2 step 3 (the IR, the walk, selection, allocation; a program's
 -- top-level statements of integers and booleans): 1 + 16 = 17 run and
 -- match, 334 - 16 = 318 refused.
-const X86_RUNS = "X86 RUNS: 17 of 335 run and match; 318 refused not compiled yet; 0 differ"
+-- 335 + 2 = 337, 318 + 2 = 320: the leaks lane's two plants (WASM_RUNS), each refused.
+const X86_RUNS = "X86 RUNS: 17 of 337 run and match; 320 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -264,7 +269,8 @@ const WASM_PAGES = "PAGES: 79 of 81 at or below Roc; 2 above (array-free.kava, o
 -- checks' three plants.
 -- x86 lane X2.0: 326 + 4 = 330: WASM_RUNS' four plants.
 -- 330 + 1 = 331: the middle-tidy lane's plant (WASM_RUNS).
-const WASM_POISONED = "POISONED: 331 of 331 run and match under the poisoned free"
+-- 331 + 2 = 333: the leaks lane's two plants (WASM_RUNS).
+const WASM_POISONED = "POISONED: 333 of 333 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -289,7 +295,10 @@ const WASM_POISONED = "POISONED: 331 of 331 run and match under the poisoned fre
 -- its records made objects, as a plant, took 4,096).
 -- 16 + 3 = 19: strings-counted-churn (1 page), strings-counted-append-holding
 -- (32) and strings-counted-append-global (16), the string-counts lane's.
-const WASM_HELD_PAGES = "HELD PAGES: 19 of 19 plants at or below their held pages"
+-- 19 + 2 = 21: the leaks lane's owned-part-walked-reassigned.kava (1 page; 512
+-- before, when an owner whose part a loop walked kept every old value) and
+-- owned-case-unbraced.kava (1 page).
+const WASM_HELD_PAGES = "HELD PAGES: 21 of 21 plants at or below their held pages"
 -- 118 became 121: exports-integers.kava's three calls past an i64
 -- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"
@@ -329,7 +338,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- case "x"'s `let`, which throws in node; PROVED_RULES).
 -- 1539 + 1 = 1540: the middle-tidy lane's plant (WASM_RUNS), which crashed
 -- the lowering before (q223).
-const WASM_NO_CRASHES = "NO CRASHES: 1540 of 1540 programs kava accepts compile or are refused by name"
+-- 1540 + 2 = 1542: the leaks lane's two plants (WASM_RUNS).
+const WASM_NO_CRASHES = "NO CRASHES: 1542 of 1542 programs kava accepts compile or are refused by name"
 -- The string counts' class check (scripts/string_drop_class.shale): a string
 -- read, then dropped by something evaluated before the read is used, in
 -- every position the language reads a string in, each program compiled
@@ -449,7 +459,10 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- 2187 + 13 - 11 = 2189 checked, 640 + 11 = 651 elided.
 -- 3041 + 1 = 3042 recorded (2189 + 1 = 2190 checked): the middle-tidy lane's
 -- owned-global-read-by-function.kava's one. Kept unchanged.
-const WASM_TRAPS = "TRAPS: 3042 of 3042 recorded; 2190 checked, 201 kept; 0 moved, 651 elided"
+-- 3042 + 28 = 3070 recorded (2190 + 3 = 2193 checked, 201 + 11 = 212 kept, 651 +
+-- 14 = 665 elided): the leaks lane's owned-case-unbraced.kava's 8 (2 checked, 3
+-- kept, 3 elided) and owned-part-walked-reassigned.kava's 20 (1, 8, 11).
+const WASM_TRAPS = "TRAPS: 3070 of 3070 recorded; 2193 checked, 212 kept; 0 moved, 665 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold

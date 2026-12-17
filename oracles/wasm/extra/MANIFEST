@@ -89,9 +89,11 @@ outlining-return.kava
 outlining-runs-once.kava
 outlining-trap.kava
 outlining-written-some-paths.kava
+owned-case-unbraced.kava
 owned-global-read-by-function.kava
 owned-handed-over.kava
 owned-nf-bind.kava
+owned-part-walked-reassigned.kava
 owned-reassigned.kava
 owned-result-bound.kava
 owned-walk-drops.kava

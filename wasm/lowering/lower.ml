@@ -211,13 +211,16 @@ let string_constant_bits shared text = String_layout.boxed_bits (string_constant
    `continue l`. *)
 type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t option; labels : int list; scope_depth : int }
 
-(* A for-of walking an owner (Owned_frees): its name, the walked value's
-   local (None when the loop walks a part of the owner), the loop's depth
-   in ctx.loops (its own entry counted), and its i32 flag local, set to 1
-   only when a new value given to the owner inside the loop left the walked
-   value unreleased (owner_given): only then is it this walk's to release
-   (the code review's finding 1). *)
-type walk = { walked : Binding.t; walked_local : int option; walk_depth : int; deferred : int option }
+(* A for-of walking an owner or a part of one (Owned_frees): its name, the
+   local holding the owner's value the walk lies in (the walked value
+   itself when the loop walks the owner's own name; else the owner's value
+   read as the loop is met, whose part it walks), the loop's depth in
+   ctx.loops (its own entry counted), and its i32 flag local, set to 1 only
+   when a new value given to the owner inside the loop left that value
+   unreleased (owner_given): only then is it this walk's to release (the
+   code review's finding 1). A part's walk is held as a whole one is: the
+   owner's old value is released when the walk ends, never under it. *)
+type walk = { walked : Binding.t; walked_local : int; walk_depth : int; deferred : int }
 
 (* Where a `return` goes: out of the function (the floor put back, its
    slots released), or, inside an inlined copy (inlined_call), to the
@@ -1260,21 +1263,18 @@ let slots_released ctx = List.iter (fun (slot, n, form) -> slot_released ctx slo
    it of the same value had its flag set by the same owner_given, so it
    releases the value at its own exit instead. *)
 let walk_released ctx (w : walk) =
-  match w.walked_local, w.deferred, released_plan ctx w.walked with
-  | Some local, Some flag, Some plan ->
+  match released_plan ctx w.walked with
+  | Some plan ->
       let outer = List.filter (fun (o : walk) -> o != w && Binding.compare o.walked w.walked = 0 && o.walk_depth < w.walk_depth) ctx.walks in
-      local_get ctx flag;
+      local_get ctx w.deferred;
       List.iter
-        (fun (o : walk) ->
-          match o.walked_local with
-          | Some l -> local_get ctx local; local_get ctx l; numeric ctx Numeric_op.I64_ne; numeric ctx Numeric_op.I32_and
-          | None -> ())
+        (fun (o : walk) -> local_get ctx w.walked_local; local_get ctx o.walked_local; numeric ctx Numeric_op.I64_ne; numeric ctx Numeric_op.I32_and)
         outer;
       let label = Code.if_ ctx.code Block_type.Empty in
-      local_get ctx local;
+      local_get ctx w.walked_local;
       plan_released ctx plan;
       Code.end_ ctx.code label
-  | _ -> ()
+  | None -> ()
 
 (* The walks a jump leaves (those deeper than [depth] in ctx.loops) given
    their deferred releases. *)
@@ -1303,33 +1303,39 @@ let owners_released_at_return ctx =
   scopes_released ctx ~depth:0;
   walks_released ctx ~depth:0
 
-(* The flag a for-of over an owner's own name keeps (walk.deferred), made 0
-   before the loop's blocks, so each time the loop is met it starts clear. *)
-let walk_flag_made ctx (iterable : expression) : int option =
-  match iterable with
-  | Name (_, Local { binding; _ }, _) when released_plan ctx binding <> None ->
+(* What a for-of over an owner or a part of one keeps from before the
+   loop's blocks: the walk's flag (walk.deferred), made 0 there so each time
+   the loop is met it starts clear, and, for a part, the owner's value read
+   there (walk.walked_local); a walk of the owner's own name keeps its
+   iterable's local instead. *)
+type walk_start = { flag : int; owner_value : int option }
+
+let walk_started ctx (iterable : expression) : walk_start option =
+  match Owned_frees.root_binding iterable with
+  | Some binding when released_plan ctx binding <> None ->
       let flag = new_typed_local ctx Value_type.I32 in
       i32_const ctx 0;
       local_set ctx flag;
-      Some flag
+      let owner_value =
+        match iterable with
+        | Name _ -> None
+        | _ ->
+            let place = place_of_binding ctx binding in
+            let l = new_local ctx (place_kind place) in
+            place_read ctx place;
+            local_set ctx l;
+            Some l
+      in
+      Some { flag; owner_value }
   | _ -> None
 
-(* A for-of's iterable that names an owner, or a part of one: the walk the
-   loop records (its walked value in [local] and its flag [deferred] when
-   the iterable is the owner's own name), after the loop's own entry in
-   ctx.loops. *)
-let walk_entered ?deferred ctx (iterable : expression) local : walk option =
-  let rec root (e : expression) =
-    match e with
-    | Name (_, Local { binding; _ }, _) -> Some binding
-    | Member { receiver; _ } | Index { receiver; _ } -> root receiver
-    | Call { callee = Member { receiver; _ }; _ } -> root receiver
-    | _ -> None
-  in
-  match root iterable with
-  | Some binding when released_plan ctx binding <> None ->
-      let walked_local = match iterable with Name _ -> Some local | _ -> None in
-      let w = { walked = binding; walked_local; walk_depth = List.length ctx.loops; deferred = (match walked_local with Some _ -> deferred | None -> None) } in
+(* The walk a for-of over an owner, or a part of one, records after the
+   loop's own entry in ctx.loops: [local] is the iterable's, the walked
+   value when it is the owner's own name. *)
+let walk_entered (start : walk_start option) ctx (iterable : expression) local : walk option =
+  match start, Owned_frees.root_binding iterable with
+  | Some { flag; owner_value }, Some binding ->
+      let w = { walked = binding; walked_local = Option.value owner_value ~default:local; walk_depth = List.length ctx.loops; deferred = flag } in
       ctx.walks <- w :: ctx.walks;
       Some w
   | _ -> None
@@ -2869,10 +2875,9 @@ let appended_site ctx (e : expression) =
 
 (* Release point 2: an owner given a new value (`a = v`): v first (the
    design's 3.9 order), then the old value released, then v stored. The old
-   value is kept when a loop walks it (its release waits for the loop:
-   walk_released), compared at run time against each walk of the owner
-   around; and when a loop walks a part of it, it is left (a leak, never a
-   free under the loop). A rule-8 give-back (`xs = xs.filter(...)`, a
+   value is kept when a loop walks it or a part of it (its release waits for
+   the loop: walk_released), compared at run time against each walk of the
+   owner around. A rule-8 give-back (`xs = xs.filter(...)`, a
    copy of xs's own items) releases the old array's record and items block
    only: the new one holds its items (the review's finding 1). *)
 let owner_given ctx binding right =
@@ -2882,42 +2887,34 @@ let owner_given ctx binding right =
   let fresh = new_local ctx kind in
   local_set ctx fresh;
   let walks = List.filter (fun (w : walk) -> Binding.compare w.walked binding = 0) ctx.walks in
-  let is_part_walked : bool = List.exists (fun (w : walk) -> w.walked_local = None) walks in
   let is_given_back : bool =
     match right with
     | Call { callee = Member { receiver = Name (_, Local { binding = b; _ }, _); key = "filter" | "slice" | "toSorted" | "toReversed"; _ }; _ } ->
         Binding.compare b binding = 0
     | _ -> false
   in
-  (if not is_part_walked then
-     match owned_plan ~family:(if is_given_back then Shallow else Deep) ctx kind with
-     | None -> ()
-     | Some plan ->
-         let old = new_local ctx kind in
-         place_read ctx place;
-         local_set ctx old;
-         (* Each walk of the old value takes its release (its flag set). *)
-         List.iter
-           (fun (w : walk) ->
-             match w.walked_local, w.deferred with
-             | Some l, Some flag ->
-                 local_get ctx old; local_get ctx l; numeric ctx Numeric_op.I64_eq;
-                 let walked = Code.if_ ctx.code Block_type.Empty in
-                 i32_const ctx 1; local_set ctx flag;
-                 Code.end_ ctx.code walked
-             | _ -> ())
-           walks;
-         i32_const ctx 1;
-         List.iter
-           (fun (w : walk) ->
-             match w.walked_local with
-             | Some l -> local_get ctx old; local_get ctx l; numeric ctx Numeric_op.I64_ne; numeric ctx Numeric_op.I32_and
-             | None -> ())
-           walks;
-         let label = Code.if_ ctx.code Block_type.Empty in
-         local_get ctx old;
-         plan_released ctx plan;
-         Code.end_ ctx.code label);
+  (match owned_plan ~family:(if is_given_back then Shallow else Deep) ctx kind with
+   | None -> ()
+   | Some plan ->
+       let old = new_local ctx kind in
+       place_read ctx place;
+       local_set ctx old;
+       (* Each walk of the old value takes its release (its flag set). *)
+       List.iter
+         (fun (w : walk) ->
+           local_get ctx old; local_get ctx w.walked_local; numeric ctx Numeric_op.I64_eq;
+           let walked = Code.if_ ctx.code Block_type.Empty in
+           i32_const ctx 1; local_set ctx w.deferred;
+           Code.end_ ctx.code walked)
+         walks;
+       i32_const ctx 1;
+       List.iter
+         (fun (w : walk) -> local_get ctx old; local_get ctx w.walked_local; numeric ctx Numeric_op.I64_ne; numeric ctx Numeric_op.I32_and)
+         walks;
+       let label = Code.if_ ctx.code Block_type.Empty in
+       local_get ctx old;
+       plan_released ctx plan;
+       Code.end_ ctx.code label);
   local_get ctx fresh;
   place_written ctx place
 
@@ -3091,7 +3088,7 @@ and collection_walk ctx ({ pattern; body; labels; _ } : for_of_loop) (walk : Map
       temporaries_dropped ctx;
       i32_const ctx 0;
       local_set ctx place;
-      let deferred = walk_flag_made ctx collection in
+      let start = walk_started ctx collection in
       let target (t : Map_forms.target) =
         let binding = slot_binding t.slot in
         let place = place_of_binding ctx binding in
@@ -3120,7 +3117,7 @@ and collection_walk ctx ({ pattern; body; labels; _ } : for_of_loop) (walk : Map
       Option.iter (fun t -> local_get ctx entry; Lower_maps.value_loaded w kind; written t) value_target;
       let continue_label = Code.block ctx.code Block_type.Empty in
       ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
-      let walked = walk_entered ?deferred ctx collection r in
+      let walked = walk_entered start ctx collection r in
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;
@@ -3257,7 +3254,7 @@ and plain_statement ctx (s : statement) =
       let binding = slot_binding slot in
       let is_flat : bool = Value_records.is_flat_binding ctx.shared.values binding in
       let target = if is_flat then None else Some (place_of_binding ctx binding) in
-      let deferred = walk_flag_made ctx iterable in
+      let start = walk_started ctx iterable in
       let mark = pass_marked ctx s in
       let exit_label = Code.block ctx.code Block_type.Empty in
       let top = Code.loop ctx.code Block_type.Empty in
@@ -3291,7 +3288,7 @@ and plain_statement ctx (s : statement) =
       local_get ctx place; i32_const ctx 1; numeric ctx Numeric_op.I32_add; local_set ctx place;
       let continue_label = Code.block ctx.code Block_type.Empty in
       ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
-      let walk = walk_entered ?deferred ctx iterable a in
+      let walk = walk_entered start ctx iterable a in
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;

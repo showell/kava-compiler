@@ -209,9 +209,11 @@ oracles/wasm/extra/outlining-return.kava	8 traps: 4 checked, 0 kept, 4 elided
 oracles/wasm/extra/outlining-runs-once.kava	19 traps: 12 checked, 0 kept, 7 elided
 oracles/wasm/extra/outlining-trap.kava	5 traps: 4 checked, 0 kept, 1 elided
 oracles/wasm/extra/outlining-written-some-paths.kava	5 traps: 1 checked, 0 kept, 4 elided
+oracles/wasm/extra/owned-case-unbraced.kava	8 traps: 2 checked, 3 kept, 3 elided
 oracles/wasm/extra/owned-global-read-by-function.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/owned-handed-over.kava	8 traps: 1 checked, 3 kept, 4 elided
 oracles/wasm/extra/owned-nf-bind.kava	4 traps: 0 checked, 2 kept, 2 elided
+oracles/wasm/extra/owned-part-walked-reassigned.kava	20 traps: 1 checked, 8 kept, 11 elided
 oracles/wasm/extra/owned-reassigned.kava	11 traps: 1 checked, 4 kept, 6 elided
 oracles/wasm/extra/owned-result-bound.kava	8 traps: 2 checked, 3 kept, 3 elided
 oracles/wasm/extra/owned-walk-drops.kava	6 traps: 3 checked, 2 kept, 1 elided
