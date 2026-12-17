@@ -686,8 +686,11 @@ function main()
   -- (31), failing on any integer constant past either int, a unit test
   -- failing on either, or the numbers compare differing from its expected
   -- lists. A fresh build with dune's cache off, so every warning is seen:
-  -- about 30 s.
-  local browser = run({"shale", "scripts/browser_targets.shale"}, {timeout_ms = 600000, tail = 40})
+  -- 14 to 18 s in a gates run (three runs, 12-17).
+  -- Its bound is past the sum of the script's own (a 580 s build and six
+  -- node runs of 120 s, 1,300 s), so the script stops first and removes
+  -- its build folder.
+  local browser = run({"shale", "scripts/browser_targets.shale"}, {timeout_ms = 1500000, tail = 40})
   if browser.ended ~= "exit" or browser.code ~= 0 then
     print(browser.out)
     fail(WHO .. ": 3 browser targets failed")

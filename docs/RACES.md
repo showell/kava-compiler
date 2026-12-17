@@ -49,8 +49,10 @@ benchmark_races/README.md, "Focused races".
   then the timing stops.
 - **A warm-up round, discarded, then 3 rounds,** the four runs (two
   contestants under two flag sets) taking turns within each round, each
-  round starting one run further along (since 12-17), so no run always goes
-  first; on the prod box too.
+  round starting one run further along (since 12-17), and no run ever
+  following itself; on the prod box too. What's left (race_order): over
+  3 rounds the fourth run never leads a round, and each run follows the
+  same one in all rounds but at most one.
 - **Each flag set's verdict is the median of its 3 wall times.** Every run's output
   must be the race's oracle exactly (nibble's lines from its count; fib's
   sha256 at the full size, else BigInt's; squares' stored totals). When the

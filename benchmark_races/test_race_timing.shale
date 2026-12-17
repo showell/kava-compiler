@@ -11,8 +11,8 @@
 --     ticks of noise inside the grace, pass;
 --   - a refused run is tried again at most twice, the kept run saying how
 --     many were refused, a third refusal a stop;
---   - the order: a warm-up round, then the rounds, interleaved, each
---     round starting one further along, for two names and for four;
+--   - the order: a warm-up round, then the rounds, interleaved, no run
+--     ever following itself, the lead moving for three runs or more;
 --   - the spread, the gap and the "inside the spread" mark, worked by hand;
 --   - the verdict's words: "11% faster", "2% slower", "2.27x slower".
 -- It runs no program and takes well under a second.
@@ -100,37 +100,57 @@ function the_retries(t)
   return nil
 end
 
-function the_order(t)
+-- A race order as text: each step its name, its round, `w` for the warm-up.
+function order_text(names, rounds)
   local got = {}
-  for s in race_order({"roc-wasm", "kava-wasm"}, 3) do
+  for s in race_order(names, rounds) do
     local mark = ""
     if s.warm then mark = "w" end
     push(got, s.who .. s.i .. mark)
   end
-  check(t, join(got, " ") == "roc-wasm0w kava-wasm0w roc-wasm1 kava-wasm1 kava-wasm2 roc-wasm2 roc-wasm3 kava-wasm3", "a warm-up round, then the rounds interleaved, each starting one further along: " .. join(got, " "))
-  -- Four runs a round (two contestants under two flag sets): each leads
-  -- one round of four, and every round holds each run once.
-  local four = {}
-  local firsts = {}
-  local each_once = true
-  local rounds = {}
-  for s in race_order({"a", "b", "c", "d"}, 4) do
+  return join(got, " ")
+end
+
+-- Whether no step's run is the step before's, the warm-up included.
+function never_twice(names, rounds)
+  local last = ""
+  for s in race_order(names, rounds) do
+    if s.who == last then return false end
+    last = s.who
+  end
+  return true
+end
+
+-- Whether every timed round holds each name once.
+function each_once(names, rounds)
+  local by_round = {}
+  for s in race_order(names, rounds) do
     if not s.warm then
       local key = "" .. s.i
-      if not has_key(rounds, key) then
-        rounds[key] = {}
-        push(firsts, s.who)
-      end
-      push(rounds[key], s.who)
+      if not has_key(by_round, key) then by_round[key] = {} end
+      push(by_round[key], s.who)
     end
-    push(four, s.who .. s.i)
   end
-  for key in keys(rounds) do if join(sort(rounds[key]), "") ~= "abcd" then each_once = false end end
-  check(t, join(four, " ") == "a0 b0 c0 d0 a1 b1 c1 d1 b2 c2 d2 a2 c3 d3 a3 b3 d4 a4 b4 c4", "four runs, four rounds, rotating: " .. join(four, " "))
-  check(t, join(firsts, "") == "abcd" and each_once, "each of four leads one round, and every round holds each once: " .. join(firsts, ""))
-  local one = {}
-  for s in race_order({"a", "b"}, 1) do push(one, s.who .. s.i) end
-  check(t, join(one, " ") == "a0 b0 a1 b1", "near miss: one round starts where the warm-up does: " .. join(one, " "))
+  for key in keys(by_round) do if join(sort(by_round[key]), " ") ~= join(sort(names), " ") then return false end end
+  return #keys(by_round) == rounds
+end
+
+function the_order(t)
+  -- The races' real shapes: three rounds, two runs and four.
+  local two = order_text({"roc-wasm", "kava-wasm"}, 3)
+  check(t, two == "roc-wasm0w kava-wasm0w roc-wasm1 kava-wasm1 roc-wasm2 kava-wasm2 roc-wasm3 kava-wasm3", "two runs alternate strictly: " .. two)
+  local four = order_text({"a", "b", "c", "d"}, 3)
+  check(t, four == "a0w b0w c0w d0w a1 b1 c1 d1 b2 c2 d2 a2 c3 d3 a3 b3", "four runs, three rounds, each starting one along: " .. four)
+  for n in {{"a", "b"}, {"a", "b", "c"}, {"a", "b", "c", "d"}} do
+    for rounds in {1, 3, 4, 7} do
+      check(t, never_twice(n, rounds) and each_once(n, rounds), #n .. " runs, " .. rounds .. " rounds: no run follows itself, and each round holds each once")
+    end
+  end
+  -- Near miss: the rotation that two runs can't take repeats one.
+  local rotated_two = {"a", "b", "b", "a"}
+  local repeats = false
+  for k = 2, #rotated_two do if rotated_two[k] == rotated_two[k - 1] then repeats = true end end
+  check(t, repeats, "near miss: two runs rotated (a b, b a) would run b twice in a row")
   check(t, warm_up_text("roc-wasm", 1234, 1200, 8704) == "warm-up, discarded: roc-wasm 1.23 s (cpu 1.20 s, peak 8.5 MiB)", "the warm-up's line says it was discarded")
   return nil
 end

@@ -13,9 +13,9 @@
 --     load, each held to a bound; a run past one is tried again at most
 --     twice, then the timing stops;
 --   - **the order**: a warm-up round, discarded, then the rounds, the
---     contestants taking turns within each (A B A B), never A A B B, and
---     each round starting one further along (A B, then B A), so no
---     contestant always runs first;
+--     contestants taking turns within each (A B A B), never A A B B, no
+--     run ever following itself, and with three runs or more each round
+--     starting one further along (`race_order` states what's left);
 --   - **the spread and the verdict**: each contestant's median, min, max
 --     and spread; the verdict on the medians, in words ("11% faster",
 --     "2.27x slower"), and a gap no wider than the wider spread said so.
@@ -227,15 +227,27 @@ end
 -- ── The order ─────────────────────────────────────────────────────────────
 
 -- A warm-up round of one run each, discarded, in `names`' order, then
--- `rounds` rounds, round `i` starting `i - 1` names along `names` and
--- wrapping (A B C, then B C A, then C A B), so each contestant leads in
--- turn and none always runs first or after the same one: each step `{who,
--- i, warm}`, the warm-up's `i` 0. The one home of the races' order.
+-- `rounds` rounds: `{who, i, warm}` each step, the warm-up's `i` 0. The
+-- one home of the races' order. Its first rule: no run ever follows itself,
+-- the warm-up included (the second of two back-to-back runs would find the
+-- caches warm). Within that, the lead moves:
+--   - three runs or more: round `i` starts `i - 1` along `names`,
+--     wrapping (A B C D, B C D A, C D A B). A round ends one before where
+--     the next starts, so no run repeats. With four runs and three rounds,
+--     the first three lead one round each and the fourth none, and each
+--     run follows the same run in every round but at most one;
+--   - two runs: strict alternation, A B A B ..., since any other order
+--     repeats one at a round's edge (A B, B A). A leads every round, but
+--     a round's edge is just a place in one alternating line: every timed
+--     run of A follows B and every one of B follows A.
 function race_order(names, rounds)
   local out = {}
+  local n = #names
   for who in names do push(out, {who = who, i = 0, warm = true}) end
   for i = 1, rounds do
-    for k = 0, #names - 1 do push(out, {who = names[(i - 1 + k) % #names + 1], i = i, warm = false}) end
+    local shift = 0
+    if n > 2 then shift = (i - 1) % n end
+    for k = 0, n - 1 do push(out, {who = names[(shift + k) % n + 1], i = i, warm = false}) end
   end
   return out
 end

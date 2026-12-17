@@ -215,9 +215,10 @@ let characters (t : t) : t Roc.Rlist.t =
       from (i + width) (sub t ~start_byte:i ~length_in_bytes:width :: so_far)
   in
   Roc.Rlist.of_list (from 0 [])
-(* A start pushed onto the index, its bytes grown by doubling. *)
+
 let int32_holds (n : int) : bool = Int32.to_int (Int32.of_int n) = n
 
+(* A start pushed onto the index, its bytes grown by doubling. *)
 let pushed_start (index : unit_index) (byte_index : int) : unit =
   if not (int32_holds byte_index) then invalid_arg "Text_value: a text past 2^31 bytes has no 4-byte unit index";
   if 4 * (index.units + 1) > Bytes.length index.starts then begin

@@ -679,7 +679,8 @@ lowering took an operator typing keeps no shape for as JavaScript's own
 run). Its line: `NO CRASHES: n of n programs kava accepts compile or are
 refused by name`.
 
-Then **the browser targets** (`scripts/browser_targets.shale`, about 30 s):
+Then **the browser targets** (`scripts/browser_targets.shale`, 14 to 18 s
+in a gates run, three measured 12-17; about 30 s alone beside a build):
 the three oracle compares and two unit tests (test/test_js_word.ml,
 test/test_big_indices.ml) built afresh, dune's cache off, for
 js_of_ocaml (a 32-bit int) and wasm_of_ocaml (31 bits). It fails on any
