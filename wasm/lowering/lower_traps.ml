@@ -159,17 +159,19 @@ let overflow_text census trap =
   | _ -> failwith "lowering bug: an overflow trap with no overflow message"
 
 (* The i64 on the stack tested against [integer_type]'s range, and left;
-   past it, the trap printing [message]. *)
+   past it, the trap printing [message]. One unsigned compare, as Roc
+   writes it: x - low (wrapping) >u high - low. Exact for every i64 x:
+   subtracting low is a bijection of the i64s mod 2^64 that maps [low,
+   high] onto [0, high - low], so everything else lands above it, as an
+   unsigned number. For an i64, (x + (2^53 - 1)) >u (2^54 - 2). *)
 let range_checked_with e message integer_type =
   let low, high = bounds integer_type in
   let x = e.temporary Value_type.I64 in
   local_tee e x;
-  add e (Wasm_instr.I64_const low);
-  numeric e Numeric_op.I64_lt_s;
-  local_get e x;
-  add e (Wasm_instr.I64_const high);
-  numeric e Numeric_op.I64_gt_s;
-  numeric e Numeric_op.I32_or;
+  add e (Wasm_instr.I64_const (Int64.neg low));
+  numeric e Numeric_op.I64_add;
+  add e (Wasm_instr.I64_const (Int64.sub high low));
+  numeric e Numeric_op.I64_gt_u;
   trapped_when e message;
   local_get e x
 

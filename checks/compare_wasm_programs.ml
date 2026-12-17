@@ -176,8 +176,7 @@ let program_exports canvases source =
      i64.const 0, global.set 2, block, loop                         entry, 4
      global.get 2, i64.const n, i64.lt_s, i32.eqz, br_if 1           test, 5
      block, global.get 2, i64.const 1, i64.add, local.tee 0,
-       i64.const -2^31, i64.lt_s, local.get 0, i64.const 2^31 - 1,
-       i64.gt_s, i32.or, if                                          step, 12
+       i64.const 2^31, i64.add, i64.const 2^32 - 1, i64.gt_u, if     step, 10
      (the trap's arguments and call, unreachable; end), which a loop in
        range never runs
      local.get 0, global.set 2, end                         the if's end, 3
@@ -190,14 +189,15 @@ let program_exports canvases source =
    `unreachable`, each `end` and the `br`. The test runs n + 1 times; the
    step, the if's end and the `br` n times; the loop is left only by the
    `br_if`, whose label is the outer block's. So n trips run 4 + 5 (n + 1)
-   + 16 n + 5, that is 14 + 21 n. The Roc's module of the same program runs
-   18 + 21 n (counted.shale), its `i` a local and its main ending in a
-   `return`. These constants are the lowering's code for this loop: a
+   + 14 n + 5, that is 14 + 19 n (21 n before the range check became one
+   unsigned compare, Lower_traps.range_checked_with). The Roc's module of
+   the same program runs 18 + 21 n (counted.shale), its `i` a local and
+   its main ending in a `return`. These constants are the lowering's code for this loop: a
    change to wasm/lowering that changes that code changes them, worked out
    again here by hand. *)
 let hand_loop = "let i: i32 = 0; while (i < TRIPS) { i++; } console.log(i);"
 let hand_once = 14
-let hand_per_trip = 21
+let hand_per_trip = 19
 let hand_print_main = 4
 let hand_trips = [ 0; 1; 10; 1000 ]
 

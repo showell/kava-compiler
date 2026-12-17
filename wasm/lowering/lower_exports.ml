@@ -6,9 +6,11 @@
 
    - a parameter: an integer (i32 or i64) as an i64, a number as an f64,
      an array as its NaN-boxed i64, whose low 32 bits are its record's
-     address. An i32 parameter is range-checked on entry: the page's BigInt
-     can be any i64, and past i32's range the call traps with kava's i32
-     overflow text, at the parameter's place;
+     address. An integer parameter is range-checked on entry: the page's
+     BigInt can be any i64, and past its type's range (i32's, or i64's
+     +-(2^53 - 1), which every check and Range_facts assume of an i64) the
+     call traps with kava's overflow text for its type, at the parameter's
+     place;
    - a result: a number as an f64, an array boxed, and an integer converted
      to an f64 at the export (D15; exact, since kava's integers are within
      +-(2^53 - 1)), as the Roc's did;
@@ -120,22 +122,27 @@ type boundary = {
   integer_answers : string list;  (* the exports whose integer answer crosses as an f64 *)
 }
 
-let i32_message ~file (p : Typing_facts.parameter) =
-  Printf.sprintf "kava: i32 overflow: `%s` (%s)" p.name (Trap_texts.place_text ~file p.position)
+(* The integer type of an integer parameter; None for any other. *)
+let parameter_integer_type (p : Typing_facts.parameter) =
+  match p.shape with Some (Kava_types.Whole integer_type) -> Some integer_type | _ -> None
 
-(* The wrapper of the function at [index]: each i32 parameter range-checked
-   in order, then the call, then an integer answer converted. *)
+let overflow_message ~file integer_type (p : Typing_facts.parameter) =
+  Printf.sprintf "kava: %s overflow: `%s` (%s)" (match integer_type with Kava_integers.I32 -> "i32" | I64 -> "i64") p.name (Trap_texts.place_text ~file p.position)
+
+(* The wrapper of the function at [index]: each integer parameter
+   range-checked in order, then the call, then an integer answer converted. *)
 let wrapper shared ~file ~index ~(lowered : Lower.lowered) ~(f : Program_facts.top_function) ~integer_result =
   let ctx = Lower.context shared ~is_start:false ~result:None ~next_local:(List.length lowered.parameters) in
   let e = Lower.emitter ctx in
   let parameters = match f.signature with Some s -> s.parameters | None -> [] in
   List.iteri
     (fun i (p : Typing_facts.parameter) ->
-      if p.shape = Some (Kava_types.Whole Kava_integers.I32) then begin
-        Lower_traps.local_get e i;
-        Lower_traps.range_checked_with e (i32_message ~file p) Kava_integers.I32;
-        Lower_traps.add e Wasm_instr.Drop
-      end)
+      match parameter_integer_type p with
+      | Some integer_type ->
+          Lower_traps.local_get e i;
+          Lower_traps.range_checked_with e (overflow_message ~file integer_type p) integer_type;
+          Lower_traps.add e Wasm_instr.Drop
+      | None -> ())
     parameters;
   List.iteri (fun i _ -> Lower_traps.local_get e i) lowered.parameters;
   Lower_traps.add e (Wasm_instr.Call (Func_index.of_int index));
@@ -156,12 +163,12 @@ let boundary shared ~file (facts : Program_facts.t) ~start_index ~(functions : L
             let integer_result =
               match result_shape f with Some shape -> Value_kind.of_shape shape = Some Value_kind.I64 | None -> false
             in
-            let i32_parameter =
+            let integer_parameter =
               match f.signature with
-              | Some s -> List.exists (fun (p : Typing_facts.parameter) -> p.shape = Some (Kava_types.Whole Kava_integers.I32)) s.parameters
+              | Some s -> List.exists (fun (p : Typing_facts.parameter) -> parameter_integer_type p <> None) s.parameters
               | None -> false
             in
-            if integer_result || i32_parameter then
+            if integer_result || integer_parameter then
               ((name, next) :: named, (name, wrapper shared ~file ~index ~lowered ~f ~integer_result) :: wrappers, next + 1)
             else ((name, index) :: named, wrappers, next))
       ([], [], first_wrapper) facts.exports

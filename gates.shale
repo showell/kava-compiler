@@ -103,19 +103,22 @@ const WASM_RUNS = "WASM RUNS: 227 of 231 run and match; 4 refused not compiled y
 -- not held (Steve 12-16: watch for regressions, but "we don't want our gates
 -- fighting us for no reason"; racing ourselves is the measure now, and the
 -- focused races count instructions kava against kava). The hand count is
--- held exactly: it checks the counter itself.
-const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 21 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 116, 102 of them printing; 1: 263, 228 of them printing; 10: 483, 259 of them printing; 1000: 21335, 321 of them printing), the same on a second run; uncounted, it printed its line alone"
+-- held exactly: it checks the counter itself. 21 n became 19 n when the
+-- range check became one unsigned compare (Lower_traps.range_checked_with).
+const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 19 n, worked out by hand (the Roc's 18 + 21 n), plus the printing's, measured (0: 116, 102 of them printing; 1: 261, 228 of them printing; 10: 463, 259 of them printing; 1000: 19335, 321 of them printing), the same on a second run; uncounted, it printed its line alone"
 -- W8 L1: memory pages against the Roc's `pages` figures (held exactly,
 -- naming each above), and every program and page run again under the
 -- poisoned free, which fills a freed block and never reuses it.
 const WASM_PAGES = "PAGES: 77 of 81 at or below Roc; 4 above (campfire_digest.kava, array-free.kava, owned-free.kava, string-utf16.kava)"
 const WASM_POISONED = "POISONED: 227 of 227 run and match under the poisoned free"
-const WASM_POISONED_FRAMES = "POISONED FRAMES: 118 of 118 page calls under the poisoned free equal to node over the strip"
+-- 118 became 121: exports-integers.kava's three calls past an i64
+-- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
+const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"
 -- Every .kava under oracles/ through the wasm compiler: each program kava
 -- accepts compiles or is refused by name; none crashes (scripts/wasm_no_crashes.shale).
 const WASM_NO_CRASHES = "NO CRASHES: 1438 of 1438 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
-const WASM_FRAMES = "FRAMES: 118 of 118 page calls equal to node over the strip"
+const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
 -- oracles/wasm/refusals.txt, so a crash there fails.
 const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refused not compiled yet, 6 refused by kava, 0 compiled"

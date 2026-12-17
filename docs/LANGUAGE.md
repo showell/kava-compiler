@@ -572,7 +572,7 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ### Pages: a wasm module's exports
 
-**[Status: Built]** A browser page can call a wasm module's exported top-level functions each frame (`kava_to_wasm <file> <out> exports=a,b`). wasm/lowering/lower_exports.ml is the one home of the boundary. A number crosses as a double. An integer crosses as an i64 going in and as a double coming out. An i32 parameter is range-checked on entry, and one outside i32's range traps with kava's i32 overflow text at the parameter. An array crosses only when its items are `number` or `i32`, which are doubles a page reads in place. A string, a boolean, an object, or any other array is refused by name. A module with exports imports only fd_write and proc_exit, refuses process.argv, and frees nothing.
+**[Status: Built]** A browser page can call a wasm module's exported top-level functions each frame (`kava_to_wasm <file> <out> exports=a,b`). wasm/lowering/lower_exports.ml is the one home of the boundary. A number crosses as a double. An integer crosses as an i64 going in and as a double coming out. An integer parameter is range-checked on entry, and one outside its type's range (i32's, or an i64's ±(2^53 − 1)) traps with kava's overflow text for its type at the parameter. An array crosses only when its items are `number` or `i32`, which are doubles a page reads in place. A string, a boolean, an object, or any other array is refused by name. A module with exports imports only fd_write and proc_exit, refuses process.argv, and frees nothing.
 
 **[Status: Built, not enforced]** The page calls `_start` once, makes its buffer once a size, and sets the heap back to just past that buffer before each frame. So:
 

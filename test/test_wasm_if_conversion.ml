@@ -64,11 +64,11 @@ let () =
   check "near miss: 2 and 0 are no test's: a select"
     (shape (plant "i64" "return x >= y ? 2 : 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: an integer sum (its overflow check): a branch"
-    (shape (plant "i64" "return t ? x + 1 : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 1";
+    (shape (plant "i64" "return t ? x + 1 : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: an integer's negation (its check): a branch"
-    (shape (plant "i64" "return t ? -x : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 1";
+    (shape (plant "i64" "return t ? -x : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: a sum inside a product (the inner check): a branch"
-    (shape (plant "i64" "return t ? (x + y) * 2 : 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 1";
+    (shape (plant "i64" "return t ? (x + y) * 2 : 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
   check "a product of numbers: a select"
     (shape (plant "number" "return t ? a * 2.5 : b;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   check "a product Small_products bounds (its check elided): a select"
