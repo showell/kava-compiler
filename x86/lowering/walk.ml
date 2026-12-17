@@ -8,14 +8,16 @@
    x86's budget. Every form X2's walk doesn't compile yet is refused by
    name (Refusals).
 
-   X2 step 3 walks a program's top-level statements: integers and booleans
-   in its bindings, every integer operator but the calls (divTrunc,
-   divFloor, wrapI32, Math's), comparisons, the logicals and conditionals,
-   if, while, do, for, break, continue, switch and console.log of
-   integers, booleans and string literals. A function declaration and
-   every call but console.log are refused until calls come, so no function
-   reads a top-level binding, and each binding is a register here (globals
-   move to .bss with the calls). *)
+   X2 walks a program's top-level statements (the entry, `_start`) and
+   its top-level functions, each its own graph: integers and booleans in
+   its bindings, parameters and results, every integer operator but the
+   calls (divTrunc, divFloor, wrapI32, Math's), comparisons, the logicals
+   and conditionals, if, while, do, for, break, continue, switch, return,
+   calls of the program's own functions (recursion included) and
+   console.log of integers, booleans and string literals. A local is a
+   register; a top-level binding a function names is a .bss word (its
+   `<name>.word<n>` label), read and written there by every part; any
+   other top-level binding is a register of the entry. *)
 
 open Ast
 open Refusals
@@ -23,7 +25,7 @@ open Refusals
 (* An expression's value: an integer register, an integer known when
    compiling (a literal or a constant, written as an immediate where one
    fits), or a boolean register. *)
-type value = Int of Ir.integer | Known of int64 | Bool of Ir.boolean
+type value = Int of Ir.integer | Known of int64 | Bool of Ir.boolean | Nothing  (* a void call's: typing refuses its use *)
 
 type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean
 
@@ -31,8 +33,21 @@ type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean
    goes (a switch has none), and the source's labels it carries. *)
 type loop = { exit_label : Ir.label; continue_label : Ir.label option; labels : int list }
 
+(* A function the walk compiles: its label (its name) and its
+   parameters' and result's classes (None for a void). *)
+type callee = { label : string; parameters : Ir.register_class list; result : Ir.register_class option }
+
+(* A top-level binding a function names: its .bss word and its class. *)
+type global = { word : string; class_of : Ir.register_class }
+
+(* The part a walk builds: the entry, or a function returning [result]. *)
+type part = Entry | Function_body of { result : Ir.register_class option }
+
 type context = {
   ir : Ir.t;
+  part : part;
+  functions : (int, callee) Hashtbl.t;  (* by its binding's Binding.to_int *)
+  globals : (int, global) Hashtbl.t;  (* by Binding.to_int *)
   facts : Program_facts.t;
   census : Trap_census.census;
   carried : Constant_bindings.carried;
@@ -63,9 +78,23 @@ let ended ctx terminator =
   Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:ctx.depth
 
 let as_integer ctx (v : value) : Ir.integer =
-  match v with Int r -> r | Known n -> Ir.constant ctx.ir n | Bool _ -> kava_bug "a boolean where an integer was wanted"
+  match v with
+  | Int r -> r
+  | Known n -> Ir.constant ctx.ir n
+  | Bool _ -> kava_bug "a boolean where an integer was wanted"
+  | Nothing -> kava_bug "a void's value read"
 
-let as_boolean (v : value) : Ir.boolean = match v with Bool r -> r | Int _ | Known _ -> kava_bug "an integer where a boolean was wanted"
+let as_boolean (v : value) : Ir.boolean =
+  match v with Bool r -> r | Int _ | Known _ -> kava_bug "an integer where a boolean was wanted" | Nothing -> kava_bug "a void's value read"
+
+let as_register ctx (c : Ir.register_class) (v : value) : Ir.register =
+  match c with Integer_class -> Integer_register (as_integer ctx v) | Boolean_class -> Boolean_register (as_boolean v)
+
+let of_register (r : Ir.register) : value = match r with Integer_register r -> Int r | Boolean_register r -> Bool r
+
+(* An integer's or a boolean's class; other kinds have none in X2. *)
+let class_of_kind (k : Value_kind.t option) : Ir.register_class option =
+  match k with Some Value_kind.Integer -> Some Integer_class | Some Value_kind.Boolean -> Some Boolean_class | _ -> None
 
 let fits_int32 (n : int64) : bool = Int64.compare n (Int64.of_int32 Int32.min_int) >= 0 && Int64.compare n (Int64.of_int32 Int32.max_int) <= 0
 
@@ -89,7 +118,7 @@ let copied ctx (v : value) : value =
   match v with
   | Int r -> let d = Ir.integer_variable ctx.ir in Ir.move ctx.ir d r; Int d
   | Bool r -> let d = Ir.boolean_variable ctx.ir in Ir.boolean_move ctx.ir d r; Bool d
-  | Known _ -> v
+  | Known _ | Nothing -> v
 
 (* [v] kept as it is now, when [later] could write what it reads. *)
 let kept ctx (v : value) ~(later : expression) : value = if writes later then copied ctx v else v
@@ -162,10 +191,11 @@ let read ctx binding position : value =
   | Some (Value_kind.Integer, v) -> Known (Int64.of_float v)
   | Some _ -> refuse "a number (f64)" (Some position)
   | None -> (
-      match Hashtbl.find_opt ctx.locals (Binding.to_int binding) with
-      | Some (Integer_local r) -> Int r
-      | Some (Boolean_local r) -> Bool r
-      | None -> refuse "a binding of a kind other than an integer or a boolean" (Some position))
+      match Hashtbl.find_opt ctx.locals (Binding.to_int binding), Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
+      | Some (Integer_local r), _ -> Int r
+      | Some (Boolean_local r), _ -> Bool r
+      | None, Some g -> of_register (Ir.global_load ctx.ir g.class_of g.word)
+      | None, None -> refuse "a binding of a kind other than an integer or a boolean" (Some position))
 
 (* The integer variable of [binding], for an operation to write [into]. *)
 let integer_variable ctx binding : Ir.integer option =
@@ -179,7 +209,10 @@ let stored ctx binding (v : value) position =
       | Int d when Ir.integer_number d = Ir.integer_number r -> ()
       | _ -> Ir.move ctx.ir r (as_integer ctx v))
   | Some (Boolean_local r) -> Ir.boolean_move ctx.ir r (as_boolean v)
-  | None -> refuse "a write to a binding X2 doesn't compile" (Some position)
+  | None -> (
+      match Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
+      | Some g -> Ir.global_store ctx.ir g.word (as_register ctx g.class_of v)
+      | None -> refuse "a write to a binding X2 doesn't compile" (Some position))
 
 let is_console_log (e : expression) : bool =
   match e with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
@@ -235,9 +268,26 @@ let rec expression ctx (e : expression) : value =
       (match before with Some b -> b | None -> after)
   | Assign { position; _ } -> refuse "an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)" (Some position)
   | Update { position; _ } -> refuse "a step of anything but a local binding" (Some position)
-  | Call { position; _ } -> refuse "a call other than console.log (calls come next in X2)" (Some position)
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ } when Hashtbl.mem ctx.functions (Binding.to_int binding) ->
+      called ctx (Hashtbl.find ctx.functions (Binding.to_int binding)) arguments position
+  | Call { position; _ } -> refuse "a call of something other than the program's own functions and console.log (divTrunc, divFloor, wrapI32 and Math's next)" (Some position)
   | Text _ | Template _ -> refuse "a string other than a literal console.log prints (X3)" (expression_place e)
   | _ -> refuse "an expression other than an integer's or a boolean's" (expression_place e)
+
+(* A call of [f]: its arguments in order, each kept from what a later one
+   writes, then the call; its result's register, or Nothing for a void. *)
+and called ctx (f : callee) arguments position : value =
+  if List.length arguments <> List.length f.parameters then refuse "a call with other than one argument for each parameter" (Some position);
+  let rec values acc = function
+    | [] -> List.rev acc
+    | Spread (_, p) :: _ -> refuse "a call with a spread argument" (Some p)
+    | Single e :: rest ->
+        let v = expression ctx e in
+        let later = List.exists (function Single e -> writes e | Spread _ -> true) rest in
+        values ((if later then copied ctx v else v) :: acc) rest
+  in
+  let arguments = Long_lists.map (fun (c, v) -> as_register ctx c v) (Long_lists.combine f.parameters (values [] arguments)) in
+  match Ir.call ctx.ir f.label arguments ~result:f.result with Some r -> of_register r | None -> Nothing
 
 (* [run ()], where [e] is an integer: a number's or another kind's is X3's. *)
 and integer_only ctx e run : value =
@@ -358,6 +408,7 @@ let printed ctx (arguments : element list) position =
       match piece with
       | `Text s -> Buffer.add_string pending s
       | `Value (Bool b) -> flush (); Ir.print_boolean ctx.ir b
+      | `Value Nothing -> refuse "console.log of a void call's value" (Some position)
       | `Value v -> flush (); Ir.print_integer ctx.ir (as_integer ctx v))
     pieces;
   Buffer.add_char pending '\n';
@@ -370,6 +421,7 @@ let declared ctx (d : declarator) =
       | Some _ -> ()  (* a top-level constant: every read is its literal *)
       | None -> (
           match Program_facts.binding_kind ctx.facts binding with
+          | Some (Value_kind.Integer | Value_kind.Boolean) when Hashtbl.mem ctx.globals (Binding.to_int binding) -> stored ctx binding (expression ctx init) d.position
           | Some Value_kind.Integer ->
               let v = expression ctx init in
               let r = Ir.integer_variable ctx.ir in
@@ -435,7 +487,13 @@ let rec statement ctx (s : statement) =
   | Labelled (_, inner) -> statement ctx inner
   | Switch { discriminant; cases; _ } -> switched ctx discriminant cases
   | Empty -> ()
-  | Return _ | Throw _ | Try _ | For_of _ | Function_declaration _ | Declare (Self_name, _) ->
+  | Function_declaration { slot = Local { binding; _ }; _ } when ctx.part = Entry && Hashtbl.mem ctx.functions (Binding.to_int binding) -> ()
+  | Return e -> (
+      match ctx.part with
+      | Function_body { result = None } -> (match e with Undefined -> () | e -> effect ctx e); ended ctx (Return None)
+      | Function_body { result = Some c } -> ended ctx (Return (Some (as_register ctx c (expression ctx e))))
+      | Entry -> let form, place = statement_form s in refuse form place)
+  | Throw _ | Try _ | For_of _ | Function_declaration _ | Declare (Self_name, _) ->
       let form, place = statement_form s in
       refuse form place
 
@@ -493,10 +551,104 @@ and switched ctx discriminant cases =
   ctx.loops <- List.tl ctx.loops;
   place ctx exit_label
 
-(* The program's top-level statements as one graph, ending in Exit. *)
-let program ~(facts : Program_facts.t) ~(census : Trap_census.census) (statements : statement list) : Ir.graph =
-  let ctx = { ir = Ir.create (); facts; census; carried = Constant_bindings.carried_table (); locals = Hashtbl.create 32; loops = []; depth = 0; place = None } in
+(* A program's parts: each function's graph by its label, in written
+   order; the entry's graph (the top-level statements, ending in Exit);
+   and the .bss words of the top-level bindings its functions name. *)
+type program = { functions : (string * Ir.graph) list; entry : Ir.graph; words : string list }
+
+(* The top-level bindings a function names (reads or writes), each with
+   its name, by Binding.to_int, in that order. *)
+let named_by_functions (facts : Program_facts.t) (statements : statement list) : (int * string * Binding.t) list =
+  let named = Hashtbl.create 16 in
+  let note name binding =
+    if Program_facts.Binding_table.mem facts.top_level binding then Hashtbl.replace named (Binding.to_int binding) (name, binding)
+  in
+  List.iter
+    (function
+      | Function_declaration { definition; _ } ->
+          Tree_nodes.iter
+            (function
+              | Tree_nodes.An_expression
+                  ( Name (name, Local { binding; _ }, _)
+                  | Assign { target = To_name (name, Local { binding; _ }, _); _ }
+                  | Update { target = To_name (name, Local { binding; _ }, _); _ } ) ->
+                  note name binding
+              | _ -> ())
+            definition.statements
+      | _ -> ())
+    statements;
+  List.sort (fun (a, _, _) (b, _, _) -> compare a b) (Hashtbl.fold (fun key (name, binding) acc -> (key, name, binding) :: acc) named [])
+
+(* A top-level function's callee: refused by name when a parameter or its
+   result has no class in X2, or it binds its parameters by a pattern. *)
+let declared_callee (facts : Program_facts.t) binding (definition : declared_function) : callee =
+  let position = Some definition.position in
+  if definition.name = "_start" then refuse "a function named _start, the executable's entry" position;
+  (match definition.parameters.binding with Plain -> () | Patterned _ -> refuse "a function's parameter pattern or default" position);
+  let f = snd (Program_facts.Binding_table.find facts.functions binding) in
+  let signature = match f.signature with Some s -> s | None -> refuse "a function kava gave no signature" position in
+  let kinds = Program_facts.parameter_kinds f in
+  if List.length kinds <> List.length definition.parameters.names then refuse "a function kava gave no signature for each parameter" position;
+  let parameters =
+    Long_lists.map
+      (fun (k, (p : parameter_name)) ->
+        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer or a boolean (X3)" (Some p.position))
+      (Long_lists.combine kinds definition.parameters.names)
+  in
+  let result =
+    match signature.result with
+    | None -> None
+    | Some shape -> (
+        match class_of_kind (Value_kind.of_shape shape) with
+        | Some c -> Some c
+        | None -> refuse "a function's result of a kind other than an integer or a boolean (X3)" position)
+  in
+  { label = definition.name; parameters; result }
+
+let program ~(facts : Program_facts.t) ~(census : Trap_census.census) (statements : statement list) : program =
+  let carried = Constant_bindings.carried_table () in
+  let functions = Hashtbl.create 16 and globals = Hashtbl.create 16 in
+  let declared =
+    List.filter_map
+      (function
+        | Function_declaration { definition; slot = Local { binding; _ } } when Program_facts.Binding_table.mem facts.functions binding ->
+            Some (binding, definition)
+        | _ -> None)
+      statements
+  in
+  List.iter (fun (binding, definition) -> Hashtbl.replace functions (Binding.to_int binding) (declared_callee facts binding definition)) declared;
+  let words =
+    List.filter_map
+      (fun (key, name, binding) ->
+        if Constant_bindings.constant facts.constant_bindings carried binding <> None then None
+        else
+          match class_of_kind (Program_facts.binding_kind facts binding) with
+          | Some c ->
+              let word = Printf.sprintf "%s.word%d" name key in
+              Hashtbl.replace globals key { word; class_of = c };
+              Some word
+          | None -> None)
+      (named_by_functions facts statements)
+  in
+  let context part =
+    { ir = Ir.create (); part; functions; globals; facts; census; carried; locals = Hashtbl.create 32; loops = []; depth = 0; place = None }
+  in
+  let function_graph (binding, (definition : declared_function)) =
+    let f = Hashtbl.find functions (Binding.to_int binding) in
+    let ctx = context (Function_body { result = f.result }) in
+    Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
+    List.iteri
+      (fun i c ->
+        let local = match Ir.parameter ctx.ir c i with Integer_register r -> Integer_local r | Boolean_register r -> Boolean_local r in
+        Hashtbl.replace ctx.locals (Binding.to_int (Binding.nth definition.base i)) local)
+      f.parameters;
+    List.iter (statement ctx) definition.statements;
+    if Ir.is_open ctx.ir then Ir.terminate ctx.ir (Return None);
+    (f.label, Ir.finished ctx.ir)
+  in
+  let functions_graphs = Long_lists.map function_graph declared in
+  let ctx = context Entry in
   Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
   List.iter (statement ctx) statements;
   Ir.terminate ctx.ir Exit;
-  Ir.finished ctx.ir
+  { functions = functions_graphs; entry = Ir.finished ctx.ir; words }

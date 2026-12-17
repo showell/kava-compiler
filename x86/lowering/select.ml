@@ -11,7 +11,17 @@
 
    The runtime routines X2 calls (rt.print_i64, rt.print_boolean,
    rt.write_text, rt.exit) preserve every register (Runtime), so a call
-   clobbers only the argument registers the moves before it name. *)
+   clobbers only the argument registers the moves before it name.
+
+   A kava function follows SysV (the design's calling convention): its
+   arguments in rdi, rsi, rdx, rcx, r8 and r9, then the stack (stored at
+   [rsp + 8k] in the caller's outgoing words, read at [rbp + 16 + 8k]), its
+   result in rax. A call is marked [is_call]: Allocate keeps a value live
+   across it in a callee-saved register, or saves its caller-saved one
+   around the call. A parameter is defined at the entry by a move from its
+   register (Ir.Parameter), and a `return` moves its value to rax and
+   jumps to the part's epilogue, `<part>.return`, which Program_executable
+   writes with the frame. *)
 
 open X86_instr
 
@@ -23,24 +33,33 @@ open X86_instr
 type machine = {
   uses : int list;
   defs : int list;
-  clobbers : Register.t list;
+  clobbers : Register.t list;  (* fixed registers it writes, or reads (a parameter's, a call's result): no other value is in them across it *)
   move : (int * int) option;  (* destination, source *)
+  fixed_source : (int * Register.t) option;  (* destination, the fixed register it is moved from: a hint as [move] is *)
+  is_call : bool;  (* a kava function's call: every caller-saved register spoilt *)
   emit : (int -> Register.t) -> X86_instr.t;
 }
 
 type machine_block = { label : string; depth : int; code : machine list; successors : string list }
 
 (* A part's selection: its blocks in order, its stubs' items (cold, after
-   the blocks), its texts (read-only data), and its register count. *)
-type selected = { blocks : machine_block list; stubs : Assembly.item list; texts : Assembly.item list; registers : int }
+   the blocks), its texts (read-only data), its register count, and the
+   words its calls' stack arguments take at the bottom of its frame. *)
+type selected = { blocks : machine_block list; stubs : Assembly.item list; texts : Assembly.item list; registers : int; outgoing : int }
 
-let instruction ?(uses = []) ?(defs = []) ?(clobbers = []) ?move emit = { uses; defs; clobbers; move; emit }
+let instruction ?(uses = []) ?(defs = []) ?(clobbers = []) ?move ?fixed_source ?(is_call = false) emit = { uses; defs; clobbers; move; fixed_source; is_call; emit }
 let fixed i = instruction (fun _ -> i)
 
 (* The pinned range-test constants (docs/X86.md's overflow check): r14 =
    2^53 - 1, r15 = 2^54 - 2, set once at the program's entry. *)
 let range_offset = Register.R14
 let range_span = Register.R15
+
+(* SysV's integer argument registers, in order. *)
+let argument_registers = Register.[ Rdi; Rsi; Rdx; Rcx; R8; R9 ]
+
+(* A part's epilogue, the label every `return` jumps to. *)
+let return_label part = part ^ ".return"
 
 let jump_condition (c : Ir.comparison) : condition =
   match c with Equal -> E | Unequal -> Ne | Less -> L | Less_or_equal -> Le | Greater -> G | Greater_or_equal -> Ge
@@ -102,6 +121,7 @@ let two_address emit ~temporary ~commutative d a (b : operand) operated =
 
 let selected ~(part : string) (graph : Ir.graph) : selected =
   let next = ref graph.registers in
+  let outgoing = ref 0 in
   let temporary () = let r = !next in incr next; r in
   let block_label l = Printf.sprintf "%s.b%d" part l in
   let stub_label (s : Ir.stub) = Printf.sprintf "%s.trap%d" part s.stub in
@@ -125,9 +145,13 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           | Integer_select { test; _ } -> read (Ir.boolean_number test)
           | Boolean_and (_, a, c) | Boolean_or (_, a, c) | Boolean_equal (_, a, c) -> read (Ir.boolean_number a); read (Ir.boolean_number c)
           | Boolean_select { test; yes; no; _ } -> read (Ir.boolean_number test); read (Ir.boolean_number yes); read (Ir.boolean_number no)
+          | Call { arguments; _ } -> List.iter (function Ir.Boolean_register a -> read (Ir.boolean_number a) | Integer_register _ -> ()) arguments
+          | Global_store (_, Boolean_register a) -> read (Ir.boolean_number a)
           | _ -> ())
         b.instructions;
-      match b.terminator with Branch (t, _, _) -> read (Ir.boolean_number t) | Jump _ | Exit -> ())
+      match b.terminator with
+      | Branch (t, _, _) | Return (Some (Boolean_register t)) -> read (Ir.boolean_number t)
+      | Jump _ | Exit | Return _ -> ())
     graph.blocks;
   (* Jumps threaded past empty blocks that only jump on (an `if` with no
      else, a loop's continue point with no update), which are then not
@@ -145,14 +169,29 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
       | _ -> l
   in
   let target l = target l [] in
-  let is_passed (b : Ir.block) : bool = target b.label <> b.label in
-  let placed = match graph.blocks with entry :: rest -> entry :: List.filter (fun b -> not (is_passed b)) rest | [] -> [] in
   let threaded (b : Ir.block) : Ir.block =
     match b.terminator with
     | Jump l -> { b with terminator = Jump (target l) }
     | Branch (t, yes, no) -> { b with terminator = Branch (t, target yes, target no) }
-    | Exit -> b
+    | Exit | Return _ -> b
   in
+  (* The blocks the entry reaches through the threaded jumps: a passed
+     block is never a target, and the block the walk opens after a
+     `return` or a `break`, which nothing jumps to, is not placed. *)
+  let reached = Hashtbl.create 64 in
+  let pending = ref (match graph.blocks with entry :: _ -> [ entry.label ] | [] -> []) in
+  while !pending <> [] do
+    let l = List.hd !pending in
+    pending := List.tl !pending;
+    if not (Hashtbl.mem reached l) then begin
+      Hashtbl.replace reached l ();
+      match Option.map threaded (Hashtbl.find_opt by_label l) with
+      | Some { terminator = Jump next; _ } -> pending := next :: !pending
+      | Some { terminator = Branch (_, yes, no); _ } -> pending := yes :: no :: !pending
+      | Some { terminator = Exit | Return _; _ } | None -> ()
+    end
+  done;
+  let placed = List.filter (fun (b : Ir.block) -> Hashtbl.mem reached b.label) graph.blocks in
   let rec select_blocks acc = function
     | [] -> List.rev acc
     | (b : Ir.block) :: rest ->
@@ -289,13 +328,43 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 let l = text_label s in
                 emit (instruction ~clobbers:[ Register.Rsi ] (fun _ -> Lea (Register.Rsi, Rip_label l)));
                 emit (instruction ~clobbers:[ Register.Rdx ] (fun _ -> Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s))));
-                emit (fixed (Call "rt.write_text")))
+                emit (fixed (Call "rt.write_text"))
+            | Parameter (d, index) -> (
+                let d = Ir.register_number d in
+                match List.nth_opt argument_registers index with
+                | Some a -> emit (instruction ~defs:[ d ] ~clobbers:[ a ] ~fixed_source:(d, a) (fun m -> Mov_rr (m d, a)))
+                | None ->
+                    let at = Int32.of_int (16 + (8 * (index - List.length argument_registers))) in
+                    emit (instruction ~defs:[ d ] (fun m -> Load (m d, X86_instr.at ~displacement:at Register.Rbp))))
+            | Call { callee; arguments; result } ->
+                let arguments = Long_lists.map Ir.register_number arguments in
+                let in_registers = List.filteri (fun k _ -> k < List.length argument_registers) arguments in
+                let on_stack = List.filteri (fun k _ -> k >= List.length argument_registers) arguments in
+                outgoing := max !outgoing (List.length on_stack);
+                List.iteri
+                  (fun k v -> emit (instruction ~uses:[ v ] (fun m -> Store (X86_instr.at ~displacement:(Int32.of_int (8 * k)) Register.Rsp, m v))))
+                  on_stack;
+                List.iteri (fun k v -> let a = List.nth argument_registers k in emit (instruction ~uses:[ v ] ~clobbers:[ a ] (fun m -> Mov_rr (a, m v)))) in_registers;
+                emit (instruction ~is_call:true (fun _ -> Call callee));
+                Option.iter
+                  (fun d ->
+                    let d = Ir.register_number d in
+                    emit (instruction ~defs:[ d ] ~clobbers:[ Register.Rax ] ~fixed_source:(d, Register.Rax) (fun m -> Mov_rr (m d, Register.Rax))))
+                  result
+            | Global_load (d, label) -> let d = Ir.register_number d in emit (instruction ~defs:[ d ] (fun m -> Load (m d, Rip_label label)))
+            | Global_store (label, v) -> let v = Ir.register_number v in emit (instruction ~uses:[ v ] (fun m -> Store (Rip_label label, m v))))
           b.instructions;
         let jump_unless_next l = if following <> Some l then emit (fixed (Jmp (block_label l))) in
         let successors =
           match b.terminator with
           | Jump l -> jump_unless_next l; [ block_label l ]
           | Exit -> emit (fixed (Jmp "rt.exit")); []
+          | Return value ->
+              Option.iter
+                (fun v -> let v = Ir.register_number v in emit (instruction ~uses:[ v ] ~clobbers:[ Register.Rax ] (fun m -> Mov_rr (Register.Rax, m v))))
+                value;
+              if following <> None then emit (fixed (Jmp (return_label part)));
+              []
           | Branch (t, yes, no) ->
               let c =
                 match fused with
@@ -325,4 +394,4 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           ])
       graph.stubs
   in
-  { blocks; stubs; texts = List.rev !texts; registers = !next }
+  { blocks; stubs; texts = List.rev !texts; registers = !next; outgoing = !outgoing }

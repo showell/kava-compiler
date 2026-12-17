@@ -7,7 +7,7 @@
    a block it is live into) to its last read (or the end of a block it is
    live out of).
 
-   Allocatable: rax rcx rdx rbx rsi rdi r8 r9 r12 r13 (10). Reserved: rsp,
+   Allocatable: rax rcx rdx rsi rdi r8 r9, then rbx r12 r13 (10). Reserved: rsp,
    rbp (the frame), r14 and r15 (the range test's constants, Select), and
    r10 and r11, the scratch registers a spilled value is carried in
    around each instruction that reads or writes it (the design's 12 less
@@ -17,8 +17,19 @@
    register is free, the interval of least weight (its reads and writes,
    each 10^loop depth) among the active ones and the new one is spilled to
    its own stack slot, [rbp - 8(k + 1)]. A move's destination takes its
-   source's register when that is free (the coalescing hint), and a move
-   from a register to itself is not written.
+   source's register when that is free (the coalescing hint; a move from a
+   fixed register, a parameter's or a call's result, hints that register),
+   and a move from a register to itself is not written.
+
+   Calls (the x21 review's F4, the design's calls plan): a kava call spoils
+   every caller-saved register. An interval live across one takes a free
+   callee-saved register (rbx, r12, r13: the function's prologue saves
+   those it uses, [saved]), else a caller-saved one, split at each call it
+   crosses: stored to its own slot before the call and loaded after, the
+   rest of its life in the register; when those saves would cost more
+   than its own reads and writes (each 10^depth), it is spilled whole.
+   Slots are [rsp + 8(outgoing + k)], above the calls' stack arguments
+   (Select's [outgoing]), so the frame's pushes don't move them.
 
    INVARIANT (the x21 review's F4): every virtual register is written
    before it is read, in the instructions' linear order. Intervals ignore
@@ -34,13 +45,16 @@
 open X86_instr
 
 let allocatable = Register.[ Rax; Rcx; Rdx; Rsi; Rdi; R8; R9; Rbx; R12; R13 ]
+let callee_saved = Register.[ Rbx; R12; R13 ]
 let scratch = Register.[ R10; R11 ]
 
 module Ints = Set.Make (Int)
 
 type placed = Machine of Register.t | Slot of int
 
-type allocation = { items : Assembly.item list; slots : int }
+(* The part's code, its slots' count, and the callee-saved registers it
+   uses (in callee_saved's order), which its prologue saves. *)
+type allocation = { items : Assembly.item list; slots : int; saved : Register.t list }
 
 type interval = { register : int; mutable start : int; mutable finish : int; mutable weight : int; mutable forbidden : Register.t list }
 
@@ -97,6 +111,7 @@ let allocated (s : Select.selected) : allocation =
   in
   let touch r p = let v = interval r in v.start <- min v.start p; v.finish <- max v.finish p in
   let clobber_points = ref [] in
+  let call_points = ref [] in  (* each kava call's place and weight *)
   Array.iteri
     (fun i (b : Select.machine_block) ->
       let first = starts.(i) and last = starts.(i) + List.length b.code in
@@ -107,7 +122,8 @@ let allocated (s : Select.selected) : allocation =
           let p = first + k in
           let weight = power10 (min b.depth 6) in
           List.iter (fun r -> touch r p; (interval r).weight <- (interval r).weight + weight) (List.rev_append m.uses m.defs);
-          if m.clobbers <> [] then clobber_points := (p, m.clobbers) :: !clobber_points)
+          if m.clobbers <> [] then clobber_points := (p, m.clobbers) :: !clobber_points;
+          if m.is_call then call_points := (p, weight) :: !call_points)
         b.code)
     blocks;
   Hashtbl.iter
@@ -115,14 +131,26 @@ let allocated (s : Select.selected) : allocation =
       List.iter (fun (p, regs) -> if v.start < p && p <= v.finish then v.forbidden <- List.rev_append regs v.forbidden) !clobber_points)
     intervals;
   (* Each move's source, by its destination and place: the hint. *)
-  let hints = Hashtbl.create 64 in
+  let hints = Hashtbl.create 64 and fixed_hints = Hashtbl.create 16 in
   Array.iteri
     (fun i (b : Select.machine_block) ->
-      List.iteri (fun k (m : Select.machine) -> match m.move with Some (d, src) -> Hashtbl.replace hints (d, starts.(i) + k) src | None -> ()) b.code)
+      List.iteri
+        (fun k (m : Select.machine) ->
+          (match m.move with Some (d, src) -> Hashtbl.replace hints (d, starts.(i) + k) src | None -> ());
+          match m.fixed_source with Some (d, r) -> Hashtbl.replace fixed_hints (d, starts.(i) + k) r | None -> ())
+        b.code)
     blocks;
+  (* The calls an interval lives across. *)
+  let crossed (v : interval) = List.filter (fun (p, _) -> v.start < p && p < v.finish) !call_points in
+  (* The intervals split at calls: each one's save slot. *)
+  let split = Hashtbl.create 16 in
   let placed = Hashtbl.create 64 in
   let slots = ref 0 in
-  let spill (v : interval) = Hashtbl.replace placed v.register (Slot !slots); incr slots in
+  let spill (v : interval) = Hashtbl.remove split v.register; Hashtbl.replace placed v.register (Slot !slots); incr slots in
+  let given (v : interval) r =
+    Hashtbl.replace placed v.register (Machine r);
+    if crossed v <> [] && not (List.mem r callee_saved) then begin Hashtbl.replace split v.register !slots; incr slots end
+  in
   let sorted = List.sort (fun a b -> compare (a.start, a.register) (b.start, b.register)) (Hashtbl.fold (fun _ v acc -> v :: acc) intervals []) in
   let active = ref [] in
   let machine_register (v : interval) = match Hashtbl.find_opt placed v.register with Some (Machine r) -> r | _ -> failwith "x86 bug: an active interval with no register" in
@@ -132,12 +160,25 @@ let allocated (s : Select.selected) : allocation =
       let taken = Long_lists.map machine_register !active in
       let free = List.filter (fun r -> not (List.mem r taken) && not (List.mem r v.forbidden)) allocatable in
       let hinted =
-        match Hashtbl.find_opt hints (v.register, v.start) with
-        | Some src -> (match Hashtbl.find_opt placed src with Some (Machine r) when List.mem r free -> Some r | _ -> None)
-        | None -> None
+        match Hashtbl.find_opt hints (v.register, v.start), Hashtbl.find_opt fixed_hints (v.register, v.start) with
+        | Some src, _ -> (match Hashtbl.find_opt placed src with Some (Machine r) when List.mem r free -> Some r | _ -> None)
+        | None, Some r when List.mem r free -> Some r
+        | None, _ -> None
       in
-      match hinted, free with
-      | Some r, _ | None, r :: _ -> Hashtbl.replace placed v.register (Machine r); active := v :: !active
+      let crossings = crossed v in
+      let choice =
+        if crossings = [] then (match hinted, free with Some r, _ | None, r :: _ -> Some r | None, [] -> None)
+        else
+          match hinted, List.filter (fun r -> List.mem r free) callee_saved with
+          | Some r, _ when List.mem r callee_saved -> Some r
+          | _, r :: _ -> Some r
+          | _, [] ->
+              let saves = List.fold_left (fun sum (_, weight) -> sum + (2 * weight)) 0 crossings in
+              if saves > v.weight then None else (match hinted, free with Some r, _ | None, r :: _ -> Some r | None, [] -> None)
+      in
+      match choice, free with
+      | Some r, _ -> given v r; active := v :: !active
+      | None, _ :: _ -> spill v  (* its saves around calls would cost more than its own loads *)
       | None, [] -> (
           let candidates = List.filter (fun (a : interval) -> not (List.mem (machine_register a) v.forbidden)) !active in
           let lightest = List.fold_left (fun best (a : interval) -> match best with Some (b : interval) when b.weight <= a.weight -> best | _ -> Some a) None candidates in
@@ -146,17 +187,31 @@ let allocated (s : Select.selected) : allocation =
               let r = machine_register a in
               spill a;
               active := v :: List.filter (fun (x : interval) -> x != a) !active;
-              Hashtbl.replace placed v.register (Machine r)
+              given v r
           | _ -> spill v))
     sorted;
-  let slot_address k = Memory { base = Some Register.Rbp; index = None; displacement = Int32.of_int (-8 * (k + 1)) } in
+  let slot_address k = Memory { base = Some Register.Rsp; index = None; displacement = Int32.of_int (8 * (s.outgoing + k)) } in
+  (* At each call, the split intervals it crosses, with their registers
+     and save slots. *)
+  let saves_at p =
+    Hashtbl.fold
+      (fun r k acc ->
+        let v = Hashtbl.find intervals r in
+        match Hashtbl.find_opt placed r with
+        | Some (Machine x) when v.start < p && p < v.finish -> (x, k) :: acc
+        | _ -> acc)
+      split []
+    |> List.sort compare
+  in
   let items = ref [] in
   let add item = items := item :: !items in
-  Array.iter
-    (fun (b : Select.machine_block) ->
+  Array.iteri
+    (fun i (b : Select.machine_block) ->
       add (Assembly.Label b.label);
-      List.iter
-        (fun (m : Select.machine) ->
+      List.iteri
+        (fun k (m : Select.machine) ->
+          let saved = if m.is_call then saves_at (starts.(i) + k) else [] in
+          List.iter (fun (x, slot) -> add (Assembly.Instruction (Store (slot_address slot, x)))) saved;
           let touched = List.sort_uniq compare (List.rev_append m.uses m.defs) in
           let spilled = List.filter (fun r -> match Hashtbl.find_opt placed r with Some (Slot _) -> true | _ -> false) touched in
           let carried =
@@ -176,7 +231,9 @@ let allocated (s : Select.selected) : allocation =
           (match m.emit colour with
            | Mov_rr (d, src) when d = src -> ()
            | i -> add (Assembly.Instruction i));
-          List.iter (fun (r, x) -> if List.mem r m.defs then add (Assembly.Instruction (Store (slot_address (slot r), x)))) carried)
+          List.iter (fun (r, x) -> if List.mem r m.defs then add (Assembly.Instruction (Store (slot_address (slot r), x)))) carried;
+          List.iter (fun (x, slot) -> add (Assembly.Instruction (Load (x, slot_address slot)))) saved)
         b.code)
     blocks;
-  { items = List.rev !items; slots = !slots }
+  let used = Hashtbl.fold (fun _ p acc -> match p with Machine r -> r :: acc | Slot _ -> acc) placed [] in
+  { items = List.rev !items; slots = !slots; saved = List.filter (fun r -> List.mem r used) callee_saved }

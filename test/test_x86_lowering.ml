@@ -6,7 +6,10 @@
    producer printed through `===` with true and false (the 0-or-1 rule by
    construction), INT32_MIN % -1 (0, where a 32-bit idiv faults), the
    bitwise operators' 32-bit words, evaluation order, register pressure
-   past the allocatable registers (spills), a switch's fall-through.
+   past the allocatable registers (spills), a switch's fall-through. Step
+   4's: recursion, stack arguments, values live across calls (callee-saved
+   and split), a function's saved registers, .bss globals, a trap's place
+   in a function.
    Its line: `X86 LOWERING: N of N cases`. *)
 
 let failures = ref 0
@@ -85,7 +88,7 @@ let () =
      here its if's test, the === at line 3, column 13. *)
   check "refused with its place: a labelled break out of a block"
     (ran "let i: i64 = 0;\nblock: {\n  if (i === 0) break block;\n  console.log(i);\n}")
-    "not compiled yet: a labelled `break` out of a statement other than a loop; X2 compiles a program's top-level statements: integers and booleans, their operators but division's and Math's calls, if, while, do, for, switch, break, continue and console.log of integers, booleans and string literals (line 3, column 13)";
+    "not compiled yet: a labelled `break` out of a statement other than a loop; X2 compiles a program's top-level statements and functions: integers and booleans, their operators but division's and Math's calls, if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and string literals (line 3, column 13)";
   check "near miss: a labelled break out of a loop"
     (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nconsole.log(i);") "0\n[exit 0]";
   check "refused: a number's conditional, as a number (f64)"
@@ -109,15 +112,52 @@ let () =
   check "an i64 product past 2^53 traps (the machine's overflow or the range)"
     (ran "let a: i64 = 4294967296;\nlet b: i64 = 4294967296;\nconsole.log(a * 2);\nconsole.log(a * b);")
     "8589934592\nkava: i64 overflow: `*` (plant.kava, line 4, column 15)\n[exit 1]";
-  check "refused: a function declaration"
-    (refused_with "function f(): void { console.log(\"f\"); }\nf();" "a function declaration") "not compiled yet: a function declaration;";
-  check "near miss: the same text at the top level" (ran "console.log(\"f\");") "f\n[exit 0]";
+  check "refused: a function with a string parameter"
+    (refused_with "function f(s: string): void { console.log(s); }\nf(\"a\");" "a parameter of a kind other than an integer or a boolean (X3)")
+    "not compiled yet: a parameter of a kind other than an integer or a boolean (X3);";
+  check "near miss: a function with an integer parameter" (ran "function f(i: i64): void { console.log(i); }\nf(3);") "3\n[exit 0]";
+  check "recursion: fib(20), n and fib(n - 1) live across calls"
+    (ran "function fib(n: i64): i64 {\n  if (n < 2) return n;\n  return fib(n - 1) + fib(n - 2);\n}\nconsole.log(fib(20));")
+    "6765\n[exit 0]";
+  check "nine arguments: six in registers, three on the stack, a boolean among them"
+    (ran
+       "function pick(a: i64, b: i64, c: i64, d: i64, e: i64, f: i64, g: i64, h: i64, flag: boolean): i64 {\n\
+        \  return flag ? a - b + c - d + e - f + g - h : h;\n}\nconsole.log(pick(1, 2, 3, 4, 5, 6, 7, 8, true), pick(1, 2, 3, 4, 5, 6, 7, 8, false));")
+    "-4 8\n[exit 0]";
+  check "five values live across calls in a loop, at the top level: three callee-saved, two split at each call"
+    (ran
+       "function id(x: i64): i64 { return x; }\nlet a: i64 = 1; let b: i64 = 2; let c: i64 = 3; let d: i64 = 4; let e: i64 = 5;\n\
+        for (let i: i64 = 0; i < 3; i++) { a = a + id(b); b = b + id(c); c = c + id(d); d = d + id(e); e = e + id(i); }\n\
+        console.log(a, b, c, d, e);")
+    "20 28 30 20 8\n[exit 0]";
+  check "the same in a function: its prologue saves the callee-saved registers it uses, the caller's survive"
+    (ran
+       "function id(x: i64): i64 { return x; }\n\
+        function mixed(k: i64): i64 {\n  let a: i64 = 1; let b: i64 = 2; let c: i64 = 3; let d: i64 = 4; let e: i64 = 5;\n\
+        \  for (let i: i64 = 0; i < k; i++) { a = a + id(b); b = b + id(c); c = c + id(d); d = d + id(e); e = e + id(i); }\n\
+        \  return a * 10000 + b * 1000 + c * 100 + d * 10 + e;\n}\n\
+        let p: i64 = 7; let q: i64 = 8; let r: i64 = 9; let s: i64 = 10;\nlet m: i64 = mixed(3);\nconsole.log(m, p, q, r, s, p + q + r + s);")
+    "231208 7 8 9 10 34\n[exit 0]";
+  check "a top-level binding a function writes and reads lives in .bss; a boolean result"
+    (ran
+       "let count: i64 = 0;\nfunction bump(by: i64): void { count += by; }\nfunction isEven(n: i64): boolean { return n % 2 === 0; }\n\
+        bump(3);\nbump(4);\nconsole.log(count, isEven(count), isEven(4));")
+    "7 false true\n[exit 0]";
+  check "mutual recursion, an early return from a void"
+    (ran
+       "function isOdd(n: i64): boolean { if (n === 0) return false; return isEven(n - 1); }\n\
+        function isEven(n: i64): boolean { if (n === 0) return true; return isOdd(n - 1); }\n\
+        function show(n: i64): void { if (n < 0) return; console.log(n, isEven(n)); }\nshow(-1);\nshow(7);\nshow(10);")
+    "7 false\n10 true\n[exit 0]";
+  check "a trap in a function: its message and place, stdout before it"
+    (ran "function square(x: i64): i64 {\n  return x * x;\n}\nconsole.log(square(3));\nconsole.log(square(4294967296));")
+    "9\nkava: i64 overflow: `*` (plant.kava, line 2, column 12)\n[exit 1]";
   check "refused: a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(z);" "a binding of a kind other than an integer or a boolean (X3)")
     "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";
   check "near miss: an integer binding" (ran "let z: i64 = 1;\nconsole.log(z);") "1\n[exit 0]";
-  check "refused: divTrunc (a call, with the calls)"
-    (refused_with "let a: i64 = 7;\nconsole.log(divTrunc(a, 2));" "a call other than console.log (calls come next in X2)")
-    "not compiled yet: a call other than console.log (calls come next in X2);";
+  check "refused: divTrunc (a call of no function of the program's)"
+    (refused_with "let a: i64 = 7;\nconsole.log(divTrunc(a, 2));" "a call of something other than the program's own functions and console.log (divTrunc, divFloor, wrapI32 and Math's next)")
+    "not compiled yet: a call of something other than the program's own functions and console.log (divTrunc, divFloor, wrapI32 and Math's next);";
   check "near miss: a remainder" (ran "let a: i64 = 7;\nconsole.log(a % 2);") "1\n[exit 0]";
   check "refused: a string binding" (refused_with "let s: string = \"a\";\nconsole.log(s);" "a binding of a kind other than an integer or a boolean (X3)")
     "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";

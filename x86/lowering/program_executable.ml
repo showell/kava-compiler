@@ -12,23 +12,56 @@ type refusal = Refusals.refusal = { what : string; position : Lexer.source_posit
 type outcome = Compiled of string | Kava_refused of string | Lowering_refused of refusal
 
 let supported =
-  "X2 compiles a program's top-level statements: integers and booleans, their operators but division's and Math's calls, if, while, do, for, \
-   switch, break, continue and console.log of integers, booleans and string literals"
+  "X2 compiles a program's top-level statements and functions: integers and booleans, their operators but division's and Math's calls, if, \
+   while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and string literals"
 
 (* A refusal's text, as the wasm lowering's (Lower_refusals.text) reads. *)
 let refusal_text (r : refusal) =
   let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
   Printf.sprintf "not compiled yet: %s; %s%s" r.what supported place
 
-(* The executable of [graph] (the program's top-level statements): `_start`
-   makes its frame (rbp, the spill slots, rsp 16-aligned) and pins the
-   range test's constants (r14 = 2^53 - 1, r15 = 2^54 - 2), then runs the
-   program's code, its stubs after it. *)
-let executable (graph : Ir.graph) =
+(* A function's code (the design's frames): `push rbp; mov rbp, rsp`, a
+   push of each callee-saved register Allocate used, `sub rsp, frame`
+   (its slots and its calls' stack arguments, rounded so that the return
+   address, rbp, the pushes and the frame are 0 mod 16: rsp 16-aligned at
+   every call), its blocks, then the epilogue every `return` reaches, the
+   mirror, and its stubs; and its texts. *)
+let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item list =
   let open X86_instr in
-  let selected = Select.selected ~part:"_start" graph in
+  let selected = Select.selected ~part:name graph in
   let allocation = Allocate.allocated selected in
-  let frame = (allocation.slots * 8 + 15) / 16 * 16 in
+  let pushes = List.length allocation.saved in
+  let words = allocation.slots + selected.outgoing in
+  let frame = 8 * (words + ((pushes + words) mod 2)) in
+  let instructions = Long_lists.map (fun i -> Assembly.Instruction i) in
+  let code =
+    Long_lists.concat_map Fun.id
+      [
+        [ Assembly.Function name ];
+        instructions [ Push Register.Rbp; Mov_rr (Register.Rbp, Register.Rsp) ];
+        instructions (Long_lists.map (fun r -> Push r) allocation.saved);
+        (if frame > 0 then instructions [ Alu_ri (Sub, Register.Rsp, Int32.of_int frame) ] else []);
+        allocation.items;
+        [ Assembly.Label (Select.return_label name) ];
+        (if frame > 0 then instructions [ Alu_ri (Add, Register.Rsp, Int32.of_int frame) ] else []);
+        instructions (List.rev_map (fun r -> Pop r) allocation.saved);
+        instructions [ Pop Register.Rbp; Ret ];
+        selected.stubs;
+      ]
+  in
+  (code, selected.texts)
+
+(* The executable of [program]: `_start` makes its frame (rbp, the spill
+   slots and stack arguments, rsp 16-aligned; it never returns, so it
+   saves nothing) and pins the range test's constants (r14 = 2^53 - 1, r15
+   = 2^54 - 2), then runs the top-level statements, its stubs after it;
+   then each function, the runtime, the texts and the zeroed words (the
+   runtime's and the top-level bindings' the functions name). *)
+let executable (program : Walk.program) =
+  let open X86_instr in
+  let selected = Select.selected ~part:"_start" program.entry in
+  let allocation = Allocate.allocated selected in
+  let frame = ((allocation.slots + selected.outgoing) * 8 + 15) / 16 * 16 in
   let entry =
     Assembly.
       [
@@ -39,10 +72,20 @@ let executable (graph : Ir.graph) =
         Instruction (Movabs (Select.range_span, 0x3FFFFFFFFFFFFEL));
       ]
   in
-  let program =
-    Long_lists.concat_map Fun.id [ entry; allocation.items; selected.stubs; Runtime.routines; Runtime.texts; [ Assembly.Align 8 ]; selected.texts; Runtime.zeroed ]
+  let functions = Long_lists.map (fun (name, graph) -> function_code name graph) program.functions in
+  let words = Long_lists.map (fun word -> Assembly.Bss (word, 8)) program.words in
+  let items =
+    Long_lists.concat_map Fun.id
+      (Long_lists.concat_map Fun.id
+         [
+           [ entry; allocation.items; selected.stubs ];
+           Long_lists.map fst functions;
+           [ Runtime.routines; Runtime.texts; [ Assembly.Align 8 ]; selected.texts ];
+           Long_lists.map snd functions;
+           [ Runtime.zeroed; words ];
+         ])
   in
-  Elf.executable (Elf.assembled program)
+  Elf.executable (Elf.assembled items)
 
 let compiled ~file text : outcome =
   match Kava_program.read ~file text with
@@ -52,5 +95,5 @@ let compiled ~file text : outcome =
       let facts = Program_facts.of_read ~exports:[] read in
       let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts read.compilers_tree) facts read in
       match Walk.program ~facts ~census:checks.census read.compilers_tree.statements with
-      | graph -> Compiled (executable graph)
+      | program -> Compiled (executable program)
       | exception Refusals.Refused refusal -> Lowering_refused refusal)

@@ -23,6 +23,12 @@ type check =
 
 type stub = { stub : int; message : string }
 
+type register_class = Integer_class | Boolean_class
+
+type register = Integer_register of integer | Boolean_register of boolean
+
+let register_number (r : register) = match r with Integer_register r | Boolean_register r -> r
+
 type instruction =
   | Integer_constant of integer * int64
   | Integer_move of integer * integer
@@ -45,8 +51,12 @@ type instruction =
   | Print_integer of integer
   | Print_boolean of boolean
   | Print_text of string
+  | Parameter of register * int
+  | Call of { callee : string; arguments : register list; result : register option }
+  | Global_load of register * string
+  | Global_store of string * register
 
-type terminator = Jump of label | Branch of boolean * label * label | Exit
+type terminator = Jump of label | Branch of boolean * label * label | Exit | Return of register option
 
 type block = { label : label; depth : int; instructions : instruction list; terminator : terminator }
 
@@ -128,6 +138,14 @@ let checked_product ?into t census trap ~message left right =
 let print_integer t r = add t (Print_integer r)
 let print_boolean t r = add t (Print_boolean r)
 let print_text t s = add t (Print_text s)
+let of_class t (c : register_class) : register = match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t)
+let parameter t c index = let d = of_class t c in add t (Parameter (d, index)); d
+let call t callee arguments ~result =
+  let result = Option.map (of_class t) result in
+  add t (Call { callee; arguments; result });
+  result
+let global_load t c label = let d = of_class t c in add t (Global_load (d, label)); d
+let global_store t label r = add t (Global_store (label, r))
 
 let finished t =
   (match t.current with Some b -> failwith (Printf.sprintf "x86 bug: block %d left open" b.open_label) | None -> ());

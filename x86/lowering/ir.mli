@@ -47,6 +47,15 @@ type check =
 (* A trap's stub: its key in the census and the message it prints. *)
 type stub = { stub : int; message : string }
 
+(* A register of either class, where a call, a parameter or a .bss word
+   takes both: a kava function's parameters and result, a top-level
+   binding's word. *)
+type register_class = Integer_class | Boolean_class
+
+type register = Integer_register of integer | Boolean_register of boolean
+
+val register_number : register -> int
+
 type instruction = private
   | Integer_constant of integer * int64
   | Integer_move of integer * integer  (* destination, source *)
@@ -69,11 +78,16 @@ type instruction = private
   | Print_integer of integer
   | Print_boolean of boolean
   | Print_text of string
+  | Parameter of register * int  (* a parameter's register and its index (0 the first): its definition at the function's entry *)
+  | Call of { callee : string; arguments : register list; result : register option }  (* a kava function's call, by its label; result None for a void *)
+  | Global_load of register * string  (* a top-level binding a function names, read from its .bss word (its label) *)
+  | Global_store of string * register
 
 type terminator =
   | Jump of label
   | Branch of boolean * label * label  (* when true, the first *)
   | Exit  (* the program's end: stdout flushed, exit 0 *)
+  | Return of register option  (* a function's end, with its result (None for a void) *)
 
 (* A block: its label, its loop depth (a spill's weight), its instructions
    in order and its terminator. *)
@@ -138,6 +152,19 @@ val trap_branch : t -> Trap_census.census -> Trap.t -> message:string -> check -
 val print_integer : t -> integer -> unit
 val print_boolean : t -> boolean -> unit
 val print_text : t -> string -> unit
+
+(* Parameter [index]'s register, defined at the function's entry (Allocate's
+   invariant: every register written before it is read). *)
+val parameter : t -> register_class -> int -> register
+
+(* A call of the kava function at [callee] with [arguments], its result's
+   register of [result]'s class (None for a void). *)
+val call : t -> string -> register list -> result:register_class option -> register option
+
+(* A top-level binding's .bss word at [label], read into a fresh register;
+   written. *)
+val global_load : t -> register_class -> string -> register
+val global_store : t -> string -> register -> unit
 
 (* The graph built: every block ended (a block still open is the
    builder's bug). *)

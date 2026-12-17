@@ -231,7 +231,10 @@ const X86_ENCODINGS = "X86 ENCODINGS: 3295 of 3295 assembled by as to our bytes;
 -- match, 334 - 16 = 318 refused.
 -- 335 + 2 = 337, 318 + 2 = 320: the leaks lane's two plants (WASM_RUNS), each refused.
 -- 337 + 2 = 339, 320 + 2 = 322: the re-review's two plants (WASM_RUNS), each refused.
-const X86_RUNS = "X86 RUNS: 17 of 339 run and match; 322 refused not compiled yet; 0 differ"
+-- x86 lane X2 step 4 (calls, frames and recursion; the program's own
+-- functions of integers and booleans): 17 + 34 = 51 run and match,
+-- 322 - 34 = 288 refused.
+const X86_RUNS = "X86 RUNS: 51 of 339 run and match; 288 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
