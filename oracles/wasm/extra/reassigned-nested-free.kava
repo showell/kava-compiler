@@ -1,0 +1,34 @@
+// reassigned-nested-free.kava: a top-level binding written 100,000 times
+// in a loop with a literal whose fields are literals too, a new string and
+// an array literal. Every part of the new value is made by the statement,
+// so the binding holds none of the parts' previous values, and each is
+// freed at the statement's end (Liveness.fresh_parts), not just the outer
+// object's. Before, only the outer object went, and the nested ones held:
+// 256 pages here. The run's pages are held
+// (reassigned-nested-free.kava.wasm-pages). Beside it the near miss: a
+// literal one of whose fields reads the binding's older block (`b: h.b`)
+// keeps its nested parts, run 1,000 times, and that older block is still
+// read at the end. V is written (`moved`), so it is no value record.
+type V = { x: number, y: number };
+type P = { a: V, b: V, name: string, xs: number[] };
+
+function moved(v: V): void {
+  v.x = v.x + 1;
+}
+
+let g: P = { a: { x: 0, y: 1 }, b: { x: 2, y: 0 }, name: "g", xs: [0] };
+let t: number = 0;
+for (let i: i64 = 0; i < 100000; i++) {
+  g = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) }, name: "g" + i, xs: [toNumber(i), 1] };
+  t = t + g.a.x + g.b.y + toNumber(g.name.length) + g.xs[0];
+}
+moved(g.a);
+console.log(t, g.a.x, g.name);
+
+let h: P = { a: { x: 0, y: 1 }, b: { x: 5, y: 6 }, name: "h", xs: [0] };
+let u: number = 0;
+for (let i: i64 = 0; i < 1000; i++) {
+  h = { a: { x: toNumber(i), y: 1 }, b: h.b, name: "h", xs: [1] };
+  u = u + h.a.x + h.b.x;
+}
+console.log(u, h.b.x, h.b.y);

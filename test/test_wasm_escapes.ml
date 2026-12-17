@@ -650,6 +650,14 @@ let () =
   check_text "b8: a global a callee reads holds it, which liveness can't see: kept" (freeable (b8 true) ~owner:"_start" Text_joined) "kept";
   check_text "b8 near miss: no global holds it: freeable" (freeable (b8 false) ~owner:"_start" Text_joined) "freeable";
   check_text "a push's growth is never asked to free" (freeable "function f(n: number): i64 {\n  const keep: string[] = [];\n  for (let i: number = 0; i < n; i++) {\n    keep.push(\"x\" + i);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" ~owner:"f" Grown) "kept";
+  (* A literal whose every part the statement makes: its nested sites go
+     at the statement's end too (fresh_parts), inside a loop; beside one
+     part that names the binding's older block, and the same nested site
+     in a declaration outside a loop. *)
+  let reassigned b = Printf.sprintf "type V = { x: number, y: number };\ntype P = { a: V, b: V };\nfunction written(v: V): void { v.x = 0; }\nfunction f(n: number): number {\n  let g: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    g = { a: { x: i, y: 1 }, b: %s };\n    t = t + g.a.x + g.b.y;\n  }\n  return t + g.b.x;\n}\nconsole.log(f(3));" b in
+  check_text "a nested literal of a value made whole by its statement, in a loop: freeable" (freeable ~nth:4 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "freeable";
+  check_text "near miss: a field reads the binding's older block (`b: g.b`): kept" (freeable ~nth:4 (reassigned "g.b") ~owner:"f" Object_literal) "kept";
+  check_text "near miss: the same nested literal in a declaration outside a loop: kept" (freeable ~nth:1 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "kept";
   (* (e)-(h): what may hold a site's value includes its containers and a
      for-of's hidden iterable. *)
   let kept_in_loop pushed = Printf.sprintf "function f(n: number): i64 {\n  const keep: %s = [];\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"x\" + i;\n    keep.push(%s);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" (if pushed then "string[]" else "i64[]") (if pushed then "s" else "s.length") in

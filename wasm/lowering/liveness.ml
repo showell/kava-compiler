@@ -64,6 +64,7 @@ type walk = {
   mutable iterating : Lexer.source_position list;  (* the for-ofs whose bodies enclose the walk: each holds its iterable *)
   mutable lowest : int;  (* the shallowest target a jump reached, while a loop's body is walked *)
   after : Escapes.holder list Statements.t;  (* an expression's or a declaration's statement: the holders live after it *)
+  looped : unit Statements.t;  (* those of [after] inside a loop, which may run again in one call *)
 }
 
 let gen_binding w binding live =
@@ -145,7 +146,9 @@ let next_depth targets = match targets with t :: _ -> t.depth + 1 | [] -> 0
 
 let rec stmt w ~recording targets (s : statement) live =
   (match s with
-   | (Expression _ | Declare _) when recording -> Statements.replace w.after s (live_holders w live)
+   | (Expression _ | Declare _) when recording ->
+       Statements.replace w.after s (live_holders w live);
+       if List.exists (fun t -> t.is_loop) targets then Statements.replace w.looped s ()
    | _ -> ());
   match s with
   | Expression e -> expr w ~recording e live
@@ -255,10 +258,12 @@ and loop w ~recording targets (s : statement) live =
   | _ -> at_head
 
 type t = {
+  facts : Program_facts.t;
   escapes : Escapes.t;
   answers : Escapes.holder list option array;
   names : string Program_facts.Binding_table.t;
   after : Escapes.holder list Statements.t;
+  looped : unit Statements.t;
 }
 
 let rec declared add (s : statement) =
@@ -281,6 +286,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
   let answers = Array.make (List.length (Escapes.sites escapes)) None in
   let names = Program_facts.Binding_table.create 64 in
   let after = Statements.create 256 in
+  let looped = Statements.create 256 in
   let walked ~parameters statements =
     let index = Program_facts.Binding_table.create 32 in
     let order = ref [] in
@@ -296,7 +302,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
     List.iter (fun (binding, name) -> add binding name) parameters;
     List.iter (declared add) statements;
     let bindings = Array.of_list (List.rev !order) in
-    let w = { facts; escapes; index; count = Array.length bindings; answers; bindings; summaries = Statements.create 16; iterating = []; lowest = max_int; after } in
+    let w = { facts; escapes; index; count = Array.length bindings; answers; bindings; summaries = Statements.create 16; iterating = []; lowest = max_int; after; looped } in
     ignore (statements_before w ~recording:true [] statements (Bits.empty w.count))
   in
   List.iter
@@ -305,7 +311,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
       walked ~parameters:(Long_lists.mapi (fun i (p : parameter_name) -> (Binding.nth d.base i, p.name)) d.parameters.names) d.statements)
     facts.function_order;
   walked ~parameters:[] read.compilers_tree.statements;
-  { escapes; answers; names; after }
+  { facts; escapes; answers; names; after; looped }
 
 (* The holders live just after a site: for the plants and the dump only.
    L3 asks freeable_after, never this. *)
@@ -348,9 +354,39 @@ let subexpressions (e : expression) : expression list =
      its class and of the classes holding it, and for-ofs iterating one)
      is live after the statement, but the binding the statement writes
      when the site is its whole value (`x = site`, `const x = site`,
-     `x += ...`), which holds the new value then, not the previous one.
+     `x += ...`) or a part of a whole value made fresh (fresh_parts),
+     which holds the new value then, not the previous one.
    A push's growth answers false (the runtime frees what it leaves). An
    expression or declaration statement only; any other answers []. *)
+(* The sites a statement's whole value [whole] is made of, whose new
+   values, not their previous ones, the binding it writes holds: [whole]
+   itself and, when [whole] is a literal every part of which this run of
+   the statement makes (a nested literal by the same rule, a new string, a
+   value record boxed) or that is no heap value at all, each nested site
+   too. Such a value reaches only blocks this run made, so no previous
+   value of any of its sites (`g = { a: { x: i }, b: { x: i } }`). One
+   part that may name an older block (`g = { a: { x: i }, b: g.b }`, a
+   spread) leaves the nested sites to their holders. Asked only inside a
+   loop: elsewhere a statement runs once a call, its sites' previous
+   values are none, and a free of one would be code that never frees. *)
+let fresh_parts t (whole : expression) : expression list =
+  let rec made (e : expression) : expression list option =
+    match Escapes.site_at t.escapes e, e with
+    | Some { form = Object_literal; _ }, Object_lit parts
+      when List.for_all (function Field _ -> true | Object_spread _ -> false) parts -> all_made e
+    | Some { form = Array_literal; _ }, Array_lit (items, _)
+      when List.for_all (function Single _ -> true | Spread _ -> false) items -> all_made e
+    | Some { form = Text_joined | Templated | Sliced | Joined | Stringified | Remade | Boxed; _ }, _ -> Some [ e ]
+    | Some _, _ -> None
+    | None, (Number _ | Boolean _ | Text _ | Null | Undefined) -> Some []
+    | None, _ -> if Escapes.is_heap (Node_kinds.natural t.facts e) then None else Some []
+  and all_made e =
+    List.fold_left
+      (fun found part -> match found, made part with Some f, Some p -> Some (List.rev_append p f) | _ -> None)
+      (Some [ e ]) (subexpressions e)
+  in
+  match made whole with Some parts -> parts | None -> [ whole ]
+
 let freeable_after t (statement : statement) : (expression * bool) list =
   match Statements.find_opt t.after statement with
   | None -> []
@@ -363,6 +399,7 @@ let freeable_after t (statement : statement) : (expression * bool) list =
         | _ -> (None, None)
       in
       let roots = match statement with Expression e -> [ e ] | Declare (_, ds) -> List.filter_map (fun (d : declarator) -> d.init) ds | _ -> [] in
+      let written = match whole with Some v when Statements.mem t.looped statement -> fresh_parts t v | Some v -> [ v ] | None -> [] in
       let found = ref [] in
       let pending = ref roots in
       while !pending <> [] do
@@ -373,7 +410,7 @@ let freeable_after t (statement : statement) : (expression * bool) list =
             (match Escapes.site_at t.escapes e with
              | None -> ()
              | Some site ->
-                 let is_whole : bool = match whole with Some v -> v == e | None -> false in
+                 let is_whole : bool = List.memq e written in
                  let is_kept_here : bool = match site.outcome with Local | Passed_down -> false | Escapes _ -> true in
                  let is_held : bool =
                    List.exists
