@@ -331,7 +331,42 @@ let () =
   same_text "a typed parameter's Map source holds its keys too"
     (outcome "function f(m: Map<string, i64>): i64 {\n  return m.size;\n}\nconsole.log(f(new Map([[1, 2]])));\n")
     "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 4, column 14)";
-  same_text "near miss: an untyped Map's source is untouched" (outcome "const m = new Map([[1, 2]]);\nconsole.log(m.size);\n") "ok"
+  same_text "near miss: an untyped Map's source is untouched" (outcome "const m = new Map([[1, 2]]);\nconsole.log(m.size);\n") "ok";
+  (* A Map or a Set made with no type and read through its local, where a
+     typed one goes: the fix types the local, and the fix, written into
+     the program, compiles (q174: it said to annotate the `new`, which
+     kava can't read). *)
+  let suggested_declaration refusal =
+    let marker = "where it is declared: `" in
+    let rec find at =
+      if at + String.length marker > String.length refusal then None
+      else if String.sub refusal at (String.length marker) = marker then Some (at + String.length marker)
+      else find (at + 1)
+    in
+    Option.bind (find 0) (fun start ->
+        let close = String.index_from refusal start '`' in
+        let written = String.sub refusal start (close - start) in
+        let ellipsis = " = ..." in
+        let head = String.length written - String.length ellipsis in
+        if head > 0 && String.sub written head (String.length ellipsis) = ellipsis then Some (String.sub written 0 head ^ " = ") else None)
+  in
+  let fixed_by_its_suggestion ~declared ~rest =
+    let refused = outcome (declared ^ rest) in
+    match suggested_declaration refused with
+    | None -> "no declaration suggested: " ^ refused
+    | Some head ->
+      let keyword_and_name = String.index_from declared (String.index declared ' ' + 1) ' ' in
+      outcome (head ^ String.sub declared (keyword_and_name + 3) (String.length declared - keyword_and_name - 3) ^ rest)
+  in
+  same_text "a Map made with no type, passed by its local to a typed parameter: the suggested declaration"
+    (outcome "function f(m: Map<i64, i64>): i64 {\n  return m.size;\n}\nconst m = new Map([[1, 2]]);\nconsole.log(f(m));\n")
+    "kava: type: `m` has no known type (`new Map([...])` is an instance, whose types aren't proved yet), and `f`'s parameter `m` is Map<i64, i64>: type `m` where it is declared: `let m: Map<i64, i64> = ...` (line 5, column 15)";
+  same_text "the Map's suggested declaration, written in, compiles"
+    (fixed_by_its_suggestion ~declared:"const m = new Map([[1, 2]]);\n" ~rest:"function f(m: Map<i64, i64>): i64 {\n  return m.size;\n}\nconsole.log(f(m));\n") "ok";
+  same_text "a Set's, given to a typed local, written in, compiles"
+    (fixed_by_its_suggestion ~declared:"const s = new Set([1, 2]);\n" ~rest:"const t: Set<i64> = s;\nconsole.log(t.size);\n") "ok";
+  same_text "near miss: a Map typed where it is declared is read"
+    (outcome "function f(m: Map<i64, i64>): i64 {\n  return m.size;\n}\nconst m: Map<i64, i64> = new Map([[1, 2]]);\nconsole.log(f(m));\n") "ok"
 
 (* ---- A typed Set's source not written in place: typed by its own type
    (an array or a Set of the item, a Map's keys() or values()), else

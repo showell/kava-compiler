@@ -139,10 +139,18 @@ let key_fix ~(found : Kava_types.shape) fitting ~convert =
   | Whole _, Number -> rounding_fix ~text:fitting.text ~is_division:fitting.is_division ~convert
   | _ -> "a Map's key or a Set's item is a string, an i32 or an i64, not " ^ name found ^ ": key by a string or an integer id"
 
+(* Whether [text] is a bare name, a local's: a letter, `_` or `$`, then
+   those or digits. *)
+let is_local_name text : bool =
+  let is_start c : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '_' | '$' -> true | _ -> false in
+  let is_part c : bool = is_start c || match c with '0' .. '9' -> true | _ -> false in
+  text <> "" && is_start text.[0] && String.for_all is_part text
+
 let fix (known : Known.known) fitting =
   let target = name fitting.shape in
   let convert = match fitting.shape with Number -> "toNumber" | Whole I32 -> "toI32" | Whole I64 -> "toI64" | _ -> "" in
   let is_array_place : bool = match fitting.shape with Array_of _ -> true | _ -> false in
+  let is_collection_place : bool = match fitting.shape with Map_of _ | Set_of _ -> true | _ -> false in
   let typed_place found = "type " ^ fitting.place ^ " as `" ^ name found ^ "`" in
   let is_convertible found : bool = convert <> "" && Typing_shapes.is_numeric found in
   match known with
@@ -204,6 +212,11 @@ let fix (known : Known.known) fitting =
     (* A pattern's names take no type (section 2.16), so the fix is the read. *)
     | Taken_apart ->
       "a pattern's names have no type: read the part from the typed value " ^ "itself, a field `<value>." ^ named ^ "` or an item `<array>[i]`"
+    (* A Map or a Set made with no type, read through the local that holds
+       it: the local is typed where it is declared, which types the source
+       made there. Annotating the `new` itself is no kava (q174). *)
+    | Unproved_instance when is_collection_place && is_local_name fitting.text ->
+      "type `" ^ fitting.text ^ "` where it is declared: `let " ^ fitting.text ^ ": " ^ target ^ " = ...`"
     | _ when convert <> "" -> "convert it to its type where it comes from: `" ^ convert ^ "(...)` " ^ "of a number, or annotate its source as `" ^ target ^ "`"
     | _ -> "annotate where `" ^ named ^ "` comes from as `" ^ target ^ "`")
 
