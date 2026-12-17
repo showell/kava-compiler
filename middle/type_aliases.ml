@@ -63,33 +63,41 @@ type expanding = { written_by_name : (string, written) Hashtbl.t; classes : (str
 (* [shape] with every alias it names written out, or why it can't be. The
    open path is tested before the memo is read, so a cycle's text is the
    Roc's. *)
-let rec expansion expanding ~owner ~open_newest_first shape =
+(* The aliases open on the path: newest first, as a cycle's text names
+   them, and as a set, so whether one is open is no scan of the path. *)
+module Names = Set.Make (String)
+
+type open_path = { newest_first : string list; names : Names.t }
+
+let opened name path = { newest_first = name :: path.newest_first; names = Names.add name path.names }
+
+let rec expansion expanding ~owner ~open_path shape =
   match shape with
   | Instance name ->
-    if List.mem name open_newest_first then Error (names_itself owner open_newest_first)
+    if Names.mem name open_path.names then Error (names_itself owner open_path.newest_first)
     else (
       match Hashtbl.find_opt expanding.written_by_name name with
       | Some alias -> (
         match Hashtbl.find_opt expanding.expanded name with
         | Some found -> Ok found
         | None ->
-          let* found = expansion expanding ~owner ~open_newest_first:(name :: open_newest_first) alias.shape in
+          let* found = expansion expanding ~owner ~open_path:(opened name open_path) alias.shape in
           Hashtbl.replace expanding.expanded name found;
           Ok found)
       | None -> if Hashtbl.mem expanding.classes name then Ok shape else Error (names_no_type owner name))
   | Array_of inner ->
-    let* item = expansion expanding ~owner ~open_newest_first inner in
+    let* item = expansion expanding ~owner ~open_path inner in
     Ok (Array_of item)
   | Record fields ->
     let rec each expanded_newest_first = function
       | [] -> Ok (Record (List.rev expanded_newest_first))
       | (field_name, field) :: rest ->
-        let* found = expansion expanding ~owner ~open_newest_first field in
+        let* found = expansion expanding ~owner ~open_path field in
         each ((field_name, found) :: expanded_newest_first) rest
     in
     each [] fields
   | Map_of (key, value) ->
-    let* found = expansion expanding ~owner ~open_newest_first value in
+    let* found = expansion expanding ~owner ~open_path value in
     Ok (Map_of (key, found))
   | Union union ->
     let rec each expanded_newest_first = function
@@ -98,7 +106,7 @@ let rec expansion expanding ~owner ~open_newest_first shape =
         let rec fields expanded_fields = function
           | [] -> Ok (List.rev expanded_fields)
           | (field_name, field) :: more -> (
-            let* found = expansion expanding ~owner ~open_newest_first field in
+            let* found = expansion expanding ~owner ~open_path field in
             match found with
             | Number | Whole _ | Boolean -> fields ((field_name, found) :: expanded_fields) more
             | _ -> Error (payload_not_scalar union.name v.tag field_name found))
@@ -149,7 +157,7 @@ let scanned tokens =
     | alias :: rest ->
       if Hashtbl.mem classes alias.name then refused alias.name_index ("type: `" ^ alias.name ^ "` names both a class and an alias: rename one")
       else (
-        match expansion expanding ~owner:alias.name ~open_newest_first:[ alias.name ] alias.shape with
+        match expansion expanding ~owner:alias.name ~open_path:(opened alias.name { newest_first = []; names = Names.empty }) alias.shape with
         | Error why -> refused alias.name_index why
         | Ok found ->
           Hashtbl.replace resolved_by_name alias.name found;
