@@ -34,6 +34,29 @@ run to run, so a small step shows in the count before it shows in the time:
 | `focused/outlined_few_rounds.kava` | Outlining searched again: 3 outer passes around a long middle loop, so the moved round's own middle loop moves too and leaves Liftoff |
 | `focused/array_stores.kava` | an i64[]'s item stores and reads in a hot loop, `a[i] = a[i] + b[i]` with no push: the fib study's cost (each store a call to the runtime's `array_word_store`, each read its header reloaded and its bounds checked) |
 
+## Studies
+
+Scripts for a performance study's questions, timed as the races are (the
+prod box's lock and this checkout's folder there, prod_box.shale; the
+order, medians, spreads and verdicts, race_timing.shale), each with
+`box=here`, its self-check on this box with no prod box. Build the modules
+first (this checkout's `commands/kava_to_wasm.exe`, Roc's, or a variant by
+hand); the scripts time them.
+
+    shale benchmark_races/time_wasm_modules.shale modules=build:x/roc.wasm,build:x/kava.wasm given=2500   # modules against each other, --no-liftoff
+    shale benchmark_races/time_wasm_modules.shale modules=build:x/kava.wasm given=2500 flag_sets=--no-liftoff|   # one module under node's flag sets
+    shale benchmark_races/probe_cpu_costs.shale                       # the prod box's CPU costs; box=here for this box's
+
+| script | what it gives |
+|---|---|
+| `time_wasm_modules.shale` | each module's median and spread under each flag set, and the verdicts: each module against the first under each set, each set against the first for each module; every run must print the same |
+| `probe_cpu_costs.shale` (`probe_cpu_costs.wat`, `probe_cpu_costs.mjs`) | nanoseconds a pass of four wasm loops: plain, branchy, an i32 divide and an i64 divide by a divisor the wasm doesn't carry as a constant, so two boxes' race times can be read against each other |
+
+The two questions "these modules against each other" and "one module under
+these flag sets" are one script because a Shale library can't call another
+library's functions: the rounds that join race_timing.shale and
+prod_box.shale live in a script, so one script keeps them in one copy.
+
 ## What is where, and where it came from
 
 Every copied file was copied byte for byte from roc-js-interpreter at
