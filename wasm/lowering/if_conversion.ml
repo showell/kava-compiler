@@ -36,8 +36,8 @@
    [most_guarded_instructions].
 
    [planned_step] is the statements' entry: `if (c) x++` (or x--), x an
-   integer in a wasm local and c light, written as x + c (x - c) with the
-   step's own check, c first. *)
+   integer in a wasm local, written as x + c (x - c) with the step's own
+   check, c first. *)
 
 open Ast
 
@@ -169,16 +169,19 @@ let span_checked ?(guarded : Lower_traps.guarded_read option) ~at (span : Wasm_i
 
 (* What Lower writes for an `if` statement: Step_by_test for `if (c) x++`
    or `if (c) x--` with no else, x an integer binding in a wasm local
-   ([is_wasm_local]) and c light; Step_branch otherwise. A number's step
-   stays a branch (`x + 0` turns -0 into 0). *)
+   ([is_wasm_local]); Step_branch otherwise. c may be anything: it is
+   evaluated once, fully, before x is read, as the branch form evaluates
+   it, so the converted form matches the branch form even when c calls,
+   traps or has side effects (and nothing c runs can write a wasm local of
+   this function). A number's step stays a branch (`x + 0` turns -0 into
+   0). *)
 type step_plan = Step_branch | Step_by_test
 
-let planned_step facts census ~constant_kind ~is_wasm_local (s : statement) =
+let planned_step facts ~constant_kind ~is_wasm_local (s : statement) =
   match s with
-  | If (test, Expression (Update { target = To_name (_, Local { binding; _ }, _); _ }), Empty)
+  | If (_, Expression (Update { target = To_name (_, Local { binding; _ }, _); _ }), Empty)
     when constant_kind binding = None
          && Program_facts.binding_kind facts binding = Some I64
-         && is_wasm_local binding
-         && is_light facts census ~constant_kind test ->
+         && is_wasm_local binding ->
       Step_by_test
   | _ -> Step_branch

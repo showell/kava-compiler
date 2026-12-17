@@ -147,8 +147,10 @@ oracles/wasm/extra/if-conversion-guarded-traps.kava	1 traps: 1 checked, 0 kept, 
 oracles/wasm/extra/if-conversion-guarded.kava	12 traps: 10 checked, 0 kept, 2 elided
 oracles/wasm/extra/if-conversion-left-traps.kava	2 traps: 2 checked, 0 kept, 0 elided
 oracles/wasm/extra/if-conversion-logicals.kava	6 traps: 6 checked, 0 kept, 0 elided
+oracles/wasm/extra/if-conversion-step-call.kava	4 traps: 4 checked, 0 kept, 0 elided
 oracles/wasm/extra/if-conversion-step-down-traps.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/if-conversion-step-i32-traps.kava	1 traps: 1 checked, 0 kept, 0 elided
+oracles/wasm/extra/if-conversion-step-test-traps.kava	3 traps: 2 checked, 0 kept, 1 elided
 oracles/wasm/extra/if-conversion-step-traps.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/if-conversion-test-traps.kava	2 traps: 2 checked, 0 kept, 0 elided
 oracles/wasm/extra/inline-constant-kinds.kava	14 traps: 13 checked, 1 kept, 0 elided

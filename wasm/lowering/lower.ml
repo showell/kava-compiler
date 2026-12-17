@@ -1703,11 +1703,11 @@ let rec statement ctx (s : statement) =
           | _ -> invalid_arg "Lower: a declaration Lower_refusals refuses")
         declarators
   | Function_declaration _ -> ()
-  (* `if (c) x++` with c light and x an integer local (If_conversion's
-     Step_by_test): c first, then x + c (x - c) with the step's own check,
-     which can fire only when c is 1. *)
+  (* `if (c) x++` with x an integer local (If_conversion's Step_by_test):
+     c first, then x + c (x - c) with the step's own check, which can fire
+     only when c is 1. *)
   | If (test, Expression (Update { target = To_name (_, slot, _); step; position; _ }), Empty)
-    when If_conversion.planned_step ctx.shared.facts ctx.shared.census ~constant_kind:(constant_kind ctx)
+    when If_conversion.planned_step ctx.shared.facts ~constant_kind:(constant_kind ctx)
            ~is_wasm_local:(fun b -> match place_of_binding ctx b with Local_place _ -> true | Global_place _ -> false) s
          = Step_by_test ->
       tested ctx test;

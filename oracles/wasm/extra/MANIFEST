@@ -27,8 +27,10 @@ if-conversion-guarded-traps.kava
 if-conversion-guarded.kava
 if-conversion-left-traps.kava
 if-conversion-logicals.kava
+if-conversion-step-call.kava
 if-conversion-step-down-traps.kava
 if-conversion-step-i32-traps.kava
+if-conversion-step-test-traps.kava
 if-conversion-step-traps.kava
 if-conversion-test-traps.kava
 inline-constant-kinds.kava

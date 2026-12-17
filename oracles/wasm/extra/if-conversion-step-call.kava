@@ -1,0 +1,13 @@
+// `if (c) x++` converted (If_conversion's step) when c calls a function
+// that writes a top-level binding: c runs once, fully, before x is read, so
+// x + c gives what the branch form gave, on both of c's answers.
+let writes: i64 = 0;
+function bumped(answer: boolean): boolean { writes = writes + 1; return answer; }
+function f(): void {
+  let x: i64 = 10;
+  if (bumped(true)) x++;
+  if (bumped(false)) x++;
+  if (bumped(true)) x--;
+  console.log(x, writes);
+}
+f();

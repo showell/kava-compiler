@@ -129,8 +129,10 @@ let () =
     (shape (plant "i64" "if (t) y++; else x++; return y;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: if (c) { y++ } in a block: a branch"
     (shape (plant "i64" "if (t) { y++; } return y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
-  check "near miss: if (c) y++, c a call: a branch"
-    (shape (plant "i64" "if (g() > 1) y++; return y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "if (c) y++, c a call: c first, then y + c"
+    (shape (plant "i64" "if (g() > 1) y++; return y;")) "select 0, if 1, extend 1, convert 0, eqz 0, and 0, or 0";
+  check "if (c) y++, c reading an item (its check): y + c"
+    (shape (plant "i64" "if (bs[x]) y++; return y;")) "select 0, if 2, extend 1, convert 0, eqz 0, and 0, or 0";
   check "near miss: if (c) z++, z a number: a branch"
     (shape (plant "i64" "let z: number = -0; if (t) z++; console.log(z); return y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: if (c) total++, total a top-level binding: a branch"
