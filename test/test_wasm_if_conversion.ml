@@ -65,6 +65,8 @@ let () =
     (shape (plant "i64" "return x >= y ? 2 : 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: an integer sum (its overflow check): a branch"
     (shape (plant "i64" "return t ? x + 1 : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "a sum Range_facts proves (its check elided, Lower_traps.is_written): a select"
+    (shape (plant "i64" "const c: i64 = 5; return t ? c + 1 : y;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: an integer's negation (its check): a branch"
     (shape (plant "i64" "return t ? -x : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: a sum inside a product (the inner check): a branch"
