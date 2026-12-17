@@ -474,12 +474,13 @@ file and line.
 Then **the linear-time tripwires** (`scripts/linear_time_tripwires.shale`,
 about 12 s of CPU), which hold that a loop shape the VM runs in linear
 time stays linear, and **the compiler's growth**
-(`scripts/compiler_growth.shale`, about 33 s of CPU), the growth checks
+(`scripts/compiler_growth.shale`, about 45 s of CPU), the growth checks
 whose hazard is a scan that allocates nothing, moved out of dune test's
 CPU timings (q214). Each probe (a program under `checks/linear_time/`, run
 as js_vm.exe runs it, or a compiler workload: the resolved-tree compare's,
 claims_measured, typed, the escape analyses and Lower_refusals on
-`test/growth_shapes.ml`'s programs) runs at N, 2N and 4N, every run
+`test/growth_shapes.ml`'s programs, and each backend whole, wasm and
+x86, from kava's read to the bytes) runs at N, 2N and 4N, every run
 counted alone in a single run of `test/growth_counted.exe` under
 valgrind's callgrind (`scripts/counted_growth.shale`; inputs are built
 uncounted, through `test/counted_stubs.c`'s client requests). A count is
@@ -512,7 +513,52 @@ Planted (q214), each uncommitted and reverted:
 | a List.length of the parameters at each root | claims, 1000 | 0.0 | 7.0 | 2 |
 | expect_span_at scanning the spans one by one (C3) | typed, 150 | 4.5 | 36.5 | 15 |
 | a List.length of the tokens so far at each token | resolved, 5 | 213 | 22,011 | 1000 |
+| a hash of every function's name at each function in module_of_read (q241) | wasm:call_chain, 40 | 236.5 | 405.6 | 330 |
+| a List.length of the functions at each function in module_of_read, the flakes re-review's (q241) | wasm:call_chain, 40 | 236.5 | 243.5 | 330: not caught |
+| a scan of the body at each instruction in Encode.write_body (q241) | wasm:appends, 100 | 65.4 | 565.4 | 150 |
+| a hash of every function's name at each function in Program_executable (q241) | x86:integer_chain, 40 | 419.6 | 596.6 | 520 |
+| a List.length of the assembly's items at each item in Program_executable (q241) | x86:integer_body, 50 (and integer_chain, 40) | 339.0 (419.6) | 6639 (7588) | 450 (520) |
 | a hash of every function's name at each function | escapes: loop_chain 60, call_chain 280, ring 160, linked_chain 80, linked_ring 60, wide 20 | 67, 5, −52, 28, 16, 36 | 239, 174, 120, 199, 188, 205 | 140, 60, 90, 100, 90, 110 |
+
+**The stages and their probes** (q241): every stage from source to bytes
+runs under some counted probe, so a quadratic in any of them moves a k.
+
+| stage | counted by |
+|---|---|
+| the front end: lexer, parser, resolver, the tree's printing | `resolved` (and `typed`, through read) |
+| the middle, Kava_program.read: reader, tree, expects, ownership, claims, the type rules | `typed` (expects), `claims` |
+| Comparators, Program_facts | `escapes:`, `refusals:`, `wasm:`, `x86:` |
+| Lower_refusals, Lower_exports' check | `refusals:<shape>`; `wasm:` (no exports) |
+| Value_records, Escapes, Liveness, Scalar_sites, Pass_reset | `escapes:<shape>`, `wasm:` |
+| Owned_frees, String_counts, Wasm_inlining, Proved_checks, Unrolled_loops, Wrapped_remainders | `wasm:` (Proved_checks `x86:` too) |
+| Lower, the sort routines, the runtime block and groups, Outlining, the module's assembly, Encode | `wasm:call_chain` (many functions), `wasm:appends` (a long body) |
+| x86: Call_graph, Walk, Select, Allocate, Assembly, Elf | `x86:integer_chain` (many functions), `x86:integer_body` (a long body) |
+
+The backends' probes use the shapes their programs reach: no comparator,
+Map, export or string method, so the routines only those reach are
+counted at their stubs. The bars on whole backends are wide (pristine k
+of hundreds, lumpy linear work: a collection's timing, a table resized),
+so they catch a quadratic of about 100 instructions a pair; the flakes
+re-review's List.length of the functions at each function (about 7 a
+pair) passes them, as the table above shows.
+
+**Every words check has a counted twin, or is owed one.** A words check
+(test/) sees allocation; its twin, counted, sees a scan that allocates
+nothing.
+
+| words check | counted twin |
+|---|---|
+| test_wasm_escapes.ml `grows`, nine shapes | `escapes:<shape>`, the same nine |
+| test_wasm_escapes.ml `lowering_grows`: wide, many_params | `refusals:wide`, `refusals:many_params` (Lower_refusals); module_of_read on these shapes owed (`wasm:wide`, `wasm:many_params`: pristine k 1,500 and 12,500 at N = 10 and 8, liveness's bit sets, so bars there would catch little) |
+| test_middle.ml read and typed at 8,000 and 32,000 expects | `typed` |
+| test_middle.ml `found_words`: item-giving chain, owned joins at ifs, inout chain | owed |
+| test_middle.ml the bindings walk and receiver kinds; a class chain's parse | owed |
+| test_typing.ml parameters filled; the class checks over a chain | owed |
+| test_typing_walk.ml settle (sums, ternaries), a wide record typed | owed (`typed` runs the walk on expects only) |
+| test_compile_growth.ml, the VM's Compile on nesting | owed (the `js:` tripwires count VM runs, not Compile) |
+
+Each owed twin is a growth_counted.ml probe over the words check's own
+program, about 1 to 3 s of CPU each under callgrind.
 
 Then **the trap texts** (`checks/trap_texts_in_checked.exe
 oracles/middle/programs oracles/wasm/programs`, about 1 s), U8-b's check:

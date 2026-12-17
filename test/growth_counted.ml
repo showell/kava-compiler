@@ -37,9 +37,9 @@ let shapes =
   Growth_shapes.
     [ ("loop_chain", loop_chain); ("call_chain", call_chain); ("ring", ring); ("nested", nested); ("appends", appends);
       ("nested_contents", nested_contents); ("linked_chain", linked_chain); ("linked_ring", linked_ring); ("wide", wide);
-      ("many_params", many_params) ]
+      ("many_params", many_params); ("integer_chain", integer_chain); ("integer_body", integer_body) ]
 
-let probes = "the probes are resolved, claims, typed, escapes:<shape>, refusals:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
+let probes = "the probes are resolved, claims, typed, escapes:<shape>, refusals:<shape>, wasm:<shape>, x86:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
 
 let shape_of name n =
   match List.assoc_opt name shapes with Some make -> make n | None -> failwith ("growth_counted: no shape " ^ name ^ "; " ^ probes)
@@ -50,6 +50,12 @@ let analysed text =
   match Wasm_lowering.Program_module.analysed ~file:"plant.kava" ~exports:[] text with
   | Ok (read, facts, _) -> (read, facts)
   | Error why -> failwith ("growth_counted: the program stopped: " ^ why)
+
+(* Kava's read of [text], for a backend's probe. *)
+let read_of text =
+  match Kava_program.read ~file:"plant.kava" text with
+  | Ok read -> read
+  | Error (refusal : Refusal.t) -> failwith ("growth_counted: kava refused the program: " ^ refusal.why)
 
 (* The resolved-tree compare's work on one input (checks/compare_resolved_trees.ml):
    n functions of the statements and expressions most inputs use. *)
@@ -116,6 +122,28 @@ let prepared spec =
       let open Lowering_facts in
       (* From an empty memo, as one compile runs it. *)
       ((fun () -> Program_facts.Node_table.reset facts.kinds), fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
+    | [ "wasm"; shape ] ->
+      (* The wasm backend whole, from kava's read to the module's bytes:
+         Program_module.module_of_read (the lowering's facts, refusals,
+         analyses, Lower, the runtime, Outlining, the module's assembly)
+         and Encode. *)
+      let read = read_of (shape_of shape n) in
+      ( nothing,
+        fun () ->
+          match Wasm_lowering.Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~free_body:Wasm_backend.Strings_runtime.Listing read with
+          | Ok (m, _, _) -> ignore (Wasm_backend.Encode.module_bytes m : string)
+          | Error refusal -> failwith ("growth_counted: the wasm lowering refused: " ^ refusal.what) )
+    | [ "x86"; shape ] ->
+      (* The x86 backend whole, from kava's read to the executable's bytes:
+         Program_executable.of_read (the facts, Walk, Select, Allocate,
+         the assembly and the ELF). *)
+      let read = read_of (shape_of shape n) in
+      ( nothing,
+        fun () ->
+          match X86_lowering.Program_executable.of_read ~file:"plant.kava" read with
+          | Compiled _ -> ()
+          | Kava_refused why -> failwith ("growth_counted: kava refused: " ^ why)
+          | Lowering_refused refusal -> failwith ("growth_counted: the x86 lowering refused: " ^ refusal.what) )
     | [ "js"; path ] ->
       let source = In_channel.with_open_bin path In_channel.input_all in
       (nothing, js_run (with_n source n))

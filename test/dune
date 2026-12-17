@@ -294,7 +294,7 @@
  (name growth_counted)
  (modules growth_counted)
  (foreign_stubs (language c) (names counted_stubs))
- (libraries roc compiler middle lowering_facts wasm_lowering growth_shapes vm_commands)
+ (libraries roc compiler middle lowering_facts wasm_backend wasm_lowering x86_lowering growth_shapes vm_commands)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The growth checks' programs by size (growth_shapes.ml), shared by

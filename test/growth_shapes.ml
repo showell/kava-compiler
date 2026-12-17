@@ -58,4 +58,16 @@ let many_params n =
     (String.concat ", " (each (Printf.sprintf "a%d")))
     (String.concat " + " (each (Printf.sprintf "toI32(a%d.length)")))
 
+(* Integers alone, which the x86 lowering compiles too: a chain of n
+   functions, each calling the next. *)
+let integer_chain n =
+  repeat n (fun i -> Printf.sprintf "function f%d(k: i64): i64 { return f%d(k + 1) - 1; }\n" i (i + 1))
+  ^ Printf.sprintf "function f%d(k: i64): i64 { return k; }\nconsole.log(f0(2));\n" n
+
+(* One function of n statements, integers alone, a branch at each. *)
+let integer_body n =
+  "function f(k: i64): i64 {\n  let t: i64 = 0;\n"
+  ^ repeat n (fun i -> Printf.sprintf "  if (t > %d) { t = t - k; } else { t = t + %d; }\n" i i)
+  ^ "  return t;\n}\nconsole.log(f(3));\n"
+
 let appends n ="function f(): string {\n  let s: string = \"\";\n" ^ repeat n (fun i -> Printf.sprintf "  s += \"%d\";\n" i) ^ "  return s;\n}\nconsole.log(f());\n"

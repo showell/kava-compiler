@@ -654,7 +654,7 @@ function gate_three(misses)
   -- nothing (scripts/compiler_growth.shale, test/growth_counted.ml): each
   -- workload at N, 2N and 4N, held by the quadratic term of the
   -- instructions it executes, counted by callgrind, so load on the box
-  -- cannot move a verdict. About 33 s of CPU.
+  -- cannot move a verdict. About 45 s of CPU.
   local growth = run({"shale", "scripts/compiler_growth.shale"}, {timeout_ms = 900000, tail = 30})
   if growth.ended ~= "exit" or growth.code ~= 0 then
     print(growth.out)

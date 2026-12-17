@@ -87,13 +87,17 @@ let executable (program : Walk.program) =
   in
   Elf.executable (Elf.assembled items)
 
+(* The executable of a program kava has read (the growth probes count
+   this part alone). *)
+let of_read ~file (read : Kava_program.read) : outcome =
+  let read = Comparators.lifted read in
+  let facts = Program_facts.of_read ~exports:[] read in
+  let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts read.compilers_tree) facts read in
+  match Walk.program ~facts ~census:checks.census read.compilers_tree.statements with
+  | program -> Compiled (executable program)
+  | exception Refusals.Refused refusal -> Lowering_refused refusal
+
 let compiled ~file text : outcome =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) -> Kava_refused (Printf.sprintf "%s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
-  | Ok read -> (
-      let read = Comparators.lifted read in
-      let facts = Program_facts.of_read ~exports:[] read in
-      let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts read.compilers_tree) facts read in
-      match Walk.program ~facts ~census:checks.census read.compilers_tree.statements with
-      | program -> Compiled (executable program)
-      | exception Refusals.Refused refusal -> Lowering_refused refusal)
+  | Ok read -> of_read ~file read

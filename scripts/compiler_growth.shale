@@ -23,13 +23,14 @@
 --
 -- Dropped as a duplicate (q214): `read`, since typed runs Kava_program.read
 -- inside it (read is about 85% of typed's count; the lexer plant moved
--- typed's k from 8 to 303). About 33 s of CPU.
+-- typed's k from 8 to 303). About 45 s of CPU (36 s before the backends'
+-- probes, q241).
 
 use("./counted_growth.shale")
 
 const WHO = "scripts/compiler_growth.shale"
--- About twice a quiet run's CPU (33 s).
-const CPU_BUDGET_MS = 70000
+-- About twice a quiet run's CPU (45 s).
+const CPU_BUDGET_MS = 90000
 
 -- Each probe: its name in growth_counted.ml, its N, its bar on k in
 -- tenths of an instruction a pair, and what it holds. The comment above
@@ -85,6 +86,23 @@ const PROBES = {
   -- Pristine 145 a pair of parameters at N = 8; the 3^n it was written for
   -- read 3^n. Catches 155.
   {name = "refusals:many_params", n = 8, k_bar_tenths = 3000, holds = "a callee of many string[] parameters, summed back, checked for refusals"},
+  -- The backends whole, from kava's read to the bytes (q241): every stage
+  -- after Lower_refusals, which no probe above runs (docs/GATES.md, "The
+  -- stages and their probes"). Pristine 236.5 a pair of functions; a hash
+  -- of every function's name at each function in module_of_read read
+  -- 405.6. Catches 94. A List.length of the functions at each function
+  -- (about 7 a pair) is under it: read 243.5.
+  {name = "wasm:call_chain", n = 40, k_bar_tenths = 3300, holds = "the wasm backend on many functions: module_of_read and Encode"},
+  -- Pristine 65.4 a pair of statements (3.6 to 5 in other orders); a
+  -- scan of the body at each instruction in Encode read 565.4. Catches 85.
+  {name = "wasm:appends", n = 100, k_bar_tenths = 1500, holds = "the wasm backend on a long body: module_of_read and Encode"},
+  -- Pristine 419.6 a pair of functions; a hash of every function's name
+  -- at each function in Program_executable read 596.6. Catches 100.
+  {name = "x86:integer_chain", n = 40, k_bar_tenths = 5200, holds = "the x86 backend on many functions: Program_executable.of_read"},
+  -- Pristine 339.0 a pair of statements (32 to 126 at N = 100 in other
+  -- orders); a List.length of the assembly's items at each item read
+  -- 6639. Catches 111.
+  {name = "x86:integer_body", n = 50, k_bar_tenths = 4500, holds = "the x86 backend on a long body: Program_executable.of_read"},
 }
 
 function main()
