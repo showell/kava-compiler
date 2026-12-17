@@ -18,7 +18,18 @@
    each 10^loop depth) among the active ones and the new one is spilled to
    its own stack slot, [rbp - 8(k + 1)]. A move's destination takes its
    source's register when that is free (the coalescing hint), and a move
-   from a register to itself is not written. *)
+   from a register to itself is not written.
+
+   INVARIANT (the x21 review's F4): every virtual register is written
+   before it is read, in the instructions' linear order. Intervals ignore
+   lifetime holes and an interval ending at p frees its register for one
+   starting at p (`finish > start` keeps an active one), which is right
+   only because nothing reads a register at an instruction before some
+   earlier instruction wrote it. kava guarantees it today (a binding is
+   declared with its value; the walk writes each temporary before its
+   use). A form that breaks it (a join defined on two paths, a parameter
+   defined at entry with no instruction) must give its register a
+   definition point first, or this expiry must change. *)
 
 open X86_instr
 
