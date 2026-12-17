@@ -91,10 +91,10 @@ function rotationBetween(lent from: Vector, lent to: Vector): own Rotation {
   const scalar: number = 1 + vectorDot(from, to);
   if (scalar < 0.000001) {
     const side: Vector = Math.abs(from.x) < 0.9 ? { x: 1, y: 0, z: 0 } : { x: 0, y: 0, z: 1 };
-    const axis: Vector = vectorNormalize(vectorCross(from, side));
+    own const axis: Vector = vectorNormalize(vectorCross(from, side));
     return { x: axis.x, y: axis.y, z: axis.z, w: 0 };
   } else {
-    const crossed: Vector = vectorCross(from, to);
+    own const crossed: Vector = vectorCross(from, to);
     // Rocco's one sum, left to right, its first three terms named.
     const crossedSquared: number = crossed.x * crossed.x + crossed.y * crossed.y + crossed.z * crossed.z;
     const norm: number = Math.sqrt(crossedSquared + scalar * scalar);
@@ -105,7 +105,7 @@ function rotationBetween(lent from: Vector, lent to: Vector): own Rotation {
 // Turns `vector` by `turn`, which must be unit length.
 function rotationRotate(lent vector: Vector, lent turn: Rotation): own Vector {
   const axisPart: Vector = { x: turn.x, y: turn.y, z: turn.z };
-  const twiceCross: Vector = vectorScale(vectorCross(axisPart, vector), 2);
+  own const twiceCross: Vector = vectorScale(vectorCross(axisPart, vector), 2);
   return vectorAdd(vector, vectorAdd(vectorScale(twiceCross, turn.w), vectorCross(axisPart, twiceCross)));
 }
 
@@ -177,11 +177,11 @@ function scene(nodes: i64, pointCount: i64): own Scene {
     own const drawn: Draws = draws(seed, 15);
     seed = drawn.seed;
     own const position: Vector = vectorAt(lent drawn.numbers, 0);
-    const from: Vector = vectorNormalize(vectorAt(lent drawn.numbers, 3));
-    const to: Vector = vectorNormalize(vectorAt(lent drawn.numbers, 6));
+    own const from: Vector = vectorNormalize(vectorAt(lent drawn.numbers, 3));
+    own const to: Vector = vectorNormalize(vectorAt(lent drawn.numbers, 6));
     locals.push({ position: position, rotation: rotationBetween(from, to) });
-    const nudge: Vector = vectorScale(vectorAt(lent drawn.numbers, 9), 0.05);
-    const nudged: Vector = vectorNormalize(vectorAdd(to, nudge));
+    own const nudge: Vector = vectorScale(vectorAt(lent drawn.numbers, 9), 0.05);
+    own const nudged: Vector = vectorNormalize(vectorAdd(to, nudge));
     spins.push(rotationBetween(to, nudged));
     axes.push(vectorNormalize(vectorAt(lent drawn.numbers, 12)));
   }
@@ -235,11 +235,11 @@ function frame(inout locals: Pose[], inout worlds: Pose[], lent given: Scene, no
     worlds[i] = poseCompose(lent worlds[divTrunc(i - 1, 2)], lent locals[i]);
   }
   for (let i: i64 = 0; i < nodes; i++) {
-    const turn: Rotation = worldTurn(lent worlds[i], lent given.axes[i]);
+    own const turn: Rotation = worldTurn(lent worlds[i], lent given.axes[i]);
     sum = sum + turn.x + turn.y + turn.z + turn.w;
   }
   for (let j: i64 = 0; j < points; j++) {
-    const moved: Vector = movedPoint(lent worlds[j % nodes], lent given.points[j]);
+    own const moved: Vector = movedPoint(lent worlds[j % nodes], lent given.points[j]);
     sum = sum + moved.x + moved.y + moved.z;
   }
   return sum;

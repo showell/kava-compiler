@@ -2146,6 +2146,38 @@ let () =
     "found 7:5 wrong: `pop` changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
   ()
 
+(* ---- Q8 (Steve, 2026-12-17): an `): own T` result is held, never bound to a plain name ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  let made = "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\n" in
+  let in_main body = made ^ "function main(): void {\n" ^ body ^ "}\nmain();\n" in
+  pair "Q8: an own result bound to a plain const"
+    (in_main "  const p = made(1);\n  console.log(p.tags.length);\n")
+    (in_main "  own const p = made(1);\n  console.log(p.tags.length);\n")
+    "typing 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
+  pair "Q8: an own result bound to a plain let"
+    (in_main "  let p: P = made(1);\n  console.log(p.tags.length);\n")
+    (in_main "  own let p: P = made(1);\n  console.log(p.tags.length);\n")
+    "typing 6:14 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own let p = ...`";
+  pair "Q8: an own result given to a plain let"
+    (in_main "  let p: P = { tags: [] };\n  p = made(2);\n  console.log(p.tags.length);\n")
+    (in_main "  own let p: P = { tags: [] };\n  p = made(2);\n  console.log(p.tags.length);\n")
+    "typing 7:7 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
+  pair "Q8: a top-level declaration is made once, but one in a top-level loop is made each pass"
+    (made ^ "for (let i: i64 = 0; i < 2; i++) {\n  const p = made(i);\n  console.log(p.tags.length);\n}\n")
+    (made ^ "const p = made(1);\nconsole.log(p.tags.length);\n")
+    "typing 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
+  ()
+
 (* ---- Item loans review: the stores, loans, copies and C's arguments the first code review named, each refused beside its fix ---- *)
 
 let () =

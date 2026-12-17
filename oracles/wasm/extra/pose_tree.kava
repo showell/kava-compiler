@@ -58,12 +58,12 @@ function copied(lent p: Pose): own Pose {
 }
 
 function bend(lent w: Pose, lent axis: Vec3): number {
-  const turnedAxis: Vec3 = quatRotate(lent w.rot, lent axis);
+  own const turnedAxis: Vec3 = quatRotate(lent w.rot, lent axis);
   return turnedAxis.x + 2 * turnedAxis.y + 3 * turnedAxis.z;
 }
 
 function placed(lent w: Pose, lent point: Vec3): number {
-  const at: Vec3 = vec3Add(lent w.pos, quatRotate(lent w.rot, lent point));
+  own const at: Vec3 = vec3Add(lent w.pos, quatRotate(lent w.rot, lent point));
   return at.x - at.y + 0.5 * at.z;
 }
 

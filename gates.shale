@@ -181,7 +181,10 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- 303 + 1 = 304, 299 + 1 = 300: the site-inlining lane's trap-inline-hot-cold-copies.kava
 -- (Inlining's Cold and Hot copies of one function); so POISONED, NO CRASHES, TRAPS
 -- and PLANT TRAPS.
-const WASM_RUNS = "WASM RUNS: 300 of 304 run and match; 4 refused not compiled yet; 0 differ"
+-- 304 - 1 = 303, 300 - 1 = 299: owned-result-plain.kava taken away, since kava
+-- refuses an `): own` result bound to a plain name (Steve 12-17, Q8; test/test_middle.ml
+-- holds the refusal); so POISONED, HELD PAGES, NO CRASHES and TRAPS.
+const WASM_RUNS = "WASM RUNS: 299 of 303 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -214,7 +217,8 @@ const WASM_PAGES = "PAGES: 78 of 81 at or below Roc; 3 above (array-free.kava, o
 -- 290 + 6 = 296: the owned-frees lane's slice 2 plants. 296 + 2 = 298: its
 -- review's two. 298 + 1 = 299: its focused review's one.
 -- 299 + 1 = 300: trap-inline-hot-cold-copies.kava.
-const WASM_POISONED = "POISONED: 300 of 300 run and match under the poisoned free"
+-- 300 - 1 = 299: owned-result-plain.kava taken away (Q8).
+const WASM_POISONED = "POISONED: 299 of 299 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -234,7 +238,8 @@ const WASM_POISONED = "POISONED: 300 of 300 run and match under the poisoned fre
 -- (1), owned-walked-reassigned.kava (1), owned-walk-exits.kava (1) and
 -- owned-walk-drops.kava (1), and its focused review's
 -- owned-walk-inlined-break.kava (1).
-const WASM_HELD_PAGES = "HELD PAGES: 16 of 16 plants at or below their held pages"
+-- 16 - 1 = 15: owned-result-plain.kava taken away (Q8: kava refuses what it held).
+const WASM_HELD_PAGES = "HELD PAGES: 15 of 15 plants at or below their held pages"
 -- 118 became 121: exports-integers.kava's three calls past an i64
 -- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"

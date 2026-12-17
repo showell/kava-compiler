@@ -199,7 +199,6 @@ oracles/wasm/extra/owned-handed-over.kava	19039 bytes, md5 281a9fed6cce1750a852e
 oracles/wasm/extra/owned-nf-bind.kava	18555 bytes, md5 ee91380bc70823b97315ee9683fbb439
 oracles/wasm/extra/owned-reassigned.kava	22170 bytes, md5 091b50b1e42aedf31d7e90b9368c345e
 oracles/wasm/extra/owned-result-bound.kava	19194 bytes, md5 e9fa12805c314cc3d2e53d9c89f83713
-oracles/wasm/extra/owned-result-plain.kava	19159 bytes, md5 c6a36b1f558bafb8940c0ad9bf921ca9
 oracles/wasm/extra/owned-walk-drops.kava	24174 bytes, md5 1eab7bd9e7d49c747f10570d6212e1c5
 oracles/wasm/extra/owned-walk-exits.kava	20706 bytes, md5 c322280a5672924adbd2aa09c0a7402b
 oracles/wasm/extra/owned-walk-inlined-break.kava	19006 bytes, md5 e67a93e7d9ed0d8d00bc5015b119ca4c
@@ -213,7 +212,7 @@ oracles/wasm/extra/range-step-edges.kava	13716 bytes, md5 cbfd8aacec87af35a65ee6
 oracles/wasm/extra/range-step-past-two.kava	13440 bytes, md5 f1f7a923c0842d5360c4266a45c17c4e
 oracles/wasm/extra/reassigned-nested-free.kava	19875 bytes, md5 245ef957c0c368c7c0488c63b4599225
 oracles/wasm/extra/reassigned-nested-kept.kava	23334 bytes, md5 46e87f2be80bee4cc1af1812a758e49b
-oracles/wasm/extra/rocco.kava	34806 bytes, md5 dc0a42ea2cf9dad11de4756142a357b4
+oracles/wasm/extra/rocco.kava	34299 bytes, md5 12bd3cf9a05b8681cabe957fb8d96fbd
 oracles/wasm/extra/set-has-built-keys.kava	21406 bytes, md5 816f0a85647e69d3570816c15aad35c7
 oracles/wasm/extra/set-walk-live-string.kava	20813 bytes, md5 0026c5da1282b2a90728690adbcdc38d
 oracles/wasm/extra/short-circuit.kava	13543 bytes, md5 0958cd51c13979292e3ed74b384547bc
@@ -278,7 +277,7 @@ oracles/wasm/extra/trap-wrapped-remainder-zero.kava	17934 bytes, md5 a8867c435b6
 oracles/wasm/extra/typed-answer-arithmetic.kava	18893 bytes, md5 0af59f4e5469d985b7636c668570848b
 oracles/wasm/extra/unroll-items.kava	25680 bytes, md5 5f2c3cc934a6f675553340d75e63ed63
 oracles/wasm/extra/value-records-boxed-copy.kava	18779 bytes, md5 d82013a2bb158b265a69cb3bdb15a350
-oracles/wasm/extra/value-records-inline.kava	30054 bytes, md5 b3d20bd8772dfb405d6e4852bb9badfb
+oracles/wasm/extra/value-records-inline.kava	30054 bytes, md5 33009edd9a7cc41cfe68ac9b6fe6eeaf
 oracles/wasm/extra/value-records-map-walk.kava	21199 bytes, md5 f36e8a5c5f03d2416f0f1c04543a52e3
 oracles/wasm/extra/value-records-nested-free.kava	18678 bytes, md5 808563bf85ae20f70a5214e3ea25a6d5
 oracles/wasm/extra/value-records-same-names.kava	18305 bytes, md5 bd83e76514af7674598ba51a0520225e

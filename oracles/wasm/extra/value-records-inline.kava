@@ -34,7 +34,7 @@ function main(): void {
   cells.push(cellOf(3));
   cells[3] = cellOf(4);
   cells[0] = cellOf(10);
-  const first: Cell = copied(lent cells[0]);
+  own const first: Cell = copied(lent cells[0]);
   console.log(first.v.x, first.v.y, first.n, first.on, cells.length);
   console.log(weight(lent cells[1]), weight(lent cells[3]));
   let t: number = 0;

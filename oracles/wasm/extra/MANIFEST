@@ -79,7 +79,6 @@ owned-handed-over.kava
 owned-nf-bind.kava
 owned-reassigned.kava
 owned-result-bound.kava
-owned-result-plain.kava
 owned-walk-drops.kava
 owned-walk-exits.kava
 owned-walk-inlined-break.kava

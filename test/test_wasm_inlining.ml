@@ -184,7 +184,7 @@ let () =
     "type W = { x: number, s: string };\nfunction g(lent w: W): number { return w.x + w.x; }\nconsole.log(g({ x: 1, s: \"a\" }));"
     "g: inlinable (cold 6, hot 6 nodes)";
   verdict "a value record's literal: its fields alone"
-    "type V = { x: number, y: number };\nfunction mk(a: number): own V { return { x: a, y: a }; }\nconst v: V = mk(2);\nconsole.log(v.x);"
+    "type V = { x: number, y: number };\nfunction mk(a: number): own V { return { x: a, y: a }; }\nown const v: V = mk(2);\nconsole.log(v.x);"
     "mk: inlinable (cold 3, hot 3 nodes)";
   (* Sites (the header's DECISION): a callee past the small tier, copied
      at a hot site and called at a cold one, each beside its near miss. *)
