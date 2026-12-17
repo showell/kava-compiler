@@ -183,6 +183,28 @@ kava-compiler dfd49b6f; Roc 0.1.0_RC1, the Roc sources as the 12-15 verdicts'; n
   the start): spreads under 1%, where this box's runs of the same modules
   differ by about 15%.
 
+### nibble lane (A0, A1, B) against master, nibble middle size: 64% faster (2026-12-17)
+
+| flags | kava-base (master 42d62b6e) | kava-this (nibble lane 246334da) | verdict |
+|---|---|---|---|
+| --no-liftoff | 1.71 s (spread 38.6%) | 0.62 s (4.8%) | 64% faster |
+| node's defaults | 1.67 s (10.8%) | 0.55 s (47.3%) | 67% faster |
+
+- **What moved:** W10's run-time i64 guard removed (A0); no zero test for
+  a division by a nonzero literal (A1); and B, Unrolled_loops writing f's
+  `for (const place of places)` six times, once per item, the name read as
+  each item's literal. 57.2% fewer instructions (27.7 to 11.9 billion).
+- **What B does not do:** a copy's `divTrunc(program, place)` still writes
+  its zero test. Range_facts' item range (R3) reaches sums and steps, not
+  Narrow_division.planned, which reads a literal divisor alone; V8 sees
+  each copy's constant divisor and folds what it can.
+- **The steps alone** (the same race, prod, --no-liftoff, each against the
+  commit before it): A0 1.62 s to 1.38 s; A1 1.35 s to 1.36 s, inside the
+  spread (5.9% fewer instructions); B 1.38 s to 0.57 s.
+- **Box:** run_focused_race.shale box=prod, medians of 3, every run printed
+  the oracle's lines. The base's --no-liftoff spread is one slow round
+  (2.27 s); the other two were 1.61 s and 1.71 s.
+
 ### q201: W10's run-time i64 guard removed, nibble 14% faster (2026-12-17)
 
 | race, contestant | median | spread |
