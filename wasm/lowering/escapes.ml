@@ -160,7 +160,6 @@ type state = {
   mutable units : unit_facts array;
   function_units : int Program_facts.Binding_table.t;  (* a top-level function's binding: its unit *)
   bindings : (int, int * Binding.t) Hashtbl.t;  (* a binding: its node, and the binding *)
-  read_by_functions : unit Program_facts.Binding_table.t;  (* the top-level bindings a function names, of any kind *)
   written_by_functions : unit Program_facts.Binding_table.t;  (* the top-level bindings a function assigns *)
   mutable made : made list;  (* newest first *)
   mutable made_count : int;
@@ -334,21 +333,15 @@ let plain st e use = direct st e use ~is_known:true ~is_top_target:false
 
 (* ---- The walk. ---- *)
 
-(* A function's use of [binding], of any kind: a top-level one is then no
-   `_start` local (Lower) and, of a heap kind, a global class. *)
-let function_use_noted st u binding =
-  if u > 0 && Program_facts.Binding_table.mem st.facts.top_level binding then
-    Program_facts.Binding_table.replace st.read_by_functions binding ()
-
 (* A function's assignment to [binding]: a top-level one keeps the value
-   in its global (the frames' walk, below). *)
+   in its global (the frames' walk, below). Which top-level bindings a
+   function names at all is Program_facts.named_by_functions. *)
 let function_write_noted st u binding =
   Program_facts.Binding_table.replace st.reassigned binding ();
   if u > 0 && Program_facts.Binding_table.mem st.facts.top_level binding then
     Program_facts.Binding_table.replace st.written_by_functions binding ()
 
-let binding_node st u binding =
-  function_use_noted st u binding;
+let binding_node st _u binding =
   if not (is_heap (Program_facts.binding_kind st.facts binding)) then None
   else begin
     let key = Binding.to_int binding in
@@ -532,7 +525,6 @@ and plain_value st u (e : expression) : int option =
       v
   | Assign { position; _ } -> refused_form (Printf.sprintf "an assignment (line %d)" position.line)
   | Update { target = To_member (receiver, _); _ } -> ignore (value st u receiver); None
-  | Update { target = To_name (_, Local { binding; _ }, _); _ } -> function_use_noted st u binding; None
   | Update { target = To_name _; _ } -> None
   | Update { position; _ } -> refused_form (Printf.sprintf "a step of an item (line %d)" position.line)
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (fresh st flag_top)
@@ -830,7 +822,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
   let found = read.typed.ruled.owned.found in
   let st =
     { facts; values; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
-      bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; written_by_functions = Program_facts.Binding_table.create 8; made = []; made_count = 0;
+      bindings = Hashtbl.create 256; written_by_functions = Program_facts.Binding_table.create 8; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64; boxes = Physical.create 16; near = None; lent = Program_facts.Binding_table.create 8;
       owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; arguments_given = []; item_stores = []; growths = [];
       is_frames = (match context with Whole_program -> false | Frames_only _ -> true) }
@@ -899,7 +891,8 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
       | Own_argument { callee = None; _ }, Some (n, _) -> mark st n flag_unknown
       | _ -> ())
     st.handovers;
-  (* The globals: every top-level binding a function reads. In the frames'
+  (* The globals: every top-level binding a function names
+     (Program_facts.named_by_functions, the rule's one home). In the frames'
      walk, one a function assigns is a global (the value assigned is kept
      there); one the functions only read holds `_start`'s value, which a
      fresh value may share a class with (a function returning either its
@@ -913,7 +906,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
         | Frames_only _ -> if Program_facts.Binding_table.mem st.written_by_functions binding then flag_top else flag_global_read
       in
       match Hashtbl.find_opt st.bindings (Binding.to_int binding) with Some (n, _) -> mark st n flag | None -> ())
-    st.read_by_functions;
+    st.facts.named_by_functions;
   flowed_down st;
   (* The frames' walk: a value a frame stores into a block that may be
      `_start`'s is kept there, and so is all it holds. A class that only
@@ -1146,7 +1139,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
   let called = Hashtbl.create 16 in
   Array.iter (fun (f : unit_facts) -> Hashtbl.replace called f.name (List.rev_map (fun c -> units.(c).name) f.callee_order)) units;
   { all; trapped_appends = !trapped_appends; at_place = st.positioned; at_object = st.objects; at_boxed = st.boxes; site_roots; members; parents; iterated; kept_parameters; called;
-    named_by_functions = st.read_by_functions }
+    named_by_functions = st.facts.named_by_functions }
 
 let of_program read facts ~values = walked Whole_program read facts ~values
 let of_frames read facts ~values ~reached =

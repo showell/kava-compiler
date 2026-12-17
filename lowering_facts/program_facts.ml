@@ -62,6 +62,7 @@ type t = {
   is_judged : bool;
   declarations : Lexer.source_position Binding_table.t;  (* every local and parameter, by its binding *)
   top_level : unit Binding_table.t;  (* the program scope's bindings that are values *)
+  named_by_functions : unit Binding_table.t;  (* the top-level ones a top-level function's body names (named_by_functions, the rule's one home) *)
   functions : (int * top_function) Binding_table.t;  (* a top-level function: its order and itself *)
   function_order : top_function list;
   comparators : int Binding_table.t;  (* a lifted sort comparator (Comparators): its order among them *)
@@ -137,6 +138,26 @@ and function_declarations : 'name. _ -> 'name function_shape -> unit =
     f.parameters.names;
   List.iter (statement_declarations table) f.statements
 
+(* The top-level bindings a top-level function's body names: read by a
+   Name, or written by any of Local_writes' forms (the one home of what
+   writes a local), its nested functions' bodies included. Every backend
+   keeps them where each of its parts reaches them (wasm's globals, x86's
+   .bss words); the program's other top-level bindings are its entry's
+   own. *)
+let named_by_functions top_level (statements : statement list) =
+  let named = Binding_table.create 16 in
+  let note binding = if Binding_table.mem top_level binding then Binding_table.replace named binding () in
+  List.iter
+    (function
+      | Function_declaration { definition; _ } ->
+          Local_writes.iter
+            ~each:(function Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) -> note binding | _ -> ())
+            (fun binding _ -> note binding)
+            definition.statements
+      | _ -> ())
+    statements;
+  named
+
 let of_read ~exports (read : Kava_program.read) : t =
   let program = read.compilers_tree in
   let typing = read.typed.proved.typing in
@@ -183,7 +204,7 @@ let of_read ~exports (read : Kava_program.read) : t =
             s.parameters
       | None -> ())
     !comparator_order;
-  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; functions; function_order = List.rev !order;
+  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; named_by_functions = named_by_functions top_level program.statements; functions; function_order = List.rev !order;
     comparators; comparator_order = List.rev !comparator_order; comparator_parameters;
     records = Record_layout.of_typing typing; exports; kinds = Node_table.create 256;
     constant_bindings =

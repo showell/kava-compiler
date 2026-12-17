@@ -162,5 +162,31 @@ let () =
   check "refused: a string binding" (refused_with "let s: string = \"a\";\nconsole.log(s);" "a binding of a kind other than an integer or a boolean (X3)")
     "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";
   check "near miss: a string literal printed" (ran "let one: i64 = 1;\nconsole.log(\"a\", one, true);") "a 1 true\n[exit 0]";
+  (* Program_facts.named_by_functions, the one home both backends read
+     (x22 review D1): a top-level binding a function reads, assigns or
+     steps, beside one only the entry names. *)
+  let named_by_functions text =
+    match Middle.Kava_program.read ~file:"plant.kava" text with
+    | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
+    | Ok read ->
+        let facts = Lowering_facts.Program_facts.of_read ~exports:[] read in
+        let names = ref [] in
+        List.iter
+          (function
+            | Ast.Declare (_, declarators) ->
+                List.iter
+                  (fun (d : Ast.declarator) ->
+                    match d.pattern with
+                    | Leaf (To_name (name, Local { binding; _ }, _)) when Lowering_facts.Program_facts.Binding_table.mem facts.named_by_functions binding -> names := name :: !names
+                    | _ -> ())
+                  declarators
+            | _ -> ())
+          read.compilers_tree.statements;
+        String.concat " " (List.sort compare !names)
+  in
+  check "the top-level bindings a function reads, assigns or steps"
+    (named_by_functions "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet own: i64 = 4;\nfunction f(): void { console.log(r); w = 5; s++; }\nf();\nown = r + w + s;\nconsole.log(own);")
+    "r s w";
+  check "near miss: no function names one" (named_by_functions "let own: i64 = 4;\nfunction f(): void { console.log(1); }\nf();\nown++;\nconsole.log(own);") "";
   Printf.printf "X86 LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

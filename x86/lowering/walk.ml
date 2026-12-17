@@ -566,28 +566,20 @@ and switched ctx discriminant cases =
    and the .bss words of the top-level bindings its functions name. *)
 type program = { functions : (string * Ir.graph) list; entry : Ir.graph; words : string list }
 
-(* The top-level bindings a function names (reads or writes), each with
-   its name, by Binding.to_int, in that order. *)
-let named_by_functions (facts : Program_facts.t) (statements : statement list) : (int * string * Binding.t) list =
-  let named = Hashtbl.create 16 in
-  let note name binding =
-    if Program_facts.Binding_table.mem facts.top_level binding then Hashtbl.replace named (Binding.to_int binding) (name, binding)
-  in
+(* Each top-level declarator's name, by its binding's Binding.to_int: a
+   .bss word's label says whose it is. *)
+let top_level_names (statements : statement list) : (int, string) Hashtbl.t =
+  let names = Hashtbl.create 16 in
   List.iter
     (function
-      | Function_declaration { definition; _ } ->
-          Tree_nodes.iter
-            (function
-              | Tree_nodes.An_expression
-                  ( Name (name, Local { binding; _ }, _)
-                  | Assign { target = To_name (name, Local { binding; _ }, _); _ }
-                  | Update { target = To_name (name, Local { binding; _ }, _); _ } ) ->
-                  note name binding
-              | _ -> ())
-            definition.statements
+      | Declare (_, declarators) ->
+          List.iter
+            (fun (d : declarator) ->
+              match d.pattern with Leaf (To_name (name, Local { binding; _ }, _)) -> Hashtbl.replace names (Binding.to_int binding) name | _ -> ())
+            declarators
       | _ -> ())
     statements;
-  List.sort (fun (a, _, _) (b, _, _) -> compare a b) (Hashtbl.fold (fun key (name, binding) acc -> (key, name, binding) :: acc) named [])
+  names
 
 (* A top-level function's callee: refused by name when a parameter or its
    result has no class in X2, or it binds its parameters by a pattern. *)
@@ -627,18 +619,21 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) (statement
       statements
   in
   List.iter (fun (binding, definition) -> Hashtbl.replace functions (Binding.to_int binding) (declared_callee facts binding definition)) declared;
+  let names = top_level_names statements in
+  let named = Program_facts.Binding_table.fold (fun binding () acc -> binding :: acc) facts.named_by_functions [] in
   let words =
     List.filter_map
-      (fun (key, name, binding) ->
+      (fun binding ->
+        let key = Binding.to_int binding in
         if Constant_bindings.constant facts.constant_bindings carried binding <> None then None
         else
           match class_of_kind (Program_facts.binding_kind facts binding) with
           | Some c ->
-              let word = Printf.sprintf "%s.word%d" name key in
+              let word = Printf.sprintf "%s.word%d" (Option.value ~default:"top" (Hashtbl.find_opt names key)) key in
               Hashtbl.replace globals key { word; class_of = c };
               Some word
           | None -> None)
-      (named_by_functions facts statements)
+      (List.sort (fun a b -> compare (Binding.to_int a) (Binding.to_int b)) named)
   in
   let context part =
     { ir = Ir.create (); part; functions; globals; facts; census; carried; locals = Hashtbl.create 32; loops = []; depth = 0; place = None }
