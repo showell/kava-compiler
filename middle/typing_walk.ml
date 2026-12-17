@@ -313,8 +313,14 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
     (* Where the test's walk left [here], if it moved it: settle replays
        it, and replays nothing for a test that moves nothing. *)
     let _, test_end = walked_end state (fun () -> free state test) in
+    let before = state.narrowed in
+    let proof = Typing_narrowing.proves state test in
+    state.narrowed <- Typing_narrowing.refined before proof.when_true;
     let yes_known = expression state yes want in
+    let after_yes = state.narrowed in
+    state.narrowed <- Typing_narrowing.refined before proof.when_false;
     let otherwise_known = expression state no want in
+    state.narrowed <- Typing_narrowing.joined after_yes state.narrowed;
     let known = either state ~left:yes ~left_known:yes_known ~right:no ~right_known:otherwise_known ~want ~operator:Conditional_join in
     (match (known, test_end) with Literal, Some test_end -> State.literal_end_kept state ~bucket:(literal_bucket code) code test_end | _ -> ());
     known
@@ -338,6 +344,7 @@ and expression (state : State.t) (code : Ast.expression) (want : want) : known =
       State.function_met state definition;
       unknown Unnamed Is_function)
   | Destructure (pattern, value, destructured_at) -> (
+    List.iter (fun variable -> state.narrowed <- Typing_narrowing.killed state.narrowed variable) (Typing_narrowing.assigned [ Expression code ]);
     match free state value with
     | Declared shape ->
       take_apart state ~pattern ~shape ~at:destructured_at ~is_loop_head:false;
@@ -448,7 +455,14 @@ and spine (state : State.t) (code : Ast.expression) (want : want) : known =
         site_kept state Call position known;
         known
       | Logical (logical, left, right) ->
+        let before = state.narrowed in
+        let proof = Typing_narrowing.proves state left in
+        (match logical with
+         | And -> state.narrowed <- Typing_narrowing.refined before proof.when_true
+         | Or -> state.narrowed <- Typing_narrowing.refined before proof.when_false
+         | Nullish -> ());
         let right_known = expression state right want in
+        state.narrowed <- Typing_narrowing.joined before state.narrowed;
         let operator = match logical with And -> And_join | Or -> Or_join | Nullish -> Nullish_join in
         either state ~left ~left_known ~right ~right_known ~want ~operator
       | _ -> invalid_arg "Typing_walk.spine: a frame of no spine node")
@@ -482,6 +496,9 @@ and take_apart (state : State.t) ~(pattern : Ast.pattern) ~shape ~at ~is_loop_he
   in
   if has_changeable_part then State.refused state at (Typing_texts.changeable_parts_refusal shape)
   else
+    match shape with
+    | Union union -> State.refused state at (Typing_texts.union_taken_apart_refusal union)
+    | _ ->
     match (shape, pattern) with
     | Array_of item, Array_pattern (items, rest) -> (
       List.iter
@@ -564,6 +581,10 @@ and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
   | Declared (Array_of _), "length" -> Declared (Whole I64)
   | Plain (Array_of _), "length" -> Plain (Whole I64)
   | Declared (Map_of _), "size" | Declared (Set_of _), "size" -> Declared (Whole I64)
+  | Declared (Union union), "tag" ->
+    (match code with Ast.Member { position; _ } -> Hashtbl.replace state.tag_reads position.offset union | _ -> ());
+    Declared Text
+  | Declared (Union union), _ -> union_field state ~code ~receiver ~key ~here union
   | Declared (Instance class_name), _ -> instance_member state ~receiver ~class_name ~key ~called:None ~text:(fun () -> spelling code)
   | Declared (Record fields as record), _ -> (
     match List.assoc_opt key fields with
@@ -581,6 +602,27 @@ and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
       | Unknown { subject; why = Untyped_object_literal } -> unknown subject Untyped_object_literal
       | Unknown { why = Item_of_untyped_array array; _ } -> unknown (Written code) (Field_of_untyped_item array)
       | _ -> unknown (Written code) Untyped_property))
+
+(* A union's field `u.k` past its tag: read only through a name a test
+   narrowed to variants that all have `k` at one type (Typing_narrowing). *)
+and union_field (state : State.t) ~code ~receiver ~key ~here (union : Kava_types.union) =
+  let at = start_place receiver here in
+  let refuse why =
+    State.refused state at why;
+    unknown (Written code) Refused
+  in
+  let having = List.filter (fun (v : Kava_types.variant) -> List.mem_assoc key v.payload) union.variants in
+  if having = [] then refuse (Typing_texts.union_field_missing_refusal ~text:(spelling code) ~key union)
+  else
+    match receiver with
+    | Name (local, Local { binding; _ }, _) when Typing_narrowing.is_narrowable state binding -> (
+      let tags = Typing_narrowing.tags_now state binding union in
+      let fields = List.map (fun tag -> Option.bind (Kava_types.tagged_variant union tag) (fun (v : Kava_types.variant) -> List.assoc_opt key v.payload)) tags in
+      match fields with
+      | Some first :: rest when List.for_all (fun field -> match field with Some each -> Kava_types.equal each first | None -> false) rest -> Declared first
+      | _ -> refuse (Typing_texts.union_unnarrowed_refusal ~text:(spelling code) ~local ~key ~having union))
+    | Name (local, _, _) -> refuse (Typing_texts.union_closure_written_refusal ~text:(spelling code) ~local)
+    | _ -> refuse (Typing_texts.union_path_refusal ~text:(spelling code) ~receiver_text:(spelling receiver) ~key)
 
 (* A typed instance's member, read or called; a refusal's place is the
    receiver's, or, for one the tree doesn't place, where the receiver's
@@ -657,6 +699,26 @@ and pairs_held (state : State.t) ~(pairs : Ast.element list) ~key ~value =
 
 and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
   match want with
+  | Want (Union union as shape) -> (
+    let here = state.here in
+    let refuse why =
+      List.iter (fun (part : Ast.object_part) -> match part with Field property -> ignore (free state property.value) | Object_spread (value, _) -> ignore (free state value)) parts;
+      State.refused state here why;
+      Declared shape
+    in
+    match parts with
+    | Field { key = "tag"; value = Text tag } :: rest when List.for_all (fun (part : Ast.object_part) -> match part with Field _ -> true | Object_spread _ -> false) rest -> (
+      match Kava_types.tagged_variant union tag with
+      | Some variant -> (
+        let keys = List.filter_map (fun (part : Ast.object_part) -> match part with Field property -> Some property.key | Object_spread _ -> None) rest in
+        match (List.find_opt (fun (name, _) -> not (List.mem name keys)) variant.payload, List.find_opt (fun key -> not (List.mem_assoc key variant.payload)) keys) with
+        | Some (lacking, _), _ -> refuse (Typing_texts.union_field_lacking_refusal ~tag ~key:lacking union)
+        | None, Some extra -> refuse (Typing_texts.union_field_extra_refusal ~tag ~key:extra union)
+        | None, None ->
+          ignore (object_type state ~parts:rest ~want:(Want (Record variant.payload)));
+          Declared shape)
+      | None -> refuse (Typing_texts.union_tag_missing_refusal ~tag union))
+    | _ -> refuse (Typing_texts.union_literal_refusal union))
   | Want (Record fields as record) ->
     let here = state.here in
     let written = Hashtbl.create 8 in
@@ -891,11 +953,33 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
     | Some left_code, Some right_code when State.is_typed_code state -> Typeof_answers.missed ~operator left_code right_code
     | _ -> None
   in
-  match missed_answer with
-  | Some missed ->
+  let union_compare : string option =
+    match (operator, left_known, right_known) with
+    | (Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal), Declared (Union _), _
+    | (Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal), _, Declared (Union _) ->
+      Some (Typing_texts.union_compared_refusal ~text:(text ()))
+    | (Strict_equal | Strict_not_equal), _, _ -> (
+      let tag_read operand = match operand_code operand with Some (Member { key = "tag"; position; _ }) -> Hashtbl.find_opt state.tag_reads position.offset | _ -> None in
+      let written operand = match operand_code operand with Some (Text tag) -> Some tag | _ -> None in
+      let pair =
+        match (tag_read left, written right, tag_read right, written left) with
+        | Some union, Some tag, _, _ -> Some (union, tag)
+        | _, _, Some union, Some tag -> Some (union, tag)
+        | _ -> None
+      in
+      match pair with
+      | Some (union, tag) when Kava_types.tagged_variant union tag = None -> Some (Typing_texts.union_tag_never_refusal ~text:(text ()) ~operator ~tag union)
+      | _ -> None)
+    | _ -> None
+  in
+  match (missed_answer, union_compare) with
+  | _, Some why ->
+    State.refused state (place ()) why;
+    unknown (Named (text ())) Refused
+  | Some missed, None ->
     State.refused state (place ()) (Typing_texts.typeof_answer_refusal ~text:(text ()) ~operator ~missed);
     unknown (Named (text ())) Refused
-  | None ->
+  | None, None ->
   if is_concatenated then (match (left_known, right_known) with Declared _, _ | _, Declared _ -> Declared Text | _ -> Plain Text)
   else
     let decimal_whole operand =
@@ -1057,6 +1141,7 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
   State.move_here state at;
   match target with
   | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
+    state.narrowed <- Typing_narrowing.killed state.narrowed variable;
     let binding = State.variable_binding state variable in
     let combined = match operator with Combine combined -> Some combined | Logically _ | Set -> None in
     let read = name_operand state ~local ~slot ~name_at in
@@ -1108,6 +1193,7 @@ and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~operator_
   State.move_here state at;
   match target with
   | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
+    state.narrowed <- Typing_narrowing.killed state.narrowed variable;
     let operator : Ast.binary_operator = match step with Increment -> Add | Decrement -> Subtract in
     let read = name_operand state ~local ~slot ~name_at in
     let stepped want = binary state ~operator ~left:read ~right:Step_one ~at ~span ~want ~trap:(`Step (step, fixity, at, operator_at, edits_span span)) in
@@ -1174,6 +1260,7 @@ and member_written (state : State.t) ~receiver ~key ~change ~at ~operator_at ~sp
       match Class_table.field_type state.classes ~class_name key with
       | Some field -> `Field field
       | None -> `Lacking (Typing_texts.field_undeclared_refusal ~text:written ~key class_name))
+    | Declared (Union union) -> `Lacking (Typing_texts.union_written_refusal ~written union)
     | _ -> `Untyped
   in
   match field with
@@ -1719,7 +1806,11 @@ let typed_name (state : State.t) ~(slot : Ast.slot) ~at ~shape =
 
 let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.declarator) =
   State.move_here state declarator.position;
-  (match declarator.pattern with Leaf (To_name (_, Local { binding = variable; _ }, at)) -> State.with_declared state at variable | _ -> ());
+  (match declarator.pattern with
+   | Leaf (To_name (_, Local { binding = variable; _ }, at)) ->
+     state.narrowed <- Typing_narrowing.killed state.narrowed variable;
+     State.with_declared state at variable
+   | _ -> ());
   match declarator.pattern with
   | Leaf (To_name (local, Local { binding = variable; _ }, at)) -> (
     match Hashtbl.find_opt state.typed_names at.offset with
@@ -1788,6 +1879,13 @@ let iterated_item (state : State.t) (iterable : Ast.expression) : known =
     | Declared Text | Plain Text -> Declared (Array_of Text)
     | found -> found)
 
+(* A loop's (or a switch's or a try's) facts at its head: those in force
+   less every name it gives a value anywhere, so a write in a later
+   iteration kills a read earlier in the text. *)
+let loop_entered (state : State.t) (assigned : Binding.t list) =
+  state.narrowed <- List.fold_left Typing_narrowing.killed state.narrowed assigned;
+  state.narrowed
+
 let rec block (state : State.t) (code : Ast.block) = statements state code.statements
 
 and statements (state : State.t) (codes : Ast.statement list) =
@@ -1827,18 +1925,44 @@ and statement (state : State.t) (code : Ast.statement) =
   | Function_declaration { definition; _ } -> State.function_met state { definition with name = Some definition.name }
   | If (test, yes, no) ->
     ignore (free state test);
+    let before = state.narrowed in
+    let proof = Typing_narrowing.proves state test in
+    state.narrowed <- Typing_narrowing.refined before proof.when_true;
     statement state yes;
-    statement state no
+    let after_yes = state.narrowed in
+    state.narrowed <- Typing_narrowing.refined before proof.when_false;
+    statement state no;
+    let after_no = state.narrowed in
+    state.narrowed <-
+      (match (statement_ends yes, statement_ends no) with
+       | true, true -> before
+       | true, false -> after_no
+       | false, true -> after_yes
+       | false, false -> Typing_narrowing.joined after_yes after_no)
   | While loop ->
+    let entry = loop_entered state (Typing_narrowing.assigned_in_expression loop.test @ Typing_narrowing.assigned [ loop.body ]) in
     ignore (free state loop.test);
-    statement state loop.body
+    let proof = Typing_narrowing.proves state loop.test in
+    if loop.order = Test_first then state.narrowed <- Typing_narrowing.refined state.narrowed proof.when_true else state.narrowed <- entry;
+    statement state loop.body;
+    state.narrowed <- entry
   | For loop ->
     statement state loop.init;
+    let parts = Option.to_list loop.test @ Option.to_list loop.update in
+    let entry = loop_entered state (List.concat_map Typing_narrowing.assigned_in_expression parts @ Typing_narrowing.assigned [ loop.body ]) in
     Option.iter (fun test -> ignore (free state test)) loop.test;
+    (match loop.test with Some test -> state.narrowed <- Typing_narrowing.refined state.narrowed (Typing_narrowing.proves state test).when_true | None -> ());
+    let in_body = state.narrowed in
+    (* The update runs after the body, which may have given a name a new
+       value: it is read under the loop's head facts alone. *)
+    state.narrowed <- entry;
     Option.iter (fun update -> ignore (free state update)) loop.update;
-    statement state loop.body
+    state.narrowed <- in_body;
+    statement state loop.body;
+    state.narrowed <- entry
   | For_of loop ->
     let known = iterated_item state loop.iterable in
+    let entry = loop_entered state (Typing_narrowing.assigned [ For_of { loop with iterable = Undefined } ]) in
     (match (known, loop.pattern) with
      | Declared (Array_of item), Leaf (To_name (_, slot, at)) -> typed_name state ~slot ~at ~shape:item
      | Declared (Map_of (key_type, value_type)), Array_pattern ([ Item { pattern = Leaf (To_name (_, key_slot, key_at)); default = None };
@@ -1856,7 +1980,8 @@ and statement (state : State.t) (code : Ast.statement) =
          | _ -> Unknown_item
        in
        pattern_unknown state pattern why);
-    statement state loop.body
+    statement state loop.body;
+    state.narrowed <- entry
   | Block_statement inner -> block state inner
   | Return value -> check_return state value
   | Throw (value, at) when State.is_typed_code state ->
@@ -1870,6 +1995,7 @@ and statement (state : State.t) (code : Ast.statement) =
     let at = match handler with Some clause -> clause.position | None -> state.here in
     State.refused state at Typing_texts.try_refusal
   | Try { block = tried; handler; finalizer } ->
+    state.narrowed <- loop_entered state (Typing_narrowing.assigned [ code ]);
     block state tried;
     (match handler with
      | Some { bound = Some (pattern, _); body; _ } ->
@@ -1879,12 +2005,20 @@ and statement (state : State.t) (code : Ast.statement) =
      | None -> ());
     Option.iter (block state) finalizer
   | Switch switch ->
-    ignore (free state switch.discriminant);
+    let discriminant_known = free state switch.discriminant in
+    (match (switch.discriminant, discriminant_known) with
+     | Member { receiver; key = "tag"; position; _ }, Declared Text when Hashtbl.mem state.tag_reads position.offset ->
+       State.refused state (start_place receiver position)
+         (Typing_texts.union_switch_refusal ~text:(spelling switch.discriminant) (Hashtbl.find state.tag_reads position.offset))
+     | _ -> ());
+    let entry = loop_entered state (Typing_narrowing.assigned [ code ]) in
     List.iter
       (fun (each : Ast.case) ->
+        state.narrowed <- entry;
         Option.iter (fun test -> ignore (free state test)) each.test;
         statements state each.statements)
-      switch.cases
+      switch.cases;
+    state.narrowed <- entry
   | Labelled (_, body) -> statement state body
   | Break _ | Continue _ | Empty -> ()
 
@@ -1928,7 +2062,11 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
   let result = match signature.result with Typed_result shape -> Some shape | Void_result | Untyped_result -> None in
   state.facts <- Typing_facts.signature_added state.facts definition.number { name = definition.name; position = definition.position; parameters = proofs; result };
   state.frames <- { function_name; role = (match placed with Some _ -> Comparator_role | None -> Written_role); result = signature.result } :: state.frames;
+  (* No fact enters a function: it may run after the name is given a new value. *)
+  let outer_narrowed = state.narrowed in
+  state.narrowed <- Typing_narrowing.B.empty;
   statements state definition.statements;
+  state.narrowed <- outer_narrowed;
   (match signature.result with
    | Typed_result shape when not (ends definition.statements) -> State.refused state definition.position (Typing_texts.reaches_end_refusal function_name shape)
    | _ -> ());
@@ -1959,5 +2097,22 @@ let rec deferred_walked (state : State.t) =
     queue
 
 let program (state : State.t) (tree : Ast.program) =
+  let rec has_union (shape : Kava_types.shape) : bool =
+    match shape with
+    | Union _ -> true
+    | Array_of inner | Set_of inner -> has_union inner
+    | Map_of (key, value) -> has_union key || has_union value
+    | Record fields -> List.exists (fun (_, field) -> has_union field) fields
+    | Number | Whole _ | Text | Boolean | Big | Instance _ -> false
+  in
+  let signed (types : Typing_shapes.function_types) : bool =
+    List.exists (fun (p : Typing_shapes.parameter_types) -> match p.shape with Some shape -> has_union shape | None -> false) types.parameters
+    || (match types.result with Typed_result shape -> has_union shape | Void_result | Untyped_result -> false)
+  in
+  state.has_unions <-
+    Hashtbl.fold (fun _ shape found -> found || has_union shape) state.typed_names false
+    || Hashtbl.fold (fun _ types found -> found || signed types) state.signatures false;
+  if state.has_unions then
+    Hashtbl.iter (fun binding () -> Hashtbl.replace state.closure_written binding ()) (Typing_narrowing.closure_written tree.statements);
   block state tree;
   deferred_walked state

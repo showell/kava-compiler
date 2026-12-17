@@ -23,6 +23,8 @@ and variant = { tag : string; payload : (string * shape) list }
 
 type hold = Shared | Owned | Lent | In_out
 
+let is_value (shape : shape) : bool = match shape with Number | Whole _ | Text | Boolean | Big | Union _ -> true | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ -> false
+
 let is_key (shape : shape) : bool = match shape with Text | Whole _ -> true | _ -> false
 
 (* String.compare is the order of the bytes, a text before every longer

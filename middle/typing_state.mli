@@ -70,6 +70,10 @@ type t = {
   literal_ends : (int, (Ast.expression * position) list) Hashtbl.t;
   loans : (int, unit) Hashtbl.t;  (* B's accepted item loans' reads, by their `[`'s offset (Ownership_facts.found) *)
   bare_items : (int, unit) Hashtbl.t;  (* item reads passed bare to a `lent` parameter *)
+  mutable narrowed : string list Bindings.t;  (* a union-typed name's tags where a test narrowed it (Typing_narrowing) *)
+  closure_written : (Binding.t, unit) Hashtbl.t;  (* names a function assigns that doesn't declare them: never narrowed *)
+  tag_reads : (int, Kava_types.union) Hashtbl.t;  (* each `.tag` read of a union, by its Member's offset *)
+  mutable has_unions : bool;  (* the program writes a union type: narrowing reads no test otherwise *)
 }
 val start :
   tokens:Tokens.t ->

@@ -206,3 +206,19 @@ val shared_field_refusal : text:string -> field_name:string -> string
 val other_record_refusal : text:string -> Kava_types.shape -> Kava_types.shape -> string
 val record_spread_refusal : string -> string
 val unrecorded_text : text:string -> Kava_types.shape -> string
+
+(* Tagged unions' refusals (LANGUAGE.md, "Tagged unions"), each with its
+   kind and fix. *)
+val union_switch_refusal : text:string -> Kava_types.union -> string
+val union_field_missing_refusal : text:string -> key:string -> Kava_types.union -> string
+val union_unnarrowed_refusal : text:string -> local:string -> key:string -> having:Kava_types.variant list -> Kava_types.union -> string
+val union_closure_written_refusal : text:string -> local:string -> string
+val union_path_refusal : text:string -> receiver_text:string -> key:string -> string
+val union_tag_missing_refusal : tag:string -> Kava_types.union -> string
+val union_literal_refusal : Kava_types.union -> string
+val union_written_refusal : written:string -> Kava_types.union -> string
+val union_compared_refusal : text:string -> string
+val union_tag_never_refusal : text:string -> operator:Ast.binary_operator -> tag:string -> Kava_types.union -> string
+val union_field_lacking_refusal : tag:string -> key:string -> Kava_types.union -> string
+val union_field_extra_refusal : tag:string -> key:string -> Kava_types.union -> string
+val union_taken_apart_refusal : Kava_types.union -> string

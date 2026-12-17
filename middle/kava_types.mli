@@ -33,6 +33,12 @@ and variant = { tag : string; payload : (string * shape) list }
    three times. *)
 type hold = Shared | Owned | Lent | In_out
 
+(* Whether a value of the type is a value: nothing in it can change, so a
+   copy of it is the value itself (a scalar, a string or a union). The one
+   home of that line, which ownership (Ownership_holds.is_value) and
+   typing (Typing_shapes.is_changeable) both read. *)
+val is_value : shape -> bool
+
 (* Whether a Map's key or a Set's item may be of the type: a string or an
    integer. The one home of the key rule: Type_syntax refuses any other
    key as written, and Typing_texts' fixes never retype a key otherwise. *)

@@ -3,7 +3,10 @@
 
 module State = Typing_state
 
-let is_scalar (shape : Kava_types.shape option) : bool = match shape with Some (Number | Whole _ | Boolean | Big) -> true | _ -> false
+let is_scalar (shape : Kava_types.shape option) : bool = match shape with Some (Number | Whole _ | Boolean | Big | Union _) -> true | _ -> false
+
+(* What a copied value is called in a message: a union, or a scalar. *)
+let copied (shape : Kava_types.shape option) = match shape with Some (Union _) -> "a union" | _ -> "a scalar"
 
 let wrong at why : Refusal.t = { rule = Typing; why = Refusal_kinds.said Wrong why; position = at }
 
@@ -68,11 +71,11 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
                 (wrong named.position
                    (match hold with
                     | In_out ->
-                      Printf.sprintf "`inout` on `%s`, %s, can't reach the caller, since a call can't change a scalar: drop `inout` and return the new value, `%s(%s): %s`"
-                        named.name (Typing_shapes.articled_name (Option.get shape)) function_name typed (spelled shape)
+                      Printf.sprintf "`inout` on `%s`, %s, can't reach the caller, since a call can't change %s: drop `inout` and return the new value, `%s(%s): %s`"
+                        named.name (Typing_shapes.articled_name (Option.get shape)) (copied shape) function_name typed (spelled shape)
                     | _ ->
-                      Printf.sprintf "`%s` on `%s`, %s, does nothing, since a scalar is copied: drop it, `%s`" (hold_word hold) named.name
-                        (Typing_shapes.articled_name (Option.get shape)) typed))
+                      Printf.sprintf "`%s` on `%s`, %s, does nothing, since %s is copied: drop it, `%s`" (hold_word hold) named.name
+                        (Typing_shapes.articled_name (Option.get shape)) (copied shape) typed))
             | _ -> ())
           held.holds)
     reader.parameter_holds;
@@ -101,8 +104,8 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
         if is_scalar shape then
           add
             (wrong at
-               (Printf.sprintf "`own` on `%s`, %s, does nothing, since a scalar is copied: drop it, `%s %s`" name
-                  (Typing_shapes.articled_name (Option.get shape)) (if owned.is_fixed then "const" else "let") name))
+               (Printf.sprintf "`own` on `%s`, %s, does nothing, since %s is copied: drop it, `%s %s`" name
+                  (Typing_shapes.articled_name (Option.get shape)) (copied shape) (if owned.is_fixed then "const" else "let") name))
       | None -> ())
     reader.owned_declared;
   (* An argument's type as typing proved it: a name's, or the read's or the
@@ -136,8 +139,8 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
           let at = (Tokens.get reader.tokens index).position in
           add
             (wrong at
-               (Printf.sprintf "`own` on a result of %s does nothing, since a scalar is copied: drop it, `): %s`"
-                  (Typing_shapes.articled_name typed.shape) (Kava_types.spelling typed.shape)))
+               (Printf.sprintf "`own` on a result of %s does nothing, since %s is copied: drop it, `): %s`"
+                  (Typing_shapes.articled_name typed.shape) (copied (Some typed.shape)) (Kava_types.spelling typed.shape)))
         | None -> ())
       | _ -> ())
     reader.owned_results;
@@ -167,7 +170,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
               | Lent, Some Text when is_item ->
                 add (wrong at (Printf.sprintf "`lent %s` lends a string item, which is copied and isn't owned: drop it, %s" (text ()) (call_with (text ()))))
               | (Lent | Owned), _ when is_scalar shape ->
-                add (wrong at (Printf.sprintf "`%s %s` on %s does nothing, since a scalar is copied: drop it, %s" (hold_word hold) (text ()) (Typing_shapes.articled_name (Option.get shape)) (call_with (text ()))))
+                add (wrong at (Printf.sprintf "`%s %s` on %s does nothing, since %s is copied: drop it, %s" (hold_word hold) (text ()) (Typing_shapes.articled_name (Option.get shape)) (copied shape) (call_with (text ()))))
               | In_out, _ when is_scalar shape -> (
                 let is_const : bool =
                   match tree with

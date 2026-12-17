@@ -23,8 +23,7 @@ type path = Empty | Leaf of int * tracked | Branch of { prefix : int; bit : int;
 (* Whether a type's values are never changed in place: a number, a string,
    a boolean or a bigint (the one home; Ownership_holds and Ownership_names
    read it). *)
-let is_value (shape : Kava_types.shape option) : bool =
-  match shape with Some (Number | Whole _ | Text | Boolean | Big) -> true | _ -> false
+let is_value (shape : Kava_types.shape option) : bool = match shape with Some known -> Kava_types.is_value known | None -> false
 
 let empty_path = Empty
 let is_zero_bit id bit : bool = id land bit = 0

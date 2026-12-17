@@ -636,3 +636,60 @@ let other_record_refusal ~text found record =
 let record_spread_refusal said = "a record update spreads a record of the type it makes: " ^ said
 
 let unrecorded_text ~text record = "`" ^ text ^ "` isn't a " ^ name record
+
+(* ---- Tagged unions (LANGUAGE.md, "Tagged unions") ---- *)
+
+let quoted_tags (union : Kava_types.union) = String.concat ", " (Long_lists.map (fun tag -> "\"" ^ tag ^ "\"") (Kava_types.tags union))
+
+let union_switch_refusal ~text (union : Kava_types.union) =
+  let first = match Kava_types.tags union with tag :: _ -> tag | [] -> "A" in
+  Refusal_kinds.said Unbuilt
+    (Printf.sprintf "a `switch` on `%s`, a `%s`'s tag, isn't built: test it with if and else, `if (%s === \"%s\") { ... } else { ... }`" text union.name text first)
+
+let union_field_missing_refusal ~text ~key (union : Kava_types.union) =
+  Refusal_kinds.said Wrong (Printf.sprintf "`%s`: no variant of `%s` has a field `%s`; its tags are %s" text union.name key (quoted_tags union))
+
+let union_unnarrowed_refusal ~text ~local ~key ~(having : Kava_types.variant list) (union : Kava_types.union) =
+  let named = String.concat " and " (Long_lists.map (fun (v : Kava_types.variant) -> "\"" ^ v.tag ^ "\"") having) in
+  let test = match having with [ only ] -> Printf.sprintf "`%s.tag === \"%s\"`" local only.tag | _ -> Printf.sprintf "`%s.tag`" local in
+  Refusal_kinds.said Fact_left_out
+    (Printf.sprintf "`%s`: only the %s variant%s of `%s` ha%s `%s`: test %s first, and read `%s` where the test holds" text named
+       (if List.length having = 1 then "" else "s") union.name (if List.length having = 1 then "s" else "ve") key test text)
+
+let union_closure_written_refusal ~text ~local =
+  Refusal_kinds.said Wrong
+    (Printf.sprintf "`%s`: a function gives `%s` a value, so a test of its tag can't hold where the field is read: give it its values in the code that declares it, or bind the value to a `const` first" text local)
+
+let union_path_refusal ~text ~receiver_text ~key =
+  let is_word c : bool = c = '_' || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') in
+  let name = match List.rev (String.split_on_char '.' receiver_text) with last :: _ when last <> "" && String.for_all is_word last -> last | _ -> "value" in
+  Refusal_kinds.said Fact_left_out
+    (Printf.sprintf "`%s` reads a union's field through `%s`, which no test narrows: bind it to a name first, `const %s = %s;`, then test `%s.tag` and read `%s.%s`" text receiver_text name receiver_text name name key)
+
+let union_tag_missing_refusal ~tag (union : Kava_types.union) =
+  Refusal_kinds.said Wrong (Printf.sprintf "`%s` has no variant \"%s\": its tags are %s" union.name tag (quoted_tags union))
+
+let union_literal_refusal (union : Kava_types.union) =
+  let first = match Kava_types.tags union with tag :: _ -> tag | [] -> "A" in
+  Refusal_kinds.said Wrong
+    (Printf.sprintf "a `%s` is written with its tag first, a string literal, and its fields after it, with no spread: `{ tag: \"%s\", ... }`" union.name first)
+
+let union_written_refusal ~written (union : Kava_types.union) =
+  Refusal_kinds.said Wrong
+    (Printf.sprintf "`%s` changes a field of a `%s`, and a union is a value that can't change: build a new one, `{ tag: ..., ... }`, and give it to the name" written union.name)
+
+let union_compared_refusal ~text =
+  Refusal_kinds.said Wrong (Printf.sprintf "`%s` compares unions, which are values with no identity: compare their tags, `.tag`, and their fields" text)
+
+let union_tag_never_refusal ~text ~operator ~tag (union : Kava_types.union) =
+  let answer = match (operator : Ast.binary_operator) with Strict_not_equal -> "true" | _ -> "false" in
+  Refusal_kinds.said Wrong (Printf.sprintf "`%s` is always %s: `%s` has no variant \"%s\"; its tags are %s" text answer union.name tag (quoted_tags union))
+
+let union_field_lacking_refusal ~tag ~key (union : Kava_types.union) =
+  Refusal_kinds.said Wrong (Printf.sprintf "this `%s` tagged \"%s\" lacks its field `%s`: write `%s: ...`" union.name tag key key)
+
+let union_field_extra_refusal ~tag ~key (union : Kava_types.union) =
+  Refusal_kinds.said Wrong (Printf.sprintf "this `%s` tagged \"%s\" has a field `%s`, which that variant lacks: drop it, or tag it with a variant that has it" union.name tag key)
+
+let union_taken_apart_refusal (union : Kava_types.union) =
+  Refusal_kinds.said Unbuilt (Printf.sprintf "a pattern taking a `%s` apart isn't built: read its fields by name, after a test of its tag" union.name)
