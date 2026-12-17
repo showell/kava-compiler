@@ -131,16 +131,21 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
     graph.blocks;
   (* Jumps threaded past empty blocks that only jump on (an `if` with no
      else, a loop's continue point with no update), which are then not
-     placed; the entry block always is. *)
+     placed; the entry block always is. A chain that comes back to a block
+     it has visited (`for (;;) {}`: empty blocks jumping round a cycle)
+     ends at that block, so every block of the cycle is its own chain's end
+     and is placed (a `jmp` round the loop). *)
   let by_label = Hashtbl.create 64 in
   List.iter (fun (b : Ir.block) -> Hashtbl.replace by_label b.label b) graph.blocks;
-  let rec target l hops =
-    match Hashtbl.find_opt by_label l with
-    | Some { instructions = []; terminator = Jump next; _ } when next <> l && hops < 64 -> target next (hops + 1)
-    | _ -> l
+  let rec target l visited =
+    if List.mem l visited then l
+    else
+      match Hashtbl.find_opt by_label l with
+      | Some { instructions = []; terminator = Jump next; _ } -> target next (l :: visited)
+      | _ -> l
   in
-  let target l = target l 0 in
-  let is_passed (b : Ir.block) : bool = match b.instructions, b.terminator with [], Jump next -> target next <> b.label | _ -> false in
+  let target l = target l [] in
+  let is_passed (b : Ir.block) : bool = target b.label <> b.label in
   let placed = match graph.blocks with entry :: rest -> entry :: List.filter (fun b -> not (is_passed b)) rest | [] -> [] in
   let threaded (b : Ir.block) : Ir.block =
     match b.terminator with

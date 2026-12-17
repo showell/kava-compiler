@@ -67,6 +67,20 @@ let () =
   check "a compound whose right side steps its own target: the target read first, the step's value after"
     (ran "let x: i64 = 5;\nx -= ++x;\nlet y: i64 = 5;\ny += ++y;\nlet z: i32 = 12;\nz &= ++z;\nlet w: i64 = 3;\nw *= ++w;\nconsole.log(x, y, z, w);")
     "-1 11 12 12\n[exit 0]";
+  check "for (;;) {}, a cycle of empty blocks: compiles (it runs forever)"
+    (match X86_lowering.Program_executable.compiled ~file:"plant.kava" "let i: i64 = 0;\nconsole.log(i);\nfor (;;) {}" with
+     | Compiled _ -> "compiled"
+     | Kava_refused why -> "kava refused: " ^ why
+     | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
+     | exception Failure why -> why)
+    "compiled";
+  check "near miss: while (true) {}, its header a constant's branch: compiles"
+    (match X86_lowering.Program_executable.compiled ~file:"plant.kava" "let i: i64 = 0;\nconsole.log(i);\nwhile (true) {}" with
+     | Compiled _ -> "compiled"
+     | Kava_refused why -> "kava refused: " ^ why
+     | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
+     | exception Failure why -> why)
+    "compiled";
   check "fourteen values live around a loop: some spilled, every one right"
     (ran
        "let a1: i64 = 1; let a2: i64 = 2; let a3: i64 = 3; let a4: i64 = 4; let a5: i64 = 5; let a6: i64 = 6; let a7: i64 = 7;\n\
