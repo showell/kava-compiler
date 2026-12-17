@@ -75,6 +75,12 @@ outlining-return.kava
 outlining-runs-once.kava
 outlining-trap.kava
 outlining-written-some-paths.kava
+owned-handed-over.kava
+owned-nf-bind.kava
+owned-reassigned.kava
+owned-result-bound.kava
+owned-result-plain.kava
+owned-walked-reassigned.kava
 pose_tree.kava
 print-i64-edges.kava
 print-order.kava

@@ -81,6 +81,10 @@ type shared = {
   unrolled : Unrolled_loops.t;  (* which for-ofs are written once per item (Unrolled_loops' decision) *)
   values : Value_records.t;  (* which records are kept as slots (Value_records' decision) *)
   wrapped : Wrapped_remainders.t;  (* which loop index remainders are kept as counters (Wrapped_remainders' decision) *)
+  owned_release : bool;  (* the module has an owner to release (Owned_frees): Owned_release's group is present *)
+  plans : (Value_kind.t * bool, int) Hashtbl.t;  (* each owned plan's id, by its kind and whether it is shallow *)
+  plan_words : (int, int list) Hashtbl.t;  (* each plan's descriptor words (Owned_release's table) *)
+  mutable plan_count : int;
 }
 
 (* The module's fixed indexes (Program_module's header): the imports
@@ -131,6 +135,10 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped =
     unrolled;
     values;
     wrapped;
+    owned_release = (match frees with Some f -> f.owned.owners <> [] | None -> false);
+    plans = Hashtbl.create 8;
+    plan_words = Hashtbl.create 8;
+    plan_count = 0;
     boxed_kinds =
       (let kinds = Hashtbl.create 8 in
        Option.iter
@@ -190,7 +198,12 @@ let string_constant_bits shared text = String_layout.boxed_bits (string_constant
    `continue` passes through to its loop), and the source's labels it
    carries, by their numbers (the parser's), for `break l` and
    `continue l`. *)
-type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t option; labels : int list }
+type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t option; labels : int list; scope_depth : int }
+
+(* A for-of walking an owner (Owned_frees): its name, the walked value's
+   local (None when the loop walks a part of the owner), and the loop's
+   depth in ctx.loops (its own entry counted). *)
+type walk = { walked : Binding.t; walked_local : int option; walk_depth : int }
 
 (* Where a `return` goes: out of the function (the floor put back, its
    slots released), or, inside an inlined copy (inlined_call), to the
@@ -225,6 +238,8 @@ type context = {
   flat : (int * Value_kind.t) list B.t;  (* a flat binding's slots: its locals, in Inline_layout's order (Value_records) *)
   flat_result : Value_kind.t list option;  (* the slots' kinds of a function that answers a value record's slots *)
   mutable counters : counter list;  (* the enclosing loops' counters (Wrapped_remainders), innermost first *)
+  mutable owner_scopes : Binding.t list list;  (* the owners each open scope declares, innermost first (Owned_frees) *)
+  mutable walks : walk list;  (* the for-ofs walking an owner around the code, innermost first *)
 }
 
 let add ctx instruction = Code.add ctx.code instruction
@@ -259,11 +274,17 @@ let frees_call ctx index =
   ctx.shared.frees_called.(index) <- true;
   add ctx (Wasm_instr.Call (Func_index.of_int (frees_first ctx.shared + index)))
 
+(* Owned_release's group of one, just past the frees' in a module with an
+   owner (decided before any code is lowered), then the groups below. *)
+let release_first shared = frees_first shared + Frees_runtime.count
+let groups_first shared = release_first shared + if shared.owned_release then Owned_release.count else 0
+
 (* A String_reads routine (charCodeAt, indexOf, a for-of's character): its
-   group follows the frees', in a module whose codes call one. *)
+   group follows the frees' (and Owned_release's), in a module whose codes
+   call one. *)
 let read_call ctx index =
   ctx.shared.reads_called <- true;
-  add ctx (Wasm_instr.Call (Func_index.of_int (frees_first ctx.shared + Frees_runtime.count + index)))
+  add ctx (Wasm_instr.Call (Func_index.of_int (groups_first ctx.shared + index)))
 
 (* A String_methods routine (trim, case, repeat, padEnd, replaceAll,
    split): its group follows String_reads', which a module calling one gets
@@ -273,7 +294,7 @@ let method_call ctx index =
   ctx.shared.reads_called <- true;
   ctx.shared.methods_called <- true;
   Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
-  add ctx (Wasm_instr.Call (Func_index.of_int (frees_first ctx.shared + Frees_runtime.count + Array.length String_reads.names + index)))
+  add ctx (Wasm_instr.Call (Func_index.of_int (groups_first ctx.shared + Array.length String_reads.names + index)))
 
 (* An Array_methods routine (an array's slice, a spread's copy, unshift's
    move, a boolean[]'s lastIndexOf): its group follows String_methods',
@@ -287,15 +308,14 @@ let array_method_call ctx index =
   add ctx
     (Wasm_instr.Call
        (Func_index.of_int
-          (frees_first ctx.shared + Frees_runtime.count + Array.length String_reads.names + String_methods.count + index)))
+          (groups_first ctx.shared + Array.length String_reads.names + String_methods.count + index)))
 
 (* A Maps_runtime routine: its group follows Array_methods', and a module
    calling one carries the groups before it (Program_module; each routine a
    stub where none calls it), so its index is fixed while the codes are
    lowered. Its bodies allocate and hash (allocate and
    high_product, marked called here). *)
-let maps_first shared =
-  frees_first shared + Frees_runtime.count + Array.length String_reads.names + String_methods.count + Array_methods.count
+let maps_first shared = groups_first shared + Array.length String_reads.names + String_methods.count + Array_methods.count
 
 let maps_call ctx offset =
   ctx.shared.maps_called.(offset) <- true;
@@ -967,6 +987,196 @@ let inline_appended ctx ~a ~shift ~at ~length =
 (* The statement walk (below, after the expressions it calls), for an
    inlined copy's body, an expression's one way into it: set once, at this
    module's start, after statement is defined. *)
+(* ---- Owned frees (Owned_frees, Owned_release; the owned-frees design). ---- *)
+
+(* The plan of a value of [kind] an owner releases (Owned_release's table):
+   None for a kind that owns no block (a scalar, a string). A record's owned
+   fields, an array's items (none when they own no block: scalars, strings,
+   inline value records), a Map's values; [shallow] an array whose items
+   another array holds (a rule-8 give-back, `xs = xs.filter(...)`): its
+   record and items block only. Interned by kind before its children, so a
+   recursive type's plan names itself. *)
+let rec owned_plan ?(shallow = false) ctx (kind : Value_kind.t) : int option =
+  match kind with
+  | F64 | I64 | Boolean_i32 | Text_boxed -> None
+  | Object_boxed _ | Array_boxed _ | Map_boxed _ | Set_boxed _ -> (
+      match Hashtbl.find_opt ctx.shared.plans (kind, shallow) with
+      | Some id -> Some id
+      | None ->
+          let id = ctx.shared.plan_count in
+          ctx.shared.plan_count <- id + 1;
+          Hashtbl.replace ctx.shared.plans (kind, shallow) id;
+          let child k = match owned_plan ctx k with Some c -> c | None -> Owned_release.leaf_plan in
+          let words =
+            match kind with
+            | Object_boxed fields ->
+                let owned =
+                  List.filter_map
+                    (fun name ->
+                      let field = field_kind kind name in
+                      Option.map (fun c -> [ field_offset ctx kind name; c ]) (owned_plan ctx field))
+                    (Record_layout.order ctx.shared.facts.records fields)
+                in
+                Owned_release.record_form :: List.length owned :: Long_lists.concat_map Fun.id owned
+            | Array_boxed _ ->
+                let items =
+                  if shallow || inline_items ctx kind <> None || item_layout kind <> Item_layout.Values then Owned_release.leaf_plan
+                  else child (item_kind kind)
+                in
+                [ Owned_release.array_form; items ]
+            | Map_boxed (_, value) ->
+                let values =
+                  match Item_layout.of_item value, Value_kind.of_shape value with
+                  | Some Item_layout.Values, Some k -> child k
+                  | _ -> Owned_release.leaf_plan
+                in
+                [ Owned_release.collection_form; values; Maps_runtime.map_stride ]
+            | Set_boxed _ -> [ Owned_release.collection_form; Owned_release.leaf_plan; Maps_runtime.set_stride ]
+            | F64 | I64 | Boolean_i32 | Text_boxed -> invalid_arg "Lower: a plan of no block"
+          in
+          Hashtbl.replace ctx.shared.plan_words id words;
+          Some id)
+
+(* The boxed value on the stack released by [plan] (Owned_release). *)
+let plan_released ctx plan =
+  numeric ctx Numeric_op.I32_wrap_i64;
+  i32_const ctx plan;
+  Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + Runtime.allocate_routine) ();
+  add ctx (Wasm_instr.Call (Func_index.of_int (release_first ctx.shared)))
+
+(* Whether [binding] is an owner this code releases: an owner (Owned_frees)
+   of a kind that owns a block, kept in a place of its own (not a value
+   record's slots), and not a top-level one a function names (the
+   function reads it there; the review's finding 2, belt and braces). *)
+let released_plan ctx binding : int option =
+  match ctx.shared.frees with
+  | Some frees when Owned_frees.is_owner frees.owned binding
+                    && not (Value_records.is_flat_binding ctx.shared.values binding)
+                    && not (B.mem ctx.shared.facts.top_level binding && Escapes.is_named_by_a_function frees.escapes binding) ->
+      owned_plan ctx (binding_kind_known ctx binding)
+  | _ -> None
+
+(* An owner's value released and its place set to 0, so a later release of
+   it (another way out, a handover's zero) finds nothing. *)
+let owner_released ctx binding =
+  match released_plan ctx binding with
+  | None -> ()
+  | Some plan ->
+      let place = place_of_binding ctx binding in
+      place_read ctx place;
+      plan_released ctx plan;
+      add ctx (Wasm_instr.I64_const 0L);
+      place_written ctx place
+
+(* The owners of every scope deeper than [depth] released (a way out of
+   them: a break, a continue, a return), the scopes left open. *)
+let scopes_released ctx ~depth =
+  let open_scopes = List.length ctx.owner_scopes in
+  List.iteri (fun i owners -> if open_scopes - i > depth then List.iter (owner_released ctx) owners) ctx.owner_scopes
+
+let scope_entered ctx = ctx.owner_scopes <- [] :: ctx.owner_scopes
+
+(* A scope's falling end: its owners released, newest first, the scope
+   closed. *)
+let scope_left ctx =
+  match ctx.owner_scopes with
+  | owners :: outer -> List.iter (owner_released ctx) owners; ctx.owner_scopes <- outer
+  | [] -> invalid_arg "Lower: a scope left that was never entered"
+
+let owner_declared ctx binding =
+  if released_plan ctx binding <> None then
+    match ctx.owner_scopes with
+    | owners :: outer -> ctx.owner_scopes <- (binding :: owners) :: outer
+    | [] -> invalid_arg "Lower: an owner declared outside every scope"
+
+(* A for-of's walked owner released when the loop leaves it (ITEM_LOANS A4:
+   its free waits for the loop): only by the outermost loop walking it, and
+   only when the owner's name no longer holds it (it was given a new value
+   inside; release point 2 skipped it then). *)
+let walk_released ctx (w : walk) =
+  let is_outermost : bool = not (List.exists (fun (o : walk) -> Binding.compare o.walked w.walked = 0 && o.walk_depth < w.walk_depth) ctx.walks) in
+  match w.walked_local, released_plan ctx w.walked with
+  | Some local, Some plan when is_outermost ->
+      local_get ctx local;
+      place_read ctx (place_of_binding ctx w.walked);
+      numeric ctx Numeric_op.I64_ne;
+      let label = Code.if_ ctx.code Block_type.Empty in
+      local_get ctx local;
+      plan_released ctx plan;
+      Code.end_ ctx.code label
+  | _ -> ()
+
+(* The walks a jump leaves (those deeper than [depth] in ctx.loops) given
+   their deferred releases. *)
+let walks_released ctx ~depth = List.iter (fun (w : walk) -> if w.walk_depth > depth then walk_released ctx w) ctx.walks
+
+(* A loop's depth in ctx.loops, its own entry counted. *)
+let loop_depth ctx (l : loop_labels) =
+  let rec from_inner = function [] -> invalid_arg "Lower: a loop not open" | x :: rest -> if x == l then List.length rest + 1 else from_inner rest in
+  from_inner ctx.loops
+
+(* What a jump to loop [l] (a break out of it, a continue of it) releases:
+   the owners of the scopes inside it and the walks of the loops inside it;
+   [l]'s own walk's release runs at its exit (walk_left). *)
+let jumped ctx (l : loop_labels) =
+  scopes_released ctx ~depth:l.scope_depth;
+  walks_released ctx ~depth:(loop_depth ctx l)
+
+(* A return's releases: every open scope's owners and every walk's
+   deferred release (a return leaves them all). *)
+let owners_released_at_return ctx =
+  scopes_released ctx ~depth:0;
+  walks_released ctx ~depth:0
+
+(* A for-of's iterable that names an owner, or a part of one: the walk the
+   loop records (its walked value in [local] when the iterable is the
+   owner's own name), after the loop's own entry in ctx.loops. *)
+let walk_entered ctx (iterable : expression) local : walk option =
+  let rec root (e : expression) =
+    match e with
+    | Name (_, Local { binding; _ }, _) -> Some binding
+    | Member { receiver; _ } | Index { receiver; _ } -> root receiver
+    | Call { callee = Member { receiver; _ }; _ } -> root receiver
+    | _ -> None
+  in
+  match root iterable with
+  | Some binding when released_plan ctx binding <> None ->
+      let walked_local = match iterable with Name _ -> Some local | _ -> None in
+      let w = { walked = binding; walked_local; walk_depth = List.length ctx.loops } in
+      ctx.walks <- w :: ctx.walks;
+      Some w
+  | _ -> None
+
+(* The loop's falling exit (and a break to it): the walk closed, then its
+   deferred release. *)
+let walk_left ctx = function
+  | None -> ()
+  | Some (w : walk) ->
+      ctx.walks <- List.filter (fun (o : walk) -> o != w) ctx.walks;
+      walk_released ctx w
+
+(* Whether a store into [receiver] drops a part an owner owns: its root is
+   an owner or an `inout` parameter (Owned_frees.is_held). *)
+let is_held_root ctx (receiver : expression) : bool =
+  let rec root (e : expression) =
+    match e with
+    | Name (_, Local { binding; _ }, _) -> Some binding
+    | Member { receiver; _ } | Index { receiver; _ } -> root receiver
+    | Call { callee = Member { receiver; _ }; _ } -> root receiver
+    | _ -> None
+  in
+  match ctx.shared.frees, root receiver with
+  | Some frees, Some binding -> Owned_frees.is_held frees.owned binding
+  | _ -> false
+
+(* The part a store drops (the design's release point 4, freed at the drop:
+   the review's finding 4), on the stack as its boxed value: released by its
+   kind's plan when it owns a block. *)
+let part_dropped ctx (kind : Value_kind.t) =
+  match owned_plan ctx kind with
+  | Some plan -> plan_released ctx plan
+  | None -> add ctx Wasm_instr.Drop
+
 let copy_statement : (context -> statement -> unit) ref = ref (fun _ _ -> invalid_arg "Lower: copy_statement read before it is set")
 
 (* Lowers [e], leaving its value; its kind, or None for a void call. A
@@ -978,7 +1188,25 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
 
 and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
   match Map_forms.form ~kind_of:(Node_kinds.natural ctx.shared.facts) e with
-  | Some (Method c) -> Some (Lower_maps.called (maps_writer ctx) c)
+  | Some (Method c) ->
+      (* A held Map's value a set or a delete drops is released there. *)
+      let dropped =
+        match c.collection with
+        | Map_boxed (_, value) when is_held_root ctx c.receiver -> (
+            match Value_kind.of_shape value with
+            | Some vk when owned_plan ctx vk <> None && Item_layout.of_item value = Some Item_layout.Values ->
+                Some
+                  (fun ~found ->
+                    local_get ctx found;
+                    let label = Code.if_ ctx.code Block_type.Empty in
+                    local_get ctx found;
+                    add ctx (Wasm_instr.Load (Memory_access.load Memory_access.I64_load ~align:3 ~offset:Lower_maps.value_offset));
+                    part_dropped ctx vk;
+                    Code.end_ ctx.code label)
+            | _ -> None)
+        | _ -> None
+      in
+      Some (Lower_maps.called { (maps_writer ctx) with dropped } c)
   | Some (Size receiver) ->
       known ctx ~kind:(Option.get (Node_kinds.natural ctx.shared.facts receiver)) receiver;
       Lower_maps.size (maps_writer ctx);
@@ -1016,9 +1244,17 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       let literal, kind = B.find ctx.constants binding in
       known ctx ~kind literal;
       Some kind
-  | Name (_, slot, _) ->
-      let place = place_of_binding ctx (slot_binding slot) in
+  | Name (_, slot, position) ->
+      let binding = slot_binding slot in
+      let place = place_of_binding ctx binding in
       place_read ctx place;
+      (* An owner's handover (Owned_frees): its value moves out here, so the
+         owner's place is set to 0 and no release of it frees the value. *)
+      (match ctx.shared.frees with
+       | Some frees when Owned_frees.is_moved frees.owned binding position.offset && released_plan ctx binding <> None ->
+           add ctx (Wasm_instr.I64_const 0L);
+           place_written ctx place
+       | _ -> ());
       Some (place_kind place)
   (* A scalar field of an inline item: that one slot, loaded. *)
   | Member { receiver; key; _ } when is_inline_chain ctx receiver ->
@@ -1185,6 +1421,12 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       known ctx ~kind:field stored;
       let x = new_local ctx field in
       local_set ctx x;
+      (* A held record's field given a new value: its old value dropped. *)
+      if is_held_root ctx receiver && owned_plan ctx field <> None then begin
+        entries_address ctx o;
+        field_loaded ctx field ~offset:(field_offset ctx kind key);
+        part_dropped ctx field
+      end;
       entries_address ctx o;
       local_get ctx x;
       field_stored ctx field ~offset:(field_offset ctx kind key);
@@ -1767,6 +2009,7 @@ and maps_writer ctx : Lower_maps.writer =
     known = (fun kind e -> known ctx ~kind e);
     local = new_typed_local ctx;
     call = maps_call ctx;
+    dropped = None;
     missing =
       (fun position ~found ->
         match trap_found ctx position ~is_wanted:(fun op -> op = Trap.Item_trap Trap.Missing) with
@@ -1945,6 +2188,19 @@ and item_stored ctx ~store ~receiver ~key ~stored ~position =
   local_set ctx x;
   let proved = Program_facts.Node_table.find_opt ctx.proved_items store in
   if proved = None then item_trap_checked ctx position Trap.Stored ~array:a ~index:i;
+  (* A held array's item given a new value: its old one dropped (a store at
+     the length appends, dropping nothing). *)
+  if is_held_root ctx receiver && layout = Item_layout.Values && owned_plan ctx item <> None then begin
+    local_get ctx i;
+    local_get ctx a;
+    array_length ctx;
+    numeric ctx Numeric_op.I64_lt_u;
+    let label = Code.if_ ctx.code Block_type.Empty in
+    item_address ?items:proved ctx ~array:a ~index:(Index_i64 i) layout;
+    item_loaded ctx layout ~offset:0;
+    part_dropped ctx item;
+    Code.end_ ctx.code label
+  end;
   let writer : Item_stores.writer =
     { code = ctx.code;
       address = (fun () -> item_address ?items:proved ctx ~array:a ~index:(Index_i64 i) layout);
@@ -2263,6 +2519,49 @@ let appended_site ctx (e : expression) =
           | _ -> None)
       | None -> None)
 
+(* Release point 2: an owner given a new value (`a = v`): v first (the
+   design's 3.9 order), then the old value released, then v stored. The old
+   value is kept when a loop walks it (its release waits for the loop:
+   walk_released), compared at run time against each walk of the owner
+   around; and when a loop walks a part of it, it is left (a leak, never a
+   free under the loop). A rule-8 give-back (`xs = xs.filter(...)`, a
+   copy of xs's own items) releases the old array's record and items block
+   only: the new one holds its items (the review's finding 1). *)
+let owner_given ctx binding right =
+  let place = place_of_binding ctx binding in
+  let kind = place_kind place in
+  known ctx ~kind right;
+  let fresh = new_local ctx kind in
+  local_set ctx fresh;
+  let walks = List.filter (fun (w : walk) -> Binding.compare w.walked binding = 0) ctx.walks in
+  let is_part_walked : bool = List.exists (fun (w : walk) -> w.walked_local = None) walks in
+  let is_given_back : bool =
+    match right with
+    | Call { callee = Member { receiver = Name (_, Local { binding = b; _ }, _); key = "filter" | "slice" | "toSorted" | "toReversed"; _ }; _ } ->
+        Binding.compare b binding = 0
+    | _ -> false
+  in
+  (if not is_part_walked then
+     match owned_plan ~shallow:is_given_back ctx kind with
+     | None -> ()
+     | Some plan ->
+         let old = new_local ctx kind in
+         place_read ctx place;
+         local_set ctx old;
+         i32_const ctx 1;
+         List.iter
+           (fun (w : walk) ->
+             match w.walked_local with
+             | Some l -> local_get ctx old; local_get ctx l; numeric ctx Numeric_op.I64_ne; numeric ctx Numeric_op.I32_and
+             | None -> ())
+           walks;
+         let label = Code.if_ ctx.code Block_type.Empty in
+         local_get ctx old;
+         plan_released ctx plan;
+         Code.end_ ctx.code label);
+  local_get ctx fresh;
+  place_written ctx place
+
 let statement_expression ctx (e : expression) =
   match appended_site ctx e, e with
   | Some (n, right), Assign { target = To_name (_, slot, _); _ } ->
@@ -2282,6 +2581,8 @@ let statement_expression ctx (e : expression) =
       slots_copied ctx (slots ctx ~kind:(binding_kind_known ctx binding) right) (flat_slots ctx binding)
   | Assign { target = To_name (_, slot, _); operator = Set; value = right; _ } when scalar_slot ctx slot <> None ->
       scalar_bound ctx (Option.get (scalar_slot ctx slot)) right
+  | Assign { target = To_name (_, slot, _); operator = Set; value = right; _ } when released_plan ctx (slot_binding slot) <> None ->
+      owner_given ctx (slot_binding slot) right
   | Assign { target = To_name (_, slot, _); operator; value = right; position; _ } -> (
       let place = place_of_binding ctx (slot_binding slot) in
       match operator with
@@ -2419,13 +2720,15 @@ and collection_walk ctx ({ pattern; body; labels; _ } : for_of_loop) (walk : Map
       Option.iter (fun t -> Lower_maps.key_loaded w ~entry; place_written ctx t) key_target;
       Option.iter (fun t -> local_get ctx entry; Lower_maps.value_loaded w kind; place_written ctx t) value_target;
       let continue_label = Code.block ctx.code Block_type.Empty in
-      ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
+      ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
+      let walked = walk_entered ctx collection r in
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;
       Code.br ctx.code top;
       Code.end_ ctx.code top;
-      Code.end_ ctx.code exit_label
+      Code.end_ ctx.code exit_label;
+      walk_left ctx walked
 
 and plain_statement ctx (s : statement) =
   match s with
@@ -2441,7 +2744,8 @@ and plain_statement ctx (s : statement) =
           | Leaf (To_name (_, slot, _)), Some init ->
               let place = place_of_binding ctx (slot_binding slot) in
               known ctx ~kind:(place_kind place) init;
-              place_written ctx place
+              place_written ctx place;
+              owner_declared ctx (slot_binding slot)
           | _ -> invalid_arg "Lower: a declaration Lower_refusals refuses")
         declarators
   | Function_declaration _ -> ()
@@ -2474,10 +2778,13 @@ and plain_statement ctx (s : statement) =
   | For { init; test; update; body; labels; _ } ->
       statement ctx init;
       loop ctx s ~labels ~test_first:test ~body ~update ~test_after:None
-  | Block_statement { statements; _ } -> List.iter (statement ctx) statements
+  | Block_statement { statements; _ } ->
+      scope_entered ctx;
+      List.iter (statement ctx) statements;
+      scope_left ctx
   | Return Undefined -> (
       match ctx.return_to with
-      | Function_end -> floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
+      | Function_end -> owners_released_at_return ctx; floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
       | Copy_end { exit; _ } -> Option.iter (Code.br ctx.code) exit)
   (* A value record's slots answered (Value_records): pushed for the
      function's results, or into an inlined copy's locals. *)
@@ -2488,6 +2795,7 @@ and plain_statement ctx (s : statement) =
       match ctx.return_to with
       | Function_end ->
           List.iter (fun (l, _) -> local_get ctx l) answered;
+          owners_released_at_return ctx;
           floor_restored ctx;
           slots_released ctx;
           add ctx Wasm_instr.Return
@@ -2500,7 +2808,7 @@ and plain_statement ctx (s : statement) =
        | Some kind -> known ctx ~kind e
        | None -> invalid_arg "Lower: a value returned from a void function");
       match ctx.return_to with
-      | Function_end -> floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
+      | Function_end -> owners_released_at_return ctx; floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
       | Copy_end { exit; _ } -> Option.iter (Code.br ctx.code) exit)
   | For_of { body; _ } when Unrolled_loops.plan ctx.shared.unrolled s <> None ->
       (* A for-of Unrolled_loops writes once per item: its body, its name
@@ -2563,7 +2871,8 @@ and plain_statement ctx (s : statement) =
            | None -> slots_copied ctx (unboxed ctx (item_kind kind)) (flat_slots ctx binding)));
       local_get ctx place; i32_const ctx 1; numeric ctx Numeric_op.I32_add; local_set ctx place;
       let continue_label = Code.block ctx.code Block_type.Empty in
-      ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
+      ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
+      let walk = walk_entered ctx iterable a in
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;
@@ -2571,6 +2880,7 @@ and plain_statement ctx (s : statement) =
       Code.br ctx.code top;
       Code.end_ ctx.code top;
       Code.end_ ctx.code exit_label;
+      walk_left ctx walk;
       pass_exited ctx mark
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ } ->
       (* A string's characters by code point (String_reads' character): a
@@ -2603,22 +2913,23 @@ and plain_statement ctx (s : statement) =
       numeric ctx Numeric_op.I32_add;
       local_set ctx place;
       let continue_label = Code.block ctx.code Block_type.Empty in
-      ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
+      ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
       statement ctx body;
       ctx.loops <- List.tl ctx.loops;
       Code.end_ ctx.code continue_label;
       Code.br ctx.code top;
       Code.end_ ctx.code top;
       Code.end_ ctx.code exit_label
-  | Break None -> (match ctx.loops with l :: _ -> Code.br ctx.code l.exit_label | [] -> invalid_arg "Lower: break")
-  | Break (Some label) -> Code.br ctx.code (labelled ctx label).exit_label
+  | Break None -> (match ctx.loops with l :: _ -> jumped ctx l; Code.br ctx.code l.exit_label | [] -> invalid_arg "Lower: break")
+  | Break (Some label) -> let l = labelled ctx label in jumped ctx l; Code.br ctx.code l.exit_label
   | Continue None -> (
       match List.find_opt (fun l -> l.continue_label <> None) ctx.loops with
-      | Some { continue_label = Some c; _ } -> Code.br ctx.code c
+      | Some ({ continue_label = Some c; _ } as l) -> jumped ctx l; Code.br ctx.code c
       | _ -> invalid_arg "Lower: continue")
   | Continue (Some label) -> (
-      match (labelled ctx label).continue_label with
-      | Some c -> Code.br ctx.code c
+      let l = labelled ctx label in
+      match l.continue_label with
+      | Some c -> jumped ctx l; Code.br ctx.code c
       | None -> invalid_arg "Lower: continue to a label of no loop")
   | Switch { discriminant; cases; _ } -> switched ctx discriminant cases
   | Empty -> ()
@@ -2671,7 +2982,7 @@ and switched ctx discriminant cases =
     | (case : case) :: rest -> if case.test = None then Some k else default_at (k + 1) rest
   in
   (match default_at 0 cases with Some k -> Code.br ctx.code blocks.(k) | None -> Code.br ctx.code exit_label);
-  ctx.loops <- { exit_label; continue_label = None; labels = [] } :: ctx.loops;
+  ctx.loops <- { exit_label; continue_label = None; labels = []; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
   List.iteri
     (fun k (case : case) ->
       Code.end_ ctx.code blocks.(k);
@@ -2747,7 +3058,7 @@ and loop_placed ctx s ~labels ~test_first ~body ~update ~test_after =
   let top = Code.loop ctx.code Block_type.Empty in
   Option.iter (fun test -> tested ctx test; numeric ctx Numeric_op.I32_eqz; Code.br_if ctx.code exit_label) test_first;
   let continue_label = Code.block ctx.code Block_type.Empty in
-  ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
+  ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.owner_scopes } :: ctx.loops;
   statement ctx body;
   ctx.loops <- List.tl ctx.loops;
   Code.end_ ctx.code continue_label;
@@ -2830,7 +3141,13 @@ type lowered = {
 }
 
 let finished ctx ~parameters =
-  if ctx.result <> None then add ctx Wasm_instr.Unreachable else slots_released ctx;
+  (* A void function's falling end releases its owners (never `_start`'s:
+     the run ends there). *)
+  if ctx.result <> None then add ctx Wasm_instr.Unreachable
+  else begin
+    if not ctx.is_start then scopes_released ctx ~depth:0;
+    slots_released ctx
+  end;
   {
     parameters;
     results =
@@ -2846,7 +3163,7 @@ let context ?flat_result shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
     return_to = Function_end; constants = B.create 4; proved_items = Program_facts.Node_table.create 4; unrolled_copies = 0;
-    flat = B.create 4; flat_result; counters = [] }
+    flat = B.create 4; flat_result; counters = []; owner_scopes = [ [] ]; walks = [] }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each
@@ -2907,5 +3224,7 @@ let top_function shared (f : Program_facts.top_function) =
             [ Value_kind.value_type kind ])
       parameter_slots
   in
+  (* An `own` parameter is an owner of the function's outermost scope. *)
+  List.iter (fun (binding, _, _) -> owner_declared ctx binding) parameter_slots;
   List.iter (statement ctx) definition.statements;
   finished ctx ~parameters

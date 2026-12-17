@@ -120,12 +120,15 @@ let exit_shape (f : Program_facts.top_function) =
   let is_void : bool = match f.signature with Some { result = Some _; _ } -> false | _ -> true in
   if (!returns = 0 && is_void) || (!returns = 1 && last_returns) then Falls_through else Block
 
-let decided (facts : Program_facts.t) (program : program) ~(values : Value_records.t) ~(frees : (Escapes.t * Pass_reset.t * Scalar_sites.t) option) : t =
+let decided ?(owner_functions = []) (facts : Program_facts.t) (program : program) ~(values : Value_records.t) ~(frees : (Escapes.t * Pass_reset.t * Scalar_sites.t) option) : t =
   let graph = Call_graph.of_program facts program in
   let count = Array.length graph.names in
   let functions = Array.of_list facts.function_order in
   let owners = Hashtbl.create 16 in
   Option.iter (fun (escapes, _, _) -> List.iter (fun (s : Escapes.site) -> Hashtbl.replace owners s.owner ()) (Escapes.sites escapes)) frees;
+  (* A function with an owner (Owned_frees) is refused as one owning a site:
+     its owners' releases at its scopes' ends have no place in a copy. *)
+  List.iter (fun name -> Hashtbl.replace owners name ()) owner_functions;
   let verdicts = Array.make count Recursive and sizes = Array.make count 0 and copies = Array.make count None in
   Array.iter
     (fun u ->

@@ -22,7 +22,8 @@
 type t
 
 (* The one entry. *)
-val of_program : Kava_program.read -> Program_facts.t -> Escapes.t -> t
+(* [is_owner]: an owner (Owned_frees), whose literal is never replaced. *)
+val of_program : ?is_owner:(Binding.t -> bool) -> Kava_program.read -> Program_facts.t -> Escapes.t -> t
 
 (* Whether [e] is a replaced literal (the node itself). *)
 val is_replaced : t -> Ast.expression -> bool

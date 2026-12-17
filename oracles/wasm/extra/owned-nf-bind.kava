@@ -1,0 +1,35 @@
+// The two-leaks lane's nf_bind probe written with ownership (the owned-frees
+// lane): made() answers `): own P`, bound to an owned name in a call 100,000
+// times, its blocks released at that call's end; the run's pages stay small
+// (owned-nf-bind.kava.wasm-pages). The loop's pass grows an array it keeps,
+// so Pass_reset proves no loop.
+type V = { x: number, y: number };
+type P = { a: V, b: V };
+type W = { p: P, s: string };
+
+function made(i: i64): own P {
+  own const p: P = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
+  return p;
+}
+
+function once(i: i64): number {
+  own const p: P = made(i);
+  return p.a.x + p.b.y;
+}
+
+function main(): void {
+  const sums: number[] = [];
+  let t: number = 0;
+  for (let i: i64 = 0; i < 100000; i++) {
+    t = t + once(i);
+    if (i % 1000 === 0) {
+      sums.push(t);
+    }
+  }
+  console.log(t, sums.length);
+}
+
+main();
+function written(v: V): void {
+  v.x = 0;
+}

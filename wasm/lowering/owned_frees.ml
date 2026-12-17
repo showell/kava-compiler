@@ -24,9 +24,12 @@ type t = {
   owners : owner list;  (* in found.held's order *)
   handovers : Ownership_facts.handover list;  (* the owners' handovers, in found's order *)
   held_sites : (int, unit) Hashtbl.t;  (* each block site an owner may hold, by its number *)
+  owner_bindings : unit B.t;  (* each owner's binding *)
+  held_bindings : unit B.t;  (* each owner's and each `inout` parameter's: what a store may drop a part of *)
+  moved : (int * int, unit) Hashtbl.t;  (* each handover but a capture, by (binding, its name's offset): where the name's value moves out *)
 }
 
-let none = { owners = []; handovers = []; held_sites = Hashtbl.create 1 }
+let none = { owners = []; handovers = []; held_sites = Hashtbl.create 1; owner_bindings = B.create 1; held_bindings = B.create 1; moved = Hashtbl.create 1 }
 
 (* Whether a site's form is a block an owner's release frees (the design's
    section 4, as the review's finding 5 narrows it): every form but a
@@ -124,10 +127,31 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
         Tree_nodes.iter (function A_statement (Return value) -> new_value value | _ -> ()) f.definition.statements)
     facts.function_order;
   let handovers = List.filter (fun (h : Ownership_facts.handover) -> B.mem owner_bindings h.binding) found.handovers in
-  { owners; handovers; held_sites }
+  let moved = Hashtbl.create 16 in
+  List.iter
+    (fun (h : Ownership_facts.handover) ->
+      match h.into with
+      | Captured -> ()
+      | Returned | Thrown | Bound _ | Unpacked | Stored | Own_argument _ | Printed -> Hashtbl.replace moved (Binding.to_int h.binding, h.at.offset) ())
+    handovers;
+  { owners; handovers; held_sites; owner_bindings; held_bindings; moved }
 
 
 let is_owner_held t n : bool = Hashtbl.mem t.held_sites n
+
+let is_owner t binding : bool = B.mem t.owner_bindings binding
+
+(* Whether [binding] is held so a store into it drops a part it owns: an
+   owner, or an `inout` parameter (its caller's owner lends it for change). *)
+let is_held t binding : bool = B.mem t.held_bindings binding
+
+(* Whether the name read at [offset] is an owner's handover: its value
+   moves out there, so the owner no longer frees it (Lower zeroes it). *)
+let is_moved t binding offset : bool = Hashtbl.mem t.moved (Binding.to_int binding, offset)
+
+(* The functions with an owner (Inlining copies none of them: a copy has no
+   scope end of its own). *)
+let owner_functions t = List.sort_uniq compare (Long_lists.map (fun o -> o.function_name) t.owners)
 
 let mode_text (mode : Ownership_facts.held_mode) =
   match mode with Owned -> "own" | Owned_const -> "own const" | In_out -> "inout" | Lent -> "lent"

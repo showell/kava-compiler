@@ -53,11 +53,14 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
         if exported then None
         else
           let escapes = Escapes.of_program read facts ~values in
-          let scalars = Scalar_sites.of_program read facts escapes in
-          Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes scalars; scalars;
-                 owned = Owned_frees.of_program read facts escapes }
+          let owned = Owned_frees.of_program read facts escapes in
+          let scalars = Scalar_sites.of_program ~is_owner:(Owned_frees.is_owner owned) read facts escapes in
+          Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes scalars; scalars; owned }
       in
-      let inlining = Inlining.decided facts read.compilers_tree ~values ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.passes, f.scalars)) frees) in
+      let inlining =
+        Inlining.decided facts read.compilers_tree ~values ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.passes, f.scalars)) frees)
+          ~owner_functions:(match frees with Some f -> Owned_frees.owner_functions f.owned | None -> [])
+      in
       (* The program's one call graph, Inlining's. *)
       let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) read.compilers_tree.statements in
       let ranges = Range_facts.of_program facts ~arrays read.compilers_tree.statements in
@@ -125,7 +128,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       let methods_present : bool = shared.methods_called || array_methods_present in
       let reads_present : bool = shared.reads_called || methods_present in
       let first_wrapper =
-        Lower.frees_first shared + Frees_runtime.count
+        Lower.groups_first shared
         + (if reads_present then Array.length String_reads.names else 0)
         + (if methods_present then String_methods.count else 0)
         + (if array_methods_present then Array_methods.count else 0)
@@ -134,6 +137,26 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
       let counts = Lower_traps.counted census in
       let first = shared.runtime_first in
+      (* The owned plans' table (Owned_release's header says its words), among
+         the constants, 4-aligned: each plan's descriptor address, then the
+         descriptors, every plan the lowering met. *)
+      let plan_table =
+        if not shared.owned_release then 0
+        else begin
+          let pad = (4 - (Buffer.length shared.constants mod 4)) mod 4 in
+          Buffer.add_string shared.constants (String.make pad '\000');
+          let table = Memory_layout.data_start + Buffer.length shared.constants in
+          let count = shared.plan_count in
+          let words = List.init count (fun id -> Hashtbl.find shared.plan_words id) in
+          let addresses, _ =
+            List.fold_left (fun (acc, at) w -> (at :: acc, at + (4 * List.length w))) ([], table + (4 * count)) words
+          in
+          let word w = let b = Bytes.create 4 in Bytes.set_int32_le b 0 (Int32.of_int w); Bytes.to_string b in
+          List.iter (fun a -> Buffer.add_string shared.constants (word a)) (List.rev addresses);
+          List.iter (fun w -> List.iter (fun x -> Buffer.add_string shared.constants (word x)) w) words;
+          table
+        end
+      in
       let area = aligned_8 (Memory_layout.data_start + Buffer.length shared.constants) in
       let calls = Hashtbl.fold (fun index () calls -> index :: calls) shared.runtime_calls [] in
       (* A module that calls a string, array or object routine has the
@@ -209,6 +232,18 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                 ~table:(area + Memory_layout.free_lists_offset ~table_kept:block.flags.number_text_kept)
                 ~heap:Runtime.heap_global ~free_body))
       in
+      (* Owned_release's group, after the frees', in a module with an owner. *)
+      let release_codes =
+        if not shared.owned_release then []
+        else
+          Array.to_list
+            (Array.mapi
+               (fun index (routine : Runtime_routine.t) ->
+                 { code_type_index = type_index routine.signature; locals = routine.locals;
+                   body = Array.of_list routine.body; code_name = Some Owned_release.names.(index) })
+               (Owned_release.routines ~free:(first + Runtime.free_routine) ~table:plan_table))
+      in
+      let frees_codes = Long_lists.append frees_codes release_codes in
       (* String_reads' group, after the frees', where a code calls one or a
          later group's routine (then each a stub unless a code calls a read). *)
       let read_codes =

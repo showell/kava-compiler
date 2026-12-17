@@ -1,0 +1,24 @@
+// A loop walking an owned array whose name is given a new value inside it
+// (ITEM_LOANS A4: the old array is walked to the end, its free waits for
+// the outermost loop walking it), nested loops over the same name, a break
+// out of both.
+type R = { n: number, parts: number[] };
+function row(n: number): own R {
+  own const r: R = { n, parts: [n, n] };
+  return r;
+}
+function main(): void {
+  own let xs: R[] = [row(1), row(2), row(3)];
+  let t: number = 0;
+  for (let round: i64 = 0; round < 3000; round++) {
+    outer: for (const a of xs) {
+      for (const b of xs) {
+        t = t + a.n * b.parts[1];
+        if (b.n === 2) xs = [row(4), row(5), row(toNumber(round))];
+        if (t > 1e12) break outer;
+      }
+    }
+  }
+  console.log(t, xs.length);
+}
+main();

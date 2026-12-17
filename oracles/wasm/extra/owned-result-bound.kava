@@ -1,0 +1,22 @@
+// An owned result bound to an owned name (the owned-frees lane): made()
+// answers `): own R[]`, each call's array, its records and their arrays
+// released at the end of the loop body's scope, 100,000 times; the run's
+// pages stay small (owned-result-bound.kava.wasm-pages). The loop keeps an
+// array growing, so Pass_reset proves it not: each array goes by its owner.
+type R = { n: number, tags: number[][], parts: number[] };
+function made(i: i64): own R[] {
+  own const rs: R[] = [];
+  for (let k: i64 = 0; k < 4; k++) rs.push({ n: toNumber(i + k), tags: [[toNumber(k)]], parts: [1, 2, 3] });
+  return rs;
+}
+function main(): void {
+  let t: number = 0;
+  const kept: number[] = [];
+  for (let i: i64 = 0; i < 100000; i++) {
+    own const rs: R[] = made(i);
+    for (const r of rs) t = t + r.n + toNumber(r.parts.length + r.tags.length);
+    if (i % 1000 === 0) kept.push(t);
+  }
+  console.log(t, kept.length);
+}
+main();

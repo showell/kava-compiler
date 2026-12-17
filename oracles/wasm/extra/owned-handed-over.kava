@@ -1,0 +1,37 @@
+// A value handed over through two calls and back (Returned, an own
+// argument, Bound): freed once, by its last owner; a break, a continue and
+// a return leaving a loop body's owners release them on the way out.
+type R = { n: number, parts: number[] };
+function made(i: i64): own R {
+  own const r: R = { n: toNumber(i), parts: [1, 2, 3] };
+  return r;
+}
+function passed(own r: R): own R {
+  r.n = r.n + 1;
+  return r;
+}
+function kept(own r: R): number {
+  own const s: R = passed(own r);
+  return s.n + toNumber(s.parts.length);
+}
+function early(limit: i64): number {
+  for (let i: i64 = 0; i < 1000; i++) {
+    own const r: R = made(i);
+    if (i === limit) return toNumber(r.parts.length + i);
+    if (i % 2 === 0) continue;
+    if (i > 500) break;
+  }
+  return -1;
+}
+function main(): void {
+  let t: number = 0;
+  for (let i: i64 = 0; i < 50000; i++) {
+    own const r: R = made(i);
+    own const q: R = r;
+    t = t + kept(own q);
+  }
+  let e: number = 0;
+  for (let i: i64 = 0; i < 700; i++) e = e + early(i);
+  console.log(t, e);
+}
+main();

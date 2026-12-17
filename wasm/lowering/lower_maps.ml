@@ -11,6 +11,7 @@ type writer = {
   local : Value_type.t -> int;  (* a fresh local *)
   call : int -> unit;  (* a Maps_runtime routine, by its place in the group *)
   missing : Lexer.source_position -> found:int -> unit;  (* get's trap, at the call, on the entry's address in [found] *)
+  dropped : (found:int -> unit) option;  (* a held Map's value a set or a delete drops, at the entry's address in [found] (0: none); None when nothing owns it *)
 }
 
 let add w instruction = Code.add w.code instruction
@@ -18,6 +19,21 @@ let numeric w op = add w (Wasm_instr.Numeric op)
 let local_get w n = add w (Wasm_instr.Local_get (Local_index.of_int n))
 let local_set w n = add w (Wasm_instr.Local_set (Local_index.of_int n))
 let local_tee w n = add w (Wasm_instr.Local_tee (Local_index.of_int n))
+
+(* A held Map's old value, before a set over its key or a delete of it:
+   the entry found, and [dropped] given its address (Owned_frees' release
+   point 4, freed at the drop). *)
+let old_dropped w (v : Maps_runtime.variant) ~r ~k =
+  match w.dropped with
+  | None -> ()
+  | Some dropped ->
+      let found = w.local Value_type.I32 in
+      add w (Wasm_instr.Local_get (Local_index.of_int r));
+      add w (Wasm_instr.Numeric Numeric_op.I32_wrap_i64);
+      add w (Wasm_instr.Local_get (Local_index.of_int k));
+      w.call (Maps_runtime.routine v Maps_runtime.find_offset);
+      add w (Wasm_instr.Local_set (Local_index.of_int found));
+      dropped ~found
 
 (* The collection's routines' variant: its key's kind and its entries'
    stride (a Map's 16 bytes, a Set's 8). *)
@@ -87,6 +103,7 @@ let called w (c : Map_forms.call) : Value_kind.t =
       if layout = Item_layout.Integer_doubles then numeric w Numeric_op.F64_convert_i64_s;
       let x = w.local (if layout = Item_layout.Integer_doubles then Value_type.F64 else Value_kind.value_type kind) in
       local_set w x;
+      old_dropped w v ~r ~k;
       record_pushed w r;
       local_get w k;
       routine Maps_runtime.slot_offset;
@@ -109,6 +126,7 @@ let called w (c : Map_forms.call) : Value_kind.t =
       numeric w Numeric_op.I32_ne;
       Value_kind.Boolean_i32
   | Delete, _, _ ->
+      old_dropped w v ~r ~k;
       record_pushed w r;
       local_get w k;
       routine Maps_runtime.remove_offset;
