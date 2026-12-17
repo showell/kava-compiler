@@ -14,15 +14,17 @@
      many for, while, do-while and for-of loops hold it; a call inside a
      function the body declares is no site of it);
    - each body's own size: its statement and expression nodes (but the
-     field reads and literals value records make free, own_size);
-   - what a body holds: in a module that frees, an Escapes site the
-     function owns, or a loop Pass_reset proves, refuses it (a copy has no
-     slots, no O2 frees, no scalar fields and no marks; Lower asserts that
-     each of those facts answers nothing inside a copy);
+     field reads and record literals the backend's memory facts make free,
+     own_size);
+   - what a body holds: a function that owns a site the backend frees, or
+     holds a loop the backend hands its passes' heap back in, is refused (a
+     copy has no place for those frees; wasm's Lower asserts that each such
+     fact answers nothing inside a copy);
    - which parameters the body assigns or steps;
-   - each binding's kind (Program_facts), which bindings are wasm locals
-     (not top-level, or `_start`'s own: a top-level binding no function
-     names, in a module that frees), and which Scalar_sites replaces.
+   - each binding's kind (Program_facts), which bindings are locals of the
+     target's (not top-level, or one `_start` keeps as its own,
+     memory.start_locals), and which the backend's scalar replacement
+     replaces.
 
    CONTEXTS. A body is lowered Hot (it runs many times: every site in it
    is hot) or Cold (only its loop sites are hot, depth 1 or more). A copy is
@@ -47,7 +49,7 @@
    Loop sites are hot in both plans and decided once, shared, so a loop's
    copies never depend on the context (Unrolled_loops counts them so). The
    budget: the copies past the small tier may add at most max(largest_hot,
-   2 x the Hot plan's size with its small copies), and none is taken that
+   [growth] x the Hot plan's size with its small copies), and none is taken that
    would carry the Hot plan past [largest_plan] (the cap bounds what the
    budget adds; small copies, the tier every inlined callee had before
    sites were decided, are not capped, and a Cold plan holds no copy past
@@ -56,7 +58,7 @@
    Hot plan's straight sites in the same order. Each site's copy is then
    planned here, the plan the lowering obeys: each argument Fresh
    (its value into a new local) or Aliased (the parameter reads the
-   caller's local itself: the argument is the name of a wasm local of the
+   caller's local itself: the argument is the name of a target's local of the
    parameter's kind, not a replaced object's and not a parameter the
    enclosing copy reads as a constant, the body never writes that
    parameter, and no later argument writes that local, which the copy
@@ -67,8 +69,8 @@
    the copy's exit, Falls_through when its one `return` is its last
    top-level statement or it is void with none, else Block.
 
-   The numbers are each backend's (wasm's are Wasm_inlining.limits, with
-   their reasons); the 2x growth of the budget is the rule's own.
+   The numbers are each backend's, the budget's growth factor among them
+   (wasm's are Wasm_inlining.limits, with their reasons).
 
    Every function is still lowered as itself too, so indexes, exports and
    the facts keyed by function stay as they are; dropping a function no
@@ -78,11 +80,12 @@ open Ast
 module B = Program_facts.Binding_table
 module Nodes = Program_facts.Node_table
 
-(* A backend's sizes, in nodes (the header's [bound], [largest_hot] and
-   [largest_plan]): the small tier, a callee this size or less copied at
-   any site; the largest callee copied at a hot site; and the largest a Hot
-   plan may grow to by its copies past the small tier. *)
-type limits = { bound : int; largest_hot : int; largest_plan : int }
+(* A backend's sizes, in nodes (the header's [bound], [largest_hot],
+   [growth] and [largest_plan]): the small tier, a callee this size or less
+   copied at any site; the largest callee copied at a hot site; how many
+   times its Hot plan's size a function's copies past the small tier may
+   add; and the largest a Hot plan may grow to by those copies. *)
+type limits = { bound : int; largest_hot : int; growth : int; largest_plan : int }
 
 (* What a backend's memory facts answer the inliner: which field reads
    ([flat_receivers], by a read's receiver) and record literals
@@ -222,7 +225,7 @@ let body_sites (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
   List.rev !found
 
 let decided (facts : Program_facts.t) (program : program) ~(limits : limits) ~(memory : memory) : t =
-  let { bound; largest_hot; largest_plan } = limits in
+  let { bound; largest_hot; growth; largest_plan } = limits in
   let graph = Call_graph.of_program facts program in
   let count = Array.length graph.names in
   let functions = Array.of_list facts.function_order in
@@ -278,7 +281,7 @@ let decided (facts : Program_facts.t) (program : program) ~(limits : limits) ~(m
           own sites.(u)
       in
       let with_small = copied_size hot in
-      let budget = ref (max largest_hot (2 * with_small)) and planned = ref with_small in
+      let budget = ref (max largest_hot (growth * with_small)) and planned = ref with_small in
       let ordered =
         List.stable_sort
           (fun (a : site) (b : site) ->
