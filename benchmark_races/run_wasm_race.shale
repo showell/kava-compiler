@@ -4,10 +4,13 @@
 -- one host. docs/RACES.md has the method and every verdict. From the
 -- repository's root:
 --
---   shale benchmark_races/run_wasm_race.shale race=nibble               # the full size: a warm-up, then 3 timed rounds, the verdict
+--   shale benchmark_races/run_wasm_race.shale race=nibble               # the full size on the prod box: a warm-up, then 3 timed rounds, the verdicts
 --   shale benchmark_races/run_wasm_race.shale race=nibble size=middle   # the middle size: the same rounds, a few seconds a run
 --   shale benchmark_races/run_wasm_race.shale race=nibble size=small    # the small size, one round, a check that both build, run and match
---   shale benchmark_races/run_wasm_race.shale race=nibble box=prod      # the timed rounds on the prod box (prod_box.shale), an idle machine whose rounds differ by about 1%
+--   shale benchmark_races/run_wasm_race.shale race=nibble box=here      # the timed rounds on this box, whose rounds differ by about 15%
+--
+-- The rounds run on the prod box (prod_box.shale), an idle machine whose
+-- rounds differ by about 1%, unless box=here asks for this box.
 --
 -- `race` is one of RACES' names: nibble, fib or squares. Each race is
 --   - `kava-wasm`: benchmark_kava_programs/<race>.kava, compiled by
@@ -17,17 +20,18 @@
 --   - `roc-wasm`: benchmark_roc_programs/<app>, built by the pinned Roc (ROC_PIN,
 --     `--opt=speed --target=wasm32`) on benchmark_roc_programs/wasm_platform/, whose
 --     host.c clang compiles first.
--- Both are WASI commands run as `node --no-liftoff benchmark_races/wasm_race_host.mjs
--- <module> <the race's numbers>` (benchmark_races/wasm_race_host.mjs says why one host and
+-- Both are WASI commands run as `node <flags> benchmark_races/wasm_race_host.mjs
+-- <module> <the race's numbers>`, under each of NODE_FLAG_SETS
+-- (`--no-liftoff`, then node's defaults), each set its own column and verdict (benchmark_races/wasm_race_host.mjs says why one host and
 -- one argument 0), so nothing of the race is known when either compiler
 -- compiles it. Every run's output must be the race's oracle exactly.
 --
 -- Each run is pinned to core 1 at nice 0 and timed from outside
 -- (benchmark_races/race_timing.shale's `pinned_run`); the builds before run
 -- niced. A full-size race runs a warm-up round, discarded, then ROUNDS
--- rounds, the two taking turns, each run's box health held to its bounds;
--- it prints each run, the medians and spreads, the worst health, and the
--- verdict. The middle size times the same way, a few seconds a run, a
+-- rounds, the four runs (two contestants under two flag sets) taking turns,
+-- each run's box health held to its bounds; it prints each run, the medians
+-- and spreads, the worst health, and each flag set's verdict. The middle size times the same way, a few seconds a run, a
 -- quick look before the full size's verdict. The small size runs one
 -- round, unguarded: no verdict.
 
@@ -40,54 +44,52 @@ use("./prod_box.shale")
 const WHO_RACE = "benchmark_races/run_wasm_race.shale"
 const ROUNDS = 3
 
--- One run of contestant `c`, pinned: stops unless it exited 0 and matched.
-function raced(c, want, guard)
-  local r = pinned_run(c.argv, race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_node(), label = c.who, guard = guard})
-  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO_RACE .. ": " .. c.who .. " ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
-  r.verdict = checked(r.out, want)
-  if not starts_with(r.verdict, "matched") then fail(WHO_RACE .. ": " .. c.who .. ": " .. r.verdict) end
-  return r
+-- One run of `r` with the race's numbers, pinned: stops unless it exited 0 and matched.
+function raced(r, given, want, guard)
+  local p = pinned_run(contestant_argv(r.module, given, r.set.flags), race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_node(), label = r.label, guard = guard})
+  if p.ended ~= "exit" or p.code ~= 0 then fail(WHO_RACE .. ": " .. r.label .. " ended " .. p.ended .. " " .. p.code .. ": " .. sub(p.out, 1, 2000)) end
+  p.verdict = checked(p.out, want)
+  if not starts_with(p.verdict, "matched") then fail(WHO_RACE .. ": " .. r.label .. ": " .. p.verdict) end
+  return p
 end
 
--- One run of contestant `who` (its module copied as `name`) on the prod
--- box: stops unless it exited 0 and matched the oracle.
-function prod_raced(who, name, given, want)
-  local r = prod_ran(name, given, TIMEOUT_MS)
-  if r.code ~= 0 then fail(WHO_RACE .. ": " .. who .. " on the prod box exited " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
-  r.verdict = checked(r.out, want)
-  if not starts_with(r.verdict, "matched") then fail(WHO_RACE .. ": " .. who .. " on the prod box: " .. r.verdict) end
-  return r
+-- One run of `r` (its module copied as `name`) on the prod box: stops
+-- unless it exited 0 and matched the oracle.
+function prod_raced(r, name, given, want)
+  local p = prod_ran(name, given, r.set.flags, TIMEOUT_MS)
+  if p.code ~= 0 then fail(WHO_RACE .. ": " .. r.label .. " on the prod box exited " .. p.code .. ": " .. sub(p.out, 1, 2000)) end
+  p.verdict = checked(p.out, want)
+  if not starts_with(p.verdict, "matched") then fail(WHO_RACE .. ": " .. r.label .. " on the prod box: " .. p.verdict) end
+  return p
 end
 
--- The race's rounds on the prod box, and the verdict.
-function prod_timed(race, dir, given, small, want)
+-- The race's rounds on the prod box, and the verdicts.
+function prod_timed(race, runs, dir, given, small, want)
   prod_shipped({{["local"] = dir .. "/roc-" .. race .. ".wasm", name = "roc.wasm"}, {["local"] = dir .. "/kava-" .. race .. ".wasm", name = "kava.wasm"}})
   local names = {["roc-wasm"] = "roc.wasm", ["kava-wasm"] = "kava.wasm"}
   print("prod box before: " .. prod_uptime())
   if small then
-    for who in {"roc-wasm", "kava-wasm"} do
-      local r = prod_raced(who, names[who], given, want)
-      print(who .. " on the prod box: " .. secs(r.ms) .. ", " .. r.verdict)
+    for r in runs do
+      local p = prod_raced(r, names[r.side], given, want)
+      print(r.label .. " on the prod box: " .. secs(p.ms) .. ", " .. p.verdict)
     end
     print("small size, one round on the prod box: a check, not a verdict")
     return nil
   end
-  local times = {["roc-wasm"] = {}, ["kava-wasm"] = {}}
-  for step in race_order({"roc-wasm", "kava-wasm"}, ROUNDS) do
-    local r = prod_raced(step.who, names[step.who], given, want)
+  local times = {}
+  for r in runs do times[r.label] = {} end
+  for step in race_order(run_labels(runs), ROUNDS) do
+    local r = run_labelled(runs, step.who)
+    local p = prod_raced(r, names[r.side], given, want)
     if step.warm then
-      print(step.who .. " on the prod box: warm-up " .. secs(r.ms))
+      print(r.label .. " on the prod box: warm-up " .. secs(p.ms))
     else
-      push(times[step.who], r.ms)
-      print(step.who .. " on the prod box: round " .. step.i .. ": " .. secs(r.ms) .. ", " .. r.verdict)
+      push(times[r.label], p.ms)
+      print(r.label .. " on the prod box: round " .. step.i .. ": " .. secs(p.ms) .. ", " .. p.verdict)
     end
   end
-  local roc = spread_of(times["roc-wasm"])
-  local kava = spread_of(times["kava-wasm"])
-  print("roc-wasm: median " .. spread_text(roc))
-  print("kava-wasm: median " .. spread_text(kava))
   print("prod box after: " .. prod_uptime())
-  print("verdict on the prod box, medians of " .. ROUNDS .. ": " .. verdict_text("kava-wasm", kava, "roc-wasm", roc))
+  print_column_verdicts(times, "kava-wasm", "roc-wasm", flag_set_names(), " on the prod box", ROUNDS)
   return nil
 end
 
@@ -95,29 +97,26 @@ function main()
   local race = arg("race", "")
   if not has_key(races(), race) then fail(WHO_RACE .. ": race=" .. race .. " is not one of " .. join(sort(keys(races())), ", ")) end
   local size = arg("size", "full")
-  local box = arg("box", "here")
-  if box ~= "here" and box ~= "prod" then fail(WHO_RACE .. ": box=" .. box .. " is not here or prod") end
+  local box = arg("box", "prod")
+  if box ~= "prod" and box ~= "here" then fail(WHO_RACE .. ": box=" .. box .. " is not prod (the default) or here") end
   local given = race_given(race, size)
   local small = size == "small"
   local dir = race_dir()
-  local contestants = {
-    {who = "roc-wasm", argv = contestant_argv(roc_module(race, dir), given)},
-    {who = "kava-wasm", argv = contestant_argv(kava_module(race, dir), given)},
-  }
+  local runs = flagged_runs({"roc-wasm", "kava-wasm"}, {["roc-wasm"] = roc_module(race, dir), ["kava-wasm"] = kava_module(race, dir)})
   local want = oracle(race, given)
   local head = trim(must(run({"git", "rev-parse", "--short=8", "HEAD"}, {timeout_ms = 10000, whole = 100})).out)
   local dirty = trim(must(run({"git", "status", "--porcelain"}, {timeout_ms = 10000, whole = 100000})).out)
   local commit = head
   if dirty ~= "" then commit = commit .. " (with uncommitted changes)" end
   local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
-  print("race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; kava-compiler " .. commit .. "; Roc " .. ROC_PIN .. "; node " .. node .. " " .. join(NODE_FLAGS, " ")
+  print("race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; kava-compiler " .. commit .. "; Roc " .. ROC_PIN .. "; node " .. node .. ", flag sets " .. flag_sets_text()
     .. "; roc-wasm's module " .. stat(dir .. "/roc-" .. race .. ".wasm").size .. " bytes, kava-wasm's " .. stat(dir .. "/kava-" .. race .. ".wasm").size .. " bytes")
-  if box == "prod" then return prod_timed(race, dir, given, small, want) end
+  if box == "prod" then return prod_timed(race, runs, dir, given, small, want) end
   print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
   if small then
-    for c in contestants do
-      local r = raced(c, want, false)
-      print(c.who .. ": " .. secs(r.ms) .. " " .. usage_text(r.cpu_ms, r.rss_kb) .. ", " .. r.verdict .. "; box " .. health_text(r.health))
+    for r in runs do
+      local p = raced(r, given, want, false)
+      print(r.label .. ": " .. secs(p.ms) .. " " .. usage_text(p.cpu_ms, p.rss_kb) .. ", " .. p.verdict .. "; box " .. health_text(p.health))
     end
     print("small size, one round, unguarded: a check, not a verdict")
     return nil
@@ -125,28 +124,23 @@ function main()
   local times = {}
   local healths = {}
   local retried = 0
-  for c in contestants do times[c.who] = {} end
-  for step in race_order({"roc-wasm", "kava-wasm"}, ROUNDS) do
-    local c = contestants[1]
-    if step.who == "kava-wasm" then c = contestants[2] end
+  for r in runs do times[r.label] = {} end
+  for step in race_order(run_labels(runs), ROUNDS) do
+    local r = run_labelled(runs, step.who)
     if step.warm then
-      local w = raced(c, want, false)
-      print(warm_up_text(c.who, w.ms, w.cpu_ms, w.rss_kb))
+      local w = raced(r, given, want, false)
+      print(warm_up_text(r.label, w.ms, w.cpu_ms, w.rss_kb))
     else
-      local r = raced(c, want, true)
-      push(times[c.who], r.ms)
-      push(healths, r.health)
-      retried = retried + r.retries
-      print(c.who .. ": round " .. step.i .. ": " .. secs(r.ms) .. " " .. usage_text(r.cpu_ms, r.rss_kb) .. ", " .. r.verdict)
+      local p = raced(r, given, want, true)
+      push(times[r.label], p.ms)
+      push(healths, p.health)
+      retried = retried + p.retries
+      print(r.label .. ": round " .. step.i .. ": " .. secs(p.ms) .. " " .. usage_text(p.cpu_ms, p.rss_kb) .. ", " .. p.verdict)
     end
   end
-  local roc = spread_of(times["roc-wasm"])
-  local kava = spread_of(times["kava-wasm"])
-  print("roc-wasm: median " .. spread_text(roc))
-  print("kava-wasm: median " .. spread_text(kava))
   print("box over the timed runs: " .. worst_health_text(worst_health(healths)) .. "; " .. retried .. " refused tries")
   print("box after: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
-  print("verdict, medians of " .. ROUNDS .. ": " .. verdict_text("kava-wasm", kava, "roc-wasm", roc))
+  print_column_verdicts(times, "kava-wasm", "roc-wasm", flag_set_names(), "", ROUNDS)
   return nil
 end
 

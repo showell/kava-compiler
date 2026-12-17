@@ -284,6 +284,19 @@ function verdict_text(name_a, a, name_b, b)
   return text
 end
 
+-- Each column's medians and verdict, side `a` against side `b`, from
+-- `times` (each run's list of ms, keyed "<side> <column>", as "kava-wasm
+-- defaults"); `where` follows "verdict" (" on the prod box", or "").
+function print_column_verdicts(times, a, b, columns, where, rounds)
+  for column in columns do
+    local sa = spread_of(times[a .. " " .. column])
+    local sb = spread_of(times[b .. " " .. column])
+    print(column .. ": " .. b .. ": median " .. spread_text(sb))
+    print(column .. ": " .. a .. ": median " .. spread_text(sa))
+    print(column .. ": verdict" .. where .. ", medians of " .. rounds .. ": " .. verdict_text(a, sa, b, sb))
+  end
+end
+
 -- The worst of many runs' health (each box_health's): the most steal, the
 -- most others' share of core 1, and the load's range.
 function worst_health(hs)

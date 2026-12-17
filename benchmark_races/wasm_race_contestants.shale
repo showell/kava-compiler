@@ -1,12 +1,16 @@
 -- benchmark_races/wasm_race_contestants.shale: what a wasm race's scripts share, its
 -- contestants and its oracles, moved out of run_wasm_race.shale (which times and gives
 -- the verdict) so profile_wasm_race.shale builds and checks the very same modules:
--- RACES, the pinned Roc, each side's module builder, contestant_argv, the oracles.
+-- RACES, the pinned Roc, each side's module builder, NODE_FLAG_SETS, contestant_argv, the oracles.
 -- A library: use("./wasm_race_contestants.shale"), from the repository's root.
 
 const WHO = "benchmark_races/wasm_race_contestants.shale"
 const ROC_PIN = "0.1.0_RC1"
-const NODE_FLAGS = {"--no-liftoff"}
+-- The node flag sets every race times, each its own column, in this order:
+-- `--no-liftoff` (TurboFan compiles each wasm function before its first
+-- call; docs/RACES.md, "The method", says why) and node's defaults (Liftoff
+-- first, TurboFan from a function's next call: what a user runs).
+const NODE_FLAG_SETS = {{name = "no-liftoff", flags = {"--no-liftoff"}}, {name = "defaults", flags = {}}}
 const TIMEOUT_MS = 600000
 function want_node()
   return "race: node runs a race's wasm module, a contestant, under " .. benchmark_races_dir() .. "/wasm_race_host.mjs"
@@ -104,14 +108,55 @@ function kava_module(race, dir)
   return out
 end
 
--- The argv that runs `module` with the race's numbers.
-function contestant_argv(module, given)
+-- The argv that runs `module` under node's `flags` with the race's numbers.
+function contestant_argv(module, given, flags)
   local out = {"node"}
-  for f in NODE_FLAGS do push(out, f) end
+  for f in flags do push(out, f) end
   push(out, real(benchmark_races_dir() .. "/wasm_race_host.mjs"))
   push(out, real(module))
   for a in given do push(out, a) end
   return out
+end
+
+-- A race's runs: each side under each of NODE_FLAG_SETS, in the order the
+-- rounds take them (every side under the first set, then under the next),
+-- each `{label, side, set, module}`, the label "<side> <set's name>"
+-- ("kava-wasm defaults"). `modules` maps each of `sides` to its module.
+function flagged_runs(sides, modules)
+  local out = {}
+  for set in NODE_FLAG_SETS do
+    for side in sides do
+      push(out, {label = side .. " " .. set.name, side = side, set = set, module = modules[side]})
+    end
+  end
+  return out
+end
+
+-- The labels of `runs`, in order.
+function run_labels(runs)
+  local out = {}
+  for r in runs do push(out, r.label) end
+  return out
+end
+
+-- The run of `runs` labelled `label`.
+function run_labelled(runs, label)
+  for r in runs do
+    if r.label == label then return r end
+  end
+  fail(WHO .. ": no run labelled " .. label)
+end
+
+-- The flag sets' names, in order: {"no-liftoff", "defaults"}.
+function flag_set_names()
+  local names = {}
+  for set in NODE_FLAG_SETS do push(names, set.name) end
+  return names
+end
+
+-- The flag sets' names, joined: "no-liftoff and defaults".
+function flag_sets_text()
+  return join(flag_set_names(), " and ")
 end
 
 function sha256(text)

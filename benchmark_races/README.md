@@ -25,7 +25,7 @@ run to run, so a small step shows in the count before it shows in the time:
     shale benchmark_races/run_focused_race.shale race=division size=small   # one round, a check
     shale benchmark_races/run_focused_race.shale race=nibble                # a big race, the middle size, against master
     shale benchmark_races/run_focused_race.shale race=division base=build:lanes/<lane>
-    shale benchmark_races/run_focused_race.shale race=fib box=prod          # the timed rounds on the prod box, an idle machine whose rounds differ by about 1%
+    shale benchmark_races/run_focused_race.shale race=fib box=here          # the timed rounds on this box, whose rounds differ by about 15% (the prod box, an idle machine whose rounds differ by about 1%, is the default)
 
 | program | what it times |
 |---|---|

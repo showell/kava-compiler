@@ -10,7 +10,8 @@
 --
 -- `race` is one of RACES' names (benchmark_races/wasm_race_contestants.shale):
 -- nibble, fib or squares. The modules are built and run exactly as
--- benchmark_races/run_wasm_race.shale does (same host, same flags), with node's
+-- benchmark_races/run_wasm_race.shale does (same host; the flags of its first
+-- column, NODE_FLAG_SETS[1], `--no-liftoff`), with node's
 -- `--cpu-prof` added, and every run's output is checked against the race's
 -- oracle. Profiling is not a timing: no timing lock, no pinning, no verdict;
 -- the profiler's own cost is in every figure. The profiles are written under the
@@ -27,7 +28,7 @@ const SAMPLE_US = 100
 
 -- `contestant_argv`'s argv with node's profiler flags after the node.
 function profiled_argv(module, given, prof_dir)
-  local base = contestant_argv(module, given)
+  local base = contestant_argv(module, given, NODE_FLAG_SETS[1].flags)
   local out = {base[1], "--cpu-prof", "--cpu-prof-dir=" .. real(prof_dir), "--cpu-prof-interval=" .. SAMPLE_US}
   for i = 2, #base do push(out, base[i]) end
   return out
@@ -60,7 +61,7 @@ function main()
   local kava = kava_module(race, dir)
   local want = oracle(race, given)
   local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
-  print("profile of race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; node " .. node .. " " .. join(NODE_FLAGS, " ") .. " --cpu-prof-interval=" .. SAMPLE_US)
+  print("profile of race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; node " .. node .. " " .. join(NODE_FLAG_SETS[1].flags, " ") .. " --cpu-prof-interval=" .. SAMPLE_US)
   print("profiling is not a timing: no pinning, no timing lock, no verdict; the profiler's cost is in every figure")
   profile_side("roc-wasm", roc, given, want, dir, race)
   profile_side("kava-wasm", kava, given, want, dir, race)

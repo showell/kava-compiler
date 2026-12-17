@@ -5,10 +5,10 @@
 -- a base checkout's, both run by node under the wasm races' host. From the
 -- repository's root:
 --
---   shale benchmark_races/run_focused_race.shale race=division                         # the full size: a warm-up, 3 timed rounds, the verdict
+--   shale benchmark_races/run_focused_race.shale race=division                         # the full size on the prod box: a warm-up, 3 timed rounds, the verdicts
 --   shale benchmark_races/run_focused_race.shale race=division size=small              # the small size, one round, a check
 --   shale benchmark_races/run_focused_race.shale race=division base=build:lanes/<lane>  # against another checkout
---   shale benchmark_races/run_focused_race.shale race=fib size=small box=prod         # the timed rounds on the prod box
+--   shale benchmark_races/run_focused_race.shale race=fib size=small box=here         # the timed rounds on this box
 --   shale benchmark_races/run_focused_race.shale race=nibble                           # a big race, kava against kava: the middle size
 --   shale benchmark_races/run_focused_race.shale race=nibble size=small base=build:lanes/<lane>
 --
@@ -23,11 +23,15 @@
 -- Both compile benchmark_races/focused/<race>.kava, this checkout's copy (a
 -- big race's program is its RACES entry's kava, which the base must hold
 -- with the same content, else the run stops: the base is from before the
--- program changed), and both modules run as `node --no-liftoff benchmark_races/wasm_race_host.mjs
--- <module> <the size>` (wasm_race_contestants.shale's contestant_argv). The
--- timing is the wasm races' (race_timing.shale): each run pinned, a warm-up
--- round discarded, ROUNDS rounds taking turns, the box's health held, the
--- medians, spreads and verdict. A focused race has no oracle: every run must print
+-- program changed), and both modules run as `node <flags> benchmark_races/wasm_race_host.mjs
+-- <module> <the size>` (wasm_race_contestants.shale's contestant_argv) under
+-- each of NODE_FLAG_SETS (`--no-liftoff`, then node's defaults), each set
+-- its own column and verdict. The rounds run on the prod box
+-- (prod_box.shale), an idle machine whose rounds differ by about 1%, unless
+-- box=here asks for this box. The timing is the wasm races'
+-- (race_timing.shale): each run pinned, a warm-up round discarded, ROUNDS
+-- rounds, the four runs taking turns, the box's health held, the medians,
+-- spreads and each flag set's verdict. A focused race has no oracle: every run must print
 -- exactly what the base's first run printed. A big race's every run must
 -- print its oracle's output (run_wasm_race.shale's check), so both are equal too.
 -- Before the timing, when the base has commands/kava_to_counted_wasm.ml, both
@@ -124,21 +128,21 @@ end
 -- One run of contestant `c`, pinned: stops unless it exited 0 and printed
 -- `want` (nil: anything, the first run's, which becomes the want).
 function raced(c, want, guard, oracled)
-  local r = pinned_run(c.argv, race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_node(), label = c.who, guard = guard})
-  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO_FOCUSED .. ": " .. c.who .. " ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  local r = pinned_run(c.argv, race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_node(), label = c.label, guard = guard})
+  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO_FOCUSED .. ": " .. c.label .. " ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
   if oracled ~= nil then
     local verdict = checked(r.out, oracled)
-    if not starts_with(verdict, "matched") then fail(WHO_FOCUSED .. ": " .. c.who .. ": " .. verdict) end
+    if not starts_with(verdict, "matched") then fail(WHO_FOCUSED .. ": " .. c.label .. ": " .. verdict) end
   end
-  if want ~= nil and r.out ~= want then fail(WHO_FOCUSED .. ": " .. c.who .. " printed " .. json_write(sub(r.out, 1, 200)) .. ", the base's first run " .. json_write(sub(want, 1, 200))) end
+  if want ~= nil and r.out ~= want then fail(WHO_FOCUSED .. ": " .. c.label .. " printed " .. json_write(sub(r.out, 1, 200)) .. ", the base's first run " .. json_write(sub(want, 1, 200))) end
   return r
 end
 
--- One run of `name` (base.wasm or this.wasm) on the prod box
--- (prod_box.shale): stops unless it exited 0 and printed `want` (nil:
--- anything) and, for a big race, its oracle's output. Gives {out, ms}.
-function prod_raced(who, name, given, want, oracled)
-  local r = prod_ran(name, given, TIMEOUT_MS)
+-- One run of `name` (base.wasm or this.wasm) under node's `flags` on the
+-- prod box (prod_box.shale): stops unless it exited 0 and printed `want`
+-- (nil: anything) and, for a big race, its oracle's output. Gives {out, ms}.
+function prod_raced(who, name, flags, given, want, oracled)
+  local r = prod_ran(name, given, flags, TIMEOUT_MS)
   if r.code ~= 0 then fail(WHO_FOCUSED .. ": " .. who .. " on the prod box exited " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
   if oracled ~= nil then
     local verdict = checked(r.out, oracled)
@@ -148,40 +152,38 @@ function prod_raced(who, name, given, want, oracled)
   return r
 end
 
--- The timed rounds on the prod box, and the verdict.
-function prod_timed(base_module, this_module, given, small, oracled)
+-- The timed rounds on the prod box, and the verdicts.
+function prod_timed(runs, base_module, this_module, given, small, oracled)
   prod_shipped({{["local"] = base_module, name = "base.wasm"}, {["local"] = this_module, name = "this.wasm"}})
   local modules = {["kava-base"] = "base.wasm", ["kava-this"] = "this.wasm"}
   print("prod box before: " .. prod_uptime())
   local want = nil
   if small then
-    for who in {"kava-base", "kava-this"} do
-      local r = prod_raced(who, modules[who], given, want, oracled)
+    for c in runs do
+      local r = prod_raced(c.label, modules[c.side], c.set.flags, given, want, oracled)
       if want == nil then want = r.out end
-      print(who .. " on the prod box: " .. secs(r.ms))
+      print(c.label .. " on the prod box: " .. secs(r.ms))
     end
-    print("both printed: " .. trim(want))
+    print("all printed: " .. trim(want))
     print("small size, one round on the prod box: a check, not a verdict")
     return nil
   end
-  local times = {["kava-base"] = {}, ["kava-this"] = {}}
-  for step in race_order({"kava-base", "kava-this"}, ROUNDS) do
-    local r = prod_raced(step.who, modules[step.who], given, want, oracled)
+  local times = {}
+  for c in runs do times[c.label] = {} end
+  for step in race_order(run_labels(runs), ROUNDS) do
+    local c = run_labelled(runs, step.who)
+    local r = prod_raced(c.label, modules[c.side], c.set.flags, given, want, oracled)
     if want == nil then want = r.out end
     if step.warm then
-      print(step.who .. " on the prod box: warm-up " .. secs(r.ms))
+      print(c.label .. " on the prod box: warm-up " .. secs(r.ms))
     else
-      push(times[step.who], r.ms)
-      print(step.who .. " on the prod box: round " .. step.i .. ": " .. secs(r.ms))
+      push(times[c.label], r.ms)
+      print(c.label .. " on the prod box: round " .. step.i .. ": " .. secs(r.ms))
     end
   end
-  local before = spread_of(times["kava-base"])
-  local after = spread_of(times["kava-this"])
-  print("both printed: " .. trim(want))
-  print("kava-base: median " .. spread_text(before))
-  print("kava-this: median " .. spread_text(after))
+  print("all printed: " .. trim(want))
   print("prod box after: " .. prod_uptime())
-  print("verdict on the prod box, medians of " .. ROUNDS .. ": " .. verdict_text("kava-this", after, "kava-base", before))
+  print_column_verdicts(times, "kava-this", "kava-base", flag_set_names(), " on the prod box", ROUNDS)
   return nil
 end
 
@@ -190,8 +192,8 @@ function main()
   local big = has_key(races(), race)
   if not big and not has_key(focused(), race) then fail(WHO_FOCUSED .. ": race=" .. race .. " is not one of " .. join(sort(keys(focused())), ", ") .. " (focused) or " .. join(sort(keys(races())), ", ") .. " (big)") end
   local base = arg("base", "repos:kava-compiler")
-  local box = arg("box", "here")
-  if box ~= "here" and box ~= "prod" then fail(WHO_FOCUSED .. ": box=" .. box .. " is not here or prod") end
+  local box = arg("box", "prod")
+  if box ~= "prod" and box ~= "here" then fail(WHO_FOCUSED .. ": box=" .. box .. " is not prod (the default) or here") end
   if not exists(base .. "/" .. commands_dir() .. "/kava_to_wasm.ml") then fail(WHO_FOCUSED .. ": base=" .. base .. " is not a kava-compiler checkout") end
   local sizes = {"small", "full"}
   local size = "full"
@@ -225,13 +227,11 @@ function main()
   compiler_ready(".")
   local base_module = compiled_by(base, program, dir .. "/base-" .. race .. ".wasm")
   local this_module = compiled_by(".", program, dir .. "/this-" .. race .. ".wasm")
-  local contestants = {
-    {who = "kava-base", argv = contestant_argv(base_module, given)},
-    {who = "kava-this", argv = contestant_argv(this_module, given)},
-  }
+  local runs = flagged_runs({"kava-base", "kava-this"}, {["kava-base"] = base_module, ["kava-this"] = this_module})
+  for c in runs do c.argv = contestant_argv(c.module, given, c.set.flags) end
   local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
   print("focused race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; kava-this " .. commit_of(".") .. "; kava-base " .. base .. " at " .. commit_of(base)
-    .. "; node " .. node .. " " .. join(NODE_FLAGS, " ") .. "; modules " .. stat(base_module).size .. " and " .. stat(this_module).size .. " bytes")
+    .. "; node " .. node .. ", flag sets " .. flag_sets_text() .. "; modules " .. stat(base_module).size .. " and " .. stat(this_module).size .. " bytes")
   if counts_in(base) then
     local cb = counted_by(base, program, dir .. "/base-" .. race .. ".counted.wasm", given, oracled)
     local ct = counted_by(".", program, dir .. "/this-" .. race .. ".counted.wasm", given, oracled)
@@ -240,46 +240,41 @@ function main()
   else
     print("instructions executed: not counted, since the base " .. base .. " has no " .. commands_dir() .. "/kava_to_counted_wasm.ml")
   end
-  if box == "prod" then return prod_timed(base_module, this_module, given, small, oracled) end
+  if box == "prod" then return prod_timed(runs, base_module, this_module, given, small, oracled) end
   print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
   local want = nil
   if small then
-    for c in contestants do
+    for c in runs do
       local r = raced(c, want, false, oracled)
       if want == nil then want = r.out end
-      print(c.who .. ": " .. secs(r.ms) .. " " .. usage_text(r.cpu_ms, r.rss_kb) .. "; box " .. health_text(r.health))
+      print(c.label .. ": " .. secs(r.ms) .. " " .. usage_text(r.cpu_ms, r.rss_kb) .. "; box " .. health_text(r.health))
     end
-    print("both printed: " .. trim(want))
+    print("all printed: " .. trim(want))
     print("small size, one round, unguarded: a check, not a verdict")
     return nil
   end
   local times = {}
   local healths = {}
   local retried = 0
-  for c in contestants do times[c.who] = {} end
-  for step in race_order({"kava-base", "kava-this"}, ROUNDS) do
-    local c = contestants[1]
-    if step.who == "kava-this" then c = contestants[2] end
+  for c in runs do times[c.label] = {} end
+  for step in race_order(run_labels(runs), ROUNDS) do
+    local c = run_labelled(runs, step.who)
     if step.warm then
       local w = raced(c, want, false, oracled)
       if want == nil then want = w.out end
-      print(warm_up_text(c.who, w.ms, w.cpu_ms, w.rss_kb))
+      print(warm_up_text(c.label, w.ms, w.cpu_ms, w.rss_kb))
     else
       local r = raced(c, want, true, oracled)
-      push(times[c.who], r.ms)
+      push(times[c.label], r.ms)
       push(healths, r.health)
       retried = retried + r.retries
-      print(c.who .. ": round " .. step.i .. ": " .. secs(r.ms) .. " " .. usage_text(r.cpu_ms, r.rss_kb))
+      print(c.label .. ": round " .. step.i .. ": " .. secs(r.ms) .. " " .. usage_text(r.cpu_ms, r.rss_kb))
     end
   end
-  local before = spread_of(times["kava-base"])
-  local after = spread_of(times["kava-this"])
-  print("both printed: " .. trim(want))
-  print("kava-base: median " .. spread_text(before))
-  print("kava-this: median " .. spread_text(after))
+  print("all printed: " .. trim(want))
   print("box over the timed runs: " .. worst_health_text(worst_health(healths)) .. "; " .. retried .. " refused tries")
   print("box after: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
-  print("verdict, medians of " .. ROUNDS .. ": " .. verdict_text("kava-this", after, "kava-base", before))
+  print_column_verdicts(times, "kava-this", "kava-base", flag_set_names(), "", ROUNDS)
   return nil
 end
 
