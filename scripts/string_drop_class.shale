@@ -10,9 +10,16 @@
 -- place, in every position the language reads a string in: each of a
 -- call's argument positions, an operand of + and of a comparison, a
 -- return, a template's part, an array's and an object's literal item, a
--- Map's set, a for-of's subject, an if's and a while's condition; and a
--- for-of whose body appends to its own subject (a Holding local, a
--- global). Each program's expected output is node's, running its strip
+-- Map's set, a for-of's subject, an if's and a while's condition, a
+-- switch's subject and case test, a for's test and update, a string
+-- method's receiver and argument, console.log, a nested call, an item and
+-- a field store, a global's = and +=, a Holding local's += and s = s + x,
+-- two declarators, push, a conditional's test, String(n); a drop two calls
+-- deep; the place's own compound assignment (READ += DROP, whose read of
+-- its target is implicit) for each place that can be assigned; read from
+-- a field, a global, a Map value (set over, or deleted and set), a nested
+-- field and a record in an array; and a for-of whose body appends to its
+-- own subject (a Holding local, a global). Each program's expected output is node's, running its strip
 -- (kava_strip). checks/compare_wasm_programs.exe compiles each plain and
 -- poisoned, and checks/wasm_programs.mjs runs both and holds each to node's.
 -- Prints `STRING DROP CLASS: n of n programs (p positions) run and match,
@@ -38,6 +45,36 @@ const POSITIONS = {
   {"for_of", "let s: string = \"\";\n    for (const c of READ) s = s + c + DROP;"},
   {"if", "let s: string = \"no\";\n    if (READ + DROP === \"zz\") s = \"yes\";\n    else s = \"else\";"},
   {"while", "let s: string = \"\";\n    let k: i64 = 0;\n    while (k < 2 && (READ + DROP).length > 0) {\n      s = s + k;\n      k = k + 1;\n    }"},
+  {"switch_disc", "let s: string = \"\";\n    switch (READ) {\n      case DROP: s = \"eq\"; break;\n      default: s = \"ne\" + READ;\n    }"},
+  {"case_test", "let s: string = \"\";\n    switch (\"ab!\") {\n      case READ + DROP: s = \"eq\"; break;\n      default: s = \"ne\";\n    }"},
+  {"for_test", "let s: string = \"\";\n    for (let k: i64 = 0; k < 2 && (READ + DROP).length > 0; k++) s = s + k;"},
+  {"for_update", "let s: string = \"\";\n    for (let k: i64 = 0; k < 4; k = k + (READ + DROP).length) s = s + k;"},
+  {"recv", "const s: string = READ.replaceAll(\"q\", DROP);"},
+  {"method_arg", "const s: string = \"abq n2q\".replaceAll(READ, DROP);"},
+  {"index_of", "const s: string = \"x\" + READ.indexOf(DROP);"},
+  {"includes", "const s: string = READ.includes(DROP) ? \"y\" : \"n\";"},
+  {"pad", "const s: string = READ.padEnd(DROP.length + 4, \"-\");"},
+  {"console", "console.log(READ, DROP);\n    const s: string = \"c\";"},
+  {"nested_call", "const s: string = two(READ, two(\"x\", DROP));"},
+  {"index_store", "const xs: string[] = [\"\", \"\"];\n    xs[0] = READ + DROP;\n    const s: string = xs[0];"},
+  {"field_store", "const o: P = { a: \"\", b: \"\" };\n    o.a = two(READ, DROP);\n    const s: string = o.a;"},
+  {"global_set", "g2 = two(READ, DROP);\n    const s: string = g2;"},
+  {"global_combine", "g2 += two(READ, DROP);\n    const s: string = g2;"},
+  {"local_combine", "let s: string = lab(1);\n    s += two(READ, DROP);"},
+  {"local_set_own", "let s: string = lab(1);\n    s = s + two(READ, DROP);"},
+  {"declare_multi", "const a: string = READ, b: string = DROP;\n    const s: string = a + b;"},
+  {"push_one", "const xs: string[] = [];\n    xs.push(two(READ, DROP));\n    const s: string = xs[0];"},
+  {"cond_test", "const s: string = READ === \"ab\" ? two(READ, DROP) : READ + \"?\";"},
+  {"string_of", "const s: string = String(READ.length) + two(READ, DROP);"},
+  {"deep_arg", "const s: string = two(READ, DROP2);"},
+  {"deep_plus", "const s: string = READ + DROP2;"},
+}
+
+-- The positions that write the read place itself (a compound assignment
+-- reads its own target implicitly): for the kinds a place can be.
+const ASSIGNING = {
+  {"combine", "READ += DROP;\n    const s: string = READ;"},
+  {"combine_deep", "READ += DROP2;\n    const s: string = READ;"},
 }
 
 -- Each place a string is read from: its declarations, the read, the
@@ -45,17 +82,26 @@ const POSITIONS = {
 -- position function's parameters and arguments, its reset, and main's own
 -- declarations.
 const KINDS = {
-  {name = "field", prelude = "type R = { name: string };\nfunction drop(r: R): string {\n  r.name = \"n\" + r.name.length;\n  return \"!\";\n}\nfunction ret(r: R): string {\n  return r.name + drop(r);\n}\n",
+  {name = "field", assignable = true, prelude = "type R = { name: string };\nfunction drop(r: R): string {\n  r.name = \"n\" + r.name.length;\n  return \"!\";\n}\nfunction ret(r: R): string {\n  return r.name + drop(r);\n}\n",
    read = "r.name", dropping = "drop(r)", ret = "ret(r)", params = "r: R", args = "r", reset = "r.name = \"a\" + \"b\";",
    made = "const r: R = { name: \"a\" + \"b\" };"},
-  {name = "global", prelude = "let g: string = \"a\" + \"b\";\nfunction drop(): string {\n  g = \"n\" + g.length;\n  return \"!\";\n}\nfunction ret(): string {\n  return g + drop();\n}\n",
+  {name = "global", assignable = true, prelude = "let g: string = \"a\" + \"b\";\nfunction drop(): string {\n  g = \"n\" + g.length;\n  return \"!\";\n}\nfunction ret(): string {\n  return g + drop();\n}\n",
    read = "g", dropping = "drop()", ret = "ret()", params = "", args = "", reset = "g = \"a\" + \"b\";", made = ""},
-  {name = "map", prelude = "function drop(m: Map<string, string>): string {\n  m.set(\"a\", \"n\" + m.get(\"a\").length);\n  return \"!\";\n}\nfunction ret(m: Map<string, string>): string {\n  return m.get(\"a\") + drop(m);\n}\n",
+  {name = "map", assignable = false, prelude = "function drop(m: Map<string, string>): string {\n  m.set(\"a\", \"n\" + m.get(\"a\").length);\n  return \"!\";\n}\nfunction ret(m: Map<string, string>): string {\n  return m.get(\"a\") + drop(m);\n}\n",
    read = "m.get(\"a\")", dropping = "drop(m)", ret = "ret(m)", params = "m: Map<string, string>", args = "m", reset = "m.set(\"a\", \"a\" + \"b\");",
    made = "const m: Map<string, string> = new Map();\n  m.set(\"a\", \"a\" + \"b\");"},
+  {name = "map_delete", assignable = false, prelude = "function drop(m: Map<string, string>): string {\n  const n = m.get(\"a\").length;\n  m.delete(\"a\");\n  m.set(\"a\", \"n\" + n);\n  return \"!\";\n}\nfunction ret(m: Map<string, string>): string {\n  return m.get(\"a\") + drop(m);\n}\n",
+   read = "m.get(\"a\")", dropping = "drop(m)", ret = "ret(m)", params = "m: Map<string, string>", args = "m", reset = "m.set(\"a\", \"a\" + \"b\");",
+   made = "const m: Map<string, string> = new Map();\n  m.set(\"a\", \"a\" + \"b\");"},
+  {name = "nested", assignable = true, prelude = "type Q = { name: string };\ntype R = { q: Q };\nfunction drop(r: R): string {\n  r.q.name = \"n\" + r.q.name.length;\n  return \"!\";\n}\nfunction ret(r: R): string {\n  return r.q.name + drop(r);\n}\n",
+   read = "r.q.name", dropping = "drop(r)", ret = "ret(r)", params = "r: R", args = "r", reset = "r.q.name = \"a\" + \"b\";",
+   made = "const r: R = { q: { name: \"a\" + \"b\" } };"},
+  {name = "record_item", assignable = true, prelude = "type R = { name: string };\nfunction drop(rs: R[]): string {\n  rs[0].name = \"n\" + rs[0].name.length;\n  return \"!\";\n}\nfunction ret(rs: R[]): string {\n  return rs[0].name + drop(rs);\n}\n",
+   read = "rs[0].name", dropping = "drop(rs)", ret = "ret(rs)", params = "rs: R[]", args = "rs", reset = "rs[0].name = \"a\" + \"b\";",
+   made = "const rs: R[] = [{ name: \"a\" + \"b\" }];"},
 }
 
-const COMMON = "type P = { a: string, b: string };\nfunction two(a: string, b: string): string {\n  return a + b;\n}\nfunction three(a: string, b: string, c: string): string {\n  return a + b + c;\n}\n"
+const COMMON = "type P = { a: string, b: string };\nlet g2: string = \"g\" + 2;\nfunction lab(n: i64): string {\n  return \"L\" + n;\n}\nfunction two(a: string, b: string): string {\n  return a + b;\n}\nfunction three(a: string, b: string, c: string): string {\n  return a + b + c;\n}\n"
 
 -- A for-of whose body appends to its own subject: a Holding local (given a
 -- call's answer) and a global.
@@ -65,12 +111,26 @@ function replaced(text, old, new)
   return join(split(text, old), new)
 end
 
+function position(kind, p)
+  local body = replaced(replaced(replaced(replaced(p[2], "READ", kind.read), "DROP2", "drop2(" .. kind.args .. ")"), "DROP", kind.dropping), "RET", kind.ret)
+  return "function p_" .. p[1] .. "(" .. kind.params .. "): void {\n  " .. kind.reset .. "\n  let total: i64 = 0;\n  let last: string = \"\";\n  for (let i: i64 = 0; i < " .. PASSES .. "; i++) {\n    " .. body .. "\n    total = total + s.length;\n    last = s;\n  }\n  console.log(\"" .. p[1] .. "\", total, last);\n}\n"
+end
+
+-- A kind's positions: every one, and the assigning ones where the place
+-- can be assigned.
+function positions_of(kind)
+  local all = {}
+  for p in POSITIONS do push(all, p) end
+  if kind.assignable then for p in ASSIGNING do push(all, p) end end
+  return all
+end
+
 function program(kind)
-  local parts = {"// The string drop class (scripts/string_drop_class.shale), the " .. kind.name .. " read.\n", COMMON, kind.prelude}
+  local parts = {"// The string drop class (scripts/string_drop_class.shale), the " .. kind.name .. " read.\n", COMMON, kind.prelude,
+    "function drop2(" .. kind.params .. "): string {\n  return drop(" .. kind.args .. ");\n}\n"}
   local calls = {}
-  for p in POSITIONS do
-    local body = replaced(replaced(replaced(p[2], "READ", kind.read), "DROP", kind.dropping), "RET", kind.ret)
-    push(parts, "function p_" .. p[1] .. "(" .. kind.params .. "): void {\n  " .. kind.reset .. "\n  let total: i64 = 0;\n  let last: string = \"\";\n  for (let i: i64 = 0; i < " .. PASSES .. "; i++) {\n    " .. body .. "\n    total = total + s.length;\n    last = s;\n  }\n  console.log(\"" .. p[1] .. "\", total, last);\n}\n")
+  for p in positions_of(kind) do
+    push(parts, position(kind, p))
     push(calls, "  p_" .. p[1] .. "(" .. kind.args .. ");")
   end
   push(parts, "function main(): void {\n  " .. kind.made .. "\n" .. join(calls, "\n") .. "\n}\nmain();\n")
@@ -115,7 +175,9 @@ function main()
     print(r.out)
     fail(WHO .. ": a generated program's run differs from node's (above)")
   end
-  print("STRING DROP CLASS: " .. n .. " of " .. n .. " programs (" .. (#POSITIONS * #KINDS + 2) .. " positions) run and match, plain and poisoned")
+  local count = 2
+  for kind in KINDS do count = count + #positions_of(kind) end
+  print("STRING DROP CLASS: " .. n .. " of " .. n .. " programs (" .. count .. " positions) run and match, plain and poisoned")
 end
 
 main()
