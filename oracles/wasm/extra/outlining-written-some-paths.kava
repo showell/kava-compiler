@@ -1,0 +1,20 @@
+// Outlining (wasm/lowering/outlining.ml): main runs once, so each round's
+// body moves into a function of its own. `last` is written in the inner
+// loop, which runs no pass in even rounds, and read after the rounds: it must
+// come back with its old value from a round that doesn't write it (every
+// result is a parameter too). Beside it, `every`, written in every round.
+function main(): void {
+  let last: i64 = -1;
+  let every: i64 = -1;
+  for (let r: i64 = 0; r < 5; r++) {
+    for (let i: i64 = 0; i < r % 2; i++) {
+      last = r;
+    }
+    every = r;
+    if (r === 0) {
+      for (let j: i64 = 0; j < 2; j++) every = every + 10;
+    }
+  }
+  console.log(last, every);
+}
+main();

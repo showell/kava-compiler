@@ -105,13 +105,13 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           (fun (i : Module_imports.import) -> { module_name = "wasi_snapshot_preview1"; name = i.name; type_index = type_index i.signature })
           (Module_imports.imports ~exported)
       in
-      let lowered_codes =
-        Long_lists.map
-          (fun ((lowered : Lower.lowered), name) ->
+      let as_codes =
+        Long_lists.map (fun ((lowered : Lower.lowered), name) ->
             { code_type_index = type_index { parameters = lowered.parameters; results = lowered.results };
               locals = lowered.locals; body = lowered.body; code_name = Some name })
-          (Long_lists.combine (start :: functions) names)
       in
+      let program = Long_lists.combine (start :: functions) names in
+      let lowered_codes = as_codes program in
       let runtime_codes =
         List.init Runtime.count (fun offset ->
             let routine = Runtime_routine.module_routine block.routines.(offset) in
@@ -165,6 +165,18 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
               locals = lowered.locals; body = lowered.body; code_name = Some (name ^ "_exported") })
           boundary.wrappers
       in
+      (* Outlining (q198), in a module with no exports: each loop nest of a
+         function that runs once moved into a function of its own, after
+         every other code, so no index moves. *)
+      let lowered_codes, added_codes =
+        if exported then (lowered_codes, [])
+        else
+          let others = Long_lists.append runtime_codes (Long_lists.append arguments_codes (Long_lists.append frees_codes read_codes)) in
+          let first_added = shared.start_index + List.length lowered_codes + List.length others + List.length wrapper_codes in
+          let taken = List.filter_map (fun (c : code) -> c.code_name) others in
+          let o = Outlining.outlined ~start_index:shared.start_index ~first_added ~taken program in
+          (as_codes o.functions, as_codes o.added)
+      in
       let heap_start = Initial_i32 (Wasm_i32.of_int32 (Int32.of_int (area + block.area_length))) in
       let program_globals =
         Long_lists.map (fun kind -> { mutability = Mutable; initial_value = zero_of_kind kind }) (List.rev shared.global_kinds)
@@ -177,7 +189,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           codes =
             Long_lists.append lowered_codes
               (Long_lists.append runtime_codes
-                 (Long_lists.append arguments_codes (Long_lists.append frees_codes (Long_lists.append read_codes wrapper_codes))));
+                 (Long_lists.append arguments_codes (Long_lists.append frees_codes (Long_lists.append read_codes (Long_lists.append wrapper_codes added_codes)))));
           memories = [ Limits.memory ~min_pages:1 ];
           globals =
             { mutability = Mutable; initial_value = heap_start }

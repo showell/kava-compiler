@@ -1,0 +1,34 @@
+// Outlining (wasm/lowering/outlining.ml): where a nest moves. deep, a
+// three-deep nest whose outer loop runs 2 passes: its round moves, and its
+// middle loop again inside the moved round. twice, called twice, stays: from
+// its second call it runs optimized code anyway. A nest at the top level
+// moves (`_start` runs once; W9 copies main and deep into it). And a
+// function of the program's own named as an added function would be, which
+// the added functions' names step around.
+function _start_outlined_1(x: i64): i64 { return x + 1; }
+function deep(): i64 {
+  let n: i64 = 0;
+  for (let a: i64 = 0; a < 2; a++) {
+    for (let b: i64 = 0; b < 3; b++) {
+      for (let c: i64 = 0; c < 4; c++) n = n + a * 100 + b * 10 + c;
+    }
+  }
+  return n;
+}
+function twice(k: i64): i64 {
+  // The array is a site twice owns, so W9 leaves twice a function, called twice.
+  const sums: i64[] = [0];
+  for (let r: i64 = 0; r < k; r++) {
+    for (let i: i64 = 0; i < r; i++) sums[0] = sums[0] + i;
+  }
+  return sums[0];
+}
+function main(): void {
+  console.log(deep(), twice(4), twice(5), _start_outlined_1(1));
+}
+main();
+let total: i64 = 0;
+for (let r: i64 = 0; r < 3; r++) {
+  for (let i: i64 = 0; i < 4; i++) total = total + r * i;
+}
+console.log(total);

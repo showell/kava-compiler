@@ -176,6 +176,11 @@ oracles/wasm/extra/number-stop-sign.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/object-field-order.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/object-grown.kava	16 traps: 14 checked, 0 kept, 2 elided
 oracles/wasm/extra/out-of-memory-string-loop.kava	1 traps: 0 checked, 0 kept, 1 elided
+oracles/wasm/extra/outlining-branches.kava	10 traps: 4 checked, 0 kept, 6 elided
+oracles/wasm/extra/outlining-return.kava	8 traps: 4 checked, 0 kept, 4 elided
+oracles/wasm/extra/outlining-runs-once.kava	19 traps: 12 checked, 0 kept, 7 elided
+oracles/wasm/extra/outlining-trap.kava	5 traps: 4 checked, 0 kept, 1 elided
+oracles/wasm/extra/outlining-written-some-paths.kava	5 traps: 2 checked, 0 kept, 3 elided
 oracles/wasm/extra/print-i64-edges.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/print-order.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/range-step-at-least.kava	1 traps: 1 checked, 0 kept, 0 elided

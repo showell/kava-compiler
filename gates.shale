@@ -81,8 +81,9 @@ const TRAP_TEXTS = "trap texts: 2815 of 2815 traps' strings in 820 programs' che
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
 -- (12-17: 44 plants: oracles/wasm/extra's seven if-conversion trap plants and
 -- its three range-step ones, range-step-past-two, -at-most and -at-least,
--- steps that keep their check and trap.)
-const PLANT_TRAPS = "plant traps: 44 of 44 plants that trap print a line in kava's trap form, its operation the source's at its place"
+-- steps that keep their check and trap. 45: outlining-trap.kava, a trap in
+-- a moved round.)
+const PLANT_TRAPS = "plant traps: 45 of 45 plants that trap print a line in kava's trap form, its operation the source's at its place"
 -- U8's compilers' tree (C3): each program's top-level expects dropped,
 -- checked against the reparse with expects cut, and every function visited.
 const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the reparse's statements by start; 1026 programs' functions all visited; 0 differ"
@@ -96,8 +97,9 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- byte for byte to its .wasm-run oracle; the rest refused "not compiled yet".
 -- (12-17: 242, with oracles/wasm/extra's eleven if-conversion plants and its
 -- four range-step plants (Range_facts' steps at i64's edges); so POISONED,
--- NO CRASHES and TRAPS.)
-const WASM_RUNS = "WASM RUNS: 238 of 242 run and match; 4 refused not compiled yet; 0 differ"
+-- NO CRASHES and TRAPS. 247: oracles/wasm/extra's five outlining plants,
+-- outlining-*.kava; so POISONED, NO CRASHES and TRAPS too.)
+const WASM_RUNS = "WASM RUNS: 243 of 247 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -112,14 +114,15 @@ const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 19 n, wo
 -- naming each above), and every program and page run again under the
 -- poisoned free, which fills a freed block and never reuses it.
 const WASM_PAGES = "PAGES: 77 of 81 at or below Roc; 4 above (campfire_digest.kava, array-free.kava, owned-free.kava, string-utf16.kava)"
-const WASM_POISONED = "POISONED: 238 of 238 run and match under the poisoned free"
+const WASM_POISONED = "POISONED: 243 of 243 run and match under the poisoned free"
 -- 118 became 121: exports-integers.kava's three calls past an i64
 -- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"
 -- Every .kava under oracles/ through the wasm compiler: each program kava
 -- accepts compiles or is refused by name; none crashes (scripts/wasm_no_crashes.shale).
--- 1438 became 1442: the four range-step plants.
-const WASM_NO_CRASHES = "NO CRASHES: 1449 of 1449 programs kava accepts compile or are refused by name"
+-- 1438 became 1442: the four range-step plants. 1449 became 1454: the five
+-- outlining plants.
+const WASM_NO_CRASHES = "NO CRASHES: 1454 of 1454 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -131,7 +134,9 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refu
 -- loop steps Range_facts proves (i++ under i < E, i-- under i >= 0, ...).
 -- 228 became 305: the sums and differences its ranges prove (a length less a
 -- literal, a remainder plus a little, squares' left + 1 and right - left).
-const WASM_TRAPS = "TRAPS: 2038 of 2038 recorded; 1589 checked, 141 kept; 0 moved, 308 elided"
+-- 2038 became 2085: the five outlining plants' 47 traps (outlining moves
+-- code after the census is taken, so no program's own count moved).
+const WASM_TRAPS = "TRAPS: 2085 of 2085 recorded; 1615 checked, 141 kept; 0 moved, 329 elided"
 const WASM_RUNTIME_RUN = "validated 12 of 12 modules; ran 6636 of 6636 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token

@@ -56,6 +56,11 @@ number-stop-sign.kava
 object-field-order.kava
 object-grown.kava
 out-of-memory-string-loop.kava
+outlining-branches.kava
+outlining-return.kava
+outlining-runs-once.kava
+outlining-trap.kava
+outlining-written-some-paths.kava
 print-i64-edges.kava
 print-order.kava
 range-step-at-least.kava
