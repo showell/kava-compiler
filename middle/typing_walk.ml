@@ -1881,6 +1881,26 @@ let iterated_item (state : State.t) (iterable : Ast.expression) : known =
     | Declared Text | Plain Text -> Declared (Array_of Text)
     | found -> found)
 
+(* Whether a statement leaves the rest of its block on every path, for
+   narrowing: it ends (return, a throw, statement_ends' compounds), or it
+   jumps out by an unlabelled `break` or `continue`, alone or as each arm
+   of an if or the last of a block. Sound because the loop or switch such a
+   jump leaves puts its head's facts back after its body. A labelled break
+   is left out: a labelled block keeps no head's facts. *)
+let rec leaves (code : Ast.statement) : bool =
+  statement_ends code
+  ||
+  match code with
+  | Break None | Continue None -> true
+  | If (_, yes, no) -> leaves yes && leaves no
+  | Block_statement inner -> leaves_last inner.statements
+  | _ -> false
+
+and leaves_last (codes : Ast.statement list) : bool =
+  match List.rev (List.filter (fun (code : Ast.statement) -> match code with Function_declaration _ -> false | _ -> true) codes) with
+  | last :: _ -> leaves last
+  | [] -> false
+
 (* A loop's (or a switch's or a try's) facts at its head: those in force
    less every name it gives a value anywhere, so a write in a later
    iteration kills a read earlier in the text. *)
@@ -1936,7 +1956,7 @@ and statement (state : State.t) (code : Ast.statement) =
     statement state no;
     let after_no = state.narrowed in
     state.narrowed <-
-      (match (statement_ends yes, statement_ends no) with
+      (match (leaves yes, leaves no) with
        | true, true -> before
        | true, false -> after_no
        | false, true -> after_yes

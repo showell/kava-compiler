@@ -139,6 +139,25 @@ let () =
   accepted "near miss: the tag compared with ==="
     (fit_type ^ "function f(k: Fit): boolean {\n  return k.tag === \"Prefix\";\n}\nconsole.log(f({ tag: \"NoRoom\" }));\n")
 
+(* ---- break and continue leave the rest of a block (the review's finding 2) ---- *)
+
+let () =
+  accepted "a continue leaves the loop's body: the rest narrowed"
+    (fit_type ^ "function f(xs: Fit[]): i64 {\n  let t: i64 = 0;\n  for (const x of xs) {\n    if (x.tag !== \"Prefix\") continue;\n    t = t + x.len;\n  }\n  return t;\n}\nconsole.log(f([{ tag: \"Prefix\", len: 2 }, { tag: \"NoRoom\" }]));\n");
+  refused "near miss: the same guard with no continue"
+    (fit_type ^ "function f(xs: Fit[]): i64 {\n  let t: i64 = 0;\n  for (const x of xs) {\n    if (x.tag !== \"Prefix\") t = t - 1;\n    t = t + x.len;\n  }\n  return t;\n}\nconsole.log(f([{ tag: \"Prefix\", len: 2 }, { tag: \"NoRoom\" }]));\n")
+    "typing 6:13 type: fact left out: `x.len`: only the \"Prefix\" variant of `Fit` has `len`: test `x.tag === \"Prefix\"` first, and read `x.len` where the test holds";
+  accepted "a break, in a block of its own, leaves the loop"
+    (fit_type ^ "function f(xs: Fit[]): i64 {\n  let t: i64 = 0;\n  for (let i: i64 = 0; i < xs.length; i++) {\n    const x = xs[i];\n    if (x.tag === \"NoRoom\") {\n      t = t - 1;\n      break;\n    }\n    t = t + x.len;\n  }\n  return t;\n}\nconsole.log(f([{ tag: \"Prefix\", len: 2 }, { tag: \"NoRoom\" }]));\n");
+  accepted "a break in a switch's case leaves the case"
+    (fit_type ^ "function f(x: Fit, n: i64): i64 {\n  let t: i64 = 0;\n  switch (n) {\n    case 1:\n      if (x.tag !== \"Prefix\") break;\n      t = x.len;\n      break;\n    default:\n      t = -1;\n  }\n  return t;\n}\nconsole.log(f({ tag: \"Prefix\", len: 3 }, 1));\n");
+  refused "near miss: a labelled break narrows nothing after it"
+    (fit_type ^ "function f(x: Fit): i64 {\n  let t: i64 = 0;\n  block: {\n    if (x.tag !== \"Prefix\") break block;\n    t = x.len;\n  }\n  return t;\n}\nconsole.log(f({ tag: \"Prefix\", len: 3 }));\n")
+    "typing 6:9 type: fact left out: `x.len`: only the \"Prefix\" variant of `Fit` has `len`: test `x.tag === \"Prefix\"` first, and read `x.len` where the test holds";
+  refused "near miss: the facts a continue made die with the loop"
+    (fit_type ^ "function f(xs: Fit[], k: Fit): i64 {\n  let t: i64 = 0;\n  for (const x of xs) {\n    if (k.tag !== \"Prefix\") continue;\n    t = t + x.tag.length;\n  }\n  return t + k.len;\n}\nconsole.log(f([], { tag: \"NoRoom\" }));\n")
+    "typing 8:14 type: fact left out: `k.len`: only the \"Prefix\" variant of `Fit` has `len`: test `k.tag === \"Prefix\"` first, and read `k.len` where the test holds"
+
 let () =
   Printf.printf "UNIONS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
