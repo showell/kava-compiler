@@ -127,12 +127,12 @@ let record_items_offset = 16
 let inline_room = 24
 let least_room = 32
 
-(* An object's record (Objects.roc): five words, its count of keys, its
-   capacity, its entries' address (at record_items_offset, as an array's),
-   its table's address and the count the table covers (both 0), then room
-   for its first entries; an entry is 16 bytes, its key's address and its
-   boxed value. *)
-let object_record_bytes = 40
-let object_first_entries = 4
+(* An object's record (Objects_runtime): three words, its count of keys,
+   its capacity and its entries' address (at record_items_offset, as an
+   array's), then room for its entries; an entry is 16 bytes, its key's
+   address and its boxed value. Objects.roc's record had two words more, a
+   table's address and the count it covers, always 0 here: every key is
+   found at compile time. *)
+let object_record_bytes = 24
 let entry_bytes = 16
 let entry_shift = 4

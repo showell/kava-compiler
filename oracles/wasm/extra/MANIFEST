@@ -66,6 +66,7 @@ number-stop-exponent.kava
 number-stop-hex.kava
 number-stop-sign.kava
 object-field-order.kava
+object-free-reused.kava
 object-grown.kava
 object-sat-push.kava
 out-of-memory-string-loop.kava

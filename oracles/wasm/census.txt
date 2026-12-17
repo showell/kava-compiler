@@ -186,6 +186,7 @@ oracles/wasm/extra/number-stop-exponent.kava	0 traps: 0 checked, 0 kept, 0 elide
 oracles/wasm/extra/number-stop-hex.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/number-stop-sign.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/object-field-order.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/object-free-reused.kava	6 traps: 2 checked, 1 kept, 3 elided
 oracles/wasm/extra/object-grown.kava	16 traps: 14 checked, 0 kept, 2 elided
 oracles/wasm/extra/object-sat-push.kava	52 traps: 41 checked, 2 kept, 9 elided
 oracles/wasm/extra/out-of-memory-string-loop.kava	1 traps: 0 checked, 0 kept, 1 elided

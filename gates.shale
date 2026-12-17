@@ -155,7 +155,9 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- arrays); so POISONED, HELD PAGES, NO CRASHES and TRAPS.
 -- 286 + 2 = 288, 282 + 2 = 284: the phase 2 review's two, value-records-store-value.kava
 -- and value-records-strides.kava; so POISONED, NO CRASHES and TRAPS.
-const WASM_RUNS = "WASM RUNS: 284 of 288 run and match; 4 refused not compiled yet; 0 differ"
+-- 288 + 1 = 289, 284 + 1 = 285: object-free-reused.kava (every block the
+-- runtime asks a power of two); so POISONED, HELD PAGES, NO CRASHES and TRAPS.
+const WASM_RUNS = "WASM RUNS: 285 of 289 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -181,8 +183,8 @@ const WASM_PAGES = "PAGES: 78 of 81 at or below Roc; 3 above (array-free.kava, o
 -- 276 + 2 = 278: the value records' two plants.
 -- 278 + 3 = 281: the code review's three.
 -- 281 + 1 = 282: value-records-inline.kava.
--- 282 + 2 = 284: the phase 2 review's two.
-const WASM_POISONED = "POISONED: 284 of 284 run and match under the poisoned free"
+-- 282 + 2 = 284: the phase 2 review's two. 284 + 1 = 285: object-free-reused.kava.
+const WASM_POISONED = "POISONED: 285 of 285 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -191,7 +193,9 @@ const WASM_POISONED = "POISONED: 284 of 284 run and match under the poisoned fre
 -- each a pointer moved, no block: 1 page, held at 2).
 -- value-records-inline.kava (100,000 stores into an inline array, no block:
 -- 1 page, held at 2).
-const WASM_HELD_PAGES = "HELD PAGES: 5 of 5 plants at or below their held pages"
+-- object-free-reused.kava (100,000 calls freeing objects and array literals
+-- at their return, each block taken again: 1 page, held at 2; 1,024 before).
+const WASM_HELD_PAGES = "HELD PAGES: 6 of 6 plants at or below their held pages"
 -- 118 became 121: exports-integers.kava's three calls past an i64
 -- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"
@@ -211,8 +215,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- 1487 + 2 = 1489: the value records' two plants.
 -- 1489 + 3 = 1492: the code review's three.
 -- 1492 + 1 = 1493: value-records-inline.kava.
--- 1493 + 2 = 1495: the phase 2 review's two.
-const WASM_NO_CRASHES = "NO CRASHES: 1495 of 1495 programs kava accepts compile or are refused by name"
+-- 1493 + 2 = 1495: the phase 2 review's two. 1495 + 1 = 1496: object-free-reused.kava.
+const WASM_NO_CRASHES = "NO CRASHES: 1496 of 1496 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -270,10 +274,15 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- 534 + 5 = 539 elided): value-records-inline.kava's 32 traps.
 -- 2603 + 23 = 2626 recorded (1903 + 23 = 1926 checked): the phase 2 review's
 -- two's 7 and 16 traps, each checked.
-const WASM_TRAPS = "TRAPS: 2626 of 2626 recorded; 1926 checked, 161 kept; 0 moved, 539 elided"
+-- 2626 + 6 = 2632 recorded (1926 + 2 = 1928 checked, 161 + 1 = 162 kept,
+-- 539 + 3 = 542 elided): object-free-reused.kava's 6 traps.
+const WASM_TRAPS = "TRAPS: 2632 of 2632 recorded; 1928 checked, 162 kept; 0 moved, 542 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
-const WASM_RUNTIME_RUN = "validated 13 of 13 modules; ran 6690 of 6690 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
+-- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold
+-- each block a power of two, new(4, 3)'s case and object_new's for seven
+-- counts of entries.
+const WASM_RUNTIME_RUN = "validated 13 of 13 modules; ran 6690 of 6690 cases; swept 105094 of 105094 numbers; stepped 1386 of 1386 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,

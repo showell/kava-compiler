@@ -271,10 +271,13 @@ function heapScenario(ex, freeing) {
     s.check(new Uint8Array(memory.buffer, guardFrom, Math.max(0, guardTo - guardFrom)).every((b) => b === GUARD), `${L.name}: the bytes past the length are untouched`);
     s.traps(() => L.store(array, mirror.length + 1, y), `${L.name}: store past the length`);
   }
-  // new with items asked: the record's room the items' bytes, at least 32.
-  for (const [count, shift] of [[0, 3], [3, 3], [5, 3], [10, 3], [40, 0], [33, 0]]) {
+  // new with items asked: the record's room the items' bytes, at least 32,
+  // its block (header, record and room) the least power of two that holds
+  // them, the room all of the block past the record.
+  for (const [count, shift] of [[0, 3], [3, 3], [4, 3], [5, 3], [10, 3], [40, 0], [33, 0]]) {
     const record = recordOf(ex.array_new(count, shift, 14));
-    s.check(word32(record) === count && Number(word(record + 8)) === Math.max(32, Math.ceil((count << shift) / 8) * 8) >> shift, `new(${count}, ${shift})'s length and capacity`);
+    const block = 2 ** Math.ceil(Math.log2(32 + Math.max(32, Math.ceil((count << shift) / 8) * 8)));
+    s.check(word32(record) === count && Number(word(record + 8)) === (block - 32) >> shift && askedAt(record - 8) === block - 8, `new(${count}, ${shift})'s length, capacity and block`);
   }
   // reserve: room for the length and the count, the items kept, then no growth.
   for (const [shift, code, grown] of [[3, 14, 3], [0, 16, 17]]) {
@@ -300,19 +303,28 @@ function heapScenario(ex, freeing) {
       s.check(stringOf(joined) === want && units === want.length, `join of [${ks}] by s${sep}`);
     }
   }
-  // An object: new's record, then grow twice, its entries copied.
-  const object = ex.object_new();
+  // An object: new's record for each count of entries, asked as the
+  // lowering asks it (Objects_runtime.asked_for_entries: its block the least
+  // power of two holding the header, the record and that many entries), its
+  // capacity all the room past the record; then grow twice, its entries
+  // copied, each Entries block a power of two too.
+  const powerAtLeast = (n) => 2 ** Math.ceil(Math.log2(n));
+  for (const count of [0, 1, 2, 3, 6, 7, 14]) {
+    const block = powerAtLeast(8 + 24 + count * 16);
+    const made = recordOf(ex.object_new(block - 8));
+    s.check(codeAt(made - 8) === 4 && askedAt(made - 8) === block - 8, `object_new(${count})'s header (its block ${block} bytes)`);
+    s.check(word(made) === 0n && Number(word(made + 8)) === (block - 32) / 16 && Number(word(made + 8)) >= count && word32(made + 16) === made + 24, `object_new(${count})'s record`);
+  }
+  const object = ex.object_new(powerAtLeast(8 + 24 + 4 * 16) - 8);
   const record = recordOf(object);
-  s.check(codeAt(record - 8) === 4 && askedAt(record - 8) === 104, `object_new's header`);
-  s.check(word(record) === 0n && word(record + 8) === 4n && word32(record + 16) === record + 40 && word(record + 24) === 0n && word(record + 32) === 0n, `object_new's record`);
+  let capacity = Number(word(record + 8));
   const view = new DataView(memory.buffer);
-  for (let k = 0; k < 64; k++) view.setUint8(record + 40 + k, (k * 37 + 11) & 255);
-  let capacity = 4;
+  for (let k = 0; k < capacity * 16; k++) view.setUint8(record + 24 + k, (k * 37 + 11) & 255);
   for (let round = 0; round < 2; round++) {
     const before = new Uint8Array(memory.buffer, word32(record + 16), capacity * 16).slice();
     ex.object_grow(record);
     const entries = word32(record + 16);
-    s.check(Number(word(record + 8)) === capacity * 2 && codeAt(entries - 8) === 5, `object_grow ${round}: capacity and kind`);
+    s.check(Number(word(record + 8)) === capacity * 2 && codeAt(entries - 8) === 5 && askedAt(entries - 8) === powerAtLeast(capacity * 32 + 8) - 8, `object_grow ${round}: capacity, kind and block`);
     s.check(new Uint8Array(memory.buffer, entries, capacity * 16).every((b, k) => b === before[k]), `object_grow ${round}: entries copied`);
     capacity *= 2;
   }

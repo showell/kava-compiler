@@ -291,11 +291,15 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   tombstones, never reclaimed in the city-maps lane).
   One plant is held as a stop node doesn't make: out-of-memory-string-loop,
   the runtime's out-of-memory message, until W8's frees make it a run.
-- `wasm/runtime/oracle/runtime.txt` departs from the seed in one place, on
+- `wasm/runtime/oracle/runtime.txt` departs from the seed in two places, on
   purpose: the allocator's bump stops with kava's out-of-memory message
   (and its text in the area) where the seed's wrapped its i32 or hit
-  `unreachable`; checks/compare_wasm_runtime.exe writes the port's version
-  of the file (runtime.ocaml.txt) for such a change.
+  `unreachable`; and Arrays' new and Objects' new and grow ask blocks that
+  are each a power of two, as every other caller of allocate does, so a
+  block's free files it under the class allocate takes it from (the seed's
+  112-byte object was filed under 64's and never taken again).
+  checks/compare_wasm_runtime.exe writes the port's version of the file
+  (runtime.ocaml.txt) for such a change.
 - `wasm/census.txt`: the trap census, one line per compiled program (its
   traps, how many checked and how many kept), written by the lowering.
   It is not an output checked against node: it is held byte for byte, so

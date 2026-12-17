@@ -826,23 +826,17 @@ let rec unboxed ctx kind : slots =
         [ (l, field) ])
     (Record_layout.order ctx.shared.facts.records (object_fields kind))
 
-(* A new object of [kind] (the runtime's new object, grown until its
-   entries hold the field set), each entry's key and each value (a key, its
+(* A new object of [kind] (the runtime's new object, with room for the
+   field set's entries), each entry's key and each value (a key, its
    field's kind and the local holding it) at its field's place
    (Record_layout). Left on the stack. *)
 let object_built ctx kind (values : (string * Value_kind.t * int) list) =
   let order = Record_layout.order ctx.shared.facts.records (object_fields kind) in
+  let count = List.length order in
+  i32_const ctx (Objects_runtime.asked_for_entries count);
   runtime_call ctx (Runtime.objects_offset + Runtime.new_object_routine);
   let o = new_local ctx kind in
   local_set ctx o;
-  let count = List.length order in
-  let room = ref Memory_layout.object_first_entries in
-  while !room < count do
-    local_get ctx o;
-    numeric ctx Numeric_op.I32_wrap_i64;
-    runtime_call ctx (Runtime.objects_offset + Runtime.grow_routine);
-    room := !room * 2
-  done;
   local_get ctx o;
   numeric ctx Numeric_op.I32_wrap_i64;
   add ctx (Wasm_instr.I64_const (Int64.of_int count));

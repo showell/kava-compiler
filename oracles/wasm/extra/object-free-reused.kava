@@ -1,0 +1,48 @@
+// object-free-reused.kava: objects and array literals freed at their
+// function's return, the function called 100,000 times from a loop whose
+// pass keeps an array (so Pass_reset proves no loop: each block goes by its
+// free), each block taken again by the next call. Every block the runtime
+// asks is a power of two, so its free files it under the class allocate
+// takes it from. Before, an object was 112 bytes (and an array literal of
+// five numbers 72), filed under 64's and never taken again: 1,024 pages here.
+// The run's pages are held (object-free-reused.kava.wasm-pages). Each
+// shape beside its near miss: an object of six keys fills its 128-byte
+// block exactly, one of seven takes 256; four items fill an array's least
+// room, five take a larger block.
+type Six = { a: number, b: number, c: number, d: number, e: number, s: string };
+type Seven = { a: number, b: number, c: number, d: number, e: number, f: number, s: string };
+
+function sixRead(w: Six): number {
+  return w.a + w.e;
+}
+
+function sevenRead(w: Seven): number {
+  return w.a + w.f;
+}
+
+function endsRead(xs: number[]): number {
+  return xs[0] + xs[xs.length - 1];
+}
+
+function once(i: i64): number {
+  const x: number = toNumber(i);
+  const six: Six = { a: x, b: 1, c: 2, d: 3, e: 4, s: "six" };
+  const seven: Seven = { a: x, b: 1, c: 2, d: 3, e: 4, f: 5, s: "seven" };
+  const fourItems: number[] = [x, 1, 2, 3];
+  const fiveItems: number[] = [x, 1, 2, 3, 4];
+  return sixRead(six) + sevenRead(seven) + endsRead(fourItems) + endsRead(fiveItems);
+}
+
+function main(): void {
+  const sums: number[] = [];
+  let t: number = 0;
+  for (let i: i64 = 0; i < 100000; i++) {
+    t = t + once(i);
+    if (i % 1000 === 0) {
+      sums.push(t);
+    }
+  }
+  console.log(t, sums.length);
+}
+
+main();

@@ -1,6 +1,7 @@
 (* The runtime's arrays: Arrays.roc's fifteen routines, ported line for line
    from roc-js-interpreter's wasm/roc/Arrays.roc and held byte for byte by
-   runtime.txt. An array is js-x86's: a block whose 8-byte header holds its
+   runtime.txt, but for one departure: new's block is a power of two, as
+   every items block is. An array is js-x86's: a block whose 8-byte header holds its
    kind code and the bytes asked, then the record (Memory_layout's record_*
    offsets: length, capacity, items' address), then room for its first
    items. A value that is one is NaN-boxed with the tag 0xFFFB and the
@@ -98,17 +99,22 @@ let inside_instructions ~record ~index =
     local_get index; num F64_eq; num I32_and ]
 
 (* new(count, shift, code): the record's room the count's items' bytes, at
-   least least_room, rounded up to 8; its block the header, the record and
-   the room, its header's kind code; its capacity the room's items. *)
+   least least_room, rounded up to 8; its block the least power of two
+   holding the header, the record and that room (class_payload_instructions,
+   so its free files it under the class allocate takes it from), the room
+   all of the block past the record; its header's kind code; its capacity
+   the room's items. *)
 let new_instructions allocate =
   let count = 0 and shift = 1 and code = 2 and room = 3 and asked = 4 and block_local = 5 in
   let record = 6 in
   instructions [
     [ local_get count; local_get shift; num I32_shl; local_tee room; i32_const Memory_layout.least_room;
       local_get room; i32_const Memory_layout.least_room; num I32_gt_u; Wasm_instr.Select;
-      i32_const 7; num I32_add; i32_const (-8); num I32_and; local_tee room ];
-    [ i32_const inline_room; num I32_add; local_tee asked; i32_const header; num I32_add;
-      call allocate; local_tee block_local ];
+      i32_const 7; num I32_add; i32_const (-8); num I32_and; i32_const (inline_room + header); num I32_add;
+      local_set asked ];
+    class_payload_instructions asked;
+    [ local_tee asked; i32_const inline_room; num I32_sub; local_set room; local_get asked;
+      i32_const header; num I32_add; call allocate; local_tee block_local ];
     [ local_get code; num I64_extend_i32_u; i64_const (Int64.of_int Memory_layout.kind_code_shift);
       num I64_shl; local_get asked; num I64_extend_i32_u; num I64_or; store_record_word 0 ];
     [ local_get block_local; i32_const header; num I32_add; local_tee record; local_get count;
