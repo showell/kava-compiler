@@ -214,22 +214,29 @@ and statement_returns_only gives (code : Ast.statement) : bool =
    that returns none, its `: void` written or found here. A function met
    again inside its own question returns what its other returns give. *)
 let is_valueless (state : State.t) variable : bool =
-  let rec valueless visiting variable =
-    List.mem variable visiting
+  (* The functions whose question is open, a table (the scan-in-walk lint):
+     each added while its returns are asked, removed after. *)
+  let visiting = Hashtbl.create 8 in
+  let rec valueless variable =
+    Hashtbl.mem visiting variable
     || match Hashtbl.find_opt state.untyped_bodies variable with
        | None -> false
-       | Some statements -> returns_only (gives_none (variable :: visiting)) statements
-  and gives_none visiting (value : Ast.expression) =
+       | Some statements ->
+         Hashtbl.replace visiting variable ();
+         let answer = returns_only gives_none statements in
+         Hashtbl.remove visiting variable;
+         answer
+  and gives_none (value : Ast.expression) =
     match value with
     | Undefined -> true
     | Call { callee = Name (_, Local { binding = callee; _ }, _); _ } -> (
       match State.variable_binding state callee with
       | Callable { result = Void_result; _ } -> true
-      | Callable { result = Untyped_result; _ } -> valueless visiting callee
+      | Callable { result = Untyped_result; _ } -> valueless callee
       | _ -> false)
     | _ -> false
   in
-  valueless [] variable
+  valueless variable
 
 let edits_span (span : Ast.span) : Edits.span = { start = span.start_offset; stop = span.end_offset }
 
