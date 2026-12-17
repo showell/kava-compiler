@@ -28,6 +28,24 @@ let held_opener_fault word (opener : Lexer.token_kind) =
     placed ^ ": " ^ call ^ ", which KavaScript doesn't allow: drop the parentheses"
   | _ -> if word = "inout" then "`inout` " ^ does else "`" ^ word ^ "` " ^ does ^ "; " ^ bare
 
+let loan_outside_call_fault st =
+  let back n =
+    if (S.at st :> int) < n then None
+    else begin
+      let index = ref (S.at st) in
+      for _ = 1 to n do index := Tokens.previous !index done;
+      Some (S.token_at st !index).kind
+    end
+  in
+  let is_named_loan : bool =
+    match (back 1, back 2, back 3) with Some (Punct "="), Some (Name _), Some (Name ("const" | "let" | "var")) -> true | _ -> false
+  in
+  if is_named_loan then
+    Refusal_kinds.said Unbuilt "a loan can't be given a name yet: pass `lent xs[k]` straight to a function's `lent` parameter, and write a helper with `lent` parameters where it is read twice"
+  else
+    Refusal_kinds.said Wrong
+      "a loan lives only for its call, so it can't be returned, stored, written in a literal or used as an operand: pass the loan to a function, and build a new value there"
+
 let word_cut st index = Edits.deletion (S.text st) { start = Tokens.start_offset (S.tokens st) index; stop = Tokens.end_offset (S.tokens st) index } Edits.Spaces_after
 
 let add_argument_hold st index (hold : Kava_types.hold) =

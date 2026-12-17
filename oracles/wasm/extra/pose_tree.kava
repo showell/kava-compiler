@@ -1,0 +1,108 @@
+// pose_tree.kava: the pose-tree frame of docs/ITEM_LOANS.md ("What a
+// pose-tree port needs"), the first program built on item loans
+// (`f(lent worlds[k])`): a tree of poses, each node's world pose its
+// parent's composed with its own, the parent read by index. Each frame turns
+// every local pose, composes the tree, and sums a bend per node and a placed
+// point per point; the run prints a checksum every few frames. Held to node
+// by the wasm compare and the programs compare.
+type Vec3 = { x: number, y: number, z: number };
+type Quat = { x: number, y: number, z: number, w: number };
+type Pose = { pos: Vec3, rot: Quat };
+
+function vec3Add(lent a: Vec3, lent b: Vec3): own Vec3 {
+  return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z };
+}
+
+function quatMul(lent a: Quat, lent b: Quat): own Quat {
+  return {
+    x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+    y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+    z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+    w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
+  };
+}
+
+function quatNormalize(lent q: Quat): own Quat {
+  const n: number = Math.sqrt(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w);
+  return { x: q.x / n, y: q.y / n, z: q.z / n, w: q.w / n };
+}
+
+// v rotated by q: q v q*, with v as a quaternion of no real part.
+function quatRotate(lent q: Quat, lent v: Vec3): own Vec3 {
+  const ix: number = q.w * v.x + q.y * v.z - q.z * v.y;
+  const iy: number = q.w * v.y + q.z * v.x - q.x * v.z;
+  const iz: number = q.w * v.z + q.x * v.y - q.y * v.x;
+  const iw: number = -q.x * v.x - q.y * v.y - q.z * v.z;
+  return {
+    x: ix * q.w + iw * -q.x + iy * -q.z - iz * -q.y,
+    y: iy * q.w + iw * -q.y + iz * -q.x - ix * -q.z,
+    z: iz * q.w + iw * -q.z + ix * -q.y - iy * -q.x,
+  };
+}
+
+function poseCompose(lent parent: Pose, lent local: Pose): own Pose {
+  return {
+    pos: vec3Add(lent parent.pos, quatRotate(lent parent.rot, lent local.pos)),
+    rot: quatNormalize(quatMul(lent parent.rot, lent local.rot)),
+  };
+}
+
+function turned(lent local: Pose, lent spin: Quat): own Pose {
+  return { pos: { x: local.pos.x, y: local.pos.y, z: local.pos.z }, rot: quatNormalize(quatMul(lent local.rot, lent spin)) };
+}
+
+function copied(lent p: Pose): own Pose {
+  return { pos: { x: p.pos.x, y: p.pos.y, z: p.pos.z }, rot: { x: p.rot.x, y: p.rot.y, z: p.rot.z, w: p.rot.w } };
+}
+
+function bend(lent w: Pose, lent axis: Vec3): number {
+  const turnedAxis: Vec3 = quatRotate(lent w.rot, lent axis);
+  return turnedAxis.x + 2 * turnedAxis.y + 3 * turnedAxis.z;
+}
+
+function placed(lent w: Pose, lent point: Vec3): number {
+  const at: Vec3 = vec3Add(lent w.pos, quatRotate(lent w.rot, lent point));
+  return at.x - at.y + 0.5 * at.z;
+}
+
+function frame(inout locals: Pose[], lent spins: Quat[], lent axes: Vec3[], lent points: Vec3[], inout worlds: Pose[]): number {
+  let sum: number = 0;
+  for (let i: i64 = 0; i < locals.length; i++) locals[i] = turned(lent locals[i], lent spins[i]);
+  worlds[0] = copied(lent locals[0]);
+  for (let i: i64 = 1; i < worlds.length; i++) worlds[i] = poseCompose(lent worlds[divTrunc(i - 1, 2)], lent locals[i]);
+  for (let i: i64 = 0; i < worlds.length; i++) sum = sum + bend(lent worlds[i], lent axes[i]);
+  for (let j: i64 = 0; j < points.length; j++) sum = sum + placed(lent worlds[j % worlds.length], lent points[j]);
+  return sum;
+}
+
+// The scene: NODES poses down a binary tree, each turned a little by its
+// own spin each frame, an axis per node, and POINTS points.
+function scene(inout locals: Pose[], inout spins: Quat[], inout axes: Vec3[], inout points: Vec3[], inout worlds: Pose[], nodes: i64, count: i64): void {
+  for (let i: i64 = 0; i < nodes; i++) {
+    const k: number = toNumber(i);
+    locals.push({ pos: { x: 0.5 + k * 0.01, y: 1, z: 0.25 * k }, rot: { x: 0, y: 0, z: 0, w: 1 } });
+    spins.push(quatNormalize({ x: 0.01 * k, y: 0.02, z: 0.005 * (k + 1), w: 1 }));
+    axes.push({ x: 1, y: 0.1 * k, z: 0 });
+    worlds.push({ pos: { x: 0, y: 0, z: 0 }, rot: { x: 0, y: 0, z: 0, w: 1 } });
+  }
+  for (let j: i64 = 0; j < count; j++) {
+    const k: number = toNumber(j);
+    points.push({ x: 0.1 * k, y: 0.2, z: 1 - 0.05 * k });
+  }
+}
+
+function main(): void {
+  own const locals: Pose[] = [];
+  own const spins: Quat[] = [];
+  own const axes: Vec3[] = [];
+  own const points: Vec3[] = [];
+  own const worlds: Pose[] = [];
+  scene(inout locals, inout spins, inout axes, inout points, inout worlds, 15, 40);
+  let total: number = 0;
+  for (let f: i64 = 1; f <= 60; f++) {
+    total = total + frame(inout locals, lent spins, lent axes, lent points, inout worlds);
+    if (f % 10 === 0) console.log("frame", f, "checksum", Math.round(total * 1000));
+  }
+}
+
+main();

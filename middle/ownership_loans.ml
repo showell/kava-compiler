@@ -40,6 +40,16 @@ let is_scalar_path (code : Ast.expression) (flow : flow) : bool =
   in
   Ownership_holds.is_value (shape code)
 
+(* Where an argument's text starts, through optional links too, so its
+   written hold can be read there. *)
+let rec start_place (code : Ast.expression) : Lexer.source_position option =
+  match code with
+  | Name (_, _, at) | New (_, _, at) -> Some at
+  | Member { receiver; _ } | Index { receiver; _ } | Optional_member { receiver; _ } | Optional_index { receiver; _ } -> start_place receiver
+  | Call { callee; _ } | Optional_call { callee; _ } -> start_place callee
+  | Chain inner -> start_place inner
+  | _ -> None
+
 let element_code (element : Ast.element) = match element with Single code | Spread (code, _) -> code
 
 let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : flow) =
@@ -49,7 +59,7 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
       match argument with
       | Spread _ -> ()
       | Single tree -> (
-        match Ownership_holds.first_place tree with
+        match start_place tree with
         | None -> ()
         | Some place -> (
           let hold = Ownership_names.argument_hold flow.walk place in

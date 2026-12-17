@@ -38,6 +38,8 @@
 oracles/middle/programs/benchmark_kava_programs/city.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/city.kava.out ["2", "10"]
 oracles/middle/programs/benchmark_kava_programs/fibonacci_bignum.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/fibonacci_bignum.kava.out ["1000"]
 oracles/middle/programs/benchmark_kava_programs/nibble_machine.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/nibble_machine.kava.out ["2"]
+# The first program on item loans (docs/ITEM_LOANS.md, B): the pose-tree frame.
+oracles/wasm/extra/pose_tree.kava fast console accepted oracles/programs-extra/expected/wasm/extra/pose_tree.kava.out
 oracles/programs-extra/inputs/benchmark_races/squares/race.program fast console accepted oracles/programs-extra/expected/benchmark_races/squares/race.program.out ["4", "20", "40", "7"]
 oracles/programs-extra/inputs/benchmark_races/squares/examples.program fast console accepted oracles/programs-extra/expected/benchmark_races/squares/examples.program.out ["##\n##", "#.#\n...\n#.#"]
 

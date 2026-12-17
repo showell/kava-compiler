@@ -2294,6 +2294,32 @@ let () =
     "found 5:12 wrong: `pop` changes `s.players` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
   ()
 
+(* ---- B, the loan written: where `lent` may stand, and how a path is read ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  pair "R5a: a loan given a name"
+    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst w = lent xs[0];\nconsole.log(w.x);\n"
+    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "reader 6:11 not built yet: a loan can't be given a name yet: pass `lent xs[k]` straight to a function's `lent` parameter, and write a helper with `lent` parameters where it is read twice";
+  pair "R5b: a loan returned"
+    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction first(lent ws: V[]): V {\n  return lent ws[0];\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(first(lent xs).x);\n"
+    "type V = { x: number, tags: number[] };\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction first(lent ws: V[]): number {\n  return one(lent ws[0]);\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(first(lent xs));\n"
+    "reader 6:10 wrong: a loan lives only for its call, so it can't be returned, stored, written in a literal or used as an operand: pass the loan to a function, and build a new value there";
+  pair "R8: a loan read with ?."
+    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nconsole.log(one(lent xs?.[0]));\n"
+    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nconsole.log(one(lent xs[0]));\n"
+    "found 5:22 wrong: `lent xs?.[0]` reads its array with `?.`: write `lent xs[k]`, since a typed array is never `undefined`";
+  ()
+
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)
 
 let () =

@@ -194,6 +194,7 @@ oracles/wasm/extra/outlining-return.kava	8 traps: 4 checked, 0 kept, 4 elided
 oracles/wasm/extra/outlining-runs-once.kava	19 traps: 12 checked, 0 kept, 7 elided
 oracles/wasm/extra/outlining-trap.kava	5 traps: 4 checked, 0 kept, 1 elided
 oracles/wasm/extra/outlining-written-some-paths.kava	5 traps: 1 checked, 0 kept, 4 elided
+oracles/wasm/extra/pose_tree.kava	25 traps: 13 checked, 2 kept, 10 elided
 oracles/wasm/extra/print-i64-edges.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/print-order.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/range-step-at-least.kava	1 traps: 1 checked, 0 kept, 0 elided

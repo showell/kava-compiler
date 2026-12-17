@@ -10,7 +10,7 @@ This is the design for lending an array's item to a call, `f(lent worlds[k])`, a
 | A2 | one call can't lend a loop's item and lend its array for change | built (Ownership_handlings.root_shared), in LANGUAGE.md 2.9 |
 | A3 | `inout` on a `const` number is refused | built as C's D4c |
 | A4 | for-of keeps its array unchanged while its item is live | built (middle/ownership_freeze.ml), in LANGUAGE.md 2.10 |
-| B | the loan, `f(lent xs[i])` | designed; not built |
+| B | the loan, `f(lent xs[i])` | built (middle/ownership_loans.ml), in LANGUAGE.md 2.10 |
 | C | no ownership words on numbers | built (middle/typing_hold_words.ml), in LANGUAGE.md 2.9 |
 
 A1 and A2 were built once, in the Roc seed, on a branch that never merged, so the oracles hold today's rules without them. The reviews of that build are folded into A1 below.
@@ -171,6 +171,10 @@ A loan reads in place: one bounds test and one load, with no copy. The cost chec
 | R10 | the root is a callback's item, or (until A4) a loop's | 2 | loop by index, `f(lent rows[i][k])` |
 
 Every fix chain ends in a program that compiles: R2's fix meets T1 or T5, whose fixes compile; R3's meets today's `lent-changed` refusal (`refused/lent-changed.kava`) and then R3i; R4 is reached only by owned and parameter roots, since R10 bars loop items.
+
+### As built
+
+middle/ownership_loans.ml holds checks 1, 3 and 4 and R2-R10 (R5a and R5b are the reader's, where `lent` stands outside a call's argument); check 2 is C's D2 in the type rules, so a path the rules know reaches a scalar is left to it. A loop's item may be a loan's root, since A4 freezes it; a callback's item may not (R10). The freeze reads Ownership_freeze, A4's one home of what changes a path, and adds R passed `inout` or `own` beside the loan, R given a new value, and a closure in the call that names R. Each accepted loan's item reads, and each item read passed bare to a `lent` parameter, go to the type rules in Ownership_facts.found (`loans`, `bare_items`; `kava-found 1` prints neither): the first are read as lent, with the item's type and its bounds trap, and the second are told to lend (R1's first message). The pose-tree frame above is oracles/wasm/extra/pose_tree.kava, held to node by the wasm compare and the programs compare; strip, wasm and node agree.
 
 ### Tests
 

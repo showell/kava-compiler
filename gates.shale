@@ -141,7 +141,9 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- at 2 10; so POISONED, NO CRASHES and TRAPS.
 -- 277 became 278: the bank race's kava contestant, oracles/wasm/extra/bank.kava
 -- at 100000; so POISONED, NO CRASHES and TRAPS.
-const WASM_RUNS = "WASM RUNS: 274 of 278 run and match; 4 refused not compiled yet; 0 differ"
+-- 278 + 1 = 279, 274 + 1 = 275: item loans' pose-tree frame,
+-- oracles/wasm/extra/pose_tree.kava; so POISONED, NO CRASHES and TRAPS.
+const WASM_RUNS = "WASM RUNS: 275 of 279 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -160,7 +162,8 @@ const WASM_PAGES = "PAGES: 77 of 81 at or below Roc; 4 above (campfire_digest.ka
 -- which); sort-scratch-poison.kava holds the sort's scratch zeroed before
 -- its free.
 -- 272 became 273: city.kava (WASM_RUNS). 273 became 274: bank.kava.
-const WASM_POISONED = "POISONED: 274 of 274 run and match under the poisoned free"
+-- 274 + 1 = 275: pose_tree.kava (WASM_RUNS).
+const WASM_POISONED = "POISONED: 275 of 275 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -181,7 +184,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- 1469 became 1479: the city-maps lane's ten plants.
 -- 1479 became 1483: the city-sort lane's four sort plants.
 -- 1483 became 1484: city.kava. 1484 became 1485: bank.kava.
-const WASM_NO_CRASHES = "NO CRASHES: 1485 of 1485 programs kava accepts compile or are refused by name"
+-- 1485 + 1 = 1486: pose_tree.kava.
+const WASM_NO_CRASHES = "NO CRASHES: 1486 of 1486 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -227,7 +231,9 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- traps (118 checked, 20 elided).
 -- 2446 became 2486, 1800 checked 1832, 498 elided 506: bank.kava's 40
 -- traps (32 checked, 8 elided).
-const WASM_TRAPS = "TRAPS: 2486 of 2486 recorded; 1832 checked, 148 kept; 0 moved, 506 elided"
+-- 2486 + 25 = 2511 recorded (1832 + 13 = 1845 checked, 148 + 2 = 150 kept,
+-- 506 + 10 = 516 elided): pose_tree.kava's 25 traps (oracles/wasm/census.txt).
+const WASM_TRAPS = "TRAPS: 2511 of 2511 recorded; 1845 checked, 150 kept; 0 moved, 516 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 const WASM_RUNTIME_RUN = "validated 13 of 13 modules; ran 6690 of 6690 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
@@ -533,7 +539,9 @@ end
 -- middle, their strips run on node and on the VM against node's written
 -- output. Held exactly; about 11 s. The slow tier is on demand
 -- (scripts/programs_compare_slow.shale; docs/GATES.md).
-const PROGRAMS = "programs: 33 of 33 match (24 console, 9 canvas); 2 refused as expected (1 typing, 1 defaults); 0 fail"
+-- 33 + 1 = 34 matched, 24 + 1 = 25 console: item loans' pose-tree frame,
+-- oracles/wasm/extra/pose_tree.kava.
+const PROGRAMS = "programs: 34 of 34 match (25 console, 9 canvas); 2 refused as expected (1 typing, 1 defaults); 0 fail"
 function programs()
   local r = run({"shale", "scripts/programs_compare.shale"}, {timeout_ms = 300000, tail = 40})
   local m = re_find(r.out, "programs: [^\n]*")

@@ -303,7 +303,7 @@ A closure that takes an owned value owns it and may run again, so it can't hand 
 
 `take` is kava's method on a Map and an Array, plain JavaScript in meaning: a Map's `take(k)` is `get` then `delete`, and an Array's `take(i)` is `xs.splice(i, 1)[0]`. A program may not declare a method named `take` (`refused/take-method-named.kava`), and it is called with its arguments at once (`refused/take-optional.kava`).
 
-The loan of one item, `f(lent xs[i])`, and the fixes to these rules it rests on, are designed in [ITEM_LOANS.md](ITEM_LOANS.md) (section 3, "Index reads of arrays and records").
+**[Status: Built]** **The loan of one item, `f(lent xs[i])`** (ITEM_LOANS.md, B): an argument written `lent R` and a chain of `[e]` and `.f`, with at least one `[e]`, goes to a declared function's `lent` parameter with no copy, its root `R` held by the calling function (an owned local, an `own`, `inout` or `lent` parameter) or a for-of's item, and nothing else in the call changes `R` (`inout R`, `own R`, a store or a changing method on it, a new value for it, a closure naming it). A path of fields alone (`lent p.pos`) needs a held root too. A bare item read of an array whose items can change is refused, saying to lend it; a loan can't be named, returned, stored or used as an operand; a method or a value callee, `?.`, a Map's `get` and a callback's item as root are refused by name. Lending a scalar item is C's (drop `lent`). test/test_middle.ml holds each beside its fix; oracles/wasm/extra/pose_tree.kava is the first program on it.
 
 ### 2.11 Cost claims
 
@@ -566,7 +566,7 @@ Plain ES `import` and `export` between `.kava` files is the only module system, 
 
 ### Index reads of arrays and records
 
-**[Status: Built]** An index read of an array of scalars, or of records whose fields are all scalars (section 2.6). **[Status: Decided]** One into an array of arrays, or of records with a field that can change, stays refused, since the item would be shared, except in the proved loop-counter pattern: `for (let i = 0; i < xs.length; i++)` over that same array, with `i` not reassigned in the body. Today every such read is refused (`refused/array-item-read.kava`).
+**[Status: Built]** An index read of an array of scalars, or of records whose fields are all scalars (section 2.6), and an item loan, `f(lent xs[i])` (section 2.10). **[Status: Decided]** Any other one into an array of arrays, or of records with a field that can change, stays refused, since the item would be shared, except in the proved loop-counter pattern: `for (let i = 0; i < xs.length; i++)` over that same array, with `i` not reassigned in the body. Today every such read is refused (`refused/array-item-read.kava`).
 
 **[Status: Decided]** The loan of one item, `f(lent xs[i])`, is designed in [ITEM_LOANS.md](ITEM_LOANS.md), with its decided questions: field loans from a plain root come under its root rule, and a bare read of a record whose fields are all scalars, which is a loan (below), will be written as one, `lent`, or as an explicit copy, in a later lane.
 

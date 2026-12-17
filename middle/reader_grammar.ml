@@ -330,6 +330,7 @@ and term st stop =
     S.set_place st (Tokens.next site);
     arrow_rest st ~parameters:[ parameter ] ~stop ~site
   | Name "own" when is_held && (S.previous_token st).kind = Punct "=" -> Reader_holds.assigned_handover st
+  | Name "lent" when is_held -> S.refuse st (Reader_holds.loan_outside_call_fault st)
   | Name (("own" | "lent" | "inout") as word) when is_held -> S.refuse st ("`" ^ word ^ "` goes before a parameter or a call's argument")
   | Name word when Reader_holds.is_held_opener st word -> S.refuse st (Reader_holds.held_opener_fault word next.kind)
   | Name word when Reader_words.is_keyword word -> S.advance st

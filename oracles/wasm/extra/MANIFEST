@@ -74,6 +74,7 @@ outlining-return.kava
 outlining-runs-once.kava
 outlining-trap.kava
 outlining-written-some-paths.kava
+pose_tree.kava
 print-i64-edges.kava
 print-order.kava
 range-step-at-least.kava
