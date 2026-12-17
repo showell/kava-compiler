@@ -123,6 +123,14 @@ let copied ctx (v : value) : value =
 (* [v] kept as it is now, when [later] could write what it reads. *)
 let kept ctx (v : value) ~(later : expression) : value = if writes later then copied ctx v else v
 
+(* For each argument, whether one after it writes (or is a spread): taken
+   once from the end, not by a scan of the rest at each argument. *)
+let writes_later (arguments : element list) : bool list =
+  snd
+    (List.fold_left
+       (fun (seen, laters) argument -> (seen || (match argument with Single e -> writes e | Spread _ -> true), seen :: laters))
+       (false, []) (List.rev arguments))
+
 let overflow_message ctx trap =
   match ctx.census.messages trap with Trap_texts.Overflow_message s -> s | _ -> kava_bug "an overflow trap with no overflow message"
 
@@ -278,15 +286,16 @@ let rec expression ctx (e : expression) : value =
    writes, then the call; its result's register, or Nothing for a void. *)
 and called ctx (f : callee) arguments position : value =
   if List.length arguments <> List.length f.parameters then refuse "a call with other than one argument for each parameter" (Some position);
-  let rec values acc = function
-    | [] -> List.rev acc
-    | Spread (_, p) :: _ -> refuse "a call with a spread argument" (Some p)
-    | Single e :: rest ->
+  let rec values acc laters arguments =
+    match (arguments, laters) with
+    | [], _ -> List.rev acc
+    | Spread (_, p) :: _, _ -> refuse "a call with a spread argument" (Some p)
+    | Single e :: rest, later :: laters ->
         let v = expression ctx e in
-        let later = List.exists (function Single e -> writes e | Spread _ -> true) rest in
-        values ((if later then copied ctx v else v) :: acc) rest
+        values ((if later then copied ctx v else v) :: acc) laters rest
+    | Single _ :: _, [] -> invalid_arg "Walk: an argument with no later-writes flag"
   in
-  let arguments = Long_lists.map (fun (c, v) -> as_register ctx c v) (Long_lists.combine f.parameters (values [] arguments)) in
+  let arguments = Long_lists.map (fun (c, v) -> as_register ctx c v) (Long_lists.combine f.parameters (values [] (writes_later arguments) arguments)) in
   match Ir.call ctx.ir f.label arguments ~result:f.result with Some r -> of_register r | None -> Nothing
 
 (* [run ()], where [e] is an integer: a number's or another kind's is X3's. *)
@@ -384,22 +393,23 @@ and conditional ctx e test yes no : value =
    written; one space between, then a line break. Adjacent texts are
    joined when compiling. *)
 let printed ctx (arguments : element list) position =
-  let rec values acc = function
-    | [] -> List.rev acc
-    | Spread (_, p) :: _ -> refuse "console.log of a spread argument" (Some p)
-    | Single (Text s) :: rest -> values (`Text s :: acc) rest
-    | Single e :: rest ->
+  let rec values acc laters arguments =
+    match (arguments, laters) with
+    | [], _ -> List.rev acc
+    | Spread (_, p) :: _, _ -> refuse "console.log of a spread argument" (Some p)
+    | Single (Text s) :: rest, _ :: laters -> values (`Text s :: acc) laters rest
+    | Single _ :: _, [] -> invalid_arg "Walk: an argument with no later-writes flag"
+    | Single e :: rest, later :: laters ->
         (* A step's or an assignment's kind is its binding's (None here);
            the walk refuses any other kind where it reads one. *)
         (match Node_kinds.natural ctx.facts e with
          | Some (Value_kind.Integer | Value_kind.Boolean) | None -> ()
          | Some _ -> refuse "console.log of anything but integers, booleans and string literals" (match expression_place e with Some p -> Some p | None -> Some position));
         let v = expression ctx e in
-        let later = List.exists (function Single e -> writes e | Spread _ -> true) rest in
         let v = if later then copied ctx v else v in
-        values (`Value v :: acc) rest
+        values (`Value v :: acc) laters rest
   in
-  let pieces = values [] arguments in
+  let pieces = values [] (writes_later arguments) arguments in
   let pending = Buffer.create 16 in
   let flush () = if Buffer.length pending > 0 then begin Ir.print_text ctx.ir (Buffer.contents pending); Buffer.clear pending end in
   List.iteri
