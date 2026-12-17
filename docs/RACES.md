@@ -120,7 +120,7 @@ kava-compiler city-residents 59f1a443 (Q8, an `): own` result bound to a plain n
 | rocco, 60,000 rounds | defaults | 1.48 s (13.5%) | 1.21 s (24.0%) | 18% faster, inside the spread |
 
 - **City:** both programs changed, so this verdict does not compare with the earlier city entry's (51% and 58% faster); it is the race as it now stands. Still the middle size: the full size waits on kava-wasm's frees (string counts, then records and arrays no owner holds).
-- **Rocco did not slow down:** its kava module changed (34,806 to 34,299 bytes), so it was timed against master's module on the prod box, 9 rounds, `time_wasm_modules.shale`: 10% slower under `--no-liftoff` and 5% under the defaults, each inside spreads of 65% and 24%. The exact count settles it: at 3,000 rounds the branch executes 1,313,999,809 instructions against master's 1,307,996,809, 0.46% more. The 44% above, against a44ff4a6's 27%, is this box's noise at about one second a run, not the change; rocco's full-size verdict still needs repeated runs.
+- **Rocco did not slow down:** its kava module changed (34,806 to 34,299 bytes), so it was timed against master's module on the prod box, 9 rounds, `time_wasm_modules.shale`: 10% slower under `--no-liftoff` and 5% under the defaults, each inside spreads of 65% and 24%. The exact count settles it: at 3,000 rounds the branch executes 1,313,999,809 instructions against master's 1,307,996,809, 0.46% more. The 44% above, against a44ff4a6's 27%, is the prod box's noise today at about one second a run, not the change; rocco's full-size verdict still needs repeated runs.
 
 ### Rocco against Roc, full size, on the prod box, after wrapped remainders and per-site inlining (2026-12-17)
 
