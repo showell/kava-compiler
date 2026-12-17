@@ -43,7 +43,10 @@ module B = Program_facts.Binding_table
    it takes, in order. *)
 type walk = { name : Binding.t; array : Binding.t; items : expression list }
 
-type t = { items : expression list B.t; walks : (int, walk) Hashtbl.t  (* by the for-of's position's offset *) }
+(* The walks by their name's binding alone, no offset: a walk's name is
+   written by nothing but its head (Local_writes counts that one write), so
+   a name binding belongs to one for-of. walked checks the array too. *)
+type t = { items : expression list B.t; walks : walk B.t }
 
 (* Whether [binding] is an i32[] or an i64[]. *)
 let is_integer_array facts binding : bool =
@@ -109,9 +112,14 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
      allows it, and as a Name; and the passes, a candidate given to a
      parameter. *)
   let allowed = B.create 16 and namings = B.create 16 and passes = ref [] in
-  let counted table b = B.replace table b (1 + Option.value ~default:0 (B.find_opt table b)) in
   let candidate_name (e : expression) = match e with Name (_, Local { binding; _ }, _) when is_candidate binding -> Some binding | _ -> None in
-  let allow (e : expression) = Option.iter (counted allowed) (candidate_name e) in
+  (* Each allow is given the very child Tree_nodes pushes for that parent
+     (a for-of's iterable, an Index's or a Member's receiver, a call's
+     Single argument), so each allowed naming is also met once as a Name
+     and the two counts agree. An allow given a grandchild would count a
+     naming Tree_nodes meets under another parent, and the equality would
+     no longer mean "every naming allowed". *)
+  let allow (e : expression) = Option.iter (Program_facts.count_one allowed) (candidate_name e) in
   Tree_nodes.iter
     (function
       | Tree_nodes.A_statement (For_of { iterable; _ }) -> allow iterable
@@ -123,11 +131,11 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
               match argument with
               | Single a -> (
                   match candidate_name a with
-                  | Some b -> counted allowed b; passes := (b, g, i) :: !passes
+                  | Some b -> Program_facts.count_one allowed b; passes := (b, g, i) :: !passes
                   | None -> ())
               | Spread _ -> ())
             arguments
-      | Tree_nodes.An_expression e -> Option.iter (counted namings) (candidate_name e)
+      | Tree_nodes.An_expression e -> Option.iter (Program_facts.count_one namings) (candidate_name e)
       | _ -> ())
     statements;
   let dropped = B.create 16 in
@@ -201,12 +209,12 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
   done;
   (* Each for-of over such an array whose name nothing but its head writes
      (its one write, Bound). *)
-  let walks = Hashtbl.create 8 in
+  let walks = B.create 8 in
   Tree_nodes.iter
     (function
-      | Tree_nodes.A_statement (For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); position; _ })
+      | Tree_nodes.A_statement (For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); _ })
         when B.find_opt writes name = Some 1 -> (
-          match B.find_opt items a with Some list -> Hashtbl.replace walks position.offset { name; array = a; items = list } | None -> ())
+          match B.find_opt items a with Some list -> B.replace walks name { name; array = a; items = list } | None -> ())
       | _ -> ())
     statements;
   { items; walks }
@@ -221,10 +229,8 @@ let items t binding = B.find_opt t.items binding
    Unrolled_loops (x read as each item) both ask it. *)
 let walked t (s : statement) =
   match s with
-  | For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); position; _ } -> (
-      (* Keyed by offset, so the walk is checked against the loop itself: a
-         for-of sharing the offset of another names other bindings. *)
-      match Hashtbl.find_opt t.walks position.offset with
-      | Some walk when Binding.compare walk.name name = 0 && Binding.compare walk.array a = 0 -> Some walk
+  | For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); _ } -> (
+      match B.find_opt t.walks name with
+      | Some walk when Binding.compare walk.array a = 0 -> Some walk
       | Some _ | None -> None)
   | _ -> None

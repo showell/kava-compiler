@@ -250,6 +250,11 @@ let () =
   check "Constant_arrays: ps pushed at its for-of's naming's offset drops it" (items_with (plant sum) (renamed pushed)) "none";
   check "near miss: its length read there keeps it" (items_with (plant sum) (renamed length_of)) "3 items";
   check "near miss: nothing added" (items_with (plant sum) (fun _ -> [])) "3 items";
+  check "Constant_arrays: ps read inside a function nested in main (a capture) drops it"
+    (array_items (plant (sum ^ " function g(): i64 { return ps[0]; } t = t + g();")) "ps") "none";
+  check "near miss: the same read in main itself" (array_items (plant (sum ^ " t = t + ps[0];")) "ps") "3 items";
+  check "Constant_arrays: allowed namings nested in allowed parents, each counted once"
+    (array_items (plant (sum ^ " t = t + ps[ps[ps.length - 3]];")) "ps") "3 items";
   let with_qs = plant (sum ^ " const qs: i64[] = [4, 5]; qs.push(6); t = t + qs.length;") in
   check "Unrolled_loops: a twin for-of at one offset by another name is kept" (twin_plans with_qs) "3 items; kept";
   check "Call_graph: tick named as a value at its call's offset is not direct" (direct_with (fun callee -> [ Ast.Expression callee ])) "not direct";

@@ -53,18 +53,16 @@ let most_nodes = 480
 
 type plan = { name : Binding.t; items : expression list }
 
-(* A for-of's key: its position's offset with its name's and its array's
-   bindings, so two for-ofs sharing an offset (a desugaring's) are one key
-   only when they walk one array by one name. *)
-type key = int * int * int
-
-let loop_key (s : statement) : key option =
+(* A for-of's name and array, its plan's key: the name's binding alone,
+   no offset. A for-of planned is one Constant_arrays walks, whose name is
+   written by nothing but its head, so a name binding belongs to one
+   for-of; its array is kept with the plan and checked when it is read. *)
+let loop_names (s : statement) : (Binding.t * Binding.t) option =
   match s with
-  | For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = array; _ }, _); position; _ } ->
-      Some (position.offset, Binding.to_int name, Binding.to_int array)
+  | For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = array; _ }, _); _ } -> Some (name, array)
   | _ -> None
 
-type t = { plans : (key, plan) Hashtbl.t }
+type t = { plans : (Binding.t * plan) B.t }  (* by the name's binding: its array and its plan *)
 
 (* Whether [body] holds a form the header refuses (its shape alone). *)
 let holds_a_refused_form (body : statement) : bool =
@@ -101,12 +99,12 @@ let holds_a_frees_fact frees (s : statement) (body : statement) : bool =
       !found
 
 let of_program ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (statements : statement list) : t =
-  let plans = Hashtbl.create 8 and decided = Hashtbl.create 8 and function_sizes = B.create 8 in
+  let plans = B.create 8 and decided = B.create 8 and function_sizes = B.create 8 in
   (* The plan of for-of [s], decided once. *)
   let rec planned (s : statement) =
-    match s, loop_key s, Constant_arrays.walked arrays s with
-    | For_of { labels = []; body; _ }, Some key, Some { name; items; _ } -> (
-        match Hashtbl.find_opt decided key with
+    match s, loop_names s, Constant_arrays.walked arrays s with
+    | For_of { labels = []; body; _ }, Some (named, array), Some { name; items; _ } -> (
+        match B.find_opt decided named with
         | Some answer -> answer
         | None ->
             let answer =
@@ -117,8 +115,8 @@ let of_program ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (st
               then Some { name; items }
               else None
             in
-            Hashtbl.replace decided key answer;
-            Option.iter (fun p -> Hashtbl.replace plans key p) answer;
+            B.replace decided named answer;
+            Option.iter (fun p -> B.replace plans named (array, p)) answer;
             answer)
     | _ -> None
   (* [statements]' size where they land: their nodes, each inlined callee's
@@ -153,4 +151,9 @@ let of_program ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (st
 
 (* The plan of for-of [s] when it is unrolled, else None. *)
 let plan t (s : statement) =
-  match loop_key s with Some key -> Hashtbl.find_opt t.plans key | None -> None
+  match loop_names s with
+  | Some (name, array) -> (
+      match B.find_opt t.plans name with
+      | Some (planned_array, p) when Binding.compare planned_array array = 0 -> Some p
+      | Some _ | None -> None)
+  | None -> None

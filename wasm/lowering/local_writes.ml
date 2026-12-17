@@ -33,8 +33,10 @@ type write =
    [wrote] with its binding. *)
 let iter ?(each = fun (_ : Tree_nodes.node) -> ()) (wrote : Binding.t -> write -> unit) (statements : statement list) =
   (* The declarators' own leaves met as statements and not yet as patterns,
-     each removed when met: Tree_nodes visits a Declare's patterns right
-     after it, so the list stays as short as the declarators pending. *)
+     each removed when met. Tree_nodes visits a Declare's patterns after it
+     but not all right after: for `let a = e1, b = e2` it visits b's
+     pattern, then e2's nodes, then a's pattern. So the list holds the
+     leaves of the Declares still being walked, a's while e2 is. *)
   let declared = ref [] in
   let rec removed_once leaf = function
     | [] -> None

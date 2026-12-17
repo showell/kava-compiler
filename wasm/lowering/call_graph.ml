@@ -103,12 +103,11 @@ let direct_functions (facts : Program_facts.t) (program : program) =
      keyed by offset: a tree whose Name nodes share an offset (a
      desugaring's) can't hide a value naming behind a callee. *)
   let named = B.create 16 and called = B.create 16 and calls = B.create 16 in
-  let counted table binding = B.replace table binding (1 + Option.value ~default:0 (B.find_opt table binding)) in
   Tree_nodes.iter
     (function
-      | Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) when B.mem facts.functions binding -> counted named binding
+      | Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) when B.mem facts.functions binding -> Program_facts.count_one named binding
       | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding; _ }, _); arguments; _ }) when B.mem facts.functions binding ->
-          counted called binding;
+          Program_facts.count_one called binding;
           B.replace calls binding (arguments :: Option.value ~default:[] (B.find_opt calls binding))
       | _ -> ())
     program.statements;

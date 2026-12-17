@@ -12,6 +12,10 @@ module Binding_table = Hashtbl.Make (struct
   let hash b = Hashtbl.hash (Binding.to_int b)
 end)
 
+(* One more for [binding] in a table of counts: the one home of counting
+   namings per binding (Call_graph, Constant_arrays). *)
+let count_one (counts : int Binding_table.t) binding = Binding_table.replace counts binding (1 + Option.value ~default:0 (Binding_table.find_opt counts binding))
+
 (* A table keyed by node identity (physical equality), hashed by the
    node's place where it has one (constant work a node, where a whole
    node's hash would read only its first few levels and collide down a
