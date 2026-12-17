@@ -836,7 +836,9 @@ let slots_copied ctx (src : slots) (dst : slots) =
     (* A source slot that is another slot of the destination (`pair = { a:
        pair.b, b: pair.a }`) is read before any is written: all through new
        locals. *)
-    let crosses = List.exists2 (fun (s, _) (d, _) -> s <> d && List.exists (fun (x, _) -> x = s) dst) src dst in
+    let in_dst = Hashtbl.create 16 in
+    List.iter (fun (x, _) -> Hashtbl.replace in_dst x ()) dst;
+    let crosses = List.exists2 (fun (s, _) (d, _) -> s <> d && Hashtbl.mem in_dst s) src dst in
     let src =
       if not crosses then src
       else Long_lists.map (fun (s, k) -> let t = new_local ctx k in local_get ctx s; local_set ctx t; (t, k)) src
