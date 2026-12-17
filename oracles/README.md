@@ -285,6 +285,10 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   with an earlier answer written `{"ref": [frame, call]}`, and a number JSON
   can't write given as its text, such as `"NaN"`). checks/wasm_pages.mjs
   drives those calls against node over the strip.
+  A plant may hold its pages after the run in a `.wasm-pages` beside it
+  (one number), which checks/wasm_programs.mjs holds it at or below:
+  map-memory-drop (Maps made and dropped, freed) and map-churn (a Map's
+  tombstones, never reclaimed in the city-maps lane).
   One plant is held as a stop node doesn't make: out-of-memory-string-loop,
   the runtime's out-of-memory message, until W8's frees make it a run.
 - `wasm/runtime/oracle/runtime.txt` departs from the seed in one place, on
