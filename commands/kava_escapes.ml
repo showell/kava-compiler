@@ -23,6 +23,14 @@ let () =
           print_string (Wasm_lowering.Escapes.dump escapes);
           print_string (Wasm_lowering.Owned_frees.dump (Wasm_lowering.Owned_frees.of_program read facts escapes) escapes);
           print_string (Wasm_lowering.Liveness.dump (Wasm_lowering.Liveness.of_program read facts escapes));
+          (let owned = Wasm_lowering.Owned_frees.of_program read facts escapes in
+           let scalars = Wasm_lowering.Scalar_sites.of_program ~is_owner:(Wasm_lowering.Owned_frees.is_owner owned) read facts escapes in
+           Printf.printf "proved loops %d\n" (Wasm_lowering.Pass_reset.proved_count (Wasm_lowering.Pass_reset.proved_loops read facts escapes scalars)));
+          (let values = Wasm_lowering.Value_records.of_program read facts in
+           let owned = Wasm_lowering.Owned_frees.of_program read facts escapes in
+           let scalars = Wasm_lowering.Scalar_sites.of_program ~is_owner:(Wasm_lowering.Owned_frees.is_owner owned) ~counted:true read facts escapes in
+           let passes = Wasm_lowering.Pass_reset.proved_loops read facts escapes scalars in
+           print_string (Wasm_lowering.String_counts.dump facts (Wasm_lowering.String_counts.of_program read facts ~escapes ~passes ~scalars ~owned ~values)));
           match Wasm_lowering.Lower_exports.page_checked facts escapes with
           | Ok () -> print_endline "page contract: kept"
           | Error refusal -> print_endline ("page contract: " ^ Wasm_lowering.Lower_refusals.text refusal))

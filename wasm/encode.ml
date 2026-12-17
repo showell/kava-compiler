@@ -75,6 +75,7 @@ let load_opcode (load : Memory_access.load_op) =
   | I64_load -> 0x29
   | F64_load -> 0x2B
   | I32_load8_u -> 0x2D
+  | I64_load32_u -> 0x35
 
 let store_opcode (store : Memory_access.store_op) =
   match store with

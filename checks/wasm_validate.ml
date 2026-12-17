@@ -191,6 +191,7 @@ let every_instruction_module =
     I32_const (i32 0); load I64_load ~align:3 ~offset:8; Drop;
     I32_const (i32 0); load F64_load ~align:3 ~offset:8; Drop;
     I32_const (i32 0); load I32_load8_u ~align:0 ~offset:0; Drop;
+    I32_const (i32 0); load I64_load32_u ~align:2 ~offset:0; Drop;
     I32_const (i32 0); I32_const (i32 1); store I32_store ~align:2 ~offset:4;
     I32_const (i32 0); I64_const 1L; store I64_store ~align:3 ~offset:8;
     I32_const (i32 0); F64_const 1.0; store F64_store ~align:3 ~offset:8;

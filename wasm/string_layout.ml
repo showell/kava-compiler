@@ -6,6 +6,11 @@
    the low 32, so i32.wrap_i64 unboxes it. *)
 
 let bytes_offset = 0
+(* The high 32 bits of the count of bytes' word: the string's holders past
+   its first (Frees_runtime's counts). Every routine reads the count of
+   bytes as the low i32 and writes the word whole, its high half 0, so a
+   string is born with one holder. *)
+let count_offset = 4
 let units_offset = 8
 let text_offset = 16
 

@@ -22,8 +22,10 @@
 type t
 
 (* The one entry. *)
-(* [is_owner]: an owner (Owned_frees), whose literal is never replaced. *)
-val of_program : ?is_owner:(Binding.t -> bool) -> Kava_program.read -> Program_facts.t -> Escapes.t -> t
+(* [is_owner]: an owner (Owned_frees), whose literal is never replaced.
+   [counted]: the module counts strings (String_counts), so a literal whose
+   record has a string field is never replaced. *)
+val of_program : ?is_owner:(Binding.t -> bool) -> ?counted:bool -> Kava_program.read -> Program_facts.t -> Escapes.t -> t
 
 (* Whether [e] is a replaced literal (the node itself). *)
 val is_replaced : t -> Ast.expression -> bool

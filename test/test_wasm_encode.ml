@@ -131,6 +131,7 @@ let instructions () =
     Load (Memory_access.load I64_load ~align:3 ~offset:8), "29 03 08";
     Load (Memory_access.load F64_load ~align:3 ~offset:0), "2b 03 00";
     Load (Memory_access.load I32_load8_u ~align:0 ~offset:1), "2d 00 01";
+    Load (Memory_access.load I64_load32_u ~align:2 ~offset:0), "35 02 00";
     Store (Memory_access.store I32_store ~align:2 ~offset:4), "36 02 04";
     Store (Memory_access.store I64_store ~align:3 ~offset:16), "37 03 10";
     Store (Memory_access.store F64_store ~align:3 ~offset:24), "39 03 18";

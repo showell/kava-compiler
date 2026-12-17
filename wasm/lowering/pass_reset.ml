@@ -89,6 +89,16 @@ let declared w (pattern : pattern) =
   | Leaf (To_name (_, Local { binding; _ }, _)) -> B.replace w.bindings binding (w.name, w.node)
   | _ -> met w Off_list
 
+(* A new string: an allocating site's, not a call's answer or a read; or a
+   constant, which is never counted. *)
+let is_new_text w (e : expression) : bool =
+  match e with
+  | Text _ | Template (_, [], _) -> true  (* a constant: never counted *)
+  | _ ->
+  match Escapes.site_at w.escapes e with
+  | Some { form = Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade; _ } -> true
+  | _ -> false
+
 (* The allow-list of a pass's expressions. *)
 let rec expression w (e : expression) =
   if Escapes.site_index w.escapes e <> None && not (Scalar_sites.is_replaced w.scalars e) then met w (Site e);
@@ -106,6 +116,20 @@ let rec expression w (e : expression) =
 and plain_expression w (e : expression) =
   let each = List.iter (expression w) in
   let elements items = List.iter (function Single x -> expression w x | Spread _ -> met w Off_list) items in
+  (* A string a store keeps (a field, an item, a literal's part, a push)
+     takes a unit of its count (String_counts); a block the pass made and
+     hands back would take that unit with it, so the string would never be
+     freed. Only a new string, the pass's own, is stored. *)
+  let kept (x : expression) =
+    if Node_kinds.natural w.facts x = Some Value_kind.Text && not (is_new_text w x) then met w Off_list
+  in
+  (match e with
+   | Assign { target = To_member _ | To_index _; value; _ } -> kept value
+   | Array_lit (items, _) -> List.iter (function Single x -> kept x | Spread _ -> ()) items
+   | Object_lit parts -> List.iter (function Field { value; _ } -> kept value | Object_spread _ -> ()) parts
+   | Call { callee = Member { key = "push" | "unshift"; _ }; arguments; _ } -> List.iter (function Single x -> kept x | Spread _ -> ()) arguments
+   | Call { callee = Member { receiver; key = "slice"; _ }; _ } when Node_kinds.natural w.facts receiver = Some (Value_kind.Array Kava_types.Text) -> met w Off_list
+   | _ -> ());
   match e with
   | Number _ | Boolean _ | Text _ | Null | Undefined -> ()
   | Name (_, Local _, _) -> ()
@@ -139,6 +163,10 @@ and plain_expression w (e : expression) =
   | Call { callee = Member { receiver; key = "push" | "unshift" | "lastIndexOf" | "join" | "slice" | "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } ->
       expression w receiver;
       elements arguments
+  (* A split's pieces have no site of their own: a piece read into a name
+     the pass outlives would be handed back under it, and no holder shows
+     it. Off the list. *)
+  | Call { callee = Member { key = "split"; _ }; _ } -> met w Off_list
   | Call { callee = Member { receiver; key; _ }; arguments; _ } when Option.is_some (String_methods.routine_of_key key) ->
       expression w receiver;
       elements arguments
@@ -435,6 +463,9 @@ let proved_loops (read : Kava_program.read) (facts : Program_facts.t) (escapes :
 (* Whether [loop] is proved: Lower marks its head, resets at each jump
    back and puts the floor back at each exit. *)
 let is_proved t loop : bool = Statements.mem t.proved loop
+
+(* The review aid: how many loops are proved. *)
+let proved_count t = Statements.length t.proved
 
 (* Whether site [n] is written inside a proved loop: its value is handed
    back by the reset, so no slot may keep it (no O1, O2 or append). *)

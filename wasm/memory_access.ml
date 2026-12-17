@@ -1,4 +1,4 @@
-type load_op = I32_load | I64_load | F64_load | I32_load8_u
+type load_op = I32_load | I64_load | F64_load | I32_load8_u | I64_load32_u
 
 type store_op = I32_store | I64_store | F64_store | I32_store8
 
@@ -11,6 +11,7 @@ let natural_load_align (op : load_op) =
   | I32_load -> 2
   | I64_load | F64_load -> 3
   | I32_load8_u -> 0
+  | I64_load32_u -> 2
 
 let natural_store_align (op : store_op) =
   match op with

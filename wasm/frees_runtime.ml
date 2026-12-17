@@ -6,7 +6,8 @@
    The releases give back the blocks of one value the lowering proved dead
    (Escapes' outcomes, Liveness.freeable_after), each through the block's
    free, so the poisoned free (Strings_runtime.Poisoning) sees every one:
-   release_text(at) a string's block, release_record(at, inline) an
+   text_dropped(at) a string's (one holder fewer, the block freed with
+   the last), release_record(at, inline) an
    array's or an object's items block (when it moved out of the record,
    [inline] bytes past it) and then its record's block. The lowering knows
    each site's kind, so neither reads a tag. An address of 0, a site's
@@ -17,11 +18,23 @@
    before its first run). When s is that very block and the block's power
    of two holds the joined bytes, x's bytes are copied in place and both
    counts raised; else a new block of the joined bytes' power of two takes
-   both, and the site's previous block is freed after. A string's block is
+   both, and the site's previous value is dropped after (text_dropped).
+   In place needs the block's count 0, one holder (Roc's isUnique). A string's block is
    the least power of two that holds its bytes, so its room is read from
    its count of bytes alone; and the blocks grow by doubling, so n appends
    copy O(total) bytes. A constant or a borrowed string never equals the
    site's block, so it is copied, never written.
+
+   The counts (the string-counts design, scratch string-rc/design.md):
+   a heap string's holders past its first are the high 32 bits of its
+   count of bytes' word (String_layout's offset 4), which every maker
+   writes 0. text_shared(s) adds one and answers s; text_dropped(at) takes
+   one away, and frees the block when none was left; texts_shared(a) adds
+   one to each item of a string[] (a copy of its items). A string below
+   [heap_start] (a constant, the scratch string, an address of 0) is never
+   counted or freed. Under poison a freed block's count word reads
+   0xFFFFFFFF, so a share or a drop of it, or a count about to wrap, stops
+   the run with `unreachable`.
 
    The pass reset's three (Pass_reset proves the loop): pass_mark() at the
    loop's head sets the free lists' floor to the heap's next address and
@@ -39,13 +52,15 @@ open Runtime_instr
 open Numeric_op
 
 (* The group's order, and its names, for the name section. *)
-let release_text_routine = 0
+let text_dropped_routine = 0
 let release_record_routine = 1
 let append_routine = 2
 let pass_mark_routine = 3
 let pass_end_routine = 4
 let pass_exit_routine = 5
-let names = [| "release_text"; "release_record"; "append"; "pass_mark"; "pass_end"; "pass_exit" |]
+let text_shared_routine = 6
+let texts_shared_routine = 7
+let names = [| "text_dropped"; "release_record"; "append"; "pass_mark"; "pass_end"; "pass_exit"; "text_shared"; "texts_shared" |]
 
 let count = Array.length names
 
@@ -61,15 +76,55 @@ let block_freed ~free local =
 
 let skipped_at_zero at = [ local_get at; num I32_eqz; if_; Wasm_instr.Return; Wasm_instr.End ]
 
-(* release_text(at): the string freed by its class, String_layout's count
-   of bytes made a block size as allocate's callers ask it. *)
-let release_text_instructions ~free =
-  let at = 0 in
+(* A string's count word: its holders past the first (String_layout's
+   count_offset). *)
+let load_count = load Memory_access.I32_load ~align:2 ~offset:String_layout.count_offset
+let store_count = store Memory_access.I32_store ~align:2 ~offset:String_layout.count_offset
+
+(* Under poison, a count read from a freed block (all 0xFF) or one about
+   to wrap: 0xFFFFFFFE or more, as an unsigned i32 in [local]. *)
+let poisoned_count_stopped ~(free_body : Strings_runtime.free_body) local =
+  match free_body with
+  | Listing -> []
+  | Poisoning -> [ local_get local; i32_const (-2); num I32_ge_u; if_; Wasm_instr.Unreachable; Wasm_instr.End ]
+
+(* text_dropped(at): one holder fewer; with none past the first, the block
+   freed by its class (String_layout's count of bytes made a block size as
+   allocate's callers ask it). Local 1 the count. *)
+let text_dropped_instructions ~free ~heap_start ~free_body =
+  let at = 0 and count = 1 in
   instructions [
-    skipped_at_zero at;
-    [ local_get at ];
+    [ local_get at; i32_const heap_start; num I32_lt_u; if_; Wasm_instr.Return; Wasm_instr.End ];
+    [ local_get at; load_count; local_set count ];
+    poisoned_count_stopped ~free_body count;
+    [ local_get count; num I32_eqz; if_; local_get at ];
     Strings_runtime.block_size_instructions [ local_get at; load_word ];
-    [ call free ];
+    [ call free; Wasm_instr.Return; Wasm_instr.End ];
+    [ local_get at; local_get count; i32_const 1; num I32_sub; store_count ];
+  ]
+
+(* text_shared(s): one holder more, s answered. Locals 1 the address, 2
+   the count. *)
+let text_shared_instructions ~heap_start ~free_body =
+  let s = 0 and at = 1 and count = 2 in
+  instructions [
+    [ local_get s; num I32_wrap_i64; local_tee at; i32_const heap_start; num I32_ge_u; if_ ];
+    [ local_get at; load_count; local_set count ];
+    poisoned_count_stopped ~free_body count;
+    [ local_get at; local_get count; i32_const 1; num I32_add; store_count; Wasm_instr.End; local_get s ];
+  ]
+
+(* texts_shared(a): each item of the string[] a shared, a copy of them
+   made. Locals 1 the record, 2 the length, 3 the items, 4 the place. *)
+let texts_shared_instructions ~text_shared =
+  let a = 0 and record = 1 and length = 2 and items = 3 and i = 4 in
+  instructions [
+    [ local_get a; num I32_wrap_i64; local_tee record; load_word; local_set length;
+      local_get record; load Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_items_offset; local_set items ];
+    [ block; loop; local_get i; local_get length; num I32_ge_u; Wasm_instr.Br_if 1;
+      local_get items; local_get i; i32_const 3; num I32_shl; num I32_add;
+      load Memory_access.I64_load ~align:3 ~offset:0; call text_shared; Wasm_instr.Drop;
+      local_get i; i32_const 1; num I32_add; local_set i; Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
   ]
 
 (* release_record(at, inline): local 2 the items' address. *)
@@ -89,19 +144,20 @@ let store_units = store Memory_access.I64_store ~align:3 ~offset:String_layout.u
 let store_length = store Memory_access.I64_store ~align:3 ~offset:String_layout.bytes_offset
 
 (* append(s, x, site): locals 3 s's address, 4 x's, 5 s's bytes, 6 x's,
-   7 the joined bytes, 8 the block made, 9 the site's block (all i32), 10
-   the joined units (an i64). *)
-let append_instructions ~allocate ~free =
+   7 the joined bytes, 8 the block made (all i32), 9 the joined units (an
+   i64). *)
+let append_instructions ~allocate ~text_dropped =
   let s = 0 and x = 1 and site = 2 and sa = 3 and xa = 4 and sb = 5 and xb = 6 in
-  let joined = 7 and made = 8 and old = 9 and units = 10 in
+  let joined = 7 and made = 8 and units = 9 in
   let size bytes = Strings_runtime.block_size_instructions [ local_get bytes ] in
   let text local = [ local_get local; i32_const String_layout.text_offset; num I32_add ] in
   instructions [
     [ local_get s; num I32_wrap_i64; local_tee sa; load_word; local_tee sb;
       local_get x; num I32_wrap_i64; local_tee xa; load_word; local_tee xb; num I32_add; local_set joined ];
     [ local_get sa; load_units; local_get xa; load_units; num I64_add; local_set units ];
-    (* In place: s is the site's block and its power of two holds both. *)
-    [ local_get s; local_get site; num I64_eq ];
+    (* In place: s is the site's block, its one holder (its count 0), and
+       its power of two holds both. *)
+    [ local_get s; local_get site; num I64_eq; local_get sa; load_count; num I32_eqz; num I32_and ];
     size joined;
     size sb;
     [ num I32_eq; num I32_and; if_ ];
@@ -121,9 +177,7 @@ let append_instructions ~allocate ~free =
     [ local_get sb; num I32_add ];
     text xa;
     [ local_get xb; Wasm_instr.Memory_copy ];
-    [ local_get site; num I32_wrap_i64; local_tee old; if_; local_get old ];
-    Strings_runtime.block_size_instructions [ local_get old; load_word ];
-    [ call free; Wasm_instr.End ];
+    [ local_get site; num I32_wrap_i64; call text_dropped ];
     [ local_get made; num I64_extend_i32_u; i64_const String_layout.tag_bits; num I64_or ];
   ]
 
@@ -158,16 +212,20 @@ let pass_exit_instructions ~table =
   [ i32_const (table + Memory_layout.floor_word); local_get 0; i64_const 32L; num I64_shr_u; num I32_wrap_i64;
     store Memory_access.I32_store ~align:2 ~offset:0 ]
 
-(* The group's routines, given the block's allocate's, free's and
-   lists_reset's function indexes, the free lists' table, the heap's
-   global and free's body. *)
-let routines ~allocate ~free ~lists_reset ~table ~heap ~(free_body : Strings_runtime.free_body) : Runtime_routine.t array =
-  [| { signature = { parameters = [ I32 ]; results = [] }; locals = []; body = release_text_instructions ~free };
+(* The group's routines, given the group's own first function index, the
+   block's allocate's, free's and lists_reset's, the free lists' table, the
+   heap's global, the heap's start (below it no string is counted) and
+   free's body. *)
+let routines ~first ~allocate ~free ~lists_reset ~table ~heap ~heap_start ~(free_body : Strings_runtime.free_body) : Runtime_routine.t array =
+  let text_dropped = first + text_dropped_routine and text_shared = first + text_shared_routine in
+  [| { signature = { parameters = [ I32 ]; results = [] }; locals = [ I32 ]; body = text_dropped_instructions ~free ~heap_start ~free_body };
      { signature = { parameters = [ I32; I32 ]; results = [] }; locals = [ I32 ]; body = release_record_instructions ~free };
      { signature = { parameters = [ I64; I64; I64 ]; results = [ I64 ] };
-       locals = [ I32; I32; I32; I32; I32; I32; I32; I64 ]; body = append_instructions ~allocate ~free };
+       locals = [ I32; I32; I32; I32; I32; I32; I64 ]; body = append_instructions ~allocate ~text_dropped };
      { signature = { parameters = []; results = [ I64 ] }; locals = [ I32 ]; body = pass_mark_instructions ~table ~heap };
      (match free_body with
       | Listing -> { signature = { parameters = [ I64 ]; results = [ I64 ] }; locals = [ I32; I32 ]; body = pass_end_listing_instructions ~heap ~lists_reset }
       | Poisoning -> { signature = { parameters = [ I64 ]; results = [ I64 ] }; locals = [ I32; I32 ]; body = pass_end_poisoning_instructions ~heap });
-     { signature = { parameters = [ I64 ]; results = [] }; locals = []; body = pass_exit_instructions ~table } |]
+     { signature = { parameters = [ I64 ]; results = [] }; locals = []; body = pass_exit_instructions ~table };
+     { signature = { parameters = [ I64 ]; results = [ I64 ] }; locals = [ I32; I32 ]; body = text_shared_instructions ~heap_start ~free_body };
+     { signature = { parameters = [ I64 ]; results = [] }; locals = [ I32; I32; I32; I32 ]; body = texts_shared_instructions ~text_shared } |]

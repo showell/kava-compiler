@@ -54,8 +54,10 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
         else
           let escapes = Escapes.of_program read facts ~values in
           let owned = Owned_frees.of_program read facts escapes in
-          let scalars = Scalar_sites.of_program ~is_owner:(Owned_frees.is_owner owned) read facts escapes in
-          Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes scalars; scalars; owned }
+          let scalars = Scalar_sites.of_program ~is_owner:(Owned_frees.is_owner owned) ~counted:true read facts escapes in
+          let passes = Pass_reset.proved_loops read facts escapes scalars in
+          let counts = String_counts.of_program read facts ~escapes ~passes ~scalars ~owned ~values in
+          Some { escapes; liveness = Liveness.of_program read facts escapes; passes; scalars; owned; counts }
       in
       let inlining =
         Wasm_inlining.decided facts read.compilers_tree ~values ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.passes, f.scalars)) frees)
@@ -218,6 +220,8 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           (Runtime.arguments ~first ~uses:{ arguments = true; numbers = true } ~sizes_import:Module_imports.sizes_import ~values_import:Module_imports.values_import
              ~global:Lower.arguments_global ~number_text_at:(Option.value ~default:0 shared.number_text_at))
       in
+      (* Owned_release drops counted strings through text_dropped. *)
+      if shared.owned_release then shared.frees_called.(Frees_runtime.text_dropped_routine) <- true;
       (* The frees' group (Frees_runtime), after Arguments', in every
          module: each its body where a code calls it, else its stub. *)
       let frees_codes =
@@ -227,12 +231,13 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                let routine = Runtime_routine.module_routine (Runtime_routine.chosen ~wanted:shared.frees_called.(index) routine) in
                { code_type_index = type_index routine.signature; locals = routine.locals;
                  body = Array.of_list routine.body; code_name = Some Frees_runtime.names.(index) })
-             (Frees_runtime.routines ~allocate:(first + Runtime.allocate_routine) ~free:(first + Runtime.free_routine)
+             (Frees_runtime.routines ~first:(Lower.frees_first shared) ~allocate:(first + Runtime.allocate_routine) ~free:(first + Runtime.free_routine)
                 ~lists_reset:(first + Runtime.lists_reset_routine)
                 ~table:(area + Memory_layout.free_lists_offset ~table_kept:block.flags.number_text_kept)
-                ~heap:Runtime.heap_global ~free_body))
+                ~heap:Runtime.heap_global ~heap_start:(area + block.area_length) ~free_body))
       in
-      (* Owned_release's group, after the frees', in a module with an owner. *)
+      (* Owned_release's group, after the frees', in a module with an owner
+         or a slot's block that holds counted strings; it drops strings. *)
       let release_codes =
         if not shared.owned_release then []
         else
@@ -241,7 +246,8 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                (fun index (routine : Runtime_routine.t) ->
                  { code_type_index = type_index routine.signature; locals = routine.locals;
                    body = Array.of_list routine.body; code_name = Some Owned_release.names.(index) })
-               (Owned_release.routines ~free:(first + Runtime.free_routine) ~table:plan_table))
+               (Owned_release.routines ~free:(first + Runtime.free_routine)
+                  ~text_dropped:(Lower.frees_first shared + Frees_runtime.text_dropped_routine) ~table:plan_table))
       in
       let frees_codes = Long_lists.append frees_codes release_codes in
       (* String_reads' group, after the frees', where a code calls one or a
@@ -297,7 +303,8 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           let calls : Maps_runtime.calls =
             { first = Lower.maps_first shared; allocate = first + Runtime.allocate_routine;
               free = (if exported then Arrays_runtime.Kept else Arrays_runtime.Freeing (first + Runtime.free_routine));
-              equal = first + Runtime.equal_routine; high_product = first + Runtime.own_offset + Runtime.high_product_routine }
+              equal = first + Runtime.equal_routine; high_product = first + Runtime.own_offset + Runtime.high_product_routine;
+              text_dropped = Lower.frees_first shared + Frees_runtime.text_dropped_routine }
           in
           Array.to_list
             (Array.mapi

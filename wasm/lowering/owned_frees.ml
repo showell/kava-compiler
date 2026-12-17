@@ -12,8 +12,9 @@
    owner's release frees, a record, an array, a Map or a Set, or a boxed
    value record. Which sites those are is read off the program's own words
    (of_program's new_value, by A1's transfers), never off Escapes' classes.
-   A string is a value shared freely (LANGUAGE.md 2.10) that an owner never
-   frees, so its sites keep Escapes' frees. A value lent to a callee stays
+   A string is a value shared freely (LANGUAGE.md 2.10), counted
+   (String_counts): an owner's release drops its strings, one holder each,
+   and frees none another holds, so its sites keep Escapes' frees. A value lent to a callee stays
    Escapes'. *)
 
 module B = Program_facts.Binding_table

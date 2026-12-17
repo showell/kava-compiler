@@ -205,7 +205,7 @@ const askedAt = (block) => Number(word(block) & 0x7FFFFFFFFFFFn);
 const isPowerOfTwo = (n) => n > 0 && (n & (n - 1)) === 0;
 const stringOf = (boxed) => {
   const at = recordOf(boxed);
-  return new TextDecoder().decode(new Uint8Array(memory.buffer, at + 16, Number(word(at))));
+  return new TextDecoder().decode(new Uint8Array(memory.buffer, at + 16, word32(at)));
 };
 
 // Arrays and objects on a fresh module that frees or keeps: every layout
@@ -404,7 +404,9 @@ function answerText(value) {
     if ((value >> 48n) === 0xFFFAn) {
       const at = Number(value & 0xFFFFFFFFn);
       const view = new DataView(memory.buffer);
-      const count = Number(view.getBigUint64(at, true));
+      // The count of bytes is the word's low half; its high half the
+      // string's holders past its first (wasm/frees_runtime.ml's counts).
+      const count = view.getUint32(at, true);
       const units = Number(view.getBigUint64(at + 8, true));
       const text = new TextDecoder().decode(new Uint8Array(memory.buffer, at + 16, count));
       return `"${text}"/${units}`;

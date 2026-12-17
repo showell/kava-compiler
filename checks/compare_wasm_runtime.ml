@@ -613,16 +613,17 @@ let () =
       let file = match free_body with Listing -> "runtime-pass-listing.wasm" | Poisoning -> "runtime-pass-poisoning.wasm" in
       let block =
         Runtime.block ~first ~area ~heap:true ~frees:true ~free_body ~calls:(variant_calls ~first ~every_call:false) in
+      let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
+      (* The group just past the block (variant_module's [after]). *)
       let routines =
-        Frees_runtime.routines ~allocate:(first + Runtime.allocate_routine) ~free:(first + Runtime.free_routine)
+        Frees_runtime.routines ~first:(first + Runtime.count) ~allocate:(first + Runtime.allocate_routine) ~free:(first + Runtime.free_routine)
           ~lists_reset:(first + Runtime.lists_reset_routine)
           ~table:(area + Memory_layout.free_lists_offset ~table_kept:block.flags.number_text_kept)
-          ~heap:Runtime.heap_global ~free_body
+          ~heap:Runtime.heap_global ~heap_start ~free_body
       in
       let after = Array.to_list (Array.mapi (fun index routine -> (Frees_runtime.names.(index), routine)) routines) in
       write_file (Filename.concat folder file) (Encode.module_bytes (variant_module ~after ~first ~area ~block ()));
       Buffer.add_string manifest ("module\t" ^ file ^ "\n");
-      let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
       let answer name args result = Printf.sprintf "call\t%s\t%s\t%s\t\t\t0\t%s" file name args result in
       List.iter (fun l -> Buffer.add_string manifest (l ^ "\n"))
         [ Printf.sprintf "call\t%s\tpass_mark\t\t\t\t0" file;
@@ -671,7 +672,10 @@ let () =
   let maps =
     Maps_runtime.routines
       { first = first + Runtime.count; allocate = first + Runtime.allocate_routine; free = Arrays_runtime.Freeing (first + Runtime.free_routine);
-        equal = first + Runtime.equal_routine; high_product = first + Runtime.own_offset + Runtime.high_product_routine }
+        equal = first + Runtime.equal_routine; high_product = first + Runtime.own_offset + Runtime.high_product_routine;
+        (* No string here is counted (no Map's texts word is set), so its
+           release never calls it: an index of its signature, i32 to nothing. *)
+        text_dropped = first + Runtime.floor_routine }
   in
   write_file (Filename.concat folder maps_file)
     (Encode.module_bytes

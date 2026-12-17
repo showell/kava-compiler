@@ -5,7 +5,7 @@
    more would set multi-memory's flag bit), so a bad access can't be
    built. *)
 
-type load_op = I32_load | I64_load | F64_load | I32_load8_u
+type load_op = I32_load | I64_load | F64_load | I32_load8_u | I64_load32_u  (* the last: 4 bytes into an i64, zero-extended *)
 
 type store_op = I32_store | I64_store | F64_store | I32_store8
 

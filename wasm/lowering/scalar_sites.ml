@@ -189,7 +189,7 @@ let rec names_any group (e : expression) : bool =
   | Assign { target = To_name (_, Local { binding; _ }, _); _ } when B.mem group binding -> true
   | _ -> List.exists (names_any group) (children e)
 
-let of_program ?(is_owner = fun (_ : Binding.t) -> false) (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) : t =
+let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) : t =
   let w =
     { facts; owner = "_start"; depth = 0; nested = 0; sources = B.create 32; refused = B.create 32; keys_used = B.create 32; seen = B.create 32;
       order = []; literals = Physical.create 32; literal_order = [] }
@@ -233,7 +233,16 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) (read : Kava_program.r
       let is_other : bool = List.exists (function From_other -> true | From_site _ | From_name _ -> false) sources in
       (* An owner's literal is never replaced (Owned_frees): its release walks
          the record's fields, which a replaced literal keeps in locals. *)
-      let is_refused : bool = List.exists (fun b -> B.mem w.refused b || is_owner b) group_list in
+      (* In a module that counts strings (String_counts), a record with a
+         string field is never replaced: its fields would be locals that
+         hold strings no scope drops. *)
+      let has_text_field b : bool =
+        counted
+        && (match Program_facts.binding_kind facts b with
+            | Some (Value_kind.Object fields) -> List.exists (fun (_, shape) -> shape = Kava_types.Text) fields
+            | _ -> false)
+      in
+      let is_refused : bool = List.exists (fun b -> B.mem w.refused b || is_owner b || has_text_field b) group_list in
       match sites with
       | [ s ] when not (is_other || is_refused) -> (
           let l = Physical.find w.literals s in

@@ -68,6 +68,15 @@ let entries_offset = 16
 let buckets_offset = 24
 let shift_offset = 32
 let room_offset = 40
+(* texts: which of its words are counted strings (the string-counts
+   design), which Lower writes after new in a module that counts:
+   texts_keys for a string key, texts_values for a string value, and
+   texts_set for a Set's 8-byte entries; 0 for none. release drops each
+   live one (Frees_runtime's text_dropped). *)
+let texts_offset = 48
+let texts_keys = 1
+let texts_values = 2
+let texts_set = 4
 
 (* The record's bytes asked, and its block's whole bytes (a power of two,
    so its free files it under the class allocate takes it from). *)
@@ -159,6 +168,7 @@ type calls = {
   allocate : int;
   free : Arrays_runtime.frees;
   equal : int;  (* Strings' equal(a, b) of two boxed strings *)
+  text_dropped : int;  (* Frees_runtime's text_dropped(at): a string's holder dropped *)
   high_product : int;  (* Number_shortest's high 64 bits of a 64-by-64 product *)
 }
 
@@ -235,7 +245,9 @@ let framed_read_instructions =
     text_place;
     [ byte_at text_offset; num I64_extend_i32_u; Wasm_instr.Return; Wasm_instr.End ];
     (* Inside the frame: each byte by its place. *)
-    [ local_get text; load64 String_layout.bytes_offset; local_set n; i64_const 0L; local_set v; i32_const 0; local_set i ];
+    (* The count of bytes is the word's low i32: its high half is the
+       string's count of holders (Frees_runtime's counts). *)
+    [ local_get text; load Memory_access.I64_load32_u ~align:2 ~offset:String_layout.bytes_offset; local_set n; i64_const 0L; local_set v; i32_const 0; local_set i ];
     [ block; loop; local_get i; local_get w; num I32_ge_u; Wasm_instr.Br_if 1 ];
     [ local_get s; local_get i; num I32_add; local_tee j; num I32_eqz;
       Wasm_instr.If (Block_type.Value Value_type.I64); i64_const (Int64.of_int text_domain); Wasm_instr.Else;
@@ -546,17 +558,45 @@ let new_instructions calls =
       i64_const (Int64.add (Arrays_runtime.header_bits record_code) (Int64.of_int record_asked)); store64 0;
       local_get block_local; i32_const header; num I32_add; local_set at ];
     List.concat_map (fun offset -> [ local_get at; i64_const 0L; store64 offset ])
-      [ size_offset; used_offset; entries_offset; buckets_offset; shift_offset; room_offset ];
+      [ size_offset; used_offset; entries_offset; buckets_offset; shift_offset; room_offset; texts_offset ];
     [ local_get at; num I64_extend_i32_u; i64_const tag_bits; num I64_or ];
   ]
 
-(* release(record): its entries' block, its buckets and its own block
-   freed; a record of 0 (a site's slot never set) is skipped. A Map holds
-   its keys and values, never frees them (an array's rule). *)
+(* release(record): its counted strings dropped (its texts word: each
+   entry's key word, a tombstone's 0 dropping nothing, and a Map's value
+   word), then its entries' block, its buckets and its own block freed; a
+   record of 0 (a site's slot never set) is skipped. A Map's other values
+   are never freed by it (an array's rule). Locals 4 the texts word, 5 the
+   entry, 6 the entries' end. *)
+(* The counted strings of the Map or Set whose record's address is in
+   local [at] dropped, by its texts word: each entry's key word (a
+   tombstone's 0 drops nothing) and a Map's value word (a delete sets it 0),
+   through [text_dropped]; locals [texts], [entry] and [stop] its i32s.
+   The one home of the walk, for release and Owned_release's. *)
+let texts_dropped_instructions ~text_dropped ~at ~texts ~entry ~stop =
+  (* select takes its first when the test is not 0: a Set's 8 bytes. *)
+  let stride = [ i32_const set_stride; i32_const map_stride; local_get texts; i32_const texts_set; num I32_and; Wasm_instr.Select ] in
+  let dropped_if bit offset =
+    [ local_get texts; i32_const bit; num I32_and; if_; local_get entry; load64 offset; num I32_wrap_i64; call text_dropped; Wasm_instr.End ]
+  in
+  instructions [
+    [ local_get at; load32 texts_offset; local_tee texts; local_get at; load32 entries_offset; local_tee entry; num I32_eqz; num I32_eqz; num I32_and; if_;
+      local_get entry; local_get at; load32 used_offset ];
+    stride;
+    [ num I32_mul; num I32_add; local_set stop;
+      block; loop; local_get entry; local_get stop; num I32_ge_u; Wasm_instr.Br_if 1 ];
+    dropped_if texts_keys 0;
+    dropped_if texts_values 8;
+    [ local_get entry ];
+    stride;
+    [ num I32_add; local_set entry; Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End; Wasm_instr.End ];
+  ]
+
 let release_instructions calls =
-  let at = 0 and entries = 1 and buckets = 2 and shift = 3 in
+  let at = 0 and entries = 1 and buckets = 2 and shift = 3 and texts = 4 and entry = 5 and stop = 6 in
   instructions [
     [ local_get at; num I32_eqz; if_; Wasm_instr.Return; Wasm_instr.End ];
+    texts_dropped_instructions ~text_dropped:calls.text_dropped ~at ~texts ~entry ~stop;
     [ local_get at; load32 entries_offset; local_tee entries; if_ ];
     header_freed calls ~at:entries;
     [ Wasm_instr.End; local_get at; load32 buckets_offset; local_tee buckets; if_;
@@ -592,7 +632,7 @@ let routines calls : Runtime_routine.t array =
   let i64s n = List.init n (fun _ -> Value_type.I64) in
   let shared =
     [| { Runtime_routine.signature = { parameters = []; results = [ I64 ] }; locals = i32s 2; body = new_instructions calls };
-       { signature = { parameters = [ I32 ]; results = [] }; locals = i32s 3; body = release_instructions calls };
+       { signature = { parameters = [ I32 ]; results = [] }; locals = i32s 6; body = release_instructions calls };
        { signature = { parameters = [ I64 ]; results = [ I64 ] }; locals = List.init 9 (fun i -> if i < 4 then Value_type.I32 else Value_type.I64);
          body = hash_text_instructions calls };
        { signature = { parameters = [ I64 ]; results = [ I64 ] }; locals = i64s 4; body = hash_whole_instructions calls };
