@@ -25,17 +25,19 @@ end
 -- The races: the kava contestant's copy and its corpus original, the Roc
 -- app, and the arguments at each size: small, a check under a second or a
 -- few; middle, a few seconds a run at kava-wasm's speed (nibble 4.0 s, fib
--- 6.7 s, squares 3.1 s, unpinned, 2026-12-16; city 2.2 s at 300 rounds,
--- its memory grown to 256 MB, 2026-12-17), a quick timed race; full, the
--- verdict's. city's full size, 15,000 days, waits on kava-wasm's frees: a
--- day's values are not handed back (benchmark_races/city/README.md), so its
--- memory grows with the rounds (512 MB at 1,000) and 15,000 would near
--- wasm32's 4 GiB.
+-- 6.7 s, squares 3.1 s, unpinned, 2026-12-16; city 2.8 s at 1,000 rounds
+-- under --no-liftoff, its memory grown to 512 MB, 2026-12-17), a quick
+-- timed race; full, the verdict's. city's full size, 15,000 days, waits on
+-- kava-wasm's frees: a day's values are not handed back
+-- (benchmark_races/city/README.md), so its memory grows with the rounds
+-- (256 MB at 300, 512 MB at 1,000) and 15,000 would near wasm32's 4 GiB.
+-- city's middle size still carries roc-wasm's start-up (V8 compiling its
+-- 1.29 MB module, about 1.5 s), so its full size gives the honest verdict.
 function races()
   return {
     nibble = {kava = benchmark_kava_programs_dir() .. "/nibble_machine.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, middle = {"2500"}, small = {"300"}},
     fib = {kava = benchmark_kava_programs_dir() .. "/fibonacci_bignum.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/fibonacci_bignum.kava", roc = "fibonacci_bignum_wasm.roc", full = {"740000"}, middle = {"140000"}, small = {"100000"}},
-    city = {kava = benchmark_kava_programs_dir() .. "/city.kava", corpus = oracles_wasm() .. "/extra/city.kava", roc = "city_wasm.roc", full = {"15000", "10"}, middle = {"300", "10"}, small = {"30", "10"}},
+    city = {kava = benchmark_kava_programs_dir() .. "/city.kava", corpus = oracles_wasm() .. "/extra/city.kava", roc = "city_wasm.roc", full = {"15000", "10"}, middle = {"1000", "10"}, small = {"30", "10"}},
     squares = {kava = benchmark_kava_programs_dir() .. "/squares_race.kava", corpus = oracles_wasm_programs() .. "/races/squares_race.kava", roc = "squares_race_wasm.roc", full = {"400", "200", "40", "20261203"}, middle = {"100", "200", "40", "20261203"}, small = {"20", "200", "40", "20261203"}},
   }
 end
@@ -70,12 +72,13 @@ const SQUARES_TOTALS = {["400"] = "27103218", ["100"] = "6779701", ["20"] = "135
 
 -- The city race's oracle: the sha256 of node's whole output over the
 -- race's strip (`dune exec commands/kava_strip.exe -- benchmark_kava_programs/city.kava`,
--- run with ROUNDS SIZE), by ROUNDS at SIZE 10 (2026-12-17). Each output's
--- last two lines, the ledgers and midnight's report, are roc-js-interpreter's
--- benchmark_races/run_city_race.shale LEDGERS for the same count, node's then.
+-- run with ROUNDS SIZE), by ROUNDS at SIZE 10 (2026-12-17), at the race's
+-- three sizes. At 30 and 15,000 the last two lines, the ledgers and
+-- midnight's report, are roc-js-interpreter's benchmark_races/run_city_race.shale
+-- LEDGERS for the same count, node's then (it held none for 1,000).
 const CITY_HASHES = {
   ["30"] = "78f9376ba0ae5b7871f910f443922b2341a29e3f8902c9f75f8bbeeb99a473b4",
-  ["300"] = "d57a7bcd45e21cfc4a7437b332d4885bdba44855675e0533945efe663731b821",
+  ["1000"] = "9f801780bbc1d0eb56206dee5ecb124a8567c8a8067ab90192e71583a2b573e1",
   ["15000"] = "e5fc8876a2465c5c5e11b8886a5fbeab240ba3d63fbc400e8bfa8aa4e9c2a786",
 }
 
@@ -190,7 +193,7 @@ function oracle(race, given)
     if has_key(FIB_HASHES, given[1]) then return {hash = FIB_HASHES[given[1]]} end
     return {text = must(run({"node", real(benchmark_races_dir() .. "/verify_fibonacci_with_bigint.js"), given[1]}, {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_verify(), nice = 19})).out}
   elseif race == "city" then
-    if given[2] ~= "10" or not has_key(CITY_HASHES, given[1]) then fail(WHO .. ": no city oracle for " .. join(given, " ") .. " (CITY_HASHES holds SIZE 10 at 30, 300 and 15000 rounds)") end
+    if given[2] ~= "10" or not has_key(CITY_HASHES, given[1]) then fail(WHO .. ": no city oracle for " .. join(given, " ") .. " (CITY_HASHES holds SIZE 10 at 30, 1000 and 15000 rounds)") end
     return {hash = CITY_HASHES[given[1]]}
   end
   if not has_key(SQUARES_TOTALS, given[1]) then fail(WHO .. ": no squares total for " .. given[1] .. " maps") end

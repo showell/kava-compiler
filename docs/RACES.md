@@ -3,7 +3,7 @@
 Each race is one kava program compiled two ways and run as wasm under
 node: `kava-wasm`, this compiler's module (commands/kava_to_wasm.exe),
 against `roc-wasm`, Roc's module of the program's Roc port. The races are
-nibble, fib and squares; the contestants are in benchmark_kava_programs/ and
+nibble, fib, squares and city; the contestants are in benchmark_kava_programs/ and
 benchmark_roc_programs/, the script and host in benchmark_races/
 (benchmark_races/README.md says where each came from). `benchmark_races/run_wasm_race.shale` runs one:
 
@@ -55,8 +55,15 @@ benchmark_races/README.md, "Focused races".
   same one in all rounds but at most one.
 - **Each flag set's verdict is the median of its 3 wall times.** Every run's output
   must be the race's oracle exactly (nibble's lines from its count; fib's
-  sha256 at the full size, else BigInt's; squares' stored totals). When the
+  sha256 at the full size, else BigInt's; squares' stored totals; city's
+  sha256 of node's whole output over its strip, at each of its sizes). When the
   medians' gap is no wider than the wider spread, the verdict says so.
+- **city's middle size carries roc-wasm's start-up** (V8 compiling its
+  1.29 MB module, about 1.5 s under `--no-liftoff`), so a city middle
+  verdict is read beside its per-day figure (the middle and small sizes'
+  medians' difference over the days between them), and the full size,
+  waiting on kava-wasm's frees, is the honest verdict
+  (benchmark_races/city/README.md).
 - **The words:** faster as the share of the other's time saved ("11%
   faster"), slower as the share added under 2x ("2% slower"), and as a
   multiple from 2x ("2.27x slower").
