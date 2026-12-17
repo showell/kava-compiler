@@ -177,9 +177,10 @@ decorator refusal, which only a small extra input reaches, failed it once
 small inputs got their cut (before, an input under 101 tokens was never
 cut).
 
-And **a time bound**: the resolved-tree compare must finish within 6 s
-(`COMPARE_BOUND_MS`, about 10 times its 0.55 s when set), so a change that
-makes the parse or the printer quadratic again fails the gate.
+The compare prints its time but is not judged by it (a time bound judges
+the box as well as the code): a change that makes the parse or the printer
+quadratic fails `scripts/compiler_growth.shale`'s `resolved` probe,
+which counts the instructions instead.
 
 Last, **the fault-text inventory** (`scripts/fault_texts.shale`, about
 0.4 s): each fault text `front_end/` declares (a literal a fault-making
@@ -471,21 +472,28 @@ a frame's number changed in a sample's `.log`; each kind failed, naming the
 file and line.
 
 Then **the linear-time tripwires** (`scripts/linear_time_tripwires.shale`,
-about 5 s), which hold that a loop shape the VM runs in linear time stays
+about 90 s), which hold that a loop shape the VM runs in linear time stays
 linear. Each probe under `checks/linear_time/` runs once at N and once at
-4N. The main measure is the words the OCaml runtime allocated
-(`OCAMLRUNPARAM=v=0x400`), less the empty program's: they are the same on
-every run, so one pair decides, and a linear probe's grow 4.0 times (it
-fails past 5; quadratic is 16). Words miss a quadratic that only reads, a
-scan inside a builtin that allocates nothing a step, so the six probes
-whose hazard is such a scan (`timed`, object_dictionary's key lookup
-among them since P6's key index made it linear) are held by CPU time too,
-failing past 8 on the median of three rounds once one round is past it. A
-known cliff is quadratic by decision, and fails when every measure it is
-held by drops to linear.
-Planted when written: a text's length counted byte by byte (no
-allocation, words still 4.0) stopped `length_walk.js` at its 4N bound,
-naming it.
+4N under valgrind's callgrind, and the measure is the instructions js_vm
+executes, less the empty program's: the same on every run whatever the
+box is doing, so one pair decides, and they see a scan that allocates
+nothing (which words missed). A linear probe's grow about 4 times; it
+fails past 8 (quadratic is 16). A known cliff is quadratic by decision,
+and fails when it drops to linear. No clock judges a probe; a run
+stopped at 180 s is a runaway.
+Planted (q214): an indexOf over the whole text inside index_of_scan.js's
+loop read 12.5 at N = 600, and at the probe's own N ran away and was
+stopped, naming it.
+
+Then **the compiler's growth** (`scripts/compiler_growth.shale`, about
+3.5 min): the growth checks whose hazard is a scan that allocates nothing,
+moved out of dune test's CPU timings. `test/growth_counted.exe` runs one
+workload (the resolved-tree compare's, claims_measured, read, typed, the
+escape analyses and Lower_refusals on `test/growth_shapes.ml`'s
+programs), and callgrind counts only the instructions inside its
+`counted_work` at N and 4N; each fails past its bar (8, typed's 6).
+Planted (q214): a per-root scan of the parameters in claims_measured read
+12.9; a hash of every function's name per function in Escapes read 8.4.
 
 Then **the trap texts** (`checks/trap_texts_in_checked.exe
 oracles/middle/programs oracles/wasm/programs`, about 1 s), U8-b's check:

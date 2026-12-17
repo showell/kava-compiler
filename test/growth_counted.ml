@@ -38,7 +38,7 @@ let shapes =
       ("nested_contents", nested_contents); ("linked_chain", linked_chain); ("linked_ring", linked_ring); ("wide", wide);
       ("many_params", many_params) ]
 
-let probes = "the probes are claims, read, typed, escapes:<shape> and refusals:<shape>, a shape one of " ^ String.concat ", " (List.map fst shapes)
+let probes = "the probes are resolved, claims, read, typed, escapes:<shape> and refusals:<shape>, a shape one of " ^ String.concat ", " (List.map fst shapes)
 
 let shape_of name n =
   match List.assoc_opt name shapes with Some make -> make n | None -> failwith ("growth_counted: no shape " ^ name ^ "; " ^ probes)
@@ -49,6 +49,13 @@ let analysed text =
   match Wasm_lowering.Program_module.analysed ~file:"plant.kava" ~exports:[] text with
   | Ok (read, facts, _) -> (read, facts)
   | Error why -> failwith ("growth_counted: the program stopped: " ^ why)
+
+(* The resolved-tree compare's work on one input (checks/compare_resolved_trees.ml):
+   n functions of the statements and expressions most inputs use. *)
+let functions n =
+  String.concat ""
+    (List.init n (fun i ->
+         Printf.sprintf "function f%d(a) {\n  let x = a + %d;\n  if (x > 2) { return [x, \"s\" + x]; }\n  for (let k = 0; k < 2; k++) { x = x * k; }\n  return { k: x, f: () => x };\n}\nconsole.log(f%d(1).k);\n" i i i))
 
 let () =
   match Sys.argv with
@@ -61,6 +68,9 @@ let () =
     | "read" ->
       let text = expects ~typed:false n in
       measured (fun () -> match Kava_program.read ~file:"t.kava" text with Ok read -> ignore (List.length read.expect_traps) | Error _ -> ())
+    | "resolved" ->
+      let text = functions n in
+      measured (fun () -> ignore (Ast_lines.resolved_lines text))
     | "typed" ->
       let text = expects ~typed:true n in
       measured (fun () -> match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error _ -> ())

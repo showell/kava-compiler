@@ -23,6 +23,9 @@ const RUNAWAY_MS = 300000
 -- Each probe: its name in growth_counted.ml, its N, its bar in tenths, and
 -- what it holds. Measured at these N: claims 4.0, read 4.2, typed 4.0.
 const PROBES = {
+  -- The resolved-tree compare's parse, resolution and printing (gate 3's
+  -- wall-time bound on it retired for this count).
+  {name = "resolved", n = 100, bar_tenths = 80, holds = "an input is parsed, resolved and printed in linear work (Ast_lines.resolved_lines)"},
   {name = "claims", n = 1000, bar_tenths = 80, holds = "a claim's roots are found by a table (Rules_on_reader.claims_measured)"},
   {name = "read", n = 1000, bar_tenths = 80, holds = "Kava_program.read meets each expect once (C3 once matched each statement against every expect's span)"},
   {name = "typed", n = 1000, bar_tenths = 60, holds = "the type rules' walk finds each expect's span once (Typing_walk.expect_held)"},
