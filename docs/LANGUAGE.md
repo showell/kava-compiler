@@ -116,6 +116,17 @@ String, template, boolean and bigint literals have their obvious types. In typed
 
 Two number types on one operator meet at the wider when the narrower widens exactly: `i32` with `i64` gives `i64`, and `i32` with `number` gives `number` (section 2.1). An `i64` with a `number` is refused, wherever the operator stands, since a number may round the `i64` (`refused/type-mixed.kava`, `refused/type-comparison-mixed.kava`). A `string` compared with a number is refused, naming the number's conversion, `String(n)`; on an arithmetic operator the two are refused as any two types are. A `+` with a `string` on either side is concatenation and takes any type on the other side. The bitwise operators are refused on `i64`, too, because JavaScript would cut the bits to 32. `>>>` on an `i32` gives an `i64`, and on a `number` it is refused with the other bitwise operators (middle/typing_walk.ml); no refused test shows `>>>` itself, and `kava/tests/wasm/bitwise.kava` uses it.
 
+**Evaluation order.** **[Status: Built]** JavaScript's, in every program and on every target: an
+operator's operands left to right, each whole before the next starts (`f() + g() * h()` calls f, g, h in
+that order); a call's arguments in order, all before the call; console.log's arguments all evaluated
+before it writes any; a store's receiver and index before its value, and the store's bounds check after
+the value (which may push onto the same array); a compound assignment's target read before its right
+side, so `t += reset()` adds to the t read first even when reset writes t. It is a language rule, not a
+backend's choice: no lowering fact computes or varies it, and each backend's walk follows it. The plants
+whose output shows the order: `oracles/wasm/extra/evaluation-order.kava` (operands, arguments, a store's
+index, a compound's target), `print-order.kava` (console.log) and `array-store-order.kava` (a store whose
+value pushes onto its array), each held to node's run of its strip.
+
 ### 2.3 Conversions and division
 
 | Name | Gives | Traps when |

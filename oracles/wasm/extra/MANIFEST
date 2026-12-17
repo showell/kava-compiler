@@ -29,6 +29,7 @@ divide-signs.kava
 division-literal-divisors.kava
 division-narrow-edges.kava
 equal-i32-fraction.kava
+evaluation-order.kava
 exports-arrays.kava
 exports-integers.kava
 exports-numbers.kava

@@ -149,6 +149,7 @@ oracles/wasm/extra/divide-signs.kava	4 traps: 4 checked, 0 kept, 0 elided
 oracles/wasm/extra/division-literal-divisors.kava	18 traps: 8 checked, 0 kept, 10 elided
 oracles/wasm/extra/division-narrow-edges.kava	14 traps: 12 checked, 0 kept, 2 elided
 oracles/wasm/extra/equal-i32-fraction.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/evaluation-order.kava	11 traps: 11 checked, 0 kept, 0 elided
 oracles/wasm/extra/exports-arrays.kava	5 traps: 2 checked, 1 kept, 2 elided
 oracles/wasm/extra/exports-integers.kava	5 traps: 2 checked, 2 kept, 1 elided
 oracles/wasm/extra/exports-numbers.kava	1 traps: 0 checked, 1 kept, 0 elided
