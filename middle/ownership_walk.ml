@@ -44,7 +44,8 @@ and statement (code : Ast.statement) (flow : flow) : out =
     falling
       (List.fold_left
          (fun (flow : flow) (declarator : Ast.declarator) ->
-           (* T1: an owned declaration's value is new. *)
+           (* T1: an owned declaration's value is new; Q8: a plain one's isn't an
+              `): own` result, but for the program's own top-level names. *)
            (match (declarator.pattern, declarator.init) with
             | Leaf (To_name (name, slot, name_at)), Some tree -> (
               match Option.bind (variable slot) (tracked flow.path) with
@@ -626,7 +627,9 @@ and stored (target : Ast.target) given at (flow : flow) =
       | Some held -> Ownership_fresh.transfer ~given_back:binding ~into:("`" ^ name ^ "`") given held.shape ~at flow
       | None -> ())
     | None -> (
-      (* Q8: a plain variable (not a parameter) given an `): own` result. *)
+      (* Q8: a plain variable given an `): own` result. A plain parameter is
+         left alone: `own let` can't be written on it, and the backend's own
+         frees release what it is given (docs/LANGUAGE.md, Q8's row). *)
       match variable slot with
       | Some binding when not (is_parameter flow.walk binding) ->
         Ownership_fresh.plain_bound ~name ~fix:(Printf.sprintf "declare it `own let %s`" name) given ~at flow

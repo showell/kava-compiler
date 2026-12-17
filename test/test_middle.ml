@@ -2176,6 +2176,22 @@ let () =
     (made ^ "function keep(own ps: P[]): own P[] {\n  return ps;\n}\nfunction main(): void {\n  own const a: P[] = [];\n  const b = keep(own a);\n  console.log(a.length, b.length);\n}\nmain();\n")
     (made ^ "function keep(own ps: P[]): own P[] {\n  return ps;\n}\nfunction main(): void {\n  own const a: P[] = [];\n  own const b = keep(own a);\n  console.log(b.length);\n}\nmain();\n")
     "found 11:15 `a` is spent: it was handed over at line 10";
+  pair "Q8: of two plain names given own results, the first in written order is refused"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  let q: P = { tags: [] };\n  const p = made(1);\n  q = made(2);\n  console.log(p.tags.length, q.tags.length);\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  own let q: P = { tags: [] };\n  own const p = made(1);\n  q = made(2);\n  console.log(p.tags.length, q.tags.length);\n}\nmain();\n"
+    "found 7:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
+  pair "Q8: a closure giving a captured plain let an own result"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  let p: P = { tags: [] };\n  const g = (): void => { p = made(3); };\n  g();\n  console.log(p.tags.length);\n}\nmain();\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nfunction main(): void {\n  const g = (): void => {\n    own const p = made(3);\n    console.log(p.tags.length);\n  };\n  g();\n}\nmain();\n"
+    "found 7:31 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
+  pair "Q8: a top-level name is exempt where it is declared, not where it is given a new value"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nlet p = made(1);\np = made(2);\nconsole.log(p.tags.length);\n"
+    "type P = { tags: string[] };\nfunction made(n: i64): own P {\n  return { tags: [String(n)] };\n}\nown let p = made(1);\np = made(2);\nconsole.log(p.tags.length);\n"
+    "found 6:5 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, declare it `own let p`";
+  pair "Q8: an arrow function's own result, as a declared function's"
+    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [String(n)] };\n};\nfunction main(): void {\n  const p = made(1);\n  console.log(p.tags.length);\n}\nmain();\n"
+    "type P = { tags: string[] };\nconst made = (n: i64): own P => {\n  return { tags: [String(n)] };\n};\nfunction main(): void {\n  own const p = made(1);\n  console.log(p.tags.length);\n}\nmain();\n"
+    "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   pair "Q8: a top-level declaration is made once, but one in a top-level loop is made each pass"
     (made ^ "for (let i: i64 = 0; i < 2; i++) {\n  const p = made(i);\n  console.log(p.tags.length);\n}\n")
     (made ^ "const p = made(1);\nconsole.log(p.tags.length);\n")
