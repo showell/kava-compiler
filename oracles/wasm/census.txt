@@ -177,6 +177,7 @@ oracles/wasm/extra/number-stop-hex.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/number-stop-sign.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/object-field-order.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/object-grown.kava	16 traps: 14 checked, 0 kept, 2 elided
+oracles/wasm/extra/object-sat-push.kava	52 traps: 41 checked, 2 kept, 9 elided
 oracles/wasm/extra/out-of-memory-string-loop.kava	1 traps: 0 checked, 0 kept, 1 elided
 oracles/wasm/extra/outlining-branches.kava	10 traps: 4 checked, 0 kept, 6 elided
 oracles/wasm/extra/outlining-return.kava	8 traps: 4 checked, 0 kept, 4 elided
@@ -194,6 +195,8 @@ oracles/wasm/extra/string-joins.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-methods-stop-case.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-methods-stop-repeat-fraction.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-methods-stop-repeat.kava	1 traps: 0 checked, 0 kept, 1 elided
+oracles/wasm/extra/string-methods-stop-replace-all-long.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/string-methods-stop-replace-all-over.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-methods-stop-replace-all.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-methods-stop-split.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-methods.kava	0 traps: 0 checked, 0 kept, 0 elided

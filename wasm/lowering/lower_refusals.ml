@@ -235,9 +235,8 @@ let rec expression facts own ~at (e : expression) =
       let count = List.length arguments in
       (match key with
        | "slice" when count = 2 -> ()  (* kava's arity rule asks both ends *)
-       | ("charCodeAt" | "indexOf" | "includes" | "repeat" | "split") when count = 1 -> ()
-       | ("trim" | "toUpperCase" | "toLowerCase") when count = 0 -> ()
-       | ("padEnd" | "replaceAll") when count = 2 -> ()
+       | ("charCodeAt" | "indexOf" | "includes") when count = 1 -> ()
+       | _ when (match String_methods.arguments_of_key key with Some kinds -> List.length kinds = count | None -> false) -> ()
        | _ ->
            refuse
              (Printf.sprintf
@@ -245,27 +244,23 @@ let rec expression facts own ~at (e : expression) =
                 key count)
              (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments;
-      (* Each argument at the kind Lower takes it: slice's ends,
-         charCodeAt's place, repeat's count and padEnd's length numbers or
-         integers (String_methods stops a count or length the VM stops),
-         and every other a string. *)
-      let wanted_at kinds =
-        List.iteri
-          (fun i argument ->
-            match argument, List.nth_opt kinds i with
-            | Single a, Some (wanted, what) -> operand_wanted facts a ~wanted ~what:(Printf.sprintf "`%s` of %s" key what) (Some member_at)
-            | _ -> ())
-          arguments
-      in
-      let text = (Value_kind.Text_boxed, "a value that is not a string") in
-      (match key, arguments with
-       | ("indexOf" | "includes" | "split" | "replaceAll"), _ -> wanted_at [ text; text ]
-       | "padEnd", [ target; fill ] ->
-           numeric_arguments facts [ target ] ~what:"the string method `padEnd` to a length that is not a number or an integer" (Some member_at);
-           (match fill with
-            | Single f -> operand_wanted facts f ~wanted:Value_kind.Text_boxed ~what:"`padEnd` with a fill that is not a string" (Some member_at)
-            | Spread _ -> ())
-       | _ -> numeric_arguments facts arguments ~what:(Printf.sprintf "the string method `%s` of a value that is not a number or an integer" key) (Some member_at))
+      (* Each argument at the kind Lower takes it: String_methods' by
+         arguments_of_key (a number or an integer, or a string); indexOf's
+         and includes' a string; slice's ends and charCodeAt's place numbers. *)
+      let text_wanted a = operand_wanted facts a ~wanted:Value_kind.Text_boxed ~what:(Printf.sprintf "`%s` of a value that is not a string" key) (Some member_at) in
+      let numbers_wanted given = numeric_arguments facts given ~what:(Printf.sprintf "the string method `%s` of a value that is not a number or an integer" key) (Some member_at) in
+      (match String_methods.arguments_of_key key with
+       | Some kinds ->
+           List.iter2
+             (fun argument (kind : String_methods.argument) ->
+               match argument, kind with
+               | Single a, Text_argument -> text_wanted a
+               | Single _, Number_argument -> numbers_wanted [ argument ]
+               | Spread _, _ -> ())
+             arguments kinds
+       | None when key = "indexOf" || key = "includes" ->
+           List.iter (function Single a -> text_wanted a | Spread _ -> ()) arguments
+       | None -> numbers_wanted arguments)
   | Call { position; _ } ->
       refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or String of one value, or a string's methods" (Some position)
   | Text _ -> ()

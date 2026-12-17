@@ -14,6 +14,11 @@ console.log("xx".replaceAll("x", "yyy"), `[${blank.replaceAll("a", "b")}]`, "a�
 const pieces: string[] = "a,b,,c,".split(",");
 console.log(pieces.join("|"), pieces.length, ",".split(",").length, blank.split(",").length, blank.split("").length);
 console.log("héllo".split("").join("|"), "a😀b".split("😀").join("|"), "one  two".split(" ").join("|"), "abc".split("abc").length, "ab".split("abc").join("|"));
+const spaces: string[] = [" ", " ", " ", " ", " "];
+let trimmed: string = "";
+for (const space of spaces) trimmed = trimmed + `[${(space + "x" + space + "y" + space).trim()}]` + (space + space).trim().length;
+console.log(trimmed);
+console.log("a".repeat(2000).replaceAll("a", "b".repeat(2000)).length);
 let words: string = "";
 for (const line of "x; y ;z\n\n w ;v\n".split("\n")) {
   if (line.trim() === "") continue;

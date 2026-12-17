@@ -959,7 +959,8 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       i32_const ctx (Item_layout.code layout);
       array_method_call ctx Array_methods.slice_routine;
       Some kind
-  | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; _ } ->
+  | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; _ }
+    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
       known ctx ~kind receiver;
@@ -976,7 +977,8 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       local_get ctx length;
       numeric ctx Numeric_op.I64_trunc_sat_f64_s;
       Some Value_kind.I64
-  | Call { callee = Member { receiver; key = "lastIndexOf"; _ }; arguments = [ Single sought ]; _ } ->
+  | Call { callee = Member { receiver; key = "lastIndexOf"; _ }; arguments = [ Single sought ]; _ }
+    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
       known ctx ~kind:(array_kind facts receiver) receiver;
       known ctx ~kind:Value_kind.Boolean_i32 sought;
       array_method_call ctx Array_methods.byte_last_index_routine;
@@ -1002,17 +1004,18 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
         i32_const ctx (constant_address ctx.shared text);
         i32_const ctx (String.length text)
       in
-      (match key, arguments with
-       | "trim", [] -> ()
-       | ("toUpperCase" | "toLowerCase"), [] -> i32_const ctx (if key = "toUpperCase" then 1 else 0)
-       | "repeat", [ Single times ] -> known ctx ~kind:Value_kind.F64 times
-       | "padEnd", [ Single target; Single fill ] -> known ctx ~kind:Value_kind.F64 target; known ctx ~kind:Value_kind.Text_boxed fill
-       | "replaceAll", [ Single sought; Single replacement ] ->
-           known ctx ~kind:Value_kind.Text_boxed sought; known ctx ~kind:Value_kind.Text_boxed replacement
-       | "split", [ Single separator ] -> known ctx ~kind:Value_kind.Text_boxed separator
-       | _ -> invalid_arg "Lower: a string method Lower_refusals refuses");
+      (* Each argument at its kind (String_methods.arguments_of_key). *)
+      let kinds = Option.value ~default:[] (String_methods.arguments_of_key key) in
+      if List.length kinds <> List.length arguments then invalid_arg "Lower: a string method Lower_refusals refuses";
+      List.iter2
+        (fun argument (kind : String_methods.argument) ->
+          match argument with
+          | Single a -> known ctx ~kind:(match kind with Text_argument -> Value_kind.Text_boxed | Number_argument -> Value_kind.F64) a
+          | Spread _ -> invalid_arg "Lower: a spread argument Lower_refusals refuses")
+        arguments kinds;
+      if key = "toUpperCase" || key = "toLowerCase" then i32_const ctx (if key = "toUpperCase" then 1 else 0);
       Option.iter text_handed (String_methods.stop_text key ~line:position.line);
-      if key = "repeat" then text_handed (String_methods.too_long_text ~line:position.line);
+      if String_methods.is_bounded key then text_handed (String_methods.too_long_text ~line:position.line);
       method_call ctx (Option.get (String_methods.routine_of_key key));
       Some (if key = "split" then Value_kind.Array_boxed Kava_types.Text else Value_kind.Text_boxed)
   | Call { callee = Member { receiver; key = "charCodeAt"; _ }; arguments = [ Single index ]; _ } ->

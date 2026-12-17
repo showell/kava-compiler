@@ -57,6 +57,7 @@ number-stop-hex.kava
 number-stop-sign.kava
 object-field-order.kava
 object-grown.kava
+object-sat-push.kava
 out-of-memory-string-loop.kava
 outlining-branches.kava
 outlining-return.kava
@@ -74,6 +75,8 @@ string-joins.kava
 string-methods-stop-case.kava
 string-methods-stop-repeat-fraction.kava
 string-methods-stop-repeat.kava
+string-methods-stop-replace-all-long.kava
+string-methods-stop-replace-all-over.kava
 string-methods-stop-replace-all.kava
 string-methods-stop-split.kava
 string-methods.kava

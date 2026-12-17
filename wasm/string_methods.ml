@@ -41,6 +41,25 @@ let routine_of_key = function
   | "split" -> Some split_routine
   | _ -> None
 
+(* The kind of each argument a method takes, in order, beside the routine
+   it lowers to: the one home of each method's arity and argument kinds,
+   which Lower_refusals checks and Lower lowers by. A Number argument is a
+   number or an integer, handed to the routine as an f64 (the routine stops
+   on one the VM stops on); a Text argument is a string. *)
+type argument = Text_argument | Number_argument
+
+let arguments_of_key = function
+  | "trim" | "toUpperCase" | "toLowerCase" -> Some []
+  | "repeat" -> Some [ Number_argument ]
+  | "padEnd" -> Some [ Number_argument; Text_argument ]
+  | "replaceAll" -> Some [ Text_argument; Text_argument ]
+  | "split" -> Some [ Text_argument ]
+  | _ -> None
+
+(* The methods whose answer can pass node's longest string, so the routine
+   takes too_long_text too. *)
+let is_bounded key : bool = key = "repeat" || key = "replaceAll"
+
 (* The keys whose answer is a new string (split's is a new string[]). *)
 let is_remade key : bool = routine_of_key key <> None && key <> "split"
 
@@ -58,8 +77,8 @@ let stop_text key ~line =
   | "split" -> noted "unsupported: `split` into characters of a string with a character past U+FFFF"
   | _ -> None
 
-(* repeat's second stop, an answer past node's longest string: node's
-   RangeError, with the line. *)
+(* repeat's and replaceAll's second stop, an answer past node's longest
+   string: node's RangeError, with the line. *)
 let too_long_text ~line = Printf.sprintf "RangeError: Invalid string length (line %d)" line
 
 (* The VM's cap on repeat's count and padEnd's length (vm/string_rules.ml). *)
@@ -285,14 +304,21 @@ let matched_at ~text ~place ~sought ~count ~offset ~found =
       local_get offset; i32_const 1; num I32_add; local_set offset; Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
   ]
 
-(* replace_all(s, p, r, why, length): every match of p in s, left to right
-   and not overlapping, replaced by r, into a new string; p empty, or r
-   holding a '$' (JavaScript's replacement patterns), is the VM's stop. Two
-   walks: the matches counted, then the bytes written. *)
+(* replace_all(s, p, r, why, length, long, long_length): every match of p
+   in s, left to right and not overlapping, replaced by r, into a new
+   string; p empty, or r holding a '$' (JavaScript's replacement patterns),
+   is the VM's stop. Two walks: the matches counted, then the bytes
+   written; between them, an answer past node's longest string (its units
+   worked out in 64 bits) stops with long (JavaScript's RangeError), as
+   repeat's does. *)
 let replace_all_instructions ~allocate ~trap =
-  let why = 3 and why_length = 4 and text = 5 and size = 6 and sought = 7 and sought_size = 8 in
-  let with_ = 9 and with_size = 10 and place = 11 and matches = 12 and offset = 13 and found = 14 in
-  let made = 15 and out = 16 and total = 17 and b = 18 in
+  let why = 3 and why_length = 4 and long = 5 and long_length = 6 and text = 7 and size = 8 and sought = 9 in
+  let sought_size = 10 and with_ = 11 and with_size = 12 and place = 13 and matches = 14 and offset = 15 in
+  let found = 16 and made = 17 and out = 18 and total = 19 and b = 20 in
+  let units =
+    [ local_get text; load_units; local_get matches; num I64_extend_i32_u; local_get with_; load_units;
+      local_get sought; load_units; num I64_sub; num I64_mul; num I64_add ]
+  in
   let matched = matched_at ~text ~place ~sought ~count:sought_size ~offset ~found in
   (* While a whole match still fits at place: the loop's test. *)
   let fits = [ local_get place; local_get sought_size; num I32_add; local_get size; num I32_le_u ] in
@@ -315,11 +341,14 @@ let replace_all_instructions ~allocate ~trap =
     [ local_get matches; local_get found; num I32_add; local_set matches;
       local_get place; local_get sought_size; i32_const 1; local_get found; Wasm_instr.Select; num I32_add; local_set place;
       Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
-    [ local_get size; local_get matches; local_get with_size; local_get sought_size; num I32_sub; num I32_mul;
-      num I32_add; local_set total ];
-    string_made ~allocate ~count:total ~made
-      ~units:[ local_get text; load_units; local_get matches; num I64_extend_i32_u; local_get with_; load_units;
-               local_get sought; load_units; num I64_sub; num I64_mul; num I64_add ];
+    units;
+    [ i64_const longest_string; num I64_gt_s; if_ ];
+    stopped ~trap ~why:long ~why_length:long_length;
+    (* Under the longest string, the bytes (at most 3 a unit) fit an i32. *)
+    [ Wasm_instr.End; local_get size; num I64_extend_i32_u; local_get matches; num I64_extend_i32_u; local_get with_size;
+      num I64_extend_i32_u; local_get sought_size; num I64_extend_i32_u; num I64_sub; num I64_mul; num I64_add;
+      num I32_wrap_i64; local_set total ];
+    string_made ~allocate ~count:total ~made ~units;
     [ i32_const 0; local_set place; block; loop; local_get place; local_get size; num I32_ge_u; Wasm_instr.Br_if 1;
       i32_const 0; local_set found ];
     fits;
@@ -414,6 +443,6 @@ let routines ~allocate ~trap ~new_array ~value_push : Runtime_routine.t array =
     routine [ I64; I32; I32; I32 ] [ I64 ] (i32s 5) (cased_instructions ~allocate ~trap);
     routine [ I64; F64; I32; I32; I32; I32 ] [ I64 ] (i32s_then_i64 5) (repeat_instructions ~allocate ~trap);
     routine [ I64; F64; I64; I32; I32 ] [ I64 ] (i32s_then_i64 8) (pad_end_instructions ~allocate ~trap);
-    routine [ I64; I64; I64; I32; I32 ] [ I64 ] (i32s 14) (replace_all_instructions ~allocate ~trap);
+    routine [ I64; I64; I64; I32; I32; I32; I32 ] [ I64 ] (i32s 14) (replace_all_instructions ~allocate ~trap);
     routine [ I64; I64; I32; I32 ] [ I64 ] (i32s_then_i64 13) (split_instructions ~allocate ~trap ~new_array ~value_push);
   |]
