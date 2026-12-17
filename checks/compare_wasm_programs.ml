@@ -16,7 +16,8 @@
    Each compiled program's trap census (Lower_traps) is a line of
    oracles/wasm/census.txt, held byte for byte so a dropped trap can't
    pass, and its count is held to the middle oracle's `.proved` trap count
-   where one exists; the totals print as the TRAPS line. Prints the
+   where one exists; the totals print as the TRAPS line. Each module's size
+   and md5 are a line of oracles/wasm/modules.txt, held byte for byte too. Prints the
    refusals' counts by reason. Every program with a `.wasm-refusal` oracle
    (the Roc's refusal, whose words are not ours) is compiled too, so a
    crash there is a difference: its outcome, our refusal's text, kava's
@@ -293,6 +294,7 @@ let () =
       let manifest = Buffer.create 4096 in
       let refused = ref 0 and kava_refused = ref 0 and kava_bugs = ref 0 and census_differ = ref 0 in
       let census_lines = Buffer.create 4096 in
+      let module_lines = Buffer.create 4096 in
       let counted_rows = Buffer.create 4096 in
       let lacked_seen = ref [] in
       let total = ref { Wasm_lowering.Lower_traps.traps = 0; checked = 0; kept = 0; elided = 0 } in
@@ -346,6 +348,7 @@ let () =
               end;
               Buffer.add_string census_lines
                 (Printf.sprintf "%s\t%d traps: %d checked, %d kept, %d elided\n" source census.traps census.checked census.kept census.elided);
+              Buffer.add_string module_lines (Printf.sprintf "%s\t%d bytes, md5 %s\n" source (String.length bytes) (Digest.to_hex (Digest.string bytes)));
               total := { traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept; elided = !total.elided + census.elided };
               (* The traps the census should hold: for a corpus program, the
                  middle oracle's `.proved` count less its expects' (an
@@ -406,6 +409,17 @@ let () =
         incr census_differ;
         Printf.printf "DIFFER oracles/wasm/census.txt: this run's census (%s) is not the held one\n"
           (Filename.concat output "census.txt")
+      end;
+      (* Each module's bytes held to oracles/wasm/modules.txt (its size and
+         md5), so a change to what the lowering writes names every program
+         it moves; the folder gets this run's, to see or to take. *)
+      let module_text = Buffer.contents module_lines in
+      Out_channel.with_open_bin (Filename.concat output "modules.txt") (fun c -> output_string c module_text);
+      let held_modules = Filename.concat oracles "modules.txt" in
+      let held_module_text = if Sys.file_exists held_modules then In_channel.with_open_bin held_modules In_channel.input_all else "" in
+      if held_module_text <> module_text then begin
+        incr census_differ;
+        Printf.printf "DIFFER oracles/wasm/modules.txt: this run's modules (%s) are not the held ones\n" (Filename.concat output "modules.txt")
       end;
       (* Each entry of programs_middle_lacks names a program compiled here:
          an entry that names none is stale, a difference. *)

@@ -618,7 +618,9 @@ The trap census (wasm/lowering/lower_traps.ml: one outcome per trap,
 checked, kept, or elided where Small_products or Range_facts proves it can't fire) is held too: `oracles/wasm/census.txt` byte for byte, and
 each program's count against its `.proved` trap count; a difference in
 either counts in `d`. Its line: `TRAPS: n of n recorded; c checked, k
-kept; 0 moved, e elided`. Every program with a `.wasm-refusal` oracle (the
+kept; 0 moved, e elided`. Each compiled module's size and md5 are held the same way,
+by `oracles/wasm/modules.txt`, so a change to what the lowering writes names
+every program it moves (taken deliberately, in the commit that moves them). Every program with a `.wasm-refusal` oracle (the
 Roc's refusal, in words that are not ours) is compiled too, so a crash
 there is a difference: its outcome (our "not compiled yet" text, kava's
 refusal, or `compiled`) is held byte for byte by `oracles/wasm/refusals.txt`.
