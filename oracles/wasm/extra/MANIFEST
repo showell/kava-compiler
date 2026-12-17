@@ -23,6 +23,7 @@ exports-integers.kava
 exports-numbers.kava
 for-of-written.kava
 if-conversion-arms.kava
+if-conversion-left-traps.kava
 if-conversion-logicals.kava
 if-conversion-test-traps.kava
 inline-constant-kinds.kava

@@ -1,0 +1,4 @@
+false
+true
+kava: item read outside the array: `[]` (if-conversion-left-traps.kava, line 8, column 17)
+[exit 1]

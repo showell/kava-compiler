@@ -9,8 +9,8 @@
    [planned] reads the tree and says what Lower writes. The parts it
    converts (a conditional's arms, a logical's right side) are light: made
    only of literals, scalar locals and an inlined copy's scalar constants,
-   combined by `!`, unary `-` and `+`, `+ - *`, the comparisons
-   of numbers, integers and booleans, and the bitwise operators, where no
+   combined by `!` of a boolean or an integer, unary `-` and `+`,
+   `+ - *` and the comparisons of numbers, integers and booleans, where no
    trap's check is written (Lower_traps.is_written, which the range of a
    small product, say, makes false). So running a light part on a path the
    branch would have skipped prints nothing, stores nothing, calls nothing
@@ -32,16 +32,18 @@ type plan =
   | Selected  (* both arms, then the test, then select *)
   | Combined  (* `l && r` or `l || r`: both sides, then i32.and or i32.or *)
 
-let is_scalar (kind : Value_kind.t option) =
+let is_scalar (kind : Value_kind.t option) : bool =
   match kind with Some (I64 | F64 | Boolean_i32) -> true | Some (Text_boxed | Array_boxed _ | Object_boxed _) | None -> false
 
-(* Whether no check is written at [position] for the node's [operator]. *)
-let no_check_written (facts : Program_facts.t) census (position : Lexer.source_position) operator =
+(* Whether every trap kava proved at [position] has its check elided at
+   the node's [operator] (true where there is none), so the node writes no
+   check. *)
+let every_check_elided (facts : Program_facts.t) census (position : Lexer.source_position) operator : bool =
   List.for_all (fun trap -> not (Lower_traps.is_written facts.small_products trap operator)) (Lower_traps.traps_at census position)
 
 (* Whether [e] is light (the header). [constant_kind] is an inlined copy's
    parameter's kind when Lower reads it as its call's literal. *)
-let rec is_light facts census ~constant_kind (e : expression) =
+let rec is_light facts census ~constant_kind (e : expression) : bool =
   let light = is_light facts census ~constant_kind in
   match e with
   | Number _ | Boolean _ -> true
@@ -50,14 +52,16 @@ let rec is_light facts census ~constant_kind (e : expression) =
       match constant_kind binding with
       | Some kind -> is_scalar (Some kind)
       | None -> is_scalar (Program_facts.binding_kind facts binding))
-  | Unary { operator = Not; operand; _ } -> light operand && (match operand with Number _ | Boolean _ -> true | _ -> is_scalar (Node_kinds.natural facts operand))
+  (* A number's truth takes a local and five instructions (Lower.truth),
+     always past the budget, so only a boolean's and an integer's. *)
+  | Unary { operator = Not; operand; _ } ->
+      light operand && (match operand with Boolean _ -> true | _ -> (match Node_kinds.natural facts operand with Some (Boolean_i32 | I64) -> true | _ -> false))
   | Unary { operator = Plus; operand; _ } -> light operand
-  | Unary { operator = Negate; operand; position; _ } -> light operand && no_check_written facts census position None
+  | Unary { operator = Negate; operand; position; _ } -> light operand && every_check_elided facts census position None
   | Binary { operator; left; right; position; _ } ->
-      light left && light right && no_check_written facts census position (Some operator)
+      light left && light right && every_check_elided facts census position (Some operator)
       && (if Node_kinds.is_comparison operator then
             (match Node_kinds.compared facts left right with Compared kind -> is_scalar (Some kind) | Never_equal -> false)
-          else if Node_kinds.is_bitwise operator then true
           else
             match operator with
             | Add | Subtract | Multiply -> (match Node_kinds.natural facts e with Some (I64 | F64) | None -> true | Some _ -> false)
@@ -67,7 +71,7 @@ let rec is_light facts census ~constant_kind (e : expression) =
 (* Whether [e] is the literal [n] of [kind]'s own sort: a number for an
    integer or a number, a boolean for a boolean, so the test's 0 or 1 is
    the value Lower would have written (never a name, never a mixed one). *)
-let is_literal (kind : Value_kind.t) n (e : expression) =
+let is_literal (kind : Value_kind.t) n (e : expression) : bool =
   match kind, e with
   | (I64 | F64), Number (f, _) -> f = Float.of_int n
   | Boolean_i32, Boolean b -> b = (n = 1)
@@ -92,7 +96,7 @@ let most_instructions = 6
 
 type span_verdict = Converted | Too_costly
 
-let is_forbidden (instruction : Wasm_instr.t) =
+let is_forbidden (instruction : Wasm_instr.t) : bool =
   match instruction with
   | Unreachable | Block _ | Loop _ | If _ | Else | End | Br _ | Br_if _ | Br_table _ | Return | Call _ | Call_indirect _
   | Global_set _ | Load _ | Store _ | Memory_size | Memory_grow | Memory_copy ->

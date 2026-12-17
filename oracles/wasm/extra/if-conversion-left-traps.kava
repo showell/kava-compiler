@@ -1,0 +1,10 @@
+// A logical whose left side traps, under a light right side: the item
+// read's trap, at the left side, as the branch form gave it (If_conversion
+// converts the right side, never the left).
+const xs: i64[] = [1, 2];
+const t: boolean = true;
+let i: i64 = 0;
+while (i < 3) {
+  console.log(xs[i] > 1 && t);
+  i = i + 1;
+}

@@ -1,7 +1,10 @@
 // Logicals If_conversion lowers as i32.and and i32.or
 // (wasm/lowering/if_conversion.ml), on every pair of truths: a light right
-// side, || after a boolean item and a record's field, and a guard whose
-// right side would trap if it ran (a remainder by 0), which stays a branch.
+// side after a local, a record's field and a boolean item (and a field as a
+// conditional's test); and the near misses that stay branches: a guard
+// whose right side would trap if it ran (a remainder by 0), ! of a number
+// (NaN, 0, 2), and a right side past the budget, rewound into the branch.
+// The items and fields read as left sides here are not themselves converted.
 type Cell = { on: boolean, size: i64 };
 function step(run: i64, op: i64): i64 {
   if (run > 3) return run;
@@ -24,3 +27,18 @@ const flags: boolean[] = [true, false];
 console.log(flags[0] || flags.length > 5, flags[1] || flags.length > 5, flags[1] || flags.length > 1);
 const cell: Cell = { on: false, size: 2 };
 console.log(cell.on || cell.size > 1, cell.on || cell.size > 2, cell.on && cell.size > 1);
+function fields(on: boolean, x: i64, y: i64): void {
+  const c: Cell = { on: on, size: x };
+  const bits: boolean[] = [!on, on];
+  console.log(c.on || x > 1, c.on && x > 1, c.on ? 1 : 0, bits[1] || x < y);
+}
+fields(true, 0, 1);
+fields(true, 2, 1);
+fields(false, 0, 1);
+fields(false, 2, 1);
+function not_number(t: boolean, a: number): boolean { return t && !a; }
+function not_number_arm(t: boolean, a: number): boolean { return t ? !a : false; }
+function chain(t: boolean, a: number, b: number): boolean { return t && a * b * a * b - a > 0; }
+console.log(not_number(true, NaN), not_number(false, NaN), not_number(true, 0), not_number(true, 2));
+console.log(not_number_arm(true, NaN), not_number_arm(false, NaN), not_number_arm(true, 0), not_number_arm(true, 2));
+console.log(chain(true, 2, 3), chain(false, 2, 3), chain(true, 0, 0));

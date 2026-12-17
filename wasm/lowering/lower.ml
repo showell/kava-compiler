@@ -961,20 +961,25 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
            | Boolean_i32 -> ()
            | Text_boxed | Array_boxed _ | Object_boxed _ -> failwith "kava bug: If_conversion planned a boxed conditional")
        | Selected -> (
-           let before = Code.length ctx.code in
-           let t = new_typed_local ctx Value_type.I32 in
-           local_set ctx t;
+           (* The arms lowered and judged first, then written again in their
+              form: the test's local is made only for a select. *)
            let start = Code.length ctx.code in
            known ctx ~kind yes;
            let middle = Code.length ctx.code in
            known ctx ~kind no;
            let stop = Code.length ctx.code in
-           match If_conversion.span_checked (Code.span ctx.code ~start ~stop) with
-           | Converted -> local_get ctx t; add ctx Wasm_instr.Select
-           | Too_costly ->
-               let yes_span = Code.span ctx.code ~start ~stop:middle and no_span = Code.span ctx.code ~start:middle ~stop in
-               Code.rewind ctx.code before;
-               branched ~yes:(fun () -> Array.iter (add ctx) yes_span) ~no:(fun () -> Array.iter (add ctx) no_span)));
+           let yes_span = Code.span ctx.code ~start ~stop:middle and no_span = Code.span ctx.code ~start:middle ~stop in
+           let verdict = If_conversion.span_checked (Code.span ctx.code ~start ~stop) in
+           Code.rewind ctx.code start;
+           match verdict with
+           | Converted ->
+               let t = new_typed_local ctx Value_type.I32 in
+               local_set ctx t;
+               Array.iter (add ctx) yes_span;
+               Array.iter (add ctx) no_span;
+               local_get ctx t;
+               add ctx Wasm_instr.Select
+           | Too_costly -> branched ~yes:(fun () -> Array.iter (add ctx) yes_span) ~no:(fun () -> Array.iter (add ctx) no_span)));
       Some kind
   (* Math's methods at the kind typing proved their answer (the call's
      site): an integer's when every argument is one and the method keeps

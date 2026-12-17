@@ -63,7 +63,7 @@ let traps_at census (position : Lexer.source_position) = Hashtbl.find_all census
    for a check that can't fire and is elided (Small_products' products).
    The one home of that answer: Lower.binary_applied writes by it and
    If_conversion reads it, so an elision added here reaches both. *)
-let is_written small_products (trap : Trap.t) (operator : Ast.binary_operator option) =
+let is_written small_products (trap : Trap.t) (operator : Ast.binary_operator option) : bool =
   match trap.operation, operator with
   | Integer_trap (Overflow, integer_type), Some Multiply -> not (Small_products.is_small small_products trap.position integer_type)
   | _ -> true

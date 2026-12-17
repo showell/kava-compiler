@@ -2,7 +2,8 @@
 // (wasm/lowering/if_conversion.ml), each on both of its paths: two
 // locals, an integer's 1 and 0 and 0 and 1, a number's NaN arm, a -0 arm,
 // an integer beside a number, a boolean's comparison, an inlined copy's
-// constant, a boolean item and a record's field.
+// constant; and a boolean item and a record's field as tests (their arms
+// literals), with a field as an arm, a near miss that stays a branch.
 type Cell = { on: boolean, size: i64 };
 function pick(t: boolean, x: i64, y: i64): i64 { return t ? x : y; }
 function carry(s: i64): i64 { return s >= 10 ? 1 : 0; }

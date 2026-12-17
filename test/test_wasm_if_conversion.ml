@@ -103,5 +103,15 @@ let () =
     (shape (plant "boolean" "return bs[0] || x < y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 1";
   check "nested: a || b && c, its right side a logical: a branch outside, i32.and inside"
     (shape (plant "boolean" "return t || x < y && y < 9;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 1, or 0";
+  check "! of an integer as an arm: a select"
+    (shape (plant "boolean" "return t ? !x : false;")) "select 1, if 0, extend 0, convert 0, eqz 1, and 0, or 0";
+  check "near miss: ! of a number (its truth past the budget): a branch"
+    (shape (plant "boolean" "return t && !a;")) "select 0, if 1, extend 0, convert 0, eqz 1, and 1, or 0";
+  check "near miss: a bitwise arm (not light: it lowers past the budget): a branch"
+    (shape (plant "i32" "const p: i32 = 3; const q: i32 = 5; return t ? p & q : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 1, or 0";
+  check "near miss: a logical's right side past the budget: rewound into a branch"
+    (shape (plant "boolean" "return t && a * b * a * b - a > 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "a record's field || a light right side: i32.or"
+    (shape (plant ~before:"type Cell = { on: boolean, size: i64 };\n" "boolean" "const c: Cell = { on: t, size: x }; return c.on || x > 1;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 1";
   Printf.printf "WASM IF CONVERSION: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
