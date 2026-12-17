@@ -129,7 +129,7 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                    :: List.filteri (fun other _ -> other <> number) (Long_lists.map (fun element -> Ast.Expression (element_code element)) arguments)
                  in
                  let keys = Ast.Expression tree in
-                 let changes = Ownership_freeze.changes ~frozen:(root, []) ~argument_hold:(Ownership_names.argument_hold flow.walk) (keys :: others) in
+                 let changes = Ownership_freeze.changes ~frozen:(root, []) ~judged:(Ownership_freeze.flow_judged flow) (keys :: others) in
                  let names_root (code : Ast.expression) : bool = match code with Name (_, slot, _) -> ( match Ownership_names.variable slot with Some binding -> Binding.compare binding root = 0 | None -> false) | _ -> false in
                  let reassigned = ref None and captured = ref None in
                  Tree_nodes.iter

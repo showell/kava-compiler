@@ -2252,6 +2252,48 @@ let () =
     "found 10:22 fact left out: `lent h.v` reaches into `h`, which isn't held, so nothing keeps it unchanged during the call: declare it `own const h` with a new value";
   ()
 
+(* ---- A4 review: what changes a walked array, and what doesn't ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  pair "A4: a for-of over a Map's value, changed through get"
+    "type P = { x: number, tags: string[] };\nown const m: Map<string, P[]> = new Map();\nm.set(\"a\", [{ x: 1, tags: [] }]);\nfor (const p of m.get(\"a\")) {\n  m.get(\"a\").push({ x: 2, tags: [] });\n  console.log(p.x);\n}\n"
+    "type P = { x: number, tags: string[] };\nown const m: Map<string, P[]> = new Map();\nm.set(\"a\", [{ x: 1, tags: [] }]);\nfor (const p of m.get(\"a\")) {\n  console.log(p.x);\n}\nm.get(\"a\").push({ x: 2, tags: [] });\n"
+    "found 5:13 wrong: `push` changes `m.get(\"a\")` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "A4: an item passed to a call stays in use until the call ends"
+    "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  console.log(a.x, n);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) show(lent p, xs.push({ x: 2, tags: [] }));\n"
+    "type P = { x: number, tags: string[] };\nfunction show(lent a: P, n: i64): void {\n  console.log(a.x, n);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  show(lent p, 0);\n  xs.push({ x: 2, tags: [] });\n}\n"
+    "found 6:36 wrong: `push` changes `xs` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "A4: a program's method that stores into this changes its receiver"
+    "type P = { x: number, tags: string[] };\nclass Bag {\n  ps: P[] = [];\n  grow(): void {\n    this.ps.push({ x: 0, tags: [] });\n  }\n}\nconst b: Bag = new Bag();\nfor (const p of b.ps) {\n  b.grow();\n  console.log(p.x);\n}\n"
+    "type P = { x: number, tags: string[] };\nclass Bag {\n  ps: P[] = [];\n  grow(): void {\n    this.ps.push({ x: 0, tags: [] });\n  }\n}\nconst b: Bag = new Bag();\nfor (const p of b.ps) {\n  console.log(p.x);\n  b.grow();\n}\n"
+    "found 10:4 wrong: `grow` changes `b.ps` while its item `p` is still in use (line 11): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "A4: the array passed bare to a parameter with no type"
+    "type P = { x: number, tags: string[] };\nfunction bump(ps) {\n  ps.pop();\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  bump(xs);\n  console.log(p.x);\n}\n"
+    "type P = { x: number, tags: string[] };\nfunction count(lent ps: P[]): i64 {\n  return ps.length;\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  console.log(count(lent xs));\n  console.log(p.x);\n}\n"
+    "found 7:8 wrong: passing `xs` to `bump`, whose parameter has no type and may change it, changes `xs` while its item `p` is still in use (line 8): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "A4: a call by a text key changes the array"
+    "const xs = [[1]];\nfor (const p of xs) {\n  xs[\"pop\"]();\n  console.log(p.length);\n}\n"
+    "const xs = [[1]];\nfor (const p of xs) {\n  console.log(p.length);\n  xs[\"pop\"]();\n}\n"
+    "found 3:5 wrong: `pop` changes `xs` while its item `p` is still in use (line 4): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "A4: an optional call changes the array"
+    "const xs = [[1]];\nfor (const p of xs) {\n  xs?.pop();\n  console.log(p.length);\n}\n"
+    "const xs = [[1]];\nconst ys = [[2]];\nfor (const p of xs) {\n  ys?.pop();\n  console.log(p.length);\n}\n"
+    "found 3:5 wrong: `pop` changes `xs` while its item `p` is still in use (line 4): make the change after the loop, or keep what you need of `p` in a new value before it";
+  pair "A4 near misses: a sibling field's store, a Map walk by its key, a nested walk, break and continue, the name given a new value"
+    "type P = { x: number, tags: string[] };\ntype S = { players: P[], keeper: string };\nown const s: S = { players: [{ x: 1, tags: [] }], keeper: \"\" };\nfor (const p of s.players) {\n  s.players.pop();\n  console.log(p.x);\n}\n"
+    "type P = { x: number, tags: string[] };\ntype S = { players: P[], keeper: string };\nown const s: S = { players: [{ x: 1, tags: [] }], keeper: \"\" };\nfor (const p of s.players) {\n  s.keeper = \"k\";\n  console.log(p.x);\n}\nown const m: Map<string, P> = new Map();\nm.set(\"a\", { x: 1, tags: [] });\nfor (const [k] of m) {\n  m.set(\"b\", { x: 2, tags: [] });\n  console.log(k);\n}\nown const xs: P[] = [{ x: 1, tags: [] }];\nfor (const p of xs) {\n  for (const q of xs) {\n    if (q.x > 5) break;\n    if (p.x > 5) continue;\n    console.log(p.x + q.x);\n  }\n}\nown let ws: P[] = [{ x: 1, tags: [] }];\nfor (const w of ws) {\n  ws = [];\n  console.log(w.x);\n}\n"
+    "found 5:12 wrong: `pop` changes `s.players` while its item `p` is still in use (line 6): make the change after the loop, or keep what you need of `p` in a new value before it";
+  ()
+
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)
 
 let () =

@@ -60,7 +60,9 @@ let callee_known ~name ~slot ~(definition : 'name Ast.function_shape) (flow : fl
   let held = parameters_held definition (Ownership_facts.parameters_at (facts flow.walk) definition.position) in
   let result = Ownership_facts.result_at (facts flow.walk) definition.position in
   (match Ownership_names.variable slot with
-   | Some binding -> add_callee flow.walk binding { name; holds = held.holds; shapes = held.shapes; result }
+   | Some binding ->
+     let signed = Ownership_facts.signed_shapes_at (facts flow.walk) definition.position in
+     add_callee flow.walk binding { name; holds = held.holds; shapes = held.shapes; result; signed }
    | None -> ());
   flow
 

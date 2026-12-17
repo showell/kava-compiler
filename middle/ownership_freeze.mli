@@ -1,26 +1,46 @@
 (* What changes a root while something of it is lent, the freeze A4 and B
    share (docs/ITEM_LOANS.md, "A4" and B's check 4), its one home: a store
    through the root at any depth, a changing method called on it or a part
-   of it, and the root passed `inout` or `own`. Giving the root's name a
-   new value changes nothing it held, so it is no change here. *)
+   of it (a builtin's, or one of the program's that stores into `this`),
+   and the root passed `inout`, `own`, or bare to a parameter with no type
+   and no ownership word. Giving the root's name a new value changes
+   nothing it held, so it is no change here. *)
 
 (* A step down a path: a field, or an item by any key. *)
 type step = Field of string | Item
 
-(* A path's root and its steps from it, through members, items, and a
-   Map's `entries()`, `values()` or `keys()`. *)
+(* A path's root and its steps from it, through members, items, a Map's
+   `entries()`, `values()` or `keys()`, and a method that gives an item
+   (`get`, `find`, ...: Ownership_holds.is_part_method) as an item. *)
 val path : Ast.expression -> (Binding.t * step list) option
 
 (* A change of the root: where it is written, the byte past the node that
    makes it (it happens once its parts are read), and how it is said. *)
 type change = { at : Lexer.source_position; done_at : int; what : string }
 
+(* A method call's receiver, its method's name and where the name is
+   written: `r.m`, `r?.m`, `r["m"]`, `r?.["m"]`. *)
+val called_method : Ast.expression -> (Ast.expression * string * Lexer.source_position) option
+
+(* What a change is judged by beyond the tree: how each argument is written,
+   whether a program's method of a name changes what it is called on, and
+   whether a call's argument numbered [number] goes to a parameter that may
+   change what it is given (one with no type and no ownership word). *)
+type judged = {
+  argument_hold : Lexer.source_position -> Kava_types.hold;
+  program_method_changes : string -> bool;
+  may_change_bare : callee:Ast.expression -> number:int -> bool;
+}
+
+(* What the flow knows to judge a change by. *)
+val flow_judged : Ownership_paths.flow -> judged
+
 (* Every change in [statements], functions written there included, in
    written order, of the path [frozen] names (its root and steps): a change
    at a path that starts it or that it starts, so a store into a sibling
    field is none; [argument_hold] says how the argument starting at a place
    is written. *)
-val changes : frozen:Binding.t * step list -> argument_hold:(Lexer.source_position -> Kava_types.hold) -> Ast.statement list -> change list
+val changes : frozen:Binding.t * step list -> judged:judged -> Ast.statement list -> change list
 
 (* A change and the item it is made under: the item's name and its use
    after the change. *)

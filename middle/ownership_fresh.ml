@@ -65,8 +65,7 @@ type refused = { at : Lexer.source_position option; why : string }
    Map or a Set), so a builtin's rule for the method's name holds: by the
    receiver's type where kava knows it, else only when no class or object
    literal of the program writes a method of that name. *)
-let is_builtin_receiver (receiver : Ast.expression) method_name (flow : flow) : bool =
-  let known : Kava_types.shape option =
+let receiver_shape (receiver : Ast.expression) (flow : flow) : Kava_types.shape option =
     match receiver with
     | Array_lit _ -> Some (Array_of Number)
     | Text _ | Template _ -> Some Text
@@ -76,8 +75,9 @@ let is_builtin_receiver (receiver : Ast.expression) method_name (flow : flow) : 
         match tracked flow.path binding with Some held when held.shape <> None -> held.shape | _ -> declared_shape flow.walk binding)
       | None -> None)
     | _ -> ( match Ownership_holds.held receiver flow with Some reached -> reached.shape | None -> None)
-  in
-  match known with
+
+let is_builtin_receiver (receiver : Ast.expression) method_name (flow : flow) : bool =
+  match receiver_shape receiver flow with
   | Some (Array_of _ | Text | Map_of _ | Set_of _) -> true
   | Some _ -> false
   | None -> not (Ownership_classes.is_program_method (classes flow.walk) method_name)
@@ -155,8 +155,12 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
     | Call { callee = Member { receiver; key; _ }; _ } when is_keeping_method key && is_given_back receiver && is_builtin_receiver receiver key flow -> None
     | Call { callee = Member { receiver; key; _ }; _ } when is_copying_method key && is_builtin_receiver receiver key flow ->
       if is_of_scalars shape then None else unseen ()
-    | Call { callee = Member { key; _ }; _ } ->
-      if Ownership_classes.is_owned_method (classes flow.walk) key && not (List.mem key builtin_methods) then None else unseen ()
+    (* An own method's answer is new only on a receiver known to be an
+       instance of a class: a record's field may hold any function. *)
+    | Call { callee = Member { receiver; key; _ }; _ } -> (
+      match receiver_shape receiver flow with
+      | Some (Instance _) when Ownership_classes.is_owned_method (classes flow.walk) key && not (List.mem key builtin_methods) -> None
+      | _ -> unseen ())
     | Call { callee = Name (called, _, _); _ } | New (Name (called, _, _), _, _) when Ownership_classes.is_class (classes flow.walk) called ->
       if Ownership_classes.makes_new (classes flow.walk) called then None
       else

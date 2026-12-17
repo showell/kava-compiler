@@ -7,8 +7,11 @@
 type t
 
 (* The program's classes; [is_owned_result] says whether a function's
-   result is written `): own T` (Ownership_facts.result_at). *)
-val of_program : Resolve.resolved_program -> Reader_facts.t -> is_owned_result:(Lexer.source_position -> bool) -> t
+   result is written `): own T` (Ownership_facts.result_at);
+   [is_changing_builtin] is Ownership_holds.is_changing_method, the one
+   home of the builtins' changing methods. *)
+val of_program :
+  Resolve.resolved_program -> Reader_facts.t -> is_owned_result:(Lexer.source_position -> bool) -> is_changing_builtin:(string -> bool) -> t
 
 (* A program with no class. *)
 val none : t
@@ -27,6 +30,11 @@ val makes_new : t -> string -> bool
    the name, so a call by the name alone may be the program's, not a
    builtin's. *)
 val is_program_method : t -> string -> bool
+
+(* Whether an instance method of the name, in a class of the program,
+   stores into `this` or calls a builtin's changing method on it (A4 and
+   B's freeze count a call of one as a change of its receiver). *)
+val is_changing_method : t -> string -> bool
 
 (* Whether every instance method of the name the program's classes write
    is declared `): own T`, and no object literal writes one of the name. A builtin's method of the same name is the

@@ -111,6 +111,10 @@ val facts : Reader_facts.t -> facts
    type for one with no signature, or a Desugared one. *)
 val result_at : facts -> Lexer.source_position -> result
 
+(* The written parameters' types of the function written at [position],
+   when it has a signature (a typed parameter or result), in order. *)
+val signed_shapes_at : facts -> Lexer.source_position -> Kava_types.shape option list option
+
 (* The type declared for the local or the parameter whose name starts at
    byte [offset], if one is written. *)
 val declared_type_at : facts -> int -> Kava_types.shape option

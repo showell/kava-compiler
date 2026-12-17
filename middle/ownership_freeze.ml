@@ -13,6 +13,9 @@ let path (code : Ast.expression) : (Binding.t * step list) option =
     | Index { receiver; _ } | Optional_index { receiver; _ } -> down receiver (Item :: steps)
     | Chain inner -> down inner steps
     | Call { callee = Member { receiver; key = "entries" | "values" | "keys"; _ }; arguments = []; _ } -> down receiver steps
+    (* A method that gives an item, or what holds items, of its receiver
+       (Ownership_holds' part methods: `get`, `find`, ...) steps to one. *)
+    | Call { callee = Member { receiver; key; _ }; _ } when Ownership_holds.is_part_method key -> down receiver (Item :: steps)
     | _ -> None
   in
   down code []
@@ -33,7 +36,40 @@ let reaches (root_binding, frozen_steps) (code : Ast.expression) extra : bool =
 
 type change = { at : Lexer.source_position; done_at : int; what : string }
 
-let changes ~(frozen : Binding.t * step list) ~(argument_hold : Lexer.source_position -> Kava_types.hold) (statements : Ast.statement list) =
+(* A method call's receiver and method name, however it is written: `r.m`,
+   `r?.m`, `r["m"]`, `r?.["m"]`. *)
+let called_method (callee : Ast.expression) : (Ast.expression * string * Lexer.source_position) option =
+  match callee with
+  | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> Some (receiver, key, position)
+  | Index { receiver; key = Text key; position; _ } | Optional_index { receiver; key = Text key; position; _ } -> Some (receiver, key, position)
+  | _ -> None
+
+type judged = {
+  argument_hold : Lexer.source_position -> Kava_types.hold;
+  program_method_changes : string -> bool;
+  may_change_bare : callee:Ast.expression -> number:int -> bool;
+}
+
+let flow_judged (flow : Ownership_paths.flow) : judged =
+  {
+    argument_hold = Ownership_names.argument_hold flow.walk;
+    program_method_changes = Ownership_classes.is_changing_method (Ownership_paths.classes flow.walk);
+    may_change_bare =
+      (fun ~callee ~number ->
+        match callee with
+        | Name (_, slot, _) -> (
+          match Option.bind (Ownership_names.variable slot) (Ownership_paths.callee flow.walk) with
+          | Some known -> (
+            let typed : bool =
+              match known.signed with Some shapes -> ( match List.nth_opt shapes number with Some (Some _) -> true | _ -> false) | None -> false
+            in
+            match List.nth_opt known.holds number with Some { hold = Shared; _ } -> not typed | _ -> false)
+          | None -> false)
+        | _ -> false);
+  }
+
+let changes ~(frozen : Binding.t * step list) ~(judged : judged) (statements : Ast.statement list) =
+  let argument_hold = judged.argument_hold in
   let found = ref [] in
   let add at done_at what = found := { at; done_at; what } :: !found in
   let stored (target : Ast.target) at (span : Ast.span) what =
@@ -47,18 +83,21 @@ let changes ~(frozen : Binding.t * step list) ~(argument_hold : Lexer.source_pos
       match node with
       | An_expression (Assign { target; position; span; _ }) -> stored target position span "this assignment"
       | An_expression (Update { target; position; span; _ }) -> stored target position span "this update"
-      | An_expression (Call { callee = Member { receiver; key; position; _ }; span; _ })
-      | An_expression (Optional_call { callee = Member { receiver; key; position; _ }; span; _ })
-        when Ownership_holds.is_changing_method key && reaches frozen receiver [] ->
-        add position span.end_offset ("`" ^ key ^ "`")
-      | An_expression (Call { arguments; span; _ }) | An_expression (Optional_call { arguments; span; _ }) ->
-        List.iter
-          (fun (argument : Ast.element) ->
+      | An_expression (Call { callee; arguments; span; _ }) | An_expression (Optional_call { callee; arguments; span; _ }) ->
+        (match called_method callee with
+         | Some (receiver, key, position)
+           when (Ownership_holds.is_changing_method key || judged.program_method_changes key) && reaches frozen receiver [] ->
+           add position span.end_offset ("`" ^ key ^ "`")
+         | _ -> ());
+        List.iteri
+          (fun number (argument : Ast.element) ->
             match argument with
             | Single (Name (name, slot, at)) when reaches frozen (Name (name, slot, at)) [] -> (
               match argument_hold at with
               | In_out -> add at span.end_offset ("`inout " ^ name ^ "`")
               | Owned -> add at span.end_offset ("`own " ^ name ^ "`")
+              | Shared when judged.may_change_bare ~callee ~number ->
+                add at span.end_offset (Printf.sprintf "passing `%s` to `%s`, whose parameter has no type and may change it," name (Expression_text.spelling callee))
               | Shared | Lent -> ())
             | _ -> ())
           arguments
@@ -92,10 +131,11 @@ let statements_bytes statements =
 type live_change = { change : change; item : string; used_at : Lexer.source_position }
 
 let live_change ~(items : Binding.t list) ~changes:(met : change list) (body : Ast.statement) =
-  let uses = ref [] and loops = ref [] in
+  let uses = ref [] and loops = ref [] and calls = ref [] in
   Tree_nodes.iter
     (fun node ->
       match node with
+      | An_expression (Call { span; _ } | Optional_call { span; _ }) -> calls := (span.start_offset, span.end_offset) :: !calls
       | An_expression (Name (name, slot, at)) -> (
         match Ownership_names.variable slot with
         | Some binding when List.exists (fun item -> Binding.compare item binding = 0) items -> uses := (name, at) :: !uses
@@ -104,8 +144,11 @@ let live_change ~(items : Binding.t list) ~changes:(met : change list) (body : A
       | _ -> ())
     [ body ];
   let inside (start, stop) offset : bool = start <= offset && offset < stop in
+  (* An item used in a call's arguments is in use until the call ends. *)
+  let live_until offset = List.fold_left (fun until (start, stop) -> if start <= offset && offset < stop then max until stop else until) offset !calls in
   let after (change : change) ((_, (at : Lexer.source_position)) : string * Lexer.source_position) : bool =
-    at.offset >= change.done_at || List.exists (fun bytes -> inside bytes change.at.offset && inside bytes at.offset) !loops
+    at.offset >= change.done_at || live_until at.offset > change.done_at
+    || List.exists (fun bytes -> inside bytes change.at.offset && inside bytes at.offset) !loops
   in
   List.find_map
     (fun (change : change) ->

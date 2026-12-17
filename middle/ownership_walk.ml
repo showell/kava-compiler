@@ -184,6 +184,7 @@ and frozen_items_met (loop : Ast.for_of_loop) (flow : flow) =
         | Some (Map_of _ as map), "entries" -> Some map
         | Some (Map_of (_, value)), "values" -> Some (Array_of value)
         | Some (Map_of (key_shape, _)), "keys" -> Some (Array_of key_shape)
+        | receiver_shape, _ when Ownership_holds.is_part_method key -> Ownership_holds.reached_shape receiver_shape (Got key)
         | _ -> None)
       | _ -> None
     in
@@ -233,7 +234,7 @@ and frozen_items_met (loop : Ast.for_of_loop) (flow : flow) =
     match named loop.pattern item_shape [] with
     | [] -> ()
     | items -> (
-      let changes = Ownership_freeze.changes ~frozen ~argument_hold:(argument_hold flow.walk) [ loop.body ] in
+      let changes = Ownership_freeze.changes ~frozen ~judged:(Ownership_freeze.flow_judged flow) [ loop.body ] in
       match Ownership_freeze.live_change ~items ~changes loop.body with
       | None -> ()
       | Some live ->

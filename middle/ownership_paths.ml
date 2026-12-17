@@ -66,7 +66,13 @@ let rec without_id id tree =
     else branch_rebuilt tree prefix bit zero (without_id id one)
 
 type scope = { base : Binding.t; count : int }
-type callee = { name : string; holds : Ownership_facts.parameter_hold list; shapes : Kava_types.shape option list; result : Ownership_facts.result }
+type callee = {
+  name : string;
+  holds : Ownership_facts.parameter_hold list;
+  shapes : Kava_types.shape option list;
+  result : Ownership_facts.result;
+  signed : Kava_types.shape option list option;  (* the written parameters' types, when the function has a signature *)
+}
 
 (* A list grown at its end, held newest first with its length, so a pass
    can go back to an earlier length and a suffix can be read. *)

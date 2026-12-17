@@ -37,7 +37,13 @@ type scope = { base : Binding.t; count : int }
 
 (* A function the program declares, by its binding: its name and its
    parameters' holds. *)
-type callee = { name : string; holds : Ownership_facts.parameter_hold list; shapes : Kava_types.shape option list; result : Ownership_facts.result }
+type callee = {
+  name : string;
+  holds : Ownership_facts.parameter_hold list;
+  shapes : Kava_types.shape option list;
+  result : Ownership_facts.result;
+  signed : Kava_types.shape option list option;  (* the written parameters' types, when the function has a signature *)
+}
 
 (* What the walk gathers whatever way it takes: one record for the whole
    walk, never forked, since every branch hands it on to the next. *)

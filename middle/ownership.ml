@@ -89,7 +89,9 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
 let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
   let facts = Ownership_facts.facts reader in
   let classes =
-    Ownership_classes.of_program resolved reader ~is_owned_result:(fun position -> (Ownership_facts.result_at facts position).is_owned)
+    Ownership_classes.of_program resolved reader
+      ~is_owned_result:(fun position -> (Ownership_facts.result_at facts position).is_owned)
+      ~is_changing_builtin:Ownership_holds.is_changing_method
   in
   let walk = Ownership_paths.started facts ~classes ~binding_count:resolved.binding_count in
   declared_shapes_noted resolved walk;

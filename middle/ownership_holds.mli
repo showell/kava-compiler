@@ -58,6 +58,10 @@ val reaching : Ast.expression -> below:reaching option -> Ownership_paths.flow -
 (* Why a use that would keep what it reached in a held variable is refused. *)
 val part_kept : Ownership_paths.tracked -> reach -> string
 
+(* Whether a method gives back an item of its receiver, or a value holding
+   its items (`get`, `find`, `filter`, `values`, ...). *)
+val is_part_method : string -> bool
+
 (* Whether a method changes its receiver in place, kava's `take` among them. *)
 val is_changing_method : string -> bool
 

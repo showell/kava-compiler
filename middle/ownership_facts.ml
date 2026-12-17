@@ -37,6 +37,7 @@ type facts = {
   owned : (int, owned) Hashtbl.t;
   declared_types : (int, Kava_types.shape) Hashtbl.t;
   results : (int, result) Hashtbl.t;
+  signed_shapes : (int, Kava_types.shape option list) Hashtbl.t;
   parameters : (int, parameters) Hashtbl.t;
   arguments : (int, Kava_types.hold) Hashtbl.t;
   parameter_offsets : int list;
@@ -103,10 +104,19 @@ let facts (reader : Reader_facts.t) : facts =
   let declared_types = Hashtbl.create 64 in
   List.iter (fun (typed : Reader_facts.typed_name) -> Hashtbl.replace declared_types typed.name_offset typed.shape) reader.typed_names;
   List.iter (fun (typed : Reader_facts.typed_parameter) -> Hashtbl.replace declared_types typed.name_offset typed.shape) reader.typed_parameters;
-  { owned; declared_types; results; parameters; arguments;
+  let signed_shapes = Hashtbl.create 64 in
+  Hashtbl.iter
+    (fun offset (signed : Reader_facts.signature) ->
+      Hashtbl.replace signed_shapes offset
+        (Long_lists.map (fun (parameter : Reader_facts.signed_parameter) -> match parameter.shape with Typed typed -> Some typed.shape | Untyped -> None) signed.parameters))
+    signatures;
+  { owned; declared_types; results; signed_shapes; parameters; arguments;
     parameter_offsets = Long_lists.map (fun (held : Reader_facts.parameter_holds) -> held.function_offset) reader.parameter_holds }
 
 let owned_at facts offset = Hashtbl.find_opt facts.owned offset
+
+let signed_shapes_at facts (position : Lexer.source_position) =
+  match position.origin with Written -> Hashtbl.find_opt facts.signed_shapes position.offset | Desugared -> None
 
 let declared_type_at facts offset = Hashtbl.find_opt facts.declared_types offset
 

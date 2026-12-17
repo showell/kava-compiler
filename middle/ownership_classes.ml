@@ -6,7 +6,7 @@ module String_set = Set.Make (String)
 
 type made = { statements : Ast.statement list; position : Lexer.source_position }
 
-type t = { makes_new : String_set.t; classes : String_set.t; owned_methods : String_set.t; program_methods : String_set.t }
+type t = { makes_new : String_set.t; classes : String_set.t; owned_methods : String_set.t; program_methods : String_set.t; changing_methods : String_set.t }
 
 (* Every function the tree writes, by its number. *)
 let functions_by_number (tree : Ast.program) ~literal_methods =
@@ -29,7 +29,8 @@ let functions_by_number (tree : Ast.program) ~literal_methods =
 
 let is_scalar (shape : Kava_types.shape) : bool = match shape with Number | Whole _ | Text | Boolean | Big -> true | _ -> false
 
-let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~(is_owned_result : Lexer.source_position -> bool) : t =
+let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~(is_owned_result : Lexer.source_position -> bool)
+    ~(is_changing_builtin : string -> bool) : t =
   let literal_methods = ref [] in
   let functions = functions_by_number resolved.tree ~literal_methods in
   let entries = Class_desugaring.Offset_map.fold (fun _ (entry : Class_desugaring.class_entry) all -> entry :: all) resolved.classes [] in
@@ -103,12 +104,47 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
     String_set.of_list (List.filter_map (fun (key, number) -> if List.mem number class_numbers then None else Some key) !literal_methods)
   in
   let class_methods = String_set.union owned plain in
+  (* A method that stores into `this` at any depth, or calls a builtin's
+     changing method on it or a part of it. *)
+  let rec is_this (code : Ast.expression) : bool =
+    match code with
+    | Name ("this", _, _) -> true
+    | Member { receiver; _ } | Index { receiver; _ } | Optional_member { receiver; _ } | Optional_index { receiver; _ } -> is_this receiver
+    | Chain inner -> is_this inner
+    | _ -> false
+  in
+  let changes_this (made : made) : bool =
+    let found = ref false in
+    Tree_nodes.iter
+      (fun node ->
+        match node with
+        | An_expression (Assign { target = To_member (receiver, _) | To_index { receiver; _ }; _ })
+        | An_expression (Update { target = To_member (receiver, _) | To_index { receiver; _ }; _ }) ->
+          if is_this receiver then found := true
+        | An_expression (Call { callee = Member { receiver; key; _ }; _ }) -> if is_changing_builtin key && is_this receiver then found := true
+        | _ -> ())
+      made.statements;
+    !found
+  in
+  let changing =
+    List.fold_left
+      (fun changing (entry : Class_desugaring.class_entry) ->
+        List.fold_left
+          (fun changing (each : Class_desugaring.class_method) ->
+            match Hashtbl.find_opt functions each.method_number with
+            | Some made when changes_this made -> String_set.add each.method_name changing
+            | _ -> changing)
+          changing (instance_methods entry))
+      String_set.empty entries
+  in
   { makes_new; classes; owned_methods = String_set.diff owned (String_set.union plain literal_methods);
-    program_methods = String_set.union class_methods literal_methods }
+    program_methods = String_set.union class_methods literal_methods; changing_methods = changing }
 
-let none = { makes_new = String_set.empty; classes = String_set.empty; owned_methods = String_set.empty; program_methods = String_set.empty }
+let none =
+  { makes_new = String_set.empty; classes = String_set.empty; owned_methods = String_set.empty; program_methods = String_set.empty; changing_methods = String_set.empty }
 
 let is_class classes name : bool = String_set.mem name classes.classes
 let makes_new classes name = String_set.mem name classes.makes_new
 let is_owned_method classes name : bool = String_set.mem name classes.owned_methods
 let is_program_method classes name : bool = String_set.mem name classes.program_methods
+let is_changing_method classes name : bool = String_set.mem name classes.changing_methods
