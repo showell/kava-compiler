@@ -19,7 +19,7 @@
 
    An I64 division, by the divisor's kind (the prod box's races decide,
    2026-12-17, docs/RACES.md):
-   - by a whole literal: as i64s alone. V8's TurboFan strength-reduces a
+   - by a constant (below): as i64s alone. V8's TurboFan strength-reduces a
      constant divisor to a multiply and shifts, so there is no idiv for a
      guard to save, and the guard's test and branch only cost (nibble 15%
      faster without it);
@@ -35,9 +35,14 @@
      i64's ends, so the sum doesn't wrap, and a negative one is past 2^31
      unsigned), and the or of two values in [0, 2^31) is below 2^31
      exactly when both are.
-   A name that is a constant in the wasm but not in the tree (an unrolled
-   for-of's item, Unrolled_loops) is no literal here: the tree's facts
-   decide, the same in every copy.
+   The rule: an i64 division whose divisor the wasm carries as a constant
+   in its lowering context (a whole literal, or a name bound to a constant:
+   an unrolled for-of's item, Unrolled_loops, or an inlined copy's
+   constant parameter) is i64s alone; any other divisor takes the guard.
+   So nibble's divTrunc(program, place), place an unrolled item, is plain
+   in each copy (with the guard there it was 24% slower), while squares'
+   divTrunc(i, width) is guarded. The guard writes no check, so it may
+   differ copy to copy; the zero test is the census's and never does.
 
    Which tests a division writes, and whether an I64 one is guarded, is
    one decision, [planned], from its divisor's range
@@ -63,11 +68,17 @@ type operation =
 type plan = { zero_tested : bool; overflow_tested : bool; i64_guarded : bool }
 
 (* The plan of a division of [integer_type] by a divisor of range
-   [divisor] (None: any value of its type). *)
-let planned (integer_type : Kava_integers.integer_type) operation ~(divisor : Range_facts.range option) : plan =
+   [divisor] (None: any value of its type); [constant_divisor] when the
+   wasm carries the divisor as a constant in the lowering context it is
+   written in (Lower's: a whole literal, or a name bound to a constant, an
+   unrolled copy's item or an inlined copy's constant parameter). The tests
+   read the range alone, the tree's fact, the same in every context (the
+   census's outcome); only the guard reads the context. *)
+let planned (integer_type : Kava_integers.integer_type) operation ~(divisor : Range_facts.range option) ~(constant_divisor : bool) : plan =
   let holds n : bool = match divisor with Some r -> r.low <= n && n <= r.high | None -> true in
   let overflow_tested : bool = match integer_type, operation with I32, Quotient _ -> holds (-1) | _ -> false in
-  let i64_guarded : bool = match integer_type, divisor with I64, Some r -> r.low <> r.high | I64, None -> true | I32, _ -> false in
+  let is_one_value : bool = match divisor with Some r -> r.low = r.high | None -> false in
+  let i64_guarded : bool = integer_type = I64 && not (is_one_value || constant_divisor) in
   { zero_tested = holds 0; overflow_tested; i64_guarded }
 
 (* What a division needs of the function it is written into. *)

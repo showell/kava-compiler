@@ -398,17 +398,29 @@ let bitwise ctx operator =
      | _ -> invalid_arg "Lower: not a bitwise operator");
   numeric ctx (if operator = Shift_right_unsigned then Numeric_op.I64_extend_i32_u else Numeric_op.I64_extend_i32_s)
 
+(* Whether the wasm carries [e] as a constant where it is lowered: a whole
+   literal, or a name bound to a literal (an unrolled copy's item, an
+   inlined copy's Constant parameter: ctx.constants). The fact
+   Narrow_division.planned reads for its guard. *)
+let is_carried_constant ctx (e : expression) : bool =
+  match e with
+  | Number (f, _) -> Float.is_integer f
+  | Name (_, Local { binding; _ }, _) -> (match B.find_opt ctx.constants binding with Some (Number (f, _), _) -> Float.is_integer f | _ -> false)
+  | _ -> false
+
 (* [left op right] of [kind] on the stack, the right just pushed; an
    integer operation checked by the trap kava proved at [position] that
    [is_wanted] picks (its operator's, or its compound assignment's or
-   step's), when there is one. *)
-let binary_applied ctx (kind : Value_kind.t) operator ~position ~is_wanted =
+   step's), when there is one. A division's [divisor], the right's
+   expression, says whether the wasm carries it as a constant. *)
+let binary_applied ?divisor ctx (kind : Value_kind.t) operator ~position ~is_wanted =
   if Node_kinds.is_bitwise operator then bitwise ctx operator
   else
+  let constant_divisor : bool = match divisor with Some e -> is_carried_constant ctx e | None -> false in
   match (match kind with I64 -> trap_found ctx position ~is_wanted | _ -> None) with
   | Some trap when not (Lower_traps.is_written ctx.shared.census trap (Some operator)) ->
-      Lower_traps.elided (emitter ctx) ctx.shared.census trap operator
-  | Some trap -> Lower_traps.binary_checked (emitter ctx) ctx.shared.census trap operator
+      Lower_traps.elided ~constant_divisor (emitter ctx) ctx.shared.census trap operator
+  | Some trap -> Lower_traps.binary_checked ~constant_divisor (emitter ctx) ctx.shared.census trap operator
   | None ->
   match arithmetic kind operator with
   | Some op -> numeric ctx op
@@ -726,7 +738,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
        end
        else begin
          known ctx ~kind:field right;
-         binary_applied ctx field operator ~position ~is_wanted
+         binary_applied ~divisor:right ctx field operator ~position ~is_wanted
        end);
       add ctx (Wasm_instr.Local_tee (Local_index.of_int l));
       Some field
@@ -933,7 +945,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       known ctx ~kind left;
       known ctx ~kind right;
       let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap ((Overflow | Remainder), _) -> true | _ -> false in
-      binary_applied ctx kind operator ~position ~is_wanted;
+      binary_applied ~divisor:right ctx kind operator ~position ~is_wanted;
       Some kind
   (* If_conversion plans the form: both sides and i32.and or i32.or (booleans
      are 0 or 1, Value_kind), or the branch. *)
@@ -1124,7 +1136,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
         | _ -> false
       in
       match trap_found ctx at ~is_wanted with
-      | Some trap -> Lower_traps.divided_recorded (emitter ctx) ctx.shared.census trap; Some Value_kind.I64
+      | Some trap -> Lower_traps.divided_recorded (emitter ctx) ctx.shared.census trap ~constant_divisor:(is_carried_constant ctx b); Some Value_kind.I64
       | None -> failwith "kava bug: a division with no trap proved")
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
@@ -1324,7 +1336,7 @@ and field_combined ctx ~receiver ~key operator right ~position ~is_wanted =
    else begin
      local_get ctx before;
      known ctx ~kind:field right;
-     binary_applied ctx field operator ~position ~is_wanted
+     binary_applied ~divisor:right ctx field operator ~position ~is_wanted
    end);
   let after = new_local ctx field in
   local_set ctx after;
@@ -1563,7 +1575,7 @@ let combined ctx place operator value_expression ~site ~position ~is_wanted =
   else begin
   place_read ctx place;
   known ctx ~kind value_expression;
-  binary_applied ctx kind operator ~position ~is_wanted;
+  binary_applied ~divisor:value_expression ctx kind operator ~position ~is_wanted;
   place_written ctx place
   end
 

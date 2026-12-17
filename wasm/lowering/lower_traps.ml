@@ -186,20 +186,20 @@ let division census (trap : Trap.t) =
 
 (* A division trap's tests (Narrow_division.planned, the one decision),
    from its divisor's range. *)
-let division_plan census (trap : Trap.t) =
+let division_plan census (trap : Trap.t) ~constant_divisor =
   let operation, _ = division census trap in
-  Narrow_division.planned (trap_integer_type trap) operation ~divisor:(Range_facts.divisor_range census.ranges trap)
+  Narrow_division.planned (trap_integer_type trap) operation ~divisor:(Range_facts.divisor_range census.ranges trap) ~constant_divisor
 
 (* The instructions of the division of the two i64s on the stack, by
    [trap]'s plan, from Narrow_division: written only; its caller records
    the outcome (divided_recorded, binary_checked, elided). *)
-let division_instructions e census (trap : Trap.t) =
+let division_instructions e census (trap : Trap.t) ~constant_divisor =
   let operation, zero = division census trap in
-  Narrow_division.divided (division_writer e) operation (trap_integer_type trap) (division_plan census trap) ~zero
+  Narrow_division.divided (division_writer e) operation (trap_integer_type trap) (division_plan census trap ~constant_divisor) ~zero
 
 (* `a op b` of two i64s on the stack, checked by [trap]: `+`, `-`, `*`, `%`
    and their compound assignments. *)
-let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
+let binary_checked ?(constant_divisor = false) e census (trap : Trap.t) (operator : Ast.binary_operator) =
   recorded census trap Checked;
   let integer_type = trap_integer_type trap in
   match operator, integer_type with
@@ -220,7 +220,7 @@ let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
       numeric e Numeric_op.F64_gt;
       trapped_when e (overflow_text census trap);
       local_get e a; local_get e b; numeric e Numeric_op.I64_mul
-  | Remainder, _ -> division_instructions e census trap
+  | Remainder, _ -> division_instructions e census trap ~constant_divisor
   | _ -> failwith "lowering bug: a checked operator with no check"
 
 (* Whether [trap]'s check is written where it is met, at the binary
@@ -236,16 +236,17 @@ let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : 
   match trap.operation, operator with
   | Integer_trap (Overflow, integer_type), Some Multiply -> not (Small_products.is_small census.products trap.position integer_type)
   | Integer_trap ((Remainder | Compound Remainder_assign | Divided | Floored), _), _ ->
-      let plan = division_plan census trap in
+      (* The tests read the tree's fact alone, never the context. *)
+      let plan = division_plan census trap ~constant_divisor:false in
       plan.zero_tested || plan.overflow_tested
   | Integer_trap (Overflow, _), Some (Add | Subtract) | Integer_trap ((Compound _ | Stepped _), _), _ -> not (Range_facts.is_safe census.ranges trap)
   | _ -> true
 
 (* `a op b` of the two i64s on the stack, whose trap's check is not written (is_written): the plain
    instruction, its trap recorded Elided, since no check could fire. *)
-let elided e census trap (operator : Ast.binary_operator) =
+let elided ?(constant_divisor = false) e census trap (operator : Ast.binary_operator) =
   recorded census trap Elided;
-  if operator = Remainder then division_instructions e census trap
+  if operator = Remainder then division_instructions e census trap ~constant_divisor
   else
   numeric e
     (match operator with
@@ -269,9 +270,9 @@ let negated_checked e census trap =
    division's instructions (its zero test, an i32's overflow, the i32
    path), with the tests its plan names; recorded Checked, or Elided when
    it writes none (is_written): recorded, then written. *)
-let divided_recorded e census (trap : Trap.t) =
+let divided_recorded e census (trap : Trap.t) ~constant_divisor =
   recorded census trap (if is_written census trap None then Checked else Elided);
-  division_instructions e census trap
+  division_instructions e census trap ~constant_divisor
 
 (* toI32 or toI64 of the f64 on the stack: whole and in range, else the
    trap with its value; left as an i64. *)
