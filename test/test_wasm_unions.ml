@@ -116,7 +116,7 @@ let () =
   check_text "near miss: a tag compared either way round" (outcome (fit ^ k ^ "console.log(\"Prefix\" !== k.tag);\n")) "compiled";
   check_text "one field name, two types across the variants"
     (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: number };\nfunction f(t: T): number {\n  return t.tag === \"A\" ? toNumber(t.n) : t.n;\n}\nconsole.log(f({ tag: \"B\", n: 1.5 }));\n")
-    "a union whose variants give the field `n` two types (one name, one type across a union's variants)";
+    "a union whose variants give the field `n` two types (one name holds one type across a union's variants: rename one of them)";
   check_text "near miss: one name, one type"
     (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: i64 };\nfunction f(t: T): i64 {\n  return t.n;\n}\nconsole.log(f({ tag: \"B\", n: 1 }));\n")
     "compiled"

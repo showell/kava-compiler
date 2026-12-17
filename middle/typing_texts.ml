@@ -188,6 +188,8 @@ let fix (known : Known.known) fitting =
     | Parameter_called _ -> passed_function_fix
     | Builtin_arithmetic (Some root) -> typed_root_fix root
     (* The place's own record type when the object goes there whole. *)
+    | Untyped_object_literal when (match fitting.shape with Union _ -> true | _ -> false) ->
+      "give `" ^ named ^ "` its union type where it is written: `const " ^ named ^ ": " ^ target ^ " = { tag: ..., ... }`"
     | Untyped_object_literal when (match fitting.shape with Record _ -> true | _ -> false) ->
       "give `" ^ named ^ "` its record type where it is written: `const " ^ named ^ ": " ^ target ^ " = { ... }`"
     | Untyped_object_literal -> "give `" ^ named ^ "` a record type where it is written: " ^ "`const " ^ named ^ ": { <field>: <type>, ... } = { ... }`"
@@ -318,6 +320,10 @@ let class_refusal_text refusal =
   | Field_misspelled { written; value; is_negated; shape } ->
     let whole = (if is_negated then "-" else "") ^ Expression_text.number_text value in
     "`" ^ written ^ "` is spelled with a decimal point or an exponent, and an " ^ name shape ^ " takes an integer literal: write `" ^ whole ^ "`"
+  | Field_unliteral { owner; field_name; shape = Union union; _ } ->
+    Refusal_kinds.said Unbuilt
+      ("`" ^ owner ^ "`'s field `" ^ field_name ^ "` is a `" ^ union.name ^ "`, and a class's field of a union type isn't built: "
+     ^ "keep the union outside the class, in a local or in a record of its own")
   | Field_unliteral { owner; field_name; shape; written } ->
     "`" ^ owner ^ "`'s field `" ^ field_name ^ "` is given `" ^ written ^ "`, and a declared field's value is a literal of its type: write `"
     ^ declared field_name shape ^ " = <a literal>;` and set `this." ^ field_name ^ " = " ^ written ^ "` in the constructor"

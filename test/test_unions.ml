@@ -169,6 +169,20 @@ let () =
     (fit_type ^ "function f(k: Fit): i64 {\n  if (k.tag === \"Prefix\") {\n    k = { tag: \"Prefix\", len: 1 };\n    return k.len;\n  }\n  return 0;\n}\nconsole.log(f({ tag: \"Prefix\", len: 3 }));\n")
     "typing 5:12 type: fact left out: `k.len`: only the \"Prefix\" variant of `Fit` has `len`: test `k.tag === \"Prefix\"` first, and read `k.len` where the test holds"
 
+(* ---- Each refusal names a fix that works (the review's finding 5) ---- *)
+
+let () =
+  refused "a union literal with no type, given to a union's place"
+    (fit_type ^ "const lit = { tag: \"Prefix\", len: 3 };\nconst k: Fit = lit;\nconsole.log(k.tag);\n")
+    "typing 3:16 type: `lit` has no known type (it is an object written with no type), and `k` is Fit: give `lit` its union type where it is written: `const lit: Fit = { tag: ..., ... }`";
+  accepted "near miss: the literal typed where it is written, as the message says"
+    (fit_type ^ "const lit: Fit = { tag: \"Prefix\", len: 3 };\nconst k: Fit = lit;\nconsole.log(k.tag);\n");
+  accepted "a Map's union value compared with undefined, as a record's may be"
+    (fit_type ^ "const m: Map<string, Fit> = new Map();\nm.set(\"a\", { tag: \"NoRoom\" });\nconsole.log(m.get(\"a\") !== undefined);\n");
+  refused "a class's field of a union type"
+    (fit_type ^ "class C {\n  prev: Fit = { tag: \"Prefix\", len: 4 };\n}\nconsole.log(new C().prev.tag);\n")
+    "typing 3:3 type: not built yet: `C`'s field `prev` is a `Fit`, and a class's field of a union type isn't built: keep the union outside the class, in a local or in a record of its own"
+
 let () =
   Printf.printf "UNIONS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

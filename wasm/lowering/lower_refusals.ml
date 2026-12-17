@@ -67,7 +67,7 @@ let union_conflict (kind : Value_kind.t option) : string option =
 
 let array_kind_refused ?kind position =
   (match union_conflict kind with
-   | Some name -> refuse (Printf.sprintf "a union whose variants give the field `%s` two types (one name, one type across a union's variants)" name) position
+   | Some name -> refuse (Printf.sprintf "a union whose variants give the field `%s` two types (one name holds one type across a union's variants: rename one of them)" name) position
    | None -> ());
   refuse "an array or an object holding a value of no kind the lowering knows" position
 

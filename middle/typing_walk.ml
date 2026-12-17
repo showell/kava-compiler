@@ -957,8 +957,7 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
   let tag_read operand = match operand_code operand with Some (Member { key = "tag"; position; _ }) -> Hashtbl.find_opt state.tag_reads position.offset | _ -> None in
   let union_compare : string option =
     match (operator, left_known, right_known) with
-    | (Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal), Declared (Union _), _
-    | (Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal), _, Declared (Union _) ->
+    | (Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal), Declared (Union _), Declared (Union _) ->
       Some (Typing_texts.union_compared_refusal ~text:(text ()))
     | (Less | Less_or_equal | Greater | Greater_or_equal), _, _ when tag_read left <> None || tag_read right <> None ->
       Some (Typing_texts.union_tag_ordered_refusal ~text:(text ()) ~operator)
