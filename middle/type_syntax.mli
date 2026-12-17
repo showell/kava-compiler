@@ -18,3 +18,11 @@ type fault = { at : Tokens.index; why : string }
 
 (* The type that starts at the token [at]. *)
 val shape_at : Tokens.t -> Tokens.index -> (reading, fault) result
+
+(* The type an alias named [name] defines, from the token after its `=`:
+   a type, or a tagged union (LANGUAGE.md, "Tagged unions"), its variants
+   `{ tag: "A", f: T } | { tag: "B" }`, each record's first field `tag` a
+   string literal, two or more, the tags apart. A union is read only here:
+   anywhere else a string literal type is refused (`literal_type_refusal`),
+   and so is a `|` after any other type. *)
+val alias_type_at : Tokens.t -> Tokens.index -> name:string -> (reading, fault) result

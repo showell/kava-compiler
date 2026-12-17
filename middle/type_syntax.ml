@@ -24,6 +24,14 @@ let named_shape = function
   | "bigint" -> Big
   | word -> Instance word
 
+(* A string literal's text at [at]: a type only as a union variant's tag. *)
+let tag_literal_at tokens at = match kind_at tokens at with Lexer.Text text -> Some text | _ -> None
+
+let literal_type_refusal =
+  Refusal_kinds.said Wrong @@ String.concat " "
+    [ "a string literal is a type only as a union variant's `tag`, written first, in a type alias:";
+      "`type Fit = { tag: \"NoRoom\" } | { tag: \"Prefix\", len: i64 };`" ]
+
 let rec shape_at tokens at =
   let after_word = match kind_at tokens at with Lexer.Name ("own" | "lent") -> Tokens.next at | _ -> at in
   let* primary = primary_at tokens after_word in
@@ -87,6 +95,7 @@ and record_at tokens at =
       match kind_at tokens at with
       | Lexer.Name name ->
         if not (is_punct tokens (Tokens.next at) ":") then refused (Tokens.next at) "expected `:` after a field's name in a record type"
+        else if tag_literal_at tokens (Tokens.plus at 2) <> None then refused (Tokens.plus at 2) literal_type_refusal
         else
           let* field = shape_at tokens (Tokens.plus at 2) in
           let written = (name, field.shape) :: written in
@@ -96,3 +105,63 @@ and record_at tokens at =
       | _ -> refused at "expected a field's name in a record type"
   in
   fields [] at
+
+
+(* Whether a union variant starts at [at]: `{ tag: "..."`. *)
+let is_variant_start tokens at : bool =
+  is_punct tokens at "{"
+  && (match kind_at tokens (Tokens.next at) with Lexer.Name "tag" -> true | _ -> false)
+  && is_punct tokens (Tokens.plus at 2) ":"
+  && tag_literal_at tokens (Tokens.plus at 3) <> None
+
+(* A union's variants from the `{` of its first, each `{ tag: "t", f: T, ... }`,
+   joined by `|`; the payload's types are read as written and resolved by
+   Type_aliases, which holds them to scalars. *)
+let union_at tokens at ~name =
+  let rec variants written_newest_first at =
+    let tag = match tag_literal_at tokens (Tokens.plus at 3) with Some tag -> tag | None -> "" in
+    let after = Tokens.plus at 4 in
+    let* payload =
+      if is_punct tokens after "}" then Ok { shape = Record []; next = Tokens.next after }
+      else if is_punct tokens after "," then record_at tokens (Tokens.next after)
+      else refused after "expected `,` or `}` after a variant's tag"
+    in
+    let fields = match payload.shape with Record fields -> fields | _ -> [] in
+    if List.exists (fun (v : variant) -> String.equal v.tag tag) written_newest_first then
+      refused (Tokens.plus at 3)
+        (Refusal_kinds.said Wrong @@ "the union `" ^ name ^ "` has two variants tagged \"" ^ tag ^ "\": a tag names one variant: rename one, or join their fields")
+    else if List.mem_assoc "tag" fields then
+      refused (Tokens.next at) (Refusal_kinds.said Wrong @@ "a variant of `" ^ name ^ "` writes `tag` twice: a variant's tag is written once, first")
+    else
+      let written = { tag; payload = fields } :: written_newest_first in
+      if is_punct tokens payload.next "|" then
+        let start = Tokens.next payload.next in
+        if is_variant_start tokens start then variants written start
+        else
+          refused start
+            (Refusal_kinds.said Wrong @@ "every variant of the union `" ^ name
+           ^ "` is a record whose first field is its `tag`, a string literal: `{ tag: \"Name\", ... }`")
+      else
+        match written with
+        | [ only ] ->
+          refused (Tokens.plus at 3)
+            (Refusal_kinds.said Wrong @@ "`" ^ name ^ "` has one variant, \"" ^ only.tag
+           ^ "\", so it is a record: drop its `tag`, or write a second variant after `|`")
+        | _ -> Ok { shape = Union { name; variants = List.rev written }; next = payload.next }
+  in
+  variants [] at
+
+let alias_type_at tokens at ~name =
+  if is_variant_start tokens at then union_at tokens at ~name
+  else
+    let* read = shape_at tokens at in
+    let is_tagged : bool = match read.shape with Record (("tag", _) :: _) -> true | _ -> false in
+    if is_punct tokens read.next "|" && is_tagged then
+      refused (Tokens.plus at 3)
+        (Refusal_kinds.said Wrong @@ "a union variant's `tag` is a string literal, `tag: \"Name\"`, not a type: write the literal it holds")
+    else if is_punct tokens read.next "|" then
+      refused read.next
+        (Refusal_kinds.said Unbuilt @@ String.concat " "
+           [ "a union of anything but records tagged by their first field:";
+             "a union is `type " ^ name ^ " = { tag: \"A\", ... } | { tag: \"B\", ... };`" ])
+    else Ok read

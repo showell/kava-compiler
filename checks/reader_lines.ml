@@ -53,6 +53,11 @@ let rec shape_text (shape : Kava_types.shape) =
   | Instance name -> tagged "Instance" [ quoted name ]
   | Map_of (key, value) -> tagged "Keyed" [ shape_text key; shape_text value ]
   | Set_of item -> tagged "Members" [ shape_text item ]
+  | Union union ->
+    let variant (v : Kava_types.variant) =
+      "(" ^ quoted v.tag ^ ", " ^ listed (Long_lists.map (fun (name, field) -> "(" ^ quoted name ^ ", " ^ shape_text field ^ ")") v.payload) ^ ")"
+    in
+    tagged "Union" [ quoted union.name; listed (Long_lists.map variant union.variants) ]
 
 let edit_text (edit : Edits.edit) =
   match edit with

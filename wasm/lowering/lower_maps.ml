@@ -42,7 +42,7 @@ let variant (collection : Value_kind.t) : Maps_runtime.variant =
     match (shape : Kava_types.shape) with
     | Text -> Text
     | Whole _ -> Whole
-    | Number | Boolean | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ -> invalid_arg "Lower_maps: a key of no key type"
+    | Number | Boolean | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ | Union _ -> invalid_arg "Lower_maps: a key of no key type"
   in
   match collection with
   | Map (k, _) -> { key = key k; stride = Maps_runtime.map_stride }

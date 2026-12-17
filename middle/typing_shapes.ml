@@ -13,8 +13,9 @@ let rec written_name = function
   | Instance class_name -> class_name
   | Map_of (key, value) -> "Map<" ^ written_name key ^ ", " ^ written_name value ^ ">"
   | Set_of item -> "Set<" ^ written_name item ^ ">"
+  | Union union -> union.name
 
-let is_changeable shape : bool = match shape with Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ -> true | Number | Whole _ | Text | Boolean | Big -> false
+let is_changeable shape : bool = match shape with Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ -> true | Number | Whole _ | Text | Boolean | Big | Union _ -> false
 
 let is_numeric shape : bool = match shape with Number | Whole _ -> true | _ -> false
 

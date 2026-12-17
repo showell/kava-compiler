@@ -15,6 +15,18 @@ type shape =
   | Instance of string
   | Map_of of shape * shape
   | Set_of of shape
+  | Union of union
+
+(* A tagged union (LANGUAGE.md, "Tagged unions"): declared only as a type
+   alias's whole definition, `type Fit = { tag: "NoRoom" } | { tag:
+   "Prefix", len: i64 };`, so it carries that alias's name, which spells
+   it in messages. Each variant is its tag and its payload, the fields
+   written after `tag`, in written order, each a scalar (Type_aliases
+   holds that). Two unions are one type when their variants are, in any
+   order (structural, as an alias is exactly its definition). *)
+and union = { name : string; variants : variant list }
+
+and variant = { tag : string; payload : (string * shape) list }
 
 (* How a value is held: shared, handed over (`own`), lent (`lent`) or lent
    for change (`inout`). The one home of the type; the Roc declares it
@@ -31,6 +43,14 @@ val is_key : shape -> bool
    `name: type` texts sorted by their bytes, so two records of the same
    fields spell alike, in whatever order they were written. *)
 val spelling : shape -> string
+
+(* A union's tags in the order of their bytes: the one order every reader
+   of a union's tags uses (on the compiled targets a variant's tag is its
+   index here). *)
+val tags : union -> string list
+
+(* The variant of the union whose tag is the text, if any. *)
+val tagged_variant : union -> string -> variant option
 
 (* Whether two types are one: a scalar by its constructor, any other type
    by its spelling, a record's fields in any order, a class kept apart

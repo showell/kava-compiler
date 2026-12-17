@@ -61,7 +61,7 @@ let rec records_inside sets met (shape : Kava_types.shape) : (string list * int)
   | Record fields -> (fields_met sets met fields).inside
   | Array_of item | Set_of item -> records_inside sets met item
   | Map_of (k, v) -> Long_lists.append (records_inside sets met k) (records_inside sets met v)
-  | Number | Whole _ | Text | Boolean | Big | Instance _ -> []
+  | Number | Whole _ | Text | Boolean | Big | Instance _ | Union _ -> []
 
 (* The fields list's names, set and records inside. *)
 and fields_met sets met fields =

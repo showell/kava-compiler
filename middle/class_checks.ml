@@ -11,7 +11,7 @@ let classes_named shape =
     | Array_of inner -> add names inner
     | Map_of (_, value) -> add names value
     | Record fields -> List.fold_left (fun names (_, field) -> add names field) names fields
-    | Number | Whole _ | Text | Boolean | Big | Set_of _ -> names
+    | Number | Whole _ | Text | Boolean | Big | Set_of _ | Union _ -> names
   in
   List.rev (add [] shape)
 

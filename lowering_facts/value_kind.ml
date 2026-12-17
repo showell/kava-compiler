@@ -62,14 +62,14 @@ let rec of_shape (shape : Kava_types.shape) : t option =
       if kinded then Some (Object fields) else None
   | Map_of (key, value) -> if is_key key && of_shape value <> None then Some (Map (key, value)) else None
   | Set_of item -> if is_key item then Some (Set item) else None
-  | Big | Instance _ -> None
+  | Big | Instance _ | Union _ -> None
 
 (* A key's or a Set's item's shape: a string or an integer, kava's only
    keys (LANGUAGE.md 2.14). *)
 and is_key (shape : Kava_types.shape) : bool =
   match shape with
   | Text | Whole _ -> true
-  | Number | Boolean | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ -> false
+  | Number | Boolean | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ | Union _ -> false
 
 (* Whether two kinds are one: an array's or an object's by kava's equality
    of its shape, which takes a record's fields in any order. One record's

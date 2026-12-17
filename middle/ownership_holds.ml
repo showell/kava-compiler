@@ -73,7 +73,7 @@ let are_items_values (shape : Kava_types.shape option) : bool =
   | Some (Array_of item) -> is_value (Some item)
   | Some (Record fields) -> List.for_all (fun (_, field) -> is_value (Some field)) fields
   | Some (Map_of (_, value)) -> is_value (Some value)
-  | Some (Set_of _ | Text | Number | Whole _ | Boolean | Big) -> true
+  | Some (Set_of _ | Text | Number | Whole _ | Boolean | Big | Union _) -> true
   | Some (Instance _) | None -> false
 
 (* The held variable a name names. *)

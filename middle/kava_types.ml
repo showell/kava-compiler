@@ -11,6 +11,15 @@ type shape =
   | Instance of string
   | Map_of of shape * shape
   | Set_of of shape
+  | Union of union
+
+(* A tagged union (LANGUAGE.md, "Tagged unions"): declared only as a type
+   alias's whole definition, so it carries that alias's name for messages.
+   Each variant is its tag and its payload, the fields after `tag`, in
+   written order; every payload field is a scalar (Type_aliases holds it). *)
+and union = { name : string; variants : variant list }
+
+and variant = { tag : string; payload : (string * shape) list }
 
 type hold = Shared | Owned | Lent | In_out
 
@@ -32,6 +41,15 @@ let rec spelling = function
   | Instance class_name -> class_name
   | Map_of (key, value) -> "Map<" ^ spelling key ^ ", " ^ spelling value ^ ">"
   | Set_of item -> "Set<" ^ spelling item ^ ">"
+  | Union union -> union.name
+
+(* A union's tags, in the order of their bytes: the one order every reader
+   of a union's tags uses (a variant's index among them is its tag's number
+   on the compiled targets). *)
+let tags (union : union) : string list = List.sort String.compare (Long_lists.map (fun (v : variant) -> v.tag) union.variants)
+
+(* The variant of [union] whose tag is [tag]. *)
+let tagged_variant (union : union) tag : variant option = List.find_opt (fun (v : variant) -> String.equal v.tag tag) union.variants
 
 (* A type's spelling with a class's name marked, so no class spells like a
    scalar: a class a program names `number` is a class. *)
@@ -43,6 +61,9 @@ let rec identity = function
     "{ " ^ String.concat ", " (List.sort String.compare spelled) ^ " }"
   | Map_of (key, value) -> "Map<" ^ identity key ^ ", " ^ identity value ^ ">"
   | Set_of item -> "Set<" ^ identity item ^ ">"
+  | Union union ->
+    let variant (v : variant) = identity (Record (("tag", Text) :: v.payload)) ^ " " ^ v.tag in
+    "union " ^ String.concat " | " (List.sort String.compare (Long_lists.map variant union.variants))
   | (Number | Whole _ | Text | Boolean | Big) as scalar -> spelling scalar
 
 (* A scalar by its constructor; any other type by its identity, a record's
@@ -86,5 +107,13 @@ let rec check_at_depth shape subject depth =
     let named = numbered "$kava_member_" in
     let each = check_at_depth item named (depth + 1) in
     "(" ^ subject ^ " instanceof Set && Array.from(" ^ subject ^ ").every((" ^ named ^ ") => " ^ each ^ "))"
+  | Union union ->
+    let variant (v : variant) =
+      let names = Long_lists.map (fun (name, _) -> "\"" ^ name ^ "\"") (("tag", Text) :: v.payload) in
+      let checks = Long_lists.map (fun (name, field) -> check_at_depth field (subject ^ "." ^ name) depth) v.payload in
+      let whole = "$kava_is_record(" ^ subject ^ ", [" ^ String.concat ", " names ^ "])" in
+      "(" ^ String.concat " && " (whole :: (subject ^ ".tag === \"" ^ v.tag ^ "\"") :: checks) ^ ")"
+    in
+    "(" ^ String.concat " || " (Long_lists.map variant union.variants) ^ ")"
 
 let check_text shape subject = check_at_depth shape subject 1

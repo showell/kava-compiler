@@ -49,6 +49,12 @@ let names_no_type owner name =
     [ "type: the alias `" ^ owner ^ "` names `" ^ name ^ "`,"; "which is no type of this program:";
       "declare `type " ^ name ^ " = <type>;` or `class " ^ name ^ "`,"; "or name a type it declares" ]
 
+(* A union's payload field of a type no union may hold yet. *)
+let payload_not_scalar union_name tag field_name found =
+  Refusal_kinds.said Unbuilt @@ String.concat " "
+    [ "the union `" ^ union_name ^ "`'s variant \"" ^ tag ^ "\" has the field `" ^ field_name ^ "` of type `"
+      ^ spelling found ^ "`,"; "and a union's fields are numbers, i32s, i64s or booleans for now:"; "keep the " ^ spelling found ^ " beside the union instead" ]
+
 (* What an expansion reads: the aliases as written by name, the classes, and
    each alias already expanded (a success alone is kept: it reaches no
    cycle, so it is the same whichever alias reached it). *)
@@ -85,6 +91,22 @@ let rec expansion expanding ~owner ~open_newest_first shape =
   | Map_of (key, value) ->
     let* found = expansion expanding ~owner ~open_newest_first value in
     Ok (Map_of (key, found))
+  | Union union ->
+    let rec each expanded_newest_first = function
+      | [] -> Ok (Union { union with variants = List.rev expanded_newest_first })
+      | (v : variant) :: rest ->
+        let rec fields expanded_fields = function
+          | [] -> Ok (List.rev expanded_fields)
+          | (field_name, field) :: more -> (
+            let* found = expansion expanding ~owner ~open_newest_first field in
+            match found with
+            | Number | Whole _ | Boolean -> fields ((field_name, found) :: expanded_fields) more
+            | _ -> Error (payload_not_scalar union.name v.tag field_name found))
+        in
+        let* payload = fields [] v.payload in
+        each ({ v with payload } :: expanded_newest_first) rest
+    in
+    each [] union.variants
   | Number | Whole _ | Text | Boolean | Big | Set_of _ -> Ok shape
 
 let scanned tokens =
@@ -102,7 +124,7 @@ let scanned tokens =
        | _ -> ());
       match alias_name_at tokens at with
       | Some name when depth = 0 ->
-        let* read = Type_syntax.shape_at tokens (Tokens.plus at 3) in
+        let* read = Type_syntax.alias_type_at tokens (Tokens.plus at 3) ~name in
         let name_index = Tokens.next at in
         if not (is_punct tokens read.next ";") then
           refused read.next ("expected `;` to end the alias `" ^ name ^ "`: write `type " ^ name ^ " = <type>;`")
@@ -144,4 +166,4 @@ let rec resolved t shape =
   | Array_of inner -> Array_of (resolved t inner)
   | Record fields -> Record (Long_lists.map (fun (field_name, field) -> (field_name, resolved t field)) fields)
   | Map_of (key, value) -> Map_of (key, resolved t value)
-  | Number | Whole _ | Text | Boolean | Big | Set_of _ -> shape
+  | Number | Whole _ | Text | Boolean | Big | Set_of _ | Union _ -> shape

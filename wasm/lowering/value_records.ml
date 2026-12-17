@@ -95,7 +95,7 @@ let rec noted w (fields : (string * Kava_types.shape) list) =
         match shape with
         | Number | Whole _ | Boolean -> ()
         | Record inner -> noted w inner
-        | Text | Array_of _ | Map_of _ | Set_of _ | Big | Instance _ -> referenced w key (Printf.sprintf "its field %s is no scalar" name))
+        | Text | Array_of _ | Map_of _ | Set_of _ | Big | Instance _ | Union _ -> referenced w key (Printf.sprintf "its field %s is no scalar" name))
       fields
   end
 

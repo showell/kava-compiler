@@ -36,7 +36,7 @@ let of_item (shape : Kava_types.shape) : t option =
   | Whole I64 -> Some Words
   | Boolean -> Some Bytes
   | Text | Array_of _ | Record _ -> Some Values
-  | Big | Instance _ | Map_of _ | Set_of _ -> None
+  | Big | Instance _ | Map_of _ | Set_of _ | Union _ -> None
 
 (* The kind code in its block's header (Arrays_runtime's codes). *)
 let code = function

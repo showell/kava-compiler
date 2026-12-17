@@ -532,6 +532,8 @@ type Txn = { tag: "deposit", amount: i64 } | { tag: "close" };
 
 A `switch` on `.tag` must name every case. A program drives them, as every feature here is driven. They come after item loans' part B ([ITEM_LOANS.md](ITEM_LOANS.md)).
 
+**[Status: In progress: branch unions]** Reading (middle/type_syntax.ml's `alias_type_at`, middle/type_aliases.ml): a union is only a type alias's whole definition, its variants records whose first field is `tag`, a string literal, two or more, the tags apart, each other field a number, i32, i64 or boolean (a string, a union, an array, a record or any other field is refused as not built yet). Two unions are one type when their variants are, in any order. A string literal type anywhere else, and a `|` after any other type, are refused (test/test_unions.ml, each beside its near miss).
+
 ### Functions
 
 **[Status: Decided]**
