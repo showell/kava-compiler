@@ -250,7 +250,7 @@ type context = {
   mutable released : (int * int * Escapes.form) list;  (* the slots each return and a void function's end release: each slot, its site and form *)
   fields : (int * string, int) Hashtbl.t;  (* a replaced site's number and key: its field's local (Scalar_sites) *)
   mutable return_to : return_to;
-  constants : (expression * Value_kind.t) B.t;  (* a copy's parameters read as their call's literal (Inlining's Constant) *)
+  constants : Constant_bindings.carried;  (* the names this walk reads as a literal for now: a copy's Constant parameters, an unrolled item (Constant_bindings) *)
   proved_items : int Program_facts.Node_table.t;  (* inside a fast copy (Loop_spans): each proved access (its node, physically), its array's items-address local *)
   mutable unrolled_copies : int;  (* how many unrolled for-ofs' copies (Unrolled_loops) enclose the code being lowered *)
   flat : (int * Value_kind.t) list B.t;  (* a flat binding's slots: its locals, in Inline_layout's order (Value_records) *)
@@ -385,9 +385,13 @@ let kept_recorded ctx position =
   | Some trap -> Trap_census.kept ctx.shared.census trap
   | None -> ()
 
-(* An inlined copy's parameter read as its call's literal (Inlining's
-   Constant): its kind; None for any other binding. *)
-let constant_kind ctx binding = Option.map snd (B.find_opt ctx.constants binding)
+(* What [binding] is read as where the walk stands (Constant_bindings: a
+   top-level constant, an inlined copy's Constant parameter, an unrolled
+   item); None for any other binding. *)
+let read_constant ctx binding = Constant_bindings.constant ctx.shared.facts.constant_bindings ctx.constants binding
+
+(* Its kind, for the facts that ask (If_conversion). *)
+let constant_kind ctx binding = Option.map (fun (c : Constant_bindings.constant) -> c.kind) (read_constant ctx binding)
 
 (* Whether the read [e] (the node itself) is one Loop_spans proved, in the
    fast copy being lowered. *)
@@ -447,14 +451,6 @@ let place_read ctx = function
 let place_written ctx = function
   | Local_place (i, _) -> add ctx (Wasm_instr.Local_set (Local_index.of_int i))
   | Global_place (i, _) -> add ctx (Wasm_instr.Global_set (Global_index.of_int i))
-
-(* A top-level constant's kind as wasm writes it: an integer's whole value,
-   or a number's; any other kind is read from its place. *)
-let top_constant_kind ctx binding : Value_kind.t option =
-  match Program_facts.binding_kind ctx.shared.facts binding, Constant_bindings.value ctx.shared.facts.constant_bindings binding with
-  | Some Integer, Some value when Float.is_integer value -> Some Value_kind.Integer
-  | Some Number, Some _ -> Some Value_kind.Number
-  | _ -> None
 
 let slot_binding = function Local { binding; _ } -> binding | _ -> invalid_arg "Lower: a name with no local slot"
 
@@ -528,13 +524,15 @@ let bitwise ctx operator =
   numeric ctx (if operator = Shift_right_unsigned then Numeric_op.I64_extend_i32_u else Numeric_op.I64_extend_i32_s)
 
 (* Whether [e] is a name the wasm carries as a constant where it is
-   lowered: one bound to a whole literal (an unrolled copy's item, an
-   inlined copy's Constant parameter: ctx.constants). The fact
-   Narrow_division.planned reads for its guard; a literal divisor itself
-   is its range's one value there, so it has no arm here. *)
+   lowered: one read as a whole number (Constant_bindings: a top-level
+   constant, an unrolled copy's item, an inlined copy's Constant
+   parameter). The fact Narrow_division.planned reads for its guard; a
+   literal divisor itself is its range's one value there, so it has no arm
+   here. *)
 let is_carried_constant ctx (e : expression) : bool =
   match e with
-  | Name (_, Local { binding; _ }, _) -> (match B.find_opt ctx.constants binding with Some (Number (f, _, _), _) -> Float.is_integer f | _ -> false)
+  | Name (_, Local { binding; _ }, _) -> (
+      match Option.bind (read_constant ctx binding) Constant_bindings.number with Some (_, value) -> Float.is_integer value | None -> false)
   | _ -> false
 
 (* [left op right] of [kind] on the stack, the right just pushed; an
@@ -1424,20 +1422,15 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
   | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean
   | Name ("NaN", Global _, _) -> add ctx (Wasm_instr.F64_const Float.nan); Some Value_kind.Number
   | Name ("Infinity", Global _, _) -> add ctx (Wasm_instr.F64_const Float.infinity); Some Value_kind.Number
-  (* A copy's parameter bound to its call's literal (Inlining's Constant):
-     the literal, at each read. *)
-  | Name (_, Local { binding; _ }, _) when B.mem ctx.constants binding ->
-      let literal, kind = B.find ctx.constants binding in
-      known ctx ~kind literal;
-      Some kind
-  (* A top-level constant (Constant_bindings): its number, never its place's
-     load. *)
-  | Name (_, Local { binding; _ }, _) when Option.is_some (Constant_bindings.value facts.constant_bindings binding)
-                                         && top_constant_kind ctx binding <> None ->
-      let value = Option.get (Constant_bindings.value facts.constant_bindings binding) in
-      (match top_constant_kind ctx binding with
-       | Some Integer -> add ctx (Wasm_instr.I64_const (Int64.of_float value)); Some Value_kind.Integer
-       | _ -> add ctx (Wasm_instr.F64_const value); Some Value_kind.Number)
+  (* A name read as a literal (Constant_bindings): a numeric one its
+     number, an immediate of its kind, never its place's load; an inlined
+     boolean or string its literal, at each read. *)
+  | Name (_, Local { binding; _ }, _) when Option.is_some (read_constant ctx binding) -> (
+      let c = Option.get (read_constant ctx binding) in
+      match Constant_bindings.number c with
+      | Some (Integer, value) -> add ctx (Wasm_instr.I64_const (Int64.of_float value)); Some Value_kind.Integer
+      | Some (_, value) -> add ctx (Wasm_instr.F64_const value); Some Value_kind.Number
+      | None -> known ctx ~kind:c.kind c.literal; Some c.kind)
   | Name (_, slot, position) ->
       let binding = slot_binding slot in
       let place = place_of_binding ctx binding in
@@ -2040,7 +2033,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
       if Value_records.is_flat_result ctx.shared.values binding then invalid_arg "Lower: a call answering slots read as one value";
-      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~is_constant:(fun b -> B.mem ctx.constants b) ~call:e binding arguments with
+      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~is_constant:(fun b -> Option.is_some (read_constant ctx b)) ~call:e binding arguments with
       | Some plan -> inlined_call ctx plan arguments ~into:None
       | None ->
       arguments_pushed ctx binding arguments;
@@ -2108,7 +2101,7 @@ and flat_lowered ctx ~kind (e : expression) : slots =
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
       let into = fresh_slots ctx kind in
-      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~is_constant:(fun b -> B.mem ctx.constants b) ~call:e binding arguments with
+      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~is_constant:(fun b -> Option.is_some (read_constant ctx b)) ~call:e binding arguments with
       | Some plan -> ignore (inlined_call ctx plan arguments ~into:(Some into)); into
       | None ->
           arguments_pushed ctx binding arguments;
@@ -2670,11 +2663,11 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
   List.iter
     (fun (parameter, kind, bound_to) ->
       match bound_to with
-      | `Flat s -> B.remove ctx.constants parameter; B.replace ctx.flat parameter s
-      | `Constant literal -> B.replace ctx.constants parameter (literal, kind)
-      | `Local index -> B.remove ctx.constants parameter; B.replace ctx.locals parameter (index, kind)
+      | `Flat s -> Constant_bindings.dropped ctx.constants parameter; B.replace ctx.flat parameter s
+      | `Constant literal -> Constant_bindings.carry ctx.constants parameter { literal; kind }
+      | `Local index -> Constant_bindings.dropped ctx.constants parameter; B.replace ctx.locals parameter (index, kind)
       | `Fresh ->
-          B.remove ctx.constants parameter;
+          Constant_bindings.dropped ctx.constants parameter;
           let l = new_local ctx kind in
           local_set ctx l;
           B.replace ctx.locals parameter (l, kind))
@@ -3234,17 +3227,17 @@ and plain_statement ctx (s : statement) =
          copy, held to copy 1's outcomes. The iterable is a bare name, so
          nothing is evaluated for it. *)
       let plan = Option.get (Unrolled_loops.plan ctx.shared.unrolled s) in
-      let had = B.find_opt ctx.constants plan.name in
+      let had = Constant_bindings.carried_now ctx.constants plan.name in
       ctx.unrolled_copies <- ctx.unrolled_copies + 1;
       List.iteri
         (fun k item ->
           if k > 0 then Trap_census.copy_entered ctx.shared.census;
-          B.replace ctx.constants plan.name (item, Value_kind.Integer);
+          Constant_bindings.carry ctx.constants plan.name { literal = item; kind = Value_kind.Integer };
           statement ctx body;
           if k > 0 then Trap_census.copy_left ctx.shared.census)
         plan.items;
       ctx.unrolled_copies <- ctx.unrolled_copies - 1;
-      (match had with Some c -> B.replace ctx.constants plan.name c | None -> B.remove ctx.constants plan.name)
+      (match had with Some c -> Constant_bindings.carry ctx.constants plan.name c | None -> Constant_bindings.dropped ctx.constants plan.name)
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ }
     when (match Node_kinds.natural ctx.shared.facts iterable with Some (Array _) -> true | _ -> false) ->
       (* An array's items by a counted loop: an i32 place from 0, below the
@@ -3603,7 +3596,7 @@ let finished ctx ~parameters =
 let context ?flat_result shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
-    return_to = Function_end; constants = B.create 4; proved_items = Program_facts.Node_table.create 4; unrolled_copies = 0;
+    return_to = Function_end; constants = Constant_bindings.carried_table (); proved_items = Program_facts.Node_table.create 4; unrolled_copies = 0;
     flat = B.create 4; flat_result; counters = []; owner_scopes = [ [] ]; temporaries = []; copy_depth = 0; walks = []; inline_context = Inlining.Cold }
 
 (* A function's slots, made before its body is lowered (a `return` met

@@ -186,7 +186,10 @@ let of_read ~exports (read : Kava_program.read) : t =
   { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; functions; function_order = List.rev !order;
     comparators; comparator_order = List.rev !comparator_order; comparator_parameters;
     records = Record_layout.of_typing typing; exports; kinds = Node_table.create 256;
-    constant_bindings = Constant_bindings.of_statements program.statements;
+    constant_bindings =
+      Constant_bindings.of_statements program.statements ~kind_of:(fun binding ->
+          Option.bind (Binding_table.find_opt declarations binding) (fun position ->
+              Option.bind (Typing_facts.Position_map.find_opt position typing.binding_shapes) Value_kind.of_shape));
     wantless = wantless_places program.statements (List.rev_map (fun binding -> (binding, (snd (Binding_table.find functions binding)).definition)) !comparator_order) }
 
 let is_exported facts : bool = facts.exports <> []

@@ -100,7 +100,8 @@ let () =
              (fun (s : Ast.statement) ->
                match s with
                | Declare (_, [ { pattern = Leaf (To_name (name, Local { binding; _ }, _)); _ } ]) ->
-                   Option.map (fun v -> Printf.sprintf "%s=%g" name v) (Constant_bindings.value facts.constant_bindings binding)
+                   Option.map (fun (_, v) -> Printf.sprintf "%s=%g" name v)
+                     (Option.bind (Constant_bindings.constant facts.constant_bindings (Constant_bindings.carried_table ()) binding) Constant_bindings.number)
                | _ -> None)
              read.compilers_tree.statements)
   in

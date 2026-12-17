@@ -151,6 +151,10 @@ let () =
     (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): void { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(x, 7); console.log(t); }\nmain();") "1";
   check "near miss: the same called with a variable: guarded in q itself, main's copy and _start's"
     (guards "function q(a: i64, b: i64): i64 { return a % b; }\nfunction main(): void { let t: i64 = 0; for (let x: i64 = 1; x < 9; x++) t = t + q(9, x); console.log(t); }\nmain();") "3";
+  check "a top-level constant as the divisor (Constant_bindings): no guard"
+    (guards "const M: i64 = 7;\nfunction main(): void { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % M; console.log(t); }\nmain();") "0";
+  check "near miss: a top-level let as the divisor: guarded (main and its copy in _start)"
+    (guards "let M: i64 = 7;\nfunction main(): void { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % M; console.log(t); }\nmain();") "2";
   check "a literal divisor: no guard"
     (guards "function main(): void { let t: i64 = 0; for (let d: i64 = 1; d < 9; d++) t = t + d % 7; console.log(t); }\nmain();") "0";
   Printf.printf "WASM NARROW DIVISION: %d of %d cases\n" (!checks - !failures) !checks;
