@@ -10,6 +10,7 @@
 //   sweep <file>                                   number_text over the generated numbers (sweep)
 //   heap <file> <0|1>                              the arrays' and objects' scenario (heapScenario), the module keeping or freeing
 //   arguments <file>                               process.argv and Number of text (argumentsScenario)
+//   counts <file> <0|1>,<heap start>,<scratch>     the string counts (countsScenario), the free listing or poisoning
 //
 // A `js` case's expectation is computed here, by the string operation its
 // export names (EXPECTED below), on the same texts: what it returns and
@@ -214,6 +215,71 @@ const stringOf = (boxed) => {
 // the traps outside, the headers' kinds and power-of-two blocks, reserve,
 // join against Array.prototype.join, an object's new and grow, and whether
 // a grown-out block is reused (freeing) or not (keeping).
+// The string counts (wasm/frees_runtime.ml): a string's holders past its
+// first are the high half of its count of bytes' word. Each step counted as
+// a heap step.
+function countsScenario(ex, poisoned, heapStart, scratch) {
+  const s = checker(`counts (${poisoned ? "poisoning" : "listing"})`);
+  const places = laidOut();
+  const boxedText = (k) => TAG | BigInt(places[k]);
+  const count = (at) => word32(at + 4);
+  // A string made: its count 0 (one holder), even in a block whose bytes
+  // were dirty before (a maker writes its count of bytes' word whole).
+  const dirty = ex.allocate(32);
+  new Uint8Array(memory.buffer, dirty, 32).fill(0xFF);
+  if (!poisoned) ex.free(dirty, 32);
+  const a = ex.string_concat(boxedText(6), boxedText(9));
+  const at = recordOf(a);
+  s.check(count(at) === 0, `concat's count ${count(at)}, 0 expected`);
+  if (!poisoned) s.check(at === dirty, `concat took the dirty block back (${at}, ${dirty})`);
+  // text_shared answers its string and adds one; text_dropped takes one.
+  s.check(BigInt.asUintN(64, ex.text_shared(a)) === BigInt.asUintN(64, a), "text_shared answers its string");
+  s.check(count(at) === 1, `a share: count ${count(at)}`);
+  ex.text_shared(a);
+  s.check(count(at) === 2, `two shares: count ${count(at)}`);
+  ex.text_dropped(at);
+  ex.text_dropped(at);
+  s.check(count(at) === 0 && word32(at) === 3, `two drops: count ${count(at)}, the string kept`);
+  // A string below the heap's start (the area's scratch string, as a
+  // constant is) is never counted or freed.
+  const view = new DataView(memory.buffer);
+  view.setBigUint64(scratch, 2n, true);
+  view.setBigUint64(scratch + 8, 2n, true);
+  new Uint8Array(memory.buffer, scratch + 16, 2).set([97, 98]);
+  s.check(scratch < heapStart, "the scratch string is below the heap's start");
+  ex.text_shared(TAG | BigInt(scratch));
+  s.check(count(scratch) === 0, `a share below the heap's start: count ${count(scratch)}`);
+  ex.text_dropped(scratch);
+  s.check(count(scratch) === 0 && word32(scratch) === 2, "a drop below the heap's start: left");
+  // texts_shared: each item of a string[] shared.
+  const b = ex.string_concat(boxedText(1), boxedText(8));
+  const array = ex.array_new(0, 3, 2);
+  ex.array_value_push(array, a);
+  ex.array_value_push(array, b);
+  ex.texts_shared(array);
+  s.check(count(at) === 1 && count(recordOf(b)) === 1, `texts_shared: counts ${count(at)}, ${count(recordOf(b))}`);
+  // append(s, x, s): in place only at a count of 0 (its one holder).
+  const c = ex.string_concat(boxedText(6), boxedText(9));
+  const cat = recordOf(c);
+  const appended = ex.append(c, boxedText(11), c);
+  s.check(recordOf(appended) === cat && word32(cat) === 4, `append at count 0 writes in place (${recordOf(appended)}, ${cat})`);
+  ex.text_shared(appended);
+  const copied = ex.append(appended, boxedText(11), appended);
+  s.check(recordOf(copied) !== cat && count(cat) === 0 && word32(cat) === 4, `append at count 1 copies, the old one dropped to 0, kept (${recordOf(copied)}, count ${count(cat)})`);
+  s.check(count(recordOf(copied)) === 0, "append's copy is born counted 0");
+  // A string below the heap's start, its own site: never written in place.
+  const fromScratch = ex.append(TAG | BigInt(scratch), boxedText(9), TAG | BigInt(scratch));
+  s.check(recordOf(fromScratch) !== scratch && word32(scratch) === 2, `append never writes below the heap's start in place (${recordOf(fromScratch)})`);
+  if (poisoned) {
+    // A drop past the last holder, and a share of a freed string, stop.
+    const d = ex.string_concat(boxedText(6), boxedText(9));
+    ex.text_dropped(recordOf(d));
+    s.traps(() => ex.text_dropped(recordOf(d)), "a drop of a freed string");
+    s.traps(() => ex.text_shared(d), "a share of a freed string");
+  }
+  return s;
+}
+
 function heapScenario(ex, freeing) {
   const s = checker(`heap (frees ${freeing ? 1 : 0})`);
   const places = laidOut();
@@ -478,8 +544,10 @@ for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n"
   const instance = instances.get(file);
   if (instance === undefined) { console.log(`FAIL ${file} ${name}: its module didn't instantiate`); continue; }
   memory = instance.exports.memory;
-  if (kind === "heap" || kind === "arguments") {
-    const result = kind === "heap" ? heapScenario(instance.exports, name === "1") : argumentsScenario(instance.exports);
+  if (kind === "heap" || kind === "arguments" || kind === "counts") {
+    const result = kind === "heap" ? heapScenario(instance.exports, name === "1")
+      : kind === "counts" ? countsScenario(instance.exports, name.split(",")[0] === "1", Number(name.split(",")[1]), Number(name.split(",")[2]))
+      : argumentsScenario(instance.exports);
     stepped += result.ran;
     steppedRight += result.ran - result.failed;
     if (result.failed === 0) ran++;

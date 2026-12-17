@@ -76,7 +76,10 @@ let record_pushed w r =
 (* A key slotted (Maps_runtime's slot). When neither its key nor its value
    is a counted string: the entry's address left on the stack, None. Else
    the entry's address and whether the key was inserted (the record's used
-   count moved) in two locals, and an inserted string key shared (a Map
+   count moved: sound only because a Map never reclaims a tombstone, so an
+   insert always takes a new entry; Maps_runtime's header says so, and a
+   compaction added there must answer "inserted" from slot instead) in two
+   locals, and an inserted string key shared (a Map
    keeps its own key when it holds one already, as JavaScript's does). *)
 let slotted w (v : Maps_runtime.variant) ~r ~k ~counted_key ~counted_value =
   let slot () = record_pushed w r; local_get w k; w.call (Maps_runtime.routine v Maps_runtime.slot_offset) in

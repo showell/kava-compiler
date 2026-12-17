@@ -24,7 +24,10 @@
    integer, outside kava's +-(2^53 - 1)), so a walk by place is exact under
    any set or delete inside it: new keys come last and are visited, deleted
    ones are skipped. Tombstones are never reclaimed (the design's section 4:
-   no compaction in this lane).
+   no compaction in this lane). Lower_maps relies on it: an insert always
+   takes a new entry, so a moved used count is how it knows a string key was
+   inserted and takes a unit of it (String_counts). A compaction must have
+   slot answer "inserted" instead.
 
    Buckets (a block of its own with no header: the bucket count * 8 bytes,
    a power of two) are Roc's index (15177e9, its Dict): each 8 bytes, the

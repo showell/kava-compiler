@@ -635,6 +635,27 @@ let () =
            | Poisoning -> Printf.sprintf "call\t%s\tfree\t%d,32\t\t\ttrap" file heap_start);
           Printf.sprintf "call\t%s\tpass_exit\ti%d\t\t\t0" file heap_start ])
     [ Listing; Poisoning ];
+  (* The string counts' scenario (Frees_runtime's text_shared, text_dropped,
+     texts_shared and append's count test), on a fresh module of each free
+     body, the frees' group after the block (checks/wasm_runtime.mjs's
+     countsScenario). *)
+  List.iter
+    (fun (free_body : Strings_runtime.free_body) ->
+      let file = match free_body with Listing -> "runtime-counts-listing.wasm" | Poisoning -> "runtime-counts-poisoning.wasm" in
+      let block = Runtime.block ~first ~area ~heap:true ~frees:true ~free_body ~calls:(variant_calls ~first ~every_call:false) in
+      let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
+      let routines =
+        Frees_runtime.routines ~first:(first + Runtime.count) ~allocate:(first + Runtime.allocate_routine) ~free:(first + Runtime.free_routine)
+          ~lists_reset:(first + Runtime.lists_reset_routine)
+          ~table:(area + Memory_layout.free_lists_offset ~table_kept:block.flags.number_text_kept)
+          ~heap:Runtime.heap_global ~heap_start ~free_body
+      in
+      let after = Array.to_list (Array.mapi (fun index routine -> (Frees_runtime.names.(index), routine)) routines) in
+      write_file (Filename.concat folder file) (Encode.module_bytes (variant_module ~after ~first ~area ~block ()));
+      Buffer.add_string manifest
+        (Printf.sprintf "module\t%s\ncounts\t%s\t%d,%d,%d\n" file file (match free_body with Listing -> 0 | Poisoning -> 1) heap_start
+           (area + Memory_layout.scratch_offset ~table_kept:block.flags.number_text_kept)))
+    [ Listing; Poisoning ];
   (* The arrays' and objects' scenarios, on modules that free and that
      keep, each fresh, so a freed block's reuse is known. *)
   List.iter
