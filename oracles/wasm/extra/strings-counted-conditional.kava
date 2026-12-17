@@ -1,0 +1,21 @@
+// A conditional whose one arm is a new string and whose other reads a
+// field (String_counts: the read arm shares inside its arm, so the
+// conditional's answer is owned whichever arm ran): its answer dropped at
+// the statement's end, then the field read again; run under the poisoned
+// free (the design review's use-after-free path 1).
+type R = { name: string, n: i64 };
+function pick(r: R, b: boolean): string {
+  return b ? r.name + "!" : r.name;
+}
+function main(): void {
+  const r: R = { name: "x" + "y", n: 1 };
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < 20000; i++) {
+    const s = pick(r, i % 2 === 0);
+    total = total + s.length;
+    pick(r, i % 3 === 0);
+    total = total + r.name.length;
+  }
+  console.log(total, r.name);
+}
+main();

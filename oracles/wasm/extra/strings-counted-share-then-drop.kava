@@ -1,0 +1,29 @@
+// Share, then drop (String_counts; the design review's use-after-free path
+// 2): a place given its own value (`o.k = o.k`, `xs[i] = xs[i]`,
+// `m.set(k, m.get(k))`), and a function returning an item of a local
+// array its return releases; each run under the poisoned free.
+type R = { name: string };
+function same(r: R): string {
+  return r.name;
+}
+function first(s: string): string {
+  const parts: string[] = s.split(",");
+  return parts[0];
+}
+function main(): void {
+  const r: R = { name: "a" + "b" };
+  const xs: string[] = ["c" + "d", "e" + "f"];
+  const m: Map<string, string> = new Map();
+  m.set("k", "g" + "h");
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < 20000; i++) {
+    r.name = r.name;
+    xs[1] = xs[1];
+    m.set("k", m.get("k"));
+    const s = same(r);
+    const f = first("p" + i + ",q");
+    total = total + s.length + r.name.length + xs[1].length + m.get("k").length + f.length;
+  }
+  console.log(total, r.name, xs[1], m.get("k"));
+}
+main();

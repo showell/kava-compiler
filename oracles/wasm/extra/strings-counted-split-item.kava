@@ -1,0 +1,15 @@
+// A split's piece kept past its array's release (String_counts: an item
+// read under a drop takes its own unit): `a` holds the last line's first
+// piece while each pass's array is released at the next pass's statement
+// end; run under the poisoned free.
+function main(): void {
+  let a: string = "";
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < 20000; i++) {
+    const p: string[] = ("x" + i + ",y,z").split(",");
+    a = p[0];
+    total = total + a.length;
+  }
+  console.log(total, a);
+}
+main();

@@ -1,0 +1,30 @@
+// A call's string used and dropped where no statement ends (String_counts'
+// drop points): in an if's test, a while's test, a for's update, a
+// return's value and a switch's discriminant; run under the poisoned free.
+function word(i: i64): string {
+  return "w" + i;
+}
+function size(i: i64): i64 {
+  return word(i).length;
+}
+function main(): void {
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < 20000; i = i + word(i).length - 1) {
+    if (word(i).length > 2) total = total + 1;
+    let j: i64 = 0;
+    while (word(j).length < 3) j = j + 1;
+    switch (word(i % 3)) {
+      case "w0":
+        total = total + 1;
+        break;
+      case "w1":
+        total = total + 2;
+        break;
+      default:
+        total = total + 3;
+    }
+    total = total + j + size(i);
+  }
+  console.log(total);
+}
+main();

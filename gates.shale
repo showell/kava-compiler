@@ -223,7 +223,7 @@ const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 19 n, wo
 -- 77 became 78: campfire_digest.kava's small records became value records
 -- (Value_records), kept as slots, not allocated, so it fell to the Roc's
 -- pages.
-const WASM_PAGES = "PAGES: 78 of 81 at or below Roc; 3 above (array-free.kava, owned-free.kava, string-utf16.kava)"
+const WASM_PAGES = "PAGES: 79 of 81 at or below Roc; 2 above (array-free.kava, owned-free.kava)"
 -- 268 became 272: the city-sort lane's four sort plants (WASM_RUNS says
 -- which); sort-scratch-poison.kava holds the sort's scratch zeroed before
 -- its free.

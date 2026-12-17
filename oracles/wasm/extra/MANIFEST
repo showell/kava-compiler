@@ -113,6 +113,11 @@ string-of-number.kava
 string-order-equal.kava
 string-slices.kava
 string-utf16-lengths.kava
+strings-counted-churn.kava
+strings-counted-conditional.kava
+strings-counted-share-then-drop.kava
+strings-counted-split-item.kava
+strings-counted-temporaries.kava
 sum-i32-fraction.kava
 switch-edges.kava
 to-number.kava
