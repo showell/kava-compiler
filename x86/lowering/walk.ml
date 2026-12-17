@@ -80,15 +80,19 @@ let ended ctx terminator =
   Ir.terminate ctx.ir terminator;
   Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:ctx.depth
 
+(* Typing refuses a void call's value wherever one is read
+   (Typing_texts.void_value_refusal); a later hole meets this refusal. *)
+let void_read () = refuse "a void call's value read as a value" None
+
 let as_integer ctx (v : value) : Ir.integer =
   match v with
   | Int r -> r
   | Known n -> Ir.constant ctx.ir n
   | Bool _ -> kava_bug "a boolean where an integer was wanted"
-  | Nothing -> kava_bug "a void's value read"
+  | Nothing -> void_read ()
 
 let as_boolean (v : value) : Ir.boolean =
-  match v with Bool r -> r | Int _ | Known _ -> kava_bug "an integer where a boolean was wanted" | Nothing -> kava_bug "a void's value read"
+  match v with Bool r -> r | Int _ | Known _ -> kava_bug "an integer where a boolean was wanted" | Nothing -> void_read ()
 
 let as_register ctx (c : Ir.register_class) (v : value) : Ir.register =
   match c with Integer_class -> Integer_register (as_integer ctx v) | Boolean_class -> Boolean_register (as_boolean v)
@@ -281,8 +285,12 @@ let rec expression ctx (e : expression) : value =
       (match before with Some b -> b | None -> after)
   | Assign { position; _ } -> refuse "an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)" (Some position)
   | Update { position; _ } -> refuse "a step of anything but a local binding" (Some position)
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Hashtbl.mem ctx.functions (Binding.to_int binding) -> (
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ } when Hashtbl.mem ctx.functions (Binding.to_int binding) -> (
       let f = Hashtbl.find ctx.functions (Binding.to_int binding) in
+      (* One argument for each parameter, before either path (a copy or a
+         call) pairs them: typing refuses a missing one, and an extra one is
+         refused here by name (the x23 review's F1). *)
+      if List.length arguments <> List.length f.parameters then refuse "a call with other than one argument for each parameter" (Some position);
       let read_literal b = Option.map (fun (c : Constant_bindings.constant) -> c.literal) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried b) in
       match Inlining.plan ctx.inlining ~context:ctx.context ~in_start:(ctx.part = Entry) ~read_literal ~call:e binding arguments with
       | Some plan -> inlined ctx f plan arguments
@@ -305,8 +313,6 @@ let rec expression ctx (e : expression) : value =
 (* A call of [f]: its arguments in order, each kept from what a later one
    writes, then the call; its result's register, or Nothing for a void. *)
 and called ctx (f : callee) arguments : value =
-  (* Typing refuses a missing or an extra argument first. *)
-  if List.length arguments <> List.length f.parameters then kava_bug "a call past typing without one argument for each parameter";
   let rec values acc laters arguments =
     match (arguments, laters) with
     | [], _ -> List.rev acc
@@ -561,7 +567,7 @@ and printed ctx (arguments : element list) position =
       match piece with
       | `Text s -> Buffer.add_string pending s
       | `Value (Bool b) -> flush (); Ir.print_boolean ctx.ir b
-      | `Value Nothing -> kava_bug "console.log of a void call's value past typing (Typing_texts.void_value_refusal)"
+      | `Value Nothing -> refuse "console.log of a void call's value" (Some position)
       | `Value v -> flush (); Ir.print_integer ctx.ir (as_integer ctx v))
     pieces;
   Buffer.add_char pending '\n';
@@ -738,16 +744,19 @@ let top_level_names (statements : statement list) : (int, string) Hashtbl.t =
   names
 
 (* A top-level function's callee: refused by name when a parameter or its
-   result has no class in X2, or it binds its parameters by a pattern. *)
+   result has no class in X2, it binds its parameters by a rest or a
+   pattern, or it has no signature (an untyped function: typing gives one
+   only to a function that writes a type). *)
 let declared_callee (facts : Program_facts.t) binding (definition : declared_function) : callee =
   let position = Some definition.position in
-  (* Typing refuses a parameter's default or pattern and gives every
-     function a signature, one entry a parameter, before x86 meets them. *)
-  (match definition.parameters.binding with Plain -> () | Patterned _ -> kava_bug "a parameter pattern or default past typing");
+  (match definition.parameters.binding with
+   | Plain -> ()
+   | Patterned { rest = Some _; _ } -> refuse "a function's rest parameter (X3)" position
+   | Patterned { rest = None; _ } -> refuse "a function's parameter pattern or default" position);
   let f = snd (Program_facts.Binding_table.find facts.functions binding) in
-  let signature = match f.signature with Some s -> s | None -> kava_bug "a function past typing with no signature" in
+  let signature = match f.signature with Some s -> s | None -> refuse "a function with no signature (no type written on its parameters or result)" position in
   let kinds = Program_facts.parameter_kinds f in
-  if List.length kinds <> List.length definition.parameters.names then kava_bug "a signature without one entry for each parameter";
+  if List.length kinds <> List.length definition.parameters.names then refuse "a function whose signature has no entry for each parameter" position;
   let parameters =
     Long_lists.map
       (fun (k, (p : parameter_name)) ->
