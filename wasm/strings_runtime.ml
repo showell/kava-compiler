@@ -110,11 +110,18 @@ type free_body = Listing | Poisoning
    nowhere. A block whose first 8 bytes are already all 0xFF was freed
    before (no live block starts so: a string's count of bytes, a heap
    block's header), so a second free stops the run with `unreachable`, and
-   the poisoned compare catches a double free too. *)
+   the poisoned compare catches a double free too. A size that is not a
+   power of two stops it the same way: free files a block under the
+   largest class that fits in it and allocate takes an ask from the least
+   class that holds it, so only a power of two is taken again, and every
+   caller of allocate whose block is freed asks one; the poisoned compare
+   holds every program to that. *)
 let poisoned_free_instructions =
   let at = 0 and size = 1 and end_local = 2 in
   instructions [
     [ local_get at; load Memory_access.I64_load ~align:0 ~offset:0; i64_const (-1L); num I64_eq; if_;
+      Wasm_instr.Unreachable; Wasm_instr.End ];
+    [ local_get size; local_get size; i32_const 1; num I32_sub; num I32_and; if_;
       Wasm_instr.Unreachable; Wasm_instr.End ];
     [ local_get at; local_get size; num I32_add; local_set end_local ];
     [ block; loop; local_get end_local; local_get at; num I32_sub; i32_const 8; num I32_lt_u;

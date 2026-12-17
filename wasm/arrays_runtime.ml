@@ -63,26 +63,36 @@ let bytes_stored = store Memory_access.I32_store8 ~align:0 ~offset:0
 (* The code that frees a container's old block, whose address is the
    [place] word of the record in local [record], when it isn't the room
    [inline] bytes past the record, the block's bytes being its header's and
-   what [size_instructions] leave. Local [old] is the routine's scratch. *)
-let old_freed_instructions ~free ~record ~old ~place ~inline ~size_instructions =
+   the bytes its header says were asked (a power of two in all, as
+   class_payload_instructions asks it; a capacity times an item's bytes
+   falls short of it when the item is no divisor of the block, as an inline
+   value record's stride may be). Local [old] is the routine's scratch. *)
+let old_freed_instructions ~free ~record ~old ~place ~inline =
   match free with
   | Kept -> []
   | Freeing routine ->
       instructions [
         [ local_get record; load_low_word place; local_tee old; local_get record; i32_const inline;
           num I32_add; num I32_ne; if_ ];
-        [ local_get old; i32_const header; num I32_sub ];
-        size_instructions;
-        [ i32_const header; num I32_add; call routine; Wasm_instr.End ];
+        [ local_get old; i32_const header; num I32_sub; local_get old; i32_const header; num I32_sub;
+          load_low_word 0; i32_const header; num I32_add; call routine; Wasm_instr.End ];
       ]
 
 (* The bytes past the header of the block a growth asks for, given the
    bytes it needs (its header's among them) in local [asked]: the least
    power of two at least that, less the header. Every items block is a
-   power of two, so its free files it under its own class. *)
+   power of two, so its free files it under its own class. Past 2^31 no
+   power of two fits an i32 (the shift would wrap to 1), so the answer is
+   too_big_payload, whose ask allocate's bump stops on with kava's
+   out-of-memory message (class 32's list is never filled, and the ask
+   wraps the heap's next address). *)
+let too_big_payload = -8 - header
+
 let class_payload_instructions asked =
-  [ i32_const 1; i32_const Strings_runtime.word_bits; local_get asked; i32_const 1; num I32_sub;
-    num I32_clz; num I32_sub; num I32_shl; i32_const header; num I32_sub ]
+  [ i32_const too_big_payload;
+    i32_const 1; i32_const Strings_runtime.word_bits; local_get asked; i32_const 1; num I32_sub;
+    num I32_clz; num I32_sub; num I32_shl; i32_const header; num I32_sub;
+    local_get asked; i32_const 1; num I32_sub; i32_const 0; num I32_lt_s; Wasm_instr.Select ]
 
 (* The address of item [index] (an f64 known whole and below 2^32) of the
    record in [record]. *)
@@ -172,8 +182,7 @@ let appending_instructions ~store_item ~allocate ~free ~shift ~grown =
       store_record_word 0 ];
     [ local_get items; i32_const header; num I32_add; local_tee items; local_get record; load_items;
       local_get length; i32_const shift; num I32_shl; Wasm_instr.Memory_copy ];
-    old_freed_instructions ~free ~record ~old ~place:Memory_layout.record_items_offset ~inline:inline_room
-      ~size_instructions:[ local_get room; i32_const shift; num I32_shl ];
+    old_freed_instructions ~free ~record ~old ~place:Memory_layout.record_items_offset ~inline:inline_room;
     [ local_get record; local_get items; num I64_extend_i32_u;
       store_record_word Memory_layout.record_items_offset; local_get record; local_get asked;
       i32_const shift; num I32_shr_u; num I64_extend_i32_u;
@@ -209,9 +218,7 @@ let reserving_instructions ~allocate ~free =
       num I64_extend_i32_u; num I64_or; store_record_word 0 ];
     [ local_get items; i32_const header; num I32_add; local_tee items; local_get record; load_items;
       local_get length; local_get shift; num I32_shl; Wasm_instr.Memory_copy ];
-    old_freed_instructions ~free ~record ~old ~place:Memory_layout.record_items_offset ~inline:inline_room
-      ~size_instructions:[ local_get record; load_low_word Memory_layout.record_capacity_offset;
-                           local_get shift; num I32_shl ];
+    old_freed_instructions ~free ~record ~old ~place:Memory_layout.record_items_offset ~inline:inline_room;
     [ local_get record; local_get items; num I64_extend_i32_u;
       store_record_word Memory_layout.record_items_offset; local_get record; local_get asked;
       local_get shift; num I32_shr_u; num I64_extend_i32_u;

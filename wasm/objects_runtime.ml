@@ -72,8 +72,7 @@ let grow_instructions ~allocate ~free =
       Arrays_runtime.load_items; local_get room; i32_const Memory_layout.entry_shift; num I32_shl;
       Wasm_instr.Memory_copy ];
     Arrays_runtime.old_freed_instructions ~free ~record ~old ~place:Memory_layout.record_items_offset
-      ~inline:Memory_layout.object_record_bytes
-      ~size_instructions:[ local_get old; i32_const header; num I32_sub; Arrays_runtime.load_low_word 0 ];
+      ~inline:Memory_layout.object_record_bytes;
     [ local_get record; local_get entries; num I64_extend_i32_u;
       store_record_word Memory_layout.record_items_offset; local_get record; local_get room;
       i32_const 1; num I32_shl; num I64_extend_i32_u; store_record_word Memory_layout.record_capacity_offset ];

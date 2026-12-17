@@ -281,8 +281,9 @@ const WASM_TRAPS = "TRAPS: 2632 of 2632 recorded; 1928 checked, 162 kept; 0 move
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold
 -- each block a power of two, new(4, 3)'s case and object_new's for seven
--- counts of entries.
-const WASM_RUNTIME_RUN = "validated 13 of 13 modules; ran 6690 of 6690 cases; swept 105094 of 105094 numbers; stepped 1386 of 1386 heap steps"
+-- counts of entries. 1386 became 1388: a reserve past 2^31 stops out of
+-- memory (class_payload_instructions), with frees and without.
+const WASM_RUNTIME_RUN = "validated 13 of 13 modules; ran 6690 of 6690 cases; swept 105094 of 105094 numbers; stepped 1388 of 1388 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,

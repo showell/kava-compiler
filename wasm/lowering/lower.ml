@@ -1845,9 +1845,8 @@ and spread_made ctx kind items =
   local_get ctx a
 
 (* An object literal of [kind]: its values evaluated in written order
-   (the design's 3.9), each into a local; then the runtime's new object,
-   grown (each growth doubles its 4 entries) until its entries hold the
-   field set, its count of keys, and each entry's key and value at its
+   (the design's 3.9), each into a local; then the runtime's new object
+   with room for the field set's entries (object_built), its count of keys, and each entry's key and value at its
    field's place (Record_layout): a key written twice keeps its place and
    takes its last value. Left on the stack. *)
 and object_made ctx kind parts =

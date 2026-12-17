@@ -328,6 +328,17 @@ function heapScenario(ex, freeing) {
     s.check(new Uint8Array(memory.buffer, entries, capacity * 16).every((b, k) => b === before[k]), `object_grow ${round}: entries copied`);
     capacity *= 2;
   }
+  // An ask past 2^31 (a reserve of 2^31 bytes): no power of two fits an
+  // i32, so the growth stops with kava's out-of-memory message, where the
+  // class's shift once wrapped to a block of 1 byte.
+  {
+    const bytes = ex.array_new(0, 0, 16);
+    out = { 1: [], 2: [] };
+    let code = 0;
+    try { ex.array_reserve(bytes, 2n ** 31n, 0); } catch (e) { code = e instanceof Exit ? e.code : -1; }
+    const stderr = new TextDecoder().decode(new Uint8Array(out[2]));
+    s.check(code === 1 && stderr === OUT_OF_MEMORY, `reserve past 2^31 stops out of memory: exit ${code}, wrote ${JSON.stringify(stderr)}`);
+  }
   // A grown-out block's reuse: freed, the next allocate of its class takes
   // it; kept, it doesn't.
   const array = ex.array_new(0, 3, 14);
@@ -342,6 +353,9 @@ function heapScenario(ex, freeing) {
   s.check((block === first - 8) === freeing, `a grown-out block ${freeing ? "is" : "isn't"} reused (${block} vs ${first - 8})`);
   return s;
 }
+
+// The text allocate stops with past the memory (Memory_layout.out_of_memory_text), held here.
+const OUT_OF_MEMORY = "kava: out of memory: the heap can't grow past what wasm32's memory holds\n";
 
 // The text Number stops with (Arguments.roc's number_text), held here.
 const NUMBER_STOP = "wasm: `Number` of text other than a sign and up to 15 digits is not compiled yet";

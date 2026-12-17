@@ -294,12 +294,17 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
 - `wasm/runtime/oracle/runtime.txt` departs from the seed in two places, on
   purpose: the allocator's bump stops with kava's out-of-memory message
   (and its text in the area) where the seed's wrapped its i32 or hit
-  `unreachable`; and Arrays' new and Objects' new and grow ask blocks that
-  are each a power of two, as every other caller of allocate does, so a
-  block's free files it under the class allocate takes it from (the seed's
-  112-byte object was filed under 64's and never taken again); Objects'
-  new takes the bytes for every key's entry, and an object's record keeps
-  no table (Memory_layout.object_record_bytes).
+  `unreachable`; and every block the runtime frees is a power of two, so
+  its free files it under the class allocate takes it from (the seed's
+  112-byte object was filed under 64's and never taken again): Arrays' new
+  and Objects' new and grow ask one, a growth's old block is freed by its
+  header's bytes (not its capacity times an item's, which fell short for an
+  inline value record's stride), an ask past 2^31 stops out of memory, and
+  the poisoned free traps on any other size, so the poisoned compare holds
+  every program to it. Arguments' three blocks are the one exception: made
+  once and kept for the run, never freed. Objects' new takes the bytes for
+  every key's entry, and an object's record keeps no table
+  (Memory_layout.object_record_bytes).
   checks/compare_wasm_runtime.exe writes the port's version of the file
   (runtime.ocaml.txt) for such a change.
 - `wasm/census.txt`: the trap census, one line per compiled program (its
