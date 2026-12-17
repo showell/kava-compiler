@@ -1241,6 +1241,7 @@ let slot_released ctx slot n (form : Escapes.form) =
   | Object_literal | Boxed -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
   | Collection -> maps_call ctx Maps_runtime.release_routine
   | Grown -> invalid_arg "Lower: a push's growth released"
+  | Collection_grown -> invalid_arg "Lower: a Map's or Set's growth released (a site of the frames' walk alone)"
 
 (* Each slot released, before a `return` or a void function's end. *)
 let slots_released ctx = List.iter (fun (slot, n, form) -> slot_released ctx slot n form) ctx.released

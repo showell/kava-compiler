@@ -109,12 +109,12 @@ let is_slotted ~passes ~scalars ~owned n (site : Escapes.site) : bool =
 let is_text_form (form : Escapes.form) : bool =
   match form with
   | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade -> true
-  | Array_literal | Object_literal | Grown | Split | Array_sliced | Collection | Boxed -> false
+  | Array_literal | Object_literal | Grown | Split | Array_sliced | Collection | Boxed | Collection_grown -> false
 
 let is_block_form (form : Escapes.form) : bool =
   match form with
   | Array_literal | Object_literal | Split | Array_sliced | Collection -> true
-  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade | Grown | Boxed -> false
+  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade | Grown | Boxed | Collection_grown -> false
 
 (* Whether a block of [kind] holds strings in its own slots: a string[]'s
    items, a record's string field (a Map's or a Set's are its texts word's). *)

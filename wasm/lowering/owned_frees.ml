@@ -38,7 +38,7 @@ let none = { owners = []; handovers = []; held_sites = Hashtbl.create 1; owner_b
 let is_owned_block (form : Escapes.form) : bool =
   match form with
   | Array_literal | Object_literal | Split | Array_sliced | Collection | Boxed -> true
-  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade | Grown -> false
+  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade | Grown | Collection_grown -> false
 
 (* Whether a place a store or a changing method reaches may be in a held
    value: any root Ownership_freeze.roots gives it (`H`, `H.f`, `H[i].f`,

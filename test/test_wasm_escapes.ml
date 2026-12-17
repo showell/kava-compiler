@@ -477,6 +477,18 @@ let () =
   check_text "near miss: pushing onto each listed item, one of which is the global, is refused"
     (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; for (const it of all) { it.push([t]); } return toNumber(all.length); }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a array literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "a frame's put into a `_start` Map grows its table there: refused"
+    (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { M.set(toI32(t), 1); return toNumber(M.size); }\nconsole.log(draw(1));")
+    "a value made during a page's call and kept where `_start`'s values live (a Map or Set growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: a frame's put into its own Map is kept"
+    (page ~exports:[ "draw" ] "const M: Map<i32, number> = new Map();\nM.set(0, 1);\nfunction draw(t: number): number { const mine: Map<i32, number> = new Map(); mine.set(toI32(t), 1); return toNumber(mine.size + M.size); }\nconsole.log(draw(1));")
+    "kept";
+  check_text "a frame's add into a `_start` Set: refused"
+    (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nfunction draw(t: number): number { S.add(toI32(t)); return toNumber(S.size); }\nconsole.log(draw(1));")
+    "a value made during a page's call and kept where `_start`'s values live (a Map or Set growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: `_start`'s own add is kept"
+    (page ~exports:[ "draw" ] "const S: Set<i32> = new Set();\nS.add(1);\nfunction draw(t: number): number { return toNumber(S.size) + t; }\nconsole.log(draw(1));")
+    "kept";
   check_text "an object a function always makes new, written by a frame: kept"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
     "kept";

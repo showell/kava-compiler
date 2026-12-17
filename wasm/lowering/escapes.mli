@@ -33,6 +33,7 @@ type form =
   | Array_sliced  (* `xs.slice(a, b)`: a new array of xs's items, shared *)
   | Collection  (* `new Map()` or `new Set()`: its record; its entries and buckets hang off it *)
   | Boxed  (* a value record's slots made an object where a place holds one (Value_records.is_boxed); its nested records' blocks hang off it *)
+  | Collection_grown  (* `m.set(k, v)` or `s.add(x)`, in the frames' walk alone (of_frames): its growth makes the collection's next table *)
 
 (* Why a site's value may outlive its function, or be reached from where
    `_start`'s values live: the Roc's one "escape", split (the plan's Q7). *)

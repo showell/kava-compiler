@@ -39,7 +39,7 @@
 
 open Ast
 
-type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split | Array_sliced | Collection | Boxed
+type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split | Array_sliced | Collection | Boxed | Collection_grown
 
 type reason =
   | Returned
@@ -72,6 +72,7 @@ let form_text = function
   | Split -> "split"
   | Array_sliced -> "array slice"
   | Collection -> "Map or Set"
+  | Collection_grown -> "Map or Set growth"
   | Boxed -> "boxed value"
 
 let reason_text = function
@@ -116,7 +117,7 @@ end)
 
 let form_number = function
   | Array_literal -> 0 | Object_literal -> 1 | Text_joined -> 2 | Text_appended -> 3
-  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Collection -> 12 | Boxed -> 13
+  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Collection -> 12 | Boxed -> 13 | Collection_grown -> 14
 
 type made = {
   made_form : form;
@@ -176,7 +177,8 @@ type state = {
   local_inits : expression Program_facts.Binding_table.t;  (* a function's local: its declaration's value *)
   reassigned : unit Program_facts.Binding_table.t;  (* every binding an assignment writes *)
   mutable returns : (int * expression) list;  (* each function's returned values: its unit and the value *)
-  mutable growths : (int * expression) list;  (* each push's or unshift's growth site: its node and its receiver *)
+  mutable growths : (int * expression) list;  (* each growth site (a push's, an unshift's, the frames' walk's Map or Set put's): its node and its receiver *)
+  is_frames : bool;  (* the frames' walk (of_frames), which alone makes a Map's or Set's growth a site *)
 }
 
 (* ---- Union-find. ---- *)
@@ -425,6 +427,16 @@ and collection_method st u (e : expression) (c : Map_forms.call) =
   let is_kept : bool = match c.operation with Put | Add -> true | Get | Has | Delete -> false in
   walked (if is_kept then Some key_field else None) c.key;
   Option.iter (walked (Some "")) c.value;
+  (* The frames' walk: a put may grow the collection's table, a block of
+     its own, as a push grows an array; one into a collection `_start`
+     made is kept there (of_program). The whole program's walk frees no
+     such block, so it makes no site. *)
+  (match c.operation, r with
+   | (Put | Add), Some r when st.is_frames ->
+       let grown = site st u Collection_grown ~position:(Some c.position) e ~keys:[] in
+       st.growths <- (grown, c.receiver) :: st.growths;
+       union st r grown
+   | _ -> ());
   match c.operation, r with
   | Get, Some r when is_heap_value st.facts e -> Some (contents_class st r ~key:"")
   | (Put | Add), _ -> r
@@ -796,7 +808,8 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
     { facts; values; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
       bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; written_by_functions = Program_facts.Binding_table.create 8; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64; boxes = Physical.create 16; near = None; lent = Program_facts.Binding_table.create 8;
-      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; growths = [] }
+      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; growths = [];
+      is_frames = (match context with Whole_program -> false | Frames_only _ -> true) }
   in
   (* Every function's parameters and return class first: calls name them. *)
   st.units <-
@@ -1018,12 +1031,13 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
     let flags = st.flags.items.(r) in
     let above = roles_above r m.made_unit in
     let is_returned : bool = m.made_unit > 0 && List.mem (-1) above in
-    (* A push's growth writes its new block into the array itself, so
-       growing an array that may be `_start`'s keeps it there (the frames'
-       walk; an array the call itself made is not `_start`'s). *)
+    (* A push's growth writes its new block into the array itself (a
+       put's into the Map or Set), so growing one that may be `_start`'s
+       keeps it there (the frames' walk; one the call itself made is not
+       `_start`'s). *)
     let is_global : bool =
       flags land (flag_top lor flag_under_global) <> 0
-      || (m.made_form = Grown && flags land flag_global_read <> 0 && Hashtbl.mem growths_of_start_blocks m.made_node)
+      || ((m.made_form = Grown || m.made_form = Collection_grown) && flags land flag_global_read <> 0 && Hashtbl.mem growths_of_start_blocks m.made_node)
     in
     let is_in_parameter : bool = List.exists (fun role -> role >= 0) above in
     let is_unknown : bool = flags land flag_unknown <> 0 in
