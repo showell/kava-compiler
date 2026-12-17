@@ -191,7 +191,9 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- 304 - 1 = 303, 300 - 1 = 299: owned-result-plain.kava taken away, since kava
 -- refuses an `): own` result bound to a plain name (Steve 12-17, Q8; test/test_middle.ml
 -- holds the refusal); so POISONED, HELD PAGES, NO CRASHES and TRAPS.
-const WASM_RUNS = "WASM RUNS: 299 of 303 run and match; 4 refused not compiled yet; 0 differ"
+-- 303 + 1 = 304, 299 + 1 = 300: the unions lane's unions-locals.kava; so
+-- POISONED, NO CRASHES and TRAPS.
+const WASM_RUNS = "WASM RUNS: 300 of 304 run and match; 4 refused not compiled yet; 0 differ"
 -- Gate 3's x86 lines (the x86 design's X1): the encoder held to GNU as and
 -- objdump both ways (scripts/x86_encodings.shale), and the programs with a
 -- `.wasm-run` oracle compiled to executables, run and held to it
@@ -232,7 +234,8 @@ const WASM_PAGES = "PAGES: 78 of 81 at or below Roc; 3 above (array-free.kava, o
 -- review's two. 298 + 1 = 299: its focused review's one.
 -- 299 + 1 = 300: trap-inline-hot-cold-copies.kava.
 -- 300 - 1 = 299: owned-result-plain.kava taken away (Q8).
-const WASM_POISONED = "POISONED: 299 of 299 run and match under the poisoned free"
+-- 299 + 1 = 300: unions-locals.kava.
+const WASM_POISONED = "POISONED: 300 of 300 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -281,7 +284,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- its review's two. 1509 + 1 = 1510: its focused review's one.
 -- 1510 + 1 = 1511: trap-inline-hot-cold-copies.kava.
 -- 1511 - 1 = 1510: owned-result-plain.kava taken away (Q8).
-const WASM_NO_CRASHES = "NO CRASHES: 1510 of 1510 programs kava accepts compile or are refused by name"
+-- 1510 + 1 = 1511: unions-locals.kava.
+const WASM_NO_CRASHES = "NO CRASHES: 1511 of 1511 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -361,7 +365,9 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- 598 - 3 = 595 elided): owned-result-plain.kava taken away (Q8).
 -- 2825 + 27 = 2852 recorded (2033 + 24 = 2057 checked, 197 + 1 = 198 kept,
 -- 595 + 2 = 597 elided): city.kava's residents by place, 138 traps to 165.
-const WASM_TRAPS = "TRAPS: 2852 of 2852 recorded; 2057 checked, 198 kept; 0 moved, 597 elided"
+-- 2852 + 7 = 2859 recorded (2057 + 4 = 2061 checked, 597 + 3 = 600 elided):
+-- unions-locals.kava's 7 traps.
+const WASM_TRAPS = "TRAPS: 2859 of 2859 recorded; 2061 checked, 198 kept; 0 moved, 600 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold

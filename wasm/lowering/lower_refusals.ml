@@ -44,6 +44,7 @@ let rec is_lowered_kind (kind : Value_kind.t) : bool =
   let is_lowered_shape shape : bool = match Value_kind.of_shape shape with Some k -> is_lowered_kind k | None -> false in
   match kind with
   | Array item -> Item_layout.of_item item <> None && is_lowered_shape item
+  | Object fields when (match Value_kind.record_union fields with Some union -> Value_kind.union_slot_conflict union <> None | None -> false) -> false
   | Object fields -> (
       match Value_kind.Fields_memo.find_opt fields_lowered fields with
       | Some lowered -> lowered
@@ -56,12 +57,23 @@ let rec is_lowered_kind (kind : Value_kind.t) : bool =
   | Set _ -> true
   | Number | Integer | Boolean | Text -> true
 
-let array_kind_refused position =
+(* A union in [kind] whose variants give one field name two types, which
+   its union record can't hold (Value_kind.union_fields). *)
+let union_conflict (kind : Value_kind.t option) : string option =
+  let of_fields fields = Option.bind (Value_kind.record_union fields) Value_kind.union_slot_conflict in
+  match kind with
+  | Some (Object fields) | Some (Array (Record fields)) -> of_fields fields
+  | _ -> None
+
+let array_kind_refused ?kind position =
+  (match union_conflict kind with
+   | Some name -> refuse (Printf.sprintf "a union whose variants give the field `%s` two types (one name, one type across a union's variants)" name) position
+   | None -> ());
   refuse "an array or an object holding a value of no kind the lowering knows" position
 
 let kind_named facts binding position =
   match Program_facts.binding_kind facts binding with
-  | Some kind -> if not (is_lowered_kind kind) then array_kind_refused position
+  | Some kind -> if not (is_lowered_kind kind) then array_kind_refused ~kind position
   | None -> refuse "a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set" position
 
 (* The items' shape of the array [e], whose items have a layout, or the
@@ -161,8 +173,16 @@ and plain_expression facts own ~at (e : expression) =
       | Some name -> refuse name (Some position)
       | None ->
           if Map_forms.is_made left || Map_forms.is_made right then refuse "a Map or a Set made as an operand" (Some position);
-          expression facts own ~at left;
-          expression facts own ~at right;
+          (* A union's tag beside a written tag: the read's receiver, then
+             the two numbers (Node_kinds.union_tag_compared). *)
+          let tag_side side = match side with Member { receiver; key = "tag"; _ } when Node_kinds.tag_read_union facts side <> None -> Some receiver | _ -> None in
+          let walked side =
+            match tag_side side with
+            | Some receiver when Node_kinds.union_tag_compared facts left right -> object_read facts own ~at receiver (Some position)
+            | _ -> expression facts own ~at side
+          in
+          walked left;
+          walked right;
           if Node_kinds.is_comparison operator && operator <> Strict_equal && operator <> Strict_not_equal
              && Node_kinds.compared facts left right = Node_kinds.Never_equal then
             refuse "an order compared between values of kinds that are never equal" (Some position);
@@ -346,6 +366,8 @@ and plain_expression facts own ~at (e : expression) =
           | Field { value; _ } -> expression facts own ~at value
           | Object_spread (_, p) -> refuse "a spread in an object" (Some p))
         parts
+  | Member { key = "tag"; position; _ } when Node_kinds.tag_read_union facts e <> None ->
+      refuse "a union's tag used as a string (compare it with a written tag, `u.tag === \"A\"`)" (Some position)
   | Member { receiver; position; _ } when (match Node_kinds.natural facts receiver with Some (Object _) -> true | _ -> false) ->
       object_read facts own ~at receiver (Some position)
   | Assign { target = To_member (receiver, _); operator = Set; value; position; _ } ->
@@ -373,7 +395,7 @@ and plain_expression facts own ~at (e : expression) =
 and object_read facts own ~at receiver position =
   expression facts own ~at receiver;
   match Node_kinds.natural facts receiver with
-  | Some (Object _ as kind) -> if not (is_lowered_kind kind) then array_kind_refused position
+  | Some (Object _ as kind) -> if not (is_lowered_kind kind) then array_kind_refused ~kind position
   | _ -> refuse "a property read" position
 
 (* `a[i] = v`: the array, its index and the value, each walked. *)

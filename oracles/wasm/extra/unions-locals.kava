@@ -1,0 +1,63 @@
+// unions-locals.kava: tagged unions on wasm in locals, parameters and
+// results (a union's slots, wasm multi-value), each a union record of
+// scalars (Value_kind.union_fields): a bare union's one slot, a variant's
+// fields beside the others' zeros, a ?: of two unions, a tag compared with
+// === and !== either way round, narrowed by if, else, an early return, ?:,
+// && and ||, and a top-level union a function reads. Each line node's over
+// the strip.
+type Fit = { tag: "NoRoom" } | { tag: "Prefix", len: i64 };
+type End = { tag: "Empty" } | { tag: "Space" } | { tag: "Other" };
+type Shape = { tag: "Circle", r: number } | { tag: "Rect", w: number, h: number, filled: boolean } | { tag: "Dot" };
+
+const ORIGIN: Shape = { tag: "Dot" };
+
+function fitted(n: i64): Fit {
+  if (n > 2) return { tag: "Prefix", len: n };
+  return { tag: "NoRoom" };
+}
+
+function lengthOf(kept: Fit): i64 {
+  if (kept.tag === "NoRoom") return -1;
+  return kept.len;
+}
+
+function area(s: Shape): number {
+  if (s.tag === "Circle") return 3 * s.r * s.r;
+  if ("Rect" === s.tag) return s.filled ? s.w * s.h : 0;
+  return 0;
+}
+
+function after(e: End, byte: i32): End {
+  return byte === 32 ? { tag: "Space" } : e.tag !== "Empty" || byte > 64 ? { tag: "Other" } : { tag: "Empty" };
+}
+
+function isOrigin(): boolean {
+  return ORIGIN.tag === "Dot";
+}
+
+function main(): void {
+  let sum: i64 = 0;
+  for (let i: i64 = 0; i < 6; i++) {
+    const k = fitted(i);
+    sum = sum + lengthOf(k);
+    if (k.tag !== "Prefix") console.log("none at", i);
+  }
+  let kept: Fit = { tag: "NoRoom" };
+  for (let i: i64 = 0; i < 5; i++) {
+    if (i > 2) kept = { tag: "Prefix", len: i * 10 };
+  }
+  console.log(sum, lengthOf(kept), kept.tag === "Prefix" ? kept.len : 0);
+  const shapes: number = area({ tag: "Circle", r: 2 }) + area({ tag: "Rect", w: 3, h: 4, filled: true }) + area({ tag: "Rect", w: 5, h: 5, filled: false }) + area({ tag: "Dot" });
+  console.log(shapes, isOrigin());
+  let e: End = { tag: "Empty" };
+  let spaces: i64 = 0;
+  const text = "ab  CD e";
+  for (let i: i64 = 0; i < text.length; i++) {
+    const byte = toI32(text.charCodeAt(i));
+    if (e.tag === "Space" && byte === 32) spaces = spaces + 1;
+    e = after(e, byte);
+  }
+  console.log(spaces, e.tag === "Other", e.tag === "Space" || e.tag === "Empty");
+}
+
+main();

@@ -110,6 +110,10 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
       binary_kind facts operator position ~left ~right (lazy (natural facts left)) (lazy (natural facts right))
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (Value_kind.Array Kava_types.Text)
   | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> Some Value_kind.Number
+  (* A union's tag is its variant's number on the compiled targets (its
+     union record's `tag`, Value_kind.union_fields), where typing proves the
+     string JavaScript holds. *)
+  | Member { key = "tag"; _ } when tag_read_union facts e <> None -> Some Value_kind.Integer
   | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object _) -> true | _ -> false) ->
       site_kind facts Typing_facts.Member_read position ~what:"a field read" ~expected:None
   | Member { receiver; key = "size"; position; _ } when Map_forms.is_collection (natural facts receiver) ->
@@ -181,6 +185,14 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | _ -> None
       in
       site_kind facts Typing_facts.Call position ~what:"a call" ~expected
+  | _ -> None
+
+(* The union whose tag [e] reads, when it reads one: `u.tag` of a value
+   whose kind is a union record. *)
+and tag_read_union facts (e : expression) : Kava_types.union option =
+  match e with
+  | Member { receiver; key = "tag"; _ } -> (
+      match natural facts receiver with Some (Value_kind.Object fields) -> Value_kind.record_union fields | _ -> None)
   | _ -> None
 
 and agreed_items facts items =
@@ -260,4 +272,11 @@ let compared_kinds (a : Value_kind.t option) (b : Value_kind.t option) =
   | Some (Value_kind.Integer | Value_kind.Number), Some (Value_kind.Integer | Value_kind.Number) -> Compared Value_kind.Number
   | Some _, Some _ -> Never_equal
 
-let compared facts left right = compared_kinds (arm_kind facts left) (arm_kind facts right)
+(* A union's tag compared with a written tag is two integers: the tag read's
+   number and the written tag's (Lower's compared_side). *)
+let union_tag_compared facts left right : bool =
+  match (left, right) with
+  | Text _, other | other, Text _ -> tag_read_union facts other <> None
+  | _ -> false
+
+let compared facts left right = if union_tag_compared facts left right then Compared Value_kind.Integer else compared_kinds (arm_kind facts left) (arm_kind facts right)

@@ -245,6 +245,16 @@
  (libraries wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; Tagged unions on wasm (test_wasm_unions.ml): the union record, its tag
+; numbers and literal parts, unions held as value records, and the
+; lowering's refusals, each beside its near miss. It prints
+; `WASM UNIONS: N of N cases`.
+(test
+ (name test_wasm_unions)
+ (modules test_wasm_unions)
+ (libraries lowering_facts wasm_lowering middle)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The wasm lowering's escape and liveness facts (wasm/lowering/escapes.ml,
 ; liveness.ml): each rule's plant beside a near miss, kava's ownership
 ; facts read, the refusals before the analysis, the page contract's

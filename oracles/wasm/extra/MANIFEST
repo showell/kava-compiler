@@ -155,6 +155,7 @@ trap-to-i64.kava
 trap-unroll-zero-item.kava
 trap-wrapped-remainder-zero.kava
 typed-answer-arithmetic.kava
+unions-locals.kava
 unroll-items.kava
 value-records-boxed-copy.kava
 value-records-inline.kava
