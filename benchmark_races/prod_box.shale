@@ -67,22 +67,30 @@ function ms_of_seconds(text)
   return ms
 end
 
--- One run of the module named `name` in prod_dir() under node's `flags`
--- with the race's numbers `given`, timed there while it holds PROD_LOCK. Gives {out, ms, code}:
+-- One timed run on the prod box: `program` (the shell text of a program
+-- and its arguments, run from prod_dir()) while it holds PROD_LOCK, timed
+-- there by /usr/bin/time. `label` names it in a stop. Gives {out, ms, code}:
 -- what it printed, its time, and its exit code (stops when ssh itself
--- fails, the lock stayed busy, or no time came back).
+-- fails, the lock stayed busy, or no time came back). The one home of the
+-- lock's use: every timed run on the prod box comes through here.
+function prod_timed_command(label, program, timeout)
+  local command = "cd " .. prod_dir() .. " && rm -f time.txt && flock -w " .. PROD_LOCK_WAIT_S .. " -E 75 $HOME/" .. PROD_LOCK
+    .. " /usr/bin/time -f %e -o time.txt " .. program
+    .. "; code=$?; echo; if [ -e time.txt ]; then echo \"seconds $(cat time.txt) exit $code\"; else echo \"no time exit $code\"; fi"
+  local r = prod_ssh(command, timeout + PROD_LOCK_WAIT_S * 1000)
+  if r.code ~= 0 then fail("prod_box: " .. label .. " on the prod box: ssh exit " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  local untimed = re_find(r.out, "(^|\n)no time exit ([0-9]+)\n$")
+  if untimed ~= nil and untimed.groups[2] == "75" then fail("prod_box: " .. label .. " did not run: the prod box's timing lock " .. PROD_LOCK .. " stayed busy for " .. PROD_LOCK_WAIT_S .. " s (another timed run held it): " .. sub(r.out, 1, 2000)) end
+  if untimed ~= nil then fail("prod_box: " .. label .. " did not start on the prod box (exit " .. untimed.groups[2] .. "): " .. sub(r.out, 1, 2000)) end
+  local m = re_find(r.out, "\nseconds ([0-9.]+) exit ([0-9]+)\n$")
+  if m == nil then fail("prod_box: " .. label .. " on the prod box gave no time: " .. sub(r.out, 1, 2000)) end
+  return {out = sub(r.out, 1, m.at - 1), ms = ms_of_seconds(m.groups[1]), code = parse_int(m.groups[2])}
+end
+
+-- One run of the module named `name` in prod_dir() under node's `flags`
+-- with the race's numbers `given` (prod_timed_command's run and answer).
 function prod_ran(name, given, flags, timeout)
   local flag_text = ""
   for f in flags do flag_text = flag_text .. f .. " " end
-  local command = "cd " .. prod_dir() .. " && rm -f time.txt && flock -w " .. PROD_LOCK_WAIT_S .. " -E 75 $HOME/" .. PROD_LOCK
-    .. " /usr/bin/time -f %e -o time.txt $HOME/kava-races/node/bin/node " .. flag_text .. "benchmark_races/wasm_race_host.mjs " .. name .. " " .. join(given, " ")
-    .. "; code=$?; echo; if [ -e time.txt ]; then echo \"seconds $(cat time.txt) exit $code\"; else echo \"no time exit $code\"; fi"
-  local r = prod_ssh(command, timeout + PROD_LOCK_WAIT_S * 1000)
-  if r.code ~= 0 then fail("prod_box: " .. name .. " on the prod box: ssh exit " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
-  local untimed = re_find(r.out, "(^|\n)no time exit ([0-9]+)\n$")
-  if untimed ~= nil and untimed.groups[2] == "75" then fail("prod_box: " .. name .. " did not run: the prod box's timing lock " .. PROD_LOCK .. " stayed busy for " .. PROD_LOCK_WAIT_S .. " s (another timed run held it): " .. sub(r.out, 1, 2000)) end
-  if untimed ~= nil then fail("prod_box: " .. name .. " did not start on the prod box (exit " .. untimed.groups[2] .. "): " .. sub(r.out, 1, 2000)) end
-  local m = re_find(r.out, "\nseconds ([0-9.]+) exit ([0-9]+)\n$")
-  if m == nil then fail("prod_box: " .. name .. " on the prod box gave no time: " .. sub(r.out, 1, 2000)) end
-  return {out = sub(r.out, 1, m.at - 1), ms = ms_of_seconds(m.groups[1]), code = parse_int(m.groups[2])}
+  return prod_timed_command(name, "$HOME/kava-races/node/bin/node " .. flag_text .. "benchmark_races/wasm_race_host.mjs " .. name .. " " .. join(given, " "), timeout)
 end
