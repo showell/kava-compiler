@@ -136,6 +136,29 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### The six races against Roc, on the prod box, after string reference counting (2026-12-17)
+
+kava-compiler c8011c84 (string-rc: kava-wasm's runtime counts string references as Roc does, so strings are freed instead of leaked); Roc 0.1.0_RC1, the same Roc sources; node v22.23.2; `run_wasm_race.shale race=<race> base=repos:kava-compiler` on the prod box (base: master 273bd330, before the change), one after another, the four runs taking turns. Every run matched its oracle. City at its middle size, the others at full size. The instruction counts are the exact counted runs of the two kava modules at the race's size.
+
+| race | flags | roc-wasm median | kava-wasm median | verdict | kava instructions, this against base |
+|---|---|---|---|---|---|
+| city, 1,000 days | `--no-liftoff` | 4.15 s | 2.28 s | 45% faster | 6.2% more |
+| city, 1,000 days | defaults | 5.18 s | 2.35 s | 55% faster | |
+| rocco, 60,000 rounds (9 rounds) | `--no-liftoff` | 0.90 s | 1.46 s | 62% slower | 0.0% more |
+| rocco, 60,000 rounds (9 rounds) | defaults | 1.88 s | 1.34 s | 29% faster, inside the spread | |
+| bank, 110,000,000 transfers | `--no-liftoff` | 56.12 s | 36.82 s | 34% faster | 0.0% more |
+| bank, 110,000,000 transfers | defaults | 78.17 s | 36.49 s | 53% faster | |
+| nibble, 21,000 rounds | `--no-liftoff` | 10.98 s | 4.86 s | 56% faster | 0.0% more |
+| nibble, 21,000 rounds | defaults | 17.47 s | 5.04 s | 71% faster | |
+| squares, 400 maps | `--no-liftoff` | 9.90 s | 5.10 s | 48% faster | 0.0% more |
+| squares, 400 maps | defaults | 11.58 s | 4.88 s | 58% faster | |
+| fib, F(740,000) | `--no-liftoff` | 54.68 s | 23.78 s | 57% faster | 0.0% more |
+| fib, F(740,000) | defaults | 95.90 s | 25.08 s | 74% faster | |
+
+- **The cost of freeing strings shows where strings are made:** city executes 6.2% more instructions (17.46G to 18.54G) and is still 45% and 55% faster than roc-wasm; the other five races make almost no strings, and their counts moved by under 0.01%.
+- **Rocco:** its count is unchanged, so the 62% is not the change; its earlier entries read 27%, 34% and 44% slower under `--no-liftoff`. In this first 9-round run the mins (1.26 s against 0.83 s) are as far apart as the medians, so the `--no-liftoff` gap is real in kind; its size still needs a quiet stretch.
+- **Fair fight:** before this change kava-wasm leaked every string it made, a cost roc-wasm paid. Short strings that Roc keeps inline (up to 11 bytes on wasm32) are still allocated and freed by kava-wasm.
+
 ### City and rocco against Roc, on the prod box, after the city residents change on both sides (2026-12-17)
 
 kava-compiler city-residents 59f1a443 (Q8, an `): own` result bound to a plain name, refused; city's residents changed the same way in both programs, the oldest kept as an index and sorting lent, disclosed as item 8 of benchmark_races/city/README.md; rocco's locals written `own const`). Every run matched its oracle. fib, nibble, squares and bank compile to the same bytes as on master 02f96dda, so they were not raced.
