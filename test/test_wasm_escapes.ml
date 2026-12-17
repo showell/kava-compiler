@@ -227,6 +227,14 @@ let refusal_of text =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
+(* The whole text a refused page prints (Lower_refusals.text), its lead-in
+   up to the first colon. *)
+let page_lead_in text ~exports =
+  match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
+  | Compiled _ -> "compiled"
+  | Kava_refused why -> "kava refused: " ^ why
+  | Lowering_refused refusal -> List.hd (String.split_on_char ':' (Lower_refusals.text refusal))
+
 let lowered_page ?(keep = []) text ~exports =
   match Program_module.compiled ~file:"plant.kava" ~exports ~keep ~free_body:Listing text with
   | Compiled _ -> "compiled"
@@ -521,7 +529,7 @@ let () =
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `fill`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
   check_text "near miss: an export's own parameter is the page's, never new"
     (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(xs: number[]): number { xs.push(1); return len(xs) + len(G); }\nconsole.log(draw([2]));")
-    "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
   (* The keep set (Lower_exports' contract): an array a page passes an
      export lives below its mark, so only a keep export, called in the
      frame whose memory the page keeps, may grow one; another frame's
@@ -531,12 +539,12 @@ let () =
   let extend = made_and "function extend(a: number[]): number { a.push(2); return toNumber(a.length); }" in
   check_text "a later frame growing the array the page passed it is refused"
     (page ~keep:[ "made" ] ~exports:[ "made"; "extend" ] extend)
-    "a value made during a page's call and kept where `_start`'s values live (a push growth in `extend`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `extend`: into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
   check_text "near miss: the same growth in a keep export is kept"
     (page ~keep:[ "made"; "extend" ] ~exports:[ "made"; "extend" ] extend) "kept";
   check_text "an export growing its parameter, which shares no class with a global: refused"
     (page ~exports:[ "draw" ] "function draw(xs: number[]): number { xs.push(1); return toNumber(xs.length); }\nconsole.log(draw([2]));")
-    "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
   check_text "near miss: writing its items in place traps only at the append"
     (trapped_appends ~exports:[ "draw" ] "function draw(xs: number[]): number { xs[0] = 1; return toNumber(xs.length); }\nconsole.log(draw([2]));") "line 1";
   check_text "near miss: a keep export's own store is the keep frame's block, never trapped"
@@ -544,9 +552,13 @@ let () =
   let shared_grow frame_body = made_and (Printf.sprintf "function grow(a: number[]): number { a.push(3); return toNumber(a.length); }\nfunction frame(a: number[]): number { %s }" frame_body) in
   check_text "a keep export a later frame hands the page's array is refused"
     (page ~keep:[ "made"; "grow" ] ~exports:[ "made"; "grow"; "frame" ] (shared_grow "return grow(a);"))
-    "a value made during a page's call and kept where `_start`'s values live (a push growth in `grow`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `grow`: into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
   check_text "near miss: the later frame handing it its own new array is kept"
     (page ~keep:[ "made"; "grow" ] ~exports:[ "made"; "grow"; "frame" ] (shared_grow "const mine: number[] = []; return grow(mine) + toNumber(a.length);")) "kept";
+  check_text "a page contract refusal leads with the contract, not a form not compiled yet"
+    (page_lead_in ~exports:[ "made"; "extend" ] extend) "breaks the page contract";
+  check_text "near miss: a boundary refusal is a form not compiled yet"
+    (page_lead_in ~exports:[ "draw" ] "function draw(s: string): number { return 1; }\nconsole.log(draw(\"a\"));") "not compiled yet";
   check_text "a keep set naming no export is refused, naming what keep takes"
     (lowered_page ~keep:[ "draw" ] ~exports:[ "made" ] (made_and ""))
     "the keep export `draw`, which is not among the exports (keep names the exports the page calls in the frame whose memory it keeps)";

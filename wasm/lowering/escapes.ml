@@ -44,6 +44,7 @@ type form = Array_literal | Object_literal | Text_joined | Text_appended | Templ
 type reason =
   | Returned
   | Into_global
+  | Into_page_array  (* the frames' walk alone: grows an array the page passed an export outside the keep set *)
   | Into_heap
   | Unknown_call
 
@@ -78,6 +79,7 @@ let form_text = function
 let reason_text = function
   | Returned -> "returned"
   | Into_global -> "into a global"
+  | Into_page_array -> "into an array the page passed"
   | Into_heap -> "into the heap"
   | Unknown_call -> "an unknown call"
 
@@ -89,6 +91,7 @@ let flag_top = 1  (* holds a global: a top-level binding a function reads, or pr
 let flag_unknown = 2  (* passed to a call off the allow-list *)
 let flag_under_global = 4  (* held, through fields, by a global *)
 let flag_global_read = 8  (* the frames' walk alone: may be a block `_start` made (a global's value a function reads and never assigns, or held by one) *)
+let flag_page_passed = 16  (* the frames' walk alone: may be an array the page passed an export outside the keep set, which lives below the page's mark *)
 
 (* A growable array of ints. *)
 module Ints = struct
@@ -770,7 +773,7 @@ let flowed_down st =
   while not (Queue.is_empty work) do
     let r = Queue.pop work in
     let f = st.flags.items.(r) in
-    let down = (if f land (flag_top lor flag_under_global) <> 0 then flag_under_global else 0) lor (f land (flag_unknown lor flag_global_read)) in
+    let down = (if f land (flag_top lor flag_under_global) <> 0 then flag_under_global else 0) lor (f land (flag_unknown lor flag_global_read lor flag_page_passed)) in
     if down <> 0 then
       List.iter
         (fun (_, c) ->
@@ -897,7 +900,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
     st.facts.named_by_functions;
   (* The frames' walk: an array a page passes an export outside the keep set
      lives below the page's mark, as `_start`'s values do (Lower_exports'
-     contract), so it is read as one; a keep export's parameter is the keep
+     contract), so it is marked the page's (flag_page_passed); a keep export's parameter is the keep
      frame's own (below, the new blocks). *)
   let kept_frame = Hashtbl.create 4 in
   List.iter (fun name -> Hashtbl.replace kept_frame name ()) facts.keep;
@@ -907,7 +910,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
        let exported = Hashtbl.create 8 in
        List.iter (fun name -> if not (Hashtbl.mem kept_frame name) then Hashtbl.replace exported name ()) facts.exports;
        Array.iter
-         (fun (f : unit_facts) -> if Hashtbl.mem exported f.name then Array.iter (Option.iter (fun n -> mark st n flag_global_read)) f.parameter_nodes)
+         (fun (f : unit_facts) -> if Hashtbl.mem exported f.name then Array.iter (Option.iter (fun n -> mark st n flag_page_passed)) f.parameter_nodes)
          units);
   flowed_down st;
   (* The frames' walk: a value a frame stores into a block that may be
@@ -1008,7 +1011,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
        List.iter (fun (store, receiver) -> if not (is_new_block receiver) then trapped_appends := store :: !trapped_appends) st.item_stores;
        List.iter
          (fun (m : mutation) ->
-           if st.flags.items.(find st m.container) land flag_global_read <> 0 && not (is_new_block m.receiver) && not m.is_global_stored then
+           if st.flags.items.(find st m.container) land (flag_global_read lor flag_page_passed) <> 0 && not (is_new_block m.receiver) && not m.is_global_stored then
              mark st (contents_class st m.container ~key:m.field) flag_under_global)
          st.mutations;
        flowed_down st);
@@ -1115,11 +1118,16 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
       flags land (flag_top lor flag_under_global) <> 0
       || ((m.made_form = Grown || m.made_form = Collection_grown) && flags land flag_global_read <> 0 && Hashtbl.mem growths_of_start_blocks m.made_node)
     in
+    (* Growing an array the page passed moves its items to a block the
+       page's next heap reset hands out again (Lower_exports' contract). *)
+    let is_page_array : bool =
+      m.made_form = Grown && flags land flag_page_passed <> 0 && Hashtbl.mem growths_of_start_blocks m.made_node
+    in
     let is_in_parameter : bool = List.exists (fun role -> role >= 0) above in
     let is_unknown : bool = flags land flag_unknown <> 0 in
     let reasons =
       List.filter_map (fun (is_reason, reason) -> if is_reason then Some reason else None)
-        [ (is_returned, Returned); (is_global, Into_global); (is_in_parameter, Into_heap); (is_unknown, Unknown_call) ]
+        [ (is_returned, Returned); (is_global, Into_global); (is_page_array, Into_page_array); (is_in_parameter, Into_heap); (is_unknown, Unknown_call) ]
     in
     if reasons <> [] then Escapes reasons else if List.mem (-2) above then Passed_down else Local
   in

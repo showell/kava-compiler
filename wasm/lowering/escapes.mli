@@ -40,6 +40,7 @@ type form =
 type reason =
   | Returned  (* returned from its function *)
   | Into_global  (* held, through fields, by a top-level binding a function reads, or by process.argv *)
+  | Into_page_array  (* the frames' walk alone: grows an array the page passed an export outside the keep set *)
   | Into_heap  (* held, through fields, by one of its function's parameters; a growth of one *)
   | Unknown_call  (* an argument to a call off the allow-list: none reaches it today, its other side *)
 

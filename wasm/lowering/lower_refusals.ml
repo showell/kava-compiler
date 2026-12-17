@@ -16,17 +16,29 @@
 
 open Ast
 
-type refusal = { what : string; position : Lexer.source_position option }
+(* What a refusal says of the program: a form this backend doesn't
+   compile yet, or a module with exports breaking the page contract
+   (Lower_exports.page_checked), which no later work compiles. *)
+type kind = Lowering_gap | Page_contract
+
+type refusal = { what : string; position : Lexer.source_position option; kind : kind }
 
 exception Refused of refusal
 
 let supported = "W6 compiles numbers, integers, booleans, strings, arrays, objects, Maps and Sets, if, loops, switch, functions, Math's instructions and console.log"
 
+(* What a page's call may do (Lower_exports' contract), the page contract
+   refusal's second half. *)
+let page_allows =
+  "a page's call may make values for its own use and write items in place; only `_start` keeps values in globals, and only a keep export grows an array the page passed"
+
 let text r =
   let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
-  Printf.sprintf "not compiled yet: %s; %s%s" r.what supported place
+  match r.kind with
+  | Lowering_gap -> Printf.sprintf "not compiled yet: %s; %s%s" r.what supported place
+  | Page_contract -> Printf.sprintf "breaks the page contract: %s; %s%s" r.what page_allows place
 
-let refuse what position = raise (Refused { what; position })
+let refuse what position = raise (Refused { what; position; kind = Lowering_gap })
 
 let math_methods = [ "floor"; "ceil"; "round"; "trunc"; "abs"; "sqrt"; "fround"; "min"; "max"; "imul" ]
 

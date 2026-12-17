@@ -59,7 +59,7 @@
 
 type refusal = Lower_refusals.refusal
 
-let refuse what position = raise (Lower_refusals.Refused { what; position })
+let refuse what position = raise (Lower_refusals.Refused { what; position; kind = Lowering_gap })
 
 (* The module's own exports' names, the one home of them: Program_module's
    export section reads these, and no caller's export may take one. *)
@@ -262,7 +262,7 @@ let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (Ast.exp
     visit facts.exports;
     let escapes = Escapes.of_frames read facts ~values ~reached:(Hashtbl.fold (fun name () names -> name :: names) reached []) in
     let is_kept_globally (reason : Escapes.reason) : bool =
-      match reason with Into_global -> true | _ -> false
+      match reason with Into_global | Into_page_array -> true | _ -> false
     in
     match
       List.find_opt
@@ -274,10 +274,12 @@ let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (Ast.exp
     | None -> Ok (Escapes.trapped_appends escapes)
     | Some s ->
         let reasons = match s.outcome with Escapes reasons -> reasons | Local | Passed_down -> [] in
+        let remedy = if List.mem Escapes.Into_page_array reasons then "make it in `_start`, or grow it in a keep export" else "make it in `_start`" in
         Error
           { what =
               Printf.sprintf
-                "a value made during a page's call and kept where `_start`'s values live (a %s in `%s`: %s); the page's heap reset would hand its bytes out again, so make it in `_start`"
-                (Escapes.form_text s.form) s.owner (String.concat ", " (List.rev (List.rev_map Escapes.reason_text reasons)));
-            position = (match s.position with Some p -> Some p | None -> s.near) }
+                "a value made during a page's call and kept where `_start`'s values live (a %s in `%s`: %s); the page's heap reset would hand its bytes out again, so %s"
+                (Escapes.form_text s.form) s.owner (String.concat ", " (List.rev (List.rev_map Escapes.reason_text reasons))) remedy;
+            position = (match s.position with Some p -> Some p | None -> s.near);
+            kind = Page_contract }
   end
