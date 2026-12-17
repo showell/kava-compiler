@@ -340,8 +340,10 @@ let early_calls_held (resolved : Resolve.resolved_program) =
    or a write of one case's declaration from another case (its test, its
    statements, a function written there) is refused, naming the line that
    declares it. A declaration in a block of its own case's is that block's
-   already, and a read in its own case is after it in that case, or the
-   early read the other rules refuse. *)
+   already, and a read in its own case is after it in that case, or, in a
+   typed program, the early read typing refuses (Typing_reads.name_read's
+   read-before-declaration refusal); an untyped program's early read in
+   its own case is not refused here. *)
 let case_declarations_held (resolved : Resolve.resolved_program) : (unit, Refusal.t) result =
   let refusal = ref None in
   let refuse (position : position) why =

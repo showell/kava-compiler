@@ -190,7 +190,7 @@ and a call that reaches such a read names the function that reads it: "`report` 
 
     kava: `x` is read here, but it is declared in another case of this switch, `case 0:` (line 4): each case's declarations are its own (JavaScript throws when a case uses one its own case hasn't run): declare `x` above the switch (line 7, column 17)
 
-A read in its own case, a case's declarations in a block of their own (`case 1: { const y: i64 = 20; ... }`), and a binding declared above the switch are accepted (`oracles/wasm/extra/switch-case-scopes.kava`, held to node; the refusals and their near misses are test/test_middle.ml's). Two programs of the Roc's middle corpus fall under it (`x86/tests/coercion.kava`, `x86/tests/refused/assigned-unready.kava`) and are counted apart by the middle's compares (checks/beyond_roc.ml).
+A read in its own case after its declaration (one before it is refused in a typed program, by section 2.5's read before its declaration: "`x` is declared at line 5; JavaScript throws if it's read before then"), a case's declarations in a block of their own (`case 1: { const y: i64 = 20; ... }`), and a binding declared above the switch are accepted (`oracles/wasm/extra/switch-case-scopes.kava`, held to node; the refusals and their near misses are test/test_middle.ml's). Two programs of the Roc's middle corpus fall under it (`x86/tests/coercion.kava`, `x86/tests/refused/assigned-unready.kava`) and are counted apart by the middle's compares (checks/beyond_roc.ml).
 
 A function with a typed parameter is called only by its name. Taking it as a value (`xs.map(f)`, `const g = f`) is refused, since its calls couldn't be proved (`refused/type-function-value.kava`).
 
