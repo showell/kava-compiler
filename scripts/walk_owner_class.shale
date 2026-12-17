@@ -11,7 +11,8 @@
 -- part and another owner's name, || of two parts, a slice and a concat of
 -- parts, a method that answers its receiver (a Map's set, a Set's add; a
 -- sort as a walk's iterable is not compiled yet, and fill and copyWithin
--- are refused), a Map's values(), a spread into an array literal, and a call of a
+-- are refused), a string's characters from an owner's field, a part walked
+-- by top-level code of top-level owners, a Map's values(), a spread into an array literal, and a call of a
 -- program function given the owner; the writes give the walked owner a
 -- new value, store into the walked part (or its holder), push into it, and
 -- give the conditional's other owner a new value. Each body reads the
@@ -48,13 +49,15 @@ const FORMS = {
   {"concat", "a.parts.concat(b.parts)", {"a = " .. NEW_R .. ";", "a.parts = [[toNumber(i), 9]];", "a.parts.push([toNumber(i), 9]);", "b = " .. NEW_R .. ";"}},
   {"map_set", "h.m.set(9, [toNumber(i), 1]).values()", {"h = { n: 1, m: new Map() };", "h.m = new Map();", "h.m.set(7, [toNumber(i), 9]);", "b = " .. NEW_R .. ";"}},
   {"set_add", "g.s.add(i % 5)", {"g = { n: 1, s: new Set() };", "g.s = new Set();", "g.s.add(i + 7);", "b = " .. NEW_R .. ";"}, "toNumber(p)"},
+  {"string", "w.name", {"w = { n: 1, name: \"x\" + i };", "w.name = \"y\" + i;", "w.name += \"z\";", "b = " .. NEW_R .. ";"}, "toNumber(p.length)"},
+  {"top_level", "a.parts", {"a = " .. NEW_R .. ";", "a.parts = [[toNumber(i), 9]];", "a.parts.push([toNumber(i), 9]);", "b = " .. NEW_R .. ";"}, "p[0] + p[1]", "top"},
   {"map_values", "h.m.values()", {"h = { n: 1, m: new Map() };", "h.m = new Map();", "h.m.set(7, [toNumber(i), 9]);", "b = " .. NEW_R .. ";"}},
   {"spread", "[...a.parts]", {"a = " .. NEW_R .. ";", "a.parts = [[toNumber(i), 9]];", "a.parts.push([toNumber(i), 9]);", "b = " .. NEW_R .. ";"}},
   {"call", "partsOf(a)", {"a = " .. NEW_R .. ";", "a.parts = [[toNumber(i), 9]];", "a.parts.push([toNumber(i), 9]);", "b = " .. NEW_R .. ";"}},
 }
 const WRITES = {"given", "part_store", "push", "other_given"}
 
-const PRELUDE = "type R = { n: number, parts: number[][] };\ntype H = { n: number, m: Map<i64, number[]> };\ntype G = { n: number, s: Set<i64> };\nfunction partsOf(r: R): number[][] {\n  return r.parts;\n}\n"
+const PRELUDE = "type R = { n: number, parts: number[][] };\ntype H = { n: number, m: Map<i64, number[]> };\ntype G = { n: number, s: Set<i64> };\ntype T = { n: number, name: string };\nfunction partsOf(r: R): number[][] {\n  return r.parts;\n}\n"
 
 -- What the body reads of the walked item: a form's own read (a Set's
 -- item is an integer), else two numbers of an array.
@@ -63,15 +66,20 @@ function item_read(form)
   return "p[0] + p[1]"
 end
 
+-- Whether a form's walk is written at the top level, its owners the
+-- program's own top-level bindings, not in main.
+function is_top_level(form)
+  return #form > 4 and form[5] == "top"
+end
+
 function program(form, k)
-  return "// The owned walks' class check (scripts/walk_owner_class.shale): " .. form[1] .. " walked, " .. WRITES[k] .. " inside.\n" .. PRELUDE
-    .. "function main(): void {\n"
-    .. "  own let a: R = { n: 0, parts: [[1, 2], [3, 4]] };\n"
+  local body = "  own let a: R = { n: 0, parts: [[1, 2], [3, 4]] };\n"
     .. "  own let b: R = { n: 0, parts: [[5, 6], [7, 8]] };\n"
     .. "  own let xs: number[][] = [[1, 2], [3, 4]];\n"
     .. "  own let ys: number[][] = [[5, 6], [7, 8]];\n"
     .. "  own let h: H = { n: 0, m: new Map() };\n"
     .. "  own let g: G = { n: 0, s: new Set() };\n"
+    .. "  own let w: T = { n: 0, name: \"a\" + \"bc\" };\n"
     .. "  let t: number = 0;\n"
     .. "  for (let i: i64 = 0; i < 300; i++) {\n"
     .. "    h.m.set(i % 3, [toNumber(i), 1]);\n"
@@ -81,8 +89,10 @@ function program(form, k)
     .. "      t = t + " .. item_read(form) .. " + z[0];\n"
     .. "    }\n"
     .. "  }\n"
-    .. "  console.log(t, a.parts.length, b.parts.length, xs.length, ys.length, h.m.size);\n"
-    .. "}\nmain();\n"
+    .. "  console.log(t, a.parts.length, b.parts.length, xs.length, ys.length, h.m.size, w.name.length);\n"
+  local head = "// The owned walks' class check (scripts/walk_owner_class.shale): " .. form[1] .. " walked, " .. WRITES[k] .. " inside.\n" .. PRELUDE
+  if is_top_level(form) then return head .. body end
+  return head .. "function main(): void {\n" .. body .. "}\nmain();\n"
 end
 
 function main()

@@ -6,7 +6,13 @@ type step = Field of string | Item
 type reach = Paths of (Binding.t * step list) list | Undecided
 
 (* The methods whose answer is a new array of their receiver's items, or
-   the receiver itself (`sort`, `reverse`): it reaches what they reach. *)
+   the receiver itself (`sort`, `reverse`): it reaches what they reach.
+   The method lists that bear on ownership, read together: this one and
+   is_fresh_method (below) say what a call's answer reaches (reached);
+   Ownership_holds.is_part_method says which answers are lent by a held
+   receiver (an item, or what holds items: reached steps to an item), and
+   Ownership_holds.visited_parameters which callbacks are given its items.
+   A method on none of them reaches its receiver's places. *)
 let is_items_method key : bool =
   match key with
   | "slice" | "filter" | "concat" | "toSorted" | "toReversed" | "sort" | "reverse" | "flat" -> true
@@ -25,7 +31,9 @@ let is_items_method key : bool =
      `trimStart`, `trimEnd`, `toUpperCase`, `toLowerCase`, `repeat`,
      `padStart`, `padEnd`, `replace`, `replaceAll`, `substring`;
    - a new array of new strings: `split`;
-   - nothing: `clear`, `forEach`. *)
+   - nothing: `clear`, `forEach`.
+   A method here must be on neither is_items_method nor
+   Ownership_holds.is_part_method (see is_items_method's comment). *)
 let is_fresh_method key : bool =
   match key with
   | "indexOf" | "lastIndexOf" | "findIndex" | "includes" | "some" | "every" | "has" | "delete" | "push" | "unshift" | "charCodeAt"

@@ -23,7 +23,10 @@ let rec reach_start (tree : Ast.expression) =
   | _ -> invalid_arg "Ownership_holds.reach_start: a held variable is reached through its name"
 
 (* Methods that give back an item of their receiver, or a value holding its
-   items: called on a held container, what they give is lent by it. *)
+   items: called on a held container, what they give is lent by it.
+   Ownership_freeze.reached reads this list too (a call of one steps to an
+   item of its receiver), beside its own is_items_method and
+   is_fresh_method: is_items_method's comment says how the lists fit. *)
 let is_part_method method_name : bool =
   match method_name with
   | "get" | "find" | "findLast" | "filter" | "values" | "entries" | "flat" | "toSorted" | "toReversed" | "toSpliced" | "with" -> true
@@ -31,7 +34,10 @@ let is_part_method method_name : bool =
 
 (* Methods that call their first argument with the receiver's items, and
    the numbers of its parameters that are items (`reduce`'s accumulator is
-   the first item when no start is given). *)
+   the first item when no start is given). What such a call answers is
+   Ownership_freeze.reached's (its receiver's places unless the method is
+   on Ownership_freeze.is_fresh_method's allow-list, as `forEach`,
+   `some`, `every` and `findIndex` are). *)
 let visited_parameters method_name count =
   match method_name with
   | "forEach" | "map" | "filter" | "some" | "every" | "find" | "findIndex" | "findLast" | "findLastIndex" | "flatMap" -> Some [ 0 ]
