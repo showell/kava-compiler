@@ -1,0 +1,17 @@
+// A delete that finds its key, then (the next pass) one that finds none.
+function main(): void {
+  const m: Map<string, string> = new Map();
+  const s: Set<string> = new Set();
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < 2000; i++) {
+    const k = "k" + i;
+    if (i % 2 === 0) {
+      s.add(k);
+    }
+    if (s.delete(k)) total = total + 1;
+    const pad = "padding-padding-" + i;
+    total = total + pad.length;
+  }
+  console.log(total, m.size, s.size);
+}
+main();

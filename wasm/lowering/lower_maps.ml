@@ -186,6 +186,12 @@ let called w (c : Map_forms.call) : Value_kind.t =
            a tombstone; a value word is set 0, so a release drops it once),
            dropped after it. *)
         let found = w.local Value_type.I32 and key_word = w.local Value_type.I64 and value_word = w.local Value_type.I64 and answer = w.local Value_type.I32 in
+        (* Both words 0 first: a delete of a missing key, a site met again
+           in a loop, drops nothing (a local keeps its last pass's value). *)
+        add w (Wasm_instr.I64_const 0L);
+        local_set w key_word;
+        add w (Wasm_instr.I64_const 0L);
+        local_set w value_word;
         record_pushed w r;
         local_get w k;
         routine Maps_runtime.find_offset;

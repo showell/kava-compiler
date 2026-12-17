@@ -18,6 +18,9 @@ case-string-on-number.kava
 city.kava
 compare-widened.kava
 conditional-mixed.kava
+delete-map-only.kava
+delete-missing.kava
+delete-set-only.kava
 divide-signs.kava
 division-literal-divisors.kava
 division-narrow-edges.kava

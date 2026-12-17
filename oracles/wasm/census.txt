@@ -138,6 +138,9 @@ oracles/wasm/extra/case-string-on-number.kava	0 traps: 0 checked, 0 kept, 0 elid
 oracles/wasm/extra/city.kava	165 traps: 142 checked, 1 kept, 22 elided
 oracles/wasm/extra/compare-widened.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/conditional-mixed.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/delete-map-only.kava	4 traps: 2 checked, 0 kept, 2 elided
+oracles/wasm/extra/delete-missing.kava	5 traps: 3 checked, 0 kept, 2 elided
+oracles/wasm/extra/delete-set-only.kava	4 traps: 2 checked, 0 kept, 2 elided
 oracles/wasm/extra/divide-signs.kava	4 traps: 4 checked, 0 kept, 0 elided
 oracles/wasm/extra/division-literal-divisors.kava	18 traps: 8 checked, 0 kept, 10 elided
 oracles/wasm/extra/division-narrow-edges.kava	14 traps: 12 checked, 0 kept, 2 elided
