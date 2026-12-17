@@ -1,6 +1,6 @@
 // An owner given a new value while a loop walks a part of it (ITEM_LOANS
 // A4): the old value is walked to the end, so its release waits for the
-// walk (Lower's walk_released), as a walk of the owner's own name does;
+// walk (Walk_holds' held release), as a walk of the owner's own name does;
 // before, it was never released: 512 pages here. The run's pages are held
 // (owned-part-walked-reassigned.kava.wasm-pages); the poisoned build holds
 // that no part is freed under its walk. Each loop keeps an array, so
