@@ -102,7 +102,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
             let lowered (routine : Runtime_routine.t) : Lower.lowered =
               { parameters = routine.signature.parameters; results = routine.signature.results; locals = routine.locals; body = Array.of_list routine.body }
             in
-            [ (lowered sort, f.definition.name ^ " sort"); (lowered merged, f.definition.name ^ " merge") ])
+            [ (lowered sort, f.definition.name ^ " sort routine"); (lowered merged, f.definition.name ^ " merge routine") ])
           facts.comparator_order
       in
       let names =

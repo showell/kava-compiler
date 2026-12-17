@@ -123,7 +123,12 @@ let sort_instructions ~comparator ~merge ~allocate ~free ~stored ~passed ~answer
     [ i32_const 1; i32_const Strings_runtime.word_bits; local_get n; i32_const 1; num I32_shr_u; i32_const item_shift; num I32_shl;
       i32_const 1; num I32_sub; num I32_clz; num I32_sub; num I32_shl; local_tee size; call allocate; local_set scratch ];
     [ local_get items; local_get scratch; i32_const 0; local_get n; call merge ];
-    (match free with Some free -> [ local_get scratch; local_get size; call free ] | None -> []);
+    (* The scratch's first word zeroed before its free: the items merged
+       through it may leave all-ones bytes there, which the poisoned free
+       reads as a block freed already. *)
+    (match free with
+     | Some free -> [ local_get scratch; i64_const 0L; store Memory_access.I64_store ~align:3 ~offset:0; local_get scratch; local_get size; call free ]
+     | None -> []);
   ]
 
 (* merge(items, scratch, low, high): the two halves sorted, then merged. *)

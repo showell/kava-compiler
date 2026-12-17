@@ -242,7 +242,7 @@ let () =
     "a sort used as a value, or one whose comparator is not written at its call (kava sorts in a statement of its own, `xs.sort((a, b) => ...);`)";
   compiled "function f(k: number): void {\n  const xs: number[] = [2, k];\n  xs.sort((a, b) => a - b);\n  console.log(xs.length);\n}\nf(1);";
   refused "function f(k: number): void {\n  const xs: number[] = [2, 1];\n  xs.sort((a, b) => a - b + k);\n  console.log(xs.length);\n}\nf(1);"
-    "a sort's comparator that names a variable of the function around its sort (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+    "a sort's comparator that names a variable outside it (a local of the function, block or loop around its sort) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   refused "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  console.log(a);\n  return a - b;\n});\nconsole.log(xs.length);"
     "a sort's comparator that prints (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   compiled "const ws: string[] = [\"b\", \"a\"];\nws.sort((a, b) => (a < b ? -1 : 1));\nconsole.log(ws.length);";
@@ -262,5 +262,8 @@ let () =
     "a sort's comparator that writes a template (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   refused "const bs: boolean[] = [true, false];\nbs.sort((a, b) => (a ? 1 : 0) - (b ? 1 : 0));\nconsole.log(bs.length);"
     "a sort of anything but an array of numbers, integers, strings, arrays or objects";
+  compiled "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const d: number = a - b;\n  return d;\n});\nconsole.log(xs.length);";
+  refused "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const m: Map<string, i32> = new Map();\n  m.set(\"k\", 1);\n  return a - b;\n});\nconsole.log(xs.length);"
+    "a sort's comparator that calls `new` (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   Printf.printf "WASM LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -580,7 +580,8 @@ and function_checked facts (f : declared_function) =
    top-level numbers, integers, booleans and strings, calls the program's
    functions (each held the same), Math's methods, the conversions and a
    string's charCodeAt, indexOf and includes, and writes only its own
-   locals. So a comparator neither prints, allocates, sorts, writes
+   locals; every form is listed, and each other one is refused by name.
+   So a comparator neither prints, allocates, sorts, writes
    anything another call could read, nor names the array being sorted (a
    variable of the function around the sort, or a top-level array or
    record): the order of its calls is never seen but through its answers
@@ -610,7 +611,11 @@ and comparator_checked facts (comparator : declared_function) =
             | Some (Array_boxed _ | Object_boxed _) -> refused (Printf.sprintf "names the top-level array or record `%s`" name) (Some position)
             | _ -> ())
           else if Program_facts.Binding_table.mem facts.functions binding then refused "uses a function as a value" (Some position)
-          else refused "names a variable of the function around its sort" (Some position)
+          else refused "names a variable outside it (a local of the function, block or loop around its sort)" (Some position)
+      | Name (("NaN" | "Infinity"), Global _, _) -> ()
+      | Name (name, (Global _ | Unresolved | Undeclared), position) -> refused (Printf.sprintf "names the global `%s`" name) (Some position)
+      | Number _ | Boolean _ | Text _ -> ()
+      | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> ()
       | Binary { operator = Add; left; right; position; _ } when is_text left || is_text right -> refused "joins strings (it allocates)" (Some position)
       | Unary { operand; _ } -> expression operand
       | Binary { left; right; _ } | Logical (_, left, right) -> expression left; expression right
@@ -634,6 +639,7 @@ and comparator_checked facts (comparator : declared_function) =
       | Call { position; _ } ->
           refused "calls something but the program's functions, Math's methods, the conversions and a string's charCodeAt, indexOf and includes" (Some position)
       | Template (_, _, position :: _) -> refused "writes a template (it allocates)" (Some position)
+      | Template (_, _, []) -> refused "writes a template (it allocates)" (Some f.position)
       | Array_lit (_, position) -> refused "writes an array (it allocates)" (Some position)
       | Object_lit _ -> refused "writes an object (it allocates)" (Some f.position)
       | Assign { target = To_name (_, Local { binding; _ }, _); value; position; operator; _ } when is_own binding ->
@@ -642,7 +648,13 @@ and comparator_checked facts (comparator : declared_function) =
           expression value
       | Update { target = To_name (_, Local { binding; _ }, _); _ } when is_own binding -> ()
       | Assign { position; _ } | Update { position; _ } -> refused "writes something but its own locals" (Some position)
-      | _ -> ()
+      | New (_, _, position) -> refused "calls `new` (it allocates)" (Some position)
+      | Function definition -> refused "writes a function" (Some definition.position)
+      | Null | Undefined -> refused "reads null or undefined" (Some f.position)
+      | Optional_member { position; _ } | Optional_index { position; _ } | Optional_call { position; _ } -> refused "reads an optional form" (Some position)
+      | Chain _ -> refused "reads an optional chain" (Some f.position)
+      | Destructure (_, _, position) -> refused "destructures" (Some position)
+      | Instance _ | Instance_of _ -> refused "reads a class's instance" (Some f.position)
     and arguments_read arguments = List.iter (function Single e | Spread (e, _) -> expression e) arguments in
     let rec statement (s : statement) =
       match s with
@@ -657,7 +669,10 @@ and comparator_checked facts (comparator : declared_function) =
       | Switch { discriminant; cases; _ } ->
           expression discriminant;
           List.iter (fun (case : case) -> Option.iter expression case.test; List.iter statement case.statements) cases
-      | Function_declaration _ | Throw _ | Try _ | Break _ | Continue _ | Empty -> ()
+      | Function_declaration { definition; _ } -> refused "declares a function" (Some definition.position)
+      | Throw (_, position) -> refused "throws" (Some position)
+      | Try _ -> refused "tries" (Some f.position)
+      | Break _ | Continue _ | Empty -> ()
     in
     List.iter statement f.statements
   in

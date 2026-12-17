@@ -61,7 +61,7 @@ let lifted (read : Kava_program.read) : Kava_program.read =
         let binding = Binding.nth Binding.first !next in
         incr next;
         let statements = Long_lists.map statement f.statements in
-        let name = Printf.sprintf "sort comparator %d (line %d)" f.number f.position.line in
+        let name = Printf.sprintf "comparator at line %d, column %d" f.position.line f.position.column in
         let definition : declared_function = { f with name; statements; captures = f.captures && holds_function statements } in
         added := Function_declaration { definition; slot = Local { hops = 0; index = 0; binding } } :: !added;
         Expression (Call { call with arguments = [ Single (Name (name, Local { hops = 0; index = 0; binding }, f.position)) ] })

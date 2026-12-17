@@ -82,6 +82,7 @@ set-has-built-keys.kava
 set-walk-live-string.kava
 short-circuit.kava
 sort-comparators.kava
+sort-scratch-poison.kava
 sort-trap-merge.kava
 sort-trap-short.kava
 string-joins.kava
