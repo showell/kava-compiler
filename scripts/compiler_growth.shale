@@ -5,73 +5,68 @@
 --
 --   shale scripts/compiler_growth.shale
 --
--- Each probe is a workload of test/growth_counted.ml, run once at N and once
--- at 4N under valgrind's callgrind, which counts only the instructions
--- inside its counted_work (--toggle-collect), so the input's build and
--- read are left out. A count is the same on every run, whatever else the
--- box is doing: the verdict reads no clock. A probe fails when its count
--- grows more than its bar from N to 4N (linear 4, quadratic 16).
+-- Each probe is a workload of test/growth_counted.ml at N and at 4N, every
+-- one counted alone in a single run under callgrind
+-- (scripts/counted_growth.shale): the inputs are built uncounted, so a
+-- count is the work's own, the same on every run whatever the box is
+-- doing. The verdict reads no clock. A linear probe grows about 4 times
+-- and a quadratic one 16; since a count is exact, each probe's bar is its
+-- measured ratio plus about 1, so a quadratic term fails it while still a
+-- small share of the work at N. A change that moves a ratio past its bar
+-- is a change in growth, worth a look before the bar moves.
 --
--- The one clock: a run is stopped after RUNAWAY_MS of wall time, so a
--- quadratic regression ends rather than hangs; a stopped run fails as a
--- runaway, not as slow. A linear probe's 4N run takes about 10 s.
+-- Dropped as a duplicate (q214): `read`, since typed runs Kava_program.read
+-- inside it (read is about 85% of typed's count), so typed's bar holds
+-- read's hazard too. About 10 s.
+
+use("./counted_growth.shale")
 
 const WHO = "scripts/compiler_growth.shale"
-const PROBE = build_default() .. "/test/growth_counted.exe"
-const RUNAWAY_MS = 300000
+const RUNAWAY_MS = 120000
 
--- Each probe: its name in growth_counted.ml, its N, its bar in tenths, and
--- what it holds. Measured at these N: claims 4.0, read 4.2, typed 4.0.
+-- Each probe: its name in growth_counted.ml, its N, its bar in tenths (the
+-- ratio measured at this N, at the head of what it holds, plus about 1),
+-- and what it holds. A call chain and a ring read 6.7 and 6.8 at 80
+-- functions, 4.1 to 4.2 from 200 to 320 up: a step in the analyses' cost a
+-- function between those sizes, not a square (it does not grow on), so
+-- their bars sit at 7.8 and their N stays small.
 const PROBES = {
   -- The resolved-tree compare's parse, resolution and printing (gate 3's
   -- wall-time bound on it retired for this count).
-  {name = "resolved", n = 100, bar_tenths = 80, holds = "an input is parsed, resolved and printed in linear work (Ast_lines.resolved_lines)"},
-  {name = "claims", n = 1000, bar_tenths = 80, holds = "a claim's roots are found by a table (Rules_on_reader.claims_measured)"},
-  {name = "read", n = 1000, bar_tenths = 80, holds = "Kava_program.read meets each expect once (C3 once matched each statement against every expect's span)"},
-  {name = "typed", n = 1000, bar_tenths = 60, holds = "the type rules' walk finds each expect's span once (Typing_walk.expect_held)"},
+  {name = "resolved", n = 10, bar_tenths = 50, holds = "(4.0) an input is parsed, resolved and printed in linear work (Ast_lines.resolved_lines)"},
+  {name = "claims", n = 1000, bar_tenths = 50, holds = "(4.0) a claim's roots are found by a table (Rules_on_reader.claims_measured)"},
+  {name = "typed", n = 100, bar_tenths = 48, holds = "(3.8) read meets each expect once, and the type rules' walk finds each expect's span once (C3; Typing_walk.expect_held)"},
   -- The escape analyses (Escapes, Liveness, Pass_reset) on
   -- test/growth_shapes.ml's programs, as test_wasm_escapes.ml holds their
   -- words.
-  {name = "escapes:loop_chain", n = 320, bar_tenths = 80, holds = "a loop in each function of a call chain"},
-  {name = "escapes:call_chain", n = 320, bar_tenths = 80, holds = "a call chain"},
-  {name = "escapes:ring", n = 320, bar_tenths = 80, holds = "a recursive ring"},
-  {name = "escapes:nested", n = 48, bar_tenths = 80, holds = "nested loops"},
-  {name = "escapes:appends", n = 800, bar_tenths = 80, holds = "`s +=` sites"},
-  {name = "escapes:nested_contents", n = 48, bar_tenths = 80, holds = "nested contents"},
-  {name = "escapes:linked_chain", n = 320, bar_tenths = 80, holds = "linked parameters down a call chain"},
-  {name = "escapes:linked_ring", n = 320, bar_tenths = 80, holds = "linked parameters round a ring"},
-  {name = "escapes:wide", n = 40, bar_tenths = 80, holds = "a wide record shared by many functions"},
+  {name = "escapes:loop_chain", n = 60, bar_tenths = 53, holds = "(4.3) a loop in each function of a call chain"},
+  {name = "escapes:call_chain", n = 80, bar_tenths = 78, holds = "(6.7) a call chain"},
+  {name = "escapes:ring", n = 80, bar_tenths = 78, holds = "(6.8) a recursive ring"},
+  {name = "escapes:nested", n = 24, bar_tenths = 53, holds = "(4.3) nested loops"},
+  {name = "escapes:appends", n = 500, bar_tenths = 50, holds = "(4.0) `s +=` sites"},
+  {name = "escapes:nested_contents", n = 24, bar_tenths = 49, holds = "(3.9) nested contents"},
+  {name = "escapes:linked_chain", n = 80, bar_tenths = 54, holds = "(4.4) linked parameters down a call chain"},
+  {name = "escapes:linked_ring", n = 60, bar_tenths = 52, holds = "(4.2) linked parameters round a ring"},
+  {name = "escapes:wide", n = 20, bar_tenths = 52, holds = "(4.2) a wide record shared by many functions"},
   -- Lower_refusals' check, from an empty memo: each object's kind read once
   -- per fields list (Value_kind.of_shape), each node's kind found once
   -- (Node_kinds' memo; asked again at each `+` it cost 3^n).
-  {name = "refusals:wide", n = 40, bar_tenths = 80, holds = "a wide record shared by many functions, checked for refusals"},
-  {name = "refusals:many_params", n = 8, bar_tenths = 80, holds = "a callee of many string[] parameters, summed back, checked for refusals"},
+  {name = "refusals:wide", n = 40, bar_tenths = 52, holds = "(4.2) a wide record shared by many functions, checked for refusals"},
+  {name = "refusals:many_params", n = 8, bar_tenths = 52, holds = "(4.2) a callee of many string[] parameters, summed back, checked for refusals"},
 }
 
--- [n] tenths as `a.b`.
-function tenths(n)
-  return tostring(n // 10) .. "." .. tostring(n % 10)
-end
-
--- The instructions [name]'s work executes at [n], counted by callgrind.
-function counted(name, n)
-  local stage = name .. " at " .. n
-  local r = run({"valgrind", "--tool=callgrind", "--callgrind-out-file=/dev/null", "--toggle-collect=*counted_work*", PROBE, name, tostring(n)}, {timeout_ms = RUNAWAY_MS, tail = 40})
-  if r.ended == "timeout" then fail(WHO .. ": " .. stage .. ": a runaway, stopped after " .. RUNAWAY_MS .. " ms under callgrind (a linear probe takes seconds)") end
-  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": " .. stage .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. r.out) end
-  local found = re_lines(r.out, "Collected : [0-9]+$")
-  if #found ~= 1 then fail(WHO .. ": " .. stage .. ": no callgrind Collected line in its output: " .. r.out) end
-  local count = parse_int(re_find(found[1].text, "[0-9]+$").text)
-  if count < 100000 then fail(WHO .. ": " .. stage .. ": only " .. count .. " instructions counted: is counted_work still the function the work runs in?") end
-  return count
-end
-
 function main()
-  must(run({"dune", "build", "--root", ".", "./test/growth_counted.exe"}, {timeout_ms = 600000, tail = 20}))
+  local specs = {}
+  for probe in PROBES do
+    push(specs, probe.name .. ":" .. probe.n)
+    push(specs, probe.name .. ":" .. (4 * probe.n))
+  end
+  local counts = counted_instructions(WHO, specs, RUNAWAY_MS)
   local failed = {}
   for probe in PROBES do
-    local at_n = counted(probe.name, probe.n)
-    local at_4n = counted(probe.name, 4 * probe.n)
+    local at_n = counts[probe.name .. ":" .. probe.n]
+    local at_4n = counts[probe.name .. ":" .. (4 * probe.n)]
+    if at_n < 100000 then fail(WHO .. ": " .. probe.name .. " at " .. probe.n .. ": only " .. at_n .. " instructions counted: raise its N") end
     local ratio = (at_4n * 10) // at_n
     local said = probe.name .. ": instructions grow " .. tenths(ratio) .. " times from N = " .. probe.n .. " to 4N (" .. at_n .. " to " .. at_4n .. "; bar " .. tenths(probe.bar_tenths) .. ", linear 4, quadratic 16): " .. probe.holds
     if ratio > probe.bar_tenths then

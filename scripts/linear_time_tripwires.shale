@@ -6,103 +6,80 @@
 --   shale scripts/linear_time_tripwires.shale
 --
 -- Each probe is a JavaScript program under checks/linear_time/ whose loop
--- runs `__N__` passes. The script builds commands/js_vm.exe, then runs each
--- probe once at N and once at 4N, and compares the two runs' growth from N
--- to 4N: a linear loop's grows 4 times, a quadratic one's 16.
+-- runs `__N__` passes, run as js_vm.exe runs it at N and at 4N; a linear
+-- loop's work grows 4 times, a quadratic one's 16.
 --
--- The measure is the instructions the VM executes, counted by valgrind's
--- callgrind (its `Collected` line), less the empty program's. A count is
--- the same on every run, whatever else the box is doing, so one pair of
--- runs decides a probe, and a probe's N need only be large enough for its
--- loop to outweigh the VM's start-up, not for a clock to read it. It sees
--- what words (the runtime's allocations) missed: a scan that allocates
--- nothing a step (a text's length counted byte by byte, an indexOf
--- searched from the start). A probe fails when its count grows more than
--- MAX_RATIO_TENTHS / 10 times from N to 4N (linear is 4 and quadratic 16,
--- so the bar sits far from both). Time is read nowhere in the verdict.
---
--- The one clock: a run under callgrind is stopped after RUNAWAY_MS of wall
--- time, so a quadratic regression ends in minutes rather than never. A
--- linear probe's 4N run takes a few seconds under callgrind, so the stop
--- sits far past any load the box sees; a stopped run fails, naming the
--- probe as a runaway, not as slow.
+-- The measure is the instructions each run executes, every one counted
+-- alone in a single run of test/growth_counted.exe under callgrind
+-- (scripts/counted_growth.shale; the VM's set-up is run first, uncounted).
+-- A count is the same on every run, whatever else the box is doing, so one
+-- pair decides, and it sees a scan that allocates nothing a step (a text's
+-- length counted byte by byte, an indexOf searched from the start), which
+-- words missed. Since a count is exact, each probe's bar is its measured
+-- ratio plus about 1 (in its table line), so a quadratic term fails it
+-- while still a small share of the work at N. No clock judges a probe;
+-- the run is stopped at RUNAWAY_MS as a runaway.
 --
 -- A known cliff (KNOWN_CLIFFS) is a shape the VM is quadratic on by
--- decision. It stays a cliff while its count grows above the bar, and it
--- fails only when it is linear, so the list is updated rather than left
+-- decision. It stays a cliff while its count grows above CLIFF_TENTHS, and
+-- fails when it drops under, so the list is updated rather than left
 -- stale.
 --
 -- One `ok` line a probe, then one summary line; nothing is written but a
 -- line of output. Every probe must exit 0, so a probe the VM refuses fails
--- rather than measuring a refusal.
+-- rather than measuring a refusal. About 15 s.
+
+use("./counted_growth.shale")
 
 const WHO = "scripts/linear_time_tripwires.shale"
 const PROBES_DIR = checks_linear_time()
-const JS_VM = build_default() .. "/" .. commands_dir() .. "/js_vm.exe"
--- linear 4.0, quadratic 16; the known cliff reads about 8.5 to 16 at its N.
-const MAX_RATIO_TENTHS = 80
-const RUNAWAY_MS = 180000
+const RUNAWAY_MS = 120000
+-- A known cliff reads 14 or so; under 8 it has turned linear.
+const CLIFF_TENTHS = 80
 
--- Each linear probe: its file under PROBES_DIR and its N, the smallest
--- round N whose loop's count is many times the VM's start-up (about 2
--- million instructions), so the ratio reads the loop.
+-- Each linear probe: its file under PROBES_DIR, its N (even: probes halve
+-- it), and its bar in
+-- tenths (the ratio measured at this N, in the comment, plus 1). A ratio
+-- under 4 is the run's fixed work (the program's compile) beside its loop.
 const PROBES = {
-  {file = "array_walk.js", n = 2000},
-  {file = "length_walk.js", n = 6000},
-  {file = "index_walk.js", n = 3000},
-  {file = "char_code_walk.js", n = 3000},
+  {file = "array_walk.js", n = 250, bar_tenths = 43}, -- 3.3
+  {file = "length_walk.js", n = 750, bar_tenths = 45}, -- 3.5
+  {file = "index_walk.js", n = 400, bar_tenths = 45}, -- 3.5
+  {file = "char_code_walk.js", n = 400, bar_tenths = 45}, -- 3.5
   -- Its UTF-16 index is built once; a rebuild or a scan a read shows in
   -- the count.
-  {file = "char_code_walk_non_ascii.js", n = 2500},
+  {file = "char_code_walk_non_ascii.js", n = 300, bar_tenths = 45}, -- 3.5
   -- The index is the store's: an append then a read indexes the new bytes.
-  {file = "append_then_char_code.js", n = 2000},
-  {file = "append_local.js", n = 7500},
-  {file = "append_assign.js", n = 6000},
-  {file = "append_captured.js", n = 3000},
-  {file = "append_field.js", n = 4000},
-  {file = "append_template.js", n = 2000},
-  {file = "index_of_scan.js", n = 6000},
-  {file = "built_text_method_walk.js", n = 1500},
-  {file = "array_early_hit.js", n = 1200},
+  {file = "append_then_char_code.js", n = 250, bar_tenths = 45}, -- 3.5
+  {file = "append_local.js", n = 1000, bar_tenths = 47}, -- 3.7
+  {file = "append_assign.js", n = 750, bar_tenths = 46}, -- 3.6
+  {file = "append_captured.js", n = 400, bar_tenths = 45}, -- 3.5
+  {file = "append_field.js", n = 500, bar_tenths = 46}, -- 3.6
+  {file = "append_template.js", n = 250, bar_tenths = 46}, -- 3.6
+  {file = "index_of_scan.js", n = 750, bar_tenths = 45}, -- 3.5
+  {file = "built_text_method_walk.js", n = 200, bar_tenths = 45}, -- 3.5
+  {file = "array_early_hit.js", n = 150, bar_tenths = 43}, -- 3.3
   -- 4N is exactly the 1000-level limit of nesting an array may have to
-  -- become text; the old ancestor scan showed in words (7.6). The probe
-  -- converts 40 times so the build's start-up is noise.
-  {file = "array_text_nesting.js", n = 250},
+  -- become text; the old ancestor scan showed in words (7.6).
+  {file = "array_text_nesting.js", n = 250, bar_tenths = 51}, -- 4.1
   -- Linear since P6's key index (a cliff until then); its hazard is the
   -- key scan.
-  {file = "object_dictionary.js", n = 600},
+  {file = "object_dictionary.js", n = 80, bar_tenths = 45}, -- 3.5
 }
 
 -- Each known cliff: its file under PROBES_DIR, its N, and why it stays.
 const KNOWN_CLIFFS = {
-  {file = "append_with_temporary.js", n = 500, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
+  {file = "append_with_temporary.js", n = 250, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
 }
 
--- [n] tenths as `a.b`.
-function tenths(n)
-  return tostring(n // 10) .. "." .. tostring(n % 10)
+function spec(probe, n)
+  return "js:" .. real(PROBES_DIR .. "/" .. probe.file) .. ":" .. n
 end
 
--- The instructions one run of [text] executes, counted by callgrind; the
--- run must exit 0.
-function counted(text, stage)
-  local r = run({"valgrind", "--tool=callgrind", "--callgrind-out-file=/dev/null", JS_VM, text}, {timeout_ms = RUNAWAY_MS, tail = 40})
-  if r.ended == "timeout" then fail(WHO .. ": " .. stage .. ": a runaway, stopped after " .. RUNAWAY_MS .. " ms under callgrind (a linear probe takes seconds)") end
-  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": " .. stage .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. r.out) end
-  local found = re_lines(r.out, "Collected : [0-9]+$")
-  if #found ~= 1 then fail(WHO .. ": " .. stage .. ": no callgrind Collected line in its output: " .. r.out) end
-  return parse_int(re_find(found[1].text, "[0-9]+$").text)
-end
-
--- [probe]'s instructions at N and at 4N, each less the empty program's, and
--- their ratio in tenths.
-function measure(probe, empty)
-  local path = PROBES_DIR .. "/" .. probe.file
-  local source = read(path)
-  if not contains(source, "__N__") then fail(WHO .. ": " .. path .. " holds no __N__") end
-  local at_n = counted(re_replace(source, "__N__", tostring(probe.n)), probe.file .. " at N = " .. probe.n) - empty
-  local at_4n = counted(re_replace(source, "__N__", tostring(4 * probe.n)), probe.file .. " at 4N = " .. (4 * probe.n)) - empty
-  if at_n < 10 * empty then fail(WHO .. ": " .. probe.file .. " executes " .. at_n .. " instructions at N = " .. probe.n .. ", under 10 times the empty program's " .. empty .. ": raise its N") end
+-- [probe]'s counts at N and 4N and their ratio in tenths.
+function measure(probe, counts)
+  local at_n = counts[spec(probe, probe.n)]
+  local at_4n = counts[spec(probe, 4 * probe.n)]
   return {at_n = at_n, at_4n = at_4n, tenths = (at_4n * 10) // at_n}
 end
 
@@ -111,21 +88,30 @@ function said_of(probe, m)
 end
 
 function main()
-  must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/js_vm.exe"}, {timeout_ms = 300000, tail = 20}))
-  local empty = counted("", "the empty program")
+  local specs = {}
+  for probe in PROBES do
+    if not contains(read(PROBES_DIR .. "/" .. probe.file), "__N__") then fail(WHO .. ": " .. probe.file .. " holds no __N__") end
+    push(specs, spec(probe, probe.n))
+    push(specs, spec(probe, 4 * probe.n))
+  end
+  for cliff in KNOWN_CLIFFS do
+    push(specs, spec(cliff, cliff.n))
+    push(specs, spec(cliff, 4 * cliff.n))
+  end
+  local counts = counted_instructions(WHO, specs, RUNAWAY_MS)
   local failed = {}
   for probe in PROBES do
-    local m = measure(probe, empty)
-    if m.tenths > MAX_RATIO_TENTHS then
-      print("FAIL " .. said_of(probe, m) .. ": above " .. tenths(MAX_RATIO_TENTHS) .. " (linear is 4, quadratic 16)")
+    local m = measure(probe, counts)
+    if m.tenths > probe.bar_tenths then
+      print("FAIL " .. said_of(probe, m) .. ": above its bar " .. tenths(probe.bar_tenths) .. " (linear is 4, quadratic 16)")
       push(failed, probe.file)
     else
-      print("ok   " .. said_of(probe, m))
+      print("ok   " .. said_of(probe, m) .. "; bar " .. tenths(probe.bar_tenths))
     end
   end
   for cliff in KNOWN_CLIFFS do
-    local m = measure(cliff, empty)
-    if m.tenths > MAX_RATIO_TENTHS then
+    local m = measure(cliff, counts)
+    if m.tenths > CLIFF_TENTHS then
       print("ok   known cliff " .. said_of(cliff, m) .. " (" .. cliff.why .. ")")
     else
       print("FAIL known cliff " .. said_of(cliff, m) .. ": linear now; move it to PROBES")
@@ -133,7 +119,7 @@ function main()
     end
   end
   if #failed > 0 then fail(WHO .. ": " .. #failed .. " probe(s) failed: " .. join(failed, ", ")) end
-  print("linear-time tripwires: " .. #PROBES .. " linear, " .. #KNOWN_CLIFFS .. " known cliffs, all as expected (empty program " .. empty .. " instructions, counted)")
+  print("linear-time tripwires: " .. #PROBES .. " linear, " .. #KNOWN_CLIFFS .. " known cliffs, all as expected (counted)")
   return nil
 end
 

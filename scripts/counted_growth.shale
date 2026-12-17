@@ -1,0 +1,58 @@
+-- scripts/counted_growth.shale: the counting that
+-- scripts/compiler_growth.shale and scripts/linear_time_tripwires.shale
+-- share, `use`d by both. One run of test/growth_counted.exe under
+-- valgrind's callgrind with instrumentation off until a workload starts:
+-- every input is built near native speed, then each workload is counted
+-- alone and dumped under its label (test/counted_stubs.c), and the dumps'
+-- totals are read back. A count is the same on every run, whatever else
+-- the box is doing, so no clock judges a probe.
+--
+-- The one clock: the run is stopped after its runaway bound, so a
+-- quadratic regression ends rather than hangs; it fails naming the
+-- workload being counted (growth_counted.exe prints `counting <label>`
+-- before each).
+
+-- A minor heap of 1M words (8 MiB), so few workloads here fill it: a
+-- collection's work steps with the heap's thresholds, not the work's size,
+-- and counted it bent small probes' ratios (a loop in each function of a
+-- call chain read 5.3 at 60 functions under the default, 4.3 under this).
+-- Words, held in dune test, see allocation. 8M words read the same and
+-- cost 8 s more under callgrind.
+const MINOR_HEAP = {OCAMLRUNPARAM = "s=1M"}
+
+-- The instructions each of [specs] (`<probe>:<n>`, growth_counted.exe's
+-- words) executes, as a map from spec to count; [who] names the caller in
+-- a failure.
+function counted_instructions(who, specs, runaway_ms)
+  must(run({"dune", "build", "--root", ".", "./test/growth_counted.exe"}, {timeout_ms = 600000, tail = 20}))
+  local dir = fresh_dir("scratch:", "counted-growth")
+  local argv = {"valgrind", "--tool=callgrind", "--instr-atstart=no", "--collect-atstart=no", "--callgrind-out-file=" .. real(dir) .. "/counts", build_default() .. "/test/growth_counted.exe"}
+  for spec in specs do push(argv, spec) end
+  local r = run(argv, {timeout_ms = runaway_ms, tail = 30, env = MINOR_HEAP})
+  if r.ended == "timeout" then
+    local at = last(re_lines(r.out, "^counting "), 1)
+    local what = "before any workload"
+    if #at == 1 then what = sub(at[1].text, 10) end
+    fail(who .. ": a runaway, stopped after " .. runaway_ms .. " ms under callgrind while counting " .. what)
+  end
+  if r.ended ~= "exit" or r.code ~= 0 then fail(who .. ": growth_counted.exe ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. r.out) end
+  local counts = {}
+  for f in glob(dir .. "/counts.*") do
+    -- The head holds the label and the summary, which is the totals line
+    -- at the dump's end; a dump runs to megabytes.
+    local text = read(f, 0, 4096)
+    local label = re_find(text, "\ndesc: Trigger: Client Request: ([^\n]+)\n")
+    local total = re_find(text, "\nsummary: ([0-9]+)\n")
+    if label == nil or total == nil then fail(who .. ": " .. f .. " holds no label or no summary line in its head") end
+    counts[label.groups[1]] = parse_int(total.groups[1])
+  end
+  for spec in specs do
+    if not has_key(counts, spec) then fail(who .. ": no count for " .. spec .. " (is valgrind's callgrind.h where counted_stubs.c looks?)") end
+  end
+  return counts
+end
+
+-- [n] tenths as `a.b`.
+function tenths(n)
+  return tostring(n // 10) .. "." .. tostring(n % 10)
+end

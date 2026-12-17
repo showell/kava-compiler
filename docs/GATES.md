@@ -472,28 +472,37 @@ a frame's number changed in a sample's `.log`; each kind failed, naming the
 file and line.
 
 Then **the linear-time tripwires** (`scripts/linear_time_tripwires.shale`,
-about 90 s), which hold that a loop shape the VM runs in linear time stays
-linear. Each probe under `checks/linear_time/` runs once at N and once at
-4N under valgrind's callgrind, and the measure is the instructions js_vm
-executes, less the empty program's: the same on every run whatever the
-box is doing, so one pair decides, and they see a scan that allocates
-nothing (which words missed). A linear probe's grow about 4 times; it
-fails past 8 (quadratic is 16). A known cliff is quadratic by decision,
-and fails when it drops to linear. No clock judges a probe; a run
-stopped at 180 s is a runaway.
+about 20 s), which hold that a loop shape the VM runs in linear time stays
+linear. Each probe under `checks/linear_time/` runs at N and at 4N as
+js_vm.exe runs it, and the measure is the instructions each run executes,
+every one counted alone in a single run of `test/growth_counted.exe`
+under valgrind's callgrind (`scripts/counted_growth.shale`; instrumentation
+is on only while a workload is counted, through `test/counted_stubs.c`'s
+client requests). A count is the same on every run whatever the box is
+doing, so one pair decides, and it sees a scan that allocates nothing
+(which words missed). Since counts are exact, each probe's bar is its
+measured ratio plus 1 (3.3 to 4.1 measured, so bars of 4.3 to 5.1;
+quadratic is 16). A known cliff is quadratic by decision, and fails when
+it drops under 8. No clock judges a probe; the run is stopped at 120 s
+as a runaway, naming the workload being counted.
 Planted (q214): an indexOf over the whole text inside index_of_scan.js's
-loop read 12.5 at N = 600, and at the probe's own N ran away and was
-stopped, naming it.
+loop read 12.9; the same scan on one pass in 64 read 5.1, past the bar
+of 4.5.
 
 Then **the compiler's growth** (`scripts/compiler_growth.shale`, about
-3.5 min): the growth checks whose hazard is a scan that allocates nothing,
-moved out of dune test's CPU timings. `test/growth_counted.exe` runs one
-workload (the resolved-tree compare's, claims_measured, read, typed, the
-escape analyses and Lower_refusals on `test/growth_shapes.ml`'s
-programs), and callgrind counts only the instructions inside its
-`counted_work` at N and 4N; each fails past its bar (8, typed's 6).
+18 s): the growth checks whose hazard is a scan that allocates nothing,
+moved out of dune test's CPU timings. `test/growth_counted.exe` runs each
+workload (the resolved-tree compare's, claims_measured, typed, the escape
+analyses and Lower_refusals on `test/growth_shapes.ml`'s programs) at N
+and 4N, counted as the tripwires are, each input built uncounted; each
+fails past its measured ratio plus 1. `read` was dropped as typed's
+duplicate: typed runs Kava_program.read, about 85% of its count. A
+minor heap of 1M words keeps collections, which step with the heap's
+thresholds, from bending small probes' ratios.
 Planted (q214): a per-root scan of the parameters in claims_measured read
-12.9; a hash of every function's name per function in Escapes read 8.4.
+12.9 (bar 5.0); a hash of every function's name per function in Escapes
+failed the call chain (8.5, bar 7.8), the ring (8.0, bar 7.8) and the
+linked chain (6.4, bar 5.4).
 
 Then **the trap texts** (`checks/trap_texts_in_checked.exe
 oracles/middle/programs oracles/wasm/programs`, about 1 s), U8-b's check:

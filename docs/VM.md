@@ -502,8 +502,11 @@ in both; the exit code differs (Roc's crash against OCaml's uncaught
 exception), which no oracle shows unless a corpus program crashes.
 
 **Gate time.** The end-to-end compare runs about 200 programs, twice for
-the two schedules, plus 9 canvas logs. The front end's compare costs about
-6 s; the VM's must fit the minute (docs/GATES.md). canvas_rails' programs
+the two schedules, plus 9 canvas logs. The front end's compare takes about
+0.5 s and the VM's 10 to 18 s; gate 3 prints both times and judges
+neither, since a time bound judges the box as well as the code (q214): a
+VM gone quadratic fails the counted linear-time tripwires, a parse gone
+quadratic compiler_growth's `resolved` probe (docs/GATES.md). canvas_rails' programs
 run millions of steps on purpose (8.8 s each on Roc's dev build): if they
 are slow natively, they run in the VM's own script, not in every gate.
 
@@ -659,7 +662,8 @@ change; port against one pinned commit per unit, as the middle does.
    schedules) and `.log` matches: 189 console inputs (the corpus's 73 and
    103 refused, the 2 extras, the playground's 9 console and 2 stripped
    kava programs) and 15 canvas ones (the 9 samples and 6 rails); gate 3
-   holds it, inside the minute.
+   holds it (inside a minute's wall-time bound then; the bound was retired
+   in q214, and the time is printed, not judged).
    *Done (the vm-v5 branch, over roc-js-interpreter's rji-v5, whose one
    change is the js package exposing Vm):* `probe_kava.shale unit=v5`
    transpiles with no refusal, builds and passes the names check;

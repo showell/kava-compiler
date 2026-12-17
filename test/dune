@@ -286,13 +286,15 @@
  (libraries lowering_facts wasm_lowering growth_shapes)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; One compiler workload at a size (growth_counted.ml), counted under
-; callgrind by scripts/compiler_growth.shale: the growth checks whose
-; hazard is a scan that allocates nothing, held by instructions, not time.
+; Workloads at sizes (growth_counted.ml), each counted alone under
+; callgrind by scripts/compiler_growth.shale and
+; scripts/linear_time_tripwires.shale through counted_stubs.c's client
+; requests: growth held by instructions, not time.
 (executable
  (name growth_counted)
  (modules growth_counted)
- (libraries roc compiler middle lowering_facts wasm_lowering growth_shapes)
+ (foreign_stubs (language c) (names counted_stubs))
+ (libraries roc compiler middle lowering_facts wasm_lowering growth_shapes vm_commands)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The growth checks' programs by size (growth_shapes.ml), shared by
