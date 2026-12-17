@@ -93,11 +93,14 @@ let result_shape (f : Program_facts.top_function) = match f.signature with Some 
 (* Each export names a top-level function, once, whose parameters and
    result cross the boundary; or the first refusal. *)
 let check (facts : Program_facts.t) : (unit, refusal) result =
+  (* The names before this one, in a table: not a scan of them at each. *)
+  let named = Hashtbl.create 16 in
   match
-    List.iteri
-      (fun i name ->
+    List.iter
+      (fun name ->
         if List.mem name reserved then refuse (Printf.sprintf "the export `%s`, a name the module's own exports take" name) None;
-        if List.mem name (List.filteri (fun j _ -> j < i) facts.exports) then refuse (Printf.sprintf "the export `%s`, named twice" name) None;
+        if Hashtbl.mem named name then refuse (Printf.sprintf "the export `%s`, named twice" name) None;
+        Hashtbl.replace named name ();
         match function_named facts name with
         | None -> refuse (Printf.sprintf "the export `%s`, which names no top-level function" name) None
         | Some (_, f) ->
