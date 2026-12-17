@@ -2335,6 +2335,12 @@ let () =
       ("a Map's set",
        "  const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  console.log(m.size);\n",
        "  own const m: Map<string, P> = new Map();\n  m.set(\"a\", made(1));\n  console.log(m.size);\n");
+      ("a conditional in a record literal's field",
+       "  const b: boolean = true;\n  const w: W = { p: b ? made(1) : made(0), n: 0 };\n  console.log(w.n);\n",
+       "  const b: boolean = true;\n  own const w: W = { p: b ? made(1) : made(0), n: 0 };\n  console.log(w.n);\n");
+      ("a conditional bound to a plain name",
+       "  const b: boolean = true;\n  const p: P = b ? made(1) : made(0);\n  console.log(p.tags.length);\n",
+       "  const b: boolean = true;\n  own const p: P = b ? made(1) : made(0);\n  console.log(p.tags.length);\n");
       ("a record literal pushed",
        "  const ws: W[] = [];\n  ws.push({ p: made(1), n: 0 });\n  console.log(ws.length);\n",
        "  own const ws: W[] = [];\n  ws.push({ p: made(1), n: 0 });\n  console.log(ws.length);\n");

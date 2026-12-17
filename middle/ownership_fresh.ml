@@ -270,13 +270,17 @@ let rec owned_result_call (code : Ast.expression) (flow : flow) : (string * Ast.
   | Array_lit (items, _) -> List.find_map (fun (item : Ast.element) -> match item with Single tree -> owned_result_call tree flow | Spread _ -> None) items
   | Object_lit parts ->
     List.find_map (fun (part : Ast.object_part) -> match part with Field property -> owned_result_call property.value flow | Object_spread _ -> None) parts
+  | Conditional (_, yes, no) | Logical (_, yes, no) -> (
+    (* Either arm may give the value, as a derivation follows both. *)
+    match owned_result_call yes flow with Some found -> Some found | None -> owned_result_call no flow)
+  | Chain inner -> owned_result_call inner flow
   | _ -> None
 
 let plain_bound ~name ~fix (code : Ast.expression) ~(at : Lexer.source_position) (flow : flow) =
   match owned_result_call code flow with
   | Some (called, call) ->
     let why =
-      if call == code then Printf.sprintf "`%s`'s result is `own`, and the plain name `%s` doesn't hold it, so nothing would free it: hold it, %s" called name fix
+      if (match code with Array_lit _ | Object_lit _ -> false | _ -> true) then Printf.sprintf "`%s`'s result is `own`, and the plain name `%s` doesn't hold it, so nothing would free it: hold it, %s" called name fix
       else Printf.sprintf "`%s`'s result is `own`, put in the literal given to the plain name `%s`, which doesn't hold it, so nothing would free it: hold it, %s" called name fix
     in
     plain_bound_noted flow.walk (Option.value (Ownership_holds.first_place call) ~default:at) (fact why)
