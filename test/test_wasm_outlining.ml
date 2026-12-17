@@ -196,6 +196,12 @@ let plant name = "../oracles/wasm/extra/" ^ name
 let () =
   (* Since Unrolled_loops writes f's for-of over places once per item, the
      bits loop's round holds no loop, so only main's round moves. *)
+  (* Site inlining (Inlining) copies count_squares into race_line at its
+     loop site, so race_line's nests move; rocco's frame runs many times
+     and moves nothing. *)
+  check "squares: race_line's two nests, count_squares copied in"
+    (added "../benchmark_kava_programs/squares_race.kava") "race_line_outlined_1 (5 in, 1 out), race_line_outlined_2 (5 in, 1 out)";
+  check "rocco: nothing moved" (added "../benchmark_kava_programs/rocco.kava") "";
   check "nibble: main's round (the bits loop's own round holds no loop since the unroll)"
     (added "../benchmark_kava_programs/nibble_machine.kava")
     "main_outlined_1 (4 in, 3 out)";

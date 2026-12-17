@@ -260,6 +260,7 @@ oracles/wasm/extra/trap-i64-product-edge.kava	1 traps: 1 checked, 0 kept, 0 elid
 oracles/wasm/extra/trap-i64-product.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-i64-remainder.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-inline-copy.kava	1 traps: 1 checked, 0 kept, 0 elided
+oracles/wasm/extra/trap-inline-hot-cold-copies.kava	56 traps: 53 checked, 0 kept, 3 elided
 oracles/wasm/extra/trap-item-read-length.kava	3 traps: 2 checked, 0 kept, 1 elided
 oracles/wasm/extra/trap-item-read-negative.kava	3 traps: 2 checked, 0 kept, 1 elided
 oracles/wasm/extra/trap-item-read-strings.kava	3 traps: 2 checked, 0 kept, 1 elided

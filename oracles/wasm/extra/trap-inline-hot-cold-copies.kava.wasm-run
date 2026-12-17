@@ -1,0 +1,5 @@
+94
+282
+47
+kava: i64 remainder by zero: `%` (trap-inline-hot-cold-copies.kava, line 11, column 46)
+[exit 1]

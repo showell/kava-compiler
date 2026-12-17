@@ -26,13 +26,15 @@ let decided ?(exports = []) text =
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) ->
       let statements = read.compilers_tree.statements in
-      let scalars = Scalar_sites.of_program read facts escapes in
+      let owned = Owned_frees.of_program read facts escapes in
+      let scalars = Scalar_sites.of_program ~is_owner:(Owned_frees.is_owner owned) read facts escapes in
       let passes = Pass_reset.proved_loops read facts escapes scalars in
       let liveness = Liveness.of_program read facts escapes in
       let exported : bool = exports <> [] in
       let inlining =
         Inlining.decided facts read.compilers_tree ~values:(if exported then Value_records.none else Value_records.of_program read facts)
           ~frees:(if exported then None else Some (escapes, passes, scalars))
+          ~owner_functions:(if exported then [] else Owned_frees.owner_functions owned)
       in
       let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) statements in
       let t = Unrolled_loops.of_program ~arrays ~inlining ~frees:(if exported then None else Some (escapes, liveness, passes, scalars)) statements in
@@ -228,7 +230,7 @@ let twin_plans text =
   let twin = Ast.For_of { loop with pattern = Leaf (To_name ("qs", qs, (match loop.pattern with Leaf (To_name (_, _, p)) -> p | _ -> at 0))) } in
   let facts = Program_facts.of_read ~exports:[] read in
   let statements = read.compilers_tree.statements @ [ twin ] in
-  let inlining = Inlining.decided facts read.compilers_tree ~values:Value_records.none ~frees:None in
+  let inlining = Inlining.decided facts read.compilers_tree ~values:Value_records.none ~frees:None ~owner_functions:[] in
   let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) statements in
   let t = Unrolled_loops.of_program ~arrays ~inlining ~frees:None statements in
   let said s = match Unrolled_loops.plan t s with Some p -> Printf.sprintf "%d items" (List.length p.items) | None -> "kept" in

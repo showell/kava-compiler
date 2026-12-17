@@ -127,9 +127,11 @@ let of_program ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (st
     Tree_nodes.iter
       (function
         | Tree_nodes.A_pattern _ -> ()
-        | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding; _ }, _); _ } as _call) -> (
+        | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding; _ }, _); _ } as call) -> (
             incr n;
-            match Inlining.copied_function inlining binding with
+            (* A loop's site is decided alike in both of its function's
+               plans, and its copy is Hot, as are the copies inside it. *)
+            match Option.map fst (Inlining.copied_at inlining ~context:Inlining.Hot call) with
             | Some f -> n := !n + function_size binding f
             | None -> ())
         | Tree_nodes.An_expression _ -> incr n

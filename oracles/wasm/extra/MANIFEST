@@ -140,6 +140,7 @@ trap-i64-product-edge.kava
 trap-i64-product.kava
 trap-i64-remainder.kava
 trap-inline-copy.kava
+trap-inline-hot-cold-copies.kava
 trap-item-read-length.kava
 trap-item-read-negative.kava
 trap-item-read-strings.kava

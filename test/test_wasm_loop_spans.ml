@@ -112,7 +112,7 @@ let lowered_checks text ~twin =
       in
       let f = List.find (fun (f : Program_facts.top_function) -> f.definition.name = "f") facts.function_order in
       let f = { f with definition = { f.definition with statements = List.map with_twin f.definition.statements } } in
-      let inlining = Inlining.decided facts read.compilers_tree ~values:Value_records.none ~frees:None in
+      let inlining = Inlining.decided facts read.compilers_tree ~values:Value_records.none ~frees:None ~owner_functions:[] in
       let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) statements in
       let ranges = Range_facts.of_program facts ~arrays statements in
       let products = Small_products.of_statements ranges statements in

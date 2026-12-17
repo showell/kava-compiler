@@ -1,0 +1,24 @@
+// Site inlining (Inlining's plans): m's Cold copy (a straight call in
+// main) calls g, past the small tier; its Hot copy (main's first loop)
+// copies g in; main's budget spent, the second loop calls m, whose own
+// body is lowered Hot, g copied in too. Each keeps its own wrapped
+// remainder (Wrapped_remainders) and its own traps: that call divides by 0
+// at m's `%`, with m's message and place.
+function g(a: i64): i64 { return a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a; }
+
+function m(n: i64, d: i64): i64 {
+  let s: i64 = g(n);
+  for (let i: i64 = 0; i < 5; i++) s = s + i % d;
+  return s + divTrunc(n, 1 + d);
+}
+
+function main(): void {
+  console.log(m(2, 3));
+  let t: i64 = 0;
+  for (let k: i64 = 1; k <= 3; k++) t = t + m(k, k + 1);
+  console.log(t);
+  const ds: i64[] = [2, 0];
+  for (let j: i64 = 0; j < ds.length; j++) console.log(m(j + 1, ds[j]));
+}
+
+main();

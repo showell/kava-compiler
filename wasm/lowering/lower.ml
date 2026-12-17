@@ -240,6 +240,7 @@ type context = {
   mutable unrolled_copies : int;  (* how many unrolled for-ofs' copies (Unrolled_loops) enclose the code being lowered *)
   flat : (int * Value_kind.t) list B.t;  (* a flat binding's slots: its locals, in Inline_layout's order (Value_records) *)
   flat_result : Value_kind.t list option;  (* the slots' kinds of a function that answers a value record's slots *)
+  mutable inline_context : Inlining.context;  (* the context of the body being lowered, its own or a copy's (Inlining's plans) *)
   mutable counters : counter list;  (* the enclosing loops' counters (Wrapped_remainders), innermost first *)
   mutable owner_scopes : Binding.t list list;  (* the owners each open scope declares, innermost first (Owned_frees) *)
   mutable walks : walk list;  (* the for-ofs walking an owner around the code, innermost first *)
@@ -1850,7 +1851,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
       if Value_records.is_flat_result ctx.shared.values binding then invalid_arg "Lower: a call answering slots read as one value";
-      match Inlining.plan ctx.shared.inlining ~in_start:ctx.is_start ~is_constant:(fun b -> B.mem ctx.constants b) binding arguments with
+      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~is_constant:(fun b -> B.mem ctx.constants b) ~call:e binding arguments with
       | Some plan -> inlined_call ctx plan arguments ~into:None
       | None ->
       arguments_pushed ctx binding arguments;
@@ -1917,7 +1918,7 @@ and flat_lowered ctx ~kind (e : expression) : slots =
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
       let into = fresh_slots ctx kind in
-      match Inlining.plan ctx.shared.inlining ~in_start:ctx.is_start ~is_constant:(fun b -> B.mem ctx.constants b) binding arguments with
+      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~is_constant:(fun b -> B.mem ctx.constants b) ~call:e binding arguments with
       | Some plan -> ignore (inlined_call ctx plan arguments ~into:(Some into)); into
       | None ->
           arguments_pushed ctx binding arguments;
@@ -2393,9 +2394,10 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
   (* The caller's loops and walks are hidden from the copy: a break, a
      continue or a return inside it leaves none of them, so releases none
      of their walks (the focused review's finding). *)
-  let loops = ctx.loops and walks = ctx.walks and return_to = ctx.return_to in
+  let loops = ctx.loops and walks = ctx.walks and return_to = ctx.return_to and inline_context = ctx.inline_context in
   ctx.loops <- [];
   ctx.walks <- [];
+  ctx.inline_context <- plan.context;
   Lower_traps.copy_entered ctx.shared.census;
   (match plan.copy.exit with
    | Falls_through ->
@@ -2416,6 +2418,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
   ctx.loops <- loops;
   ctx.walks <- walks;
   ctx.return_to <- return_to;
+  ctx.inline_context <- inline_context;
   if into <> None then None else result
 
 (* The routine that prints a value of [kind], its offset from the block's
@@ -3203,7 +3206,7 @@ let context ?flat_result shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
     return_to = Function_end; constants = B.create 4; proved_items = Program_facts.Node_table.create 4; unrolled_copies = 0;
-    flat = B.create 4; flat_result; counters = []; owner_scopes = [ [] ]; walks = [] }
+    flat = B.create 4; flat_result; counters = []; owner_scopes = [ [] ]; walks = []; inline_context = Inlining.Cold }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each
@@ -3247,6 +3250,7 @@ let top_function shared (f : Program_facts.top_function) =
     | _ -> None
   in
   let ctx = context ?flat_result shared ~is_start:false ~result ~next_local:count in
+  ctx.inline_context <- Inlining.standalone_of_function shared.inlining f;
   slots_made ctx ~owner:definition.name;
   let next = ref 0 in
   let parameters =
