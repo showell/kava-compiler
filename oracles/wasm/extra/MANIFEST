@@ -16,6 +16,7 @@ case-string-on-number.kava
 compare-widened.kava
 conditional-mixed.kava
 divide-signs.kava
+division-literal-divisors.kava
 division-narrow-edges.kava
 equal-i32-fraction.kava
 exports-arrays.kava

@@ -22,7 +22,7 @@ let check what got expected =
 (* The instructions [operation] of [integer_type] writes, and the messages
    of its traps in the order they are tested. A trap is written as an if
    holding unreachable. *)
-let written operation integer_type =
+let written ?divisor operation integer_type =
   let code = Code.create () in
   let locals = ref 0 in
   let messages = ref [] in
@@ -33,7 +33,7 @@ let written operation integer_type =
     Code.end_ code label
   in
   let writer : Narrow_division.writer = { code; temporary = (fun _ -> incr locals; !locals); trapped_when } in
-  Narrow_division.divided writer operation integer_type ~zero:"zero";
+  Narrow_division.divided writer operation integer_type (Narrow_division.planned integer_type operation ~divisor) ~zero:"zero";
   (Array.to_list (Code.instructions code), List.rev !messages)
 
 let count instructions wanted = List.length (List.filter (fun i -> i = wanted) instructions)
@@ -56,9 +56,14 @@ let shape (instructions, messages) =
 
 let quotient floored : Narrow_division.operation = Quotient { floored; overflow = "overflow" }
 
+(* A plan as text: which tests it writes. *)
+let plan_text (plan : Narrow_division.plan) = Printf.sprintf "zero %b, overflow %b" plan.zero_tested plan.overflow_tested
+
+let only n : Range_facts.range = { low = n; high = n }
+
 let census text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
-  | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept" c.census.traps c.census.checked c.census.kept
+  | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
@@ -83,9 +88,32 @@ let () =
   (* The census of divisions the inliner copies: one trap each, checked once. *)
   check "an i32's divisions copied twice: one trap each, checked once"
     (census "function q(a: i32, b: i32): i32 { return divFloor(a, b) + a % b; }\nfunction main(): void { console.log(q(9, 2), q(-9, 2)); }\nmain();")
-    "3 traps, 3 checked, 0 kept";
+    "3 traps, 3 checked, 0 kept, 0 elided";
   check "an i64's divisions copied twice: one trap each, checked once"
     (census "function q(a: i64, b: i64): i64 { return divTrunc(a, b) + a % b; }\nfunction main(): void { console.log(q(9, 2), q(-9, 2)); }\nmain();")
-    "3 traps, 3 checked, 0 kept";
+    "3 traps, 3 checked, 0 kept, 0 elided";
+  (* The plan: each test only where its divisor allows it, each beside its near miss. *)
+  check "a divisor of any value: both an i32 quotient's tests" (plan_text (Narrow_division.planned I32 (quotient false) ~divisor:None)) "zero true, overflow true";
+  check "a literal 4: no test" (plan_text (Narrow_division.planned I32 (quotient false) ~divisor:(Some (only 4)))) "zero false, overflow false";
+  check "a literal 0: the zero test" (plan_text (Narrow_division.planned I64 Remainder ~divisor:(Some (only 0)))) "zero true, overflow false";
+  check "a divisor of -1 alone: an i32 quotient's overflow test, no zero test" (plan_text (Narrow_division.planned I32 (quotient true) ~divisor:(Some (only (-1))))) "zero false, overflow true";
+  check "a divisor of -1 alone: an i32 remainder has no overflow test" (plan_text (Narrow_division.planned I32 Remainder ~divisor:(Some (only (-1))))) "zero false, overflow false";
+  check "a divisor of -1 alone: an i64 quotient has no overflow test" (plan_text (Narrow_division.planned I64 (quotient false) ~divisor:(Some (only (-1))))) "zero false, overflow false";
+  check "an i32's divTrunc by a literal 4: i32s alone, no test" (shape (written ~divisor:(only 4) (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, guard 0; traps ";
+  check "an i64's % by a literal 4: i64s alone, no test" (shape (written ~divisor:(only 4) Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, guard 0; traps ";
+  (* The census: a nonzero literal divisor's division is Elided, a
+     variable's and a literal 0's Checked. *)
+  check "a % by a literal 4, divTrunc by 3, divFloor by 2: elided (the two sums checked)"
+    (census "function q(a: i64): i64 { return a % 4 + divTrunc(a, 3) + divFloor(a, 2); }\nconsole.log(q(-9));")
+    "5 traps, 2 checked, 0 kept, 3 elided";
+  check "near miss: a % by a variable, divTrunc by a literal 0: checked (and the sum)"
+    (census "function q(a: i64, b: i64): i64 { return a % b + divTrunc(a, 0); }\nconsole.log(q(9, 2));")
+    "3 traps, 3 checked, 0 kept, 0 elided";
+  check "an i32's divTrunc by a literal 1 (-2^31 / 1 is no overflow) and %= by 5: elided (the sum checked)"
+    (census "function q(a: i32): i32 { let x: i32 = a; x %= 5; return divTrunc(a, 1) + x; }\nconsole.log(q(-2147483647));")
+    "3 traps, 1 checked, 0 kept, 2 elided";
+  check "near miss: an i32's divTrunc by -1 (a negated literal, no fact): checked"
+    (census "function q(a: i32): i32 { return divTrunc(a, -1); }\nconsole.log(q(5));")
+    "1 traps, 1 checked, 0 kept, 0 elided";
   Printf.printf "WASM NARROW DIVISION: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

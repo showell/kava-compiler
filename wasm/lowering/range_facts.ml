@@ -38,6 +38,9 @@
      call in the body can move it. Only E's value at the test matters, so a
      limit the body writes is still sound: its range holds every value.
 
+   - a division's divisor (divisor_range): a whole literal's one value,
+     so a nonzero literal divisor needs no zero test (Narrow_division).
+
    Not proved, and why: `row * width + right` in squares needs the
    relation row * width = i - left and a bound on i + width, which
    ranges alone can't give; a chain of adds of array items (fib's
@@ -75,9 +78,10 @@ let type_range (integer_type : Kava_integers.integer_type) =
 let clamped r (bounds : range) = { low = max bounds.low (min r.low bounds.high); high = min bounds.high (max r.high bounds.low) }
 
 (* Where a proved range sits: a `+` or `-` (its Overflow trap), a
-   compound `+=` or `-=` (Compound), a step (Stepped); each keyed by its
-   node's offset, as its trap is. *)
-type site = Sum | Compound | Step
+   compound `+=` or `-=` (Compound), a step (Stepped), a division's
+   divisor (Divisor: a `%`'s, a `%=`'s, a divTrunc's or a divFloor's);
+   each keyed by its node's offset, as its trap is. *)
+type site = Sum | Compound | Step | Divisor
 
 (* A declared local's writes: the values written, and whether it is ever
    stepped up, down, or written some other way. *)
@@ -292,8 +296,12 @@ let of_program (facts : Program_facts.t) (statements : statement list) : t =
   let proved key r = Hashtbl.replace t.sites key (match Hashtbl.find_opt t.sites key with Some had -> meet had r | None -> r) in
   let site key a b ~add = match a, b with Some a, Some b -> proved key (sum_range a b ~add) | _ -> () in
   let one = Some { low = 1; high = 1 } in
+  let divisor (position : Lexer.source_position) e = Option.iter (fun r -> Hashtbl.replace t.sites (position.offset, Divisor) r) (literal_range e) in
   Tree_nodes.iter
     (function
+      | Tree_nodes.An_expression (Binary { operator = Remainder; right; position; _ }) -> divisor position right
+      | Tree_nodes.An_expression (Assign { operator = Combine Remainder; value; position; _ }) -> divisor position value
+      | Tree_nodes.An_expression (Call { callee = Name (("divTrunc" | "divFloor"), (Global _ | Undeclared), at); arguments = [ Single _; Single b ]; _ }) -> divisor at b
       | Tree_nodes.An_expression (Binary { operator = (Add | Subtract) as operator; left; right; position; _ }) ->
           site (position.offset, Sum) (expression_range t left) (expression_range t right) ~add:(operator = Add)
       | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract) as operator); value; position; _ }) ->
@@ -327,3 +335,11 @@ let is_safe t (trap : Trap.t) : bool =
       match Hashtbl.find_opt t.sites (trap.position.offset, site) with
       | Some r -> let bounds = type_range integer_type in r.low >= bounds.low && r.high <= bounds.high
       | None -> false)
+
+(* The divisor of [trap]'s division (a `%`, a `%=`, a divTrunc or a
+   divFloor), when it is a whole literal: its one value. None for any other
+   divisor or trap. Narrow_division.planned reads it. *)
+let divisor_range t (trap : Trap.t) : range option =
+  match trap.operation with
+  | Integer_trap ((Remainder | Compound Remainder_assign | Divided | Floored), _) -> Hashtbl.find_opt t.sites (trap.position.offset, Divisor)
+  | _ -> None

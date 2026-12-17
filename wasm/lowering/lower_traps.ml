@@ -23,7 +23,7 @@
    its range is tested on the f64 product: a true product past 2^53 - 1 is
    at least 2^53, a double, and rounding is monotonic, so the f64 product
    is past 2^53 - 1 exactly when the true one is. A remainder, a divTrunc
-   and a divFloor test the divisor for 0 first, then divide, as i32s where
+   and a divFloor test the divisor for 0 first (but a nonzero literal's), then divide, as i32s where
    that gives the same answers and traps (Narrow_division). A toI32 or toI64 of a
    number tests that it is whole and in range, and prints its value. An
    item's read tests its index below its array's length, and a store at
@@ -175,6 +175,27 @@ let trap_integer_type (trap : Trap.t) =
   | Integer_trap (_, integer_type) -> integer_type
   | _ -> failwith "lowering bug: an integer check on a trap of no integer type"
 
+(* A division trap's operation and its zero message: a `%`'s or a `%=`'s
+   remainder, a divTrunc's or a divFloor's quotient. *)
+let division census (trap : Trap.t) =
+  match trap.operation, census.messages trap with
+  | Integer_trap ((Remainder | Compound Remainder_assign), _), Trap_texts.Remainder_messages { zero } -> (Narrow_division.Remainder, zero)
+  | Integer_trap (((Divided | Floored) as operation), _), Trap_texts.Division_messages { overflow; zero } ->
+      (Narrow_division.Quotient { floored = (operation = Floored); overflow }, zero)
+  | _ -> failwith "lowering bug: a division trap with no division messages"
+
+(* A division trap's tests (Narrow_division.planned, the one decision),
+   from its divisor's range. *)
+let division_plan census (trap : Trap.t) =
+  let operation, _ = division census trap in
+  Narrow_division.planned (trap_integer_type trap) operation ~divisor:(Range_facts.divisor_range census.ranges trap)
+
+(* The division of the two i64s on the stack checked by [trap], its
+   outcome already recorded: written by Narrow_division with its plan. *)
+let division_written e census (trap : Trap.t) =
+  let operation, zero = division census trap in
+  Narrow_division.divided (division_writer e) operation (trap_integer_type trap) (division_plan census trap) ~zero
+
 (* `a op b` of two i64s on the stack, checked by [trap]: `+`, `-`, `*`, `%`
    and their compound assignments. *)
 let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
@@ -198,12 +219,7 @@ let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
       numeric e Numeric_op.F64_gt;
       trapped_when e (overflow_text census trap);
       local_get e a; local_get e b; numeric e Numeric_op.I64_mul
-  | Remainder, _ ->
-      let zero = match census.messages trap with
-        | Trap_texts.Remainder_messages { zero } -> zero
-        | _ -> failwith "lowering bug: a remainder trap with no remainder message"
-      in
-      Narrow_division.divided (division_writer e) Narrow_division.Remainder integer_type ~zero
+  | Remainder, _ -> division_written e census trap
   | _ -> failwith "lowering bug: a checked operator with no check"
 
 (* Whether [trap]'s check is written where it is met, at the binary
@@ -211,11 +227,16 @@ let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
    for a check that can't fire, which is left out and recorded Elided: a
    product its operands bound inside its trap's type (Small_products); a
    sum, a difference, a compound `+=` or `-=` or a step proved inside it
-   (Range_facts). The one home of that answer: Lower.binary_applied writes
+   (Range_facts); a division whose plan writes no test
+   (Narrow_division.planned: a nonzero literal divisor, and for an i32's
+   quotient one that isn't -1). The one home of that answer: Lower.binary_applied writes
    by it and If_conversion reads it, so an elision added here reaches both. *)
 let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : bool =
   match trap.operation, operator with
   | Integer_trap (Overflow, integer_type), Some Multiply -> not (Small_products.is_small census.products trap.position integer_type)
+  | Integer_trap ((Remainder | Compound Remainder_assign | Divided | Floored), _), _ ->
+      let plan = division_plan census trap in
+      plan.zero_tested || plan.overflow_tested
   | Integer_trap (Overflow, _), Some (Add | Subtract) | Integer_trap ((Compound _ | Stepped _), _), _ -> not (Range_facts.is_safe census.ranges trap)
   | _ -> true
 
@@ -223,6 +244,8 @@ let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : 
    instruction, its trap recorded Elided, since no check could fire. *)
 let elided e census trap (operator : Ast.binary_operator) =
   recorded census trap Elided;
+  if operator = Remainder then division_written e census trap
+  else
   numeric e
     (match operator with
      | Add -> Numeric_op.I64_add
@@ -240,22 +263,14 @@ let negated_checked e census trap =
   numeric e Numeric_op.I64_sub;
   range_checked e census trap (trap_integer_type trap)
 
-(* divTrunc(a, b) or divFloor(a, b) of the two i64s on the stack, checked
-   by [trap], left as an i64: written by Narrow_division, the one home of
-   the division's instructions (its zero test, an i32's overflow, and the
-   i32 path where it gives the same answers and traps). *)
-let divided_checked e census (trap : Trap.t) =
-  recorded census trap Checked;
-  let overflow, zero = match census.messages trap with
-    | Trap_texts.Division_messages { overflow; zero } -> (overflow, zero)
-    | _ -> failwith "lowering bug: a division trap with no division messages"
-  in
-  let floored = match trap.operation with
-    | Integer_trap (Floored, _) -> true
-    | Integer_trap (Divided, _) -> false
-    | _ -> failwith "lowering bug: a division checked by a trap of no division"
-  in
-  Narrow_division.divided (division_writer e) (Narrow_division.Quotient { floored; overflow }) (trap_integer_type trap) ~zero
+(* divTrunc(a, b) or divFloor(a, b) of the two i64s on the stack, by
+   [trap], left as an i64: written by Narrow_division, the one home of the
+   division's instructions (its zero test, an i32's overflow, the i32
+   path), with the tests its plan names; recorded Checked, or Elided when
+   it writes none (is_written). *)
+let divided e census (trap : Trap.t) =
+  recorded census trap (if is_written census trap None then Checked else Elided);
+  division_written e census trap
 
 (* toI32 or toI64 of the f64 on the stack: whole and in range, else the
    trap with its value; left as an i64. *)

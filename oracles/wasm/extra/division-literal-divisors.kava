@@ -1,0 +1,25 @@
+// Divisions by whole literals, which Narrow_division plans with no zero
+// test (a nonzero literal) and, for an i32's quotient, no overflow test
+// (a literal other than -1): each sign of dividend, the i32 and i64 edges,
+// `%=`, and in a function the inliner copies. Beside them the near misses
+// that keep their tests: a negated literal (no fact) and a variable.
+function r32(a: i32): i32 { return a % 7; }
+function t32(a: i32): i32 { return divTrunc(a, 1) - divTrunc(a, 3) + divTrunc(a, 3); }
+function f32(a: i32): i32 { return divFloor(a, 4); }
+function n32(a: i32): i32 { return divTrunc(a, -1); }
+function r64(a: i64): i64 { return a % 4; }
+function t64(a: i64): i64 { return divTrunc(a, 4096); }
+function f64(a: i64): i64 { return divFloor(a, 3); }
+function v64(a: i64, b: i64): i64 { return a % b; }
+function compound(a: i64): i64 { let x: i64 = a; x %= 1000; return x; }
+console.log(r32(2147483647), r32(-2147483648), r32(-7), r32(6), r32(0));
+console.log(t32(-2147483648), t32(2147483647), t32(-5), t32(5));
+console.log(f32(-2147483648), f32(2147483647), f32(-5), f32(5), f32(-4));
+console.log(n32(-2147483647), n32(7));
+console.log(r64(9007199254740991), r64(-9007199254740991), r64(-6), r64(6), r64(-2147483649));
+console.log(t64(9007199254740991), t64(-9007199254740991), t64(-4097), t64(4095), t64(-1));
+console.log(f64(9007199254740991), f64(-9007199254740991), f64(-1), f64(-3), f64(2147483648));
+console.log(v64(-9, 4), v64(9, -4), compound(-123456789), compound(123456789));
+let total: i64 = 0;
+for (let i: i64 = -20; i < 20; i++) total = total + r64(i) + t64(i * 1000) + f64(i);
+console.log(total);

@@ -23,6 +23,13 @@
    spread, so the guard is gone. The prod box divides i64s fast enough that
    the guard's test and branch cost more than they save.
 
+   Which tests a division writes is one decision, [planned], from its
+   divisor's range (Range_facts.divisor_range; a whole literal's today):
+   the zero test only when the divisor may be 0, and an I32 quotient's
+   overflow test only when it may be -1. A division with neither test
+   can't trap, and Lower_traps records it Elided; [divided] writes what
+   the plan says and never decides again.
+
    A zero divisor traps first in each, as before. A divFloor takes 1 from
    the truncated quotient when the division wasn't exact and its operands'
    signs differ: the remainder is not 0 and (remainder xor b) is negative,
@@ -32,6 +39,16 @@
 type operation =
   | Quotient of { floored : bool; overflow : string }  (* divTrunc or divFloor, with the division's overflow message *)
   | Remainder
+
+(* The tests a division writes (the header's decision). *)
+type plan = { zero_tested : bool; overflow_tested : bool }
+
+(* The plan of a division of [integer_type] by a divisor of range
+   [divisor] (None: any value of its type). *)
+let planned (integer_type : Kava_integers.integer_type) operation ~(divisor : Range_facts.range option) : plan =
+  let holds n : bool = match divisor with Some r -> r.low <= n && n <= r.high | None -> true in
+  let overflow_tested : bool = match integer_type, operation with I32, Quotient _ -> holds (-1) | _ -> false in
+  { zero_tested = holds 0; overflow_tested }
 
 (* What a division needs of the function it is written into. *)
 type writer = {
@@ -90,22 +107,24 @@ let wide w operation ~a ~b =
       numeric w Numeric_op.I64_sub
 
 (* The division of the two i64s on the stack (a under b), of
-   [integer_type], checked: left as an i64. *)
-let divided w operation (integer_type : Kava_integers.integer_type) ~zero =
+   [integer_type], with the tests [plan] names: left as an i64. *)
+let divided w operation (integer_type : Kava_integers.integer_type) (plan : plan) ~zero =
   let b = w.temporary Value_type.I64 and a = w.temporary Value_type.I64 in
   local_set w b;
   local_set w a;
-  local_get w b;
-  numeric w Numeric_op.I64_eqz;
-  w.trapped_when zero;
+  if plan.zero_tested then begin
+    local_get w b;
+    numeric w Numeric_op.I64_eqz;
+    w.trapped_when zero
+  end;
   match integer_type with
   | I32 ->
       (match operation with
-       | Quotient { overflow; _ } ->
+       | Quotient { overflow; _ } when plan.overflow_tested ->
            local_get w a; add w (Wasm_instr.I64_const (-2147483648L)); numeric w Numeric_op.I64_eq;
            local_get w b; add w (Wasm_instr.I64_const (-1L)); numeric w Numeric_op.I64_eq;
            numeric w Numeric_op.I32_and;
            w.trapped_when overflow
-       | Remainder -> ());
+       | Quotient _ | Remainder -> ());
       narrow w operation ~a ~b
   | I64 -> wide w operation ~a ~b

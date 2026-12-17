@@ -1118,7 +1118,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
         | _ -> false
       in
       match trap_found ctx at ~is_wanted with
-      | Some trap -> Lower_traps.divided_checked (emitter ctx) ctx.shared.census trap; Some Value_kind.I64
+      | Some trap -> Lower_traps.divided (emitter ctx) ctx.shared.census trap; Some Value_kind.I64
       | None -> failwith "kava bug: a division with no trap proved")
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
