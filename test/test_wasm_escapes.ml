@@ -496,15 +496,15 @@ let () =
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { if (t > 5) return G; return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `make`: returned, into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   (* The corpus's pages: campfire's and queens' frames keep the contract;
-     corner's font path (font_ready's growth of `_start`'s font arrays,
-     under a guard false after `_start`) is still refused, until corner
-     builds its fonts in `_start`. *)
+     corner's fonts are built in `_start` now, and its next refusal is
+     codes_digits' growth of its parameter, which the frames' calls give
+     only new arrays but which shares its class with REPLAY_CODES. *)
   let corpus_page name = page (read_text ("../oracles/wasm/programs/canvas/" ^ name ^ ".kava")) in
   check_text "campfire_page keeps the page contract" (corpus_page "campfire_page" ~exports:[ "buffer"; "draw" ]) "kept";
   check_text "queens_page keeps the page contract" (corpus_page "queens_page" ~exports:[ "state_numbers"; "plan_numbers" ]) "kept";
-  check_text "corner_page's lazy fonts break it"
+  check_text "corner_page's digits parameter, one class with a global"
     (corpus_page "corner_page" ~exports:[ "buffer"; "draw" ])
-    "a value made during a page's call and kept where `_start`'s values live (a push growth in `font_keep`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `codes_digits`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
   check_text "a frame storing a global's value into its own object is kept"
     (page ~exports:[ "draw" ]
        "type W = { xs: number[] };\nconst G: number[] = [1];\nfunction draw(t: number): number { const w: W = { xs: G }; return w.xs[0] + t; }\nconsole.log(draw(1));")

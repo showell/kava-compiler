@@ -45,33 +45,34 @@
 const FONT_CAP = 20; if (!(typeof FONT_CAP === "number")) $kava_fail("kava: type FONT_CAP: number failed (font.kava, line 45)");
 const FONT_GAP = 3; if (!(typeof FONT_GAP === "number")) $kava_fail("kava: type FONT_GAP: number failed (font.kava, line 46)");
 
-// The glyphs, built at the first use from font_outlines: glyph s's code is
+// The glyphs, built once by font_outlines' top-level call (below), so a
+// page's `_start` makes them and no frame grows them: glyph s's code is
 // FONT_CODES[s], and from FONT_AT[s] on FONT_DATA holds its advance, its
 // part count and each part as a point count and its points, in grid units.
 // Glyph 0 is the missing glyph's box. FONT_FAULTS gets the code of each
 // glyph whose hole found no outline to its left (an outline's mistake).
-const FONT_CODES = []; if (!((Array.isArray(FONT_CODES) && FONT_CODES.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type FONT_CODES: i32[] failed (font.kava, line 53)");
-const FONT_AT = []; if (!((Array.isArray(FONT_AT) && FONT_AT.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type FONT_AT: i64[] failed (font.kava, line 54)");
-const FONT_DATA = []; if (!((Array.isArray(FONT_DATA) && FONT_DATA.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type FONT_DATA: number[] failed (font.kava, line 55)");
-const FONT_FAULTS = []; if (!((Array.isArray(FONT_FAULTS) && FONT_FAULTS.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type FONT_FAULTS: i32[] failed (font.kava, line 56)");
+const FONT_CODES = []; if (!((Array.isArray(FONT_CODES) && FONT_CODES.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type FONT_CODES: i32[] failed (font.kava, line 54)");
+const FONT_AT = []; if (!((Array.isArray(FONT_AT) && FONT_AT.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail("kava: type FONT_AT: i64[] failed (font.kava, line 55)");
+const FONT_DATA = []; if (!((Array.isArray(FONT_DATA) && FONT_DATA.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type FONT_DATA: number[] failed (font.kava, line 56)");
+const FONT_FAULTS = []; if (!((Array.isArray(FONT_FAULTS) && FONT_FAULTS.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type FONT_FAULTS: i32[] failed (font.kava, line 57)");
 
 // Twice the signed area of a closed list of points: its sign says which
 // way round they go.
 function font_area2(pts) {
-	const n = $kava_div_i64(pts.length, 2, "`divTrunc`", "font.kava, line 61, column 17"); if (!($kava_is_i64(n))) $kava_fail("kava: type n: i64 failed (font.kava, line 61)");
-	let sum = 0; if (!(typeof sum === "number")) $kava_fail("kava: type sum: number failed (font.kava, line 62)");
-	for (let i = 0; i < n; (i = $kava_i64(i + 1, "`++`", "font.kava, line 63, column 31"), i - 1)) {
-		const j = $kava_i64(i + 1, "`+`", "font.kava, line 64, column 20") === n ? 0 : $kava_i64(i + 1, "`+`", "font.kava, line 64, column 38"); if (!($kava_is_i64(j))) $kava_fail("kava: type j: i64 failed (font.kava, line 64)");
-		sum += $kava_item(pts, ($kava_i64(2 * i, "`*`", "font.kava, line 65, column 16")), "`[]`", "font.kava, line 65, column 13") * $kava_item(pts, ($kava_i64($kava_i64(2 * j, "`*`", "font.kava, line 65, column 29") + 1, "`+`", "font.kava, line 65, column 33")), "`[]`", "font.kava, line 65, column 26") - $kava_item(pts, ($kava_i64(2 * j, "`*`", "font.kava, line 65, column 46")), "`[]`", "font.kava, line 65, column 43") * $kava_item(pts, ($kava_i64($kava_i64(2 * i, "`*`", "font.kava, line 65, column 59") + 1, "`+`", "font.kava, line 65, column 63")), "`[]`", "font.kava, line 65, column 56");
+	const n = $kava_div_i64(pts.length, 2, "`divTrunc`", "font.kava, line 62, column 17"); if (!($kava_is_i64(n))) $kava_fail("kava: type n: i64 failed (font.kava, line 62)");
+	let sum = 0; if (!(typeof sum === "number")) $kava_fail("kava: type sum: number failed (font.kava, line 63)");
+	for (let i = 0; i < n; (i = $kava_i64(i + 1, "`++`", "font.kava, line 64, column 31"), i - 1)) {
+		const j = $kava_i64(i + 1, "`+`", "font.kava, line 65, column 20") === n ? 0 : $kava_i64(i + 1, "`+`", "font.kava, line 65, column 38"); if (!($kava_is_i64(j))) $kava_fail("kava: type j: i64 failed (font.kava, line 65)");
+		sum += $kava_item(pts, ($kava_i64(2 * i, "`*`", "font.kava, line 66, column 16")), "`[]`", "font.kava, line 66, column 13") * $kava_item(pts, ($kava_i64($kava_i64(2 * j, "`*`", "font.kava, line 66, column 29") + 1, "`+`", "font.kava, line 66, column 33")), "`[]`", "font.kava, line 66, column 26") - $kava_item(pts, ($kava_i64(2 * j, "`*`", "font.kava, line 66, column 46")), "`[]`", "font.kava, line 66, column 43") * $kava_item(pts, ($kava_i64($kava_i64(2 * i, "`*`", "font.kava, line 66, column 59") + 1, "`+`", "font.kava, line 66, column 63")), "`[]`", "font.kava, line 66, column 56");
 	}
-	{ const result = sum; if (!(typeof result === "number")) $kava_fail("kava: type result: number failed (font.kava, line 60)"); return result; }
+	{ const result = sum; if (!(typeof result === "number")) $kava_fail("kava: type result: number failed (font.kava, line 61)"); return result; }
 }
 
 // Items `from` to `to` (not included) of `spec`, as their own list.
 function font_points(spec, from, to) {
-	const out = []; if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type out: number[] failed (font.kava, line 72)");
-	for (let k = from; k < to; (k = $kava_i64(k + 1, "`++`", "font.kava, line 73, column 35"), k - 1)) out.push($kava_item(spec, (k), "`[]`", "font.kava, line 73, column 52"));
-	{ const result = out; if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type result: number[] failed (font.kava, line 71)"); return result; }
+	const out = []; if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type out: number[] failed (font.kava, line 73)");
+	for (let k = from; k < to; (k = $kava_i64(k + 1, "`++`", "font.kava, line 74, column 35"), k - 1)) out.push($kava_item(spec, (k), "`[]`", "font.kava, line 74, column 52"));
+	{ const result = out; if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type result: number[] failed (font.kava, line 72)"); return result; }
 }
 
 // The outline with `hole` bridged in: the hole's leftmost point is joined
@@ -79,78 +80,78 @@ function font_points(spec, from, to) {
 // hole is walked the other way round from the outline, so nonzero winding
 // leaves it empty. Gives no list when no edge is to its left.
 function font_bridge(outline, hole) {
-	const n = $kava_div_i64(outline.length, 2, "`divTrunc`", "font.kava, line 82, column 17"); if (!($kava_is_i64(n))) $kava_fail("kava: type n: i64 failed (font.kava, line 82)");
-	const m = $kava_div_i64(hole.length, 2, "`divTrunc`", "font.kava, line 83, column 17"); if (!($kava_is_i64(m))) $kava_fail("kava: type m: i64 failed (font.kava, line 83)");
-	const flip = font_area2(outline) > 0 === font_area2(hole) > 0; if (!(typeof flip === "boolean")) $kava_fail("kava: type flip: boolean failed (font.kava, line 84)");
-	let lead = 0; if (!($kava_is_i64(lead))) $kava_fail("kava: type lead: i64 failed (font.kava, line 85)");
-	for (let k = 1; k < m; (k = $kava_i64(k + 1, "`++`", "font.kava, line 86, column 31"), k - 1)) {
-		if ($kava_item(hole, ($kava_i64(2 * k, "`*`", "font.kava, line 87, column 14")), "`[]`", "font.kava, line 87, column 11") < $kava_item(hole, ($kava_i64(2 * lead, "`*`", "font.kava, line 87, column 28")), "`[]`", "font.kava, line 87, column 25")) lead = k;
+	const n = $kava_div_i64(outline.length, 2, "`divTrunc`", "font.kava, line 83, column 17"); if (!($kava_is_i64(n))) $kava_fail("kava: type n: i64 failed (font.kava, line 83)");
+	const m = $kava_div_i64(hole.length, 2, "`divTrunc`", "font.kava, line 84, column 17"); if (!($kava_is_i64(m))) $kava_fail("kava: type m: i64 failed (font.kava, line 84)");
+	const flip = font_area2(outline) > 0 === font_area2(hole) > 0; if (!(typeof flip === "boolean")) $kava_fail("kava: type flip: boolean failed (font.kava, line 85)");
+	let lead = 0; if (!($kava_is_i64(lead))) $kava_fail("kava: type lead: i64 failed (font.kava, line 86)");
+	for (let k = 1; k < m; (k = $kava_i64(k + 1, "`++`", "font.kava, line 87, column 31"), k - 1)) {
+		if ($kava_item(hole, ($kava_i64(2 * k, "`*`", "font.kava, line 88, column 14")), "`[]`", "font.kava, line 88, column 11") < $kava_item(hole, ($kava_i64(2 * lead, "`*`", "font.kava, line 88, column 28")), "`[]`", "font.kava, line 88, column 25")) lead = k;
 	}
-	const hx = $kava_item(hole, ($kava_i64(2 * lead, "`*`", "font.kava, line 89, column 28")), "`[]`", "font.kava, line 89, column 25"); if (!(typeof hx === "number")) $kava_fail("kava: type hx: number failed (font.kava, line 89)");
-	const hy = $kava_item(hole, ($kava_i64($kava_i64(2 * lead, "`*`", "font.kava, line 90, column 28") + 1, "`+`", "font.kava, line 90, column 35")), "`[]`", "font.kava, line 90, column 25"); if (!(typeof hy === "number")) $kava_fail("kava: type hy: number failed (font.kava, line 90)");
-	let edge = -1; if (!($kava_is_i64(edge))) $kava_fail("kava: type edge: i64 failed (font.kava, line 91)");
-	let cx = -Infinity; if (!(typeof cx === "number")) $kava_fail("kava: type cx: number failed (font.kava, line 92)");
-	for (let i = 0; i < n; (i = $kava_i64(i + 1, "`++`", "font.kava, line 93, column 31"), i - 1)) {
-		const j = $kava_i64(i + 1, "`+`", "font.kava, line 94, column 20") === n ? 0 : $kava_i64(i + 1, "`+`", "font.kava, line 94, column 38"); if (!($kava_is_i64(j))) $kava_fail("kava: type j: i64 failed (font.kava, line 94)");
-		const ax = $kava_item(outline, ($kava_i64(2 * i, "`*`", "font.kava, line 95, column 32")), "`[]`", "font.kava, line 95, column 29"); if (!(typeof ax === "number")) $kava_fail("kava: type ax: number failed (font.kava, line 95)");
-		const ay = $kava_item(outline, ($kava_i64($kava_i64(2 * i, "`*`", "font.kava, line 96, column 32") + 1, "`+`", "font.kava, line 96, column 36")), "`[]`", "font.kava, line 96, column 29"); if (!(typeof ay === "number")) $kava_fail("kava: type ay: number failed (font.kava, line 96)");
-		const bx = $kava_item(outline, ($kava_i64(2 * j, "`*`", "font.kava, line 97, column 32")), "`[]`", "font.kava, line 97, column 29"); if (!(typeof bx === "number")) $kava_fail("kava: type bx: number failed (font.kava, line 97)");
-		const by = $kava_item(outline, ($kava_i64($kava_i64(2 * j, "`*`", "font.kava, line 98, column 32") + 1, "`+`", "font.kava, line 98, column 36")), "`[]`", "font.kava, line 98, column 29"); if (!(typeof by === "number")) $kava_fail("kava: type by: number failed (font.kava, line 98)");
-		const crosses = (ay <= hy && hy < by) || (by <= hy && hy < ay); if (!(typeof crosses === "boolean")) $kava_fail("kava: type crosses: boolean failed (font.kava, line 99)");
+	const hx = $kava_item(hole, ($kava_i64(2 * lead, "`*`", "font.kava, line 90, column 28")), "`[]`", "font.kava, line 90, column 25"); if (!(typeof hx === "number")) $kava_fail("kava: type hx: number failed (font.kava, line 90)");
+	const hy = $kava_item(hole, ($kava_i64($kava_i64(2 * lead, "`*`", "font.kava, line 91, column 28") + 1, "`+`", "font.kava, line 91, column 35")), "`[]`", "font.kava, line 91, column 25"); if (!(typeof hy === "number")) $kava_fail("kava: type hy: number failed (font.kava, line 91)");
+	let edge = -1; if (!($kava_is_i64(edge))) $kava_fail("kava: type edge: i64 failed (font.kava, line 92)");
+	let cx = -Infinity; if (!(typeof cx === "number")) $kava_fail("kava: type cx: number failed (font.kava, line 93)");
+	for (let i = 0; i < n; (i = $kava_i64(i + 1, "`++`", "font.kava, line 94, column 31"), i - 1)) {
+		const j = $kava_i64(i + 1, "`+`", "font.kava, line 95, column 20") === n ? 0 : $kava_i64(i + 1, "`+`", "font.kava, line 95, column 38"); if (!($kava_is_i64(j))) $kava_fail("kava: type j: i64 failed (font.kava, line 95)");
+		const ax = $kava_item(outline, ($kava_i64(2 * i, "`*`", "font.kava, line 96, column 32")), "`[]`", "font.kava, line 96, column 29"); if (!(typeof ax === "number")) $kava_fail("kava: type ax: number failed (font.kava, line 96)");
+		const ay = $kava_item(outline, ($kava_i64($kava_i64(2 * i, "`*`", "font.kava, line 97, column 32") + 1, "`+`", "font.kava, line 97, column 36")), "`[]`", "font.kava, line 97, column 29"); if (!(typeof ay === "number")) $kava_fail("kava: type ay: number failed (font.kava, line 97)");
+		const bx = $kava_item(outline, ($kava_i64(2 * j, "`*`", "font.kava, line 98, column 32")), "`[]`", "font.kava, line 98, column 29"); if (!(typeof bx === "number")) $kava_fail("kava: type bx: number failed (font.kava, line 98)");
+		const by = $kava_item(outline, ($kava_i64($kava_i64(2 * j, "`*`", "font.kava, line 99, column 32") + 1, "`+`", "font.kava, line 99, column 36")), "`[]`", "font.kava, line 99, column 29"); if (!(typeof by === "number")) $kava_fail("kava: type by: number failed (font.kava, line 99)");
+		const crosses = (ay <= hy && hy < by) || (by <= hy && hy < ay); if (!(typeof crosses === "boolean")) $kava_fail("kava: type crosses: boolean failed (font.kava, line 100)");
 		if (crosses) {
-			const x = ax + (hy - ay) * (bx - ax) / (by - ay); if (!(typeof x === "number")) $kava_fail("kava: type x: number failed (font.kava, line 101)");
+			const x = ax + (hy - ay) * (bx - ax) / (by - ay); if (!(typeof x === "number")) $kava_fail("kava: type x: number failed (font.kava, line 102)");
 			if (x <= hx && x > cx) {
 				cx = x;
 				edge = i;
 			}
 		}
 	}
-	const out = []; if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type out: number[] failed (font.kava, line 108)");
-	if (edge < 0) { const result = out; if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type result: number[] failed (font.kava, line 81)"); return result; }
-	for (let i = 0; i <= edge; (i = $kava_i64(i + 1, "`++`", "font.kava, line 110, column 35"), i - 1)) { out.push($kava_item(outline, ($kava_i64(2 * i, "`*`", "font.kava, line 110, column 60")), "`[]`", "font.kava, line 110, column 57")); out.push($kava_item(outline, ($kava_i64($kava_i64(2 * i, "`*`", "font.kava, line 110, column 86") + 1, "`+`", "font.kava, line 110, column 90")), "`[]`", "font.kava, line 110, column 83")); }
+	const out = []; if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type out: number[] failed (font.kava, line 109)");
+	if (edge < 0) { const result = out; if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type result: number[] failed (font.kava, line 82)"); return result; }
+	for (let i = 0; i <= edge; (i = $kava_i64(i + 1, "`++`", "font.kava, line 111, column 35"), i - 1)) { out.push($kava_item(outline, ($kava_i64(2 * i, "`*`", "font.kava, line 111, column 60")), "`[]`", "font.kava, line 111, column 57")); out.push($kava_item(outline, ($kava_i64($kava_i64(2 * i, "`*`", "font.kava, line 111, column 86") + 1, "`+`", "font.kava, line 111, column 90")), "`[]`", "font.kava, line 111, column 83")); }
 	out.push(cx);
 	out.push(hy);
-	for (let s = 0; s <= m; (s = $kava_i64(s + 1, "`++`", "font.kava, line 113, column 32"), s - 1)) {
-		const k = flip ? $kava_rem_i64(($kava_i64($kava_i64(lead + m, "`+`", "font.kava, line 114, column 31") - $kava_rem_i64(s , m, "`%`", "font.kava, line 114, column 39"), "`-`", "font.kava, line 114, column 35")) , m, "`%`", "font.kava, line 114, column 44") : $kava_rem_i64(($kava_i64(lead + s, "`+`", "font.kava, line 114, column 56")) , m, "`%`", "font.kava, line 114, column 61"); if (!($kava_is_i64(k))) $kava_fail("kava: type k: i64 failed (font.kava, line 114)");
-		out.push($kava_item(hole, ($kava_i64(2 * k, "`*`", "font.kava, line 115, column 19")), "`[]`", "font.kava, line 115, column 16"));
-		out.push($kava_item(hole, ($kava_i64($kava_i64(2 * k, "`*`", "font.kava, line 116, column 19") + 1, "`+`", "font.kava, line 116, column 23")), "`[]`", "font.kava, line 116, column 16"));
+	for (let s = 0; s <= m; (s = $kava_i64(s + 1, "`++`", "font.kava, line 114, column 32"), s - 1)) {
+		const k = flip ? $kava_rem_i64(($kava_i64($kava_i64(lead + m, "`+`", "font.kava, line 115, column 31") - $kava_rem_i64(s , m, "`%`", "font.kava, line 115, column 39"), "`-`", "font.kava, line 115, column 35")) , m, "`%`", "font.kava, line 115, column 44") : $kava_rem_i64(($kava_i64(lead + s, "`+`", "font.kava, line 115, column 56")) , m, "`%`", "font.kava, line 115, column 61"); if (!($kava_is_i64(k))) $kava_fail("kava: type k: i64 failed (font.kava, line 115)");
+		out.push($kava_item(hole, ($kava_i64(2 * k, "`*`", "font.kava, line 116, column 19")), "`[]`", "font.kava, line 116, column 16"));
+		out.push($kava_item(hole, ($kava_i64($kava_i64(2 * k, "`*`", "font.kava, line 117, column 19") + 1, "`+`", "font.kava, line 117, column 23")), "`[]`", "font.kava, line 117, column 16"));
 	}
 	out.push(cx);
 	out.push(hy);
-	for (let i = $kava_i64(edge + 1, "`+`", "font.kava, line 120, column 25"); i < n; (i = $kava_i64(i + 1, "`++`", "font.kava, line 120, column 38"), i - 1)) { out.push($kava_item(outline, ($kava_i64(2 * i, "`*`", "font.kava, line 120, column 63")), "`[]`", "font.kava, line 120, column 60")); out.push($kava_item(outline, ($kava_i64($kava_i64(2 * i, "`*`", "font.kava, line 120, column 89") + 1, "`+`", "font.kava, line 120, column 93")), "`[]`", "font.kava, line 120, column 86")); }
-	{ const result = out; if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type result: number[] failed (font.kava, line 81)"); return result; }
+	for (let i = $kava_i64(edge + 1, "`+`", "font.kava, line 121, column 25"); i < n; (i = $kava_i64(i + 1, "`++`", "font.kava, line 121, column 38"), i - 1)) { out.push($kava_item(outline, ($kava_i64(2 * i, "`*`", "font.kava, line 121, column 63")), "`[]`", "font.kava, line 121, column 60")); out.push($kava_item(outline, ($kava_i64($kava_i64(2 * i, "`*`", "font.kava, line 121, column 89") + 1, "`+`", "font.kava, line 121, column 93")), "`[]`", "font.kava, line 121, column 86")); }
+	{ const result = out; if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type result: number[] failed (font.kava, line 82)"); return result; }
 }
 
 function font_keep(part) {
-	FONT_DATA.push(($kava_div_i64(part.length, 2, "`divTrunc`", "font.kava, line 125, column 26")));
+	FONT_DATA.push(($kava_div_i64(part.length, 2, "`divTrunc`", "font.kava, line 126, column 26")));
 	for (const v of part) FONT_DATA.push(v);
 }
 
 // The marks in a glyph's outlines: an outline's points follow
 // FONT_OUTLINE, and a hole's, of the outline before it, FONT_HOLE (the
 // grid's coordinates never reach either).
-const FONT_OUTLINE = 100; if (!(typeof FONT_OUTLINE === "number")) $kava_fail("kava: type FONT_OUTLINE: number failed (font.kava, line 132)");
-const FONT_HOLE = -100; if (!(typeof FONT_HOLE === "number")) $kava_fail("kava: type FONT_HOLE: number failed (font.kava, line 133)");
+const FONT_OUTLINE = 100; if (!(typeof FONT_OUTLINE === "number")) $kava_fail("kava: type FONT_OUTLINE: number failed (font.kava, line 133)");
+const FONT_HOLE = -100; if (!(typeof FONT_HOLE === "number")) $kava_fail("kava: type FONT_HOLE: number failed (font.kava, line 134)");
 
 // One glyph from its outlines: `spec` is its width, then each outline and
 // hole as its mark and its points.
 function font_glyph(code, spec) {
 	FONT_CODES.push(code);
 	FONT_AT.push(FONT_DATA.length);
-	FONT_DATA.push($kava_item(spec, (0), "`[]`", "font.kava, line 140, column 21") + FONT_GAP);
-	let parts = 0; if (!(typeof parts === "number")) $kava_fail("kava: type parts: number failed (font.kava, line 141)");
+	FONT_DATA.push($kava_item(spec, (0), "`[]`", "font.kava, line 141, column 21") + FONT_GAP);
+	let parts = 0; if (!(typeof parts === "number")) $kava_fail("kava: type parts: number failed (font.kava, line 142)");
 	for (const v of spec) {
 		if (v === FONT_OUTLINE) parts += 1;
 	}
 	FONT_DATA.push(parts);
-	let part = []; if (!((Array.isArray(part) && part.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type part: number[] failed (font.kava, line 146)");
-	let i = 1; if (!($kava_is_i64(i))) $kava_fail("kava: type i: i64 failed (font.kava, line 147)");
+	let part = []; if (!((Array.isArray(part) && part.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type part: number[] failed (font.kava, line 147)");
+	let i = 1; if (!($kava_is_i64(i))) $kava_fail("kava: type i: i64 failed (font.kava, line 148)");
 	while (i < spec.length) {
-		let end = $kava_i64(i + 1, "`+`", "font.kava, line 149, column 20"); if (!($kava_is_i64(end))) $kava_fail("kava: type end: i64 failed (font.kava, line 149)");
-		while (end < spec.length && $kava_item(spec, (end), "`[]`", "font.kava, line 150, column 35") !== FONT_OUTLINE && $kava_item(spec, (end), "`[]`", "font.kava, line 150, column 65") !== FONT_HOLE) (end = $kava_i64(end + 1, "`++`", "font.kava, line 150, column 89"), end - 1);
-		const pts = font_points(spec, $kava_i64(i + 1, "`+`", "font.kava, line 151, column 45"), end); if (!((Array.isArray(pts) && pts.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type pts: number[] failed (font.kava, line 151)");
-		if ($kava_rem_i64(($kava_i64($kava_i64(end - i, "`-`", "font.kava, line 152, column 12") - 1, "`-`", "font.kava, line 152, column 16")) , 2, "`%`", "font.kava, line 152, column 21") !== 0 || pts.length < 6) FONT_FAULTS.push(code);
-		if ($kava_item(spec, (i), "`[]`", "font.kava, line 153, column 11") === FONT_OUTLINE) {
+		let end = $kava_i64(i + 1, "`+`", "font.kava, line 150, column 20"); if (!($kava_is_i64(end))) $kava_fail("kava: type end: i64 failed (font.kava, line 150)");
+		while (end < spec.length && $kava_item(spec, (end), "`[]`", "font.kava, line 151, column 35") !== FONT_OUTLINE && $kava_item(spec, (end), "`[]`", "font.kava, line 151, column 65") !== FONT_HOLE) (end = $kava_i64(end + 1, "`++`", "font.kava, line 151, column 89"), end - 1);
+		const pts = font_points(spec, $kava_i64(i + 1, "`+`", "font.kava, line 152, column 45"), end); if (!((Array.isArray(pts) && pts.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type pts: number[] failed (font.kava, line 152)");
+		if ($kava_rem_i64(($kava_i64($kava_i64(end - i, "`-`", "font.kava, line 153, column 12") - 1, "`-`", "font.kava, line 153, column 16")) , 2, "`%`", "font.kava, line 153, column 21") !== 0 || pts.length < 6) FONT_FAULTS.push(code);
+		if ($kava_item(spec, (i), "`[]`", "font.kava, line 154, column 11") === FONT_OUTLINE) {
 			if (part.length > 0) font_keep(part);
 			part = pts;
 		} else {
@@ -164,8 +165,8 @@ function font_glyph(code, spec) {
 
 // Every glyph's outlines, on the grid (x right, y down from the cap line).
 function font_outlines() {
-	const O = FONT_OUTLINE; if (!(typeof O === "number")) $kava_fail("kava: type O: number failed (font.kava, line 167)");
-	const H = FONT_HOLE; if (!(typeof H === "number")) $kava_fail("kava: type H: number failed (font.kava, line 168)");
+	const O = FONT_OUTLINE; if (!(typeof O === "number")) $kava_fail("kava: type O: number failed (font.kava, line 168)");
+	const H = FONT_HOLE; if (!(typeof H === "number")) $kava_fail("kava: type H: number failed (font.kava, line 169)");
 	// The missing glyph: a hollow box.
 	font_glyph(0, [10, O, 0, 0, 10, 0, 10, 20, 0, 20, H, 2.5, 2.5, 7.5, 2.5, 7.5, 17.5, 2.5, 17.5]);
 	font_glyph(32, [4]);
@@ -236,71 +237,67 @@ function font_outlines() {
 	font_glyph(183, [4, O, 0, 8, 4, 8, 4, 12, 0, 12]);
 }
 
-function font_ready() {
-	if (FONT_CODES.length === 0) font_outlines();
-}
+font_outlines();
 
 // The glyph for a code unit: a to z as A to Z, else the box.
 function font_slot(code) {
-	font_ready();
-	let c = code; if (!($kava_is_i32(c))) $kava_fail("kava: type c: i32 failed (font.kava, line 246)");
-	if (c >= 97 && c <= 122) c = $kava_i32(c - 32, "`-`", "font.kava, line 247, column 33");
-	for (let s = 0; s < FONT_CODES.length; (s = $kava_i64(s + 1, "`++`", "font.kava, line 248, column 47"), s - 1)) {
-		if ($kava_item(FONT_CODES, (s), "`[]`", "font.kava, line 249, column 17") === c) { const result = s; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (font.kava, line 244)"); return result; }
+	let c = code; if (!($kava_is_i32(c))) $kava_fail("kava: type c: i32 failed (font.kava, line 244)");
+	if (c >= 97 && c <= 122) c = $kava_i32(c - 32, "`-`", "font.kava, line 245, column 33");
+	for (let s = 0; s < FONT_CODES.length; (s = $kava_i64(s + 1, "`++`", "font.kava, line 246, column 47"), s - 1)) {
+		if ($kava_item(FONT_CODES, (s), "`[]`", "font.kava, line 247, column 17") === c) { const result = s; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (font.kava, line 243)"); return result; }
 	}
-	{ const result = 0; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (font.kava, line 244)"); return result; }
+	{ const result = 0; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (font.kava, line 243)"); return result; }
 }
 
 // The codes of glyphs whose holes found no outline: none when the outlines
 // are right.
 function font_faults() {
-	font_ready();
-	{ const result = FONT_FAULTS.length; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (font.kava, line 256)"); return result; }
+	{ const result = FONT_FAULTS.length; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (font.kava, line 254)"); return result; }
 }
 
 // The width of the text's ink in pixels, from its first glyph's left to
 // its last glyph's right, at cap height `size` with `spacing` (a fraction
 // of the size) between letters; a slant adds nothing.
 function font_codes_width(codes, size, spacing) {
-	if (codes.length === 0) { const result = 0; if (!(typeof result === "number")) $kava_fail("kava: type result: number failed (font.kava, line 264)"); return result; }
-	let units = 0; if (!(typeof units === "number")) $kava_fail("kava: type units: number failed (font.kava, line 266)");
-	for (const c of codes) units += $kava_item(FONT_DATA, ($kava_item(FONT_AT, (font_slot(c)), "`[]`", "font.kava, line 267, column 51")), "`[]`", "font.kava, line 267, column 43");
-	{ const result = (units - FONT_GAP) * size / FONT_CAP + spacing * size * ($kava_i64(codes.length - 1, "`-`", "font.kava, line 268, column 87")); if (!(typeof result === "number")) $kava_fail("kava: type result: number failed (font.kava, line 264)"); return result; }
+	if (codes.length === 0) { const result = 0; if (!(typeof result === "number")) $kava_fail("kava: type result: number failed (font.kava, line 261)"); return result; }
+	let units = 0; if (!(typeof units === "number")) $kava_fail("kava: type units: number failed (font.kava, line 263)");
+	for (const c of codes) units += $kava_item(FONT_DATA, ($kava_item(FONT_AT, (font_slot(c)), "`[]`", "font.kava, line 264, column 51")), "`[]`", "font.kava, line 264, column 43");
+	{ const result = (units - FONT_GAP) * size / FONT_CAP + spacing * size * ($kava_i64(codes.length - 1, "`-`", "font.kava, line 265, column 87")); if (!(typeof result === "number")) $kava_fail("kava: type result: number failed (font.kava, line 261)"); return result; }
 }
 
 // The text's polygons onto `out`, its first capital's top left at (x, y).
 function font_codes_draw(codes, x, y, style, out) {
-	const k = style.size / FONT_CAP; if (!(typeof k === "number")) $kava_fail("kava: type k: number failed (font.kava, line 273)");
-	let pen = x; if (!(typeof pen === "number")) $kava_fail("kava: type pen: number failed (font.kava, line 274)");
+	const k = style.size / FONT_CAP; if (!(typeof k === "number")) $kava_fail("kava: type k: number failed (font.kava, line 270)");
+	let pen = x; if (!(typeof pen === "number")) $kava_fail("kava: type pen: number failed (font.kava, line 271)");
 	for (const c of codes) {
-		const at = $kava_item(FONT_AT, (font_slot(c)), "`[]`", "font.kava, line 276, column 26"); if (!($kava_is_i64(at))) $kava_fail("kava: type at: i64 failed (font.kava, line 276)");
-		const parts = $kava_to_i64($kava_item(FONT_DATA, ($kava_i64(at + 1, "`+`", "font.kava, line 277, column 41")), "`[]`", "font.kava, line 277, column 37"), "font.kava, line 277, column 22"); if (!($kava_is_i64(parts))) $kava_fail("kava: type parts: i64 failed (font.kava, line 277)");
-		let p = $kava_i64(at + 2, "`+`", "font.kava, line 278, column 19"); if (!($kava_is_i64(p))) $kava_fail("kava: type p: i64 failed (font.kava, line 278)");
-		for (let q = 0; q < parts; (q = $kava_i64(q + 1, "`++`", "font.kava, line 279, column 36"), q - 1)) {
-			const n = $kava_to_i64($kava_item(FONT_DATA, (p), "`[]`", "font.kava, line 280, column 34"), "font.kava, line 280, column 19"); if (!($kava_is_i64(n))) $kava_fail("kava: type n: i64 failed (font.kava, line 280)");
-			const pts = []; if (!((Array.isArray(pts) && pts.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type pts: number[] failed (font.kava, line 281)");
-			for (let v = 0; v < n; (v = $kava_i64(v + 1, "`++`", "font.kava, line 282, column 33"), v - 1)) {
-				const gx = $kava_item(FONT_DATA, ($kava_i64($kava_i64(p + 1, "`+`", "font.kava, line 283, column 36") + $kava_i64(2 * v, "`*`", "font.kava, line 283, column 44"), "`+`", "font.kava, line 283, column 40")), "`[]`", "font.kava, line 283, column 33"); if (!(typeof gx === "number")) $kava_fail("kava: type gx: number failed (font.kava, line 283)");
-				const gy = $kava_item(FONT_DATA, ($kava_i64($kava_i64(p + 2, "`+`", "font.kava, line 284, column 36") + $kava_i64(2 * v, "`*`", "font.kava, line 284, column 44"), "`+`", "font.kava, line 284, column 40")), "`[]`", "font.kava, line 284, column 33"); if (!(typeof gy === "number")) $kava_fail("kava: type gy: number failed (font.kava, line 284)");
+		const at = $kava_item(FONT_AT, (font_slot(c)), "`[]`", "font.kava, line 273, column 26"); if (!($kava_is_i64(at))) $kava_fail("kava: type at: i64 failed (font.kava, line 273)");
+		const parts = $kava_to_i64($kava_item(FONT_DATA, ($kava_i64(at + 1, "`+`", "font.kava, line 274, column 41")), "`[]`", "font.kava, line 274, column 37"), "font.kava, line 274, column 22"); if (!($kava_is_i64(parts))) $kava_fail("kava: type parts: i64 failed (font.kava, line 274)");
+		let p = $kava_i64(at + 2, "`+`", "font.kava, line 275, column 19"); if (!($kava_is_i64(p))) $kava_fail("kava: type p: i64 failed (font.kava, line 275)");
+		for (let q = 0; q < parts; (q = $kava_i64(q + 1, "`++`", "font.kava, line 276, column 36"), q - 1)) {
+			const n = $kava_to_i64($kava_item(FONT_DATA, (p), "`[]`", "font.kava, line 277, column 34"), "font.kava, line 277, column 19"); if (!($kava_is_i64(n))) $kava_fail("kava: type n: i64 failed (font.kava, line 277)");
+			const pts = []; if (!((Array.isArray(pts) && pts.every(($kava_item_1) => typeof $kava_item_1 === "number")))) $kava_fail("kava: type pts: number[] failed (font.kava, line 278)");
+			for (let v = 0; v < n; (v = $kava_i64(v + 1, "`++`", "font.kava, line 279, column 33"), v - 1)) {
+				const gx = $kava_item(FONT_DATA, ($kava_i64($kava_i64(p + 1, "`+`", "font.kava, line 280, column 36") + $kava_i64(2 * v, "`*`", "font.kava, line 280, column 44"), "`+`", "font.kava, line 280, column 40")), "`[]`", "font.kava, line 280, column 33"); if (!(typeof gx === "number")) $kava_fail("kava: type gx: number failed (font.kava, line 280)");
+				const gy = $kava_item(FONT_DATA, ($kava_i64($kava_i64(p + 2, "`+`", "font.kava, line 281, column 36") + $kava_i64(2 * v, "`*`", "font.kava, line 281, column 44"), "`+`", "font.kava, line 281, column 40")), "`[]`", "font.kava, line 281, column 33"); if (!(typeof gy === "number")) $kava_fail("kava: type gy: number failed (font.kava, line 281)");
 				pts.push(pen + (gx + style.slant * (FONT_CAP - gy)) * k);
 				pts.push(y + gy * k);
 			}
 			out.push({ pts: pts, r: style.r, g: style.g, b: style.b, a: style.a, add: style.add, layer: style.layer, depth: style.depth });
-			p = $kava_i64(p + ( $kava_i64(1 + $kava_i64(2 * n, "`*`", "font.kava, line 289, column 15"), "`+`", "font.kava, line 289, column 11")), "`+=`", "font.kava, line 289, column 6");
+			p = $kava_i64(p + ( $kava_i64(1 + $kava_i64(2 * n, "`*`", "font.kava, line 286, column 15"), "`+`", "font.kava, line 286, column 11")), "`+=`", "font.kava, line 286, column 6");
 		}
-		pen += $kava_item(FONT_DATA, (at), "`[]`", "font.kava, line 291, column 19") * k + style.spacing * style.size;
+		pen += $kava_item(FONT_DATA, (at), "`[]`", "font.kava, line 288, column 19") * k + style.spacing * style.size;
 	}
 }
 
 // A string's UTF-16 code units, for the two above.
 function font_codes(text) {
-	const out = []; if (!((Array.isArray(out) && out.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type out: i32[] failed (font.kava, line 297)");
-	for (let i = 0; i < text.length; (i = $kava_i64(i + 1, "`++`", "font.kava, line 298, column 41"), i - 1)) out.push($kava_to_i32(text.charCodeAt(i), "font.kava, line 298, column 54"));
-	{ const result = out; if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type result: i32[] failed (font.kava, line 296)"); return result; }
+	const out = []; if (!((Array.isArray(out) && out.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type out: i32[] failed (font.kava, line 294)");
+	for (let i = 0; i < text.length; (i = $kava_i64(i + 1, "`++`", "font.kava, line 295, column 41"), i - 1)) out.push($kava_to_i32(text.charCodeAt(i), "font.kava, line 295, column 54"));
+	{ const result = out; if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail("kava: type result: i32[] failed (font.kava, line 293)"); return result; }
 }
 
 function font_width(text, size, spacing) {
-	{ const result = font_codes_width(font_codes(text), size, spacing); if (!(typeof result === "number")) $kava_fail("kava: type result: number failed (font.kava, line 302)"); return result; }
+	{ const result = font_codes_width(font_codes(text), size, spacing); if (!(typeof result === "number")) $kava_fail("kava: type result: number failed (font.kava, line 299)"); return result; }
 }
 
 function font_draw(text, x, y, style, out) {

@@ -1,7 +1,7 @@
 oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava	24590 bytes, md5 20efc1565e5d424b8520c61f1876ca8d
 oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava	22992 bytes, md5 64b09bac465df64eed2d52f58d5203fb
 oracles/wasm/programs/canvas/campfire_digest.kava	172481 bytes, md5 a0b6672ddceea140309247ffaeedc43f
-oracles/wasm/programs/canvas/corner_digest.kava	303647 bytes, md5 17abfe81b4091dad02670de2cfe82507
+oracles/wasm/programs/canvas/corner_digest.kava	303895 bytes, md5 bd6b4488a99179e1d11396079c97da4e
 oracles/wasm/programs/canvas/queens_digest.kava	80076 bytes, md5 1f60f4a759539251aada884218611af3
 oracles/wasm/programs/kava/tests/wasm/array-arguments.kava	20198 bytes, md5 6c7377d8f5e647ba767421d27d892689
 oracles/wasm/programs/kava/tests/wasm/array-booleans.kava	20129 bytes, md5 1a8881057529a0cfbc6829c6e95a8216

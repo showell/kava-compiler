@@ -45,7 +45,8 @@ type FontPolygon = { pts: number[], r: number, g: number, b: number, a: number, 
 const FONT_CAP: number = 20;
 const FONT_GAP: number = 3;
 
-// The glyphs, built at the first use from font_outlines: glyph s's code is
+// The glyphs, built once by font_outlines' top-level call (below), so a
+// page's `_start` makes them and no frame grows them: glyph s's code is
 // FONT_CODES[s], and from FONT_AT[s] on FONT_DATA holds its advance, its
 // part count and each part as a point count and its points, in grid units.
 // Glyph 0 is the missing glyph's box. FONT_FAULTS gets the code of each
@@ -236,13 +237,10 @@ function font_outlines(): void {
 	font_glyph(183, [4, O, 0, 8, 4, 8, 4, 12, 0, 12]);
 }
 
-function font_ready(): void {
-	if (FONT_CODES.length === 0) font_outlines();
-}
+font_outlines();
 
 // The glyph for a code unit: a to z as A to Z, else the box.
 function font_slot(code: i32): i64 {
-	font_ready();
 	let c: i32 = code;
 	if (c >= 97 && c <= 122) c = c - 32;
 	for (let s: i64 = 0; s < FONT_CODES.length; s++) {
@@ -254,7 +252,6 @@ function font_slot(code: i32): i64 {
 // The codes of glyphs whose holes found no outline: none when the outlines
 // are right.
 function font_faults(): i64 {
-	font_ready();
 	return FONT_FAULTS.length;
 }
 
