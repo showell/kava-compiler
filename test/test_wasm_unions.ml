@@ -87,6 +87,21 @@ let () =
     "{len, tag} -> reference: a literal in a place the allow-list doesn't name (4:3) / compiled"
 
 let () =
+  (* Arrays of unions, and of records holding one, hold their items inline
+     (Value_records' rule 6), beside an array a method makes hold objects. *)
+  let dump text =
+    let read, facts, _ = analysed text in
+    String.trim (Value_records.dump (Value_records.of_program read facts))
+  in
+  let pens = "type Pen = { x: number, last: Fit };\n" ^ fit in
+  check_text "an array of unions and an array of records holding one: inline"
+    (dump (pens ^ main_of "  const fs: Fit[] = [{ tag: \"NoRoom\" }];\n  fs.push({ tag: \"Prefix\", len: 2 });\n  const ps: Pen[] = [];\n  for (const f of fs) ps.push({ x: 1, last: f });\n  fs[0] = ps[1].last;\n  const l = fs[0];\n  console.log(l.tag === \"Prefix\" ? l.len : 0, ps.length);\n"))
+    "{last, x} -> value\n{len, tag} -> value";
+  check_text "near miss: an array of unions given unshift holds objects"
+    (dump (fit ^ main_of "  const fs: Fit[] = [{ tag: \"NoRoom\" }];\n  fs.push({ tag: \"Prefix\", len: 2 });\n  fs.unshift({ tag: \"Prefix\", len: 5 });\n  const l = fs[0];\n  console.log(l.tag === \"Prefix\" ? l.len : 0);\n"))
+    "{len, tag} -> value; its arrays hold objects: a use of its array rule 6 doesn't name (5:3)"
+
+let () =
   (* The lowering's refusals, each beside its near miss. *)
   let k = "const k: Fit = { tag: \"NoRoom\" };\n" in
   check_text "printing a union" (outcome (fit ^ k ^ "console.log(k);\n")) "printing an object";

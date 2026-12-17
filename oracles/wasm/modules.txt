@@ -275,7 +275,9 @@ oracles/wasm/extra/trap-to-i64.kava	13549 bytes, md5 639f2327c93f0e4236f5e289633
 oracles/wasm/extra/trap-unroll-zero-item.kava	17824 bytes, md5 4238893c93b4cca777a477db476defdd
 oracles/wasm/extra/trap-wrapped-remainder-zero.kava	17934 bytes, md5 a8867c435b6e54f41e89cf9a15da10f7
 oracles/wasm/extra/typed-answer-arithmetic.kava	18893 bytes, md5 0af59f4e5469d985b7636c668570848b
+oracles/wasm/extra/unions-containers.kava	30042 bytes, md5 045f13ff841f82525dca1d1665b781f6
 oracles/wasm/extra/unions-locals.kava	20450 bytes, md5 9c037f7ce0b26261af192a46f0d951f5
+oracles/wasm/extra/unions-memory.kava	18631 bytes, md5 eced4049c47c5dbe9f4bbbd43f127f84
 oracles/wasm/extra/unroll-items.kava	25680 bytes, md5 5f2c3cc934a6f675553340d75e63ed63
 oracles/wasm/extra/value-records-boxed-copy.kava	18779 bytes, md5 d82013a2bb158b265a69cb3bdb15a350
 oracles/wasm/extra/value-records-inline.kava	30054 bytes, md5 33009edd9a7cc41cfe68ac9b6fe6eeaf

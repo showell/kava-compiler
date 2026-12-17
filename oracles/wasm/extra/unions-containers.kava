@@ -1,0 +1,76 @@
+// unions-containers.kava: tagged unions on wasm held by records and arrays:
+// a union field of a record of scalars (its slots among the record's), an
+// array of unions laid out inline (Value_records' inline arrays: pushed,
+// walked by for-of, read and stored by index, sliced, passed and
+// returned), an array of records holding a union, and a union in a record
+// with a string (a reference record, whose field holds the union as an
+// object) and in a Map's value (a reference set, objects throughout). Each
+// line node's over the strip.
+type Prev = { tag: "LineStart" } | { tag: "After", char: i32 };
+type Pen = { x: number, prev: Prev };
+type Piece = { tag: "Word", start: i64, len: i64, width: number, last: boolean } | { tag: "Break", start: i64 };
+type Fit = { tag: "NoRoom" } | { tag: "Prefix", len: i64 };
+type Named = { name: string, fit: Fit };
+
+function penByte(pen: Pen, byte: i32): Pen {
+  const prev = pen.prev;
+  const kerned = prev.tag === "LineStart" ? pen.x : pen.x + toNumber(prev.char) / 100;
+  return { x: kerned + 1.5, prev: { tag: "After", char: byte } };
+}
+
+function pieces(text: string): Piece[] {
+  const out: Piece[] = [];
+  let start: i64 = 0;
+  for (let i: i64 = 0; i < text.length; i++) {
+    if (text.charCodeAt(i) === 10) {
+      out.push({ tag: "Word", start, len: i - start, width: toNumber(i - start) * 1.25, last: false });
+      out.push({ tag: "Break", start: i + 1 });
+      start = i + 1;
+    }
+  }
+  out.push({ tag: "Word", start, len: text.length - start, width: 0.5, last: true });
+  return out;
+}
+
+function widths(ps: Piece[]): number {
+  let total: number = 0;
+  for (const piece of ps) {
+    if (piece.tag === "Word") total = total + piece.width + (piece.last ? 100 : 0);
+  }
+  return total;
+}
+
+function lengthOf(fit: Fit): i64 {
+  return fit.tag === "Prefix" ? fit.len : -1;
+}
+
+function main(): void {
+  let pen: Pen = { x: 0, prev: { tag: "LineStart" } };
+  const text = "AV To Ty";
+  const pens: Pen[] = [];
+  for (let i: i64 = 0; i < text.length; i++) {
+    pen = penByte(pen, toI32(text.charCodeAt(i)));
+    pens.push(pen);
+  }
+  const third = pens[2].prev;
+  console.log(pen.x, pen.prev.tag === "After", third.tag === "After" ? third.char : 0, pens.length);
+  const ps = pieces("line one\nline two\nend");
+  let breaks: i64 = 0;
+  for (const piece of ps) {
+    if (piece.tag === "Break") breaks = breaks + piece.start;
+  }
+  console.log(widths(ps), breaks, ps.length);
+  ps[1] = { tag: "Word", start: 99, len: 1, width: 7.25, last: false };
+  const first = ps[0];
+  const head = ps.slice(0, 2);
+  console.log(widths(ps), first.tag === "Word" ? first.len : -1, widths(head), head.length);
+  const named: Named[] = [{ name: "a", fit: { tag: "Prefix", len: 4 } }, { name: "b", fit: { tag: "NoRoom" } }];
+  let lens: i64 = 0;
+  for (const n of named) lens = lens + lengthOf(n.fit);
+  const m: Map<string, Fit> = new Map();
+  m.set("x", { tag: "Prefix", len: 30 });
+  m.set("y", { tag: "NoRoom" });
+  console.log(lens, named[1].name, lengthOf(m.get("x")) + lengthOf(m.get("y")));
+}
+
+main();

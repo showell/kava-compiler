@@ -1,0 +1,31 @@
+// unions-memory.kava: a million rounds that make unions in locals, a
+// record's field and an array's items; a union holds no heap (its record
+// is scalars, kept as slots), so only the round's array takes blocks, and
+// the run's pages are held (unions-memory.kava.wasm-pages).
+type Fit = { tag: "NoRoom" } | { tag: "Prefix", len: i64 };
+type Pen = { x: number, last: Fit };
+
+function fitted(n: i64): Fit {
+  return n % 3 === 0 ? { tag: "NoRoom" } : { tag: "Prefix", len: n };
+}
+
+function stepped(pen: Pen, n: i64): Pen {
+  const last = pen.last;
+  const add: number = last.tag === "Prefix" ? toNumber(last.len % 7) : 0.5;
+  return { x: pen.x + add, last: fitted(n) };
+}
+
+function main(): void {
+  let pen: Pen = { x: 0, last: { tag: "NoRoom" } };
+  let held: i64 = 0;
+  for (let round: i64 = 0; round < 1000000; round++) {
+    pen = stepped(pen, round);
+    const fits: Fit[] = [fitted(round), fitted(round + 1)];
+    for (const f of fits) {
+      if (f.tag === "Prefix") held = held + 1;
+    }
+  }
+  console.log(pen.x, held);
+}
+
+main();
