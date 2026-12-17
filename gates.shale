@@ -499,6 +499,18 @@ function string_drop_class(misses)
   if held_in(misses, "STRING_DROP_CLASS", r.out, STRING_DROP_CLASS) then print("ok   3 " .. STRING_DROP_CLASS .. " (" .. r.ms .. " ms)") end
 end
 
+-- Gate 3's fire checks (scripts/fire_checks.shale), that the optimizations
+-- won still fire: the script failing stops the run; its line, FIRE_CHECKS,
+-- held.
+function fire_checks(misses)
+  local r = run({"shale", "scripts/fire_checks.shale"}, {timeout_ms = 120000, tail = 40})
+  if r.ended ~= "exit" or r.code ~= 0 then
+    print(r.out)
+    fail(WHO .. ": 3 fire checks failed (above)")
+  end
+  if held_in(misses, "FIRE_CHECKS", r.out, FIRE_CHECKS) then print("ok   3 " .. FIRE_CHECKS .. " (" .. r.ms .. " ms)") end
+end
+
 -- Gate 3's x86 checks: each script's line held exactly.
 function x86_checks(misses)
   for check in {{script = "scripts/x86_encodings.shale", name = "X86_ENCODINGS", line = X86_ENCODINGS}, {script = "scripts/x86_programs_compare.shale", name = "X86_RUNS", line = X86_RUNS}} do
@@ -594,6 +606,7 @@ function gate_three(misses)
   wasm_programs(misses)
   wasm_no_crashes(misses)
   string_drop_class(misses)
+  fire_checks(misses)
   x86_checks(misses)
   -- The browser targets (scripts/browser_targets.shale): the compares and
   -- two unit tests built for js_of_ocaml (32-bit int) and wasm_of_ocaml

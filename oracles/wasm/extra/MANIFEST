@@ -33,6 +33,9 @@ exports-arrays.kava
 exports-integers.kava
 exports-numbers.kava
 fc-combine.kava
+fire-division-constant.kava
+fire-division-variable.kava
+fire-inline-sites.kava
 for-of-written.kava
 if-conversion-arms.kava
 if-conversion-guarded-traps.kava

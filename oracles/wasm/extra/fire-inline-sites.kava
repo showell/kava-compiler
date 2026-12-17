@@ -1,0 +1,10 @@
+// The inliner decides per call site (lowering_facts/inlining.ml), held by
+// scripts/fire_checks.shale: g is past the small tier (77 nodes) and
+// within the largest hot callee (160), so its loop site, a hot one, is
+// copied, and its straight site, a cold one, stays a call. g's
+// `a * 7919` marks its body wherever it is copied.
+function g(a: i64): i64 { return a * 7919 + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a; }
+
+let t: i64 = g(1);
+for (let i: i64 = 0; i < 10; i++) t = t + g(i);
+console.log(t);

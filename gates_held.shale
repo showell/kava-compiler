@@ -171,7 +171,10 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- 325 + 2 = 327, 321 + 2 = 323: c-for-update.kava and c-global-update.kava,
 -- the third re-review's (a field's and a global's compound assignment as a
 -- for's update, its right side dropping it); the same four.
-const WASM_RUNS = "WASM RUNS: 323 of 327 run and match; 4 refused not compiled yet; 0 differ"
+-- 327 + 3 = 330, 323 + 3 = 326: the fire checks' plants
+-- (fire-division-constant, fire-division-variable, fire-inline-sites;
+-- scripts/fire_checks.shale reads their modules); the same four.
+const WASM_RUNS = "WASM RUNS: 326 of 330 run and match; 4 refused not compiled yet; 0 differ"
 -- Gate 3's x86 lines (the x86 design's X1): the encoder held to GNU as and
 -- objdump both ways (scripts/x86_encodings.shale), and the programs with a
 -- `.wasm-run` oracle compiled to executables, run and held to it
@@ -182,7 +185,9 @@ const X86_ENCODINGS = "X86 ENCODINGS: 1780 of 1780 assembled by as to our bytes;
 -- 306 + 14 + 4 + 1 + 2 = 327: the string-counts lane's fourteen plants, the
 -- re-review's four, fc-combine.kava and the third re-review's two
 -- (WASM_RUNS names them), each refused not compiled yet.
-const X86_RUNS = "X86 RUNS: 1 of 327 run and match; 326 refused not compiled yet; 0 differ"
+-- 327 + 3 = 330: the fire checks' three plants (WASM_RUNS names them), each
+-- refused not compiled yet.
+const X86_RUNS = "X86 RUNS: 1 of 330 run and match; 329 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -221,8 +226,9 @@ const WASM_PAGES = "PAGES: 79 of 81 at or below Roc; 2 above (array-free.kava, o
 -- and unions-memory.kava.
 -- 302 + 14 = 316: the string-counts lane's fourteen plants. 316 + 4 = 320:
 -- the re-review's four. 320 + 1 = 321: fc-combine.kava. 321 + 2 = 323:
--- c-for-update.kava and c-global-update.kava.
-const WASM_POISONED = "POISONED: 323 of 323 run and match under the poisoned free"
+-- c-for-update.kava and c-global-update.kava. 323 + 3 = 326: the fire
+-- checks' three plants.
+const WASM_POISONED = "POISONED: 326 of 326 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -279,8 +285,9 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- and unions-memory.kava.
 -- 1513 + 14 = 1527: the string-counts lane's fourteen plants. 1527 + 4 =
 -- 1531: the re-review's four. 1531 + 1 = 1532: fc-combine.kava. 1532 + 2 =
--- 1534: c-for-update.kava and c-global-update.kava.
-const WASM_NO_CRASHES = "NO CRASHES: 1534 of 1534 programs kava accepts compile or are refused by name"
+-- 1534: c-for-update.kava and c-global-update.kava. 1534 + 3 = 1537: the
+-- fire checks' three plants.
+const WASM_NO_CRASHES = "NO CRASHES: 1537 of 1537 programs kava accepts compile or are refused by name"
 -- The string counts' class check (scripts/string_drop_class.shale): a string
 -- read, then dropped by something evaluated before the read is used, in
 -- every position the language reads a string in, each program compiled
@@ -292,6 +299,14 @@ const WASM_NO_CRASHES = "NO CRASHES: 1534 of 1534 programs kava accepts compile 
 -- the third re-review's) for the 4 that can be assigned, 12; the two for-of
 -- appends, 2. 222 + 12 + 2 = 236.
 const STRING_DROP_CLASS = "STRING DROP CLASS: 7 of 7 programs (236 positions) run and match, plain and poisoned"
+-- The fire checks (scripts/fire_checks.shale): that the optimizations won
+-- still fire, read from the wasm of three plants under oracles/wasm/extra,
+-- both sides of each boundary. The division guard (Narrow_division.planned):
+-- a constant divisor (a literal, an unrolled copy's item) is a plain i64
+-- division, a variable one guarded. Per-site inlining (Inlining.decided): one
+-- callee copied at its hot site and called at its cold one. 2 optimizations,
+-- 2 facts each.
+const FIRE_CHECKS = "FIRE CHECKS: 2 of 2 optimizations fire (4 facts)"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -381,7 +396,11 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- four's. 2968 + 1 = 2969 recorded (634 + 1 = 635 elided): fc-combine.kava's
 -- one. 2969 + 2 = 2971 recorded (2133 + 2 = 2135 checked): c-for-update.kava's
 -- and c-global-update.kava's one each. Kept unchanged.
-const WASM_TRAPS = "TRAPS: 2971 of 2971 recorded; 2135 checked, 201 kept; 0 moved, 635 elided"
+-- 2971 + 57 = 3028 recorded (2135 + 52 = 2187 checked, 635 + 5 = 640
+-- elided): the fire checks' plants, fire-division-constant.kava's 5 (3
+-- checked, 2 elided), fire-division-variable.kava's 5 (3, 2) and
+-- fire-inline-sites.kava's 47 (46, 1). Kept unchanged.
+const WASM_TRAPS = "TRAPS: 3028 of 3028 recorded; 2187 checked, 201 kept; 0 moved, 640 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold

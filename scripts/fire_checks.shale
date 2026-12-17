@@ -1,0 +1,117 @@
+-- fire_checks.shale: that the optimizations already won still fire, read
+-- from the modules the wasm lowering writes. The races decide whether an
+-- optimization is worth having; this holds that a won one has not quietly
+-- come undone. From the repository's root:
+--
+--   shale scripts/fire_checks.shale
+--
+-- It builds commands/kava_to_wasm.exe, compiles each plant below into a
+-- fresh scratch folder, reads each module's text by wasm-dis (binaryen;
+-- the module's name section names its functions) and holds each fact
+-- exactly, both sides of each boundary:
+--
+--   division guard (wasm/lowering/narrow_division.ml, planned), by the
+--   divisor's kind (docs/RACES.md, "Division guard re-decided by the
+--   divisor's kind"):
+--     constant  oracles/wasm/extra/fire-division-constant.kava: main's 4
+--               divisions, by a literal and by each unrolled copy's item,
+--               are 4 i64.div_s and no i32.div_s (no guard);
+--     variable  oracles/wasm/extra/fire-division-variable.kava: main's
+--               division by a variable is guarded: 1 i64.div_s and the
+--               guard's 1 i32.div_s.
+--   per-site inlining (lowering_facts/inlining.ml, decided; docs/RACES.md,
+--   "after wrapped remainders and per-site inlining"), in
+--   oracles/wasm/extra/fire-inline-sites.kava, one callee g between the
+--   small tier and the largest hot callee:
+--     hot site   _start holds g's body (its marker, `i64.const 7919`) once,
+--                the loop's copy;
+--     cold site  _start calls g exactly once, the straight site.
+--
+-- A fact is a count of what the code does (an instruction, a call), never
+-- a time. It prints `FIRE CHECKS: 2 of 2 optimizations fire (4 facts)`,
+-- or each fact that broke, by its optimization and side, and fails.
+
+const WHO = "scripts/fire_checks.shale"
+const PLANTS = "oracles/wasm/extra"
+
+-- The module's text of the plant [name] (no .kava), compiled into [folder].
+function module_text(name, folder)
+  local out = folder .. "/" .. name .. ".wasm"
+  must(run({"dune", "exec", "--root", ".", "--no-build", "./commands/kava_to_wasm.exe", "--", PLANTS .. "/" .. name .. ".kava", real(out)}, {timeout_ms = 30000, tail = 20}))
+  return must(run({"wasm-dis", real(out)}, {timeout_ms = 30000, whole = 16000000})).out
+end
+
+-- The text of the function [name] in a module's text: its ` (func $name`
+-- line to the next function's. It fails when the module has no such
+-- function, since then no fact about it can be read.
+function function_text(text, name, plant)
+  local ls = lines(text)
+  local body = {}
+  local inside = false
+  for l in ls do
+    if starts_with(l, " (func ") then
+      if inside then break end
+      inside = l == " (func $" .. name or starts_with(l, " (func $" .. name .. " ")
+    end
+    if inside then push(body, l) end
+  end
+  if #body == 0 then fail(WHO .. ": " .. plant .. "'s module holds no function $" .. name .. " (renamed? the plant changed?)") end
+  return join(body, "\n")
+end
+
+-- How many lines of [text] hold the literal [needle].
+function held(text, needle)
+  local n = 0
+  for l in lines(text) do
+    if contains(l, needle) then n = n + 1 end
+  end
+  return n
+end
+
+-- How many lines of [text] call the function [name]: `(call $name`,
+-- its arguments on the lines below or after a space.
+function calls(text, name)
+  local n = 0
+  for l in lines(text) do
+    local t = trim(l)
+    if t == "(call $" .. name or starts_with(t, "(call $" .. name .. " ") or starts_with(t, "(call $" .. name .. ")") then n = n + 1 end
+  end
+  return n
+end
+
+-- One fact: [got] must be [want]; a broken one is pushed onto [broken].
+function fact(broken, what, got, want)
+  if got ~= want then push(broken, what .. ": " .. got .. ", not " .. want) end
+  return nil
+end
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./commands/kava_to_wasm.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "fire-checks")
+  local broken = {}
+  local facts = 0
+
+  local constant = function_text(module_text("fire-division-constant", folder), "main", "fire-division-constant")
+  fact(broken, "division guard, constant divisor: main's i64.div_s", held(constant, "(i64.div_s"), 4)
+  fact(broken, "division guard, constant divisor: main's i32.div_s (the guard's path)", held(constant, "(i32.div_s"), 0)
+  facts = facts + 1
+  local variable = function_text(module_text("fire-division-variable", folder), "main", "fire-division-variable")
+  fact(broken, "division guard, variable divisor: main's i64.div_s", held(variable, "(i64.div_s"), 1)
+  fact(broken, "division guard, variable divisor: main's i32.div_s (the guard's path)", held(variable, "(i32.div_s"), 1)
+  facts = facts + 1
+
+  local start = function_text(module_text("fire-inline-sites", folder), "_start", "fire-inline-sites")
+  fact(broken, "inlining, hot site: g's body (i64.const 7919) copied into _start", held(start, "(i64.const 7919)"), 1)
+  facts = facts + 1
+  fact(broken, "inlining, cold site: _start's calls of g", calls(start, "g"), 1)
+  facts = facts + 1
+
+  if #broken > 0 then
+    for b in broken do print("broken: " .. b) end
+    fail(WHO .. ": " .. #broken .. " fire facts broke (above): an optimization no longer fires as it did")
+  end
+  print("FIRE CHECKS: 2 of 2 optimizations fire (" .. facts .. " facts)")
+  return nil
+end
+
+main()

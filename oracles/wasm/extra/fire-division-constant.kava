@@ -1,0 +1,15 @@
+// Divisions by a divisor the wasm carries as a constant
+// (Narrow_division.planned), held by scripts/fire_checks.shale: by a whole
+// literal, and by each unrolled copy's item (Unrolled_loops), as nibble
+// divides. Each is a plain i64 division, with no run-time guard taking an
+// i32 path.
+function main(): void {
+  const ds: i64[] = [3, 5, 7];
+  let s: i64 = 0;
+  for (let n: i64 = 0; n < 1000; n++) {
+    s = s + divTrunc(n, 9);
+    for (const d of ds) s = s + divTrunc(n, d);
+  }
+  console.log(s);
+}
+main();

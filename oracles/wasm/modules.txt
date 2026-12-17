@@ -153,6 +153,9 @@ oracles/wasm/extra/exports-arrays.kava	18961 bytes, md5 ebdb1772f96f4cfba2a7dd3c
 oracles/wasm/extra/exports-integers.kava	14617 bytes, md5 5b3b33ad46ac8a2ab934fbf9132d297a
 oracles/wasm/extra/exports-numbers.kava	13509 bytes, md5 dbcd7123a97a932a9d2aa0000f409aae
 oracles/wasm/extra/fc-combine.kava	19183 bytes, md5 37f0ec94b8dba964eb97767231135d9a
+oracles/wasm/extra/fire-division-constant.kava	18261 bytes, md5 3495b50cb3212dd5b186532f3434c12d
+oracles/wasm/extra/fire-division-variable.kava	14119 bytes, md5 61c9fa7499795252599ba263ab2749e3
+oracles/wasm/extra/fire-inline-sites.kava	21396 bytes, md5 98c175f5324717326c189b93db3678f7
 oracles/wasm/extra/for-of-written.kava	6962 bytes, md5 5e588dc649df25d43e32aa608ac89976
 oracles/wasm/extra/if-conversion-arms.kava	18510 bytes, md5 06c6c9f1a94453282c072adfe3d81936
 oracles/wasm/extra/if-conversion-guarded-traps.kava	17984 bytes, md5 38902f2f70ce64254790ce56f3a37516

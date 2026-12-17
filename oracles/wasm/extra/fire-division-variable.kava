@@ -1,0 +1,12 @@
+// A division by a variable divisor (Narrow_division.planned), held by
+// scripts/fire_checks.shale: as squares divides by its width, it takes
+// the run-time guard, an i32 division when both operands fit beside the
+// i64 one.
+function main(): void {
+  let s: i64 = 0;
+  for (let w: i64 = 1; w < 100; w++) {
+    for (let n: i64 = 0; n < 100; n++) s = s + divTrunc(n * 37, w);
+  }
+  console.log(s);
+}
+main();
