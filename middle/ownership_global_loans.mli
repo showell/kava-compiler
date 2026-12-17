@@ -6,7 +6,8 @@ type t
 
 (* The facts of a program's top-level [statements], before the walk: its
    top-level functions and owned variables ([is_owned_at], by a name's
-   offset), which functions name each variable (its lenders), and which may
+   offset), which functions read each variable (its lenders, [uses]: the
+   program's Global_uses, the one home of what a function names), and which may
    change it, themselves (Ownership_freeze.changes, through any route a
    change may reach it by, a loop's or a callback's item included) or
    through the calls they make ([is_changing]: a
@@ -15,6 +16,7 @@ type t
    first token's offset). *)
 val made :
   statements:Ast.statement list ->
+  uses:Global_uses.t ->
   is_owned_at:(int -> bool) ->
   is_changing:(string -> bool) ->
   is_builtin_method:(string -> bool) ->

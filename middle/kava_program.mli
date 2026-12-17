@@ -7,13 +7,16 @@
 
 (* A program read up to and including the ownership rules: the bindings
    and each method receiver's kind, which the rules after them read again,
-   and the search calls, which the output writes. *)
+   and the search calls, which the output writes; and what each top-level
+   function names and writes of the top-level variables (Global_uses, made
+   once here), which the ownership rules and the backends read. *)
 type owned = {
   reader : Reader_facts.t;
   tree : Resolve.resolved_program;
   bindings : Bindings_facts.t;
   kinds : Receiver_kinds.t;
   searches : Lexer.source_position list;
+  uses : Global_uses.t;
   found : Ownership_facts.found;
 }
 

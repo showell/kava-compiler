@@ -93,7 +93,7 @@ let census_taken path (owned : Middle.Kava_program.owned) =
   let differ why = census.census_differ <- (path, why) :: census.census_differ in
   List.iter (fun (h : Middle.Ownership_facts.held) -> census.hold_counts.(hold_index h.mode) <- census.hold_counts.(hold_index h.mode) + 1) found.held;
   List.iter (fun (h : Middle.Ownership_facts.handover) -> census.into_counts.(into_index h.into) <- census.into_counts.(into_index h.into) + 1) found.handovers;
-  match Middle.Ownership.found_with_spends reader owned.tree with
+  match Middle.Ownership.found_with_spends reader owned.tree ~uses:owned.uses with
   | Error refusal -> differ ("the second walk refused it: " ^ refusal.why)
   | Ok (again, spends) ->
     if again <> found then differ "the second walk found other holds or handovers";

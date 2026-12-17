@@ -187,8 +187,8 @@ let writes_of_x offset =
       Ast.Declare (Let, [ { pattern = Leaf (named x 0); init = None; position = at 0 } ]) ]
   in
   let found = ref [] in
-  Local_writes.iter
-    (fun b write -> if Binding.compare b x = 0 then found := (match write with Local_writes.Declared _ -> "declared" | Assigned _ -> "assigned" | Stepped _ -> "stepped" | Bound -> "bound") :: !found)
+  Middle.Local_writes.iter
+    (fun b write -> if Binding.compare b x = 0 then found := (match write with Middle.Local_writes.Declared _ -> "declared" | Assigned _ -> "assigned" | Stepped _ -> "stepped" | Bound -> "bound") :: !found)
     statements;
   String.concat ", " (List.rev !found)
 

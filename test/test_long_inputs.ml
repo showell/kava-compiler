@@ -137,7 +137,7 @@ let ownership_outcome text =
       match Expects_read_only.expects_read_only reader tree.tree with
       | Error refusal -> refused refusal
       | Ok () -> (
-        match Ownership.found reader tree with
+        match Ownership.found reader tree ~uses:(Global_uses.of_program tree.tree) with
         | Error refusal -> refused refusal
         | Ok found ->
           let places items = String.concat "," (List.map place items) in

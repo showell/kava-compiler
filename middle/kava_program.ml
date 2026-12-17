@@ -8,6 +8,7 @@ type owned = {
   bindings : Bindings_facts.t;
   kinds : Receiver_kinds.t;
   searches : Lexer.source_position list;
+  uses : Global_uses.t;  (* what each top-level function names and writes of the top-level variables, made once *)
   found : Ownership_facts.found;
 }
 
@@ -27,8 +28,9 @@ let owned ~file text =
   let* () = Rules_on_bindings.math_held bindings in
   let* () = Rules_on_bindings.searches_held bindings searches in
   let* () = Rules_on_bindings.builtins_kept bindings kinds in
-  let* found = Ownership.found reader tree in
-  Ok { reader; tree; bindings; kinds; searches; found }
+  let uses = Global_uses.of_program tree.tree in
+  let* found = Ownership.found reader tree ~uses in
+  Ok { reader; tree; bindings; kinds; searches; uses; found }
 
 type ruled = { owned : owned; is_judged : bool }
 

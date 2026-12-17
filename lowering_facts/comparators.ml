@@ -10,8 +10,10 @@
    function that held only comparators no longer captures anything.
 
    A sort anywhere else (its answer used as a value) keeps its function
-   node, which Lower_refusals refuses. One entry, lifted; one pattern of a
-   lifted sort, sort_comparator, which Program_facts reads. *)
+   node, which Lower_refusals refuses. One entry, lifted; the pattern of a
+   sort it lifts is the middle's Sort_comparators.written (Global_uses
+   walks the same comparators); one pattern of a lifted sort,
+   sort_comparator, which Program_facts reads. *)
 
 open Ast
 
@@ -57,7 +59,7 @@ let lifted (read : Kava_program.read) : Kava_program.read =
   let added = ref [] in
   let rec statement (s : statement) : statement =
     match s with
-    | Expression (Call ({ callee = Member { key = "sort"; _ }; arguments = [ Single (Function f) ]; _ } as call)) ->
+    | Expression (Call ({ arguments = [ Single (Function f) ]; _ } as call)) when Sort_comparators.written s <> None ->
         let binding = Binding.nth Binding.first !next in
         incr next;
         let statements = Long_lists.map statement f.statements in

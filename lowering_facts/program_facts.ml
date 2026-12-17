@@ -63,7 +63,8 @@ type t = {
   is_judged : bool;
   declarations : Lexer.source_position Binding_table.t;  (* every local and parameter, by its binding *)
   top_level : unit Binding_table.t;  (* the program scope's bindings that are values *)
-  named_by_functions : unit Binding_table.t;  (* the top-level ones a top-level function's body names (named_by_functions, the rule's one home) *)
+  global_uses : Global_uses.t;  (* what each top-level function names and writes of the top-level variables (the one home, made once by Kava_program.owned) *)
+  named_by_functions : unit Binding_table.t;  (* the top-level ones a top-level function's body names (Global_uses.named, in its order) *)
   functions : (int * top_function) Binding_table.t;  (* a top-level function: its order and itself *)
   function_order : top_function list;
   comparators : int Binding_table.t;  (* a lifted sort comparator (Comparators): its order among them *)
@@ -140,28 +141,13 @@ and function_declarations : 'name. _ -> 'name function_shape -> unit =
     f.parameters.names;
   List.iter (statement_declarations table) f.statements
 
-(* The top-level bindings a top-level function's body names: read by a
-   Name, or written by any of Local_writes' forms (the one home of what
-   writes a local); Tree_nodes walks the functions written inside that
-   body too. Every backend keeps them where each of its parts reaches them
-   (wasm's globals, x86's .bss words); the program's other top-level
-   bindings are its entry's own. Only top-level declarations are walked:
-   a function written at the top level as a value (an arrow, a callback)
-   names bindings this misses, and that is sound today only because every
-   backend refuses such a function (closures come later, the x23 review's
-   F6); when one compiles, its body belongs here. *)
-let named_by_functions top_level (statements : statement list) =
+(* The top-level variables a top-level function names, as a table filled in
+   Global_uses' order (the fact's one home): each backend keeps them where
+   each of its parts reaches them (wasm's globals, x86's .bss words); the
+   program's other top-level bindings are its entry's own. *)
+let named_by_functions uses =
   let named = Binding_table.create 16 in
-  let note binding = if Binding_table.mem top_level binding then Binding_table.replace named binding () in
-  List.iter
-    (function
-      | Function_declaration { definition; _ } ->
-          Local_writes.iter
-            ~each:(function Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) -> note binding | _ -> ())
-            (fun binding _ -> note binding)
-            definition.statements
-      | _ -> ())
-    statements;
+  List.iter (fun binding -> Binding_table.replace named binding ()) (Global_uses.named uses);
   named
 
 let of_read ~exports ~keep (read : Kava_program.read) : t =
@@ -210,7 +196,7 @@ let of_read ~exports ~keep (read : Kava_program.read) : t =
             s.parameters
       | None -> ())
     !comparator_order;
-  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; named_by_functions = named_by_functions top_level program.statements; functions; function_order = List.rev !order;
+  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; global_uses = read.typed.ruled.owned.uses; named_by_functions = named_by_functions read.typed.ruled.owned.uses; functions; function_order = List.rev !order;
     comparators; comparator_order = List.rev !comparator_order; comparator_parameters;
     records = Record_layout.of_typing typing; exports; keep; kinds = Node_table.create 256;
     constant_bindings =

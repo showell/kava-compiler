@@ -163,7 +163,6 @@ type state = {
   mutable units : unit_facts array;
   function_units : int Program_facts.Binding_table.t;  (* a top-level function's binding: its unit *)
   bindings : (int, int * Binding.t) Hashtbl.t;  (* a binding: its node, and the binding *)
-  written_by_functions : unit Program_facts.Binding_table.t;  (* the top-level bindings a function assigns *)
   mutable made : made list;  (* newest first *)
   mutable made_count : int;
   positioned : (int * int, int) Hashtbl.t;  (* (form, offset): the site's number *)
@@ -336,13 +335,9 @@ let plain st e use = direct st e use ~is_known:true ~is_top_target:false
 
 (* ---- The walk. ---- *)
 
-(* A function's assignment to [binding]: a top-level one keeps the value
-   in its global (the frames' walk, below). Which top-level bindings a
-   function names at all is Program_facts.named_by_functions. *)
-let function_write_noted st u binding =
-  Program_facts.Binding_table.replace st.reassigned binding ();
-  if u > 0 && Program_facts.Binding_table.mem st.facts.top_level binding then
-    Program_facts.Binding_table.replace st.written_by_functions binding ()
+(* An assignment to [binding]. Which top-level bindings a function names
+   or gives a new value is Global_uses' answer (the frames' walk, below). *)
+let reassigned_noted st binding = Program_facts.Binding_table.replace st.reassigned binding ()
 
 let binding_node st _u binding =
   if not (is_heap (Program_facts.binding_kind st.facts binding)) then None
@@ -491,19 +486,19 @@ and plain_value st u (e : expression) : int option =
       let b = value st u no in
       joined st a b
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = right; position; _ } ->
-      function_write_noted st u binding;
+      reassigned_noted st binding;
       st.near <- Some position;
       let v = value st u right in
       direct st right Use_bound ~is_known:true ~is_top_target:(Program_facts.Binding_table.mem facts.top_level binding);
       joined st (binding_node st u binding) v
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; position; _ }
     when Program_facts.binding_kind facts binding = Some Value_kind.Text ->
-      function_write_noted st u binding;
+      reassigned_noted st binding;
       st.near <- Some position;
       ignore (value st u right);
       joined st (binding_node st u binding) (Some (site st u Text_appended ~position:(Some position) e ~keys:[]))
   | Assign { target = To_name (_, Local { binding; _ }, _); value = right; _ } ->
-      function_write_noted st u binding;
+      reassigned_noted st binding;
       let v = value st u right in
       let x = binding_node st u binding in
       if is_heap_value facts right then joined st x v else x
@@ -825,7 +820,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
   let found = read.typed.ruled.owned.found in
   let st =
     { facts; values; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
-      bindings = Hashtbl.create 256; written_by_functions = Program_facts.Binding_table.create 8; made = []; made_count = 0;
+      bindings = Hashtbl.create 256; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64; boxes = Physical.create 16; near = None; lent = Program_facts.Binding_table.create 8;
       owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; arguments_given = []; item_stores = []; growths = [];
       is_frames = (match context with Whole_program -> false | Frames_only _ -> true) }
@@ -883,8 +878,9 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
       | _ -> ())
     st.handovers;
   (* The globals: every top-level binding a function names
-     (Program_facts.named_by_functions, the rule's one home). In the frames'
-     walk, one a function assigns is a global (the value assigned is kept
+     (Global_uses, the fact's one home, through
+     Program_facts.named_by_functions). In the frames' walk, one a function
+     gives a new value is a global (the value assigned is kept
      there); one the functions only read holds `_start`'s value, which a
      fresh value may share a class with (a function returning either its
      parameter or a new one) without being kept: its fields are a
@@ -894,7 +890,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
       let flag =
         match context with
         | Whole_program -> flag_top
-        | Frames_only _ -> if Program_facts.Binding_table.mem st.written_by_functions binding then flag_top else flag_global_read
+        | Frames_only _ -> if Global_uses.is_given_new_value st.facts.global_uses binding then flag_top else flag_global_read
       in
       match Hashtbl.find_opt st.bindings (Binding.to_int binding) with Some (n, _) -> mark st n flag | None -> ())
     st.facts.named_by_functions;

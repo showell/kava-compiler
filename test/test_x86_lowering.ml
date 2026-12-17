@@ -234,9 +234,9 @@ let () =
     (ran "const on: boolean = true;\nfunction pick(b: boolean, x: i64): i64 { return b ? x : 0; }\nconsole.log(on, pick(on, 5), pick(false, 5));") "true 5 0\n[exit 0]";
   check "a function named _start compiles: the entry's symbol holds a `.` (Elf.entry), so no kava name meets it"
     (ran "function _start(n: i64): i64 { return n + 1; }\nconsole.log(_start(41));") "42\n[exit 0]";
-  (* Program_facts.named_by_functions, the one home both backends read
-     (x22 review D1): a top-level binding a function reads, assigns or
-     steps, beside one only the entry names. *)
+  (* Program_facts.named_by_functions, the table both backends read of
+     Global_uses (the fact's one home, x22 review D1): a top-level binding a
+     function reads, assigns or steps, beside one only the entry names. *)
   let named_by_functions text =
     match Middle.Kava_program.read ~file:"plant.kava" text with
     | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why

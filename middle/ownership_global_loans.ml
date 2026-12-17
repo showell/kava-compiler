@@ -100,25 +100,19 @@ let item_containers (statements : statement list) : Binding.t -> Binding.t list 
     up binding;
     List.rev !found
 
-(* Whether [statements] change the top-level owned [variable] themselves:
-   a new value for its name, or any change Ownership_freeze.changes finds
-   of it (a store at any depth, a changing method, an `inout` or `own`
+(* Whether the top-level function [f] changes the top-level owned
+   [variable] itself: a new value for its name (Global_uses, the one home of
+   what a function names and writes), or any change Ownership_freeze.changes
+   finds of it (a store at any depth, a changing method, an `inout` or `own`
    argument), through any route it may be reached by, its items' included. *)
-let changes_itself ~(judged : Ownership_freeze.judged) statements variable : bool =
-  let renamed = ref false in
-  Tree_nodes.iter
-    (fun node ->
-      match node with
-      | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); _ }) when Binding.compare binding variable = 0 -> renamed := true
-      | _ -> ())
-    statements;
-  !renamed || Ownership_freeze.changes ~frozen:(variable, []) ~judged statements <> []
+let changes_itself ~uses ~(judged : Ownership_freeze.judged) ~function_binding statements variable : bool =
+  Global_uses.function_gives_new_value uses ~function_binding variable || Ownership_freeze.changes ~frozen:(variable, []) ~judged statements <> []
 
 (* The calls [statements] make, each given to [called]. *)
 let calls statements called =
   Tree_nodes.iter (fun node -> match node with Tree_nodes.An_expression (Call { callee; _ } | Optional_call { callee; _ }) -> called callee | _ -> ()) statements
 
-let made ~(statements : statement list) ~(is_owned_at : int -> bool) ~(is_changing : string -> bool) ~(is_builtin_method : string -> bool) ~argument_hold : t =
+let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : int -> bool) ~(is_changing : string -> bool) ~(is_builtin_method : string -> bool) ~argument_hold : t =
   let judged : Ownership_freeze.judged =
     { argument_hold = (fun (at : Lexer.source_position) -> argument_hold at.offset);
       item_roots = item_containers statements;
@@ -145,48 +139,44 @@ let made ~(statements : statement list) ~(is_owned_at : int -> bool) ~(is_changi
         Option.iter
           (fun b ->
             Hashtbl.replace t.function_names (id b) definition.name;
-            functions := (id b, definition) :: !functions)
+            functions := (b, definition) :: !functions)
           (local slot)
       | _ -> ())
     statements;
   let functions = List.rev !functions in
-  (* The lenders: each function naming a top-level owned variable. *)
+  (* The lenders: the first function reading each top-level owned
+     variable by name (Global_uses). *)
   List.iter
-    (fun (_, (definition : declared_function)) ->
-      Tree_nodes.iter
-        (fun node ->
-          match node with
-          | Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) when Hashtbl.mem t.owned (id binding) && not (Hashtbl.mem t.lenders (id binding)) ->
-            Hashtbl.replace t.lenders (id binding) definition.name
-          | _ -> ())
-        definition.statements)
+    (fun (function_binding, (definition : declared_function)) ->
+      List.iter
+        (fun variable ->
+          if Hashtbl.mem t.owned (id variable) && Global_uses.function_reads uses ~function_binding variable && not (Hashtbl.mem t.lenders (id variable)) then
+            Hashtbl.replace t.lenders (id variable) definition.name)
+        (Global_uses.function_names uses ~function_binding))
     functions;
   (* Each function's own changes, then what its calls reach, to a fixed
      point: a function reaches a change when a function it calls does, or
      when it calls what this can't name and any function changes it. *)
-  (* Each function's own changes, of each variable it names. *)
+  (* Each function's own changes, of each owned variable it names, read
+     or given a new value (Global_uses). *)
   List.iter
-    (fun (f, (definition : declared_function)) ->
-      let named = Hashtbl.create 8 in
-      Tree_nodes.iter
-        (fun node ->
-          match node with
-          | Tree_nodes.An_expression (Name (_, Local { binding; _ }, _)) when Hashtbl.mem t.owned (id binding) -> Hashtbl.replace named (id binding) binding
-          | _ -> ())
-        definition.statements;
-      Hashtbl.iter
-        (fun v variable ->
-          if changes_itself ~judged definition.statements variable then begin
+    (fun (function_binding, (definition : declared_function)) ->
+      let f = id function_binding in
+      List.iter
+        (fun variable ->
+          let v = id variable in
+          if Hashtbl.mem t.owned v && changes_itself ~uses ~judged ~function_binding definition.statements variable then begin
             if not (Hashtbl.mem t.changers (f, v)) then Hashtbl.replace t.changers (f, v) definition.name;
             if not (Hashtbl.mem t.any_changer v) then Hashtbl.replace t.any_changer v definition.name
           end)
-        named)
+        (Global_uses.function_names uses ~function_binding))
     functions;
   (* The callers of each function, by its id, and the functions making a
      call this can't name. *)
   let callers = Hashtbl.create 16 and unnamed = ref [] in
   List.iter
-    (fun (f, (definition : declared_function)) ->
+    (fun (function_binding, (definition : declared_function)) ->
+      let f = id function_binding in
       calls definition.statements (fun callee ->
           match target t ~is_builtin_method callee with
           | Function g -> Hashtbl.replace callers g (f :: Option.value ~default:[] (Hashtbl.find_opt callers g))
@@ -199,7 +189,7 @@ let made ~(statements : statement list) ~(is_owned_at : int -> bool) ~(is_changi
   Hashtbl.iter
     (fun v first_changer ->
       let queue = Queue.create () in
-      List.iter (fun (f, _) -> match Hashtbl.find_opt t.changers (f, v) with Some _ -> Queue.add f queue | None -> ()) functions;
+      List.iter (fun (b, _) -> let f = id b in match Hashtbl.find_opt t.changers (f, v) with Some _ -> Queue.add f queue | None -> ()) functions;
       let reached f witness =
         if not (Hashtbl.mem t.changers (f, v)) then begin
           Hashtbl.replace t.changers (f, v) witness;

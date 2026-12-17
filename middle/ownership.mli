@@ -21,8 +21,9 @@ val parse_blanked : Reader_facts.t -> expects -> (Resolve.resolved_program, Refu
    first refusal. Every walk over an input-sized list or chain is a loop,
    and every recursion is bounded by the parser's nesting limit
    (Parser_basics.nesting_limit), so no program the parser accepts runs it
-   out of stack. *)
-val found : Reader_facts.t -> Resolve.resolved_program -> (Ownership_facts.found, Refusal.t) result
+   out of stack. [uses] is the program's Global_uses (Kava_program.owned
+   makes it once). *)
+val found : Reader_facts.t -> Resolve.resolved_program -> uses:Global_uses.t -> (Ownership_facts.found, Refusal.t) result
 
 (* [found], with every spend the walk made of an owned variable (Owned or
    Owned_const), each its variable and line, from the walk's own record of
@@ -31,4 +32,4 @@ val found : Reader_facts.t -> Resolve.resolved_program -> (Ownership_facts.found
    each other. A loop's body is walked again, so a spend may be listed more
    than once. *)
 val found_with_spends :
-  Reader_facts.t -> Resolve.resolved_program -> (Ownership_facts.found * (Binding.t * int) list, Refusal.t) result
+  Reader_facts.t -> Resolve.resolved_program -> uses:Global_uses.t -> (Ownership_facts.found * (Binding.t * int) list, Refusal.t) result

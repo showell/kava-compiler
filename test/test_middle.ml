@@ -742,7 +742,7 @@ let ownership_outcome text =
       match Expects_read_only.expects_read_only reader tree.tree with
       | Error refusal -> refused refusal
       | Ok () -> (
-        match Ownership.found reader tree with
+        match Ownership.found reader tree ~uses:(Global_uses.of_program tree.tree) with
         | Error refusal -> refused refusal
         | Ok found ->
           let places items = String.concat "," (List.map place items) in
@@ -759,7 +759,7 @@ let handovers_outcome text =
     match Ownership.parse_blanked reader Expects_as_code with
     | Error refusal -> "parse: " ^ refusal.why
     | Ok tree -> (
-      match Ownership.found reader tree with
+      match Ownership.found reader tree ~uses:(Global_uses.of_program tree.tree) with
       | Error refusal -> "found: " ^ refusal.why
       | Ok found ->
         let id binding = "#" ^ string_of_int (Binding.to_int binding) in
@@ -1084,8 +1084,9 @@ let ownership_input text =
    reader and the parse outside the measure: the same on every run. *)
 let found_words text =
   let reader, tree = ownership_input text in
+  let uses = Global_uses.of_program tree.tree in
   let before = Gc.minor_words () in
-  let _ : (Ownership_facts.found, Refusal.t) result = Ownership.found reader tree in
+  let _ : (Ownership_facts.found, Refusal.t) result = Ownership.found reader tree ~uses in
   Gc.minor_words () -. before
 
 (* Linear words grow 4 times from N to 4N and quadratic ones 16: the bound
@@ -2296,6 +2297,13 @@ let () =
   same_text "global loans: `inout g` to a function that changes g by name too (F3)"
     (outcome (declared ^ "function f(inout xs: i64[]): i64 {\n  g.push(1);\n  xs.push(2);\n  return xs.length;\n}\nconsole.log(f(inout g));\n"))
     "found 7:21 `inout g` lends `g` across a call that may reach `f`, which changes `g` (it reads `g` as a global loan), so the loan could read a value already freed: read `g` by name in the function instead";
+  (* A function that gives the variable a new value and never reads it by
+     name is a changer too (the rule asks every function Global_uses says
+     names the variable, read or written), but the function rule refuses
+     such a function first. *)
+  same_text "global loans: a function only giving the variable a new value is refused first, by the function rule"
+    (outcome (declared ^ "function reset(): void {\n  g = [7];\n}\nfunction f(lent xs: i64[]): i64 {\n  reset();\n  return xs.length;\n}\nconsole.log(f(lent g));\n"))
+    "found 3:3 wrong: `g` is owned by the code around this function, and a function changes nothing it didn't create: give it a new value there, from this function's result (`): own T`), or lend it for change (`inout`) and change it in place";
   same_text "near miss: global loans: a loan across a call that only reads the variable"
     (outcome (declared ^ "function n(): i64 {\n  return g.length;\n}\nfunction f(lent xs: i64[]): i64 {\n  return xs.length + n();\n}\nconsole.log(f(lent g));\n"))
     "accepted";
@@ -2309,6 +2317,44 @@ let () =
     (outcome "let g: i64[] = [1, 2];\nfunction a(): i64 {\n  const h = g;\n  return h.length;\n}\nconst k = g;\nconsole.log(a(), k.length);\n")
     "accepted";
   ()
+
+(* ---- Global uses (Steve, 2026-12-17: one home): what each top-level function names and writes of the top-level variables, each form beside its near miss ---- *)
+
+let () =
+  (* "named: ...; new values: ...; f reads: ...; f writes: ..." of [text],
+     each list in Global_uses' order, f the first top-level function. *)
+  let uses text =
+    match Kava_program.owned ~file:"t.kava" text with
+    | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
+    | Ok owned ->
+      let program = owned.tree.tree in
+      let name b = match program.scope with Some { names; base } -> List.nth names (Binding.to_int b - Binding.to_int base) | None -> "?" in
+      let words bs = String.concat " " (List.map name bs) in
+      let first_function =
+        List.find_map (fun (s : Ast.statement) -> match s with Function_declaration { slot = Local { binding; _ }; _ } -> Some binding | _ -> None) program.statements
+      in
+      let named = Global_uses.named owned.uses in
+      let of_f test = match first_function with Some f -> words (List.filter (test f) (Global_uses.function_names owned.uses ~function_binding:f)) | None -> "" in
+      Printf.sprintf "named: %s; new values: %s; f reads: %s; f writes: %s" (words named)
+        (words (List.filter (Global_uses.is_given_new_value owned.uses) named))
+        (of_f (fun f b -> Global_uses.function_reads owned.uses ~function_binding:f b))
+        (of_f (fun f b -> Global_uses.function_gives_new_value owned.uses ~function_binding:f b))
+  in
+  same_text "global uses: a read, an assignment and a step, in Tree_nodes' order; a compound assignment's target is a new value, not a read; the entry's own write is no function's"
+    (uses "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet e: i64 = 4;\nfunction f(): void {\n  console.log(r);\n  w = 5;\n  s++;\n  s += r;\n}\nf();\ne = r + w + s;\nconsole.log(e);\n")
+    "named: s r w; new values: s w; f reads: r; f writes: s w";
+  same_text "global uses: a function written inside a top-level function's body is walked with it"
+    (uses "let t: i64 = 0;\nfunction f(): void {\n  const g = (): void => {\n    t = 5;\n  };\n  g();\n}\nf();\nconsole.log(t);\n")
+    "named: t; new values: t; f reads: ; f writes: t";
+  same_text "global uses: a comparator written at a top-level sort is a function of each backend's tree (Sort_comparators)"
+    (uses "const pivot: i64 = 50;\nconst xs: i64[] = [3, 70, 1];\nxs.sort((a, b) => ((a < pivot) === (b < pivot) ? a - b : a < pivot ? 1 : -1));\nfunction f(): i64 {\n  return 1;\n}\nconsole.log(xs.length, f());\n")
+    "named: pivot; new values: ; f reads: ; f writes: ";
+  same_text "near miss: global uses: a function written at the top level as a value is no top-level function (closures come later)"
+    (uses "let u: i64 = 0;\nconst h = (): void => {\n  u = 1;\n};\nh();\nfunction f(): i64 {\n  return 1;\n}\nconsole.log(u, f());\n")
+    "named: ; new values: ; f reads: ; f writes: ";
+  same_text "near miss: global uses: a top-level function a function calls is no variable"
+    (uses "function f(): i64 {\n  return g();\n}\nfunction g(): i64 {\n  return 1;\n}\nconsole.log(f());\n")
+    "named: ; new values: ; f reads: ; f writes: "
 
 (* ---- Q8 extended (Steve, 2026-12-17): an `): own T` result put anywhere no owner holds it is refused, at every place a value can be put, each beside its held near miss ---- *)
 
