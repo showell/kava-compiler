@@ -349,7 +349,9 @@ end
 -- (U9-1: the typed, search, take and expect edits on the reader's cuts),
 -- every program's text against its `.strip` oracle byte for byte. Held
 -- exactly.
-const STRIP = "strip: 820 of 820 strip texts match; 575 of 783 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 0 differ"
+-- x86 lane X2.0: 820 - 2 = 818 strip texts match, 2 refused beyond the Roc:
+-- the case rule's two (gates_held.shale's PROVED_RULES).
+const STRIP = "strip: 818 of 820 strip texts match; 575 of 783 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 2 refused beyond the Roc (Beyond_roc); 0 differ"
 function strips(misses)
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "strip: [^\n]*")

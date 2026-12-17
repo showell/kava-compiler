@@ -132,6 +132,8 @@ oracles/wasm/extra/array-store-order.kava	10 traps: 9 checked, 0 kept, 1 elided
 oracles/wasm/extra/array-strings-nested.kava	16 traps: 12 checked, 0 kept, 4 elided
 oracles/wasm/extra/bank.kava	40 traps: 32 checked, 0 kept, 8 elided
 oracles/wasm/extra/bitwise-edges.kava	1 traps: 1 checked, 0 kept, 0 elided
+oracles/wasm/extra/bitwise-literals-judged.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/bitwise-literals.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/c-for-update.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/c-global-update.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/case-fraction-on-i32.kava	0 traps: 0 checked, 0 kept, 0 elided
