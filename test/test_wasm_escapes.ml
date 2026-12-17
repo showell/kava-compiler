@@ -26,8 +26,8 @@ let check_text what got expected =
 
 exception Stopped of string
 
-let analysed ?(exports = []) text =
-  match Program_module.analysed ~file:"plant.kava" ~exports text with
+let analysed ?(exports = []) ?(keep = []) text =
+  match Program_module.analysed ~file:"plant.kava" ~exports ~keep text with
   | Ok r -> r
   | Error why -> raise (Stopped ("a plant stopped: " ^ why ^ "\n" ^ text))
 
@@ -89,7 +89,7 @@ let values_unrefused what text expected =
       | Error (refusal : Middle.Refusal.t) -> raise (Stopped ("kava refused: " ^ refusal.why))
       | Ok read ->
           let read = Comparators.lifted read in
-          let facts = Program_facts.of_read ~exports:[] read in
+          let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
           check_text what (without_places (String.trim (Value_records.dump (Value_records.of_program read facts)))) expected)
 
 let read_text path = In_channel.with_open_bin path In_channel.input_all
@@ -222,27 +222,27 @@ let freeable ?(nth = 0) text ~owner form =
   match List.nth_opt (List.rev !answers) nth with Some true -> "freeable" | Some false -> "kept" | None -> "no site"
 
 let refusal_of text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
-let lowered_page text ~exports =
-  match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing text with
+let lowered_page ?(keep = []) text ~exports =
+  match Program_module.compiled ~file:"plant.kava" ~exports ~keep ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
 (* A page's item stores whose append traps (page_checked's answer), each
    by its owner, the line its store is on. *)
-let trapped_appends text ~exports =
-  let read, facts, _ = analysed ~exports text in
+let trapped_appends ?(keep = []) text ~exports =
+  let read, facts, _ = analysed ~exports ~keep text in
   match Lower_exports.page_checked read facts with
   | Ok stores -> String.concat " " (List.map (fun (e : Ast.expression) -> match e with Assign { position; _ } -> Printf.sprintf "line %d" position.line | _ -> "?") stores)
   | Error r -> r.what
 
-let page text ~exports =
-  let read, facts, _ = analysed ~exports text in
+let page ?(keep = []) text ~exports =
+  let read, facts, _ = analysed ~exports ~keep text in
   match Lower_exports.page_checked read facts with Ok _ -> "kept" | Error r -> r.what
 
 (* ---- Pass_reset: which loops' passes hand their heap back. ---- *)
@@ -332,7 +332,7 @@ let lowering_words text =
   let read, _, _ = analysed text in
   Gc.full_major ();
   let before = Gc.allocated_bytes () in
-  ignore (Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~free_body:Listing read);
+  ignore (Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing read);
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
 (* Words from n to 8n, at an n past the runtime block's fixed words. *)
@@ -522,6 +522,36 @@ let () =
   check_text "near miss: an export's own parameter is the page's, never new"
     (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(xs: number[]): number { xs.push(1); return len(xs) + len(G); }\nconsole.log(draw([2]));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  (* The keep set (Lower_exports' contract): an array a page passes an
+     export lives below its mark, so only a keep export, called in the
+     frame whose memory the page keeps, may grow one; another frame's
+     growth of it is refused (oracles/wasm/extra/exports-arrays.kava runs
+     the kept one). *)
+  let made_and = Printf.sprintf "function made(n: i64): number[] { const a: number[] = []; for (let i: i64 = 0; i < n; i++) a.push(1); return a; }\n%s\nconsole.log(made(1).length);" in
+  let extend = made_and "function extend(a: number[]): number { a.push(2); return toNumber(a.length); }" in
+  check_text "a later frame growing the array the page passed it is refused"
+    (page ~keep:[ "made" ] ~exports:[ "made"; "extend" ] extend)
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `extend`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: the same growth in a keep export is kept"
+    (page ~keep:[ "made"; "extend" ] ~exports:[ "made"; "extend" ] extend) "kept";
+  check_text "an export growing its parameter, which shares no class with a global: refused"
+    (page ~exports:[ "draw" ] "function draw(xs: number[]): number { xs.push(1); return toNumber(xs.length); }\nconsole.log(draw([2]));")
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: writing its items in place traps only at the append"
+    (trapped_appends ~exports:[ "draw" ] "function draw(xs: number[]): number { xs[0] = 1; return toNumber(xs.length); }\nconsole.log(draw([2]));") "line 1";
+  check_text "near miss: a keep export's own store is the keep frame's block, never trapped"
+    (trapped_appends ~keep:[ "draw" ] ~exports:[ "draw" ] "function draw(xs: number[]): number { xs[0] = 1; return toNumber(xs.length); }\nconsole.log(draw([2]));") "";
+  let shared_grow frame_body = made_and (Printf.sprintf "function grow(a: number[]): number { a.push(3); return toNumber(a.length); }\nfunction frame(a: number[]): number { %s }" frame_body) in
+  check_text "a keep export a later frame hands the page's array is refused"
+    (page ~keep:[ "made"; "grow" ] ~exports:[ "made"; "grow"; "frame" ] (shared_grow "return grow(a);"))
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `grow`: into a global, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: the later frame handing it its own new array is kept"
+    (page ~keep:[ "made"; "grow" ] ~exports:[ "made"; "grow"; "frame" ] (shared_grow "const mine: number[] = []; return grow(mine) + toNumber(a.length);")) "kept";
+  check_text "a keep set naming no export is refused, naming what keep takes"
+    (lowered_page ~keep:[ "draw" ] ~exports:[ "made" ] (made_and ""))
+    "the keep export `draw`, which is not among the exports (keep names the exports the page calls in the frame whose memory it keeps)";
+  check_text "near miss: a keep set naming an export compiles"
+    (lowered_page ~keep:[ "made" ] ~exports:[ "made" ] (made_and "")) "compiled";
   (* The contract's runtime half: an item store appends at the length, which
      no fact bounds, so a page's store into an array a frame can't show it
      made keeps its in-place write and traps at its append

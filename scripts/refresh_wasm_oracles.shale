@@ -114,18 +114,20 @@ const RACES = {
   {name = "squares", path = "races/squares_race.kava", file = "squares_race.kava", manifest = "benchmark_races/squares/race.program", args = {"2", "40", "40", "20261203"}},
 }
 -- The canvas modules, as wasm/identity.shale lists them: name, manifest,
--- the file kava names, exports, and whether it is run: the digests are
+-- the file kava names, exports, whether it is run, and the keep set (the
+-- exports the page calls in the frame whose memory it keeps, kava's alone:
+-- js-to-wasm isn't given it; `-` for none): the digests are
 -- WASI commands that print the demo's digest, the canvas demos' strongest
 -- oracle; the pages and the raster are called by a page, so only their
 -- boundaries are held.
 const CANVAS = {
-  {name = "campfire_page", manifest = "canvas/campfire/page.program", file = "kava_scene.kava", exports = "buffer,draw", ran = false},
-  {name = "corner_page", manifest = "canvas/corner/page.program", file = "kava_scene.kava", exports = "buffer,draw", ran = false},
-  {name = "queens_page", manifest = "canvas/queens/page.program", file = "queens_wasm.kava", exports = "state_numbers,plan_numbers", ran = false},
-  {name = "queens_digest", manifest = "canvas/queens/digest.program", file = "queens.kava", exports = "", ran = true},
-  {name = "campfire_digest", manifest = "canvas/campfire/digest.program", file = "campfire.kava", exports = "", ran = true},
-  {name = "corner_digest", manifest = "canvas/corner/digest_wasm.program", file = "corner.kava", exports = "", ran = true},
-  {name = "campfire_raster", manifest = "canvas/campfire/raster_wasm.program", file = "raster_wasm.kava", exports = "input,buffer,render", ran = false},
+  {name = "campfire_page", manifest = "canvas/campfire/page.program", file = "kava_scene.kava", exports = "buffer,draw", ran = false, keep = "buffer"},
+  {name = "corner_page", manifest = "canvas/corner/page.program", file = "kava_scene.kava", exports = "buffer,draw", ran = false, keep = "buffer"},
+  {name = "queens_page", manifest = "canvas/queens/page.program", file = "queens_wasm.kava", exports = "state_numbers,plan_numbers", ran = false, keep = "-"},
+  {name = "queens_digest", manifest = "canvas/queens/digest.program", file = "queens.kava", exports = "", ran = true, keep = "-"},
+  {name = "campfire_digest", manifest = "canvas/campfire/digest.program", file = "campfire.kava", exports = "", ran = true, keep = "-"},
+  {name = "corner_digest", manifest = "canvas/corner/digest_wasm.program", file = "corner.kava", exports = "", ran = true, keep = "-"},
+  {name = "campfire_raster", manifest = "canvas/campfire/raster_wasm.program", file = "raster_wasm.kava", exports = "input,buffer,render", ran = false, keep = "buffer"},
 }
 const HEX = "0123456789abcdef"
 const PRINTABLE = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
@@ -600,7 +602,7 @@ function main()
     if exports == "" then exports = "-" end
     local ran = "boundary"
     if m.ran then ran = "run" end
-    push(canvas_lines, "canvas-module\t" .. m.name .. "\tcanvas/" .. m.name .. ".kava\t" .. m.manifest .. "\t" .. m.file .. "\t" .. exports .. "\t" .. ran)
+    push(canvas_lines, "canvas-module\t" .. m.name .. "\tcanvas/" .. m.name .. ".kava\t" .. m.manifest .. "\t" .. m.file .. "\t" .. exports .. "\t" .. ran .. "\t" .. m.keep)
     yield()
   end
   remove_tree(dir)

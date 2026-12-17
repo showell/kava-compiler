@@ -23,7 +23,7 @@ let check what got expected =
 (* Each for-of of [text], in the order Tree_nodes meets it: "N items" when
    it is unrolled, "kept" when not; joined by "; ", or what stopped it. *)
 let decided ?(exports = []) text =
-  match Program_module.analysed ~file:"plant.kava" ~exports text with
+  match Program_module.analysed ~file:"plant.kava" ~exports ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) ->
       let statements = read.compilers_tree.statements in
@@ -55,7 +55,7 @@ let direct text name =
   match Middle.Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
   | Ok read ->
-      let facts = Program_facts.of_read ~exports:[] read in
+      let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
       let graph = Call_graph.of_program facts read.compilers_tree in
       let found = ref "no such function" in
       Program_facts.Binding_table.iter
@@ -71,7 +71,7 @@ let array_items text name =
   match Middle.Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
   | Ok read ->
-      let facts = Program_facts.of_read ~exports:[] read in
+      let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
       let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) read.compilers_tree.statements in
       let found = ref "no such local" in
       Middle.Tree_nodes.iter
@@ -83,7 +83,7 @@ let array_items text name =
       !found
 
 let census text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
@@ -210,7 +210,7 @@ let plant_loop text =
    program's statements. *)
 let items_with text extra =
   let read, loop = plant_loop text in
-  let facts = Program_facts.of_read ~exports:[] read in
+  let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
   let statements = read.compilers_tree.statements @ extra loop in
   let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) statements in
   match loop.iterable with
@@ -229,7 +229,7 @@ let twin_plans text =
   let read, loop = plant_loop text in
   let _, qs = first_found text (function Middle.Tree_nodes.A_pattern (Ast.Leaf (Ast.To_name ("qs", slot, _))) -> Some slot | _ -> None) in
   let twin = Ast.For_of { loop with pattern = Leaf (To_name ("qs", qs, (match loop.pattern with Leaf (To_name (_, _, p)) -> p | _ -> at 0))) } in
-  let facts = Program_facts.of_read ~exports:[] read in
+  let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
   let statements = read.compilers_tree.statements @ [ twin ] in
   let inlining = Wasm_inlining.decided facts read.compilers_tree ~values:Value_records.none ~frees:None ~owner_functions:[] in
   let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) statements in
@@ -241,7 +241,7 @@ let twin_plans text =
    added to the program. *)
 let direct_with extra =
   let read, callee = first_found "function tick(): void { console.log(1); }\ntick();" (function Middle.Tree_nodes.An_expression (Ast.Call { callee = Ast.Name ("tick", _, _) as c; _ }) -> Some c | _ -> None) in
-  let facts = Program_facts.of_read ~exports:[] read in
+  let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
   let program = { read.compilers_tree with statements = read.compilers_tree.statements @ extra callee } in
   let graph = Call_graph.of_program facts program in
   let found = ref "no such function" in

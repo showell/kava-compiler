@@ -55,7 +55,7 @@ let census_differences ~file text (x86 : X86_lowering.Program_executable.executa
   let outcome_text (o : Lowering_facts.Trap_census.outcome option) =
     match o with Some Checked -> "Checked" | Some Kept -> "Kept" | Some Elided -> "Elided" | None -> "no outcome"
   in
-  (match Wasm_lowering.Program_module.compiled ~file ~exports:[] ~free_body:Listing text with
+  (match Wasm_lowering.Program_module.compiled ~file ~exports:[] ~keep:[] ~free_body:Listing text with
    | Compiled w ->
        let wasm = Hashtbl.create 64 in
        List.iter (fun ((trap : Middle.Trap.t), o) -> Hashtbl.replace wasm (key trap) o) w.census.trap_outcomes;

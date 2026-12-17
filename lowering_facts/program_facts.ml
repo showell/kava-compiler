@@ -2,7 +2,8 @@
    tables, each binding's declaring position, the program's top-level
    bindings, and its top-level function declarations in written order (each
    a function of the target's, by its binding); and the names the program
-   exports to a page (wasm's Lower_exports), none for a command. *)
+   exports to a page (wasm's Lower_exports), none for a command, and the
+   ones among them the page calls in its keep frame. *)
 
 open Ast
 
@@ -70,6 +71,7 @@ type t = {
   comparator_parameters : Kava_types.shape Binding_table.t;  (* a comparator's parameter, by its binding: its shape, the sort's items' (typing places it; it has no written type) *)
   records : Record_layout.t;  (* each record's entry order *)
   exports : string list;  (* the top-level functions the module exports, in the order given *)
+  keep : string list;  (* the exports the page calls in its keep frame, the frame whose memory it keeps (Lower_exports' contract) *)
   kinds : Value_kind.t option Node_table.t;  (* each node's kind, found once (Node_kinds.natural) *)
   constant_bindings : Constant_bindings.t;  (* the top-level constants every read sees as their literal *)
   wantless : (int, wantless) Hashtbl.t;  (* each wantless literal's place, by its token's offset *)
@@ -162,7 +164,7 @@ let named_by_functions top_level (statements : statement list) =
     statements;
   named
 
-let of_read ~exports (read : Kava_program.read) : t =
+let of_read ~exports ~keep (read : Kava_program.read) : t =
   let program = read.compilers_tree in
   let typing = read.typed.proved.typing in
   let declarations = Binding_table.create 64 in
@@ -210,7 +212,7 @@ let of_read ~exports (read : Kava_program.read) : t =
     !comparator_order;
   { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; named_by_functions = named_by_functions top_level program.statements; functions; function_order = List.rev !order;
     comparators; comparator_order = List.rev !comparator_order; comparator_parameters;
-    records = Record_layout.of_typing typing; exports; kinds = Node_table.create 256;
+    records = Record_layout.of_typing typing; exports; keep; kinds = Node_table.create 256;
     constant_bindings =
       Constant_bindings.of_statements program.statements ~kind_of:(fun binding ->
           Option.bind (Binding_table.find_opt declarations binding) (fun position ->

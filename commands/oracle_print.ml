@@ -143,7 +143,7 @@ let rec printed layer kind path =
     match List.find_opt (fun (c : Oracle_texts.canvas) -> c.input = path) (Oracle_texts.canvas_modules "oracles/wasm") with
     | None -> None
     | Some c -> (
-      match Wasm_lowering.Program_module.compiled ~file ~exports:c.canvas_exports ~free_body:Listing text with
+      match Wasm_lowering.Program_module.compiled ~file ~exports:c.canvas_exports ~keep:c.canvas_keep ~free_body:Listing text with
       | Compiled compiled -> Some (Oracle_texts.export_lines compiled.wasm)
       | Kava_refused why -> fail_with 3 (path ^ ": a canvas module kava refuses: " ^ why)
       | Lowering_refused refusal -> fail_with 3 (path ^ ": a canvas module not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)))

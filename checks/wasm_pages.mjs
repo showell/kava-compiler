@@ -35,7 +35,9 @@ import { format } from "node:util";
 // The canvas pages' calls, by the MANIFEST's canvas-module name: frames of
 // [export, arguments, fill?, trap?], an argument {ref: [frame, call]} an earlier
 // call's answer. A frame with `keep` starts the heap from `_start`'s mark,
-// and its answers stay for every later frame.
+// and its answers stay for every later frame; the exports its calls name
+// must be the keep set the module was compiled with (pages.txt's seventh
+// field: the page contract lets those alone grow what the page passes).
 const at = (frame, call) => ({ ref: [frame, call] });
 // A scene's page: kava_page_check.mjs's times at 320 by 180; then, since a
 // scene may keep state across frames (corner's HELD and NEXT, the picture a
@@ -115,10 +117,13 @@ const plain = { calls: 0, matched: 0 }, poisoned = { calls: 0, matched: 0 };
 
 for (const row of rows) {
   if (row === "") continue;
-  const [name, moduleFile, stripFile, callsJson, integerAnswers, poisonedFile] = row.split("\t");
+  const [name, moduleFile, stripFile, callsJson, integerAnswers, poisonedFile, keepHeld] = row.split("\t");
   const integers = new Set(integerAnswers.split(","));
   const frames = callsJson === "-" ? PAGES[name]?.() : JSON.parse(callsJson);
   if (!frames) { differ++; console.log(`DIFFER ${name}: no page calls for it`); continue; }
+  const keepCalled = [...new Set(frames.filter((f) => f.keep).flatMap((f) => f.calls.map((c) => c[0])))].sort().join(",");
+  const keepCompiled = keepHeld.split(",").filter(Boolean).sort().join(",");
+  if (keepCalled !== keepCompiled) { differ++; console.log(`DIFFER ${name}: its keep frames call ${keepCalled || "none"}, and it was compiled keeping ${keepCompiled || "none"}`); }
   const types = signatures(readFileSync(join(folder, moduleFile.replace(/\.wasm$/, ".exports")), "utf8"));
   await drive({ name, moduleFile, stripFile, integers, frames, types }, plain);
   // Its poisoned build (the wasm design's F7), driven the same: a module

@@ -21,13 +21,13 @@ let check_text what got expected =
   end
 
 let outcome text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
 let analysed text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Ok r -> r
   | Error why -> failwith ("a plant stopped: " ^ why)
 

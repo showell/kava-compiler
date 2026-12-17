@@ -45,7 +45,7 @@ let () =
         (fun source ->
           let text = In_channel.with_open_bin source In_channel.input_all in
           let crash why = crashes := (source, why) :: !crashes in
-          match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports:[] ~free_body:Wasm_backend.Strings_runtime.Listing text with
+          match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports:[] ~keep:[] ~free_body:Wasm_backend.Strings_runtime.Listing text with
           | exception Failure why -> crash why
           | exception Invalid_argument why -> crash ("kava bug: the lowering met what its refusals let through: " ^ why)
           | exception e -> crash ("uncaught exception: " ^ Printexc.to_string e)

@@ -35,15 +35,22 @@
    mark for a new size). So:
    - anything a page keeps across frames must be allocated by `_start`
      (the program's top level, as corner's HELD and its fonts are, warmed
-     by the program's own calls) or by the call that makes the page's
-     buffer;
+     by the program's own calls) or in the keep frame, the frame whose
+     memory the page keeps (its buffer's): the caller names the exports
+     the page calls there, the keep set (kava_to_wasm's `keep=a,b`);
+   - an array a page passes an export lives below the page's mark, as
+     `_start`'s values do, so a frame may write its items in place but
+     never grow it (a push moves its items to a new block, which the next
+     heap reset hands out again); a keep export alone may grow its
+     parameter, which the keep frame made;
    - a value an export allocates during a frame and stores in a global (a
      top-level binding, or an array or object `_start` made) is lost at the
      page's next heap reset: its bytes are handed out again;
    - W8's page_checked (below, from Escapes' frames context) finds what
      breaks it: a site in a function an export reaches whose value may be
      kept where `_start`'s values live (Into_global), a push's growth of
-     a `_start` array, or a put's of a `_start` Map or Set, among them.
+     a `_start` array or of an array the page passed an export outside
+     the keep set, or a put's of a `_start` Map or Set, among them.
      Program_module refuses such a module. *)
 
 type refusal = Lower_refusals.refusal
@@ -111,7 +118,16 @@ let check (facts : Program_facts.t) : (unit, refusal) result =
             match result_shape f with
             | None -> ()
             | Some shape -> (match crosses (Value_kind.of_shape shape) with Ok () -> () | Error what -> boundary_refused name what position))
-      facts.exports
+      facts.exports;
+    (* The keep set names exports: one it names past them is a caller's
+       slip, never a page's. *)
+    List.iter
+      (fun name ->
+        if not (Hashtbl.mem named name) then
+          refuse
+            (Printf.sprintf "the keep export `%s`, which is not among the exports (keep names the exports the page calls in the frame whose memory it keeps)" name)
+            None)
+      facts.keep
   with
   | () -> Ok ()
   | exception Lower_refusals.Refused r -> Error r

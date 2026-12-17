@@ -895,6 +895,20 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
       in
       match Hashtbl.find_opt st.bindings (Binding.to_int binding) with Some (n, _) -> mark st n flag | None -> ())
     st.facts.named_by_functions;
+  (* The frames' walk: an array a page passes an export outside the keep set
+     lives below the page's mark, as `_start`'s values do (Lower_exports'
+     contract), so it is read as one; a keep export's parameter is the keep
+     frame's own (below, the new blocks). *)
+  let kept_frame = Hashtbl.create 4 in
+  List.iter (fun name -> Hashtbl.replace kept_frame name ()) facts.keep;
+  (match context with
+   | Whole_program -> ()
+   | Frames_only _ ->
+       let exported = Hashtbl.create 8 in
+       List.iter (fun name -> if not (Hashtbl.mem kept_frame name) then Hashtbl.replace exported name ()) facts.exports;
+       Array.iter
+         (fun (f : unit_facts) -> if Hashtbl.mem exported f.name then Array.iter (Option.iter (fun n -> mark st n flag_global_read)) f.parameter_nodes)
+         units);
   flowed_down st;
   (* The frames' walk: a value a frame stores into a block that may be
      `_start`'s is kept there, and so is all it holds. A class that only
@@ -908,8 +922,10 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
        (* A block a frame's call made, whatever its class: a literal, a new
           Map or Set, a call of a function whose every answer is one, a
           local declared as one and never assigned, or a parameter every
-          call in the frames gives one (never an export's: the page calls
-          those). The answers are found least fixed point: a function joins
+          call in the frames gives one (never an export's outside the keep
+          set: the page passes those, from below its mark; a keep export's
+          is given the keep frame's own block by the page, so only the
+          frames' calls decide it). The answers are found least fixed point: a function joins
           once each of its answers is new, so a recursive one is never
           assumed. The parameters greatest: every parameter given at least
           one argument starts new, and one leaves when an argument isn't;
@@ -943,7 +959,17 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
        let given_keys = Hashtbl.create 16 in
        List.iter (fun (c, number, a) -> Hashtbl.add given (c, number) a; Hashtbl.replace given_keys (c, number) ()) st.arguments_given;
        let candidates =
-         Hashtbl.fold (fun ((c, _) as key) () keys -> if List.mem st.units.(c).name facts.exports then keys else key :: keys) given_keys []
+         let page_passed name = List.mem name facts.exports && not (Hashtbl.mem kept_frame name) in
+         let given_by_frames = Hashtbl.fold (fun ((c, _) as key) () keys -> if page_passed st.units.(c).name then keys else key :: keys) given_keys [] in
+         (* A keep export's parameters, which the page's own call gives the
+            keep frame's block, even where no frame's call gives one. *)
+         let given_by_page = ref [] in
+         Array.iteri
+           (fun c (f : unit_facts) ->
+             if Hashtbl.mem kept_frame f.name then
+               Array.iteri (fun number _ -> if not (Hashtbl.mem given_keys (c, number)) then given_by_page := (c, number) :: !given_by_page) f.parameter_nodes)
+           st.units;
+         Long_lists.append !given_by_page given_by_frames
        in
        let answers_before = ref (-1) in
        while Hashtbl.length new_answers > !answers_before do

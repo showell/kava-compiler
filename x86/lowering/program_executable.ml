@@ -151,7 +151,7 @@ let inliner_off : Inlining.limits = { bound = 0; largest_hot = 0; growth = 0; la
    probes count this part alone). *)
 let limited ~limits ~file (read : Kava_program.read) : outcome =
   let read = Comparators.lifted read in
-  let facts = Program_facts.of_read ~exports:[] read in
+  let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
   let inlining = Inlining.decided facts read.compilers_tree ~limits ~memory:(inlining_memory facts) in
   let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
   match Walk.program ~facts ~census:checks.census ~inlining read.compilers_tree.statements with

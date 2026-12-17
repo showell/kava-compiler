@@ -34,9 +34,9 @@ let zero_of_kind (kind : Value_kind.t) =
 
 (* The module, with its trap census's counts (Lower_traps) and the exports
    whose integer answer crosses as an f64 (Lower_exports' wrappers). *)
-let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_module.t * Trap_census.counts * string list, Lower_refusals.refusal) result =
+let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : (Wasm_module.t * Trap_census.counts * string list, Lower_refusals.refusal) result =
   let read = Comparators.lifted read in
-  let facts = Program_facts.of_read ~exports read in
+  let facts = Program_facts.of_read ~exports ~keep read in
   let exported = Program_facts.is_exported facts in
   match
     Result.bind
@@ -381,12 +381,12 @@ type compiled_module = {
 
 type outcome = Compiled of compiled_module | Kava_refused of string | Lowering_refused of Lower_refusals.refusal
 
-let compiled ~file ~exports ~free_body text =
+let compiled ~file ~exports ~keep ~free_body text =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) ->
       Kava_refused (Printf.sprintf "%s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
   | Ok read -> (
-      match module_of_read ~file ~exports ~free_body read with
+      match module_of_read ~file ~exports ~keep ~free_body read with
       | Ok (m, census, integer_answers) ->
           Compiled { wasm = m; bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps; integer_answers; read }
       | Error refusal -> Lowering_refused refusal)
@@ -397,12 +397,12 @@ let compiled ~file ~exports ~free_body text =
    of what stopped it. The page contract (Lower_exports.page_checked,
    which module_of_read holds a module with exports to) is left out, so a
    plant can read its verdict apart. *)
-let analysed ~file ~exports text =
+let analysed ~file ~exports ~keep text =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) -> Error ("kava refused: " ^ refusal.why)
   | Ok read -> (
       let read = Comparators.lifted read in
-      let facts = Program_facts.of_read ~exports read in
+      let facts = Program_facts.of_read ~exports ~keep read in
       match Result.bind (Lower_refusals.check facts read.compilers_tree read.program_traps) (fun () -> Lower_exports.check facts) with
       | Error refusal -> Error refusal.what
       | Ok () -> Ok (read, facts, Escapes.of_program read facts ~values:(if Program_facts.is_exported facts then Value_records.none else Value_records.of_program read facts)))

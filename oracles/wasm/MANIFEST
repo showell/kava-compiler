@@ -21,13 +21,13 @@ programs-verdict	wasm/programs: 79 typed ports printed under node and under wasm
 race-input	fib	benchmark_kava_programs/fibonacci_bignum.kava	fibonacci_bignum.kava	1000
 race-input	nibble	benchmark_kava_programs/nibble_machine.kava	nibble_machine.kava	2
 race-input	squares	races/squares_race.kava	squares_race.kava	2 40 40 20261203
-canvas-module	campfire_page	canvas/campfire_page.kava	canvas/campfire/page.program	kava_scene.kava	buffer,draw	boundary
-canvas-module	corner_page	canvas/corner_page.kava	canvas/corner/page.program	kava_scene.kava	buffer,draw	boundary
-canvas-module	queens_page	canvas/queens_page.kava	canvas/queens/page.program	queens_wasm.kava	state_numbers,plan_numbers	boundary
-canvas-module	queens_digest	canvas/queens_digest.kava	canvas/queens/digest.program	queens.kava	-	run
-canvas-module	campfire_digest	canvas/campfire_digest.kava	canvas/campfire/digest.program	campfire.kava	-	run
-canvas-module	corner_digest	canvas/corner_digest.kava	canvas/corner/digest_wasm.program	corner.kava	-	run
-canvas-module	campfire_raster	canvas/campfire_raster.kava	canvas/campfire/raster_wasm.program	raster_wasm.kava	input,buffer,render	boundary
+canvas-module	campfire_page	canvas/campfire_page.kava	canvas/campfire/page.program	kava_scene.kava	buffer,draw	boundary	buffer
+canvas-module	corner_page	canvas/corner_page.kava	canvas/corner/page.program	kava_scene.kava	buffer,draw	boundary	buffer
+canvas-module	queens_page	canvas/queens_page.kava	canvas/queens/page.program	queens_wasm.kava	state_numbers,plan_numbers	boundary	-
+canvas-module	queens_digest	canvas/queens_digest.kava	canvas/queens/digest.program	queens.kava	-	run	-
+canvas-module	campfire_digest	canvas/campfire_digest.kava	canvas/campfire/digest.program	campfire.kava	-	run	-
+canvas-module	corner_digest	canvas/corner_digest.kava	canvas/corner/digest_wasm.program	corner.kava	-	run	-
+canvas-module	campfire_raster	canvas/campfire_raster.kava	canvas/campfire/raster_wasm.program	raster_wasm.kava	input,buffer,render	boundary	buffer
 watched	wasm/roc
 watched	kava/roc
 watched	js/roc
@@ -46,4 +46,4 @@ source	canvas
 source	kava/lib
 wasmtime-version	wasmtime 51.0.0 (32656dc48 2026-11-20)
 node-version	v22.23.2
-manifest-digest	5925a9503f4d0a4e5a1a5d5df346c56cabf18ce9
+manifest-digest	57d33df3b71c1084fc7717dd5c31f74364bfd8cd

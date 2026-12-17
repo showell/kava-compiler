@@ -47,7 +47,7 @@ let shape_of name n =
 (* Kava's read of [text] and the lowering's facts, as the escapes tests
    take them. *)
 let analysed text =
-  match Wasm_lowering.Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  match Wasm_lowering.Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Ok (read, facts, _) -> (read, facts)
   | Error why -> failwith ("growth_counted: the program stopped: " ^ why)
 
@@ -130,7 +130,7 @@ let prepared spec =
       let read = read_of (shape_of shape n) in
       ( nothing,
         fun () ->
-          match Wasm_lowering.Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~free_body:Wasm_backend.Strings_runtime.Listing read with
+          match Wasm_lowering.Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Wasm_backend.Strings_runtime.Listing read with
           | Ok (m, _, _) -> ignore (Wasm_backend.Encode.module_bytes m : string)
           | Error refusal -> failwith ("growth_counted: the wasm lowering refused: " ^ refusal.what) )
     | [ (("x86" | "x86-uninlined") as backend); shape ] ->

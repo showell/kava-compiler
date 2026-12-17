@@ -17,7 +17,7 @@ let () =
           | _ -> prerr_endline "usage: kava_escapes <file.kava> [exports=a,b]"; exit 2
       in
       let text = In_channel.with_open_bin source In_channel.input_all in
-      match Wasm_lowering.Program_module.analysed ~file:(Filename.basename source) ~exports text with
+      match Wasm_lowering.Program_module.analysed ~file:(Filename.basename source) ~exports ~keep:[] text with
       | Error why -> prerr_endline why; exit 1
       | Ok (read, facts, escapes) ->
           print_string (Wasm_lowering.Escapes.dump escapes);

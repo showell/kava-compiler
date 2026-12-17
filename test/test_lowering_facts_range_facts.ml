@@ -28,7 +28,7 @@ let proved text =
   match Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
   | Ok read ->
-      let facts = Program_facts.of_read ~exports:[] read in
+      let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
       let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) read.compilers_tree.statements in
       let ranges = Range_facts.of_program facts ~arrays read.compilers_tree.statements in
       let named (trap : Trap.t) =
@@ -46,7 +46,7 @@ let twin_sum text ~twin =
   match Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
   | Ok read ->
-      let facts = Program_facts.of_read ~exports:[] read in
+      let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
       let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) read.compilers_tree.statements in
       let found = ref None in
       Tree_nodes.iter (function Tree_nodes.An_expression (Ast.Binary { operator = Ast.Add; _ } as e) when !found = None -> found := Some e | _ -> ()) read.compilers_tree.statements;
@@ -59,7 +59,7 @@ let twin_sum text ~twin =
            if why = Printf.sprintf "kava bug: Range_facts: two nodes at byte %d hold one trap site" offset then "stopped, naming the sum's byte" else "stopped: " ^ why)
 
 let census text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what

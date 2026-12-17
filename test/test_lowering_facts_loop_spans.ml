@@ -22,7 +22,7 @@ let check what got expected =
 
 (* Each loop's verdict in [text], sorted, joined by "; ". *)
 let verdicts text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, _) ->
       let found = ref [] in
@@ -44,7 +44,7 @@ let plant body =
   "function f(a: i64[], b: i64[]): i64 {\n" ^ body ^ "\n}\nfunction main(): void { console.log(f([1, 2, 3], [4, 5, 6, 7])); }\nmain();"
 
 let census text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
@@ -55,7 +55,7 @@ let census text =
    Lower's table (keyed physically) gives it back: "read a, twin b" when
    the two are kept apart. *)
 let twin_reads text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, _) ->
       let first pick =
@@ -96,7 +96,7 @@ let lowered_checks text ~twin =
   match Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
   | Ok read ->
-      let facts = Program_facts.of_read ~exports:[] read in
+      let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
       let statements = read.compilers_tree.statements in
       let first pick =
         let found = ref None in

@@ -25,7 +25,7 @@ let check what got expected =
 (* What f's body holds: its selects, its ifs, its i64.extend_i32_u, its
    f64.convert_i32_u, its i32.eqz and its i32.and and i32.or. *)
 let shape text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> (
       match List.find_opt (fun (code : Wasm_module.code) -> code.code_name = Some "f") c.wasm.codes with
       | None -> "no f"
@@ -52,7 +52,7 @@ let plant ?(before = "") answer body =
    budget of [light_truths], read from the tree alone (no backend writes
    it), so the neutral rule is held to its parameter. *)
 let planned_with ~light_truths text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, _) -> (
       let graph = Lowering_facts.Call_graph.of_program facts read.compilers_tree in

@@ -67,7 +67,7 @@ let only n : Range_facts.range = { low = n; high = n }
 (* The run-time guards (ifs with an i64 value) in [text]'s compiled
    module, every function's. *)
 let guards text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c ->
       string_of_int
         (List.fold_left (fun n (code : Wasm_module.code) -> n + count (Array.to_list code.body) (Wasm_instr.If (Block_type.Value Value_type.I64))) 0 c.wasm.codes)
@@ -75,7 +75,7 @@ let guards text =
   | Lowering_refused r -> r.what
 
 let census text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what

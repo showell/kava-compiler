@@ -29,7 +29,7 @@ let decided_as_compiled ?(owners = true) (read : Middle.Kava_program.read) facts
       ~owner_functions:(if owners then Owned_frees.owner_functions owned else [])
 
 let verdicts ?(exports = []) text =
-  match Program_module.analysed ~file:"plant.kava" ~exports text with
+  match Program_module.analysed ~file:"plant.kava" ~exports ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) -> String.concat "; " (Inlining.verdict_lines (decided_as_compiled read facts escapes))
 
@@ -37,7 +37,7 @@ let verdict ?exports what text expected = check_text what (verdicts ?exports tex
 
 (* A plant's plans (Inlining.plan_lines), joined by "; ", or what stopped it. *)
 let plans ?owners text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) -> String.concat "; " (Inlining.plan_lines (decided_as_compiled ?owners read facts escapes))
 
@@ -46,7 +46,7 @@ let plans_held what text expected = check_text what (plans text) expected
 (* Each for-of of a plant, "unrolled" or "kept" (Unrolled_loops, counting
    copies in the Hot plan), joined by "; ". *)
 let unrolled text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) ->
       let inlining = decided_as_compiled read facts escapes in
@@ -73,7 +73,7 @@ let summed ~terms ~negated =
 
 (* The module of a plant, or what stopped it. *)
 let compiled ?(exports = []) text =
-  match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
   | Compiled c -> Ok c
   | Kava_refused why -> Error ("kava refused: " ^ why)
   | Lowering_refused r -> Error r.what
@@ -109,7 +109,7 @@ let census text =
 
 (* How many of [owner]'s sites Scalar_sites replaces. *)
 let replaced text ~owner =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) ->
       let scalars = Scalar_sites.of_program read facts escapes in
@@ -120,7 +120,7 @@ let replaced text ~owner =
 (* The plan of the first call of a top-level function [caller] makes:
    each argument's kind, joined by ", ". *)
 let planned text ~caller =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) -> (
       let t = decided_as_compiled read facts escapes in

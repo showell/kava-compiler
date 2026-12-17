@@ -10,7 +10,7 @@ let failures = ref 0
 let checks = ref 0
 
 let outcome_exporting exports text =
-  match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
@@ -92,7 +92,7 @@ let () =
   (* Top-level constants (Constant_bindings): a `const` of a literal, read as
      its number; near misses: a `let`, an operation, a function's own. *)
   let constants text =
-    match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+    match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
     | Error why -> why
     | Ok (read, facts, _) ->
         String.concat ","
@@ -110,7 +110,7 @@ let () =
   check_value "near miss: a let, and a const of an operation, are no constants"
     (constants "let B: i64 = 5;\nconst C: i64 = 2 * 3;\nB = B + C;\nconsole.log(B, C);") "";
   let natural_kind text =
-    match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+    match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
     | Error why -> why
     | Ok (read, facts, _) -> (
         match List.rev read.compilers_tree.statements with
@@ -250,7 +250,7 @@ let () =
   (* A module with exports imports fd_write and proc_exit alone, so a
      page's two imports load it; one with none imports all four. *)
   let imports exports =
-    match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing "function v(x: number): void { }\nconsole.log(1);" with
+    match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing "function v(x: number): void { }\nconsole.log(1);" with
     | Compiled { wasm; _ } -> String.concat "," (List.map (fun (i : Wasm_backend.Wasm_module.function_import) -> i.name) wasm.function_imports)
     | _ -> "not compiled"
   in
@@ -260,7 +260,7 @@ let () =
      module that frees; one a function names, and every one in a module with
      exports, stays a global (past the heap's and process.argv's two). *)
   let globals exports text =
-    match Program_module.compiled ~file:"plant.kava" ~exports ~free_body:Listing text with
+    match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
     | Compiled { wasm; _ } -> string_of_int (List.length wasm.globals)
     | _ -> "not compiled"
   in

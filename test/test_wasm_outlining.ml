@@ -176,7 +176,7 @@ let () =
    order. *)
 let added path =
   let text = In_channel.with_open_bin path In_channel.input_all in
-  match Program_module.compiled ~file:(Filename.basename path) ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:(Filename.basename path) ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c ->
       let types = Array.of_list c.wasm.types in
       String.concat ", "

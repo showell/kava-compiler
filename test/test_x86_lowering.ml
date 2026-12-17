@@ -241,7 +241,7 @@ let () =
     match Middle.Kava_program.read ~file:"plant.kava" text with
     | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
     | Ok read ->
-        let facts = Lowering_facts.Program_facts.of_read ~exports:[] read in
+        let facts = Lowering_facts.Program_facts.of_read ~exports:[] ~keep:[] read in
         let names = ref [] in
         List.iter
           (function

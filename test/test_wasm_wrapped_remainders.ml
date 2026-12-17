@@ -30,7 +30,7 @@ let kept text =
   match Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
   | Ok read ->
-      let facts = Program_facts.of_read ~exports:[] read in
+      let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
       let statements = read.compilers_tree.statements in
       let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) statements in
       let ranges = Range_facts.of_program facts ~arrays statements in
@@ -48,7 +48,7 @@ let count instructions wanted = Array.fold_left (fun n i -> if i = wanted then n
 
 (* A compiled plant's remainders, by kind, over every function. *)
 let remainders text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c ->
       let all = Array.concat (List.map (fun (code : Wasm_module.code) -> code.body) c.wasm.codes) in
       Printf.sprintf "i64 rem %d, i32 rem %d" (count all (Wasm_instr.Numeric I64_rem_s)) (count all (Wasm_instr.Numeric I32_rem_s))
@@ -56,7 +56,7 @@ let remainders text =
   | Lowering_refused r -> r.what
 
 let census text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what

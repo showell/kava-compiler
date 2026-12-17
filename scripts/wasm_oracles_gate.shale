@@ -246,7 +246,7 @@ function check_races_and_canvas()
     if not exists(at) or not exists(at .. ".wasm-run") or not exists(at .. ".wasm-counted") or exit_of(at .. ".wasm-run") ~= 0 then fail(WHO .. ": 3 wasm races: " .. r[2] .. "'s input " .. at .. " has no run to exit 0 with its counts") end
   end
   for m in canvas do
-    if #m ~= 7 or (m[7] ~= "run" and m[7] ~= "boundary") then fail(WHO .. ": 3 wasm canvas: " .. MANIFEST .. "'s line `" .. join(m, "\t") .. "` is not `canvas-module <name> <input> <manifest> <file> <exports> run|boundary`") end
+    if #m ~= 8 or (m[7] ~= "run" and m[7] ~= "boundary") then fail(WHO .. ": 3 wasm canvas: " .. MANIFEST .. "'s line `" .. join(m, "\t") .. "` is not `canvas-module <name> <input> <manifest> <file> <exports> run|boundary <keep>`") end
     local at = PROGRAMS .. "/" .. m[3]
     if not exists(at .. ".wasm-exports") then fail(WHO .. ": 3 wasm canvas: " .. m[2] .. " has no " .. m[3] .. ".wasm-exports") end
     if m[7] == "run" then
@@ -260,6 +260,14 @@ function check_races_and_canvas()
       local held = read(at .. ".wasm-exports")
       for name in split(m[6], ",") do
         if re_find(held, "(^|\\n)" .. name .. " func ") == nil then fail(WHO .. ": 3 wasm canvas: " .. m[2] .. " asks for the export " .. name .. ", which its .wasm-exports has no function of") end
+      end
+    end
+    -- Its keep set (the exports its page calls in the frame whose memory it keeps) names its exports.
+    if m[8] ~= "-" then
+      local exported = {}
+      if m[6] ~= "-" then exported = split(m[6], ",") end
+      for name in split(m[8], ",") do
+        if not contains("," .. join(exported, ",") .. ",", "," .. name .. ",") then fail(WHO .. ": 3 wasm canvas: " .. m[2] .. " keeps " .. name .. ", which is not among its exports") end
       end
     end
   end

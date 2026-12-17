@@ -92,18 +92,19 @@ let places_text (outcome : (string, string) result) =
   match outcome with Ok printed -> printed ^ "[exit 0]\n" | Error refusal -> refusal ^ "[exit 1]\n"
 
 (* The canvas modules, from oracles/wasm/MANIFEST's `canvas-module <name>
-   <input> <manifest> <file> <exports> run|boundary` rows: each one's name,
-   its input's path (under [oracles]/programs) and its exports. *)
-type canvas = { canvas_name : string; input : string; canvas_exports : string list }
+   <input> <manifest> <file> <exports> run|boundary <keep>` rows: each one's
+   name, its input's path (under [oracles]/programs), its exports and its
+   keep set (the exports its page calls in the frame whose memory it
+   keeps; Lower_exports' contract). *)
+type canvas = { canvas_name : string; input : string; canvas_exports : string list; canvas_keep : string list }
 
 let canvas_modules oracles =
   List.filter_map
     (fun line ->
       match String.split_on_char '\t' line with
-      | [ "canvas-module"; canvas_name; input; _; _; exports; _ ] ->
-          Some
-            { canvas_name; input = Filename.concat (Filename.concat oracles "programs") input;
-              canvas_exports = (if exports = "-" then [] else String.split_on_char ',' exports) }
+      | [ "canvas-module"; canvas_name; input; _; _; exports; _; keep ] ->
+          let names text = if text = "-" then [] else String.split_on_char ',' text in
+          Some { canvas_name; input = Filename.concat (Filename.concat oracles "programs") input; canvas_exports = names exports; canvas_keep = names keep }
       | _ -> None)
     (String.split_on_char '\n' (In_channel.with_open_bin (Filename.concat oracles "MANIFEST") In_channel.input_all))
 

@@ -253,7 +253,9 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
 - `wasm/MANIFEST` names the commit, the builds (`js-to-wasm`, `kava`), the
   counts, the digest of `wasm/programs/`, each race (`race-input <name> <input>
   <file> <arguments>`) and canvas module (`canvas-module <name> <input>
-  <manifest> <file> <exports> run|boundary`), the last line of roc-js-interpreter's own
+  <manifest> <file> <exports> run|boundary <keep>`, the keep set kava's alone:
+  the exports its page calls in the frame whose memory it keeps, `-` for
+  none), the last line of roc-js-interpreter's own
   wasm/programs.shale at the commit (`programs-verdict`), the watched
   files and folders, the sources, wasmtime's and node's versions (for the
   reader), and last `manifest-digest`, git's hash of the lines above it,

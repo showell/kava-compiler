@@ -142,7 +142,7 @@ let program_arguments ~races source =
 
 (* The canvas modules, from the MANIFEST's `canvas-module` rows
    (Oracle_texts.canvas_modules, their one reading). *)
-type canvas = Oracle_texts.canvas = { canvas_name : string; input : string; canvas_exports : string list }
+type canvas = Oracle_texts.canvas = { canvas_name : string; input : string; canvas_exports : string list; canvas_keep : string list }
 
 let canvas_modules = Oracle_texts.canvas_modules
 
@@ -166,6 +166,96 @@ let program_exports canvases source =
       match header_value source "// exports:" with
       | Some names -> List.filter (( <> ) "") (Long_lists.map String.trim (String.split_on_char ',' names))
       | None -> [])
+
+(* A plant's `// export-calls-json:` line read as JSON, enough of it for
+   its frames: a number or a literal is kept as its text, and a string's
+   backslash keeps the character after it. *)
+type json = Literal of string | Text of string | Items of json list | Fields of (string * json) list
+
+let json_value text =
+  let n = String.length text in
+  let at = ref 0 in
+  let stop why = failwith (Printf.sprintf "the export-calls-json line `%s`: %s at character %d" text why !at) in
+  let rec skip () = if !at < n && (text.[!at] = ' ' || text.[!at] = '\t') then (incr at; skip ()) in
+  let expect c = skip (); if !at < n && text.[!at] = c then incr at else stop (Printf.sprintf "no `%c`" c) in
+  let text_at () =
+    expect '"';
+    let b = Buffer.create 16 in
+    while !at < n && text.[!at] <> '"' do
+      if text.[!at] = '\\' && !at + 1 < n then (Buffer.add_char b text.[!at + 1]; at := !at + 2)
+      else (Buffer.add_char b text.[!at]; incr at)
+    done;
+    expect '"';
+    Buffer.contents b
+  in
+  let rec value () =
+    skip ();
+    if !at >= n then stop "no value"
+    else
+      match text.[!at] with
+      | '"' -> Text (text_at ())
+      | '[' ->
+          incr at;
+          skip ();
+          if !at < n && text.[!at] = ']' then (incr at; Items [])
+          else
+            let items = ref [ value () ] in
+            skip ();
+            while !at < n && text.[!at] = ',' do incr at; items := value () :: !items; skip () done;
+            expect ']';
+            Items (List.rev !items)
+      | '{' ->
+          incr at;
+          skip ();
+          if !at < n && text.[!at] = '}' then (incr at; Fields [])
+          else
+            let field () = let name = text_at () in expect ':'; (name, value ()) in
+            let fields = ref [ field () ] in
+            skip ();
+            while !at < n && text.[!at] = ',' do incr at; skip (); fields := field () :: !fields; skip () done;
+            expect '}';
+            Fields (List.rev !fields)
+      | _ ->
+          let start = !at in
+          while !at < n && not (String.contains ",]} \t" text.[!at]) do incr at done;
+          if !at = start then stop "no value" else Literal (String.sub text start (!at - start))
+  in
+  let v = value () in
+  skip ();
+  if !at <> n then stop "text past the value" else v
+
+(* The keep set a plant's page calls derive: the exports called in its
+   frames with `"keep": true` (wasm_pages.mjs sets the heap back to
+   `_start`'s mark for those and keeps their answers), each once, in the
+   order met; none for a plant with no such frame. *)
+let keep_of_calls text =
+  let frames = match json_value text with Items frames -> frames | _ -> failwith ("the export-calls-json line `" ^ text ^ "` is not a list of frames") in
+  let met = Hashtbl.create 8 in
+  List.rev
+    (List.fold_left
+       (fun keep frame ->
+         match frame with
+         | Fields fields when List.assoc_opt "keep" fields = Some (Literal "true") -> (
+             match List.assoc_opt "calls" fields with
+             | Some (Items calls) ->
+                 List.fold_left
+                   (fun keep call ->
+                     match call with
+                     | Items (Text name :: _) when not (Hashtbl.mem met name) -> Hashtbl.replace met name (); name :: keep
+                     | Items (Text _ :: _) -> keep
+                     | _ -> failwith ("the export-calls-json line `" ^ text ^ "` has a call that is not [name, arguments, ...]"))
+                   keep calls
+             | _ -> failwith ("the export-calls-json line `" ^ text ^ "` has a frame with no list of calls"))
+         | Fields _ -> keep
+         | _ -> failwith ("the export-calls-json line `" ^ text ^ "` has a frame that is not an object"))
+       [] frames)
+
+(* The keep set a program compiles with: its canvas row's, else its calls'
+   (keep_of_calls), else none. *)
+let program_keep canvases source ~calls =
+  match List.find_opt (fun c -> c.input = source) canvases with
+  | Some c -> c.canvas_keep
+  | None -> if calls = "" then [] else keep_of_calls calls
 
 (* The hand count, roc-js-interpreter wasm/counted.shale's ported: LOOP at
    each of [hand_trips] counted, held to [hand_once] + [hand_per_trip] n
@@ -214,7 +304,7 @@ let hand_source trips =
 (* The module of [text], counted when [counted], written to [output]/[name];
    or a stop. *)
 let hand_written ~output ~counted name text =
-  match Wasm_lowering.Program_module.compiled ~file:"loop.kava" ~exports:[] ~free_body:Listing text with
+  match Wasm_lowering.Program_module.compiled ~file:"loop.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled compiled ->
       let bytes = if counted then Encode.module_bytes (Counter.counted_module compiled.wasm) else compiled.bytes in
       Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes)
@@ -228,8 +318,8 @@ let export_lines = Oracle_texts.export_lines
    Poisoning; the wasm design's F7), lowered from the plain build's read of
    the text (kava's read doesn't depend on the free): its bytes, which must
    run as the plain module does; or why not, a difference. *)
-let poisoned_bytes ~exports source (compiled : Wasm_lowering.Program_module.compiled_module) =
-  match Wasm_lowering.Program_module.module_of_read ~file:(Filename.basename source) ~exports ~free_body:Poisoning compiled.read with
+let poisoned_bytes ~exports ~keep source (compiled : Wasm_lowering.Program_module.compiled_module) =
+  match Wasm_lowering.Program_module.module_of_read ~file:(Filename.basename source) ~exports ~keep ~free_body:Poisoning compiled.read with
   | Ok (m, _, _) -> Ok (Encode.module_bytes m)
   | Error refusal -> Error ("its poisoned build is not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)
   | exception (Failure why | Invalid_argument why) -> Error ("its poisoned build stopped: " ^ why)
@@ -237,12 +327,14 @@ let poisoned_bytes ~exports source (compiled : Wasm_lowering.Program_module.comp
 (* A module a page calls, written beside its strip, its export lines
    (`p_<name>.exports`) and its poisoned build (`z_<name>.wasm`), and its
    pages.txt row: `<name> <module> <strip> <calls> <integer answers>
-   <poisoned module>`, the calls a plant's `// export-calls-json:` line,
-   `-` for a canvas module (the harness holds the page's own), and the
-   exports whose integer answer crosses as an f64, comma-separated. *)
-let page_written ~output ~pages ~name ~calls ~exports source (compiled : Wasm_lowering.Program_module.compiled_module) =
+   <poisoned module> <keep>`, the calls a plant's `// export-calls-json:` line,
+   `-` for a canvas module (the harness holds the page's own), the
+   exports whose integer answer crosses as an f64, comma-separated, and the
+   keep set it was compiled with, comma-separated (the harness holds its
+   keep frames' calls to it). *)
+let page_written ~output ~pages ~name ~calls ~exports ~keep source (compiled : Wasm_lowering.Program_module.compiled_module) =
   let typed = compiled.read.typed in
-      match poisoned_bytes ~exports source compiled with
+      match poisoned_bytes ~exports ~keep source compiled with
       | Error why -> Error why
       | Ok poisoned ->
       let module_file = "p_" ^ name ^ ".wasm" and strip_file = "p_" ^ name ^ ".js" in
@@ -252,7 +344,7 @@ let page_written ~output ~pages ~name ~calls ~exports source (compiled : Wasm_lo
       Out_channel.with_open_bin (Filename.concat output strip_file) (fun c -> output_string c (Middle.Kava_output.strip typed));
       Out_channel.with_open_bin (Filename.concat output ("p_" ^ name ^ ".exports")) (fun c -> output_string c (export_lines compiled.wasm));
       Buffer.add_string pages
-        (Printf.sprintf "%s\t%s\t%s\t%s\t%s\t%s\n" name module_file strip_file calls (String.concat "," compiled.integer_answers) poisoned_file);
+        (Printf.sprintf "%s\t%s\t%s\t%s\t%s\t%s\t%s\n" name module_file strip_file calls (String.concat "," compiled.integer_answers) poisoned_file (String.concat "," keep));
       Ok ()
 
 let () =
@@ -306,7 +398,11 @@ let () =
           let source = Filename.chop_suffix run ".wasm-run" in
           let text = In_channel.with_open_bin source In_channel.input_all in
           let exports = program_exports canvases source in
-          match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports ~free_body:Listing text with
+          let calls = Option.value ~default:"" (header_value source "// export-calls-json:") in
+          match program_keep canvases source ~calls with
+          | exception Failure why -> incr pages_differ; Printf.printf "DIFFER %s: %s\n" source why
+          | keep ->
+          match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports ~keep ~free_body:Listing text with
           | exception (Failure why | Invalid_argument why) ->
               incr kava_bugs;
               Printf.printf "DIFFER %s: %s\n" source why
@@ -314,20 +410,19 @@ let () =
               (* A plant with exports is also driven as a page drives it. *)
               (if exports <> [] && not (List.exists (fun c -> c.input = source) canvases) then
                  let name = Filename.chop_suffix (Filename.basename source) ".kava" in
-                 let calls = Option.value ~default:"" (header_value source "// export-calls-json:") in
                  if calls = "" then begin
                    incr pages_differ;
                    Printf.printf "DIFFER %s: a plant with exports has no `// export-calls-json:` line\n" source
                  end
                  else
-                   match page_written ~output ~pages ~name ~calls ~exports source compiled with
+                   match page_written ~output ~pages ~name ~calls ~exports ~keep source compiled with
                    | Ok () -> ()
                    | Error why -> incr pages_differ; Printf.printf "DIFFER %s: no strip: %s\n" source why);
               let name = Printf.sprintf "m%03d.wasm" i in
               Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes);
               (* Its poisoned build beside it, run and held the same. *)
               let poisoned_name = Printf.sprintf "z%03d.wasm" i in
-              (match poisoned_bytes ~exports source compiled with
+              (match poisoned_bytes ~exports ~keep source compiled with
                | Ok poisoned -> Out_channel.with_open_bin (Filename.concat output poisoned_name) (fun c -> output_string c poisoned)
                | Error why -> incr kava_bugs; Printf.printf "DIFFER %s: %s\n" source why);
               Buffer.add_string manifest (Printf.sprintf "%s\t%s\t%s\t%s\n" name run (program_arguments ~races source) poisoned_name);
@@ -438,7 +533,7 @@ let () =
           let source = Filename.chop_suffix oracle ".wasm-refusal" in
           let text = In_channel.with_open_bin source In_channel.input_all in
           let outcome =
-            match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports:[] ~free_body:Listing text with
+            match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports:[] ~keep:[] ~free_body:Listing text with
             | exception (Failure why | Invalid_argument why) ->
                 incr kava_bugs;
                 Printf.printf "DIFFER %s: %s\n" source why;
@@ -468,7 +563,7 @@ let () =
           let held_at = c.input ^ ".wasm-exports" in
           let held = In_channel.with_open_bin held_at In_channel.input_all in
           let text = In_channel.with_open_bin c.input In_channel.input_all in
-          match Wasm_lowering.Program_module.compiled ~file:(Filename.basename c.input) ~exports:c.canvas_exports ~free_body:Listing text with
+          match Wasm_lowering.Program_module.compiled ~file:(Filename.basename c.input) ~exports:c.canvas_exports ~keep:c.canvas_keep ~free_body:Listing text with
           | exception (Failure why | Invalid_argument why) -> incr pages_differ; Printf.printf "DIFFER %s: %s\n" c.input why
           | Kava_refused why -> incr pages_differ; Printf.printf "DIFFER %s: kava refused it: %s\n" c.input why
           | Lowering_refused refusal ->
@@ -482,7 +577,7 @@ let () =
                 Printf.printf "DIFFER %s: the export section\n--- got\n%s--- held\n%s" held_at got held
               end;
               if c.canvas_exports <> [] then
-                match page_written ~output ~pages ~name:c.canvas_name ~calls:"-" ~exports:c.canvas_exports c.input compiled with
+                match page_written ~output ~pages ~name:c.canvas_name ~calls:"-" ~exports:c.canvas_exports ~keep:c.canvas_keep c.input compiled with
                 | Ok () -> ()
                 | Error why -> incr pages_differ; Printf.printf "DIFFER %s: no strip: %s\n" c.input why)
         canvases;
