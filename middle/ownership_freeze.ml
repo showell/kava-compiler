@@ -113,6 +113,78 @@ let changes ~(frozen : Binding.t * step list) ~(judged : judged) (statements : A
     statements;
   List.rev !found
 
+(* Where [statements] hand the owned [root] over or lend it for change, by
+   its bare name: an `own` or `inout` argument, a declaration's or an
+   assignment's value, an item of an array literal, a field of a record
+   literal. A loop walking [root] refuses each anywhere in its body, whether
+   or not its item is live: the owned-frees lane frees an owned value at its
+   last owner, so a value handed over inside the loop could be freed while
+   the loop still walks it (its code review's finding 3). *)
+let root_handed ~(root : Binding.t) ~(argument_hold : Lexer.source_position -> Kava_types.hold) (statements : Ast.statement list) =
+  let found = ref None in
+  let is_root (e : Ast.expression) : bool =
+    match e with Name (_, slot, _) -> ( match Ownership_names.variable slot with Some b -> Binding.compare b root = 0 | None -> false) | _ -> false
+  in
+  let met (e : Ast.expression) how = match (e, !found) with Name (name, _, at), None when is_root e -> found := Some (at, how name) | _ -> () in
+  Tree_nodes.iter
+    (fun node ->
+      match node with
+      | A_statement (Declare (_, declarators)) -> List.iter (fun (d : Ast.declarator) -> Option.iter (fun init -> met init (Printf.sprintf "giving `%s` to a new name")) d.init) declarators
+      | An_expression (Assign { target = To_name _; value; _ }) -> met value (Printf.sprintf "giving `%s` to another name")
+      | An_expression (Array_lit (items, _)) -> List.iter (function Ast.Single x -> met x (Printf.sprintf "putting `%s` in an array") | Spread _ -> ()) items
+      | An_expression (Object_lit parts) -> List.iter (function Ast.Field { value; _ } -> met value (Printf.sprintf "putting `%s` in a record") | Object_spread _ -> ()) parts
+      | An_expression (Call { arguments; _ }) | An_expression (Optional_call { arguments; _ }) ->
+        List.iter
+          (fun (argument : Ast.element) ->
+            match argument with
+            | Single (Name (_, _, at) as x) -> (
+              match argument_hold at with
+              | Owned -> met x (Printf.sprintf "`own %s`")
+              | In_out -> met x (Printf.sprintf "`inout %s`")
+              | Shared | Lent -> ())
+            | _ -> ())
+          arguments
+      | _ -> ())
+    statements;
+  !found
+
+(* Whether a path's steps [a] start the steps [b] (an item by any key):
+   a store at [a] drops what [b] reaches, or what holds it. *)
+let rec starts (a : step list) (b : step list) : bool =
+  match (a, b) with
+  | [], _ -> true
+  | Item :: a_rest, Item :: b_rest -> starts a_rest b_rest
+  | Field x :: a_rest, Field y :: b_rest -> x = y && starts a_rest b_rest
+  | _ -> false
+
+(* Where [statements] drop the part a loop walks, [walked], or what holds
+   it: a store whose place starts the walked path (`s.players = ...` in a
+   walk of `s.players`), or a Map's `set` or `delete` whose value starts
+   it. The owned-frees lane frees a dropped part at the drop, so the loop
+   would walk freed memory (its code review's finding 2). A store into an
+   item the loop walks past drops none of the array it walks. *)
+let walked_dropped ~(walked : Binding.t * step list) (statements : Ast.statement list) =
+  let root, steps = walked in
+  let found = ref None in
+  let met at what (receiver : Ast.expression) step =
+    match (!found, path receiver) with
+    | None, Some (binding, receiver_steps) when Binding.compare binding root = 0 && starts (Long_lists.append receiver_steps [ step ]) steps ->
+      found := Some (at, what)
+    | _ -> ()
+  in
+  Tree_nodes.iter
+    (fun node ->
+      match node with
+      | An_expression (Assign { target = To_member (receiver, key); position; _ }) -> met position "this assignment" receiver (Field key)
+      | An_expression (Assign { target = To_index { receiver; _ }; position; _ }) -> met position "this assignment" receiver Item
+      | An_expression (Call { callee; _ }) | An_expression (Optional_call { callee; _ }) -> (
+        match called_method callee with
+        | Some (receiver, (("set" | "delete") as key), at) -> met at ("`" ^ key ^ "`") receiver Item
+        | _ -> ())
+      | _ -> ())
+    statements;
+  !found
+
 (* The bytes a node spans, where the tree says. *)
 let node_bytes (node : Tree_nodes.node) =
   match node with

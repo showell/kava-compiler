@@ -161,7 +161,39 @@ and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
     let body = statement loop.body bound in
     { leaving_paths = [ head.path ]; back_paths = falls_paths body; out = body }
   in
-  prune_out (loop_out ~entry:(entered walked scope) ~labels:loop.labels ~pass) scope
+  let out = prune_out (loop_out ~entry:(entered walked scope) ~labels:loop.labels ~pass) scope in
+  walked_root_kept loop walked;
+  out
+
+(* An owned root a loop walks, or one lent for change to this function, is
+   kept whole in the loop's body, its item live or not: never handed over
+   nor lent for change (Ownership_freeze.root_handed; the owned-frees code
+   review's finding 3), and the part walked, or what holds it, never
+   dropped (Ownership_freeze.walked_dropped; finding 2), since the
+   owned-frees lane frees a dropped or handed-over value. Asked once the
+   body is walked, so A4's and A2's own refusals, more exact where they
+   apply, come first. *)
+and walked_root_kept (loop : Ast.for_of_loop) (flow : flow) =
+  match Ownership_freeze.path loop.iterable with
+  | None -> ()
+  | Some ((root, _) as walked) -> (
+    match tracked flow.path root with
+    | Some { mode = Owned | Owned_const | In_out; name; _ } -> (
+      match Ownership_freeze.root_handed ~root ~argument_hold:(Ownership_names.argument_hold flow.walk) [ loop.body ] with
+      | Some (at, how) ->
+        refuse at
+          (Refusal_kinds.said Wrong
+             (Printf.sprintf "%s hands `%s` over or lends it for change while a loop walks `%s`, which would free or change what the loop still walks: do it after the loop" how name
+                (Expression_text.spelling loop.iterable)))
+      | None -> (
+        match Ownership_freeze.walked_dropped ~walked [ loop.body ] with
+        | Some (at, what) ->
+          refuse at
+            (Refusal_kinds.said Wrong
+               (Printf.sprintf "%s drops what a loop walks, `%s`, which would free it while the loop still walks it: do it after the loop" what
+                  (Expression_text.spelling loop.iterable)))
+        | None -> ()))
+    | _ -> ())
 
 (* A4: a for-of's array is unchanged while an item of it that can change
    is live (docs/ITEM_LOANS.md, A4; Ownership_freeze holds what changes a

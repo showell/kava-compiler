@@ -920,6 +920,45 @@ let () =
   same_text "near miss: the new value made by the function and given there"
     (ownership_outcome "own let a: number[] = [1];\nfunction made(): own number[] {\n  own const t: number[] = [a.length];\n  return t;\n}\na = made();\nconsole.log(a.length);\n")
     "moves [4:10] appends [] takes []";
+  (* A loop walking an owned root never hands it over nor lends it for
+     change in its body, its item live or not (the owned-frees code review's
+     finding 3, Ownership_freeze.root_handed). The reviewer's consume() is
+     refused already by the spent-name rule (the loop comes round to
+     `own xs` again); a part's walk with the root lent for change is not,
+     and the callee would free the walked part. *)
+  let consumer body = "type R = { n: number };\nfunction consume(own xs: R[]): number {\n  return toNumber(xs.length);\n}\nfunction main(): void {\n  own const xs: R[] = [{ n: 1 }, { n: 2 }];\n  let t: number = 0;\n" ^ body ^ "\n  console.log(t);\n}\nmain();\n" in
+  same_text "an owned root handed over inside its walk is refused"
+    (ownership_outcome (consumer "  for (const x of xs) {\n    t = t + x.n;\n    if (t > 1) t = t + consume(own xs);\n  }"))
+    "found 10:36 `xs` may be spent here: it was handed over at line 10 on a way that reaches here";
+  same_text "an owned root lent for change inside a walk of its part is refused"
+    (ownership_outcome
+       "type R = { n: number };\ntype S = { players: R[] };\nfunction cleared(inout s: S): void {\n  s.players = [];\n}\nfunction main(): void {\n  own const s: S = { players: [{ n: 1 }, { n: 2 }] };\n  let t: number = 0;\n  for (const p of s.players) {\n    t = t + p.n;\n    cleared(inout s);\n  }\n  console.log(t);\n}\nmain();\n")
+    "found 11:19 wrong: `inout s` hands `s` over or lends it for change while a loop walks `s.players`, which would free or change what the loop still walks: do it after the loop";
+  same_text "near miss: handed over after the loop"
+    (ownership_outcome (consumer "  for (const x of xs) t = t + x.n;\n  t = t + consume(own xs);"))
+    "moves [] appends [] takes []";
+  (* A loop walking a part of an owned root never drops it, nor what holds
+     it, in its body (the owned-frees code review's finding 2,
+     Ownership_freeze.walked_dropped): the review's s.players and xs[0]. *)
+  let walker body =
+    "type R = { n: number, parts: number[] };\ntype S = { players: R[], spare: R[] };\nfunction main(): void {\n  own const s: S = { players: [{ n: 1, parts: [1] }], spare: [] };\n  own const xs: number[][] = [[1, 2], [3]];\n  own const m: Map<string, number[]> = new Map();\n  let t: number = 0;\n"
+    ^ body ^ "\n  console.log(t, s.players.length, xs.length, m.size);\n}\nmain();\n"
+  in
+  same_text "a walked record field given a new value in its walk is refused"
+    (ownership_outcome (walker "  for (const p of s.players) {\n    t = t + p.n;\n    s.players = [];\n  }"))
+    "found 10:5 wrong: this assignment drops what a loop walks, `s.players`, which would free it while the loop still walks it: do it after the loop";
+  same_text "a walked item given a new value in its walk is refused"
+    (ownership_outcome (walker "  for (const v of xs[0]) {\n    t = t + v;\n    xs[0] = [9];\n  }"))
+    "found 10:5 wrong: this assignment drops what a loop walks, `xs[0]`, which would free it while the loop still walks it: do it after the loop";
+  same_text "a walked Map value set over in its walk is refused"
+    (ownership_outcome (walker "  for (const v of m.get(\"a\")) {\n    t = t + v;\n    m.set(\"a\", [9]);\n  }"))
+    "found 10:6 wrong: `set` drops what a loop walks, `m.get(\"a\")`, which would free it while the loop still walks it: do it after the loop";
+  same_text "near miss: a field beside the walked one given a new value"
+    (ownership_outcome (walker "  for (const p of s.players) {\n    t = t + p.n;\n    s.spare = [];\n  }"))
+    "moves [] appends [] takes []";
+  same_text "near miss: an item of the walked array given a new value"
+    (ownership_outcome (walker "  for (const v of xs) {\n    t = t + v.length;\n    xs[1] = [9];\n  }"))
+    "moves [] appends [] takes []";
   (* Ownership_scopes: an owned declaration declares one name. *)
   same_text "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nconsole.log(a, b);\n")
     "found 1:9 `own let` and `own const` declare one name";

@@ -49,6 +49,18 @@ val through_items : judged -> Ownership_paths.flow -> judged
    is written. *)
 val changes : frozen:Binding.t * step list -> judged:judged -> Ast.statement list -> change list
 
+(* Where [statements] hand the owned [root] over or lend it for change by
+   its bare name (an `own` or `inout` argument, a new name's value, an
+   array or record literal's part), and how, for the refusal of a loop
+   walking [root] (the owned-frees lane's finding 3). *)
+val root_handed : root:Binding.t -> argument_hold:(Lexer.source_position -> Kava_types.hold) -> Ast.statement list -> (Lexer.source_position * string) option
+
+(* Where [statements] drop the part a loop walks ([walked], its root and
+   steps) or what holds it, and how: a store at a path that starts it, or a
+   Map's `set` or `delete` of a value that starts it (the owned-frees
+   lane's finding 2: a dropped part is freed at the drop). *)
+val walked_dropped : walked:Binding.t * step list -> Ast.statement list -> (Lexer.source_position * string) option
+
 (* A change and the item it is made under: the item's name and its use
    after the change. *)
 type live_change = { change : change; item : string; used_at : Lexer.source_position }
