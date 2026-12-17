@@ -52,6 +52,8 @@ type t =
   | Setcc of condition * Register.t  (* the low byte of r = 1 when the condition holds, else 0: 0F 90+cc /0; a REX prefix for spl, bpl, sil and dil, which without one are ah, ch, dh and bh *)
   | Movzx_r32_r8 of Register.t * Register.t  (* dst (32 bits, so 64) = src's low byte: 0F B6 /r; a REX prefix as Setcc's *)
   | Cmov of condition * Register.t * Register.t  (* dst = src when the condition holds (64 bits): REX.W 0F 40+cc /r *)
+  | Load_byte of Register.t * address  (* movzx r32, byte [m]: 0F B6 /r *)
+  | Store_byte of address * Register.t  (* mov byte [m], r8: 88 /r; a REX prefix as Setcc's *)
   | Push of Register.t
   | Pop of Register.t
   | Call of string  (* E8 rel32 *)

@@ -1,0 +1,171 @@
+(* Register allocation (the X2 design's section 3): linear scan (Poletto
+   and Sarkar) over each virtual register's live interval, the machine
+   instructions numbered in their blocks' order (the walk's, which places
+   a loop's blocks between its header and its exit, so a value live
+   around the loop is live over all of it). Liveness is the blocks'
+   dataflow; an interval runs from its first definition (or the start of
+   a block it is live into) to its last read (or the end of a block it is
+   live out of).
+
+   Allocatable: rax rcx rdx rbx rsi rdi r8 r9 r12 r13 (10). Reserved: rsp,
+   rbp (the frame), r14 and r15 (the range test's constants, Select), and
+   r10 and r11, the scratch registers a spilled value is carried in
+   around each instruction that reads or writes it (the design's 12 less
+   these two: X2 has no interval splitting and no memory operands, the
+   design's F11; X5's remedy). A fixed register an instruction writes
+   (Select's clobbers) is never given a value live across it. When no
+   register is free, the interval of least weight (its reads and writes,
+   each 10^loop depth) among the active ones and the new one is spilled to
+   its own stack slot, [rbp - 8(k + 1)]. A move's destination takes its
+   source's register when that is free (the coalescing hint), and a move
+   from a register to itself is not written. *)
+
+open X86_instr
+
+let allocatable = Register.[ Rax; Rcx; Rdx; Rsi; Rdi; R8; R9; Rbx; R12; R13 ]
+let scratch = Register.[ R10; R11 ]
+
+module Ints = Set.Make (Int)
+
+type placed = Machine of Register.t | Slot of int
+
+type allocation = { items : Assembly.item list; slots : int }
+
+type interval = { register : int; mutable start : int; mutable finish : int; mutable weight : int; mutable forbidden : Register.t list }
+
+let rec power10 n = if n <= 0 then 1 else 10 * power10 (n - 1)
+
+(* The blocks' code as Assembly items, each virtual register coloured,
+   and the stack slots the spilled ones need. *)
+let allocated (s : Select.selected) : allocation =
+  let blocks = Array.of_list s.blocks in
+  let count = Array.length blocks in
+  let block_index = Hashtbl.create count in
+  Array.iteri (fun i (b : Select.machine_block) -> Hashtbl.replace block_index b.label i) blocks;
+  (* Numbering: each block's first instruction's number. *)
+  let starts = Array.make count 0 in
+  let total = ref 0 in
+  Array.iteri (fun i (b : Select.machine_block) -> starts.(i) <- !total; total := !total + List.length b.code + 1) blocks;
+  (* Each block's reads before writes (gen) and writes (kill). *)
+  let gen = Array.make count Ints.empty and kill = Array.make count Ints.empty in
+  Array.iteri
+    (fun i (b : Select.machine_block) ->
+      List.iter
+        (fun (m : Select.machine) ->
+          List.iter (fun u -> if not (Ints.mem u kill.(i)) then gen.(i) <- Ints.add u gen.(i)) m.uses;
+          List.iter (fun d -> kill.(i) <- Ints.add d kill.(i)) m.defs)
+        b.code)
+    blocks;
+  let live_entering = Array.make count Ints.empty and live_leaving = Array.make count Ints.empty in
+  let changed = ref true in
+  while !changed do
+    changed := false;
+    for i = count - 1 downto 0 do
+      let out =
+        List.fold_left
+          (fun acc l -> match Hashtbl.find_opt block_index l with Some j -> Ints.union acc live_entering.(j) | None -> acc)
+          Ints.empty blocks.(i).successors
+      in
+      let inn = Ints.union gen.(i) (Ints.diff out kill.(i)) in
+      if not (Ints.equal out live_leaving.(i) && Ints.equal inn live_entering.(i)) then begin
+        live_leaving.(i) <- out;
+        live_entering.(i) <- inn;
+        changed := true
+      end
+    done
+  done;
+  (* The intervals. *)
+  let intervals = Hashtbl.create 64 in
+  let interval r =
+    match Hashtbl.find_opt intervals r with
+    | Some v -> v
+    | None ->
+        let v = { register = r; start = max_int; finish = min_int; weight = 0; forbidden = [] } in
+        Hashtbl.replace intervals r v;
+        v
+  in
+  let touch r p = let v = interval r in v.start <- min v.start p; v.finish <- max v.finish p in
+  let clobber_points = ref [] in
+  Array.iteri
+    (fun i (b : Select.machine_block) ->
+      let first = starts.(i) and last = starts.(i) + List.length b.code in
+      Ints.iter (fun r -> touch r first) live_entering.(i);
+      Ints.iter (fun r -> touch r last) live_leaving.(i);
+      List.iteri
+        (fun k (m : Select.machine) ->
+          let p = first + k in
+          let weight = power10 (min b.depth 6) in
+          List.iter (fun r -> touch r p; (interval r).weight <- (interval r).weight + weight) (List.rev_append m.uses m.defs);
+          if m.clobbers <> [] then clobber_points := (p, m.clobbers) :: !clobber_points)
+        b.code)
+    blocks;
+  Hashtbl.iter
+    (fun _ v ->
+      List.iter (fun (p, regs) -> if v.start < p && p <= v.finish then v.forbidden <- List.rev_append regs v.forbidden) !clobber_points)
+    intervals;
+  (* Each move's source, by its destination and place: the hint. *)
+  let hints = Hashtbl.create 64 in
+  Array.iteri
+    (fun i (b : Select.machine_block) ->
+      List.iteri (fun k (m : Select.machine) -> match m.move with Some (d, src) -> Hashtbl.replace hints (d, starts.(i) + k) src | None -> ()) b.code)
+    blocks;
+  let placed = Hashtbl.create 64 in
+  let slots = ref 0 in
+  let spill (v : interval) = Hashtbl.replace placed v.register (Slot !slots); incr slots in
+  let sorted = List.sort (fun a b -> compare (a.start, a.register) (b.start, b.register)) (Hashtbl.fold (fun _ v acc -> v :: acc) intervals []) in
+  let active = ref [] in
+  let machine_register (v : interval) = match Hashtbl.find_opt placed v.register with Some (Machine r) -> r | _ -> failwith "x86 bug: an active interval with no register" in
+  List.iter
+    (fun (v : interval) ->
+      active := List.filter (fun (a : interval) -> a.finish > v.start) !active;
+      let taken = Long_lists.map machine_register !active in
+      let free = List.filter (fun r -> not (List.mem r taken) && not (List.mem r v.forbidden)) allocatable in
+      let hinted =
+        match Hashtbl.find_opt hints (v.register, v.start) with
+        | Some src -> (match Hashtbl.find_opt placed src with Some (Machine r) when List.mem r free -> Some r | _ -> None)
+        | None -> None
+      in
+      match hinted, free with
+      | Some r, _ | None, r :: _ -> Hashtbl.replace placed v.register (Machine r); active := v :: !active
+      | None, [] -> (
+          let candidates = List.filter (fun (a : interval) -> not (List.mem (machine_register a) v.forbidden)) !active in
+          let lightest = List.fold_left (fun best (a : interval) -> match best with Some (b : interval) when b.weight <= a.weight -> best | _ -> Some a) None candidates in
+          match lightest with
+          | Some a when a.weight < v.weight ->
+              let r = machine_register a in
+              spill a;
+              active := v :: List.filter (fun (x : interval) -> x != a) !active;
+              Hashtbl.replace placed v.register (Machine r)
+          | _ -> spill v))
+    sorted;
+  let slot_address k = Memory { base = Some Register.Rbp; index = None; displacement = Int32.of_int (-8 * (k + 1)) } in
+  let items = ref [] in
+  let add item = items := item :: !items in
+  Array.iter
+    (fun (b : Select.machine_block) ->
+      add (Assembly.Label b.label);
+      List.iter
+        (fun (m : Select.machine) ->
+          let touched = List.sort_uniq compare (List.rev_append m.uses m.defs) in
+          let spilled = List.filter (fun r -> match Hashtbl.find_opt placed r with Some (Slot _) -> true | _ -> false) touched in
+          let carried =
+            match spilled, scratch with
+            | [], _ -> []
+            | [ a ], x :: _ -> [ (a, x) ]
+            | [ a; b ], x :: y :: _ -> [ (a, x); (b, y) ]
+            | _ -> failwith "x86 bug: an instruction with more spilled registers than scratch ones"
+          in
+          let slot r = match Hashtbl.find_opt placed r with Some (Slot k) -> k | _ -> failwith "x86 bug: no slot" in
+          List.iter (fun (r, x) -> if List.mem r m.uses then add (Assembly.Instruction (Load (x, slot_address (slot r))))) carried;
+          let colour r =
+            match List.assoc_opt r carried with
+            | Some x -> x
+            | None -> (match Hashtbl.find_opt placed r with Some (Machine x) -> x | _ -> failwith (Printf.sprintf "x86 bug: register %d has no place" r))
+          in
+          (match m.emit colour with
+           | Mov_rr (d, src) when d = src -> ()
+           | i -> add (Assembly.Instruction i));
+          List.iter (fun (r, x) -> if List.mem r m.defs then add (Assembly.Instruction (Store (slot_address (slot r), x)))) carried)
+        b.code)
+    blocks;
+  { items = List.rev !items; slots = !slots }

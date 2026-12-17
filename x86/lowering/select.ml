@@ -1,0 +1,275 @@
+(* Instruction selection (the X2 design's section 3): the IR's graph to
+   machine instructions over virtual registers, which Allocate colours.
+   Two-address forms, each led by a move the allocator coalesces when it
+   can (Allocate's hint); a compare feeding only its block's branch fused
+   into cmp and jcc; a select a cmov; a multiply by a constant
+   `imul r, r, imm`, a compare with one `cmp r, imm`. Fixed registers
+   (idiv's rax and rdx, a variable shift's cl, a runtime routine's
+   argument) are written by a move that names them clobbered, so no value
+   live across it is given them. Each check is its branch to its stub
+   (`<part>.trap<n>`), whose code the stubs list holds.
+
+   The runtime routines X2 calls (rt.print_i64, rt.print_boolean,
+   rt.write_text, rt.exit) preserve every register (Runtime), so a call
+   clobbers only the argument registers the moves before it name. *)
+
+open X86_instr
+
+(* A machine instruction: the virtual registers it reads and writes, the
+   fixed registers it writes, the move it is (the allocator's coalescing
+   hint), and its instruction once each virtual register has its machine
+   register. At most two virtual registers each, so two scratch
+   registers carry any spilled ones. *)
+type machine = {
+  uses : int list;
+  defs : int list;
+  clobbers : Register.t list;
+  move : (int * int) option;  (* destination, source *)
+  emit : (int -> Register.t) -> X86_instr.t;
+}
+
+type machine_block = { label : string; depth : int; code : machine list; successors : string list }
+
+(* A part's selection: its blocks in order, its stubs' items (cold, after
+   the blocks), its texts (read-only data), and its register count. *)
+type selected = { blocks : machine_block list; stubs : Assembly.item list; texts : Assembly.item list; registers : int }
+
+let instruction ?(uses = []) ?(defs = []) ?(clobbers = []) ?move emit = { uses; defs; clobbers; move; emit }
+let fixed i = instruction (fun _ -> i)
+
+(* The pinned range-test constants (docs/X86.md's overflow check): r14 =
+   2^53 - 1, r15 = 2^54 - 2, set once at the program's entry. *)
+let range_offset = Register.R14
+let range_span = Register.R15
+
+let jump_condition (c : Ir.comparison) : condition =
+  match c with Equal -> E | Unequal -> Ne | Less -> L | Less_or_equal -> Le | Greater -> G | Greater_or_equal -> Ge
+
+let inverted (c : condition) : condition =
+  match c with
+  | E -> Ne | Ne -> E | L -> Ge | Ge -> L | Le -> G | G -> Le | B -> Ae | Ae -> B | Be -> A | A -> Be
+  | O -> No | No -> O | S -> Ns | Ns -> S | P -> Np | Np -> P
+
+let constant_instruction r (n : int64) : X86_instr.t =
+  if Int64.compare n 0L >= 0 && Int64.compare n 0xFFFFFFFFL <= 0 then Mov_r32_imm (r, Int64.to_int32 n)
+  else if Int64.compare n (Int64.of_int32 Int32.min_int) >= 0 && Int64.compare n 0L < 0 then Mov_r64_simm (r, Int64.to_int32 n)
+  else Movabs (r, n)
+
+let move d s = instruction ~uses:[ s ] ~defs:[ d ] ~move:(d, s) (fun m -> Mov_rr (m d, m s))
+
+(* d op= b, two-address, 64 bits. *)
+let alu op d (b : Ir.source) =
+  match b with
+  | Register r -> instruction ~uses:[ d; Ir.integer_number r ] ~defs:[ d ] (fun m -> Alu_rr (op, m d, m (Ir.integer_number r)))
+  | Immediate n -> instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Alu_ri (op, m d, n))
+
+let alu32 op d (b : Ir.source) =
+  match b with
+  | Register r -> instruction ~uses:[ d; Ir.integer_number r ] ~defs:[ d ] (fun m -> Alu32_rr (op, m d, m (Ir.integer_number r)))
+  | Immediate n -> instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Alu32_ri (op, m d, n))
+
+let compare_instruction a (b : Ir.source) =
+  match b with
+  | Register r -> instruction ~uses:[ a; Ir.integer_number r ] (fun m -> Alu_rr (Cmp, m a, m (Ir.integer_number r)))
+  | Immediate n -> instruction ~uses:[ a ] (fun m -> Alu_ri (Cmp, m a, n))
+
+let sign_extended d = instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Movsxd (m d, m d))
+
+let selected ~(part : string) (graph : Ir.graph) : selected =
+  let next = ref graph.registers in
+  let temporary () = let r = !next in incr next; r in
+  let block_label l = Printf.sprintf "%s.b%d" part l in
+  let stub_label (s : Ir.stub) = Printf.sprintf "%s.trap%d" part s.stub in
+  let texts = ref [] and text_count = ref 0 in
+  let text_label s =
+    let l = Printf.sprintf "%s.text%d" part !text_count in
+    incr text_count;
+    texts := Assembly.Data s :: Assembly.Label l :: !texts;
+    l
+  in
+  (* How many times each boolean is read: a compare read only by its
+     block's branch is fused. *)
+  let reads = Hashtbl.create 64 in
+  let read r = Hashtbl.replace reads r (1 + Option.value ~default:0 (Hashtbl.find_opt reads r)) in
+  List.iter
+    (fun (b : Ir.block) ->
+      List.iter
+        (fun (i : Ir.instruction) ->
+          match i with
+          | Integer_of_boolean (_, t) | Boolean_move (_, t) | Boolean_not (_, t) | Print_boolean t -> read (Ir.boolean_number t)
+          | Integer_select { test; _ } -> read (Ir.boolean_number test)
+          | Boolean_and (_, a, c) | Boolean_or (_, a, c) | Boolean_equal (_, a, c) -> read (Ir.boolean_number a); read (Ir.boolean_number c)
+          | Boolean_select { test; yes; no; _ } -> read (Ir.boolean_number test); read (Ir.boolean_number yes); read (Ir.boolean_number no)
+          | _ -> ())
+        b.instructions;
+      match b.terminator with Branch (t, _, _) -> read (Ir.boolean_number t) | Jump _ | Exit -> ())
+    graph.blocks;
+  let rec select_blocks acc = function
+    | [] -> List.rev acc
+    | (b : Ir.block) :: rest ->
+        let following = match rest with (n : Ir.block) :: _ -> Some n.label | [] -> None in
+        let code = ref [] in
+        let emit m = code := m :: !code in
+        let fused =
+          match b.terminator, List.rev b.instructions with
+          | Branch (t, _, _), Compare (d, c, a, s) :: _ when Ir.boolean_number t = Ir.boolean_number d && Hashtbl.find_opt reads (Ir.boolean_number d) = Some 1 ->
+              Some (jump_condition c, Ir.integer_number a, s)
+          | _ -> None
+        in
+        let count = List.length b.instructions in
+        List.iteri
+          (fun k (i : Ir.instruction) ->
+            match i with
+            | Compare _ when k = count - 1 && fused <> None -> ()
+            | Integer_constant (d, n) -> let d = Ir.integer_number d in emit (instruction ~defs:[ d ] (fun m -> constant_instruction (m d) n))
+            | Integer_move (d, s) -> emit (move (Ir.integer_number d) (Ir.integer_number s))
+            | Arithmetic (op, d, a, b) -> (
+                let d = Ir.integer_number d and a = Ir.integer_number a in
+                match op, b with
+                | Multiply, Immediate n -> emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Imul_rri (m d, m a, n)))
+                | Multiply, Register r ->
+                    emit (move d a);
+                    emit (instruction ~uses:[ d; Ir.integer_number r ] ~defs:[ d ] (fun m -> Imul_rr (m d, m (Ir.integer_number r))))
+                | Add, _ -> emit (move d a); emit (alu Add d b)
+                | Subtract, _ -> emit (move d a); emit (alu Sub d b))
+            | Negated (d, a) ->
+                let d = Ir.integer_number d in
+                emit (move d (Ir.integer_number a));
+                emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Neg (m d)))
+            | Bitwise (op, d, a, b) -> (
+                let d = Ir.integer_number d in
+                emit (move d (Ir.integer_number a));
+                let shift s =
+                  match b with
+                  | Register r ->
+                      let r = Ir.integer_number r in
+                      emit (instruction ~uses:[ r ] ~clobbers:[ Register.Rcx ] (fun m -> Mov_rr (Register.Rcx, m r)));
+                      emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Shift32_cl (s, m d)))
+                  | Immediate n ->
+                      let count = Int32.to_int n land 31 in
+                      if count <> 0 then emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Shift32_ri (s, m d, count)))
+                      else if s = Shr then emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Mov32_rr (m d, m d)))
+                in
+                match op with
+                | And -> emit (alu32 And d b); emit (sign_extended d)
+                | Or -> emit (alu32 Or d b); emit (sign_extended d)
+                | Exclusive_or -> emit (alu32 Xor d b); emit (sign_extended d)
+                | Shift_left -> shift Shl; emit (sign_extended d)
+                | Shift_right -> shift Sar; emit (sign_extended d)
+                | Shift_right_unsigned -> shift Shr)
+            | Bit_not (d, a) ->
+                let d = Ir.integer_number d in
+                emit (move d (Ir.integer_number a));
+                emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Not32 (m d)));
+                emit (sign_extended d)
+            | Remainder (d, a, b) ->
+                let d = Ir.integer_number d and a = Ir.integer_number a and b = Ir.integer_number b in
+                emit (instruction ~uses:[ a ] ~clobbers:[ Register.Rax ] (fun m -> Mov_rr (Register.Rax, m a)));
+                emit (instruction ~clobbers:[ Register.Rdx ] (fun _ -> Cqo));
+                emit (instruction ~uses:[ b ] ~clobbers:[ Register.Rax; Register.Rdx ] (fun m -> Idiv (m b)));
+                emit (instruction ~defs:[ d ] (fun m -> Mov_rr (m d, Register.Rdx)))
+            | Integer_of_boolean (d, b) -> emit (move (Ir.integer_number d) (Ir.boolean_number b))
+            | Integer_select { destination; test; yes; no } ->
+                let d = Ir.integer_number destination and t = Ir.boolean_number test and y = Ir.integer_number yes in
+                emit (move d (Ir.integer_number no));
+                emit (instruction ~uses:[ t ] (fun m -> Test_rr (m t, m t)));
+                emit (instruction ~uses:[ d; y ] ~defs:[ d ] (fun m -> Cmov (Ne, m d, m y)))
+            | Compare (d, c, a, b) ->
+                let d = Ir.boolean_number d in
+                emit (compare_instruction (Ir.integer_number a) b);
+                emit (instruction ~defs:[ d ] (fun m -> Setcc (jump_condition c, m d)));
+                emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Movzx_r32_r8 (m d, m d)))
+            | Boolean_constant (d, v) -> let d = Ir.boolean_number d in emit (instruction ~defs:[ d ] (fun m -> Mov_r32_imm (m d, if v then 1l else 0l)))
+            | Boolean_move (d, s) -> emit (move (Ir.boolean_number d) (Ir.boolean_number s))
+            | Boolean_not (d, a) ->
+                let d = Ir.boolean_number d in
+                emit (move d (Ir.boolean_number a));
+                emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Alu_ri (Xor, m d, 1l)))
+            | Boolean_and (d, a, b) | Boolean_or (d, a, b) | Boolean_equal (d, a, b) ->
+                let op = match i with Boolean_and _ -> And | Boolean_or _ -> Or | _ -> Xor in
+                let d = Ir.boolean_number d and b = Ir.boolean_number b in
+                emit (move d (Ir.boolean_number a));
+                emit (instruction ~uses:[ d; b ] ~defs:[ d ] (fun m -> Alu_rr (op, m d, m b)));
+                (match i with Boolean_equal _ -> emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Alu_ri (Xor, m d, 1l))) | _ -> ())
+            | Boolean_select { destination; test; yes; no } ->
+                let d = Ir.boolean_number destination and t = Ir.boolean_number test and y = Ir.boolean_number yes in
+                emit (move d (Ir.boolean_number no));
+                emit (instruction ~uses:[ t ] (fun m -> Test_rr (m t, m t)));
+                emit (instruction ~uses:[ d; y ] ~defs:[ d ] (fun m -> Cmov (Ne, m d, m y)))
+            | Trap_if (check, stub) -> (
+                let target = stub_label stub in
+                let range_tested v =
+                  let t = temporary () in
+                  emit (instruction ~uses:[ v ] ~defs:[ t ] (fun m -> Lea (m t, Memory { base = Some (m v); index = Some (range_offset, 1); displacement = 0l })));
+                  emit (instruction ~uses:[ t ] (fun m -> Alu_rr (Cmp, m t, range_span)));
+                  emit (fixed (Jcc (A, target)))
+                in
+                match check with
+                | Outside (v, I64) -> range_tested (Ir.integer_number v)
+                | Outside (v, I32) ->
+                    let v = Ir.integer_number v and t = temporary () in
+                    emit (instruction ~uses:[ v ] ~defs:[ t ] (fun m -> Movsxd (m t, m v)));
+                    emit (instruction ~uses:[ t; v ] (fun m -> Alu_rr (Cmp, m t, m v)));
+                    emit (fixed (Jcc (Ne, target)))
+                | Product_outside { product; left; right } ->
+                    let p = Ir.integer_number product and l = Ir.integer_number left in
+                    (match right with
+                     | Immediate n -> emit (instruction ~uses:[ l ] ~defs:[ p ] (fun m -> Imul_rri (m p, m l, n)))
+                     | Register r ->
+                         emit (move p l);
+                         emit (instruction ~uses:[ p; Ir.integer_number r ] ~defs:[ p ] (fun m -> Imul_rr (m p, m (Ir.integer_number r)))));
+                    emit (fixed (Jcc (O, target)));
+                    range_tested p
+                | Zero v ->
+                    let v = Ir.integer_number v in
+                    emit (instruction ~uses:[ v ] (fun m -> Test_rr (m v, m v)));
+                    emit (fixed (Jcc (E, target))))
+            | Print_integer v ->
+                let v = Ir.integer_number v in
+                emit (instruction ~uses:[ v ] ~clobbers:[ Register.Rdi ] (fun m -> Mov_rr (Register.Rdi, m v)));
+                emit (fixed (Call "rt.print_i64"))
+            | Print_boolean v ->
+                let v = Ir.boolean_number v in
+                emit (instruction ~uses:[ v ] ~clobbers:[ Register.Rdi ] (fun m -> Mov_rr (Register.Rdi, m v)));
+                emit (fixed (Call "rt.print_boolean"))
+            | Print_text s ->
+                let l = text_label s in
+                emit (instruction ~clobbers:[ Register.Rsi ] (fun _ -> Lea (Register.Rsi, Rip_label l)));
+                emit (instruction ~clobbers:[ Register.Rdx ] (fun _ -> Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s))));
+                emit (fixed (Call "rt.write_text")))
+          b.instructions;
+        let jump_unless_next l = if following <> Some l then emit (fixed (Jmp (block_label l))) in
+        let successors =
+          match b.terminator with
+          | Jump l -> jump_unless_next l; [ block_label l ]
+          | Exit -> emit (fixed (Jmp "rt.exit")); []
+          | Branch (t, yes, no) ->
+              let c =
+                match fused with
+                | Some (c, a, s) -> emit (compare_instruction a s); c
+                | None -> let t = Ir.boolean_number t in emit (instruction ~uses:[ t ] (fun m -> Test_rr (m t, m t))); Ne
+              in
+              if following = Some yes then emit (fixed (Jcc (inverted c, block_label no)))
+              else begin
+                emit (fixed (Jcc (c, block_label yes)));
+                jump_unless_next no
+              end;
+              [ block_label yes; block_label no ]
+        in
+        select_blocks ({ label = block_label b.label; depth = b.depth; code = List.rev !code; successors } :: acc) rest
+  in
+  let blocks = select_blocks [] graph.blocks in
+  let stubs =
+    Long_lists.concat_map
+      (fun (s : Ir.stub) ->
+        let message = text_label (s.message ^ "\n") in
+        Assembly.
+          [
+            Label (stub_label s);
+            Instruction (Lea (Register.Rsi, Rip_label message));
+            Instruction (Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s.message + 1)));
+            Instruction (Jmp "rt.trap");
+          ])
+      graph.stubs
+  in
+  { blocks; stubs; texts = List.rev !texts; registers = !next }

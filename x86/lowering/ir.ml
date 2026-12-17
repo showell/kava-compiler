@@ -1,0 +1,132 @@
+(* The x86 lowering's IR: see ir.mli. *)
+
+type integer = int
+type boolean = int
+
+let integer_number (r : integer) = r
+let boolean_number (r : boolean) = r
+
+type label = int
+
+type source = Register of integer | Immediate of int32
+
+type arithmetic = Add | Subtract | Multiply
+
+type bitwise = And | Or | Exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
+
+type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal
+
+type check =
+  | Outside of integer * Kava_integers.integer_type
+  | Product_outside of { product : integer; left : integer; right : source }
+  | Zero of integer
+
+type stub = { stub : int; message : string }
+
+type instruction =
+  | Integer_constant of integer * int64
+  | Integer_move of integer * integer
+  | Arithmetic of arithmetic * integer * integer * source
+  | Negated of integer * integer
+  | Bitwise of bitwise * integer * integer * source
+  | Bit_not of integer * integer
+  | Remainder of integer * integer * integer
+  | Integer_of_boolean of integer * boolean
+  | Integer_select of { destination : integer; test : boolean; yes : integer; no : integer }
+  | Compare of boolean * comparison * integer * source
+  | Boolean_constant of boolean * bool
+  | Boolean_move of boolean * boolean
+  | Boolean_not of boolean * boolean
+  | Boolean_and of boolean * boolean * boolean
+  | Boolean_or of boolean * boolean * boolean
+  | Boolean_equal of boolean * boolean * boolean
+  | Boolean_select of { destination : boolean; test : boolean; yes : boolean; no : boolean }
+  | Trap_if of check * stub
+  | Print_integer of integer
+  | Print_boolean of boolean
+  | Print_text of string
+
+type terminator = Jump of label | Branch of boolean * label * label | Exit
+
+type block = { label : label; depth : int; instructions : instruction list; terminator : terminator }
+
+type graph = { blocks : block list; stubs : stub list; registers : int }
+
+(* The block being placed: its label, depth and instructions, newest first. *)
+type open_block = { open_label : label; open_depth : int; mutable reversed : instruction list }
+
+type t = {
+  mutable next_register : int;
+  mutable next_label : int;
+  mutable placed : block list;  (* newest first *)
+  mutable current : open_block option;
+  mutable stubs : stub list;  (* newest first *)
+}
+
+let create () = { next_register = 0; next_label = 0; placed = []; current = None; stubs = [] }
+
+let fresh t =
+  let r = t.next_register in
+  t.next_register <- r + 1;
+  r
+
+let integer_variable t : integer = fresh t
+let boolean_variable t : boolean = fresh t
+
+let new_label t =
+  let l = t.next_label in
+  t.next_label <- l + 1;
+  l
+
+let place t label ~depth =
+  (match t.current with Some b -> failwith (Printf.sprintf "x86 bug: block %d placed while block %d is open" label b.open_label) | None -> ());
+  t.current <- Some { open_label = label; open_depth = depth; reversed = [] }
+
+let terminate t terminator =
+  match t.current with
+  | Some b ->
+      t.placed <- { label = b.open_label; depth = b.open_depth; instructions = List.rev b.reversed; terminator } :: t.placed;
+      t.current <- None
+  | None -> failwith "x86 bug: a terminator with no block open"
+
+let is_open t : bool = t.current <> None
+
+let add t i =
+  match t.current with Some b -> b.reversed <- i :: b.reversed | None -> failwith "x86 bug: an instruction with no block open"
+
+let constant t n = let d = fresh t in add t (Integer_constant (d, n)); d
+let move t d s = add t (Integer_move (d, s))
+let arithmetic t op a b = let d = fresh t in add t (Arithmetic (op, d, a, b)); d
+let negated t a = let d = fresh t in add t (Negated (d, a)); d
+let bitwise t op a b = let d = fresh t in add t (Bitwise (op, d, a, b)); d
+let bit_not t a = let d = fresh t in add t (Bit_not (d, a)); d
+let remainder t a b = let d = fresh t in add t (Remainder (d, a, b)); d
+let integer_of_boolean t b = let d = fresh t in add t (Integer_of_boolean (d, b)); d
+let integer_select t test ~yes ~no = let d = fresh t in add t (Integer_select { destination = d; test; yes; no }); d
+let compare t op a b = let d = fresh t in add t (Compare (d, op, a, b)); d
+let boolean_constant t v = let d = fresh t in add t (Boolean_constant (d, v)); d
+let boolean_move t d s = add t (Boolean_move (d, s))
+let boolean_not t a = let d = fresh t in add t (Boolean_not (d, a)); d
+let boolean_and t a b = let d = fresh t in add t (Boolean_and (d, a, b)); d
+let boolean_or t a b = let d = fresh t in add t (Boolean_or (d, a, b)); d
+let boolean_equal t a b = let d = fresh t in add t (Boolean_equal (d, a, b)); d
+let boolean_select t test ~yes ~no = let d = fresh t in add t (Boolean_select { destination = d; test; yes; no }); d
+
+let trap_branch t census trap ~message check =
+  Trap_census.recorded census trap Trap_census.Checked;
+  let stub = { stub = List.length t.stubs; message } in
+  t.stubs <- stub :: t.stubs;
+  add t (Trap_if (check, stub))
+
+let checked_product t census trap ~message left right =
+  let product = fresh t in
+  trap_branch t census trap ~message (Product_outside { product; left; right });
+  product
+
+let print_integer t r = add t (Print_integer r)
+let print_boolean t r = add t (Print_boolean r)
+let print_text t s = add t (Print_text s)
+
+let finished t =
+  (match t.current with Some b -> failwith (Printf.sprintf "x86 bug: block %d left open" b.open_label) | None -> ());
+  { blocks = List.rev t.placed; stubs = List.rev t.stubs; registers = t.next_register }

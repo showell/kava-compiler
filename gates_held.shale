@@ -205,7 +205,10 @@ const WASM_RUNS = "WASM RUNS: 331 of 335 run and match; 4 refused not compiled y
 -- immediates x 2 imuls, 6 pairs), the 32-bit ALU (+144), setcc and cmov
 -- per condition (+32), int32's edges (+8), cqo (+1); backward also the 3
 -- forward labels.
-const X86_ENCODINGS = "X86 ENCODINGS: 3167 of 3167 assembled by as to our bytes; 3191 of 3191 disassembled by objdump to their text"
+-- x86 lane X2 step 3: 3167 + 128 = 3295 and 3191 + 128 = 3319: the
+-- runtime's byte load and store (movzx r32, byte [m]; mov byte [m], r8),
+-- each over all 16 registers and 4 memory operands.
+const X86_ENCODINGS = "X86 ENCODINGS: 3295 of 3295 assembled by as to our bytes; 3319 of 3319 disassembled by objdump to their text"
 -- 303 + 3 = 306: the unions lane's three unions-*.kava plants, each refused.
 -- 306 + 14 + 4 + 1 + 2 = 327: the string-counts lane's fourteen plants, the
 -- re-review's four, fc-combine.kava and the third re-review's two
@@ -215,7 +218,10 @@ const X86_ENCODINGS = "X86 ENCODINGS: 3167 of 3167 assembled by as to our bytes;
 -- x86 lane X2.0: 330 + 4 = 334 programs (WASM_RUNS' four plants), each refused.
 -- 334 + 1 = 335 (333 + 1 = 334 refused): the middle-tidy lane's
 -- owned-global-read-by-function.kava (WASM_RUNS), refused.
-const X86_RUNS = "X86 RUNS: 1 of 335 run and match; 334 refused not compiled yet; 0 differ"
+-- x86 lane X2 step 3 (the IR, the walk, selection, allocation; a program's
+-- top-level statements of integers and booleans): 1 + 16 = 17 run and
+-- match, 334 - 16 = 318 refused.
+const X86_RUNS = "X86 RUNS: 17 of 335 run and match; 318 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):

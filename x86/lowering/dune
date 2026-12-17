@@ -1,8 +1,8 @@
 ; The x86-64 lowering (the x86 design's X1 and on): a typed kava program
 ; (Kava_program.read) to a static executable, reading the lowering's facts
 ; (lowering_facts/) and writing x86_backend's instructions. Program_executable
-; is its entry and its one allow-list of what is compiled; X1 compiles
-; console.log of string literals.
+; is its entry; Walk (the tree to the IR, Ir), Select and Allocate its
+; pipeline; Refusals the one home of "not compiled yet".
 (library
  (name x86_lowering)
  (libraries lowering_facts x86_backend middle compiler)

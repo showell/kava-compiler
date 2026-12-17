@@ -190,6 +190,18 @@ let cases : case list =
       conditions
   in
   (* The review's edges: immediates at int32's edges and 0xffffffff. *)
+  let bytes_moved =
+    Long_lists.concat_map
+      (fun r ->
+        Long_lists.concat_map
+          (fun m ->
+            let as_m, dump_m = memory_texts m in
+            [ both (Store_byte (Memory m, r)) (Printf.sprintf "mov BYTE PTR %s, %s" as_m (Register.name8 r)) (Printf.sprintf "mov BYTE PTR %s,%s" dump_m (Register.name8 r));
+              both (Load_byte (r, Memory m)) (Printf.sprintf "movzx %s, BYTE PTR %s" (r32 r) as_m) (Printf.sprintf "movzx %s,BYTE PTR %s" (r32 r) dump_m) ])
+          [ { base = Some Register.Rdi; index = Some (Register.Rax, 1); displacement = 0l }; { base = Some Register.Rsi; index = None; displacement = 0l };
+            { base = Some Register.R13; index = None; displacement = -1l }; { base = Some Register.Rsp; index = None; displacement = 8l } ])
+      registers
+  in
   let edges =
     [
       both (Alu_ri (Add, Register.Rcx, 2147483647l)) "add rcx, 2147483647" "add rcx,0x7fffffff";
@@ -215,7 +227,7 @@ let cases : case list =
           case (Store (Rip_label "check.here", Register.Rax)) "mov QWORD PTR [rip+REL],rax" ];
       ]
   in
-  Long_lists.concat_map Fun.id [ per_register; moves; memory_cases; alu_cases; multiplies; plain; one_register; two_register; alu32_cases; per_condition; edges; labelled; forward ]
+  Long_lists.concat_map Fun.id [ per_register; moves; memory_cases; alu_cases; multiplies; plain; one_register; two_register; alu32_cases; per_condition; bytes_moved; edges; labelled; forward ]
 
 (* Where [needle] first starts in [s], or None. *)
 let substring_at s needle =

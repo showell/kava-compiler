@@ -1,0 +1,142 @@
+(* The x86 lowering's IR (the X2 design's section 3): per program part, a
+   control-flow graph of blocks of three-address instructions over virtual
+   registers, each block ended by one terminator. Built by one walk of the
+   typed tree (Walk), read by instruction selection (Select).
+
+   Two register classes, so the boolean rule holds by construction (the
+   design's F4, docs/X86.md's obligations): an [integer] is an i64 (an i32
+   sign-extended), a [boolean] exactly 0 or 1. Both types are abstract:
+   only the constructors below make a register, and a boolean is made only
+   by a compare, a 0 or 1 constant, a combination of booleans (not, and,
+   or, equality, a select of two booleans) or a move of a boolean (X2's
+   calls add a parameter and a call's result). No constructor turns an
+   integer into a boolean; [integer_of_boolean] widens the other way.
+
+   Traps: [trap_branch] is the one place a check's outcome is recorded
+   Checked (the design's F5), with the check's branch to its stub made in
+   the same call, so a check can't be recorded without its branch. *)
+
+type integer
+type boolean
+
+(* A register's number, unique across both classes in one graph. *)
+val integer_number : integer -> int
+val boolean_number : boolean -> int
+
+type label = int
+
+(* An instruction's second operand: a register, or a 32-bit immediate
+   (sign-extended to 64 bits). *)
+type source = Register of integer | Immediate of int32
+
+type arithmetic = Add | Subtract | Multiply
+
+(* kava's bitwise operators: the 32-bit operation of each operand's low
+   word, the result sign-extended (`>>>`'s zero-extended); a shift's count
+   is its low 5 bits. *)
+type bitwise = And | Or | Exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
+
+type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal
+
+(* A check's condition, true when the trap fires. *)
+type check =
+  | Outside of integer * Kava_integers.integer_type  (* the value past its type's range *)
+  | Product_outside of { product : integer; left : integer; right : source }  (* product = left * right (i64): the machine's overflow or the range *)
+  | Zero of integer  (* a divisor of 0 *)
+
+(* A trap's stub: its key in the census and the message it prints. *)
+type stub = { stub : int; message : string }
+
+type instruction = private
+  | Integer_constant of integer * int64
+  | Integer_move of integer * integer  (* destination, source *)
+  | Arithmetic of arithmetic * integer * integer * source  (* d = a op b, 64 bits, no check *)
+  | Negated of integer * integer
+  | Bitwise of bitwise * integer * integer * source
+  | Bit_not of integer * integer
+  | Remainder of integer * integer * integer  (* d = a % b, truncated; b nonzero (its check before) *)
+  | Integer_of_boolean of integer * boolean
+  | Integer_select of { destination : integer; test : boolean; yes : integer; no : integer }
+  | Compare of boolean * comparison * integer * source
+  | Boolean_constant of boolean * bool
+  | Boolean_move of boolean * boolean
+  | Boolean_not of boolean * boolean
+  | Boolean_and of boolean * boolean * boolean
+  | Boolean_or of boolean * boolean * boolean
+  | Boolean_equal of boolean * boolean * boolean  (* d = (a = b) *)
+  | Boolean_select of { destination : boolean; test : boolean; yes : boolean; no : boolean }
+  | Trap_if of check * stub
+  | Print_integer of integer
+  | Print_boolean of boolean
+  | Print_text of string
+
+type terminator =
+  | Jump of label
+  | Branch of boolean * label * label  (* when true, the first *)
+  | Exit  (* the program's end: stdout flushed, exit 0 *)
+
+(* A block: its label, its loop depth (a spill's weight), its instructions
+   in order and its terminator. *)
+type block = { label : label; depth : int; instructions : instruction list; terminator : terminator }
+
+(* A finished graph: its blocks in the order placed (the first is the
+   entry), and its stubs. *)
+type graph = { blocks : block list; stubs : stub list; registers : int }
+
+(* The builder. *)
+type t
+
+val create : unit -> t
+
+(* A fresh integer register, written by the moves into it (a local). *)
+val integer_variable : t -> integer
+
+(* A fresh boolean register, written only by Boolean moves into it. *)
+val boolean_variable : t -> boolean
+
+val new_label : t -> label
+
+(* Starts placing the block [label] at [depth]; the block before must be
+   ended. *)
+val place : t -> label -> depth:int -> unit
+
+(* Ends the block being placed. *)
+val terminate : t -> terminator -> unit
+
+(* Whether a block is being placed (false after a terminator, until the
+   next [place]). *)
+val is_open : t -> bool
+
+val constant : t -> int64 -> integer
+val move : t -> integer -> integer -> unit
+val arithmetic : t -> arithmetic -> integer -> source -> integer
+val negated : t -> integer -> integer
+val bitwise : t -> bitwise -> integer -> source -> integer
+val bit_not : t -> integer -> integer
+val remainder : t -> integer -> integer -> integer
+val integer_of_boolean : t -> boolean -> integer
+val integer_select : t -> boolean -> yes:integer -> no:integer -> integer
+val compare : t -> comparison -> integer -> source -> boolean
+val boolean_constant : t -> bool -> boolean
+val boolean_move : t -> boolean -> boolean -> unit
+val boolean_not : t -> boolean -> boolean
+val boolean_and : t -> boolean -> boolean -> boolean
+val boolean_or : t -> boolean -> boolean -> boolean
+val boolean_equal : t -> boolean -> boolean -> boolean
+val boolean_select : t -> boolean -> yes:boolean -> no:boolean -> boolean
+
+(* The product of [left] and [right] (i64), its trap Checked: the
+   machine's overflow and the range, one check. *)
+val checked_product : t -> Trap_census.census -> Trap.t -> message:string -> integer -> source -> integer
+
+(* [check]'s branch to [trap]'s stub printing [message], the trap recorded
+   Checked: the one place a check is recorded (the header). *)
+val trap_branch : t -> Trap_census.census -> Trap.t -> message:string -> check -> unit
+
+val print_integer : t -> integer -> unit
+val print_boolean : t -> boolean -> unit
+val print_text : t -> string -> unit
+
+(* The graph built: every block ended (a block still open is the
+   builder's bug). *)
+val finished : t -> graph

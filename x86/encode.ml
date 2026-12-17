@@ -159,6 +159,8 @@ let instruction (i : X86_instr.t) : encoded =
    | Setcc (c, r) -> modrm_form ~byte_rex:(Register.byte_needs_rex r) b fixups ~w:false ~opcode:[ 0x0F; 0x90 + condition_number c ] ~reg:0 (Direct r)
    | Movzx_r32_r8 (dst, src) ->
        modrm_form ~byte_rex:(Register.byte_needs_rex src) b fixups ~w:false ~opcode:[ 0x0F; 0xB6 ] ~reg:(Register.number dst) (Direct src)
+   | Load_byte (r, a) -> modrm_form b fixups ~w:false ~opcode:[ 0x0F; 0xB6 ] ~reg:(Register.number r) (Indirect a)
+   | Store_byte (a, r) -> modrm_form ~byte_rex:(Register.byte_needs_rex r) b fixups ~w:false ~opcode:[ 0x88 ] ~reg:(Register.number r) (Indirect a)
    | Cmov (c, dst, src) -> modrm_form b fixups ~w:true ~opcode:[ 0x0F; 0x40 + condition_number c ] ~reg:(Register.number dst) (Direct src)
    | Push r -> plus_register b ~w:false 0x50 r
    | Pop r -> plus_register b ~w:false 0x58 r

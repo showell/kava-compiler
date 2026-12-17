@@ -1,0 +1,99 @@
+(* The x86 lowering (x86/lowering/: Walk, Ir, Select, Allocate), held by
+   plants compiled to executables and run: what each prints and its exit
+   code, against what JavaScript prints (the expected texts are written
+   here by hand from LANGUAGE.md's rules). Each refused form sits beside
+   an accepted near miss. The X2 design's step-3 plants: every boolean
+   producer printed through `===` with true and false (the 0-or-1 rule by
+   construction), INT32_MIN % -1 (0, where a 32-bit idiv faults), the
+   bitwise operators' 32-bit words, evaluation order, register pressure
+   past the allocatable registers (spills), a switch's fall-through.
+   Its line: `X86 LOWERING: N of N cases`. *)
+
+let failures = ref 0
+let checks = ref 0
+
+let check what got expected =
+  incr checks;
+  if got <> expected then begin
+    incr failures;
+    Printf.printf "FAIL %s\n  got      %S\n  expected %S\n" what got expected
+  end
+
+(* [text] compiled and run: its stdout and stderr, then [exit n]; or the
+   lowering's refusal text. *)
+let ran text =
+  match X86_lowering.Program_executable.compiled ~file:"plant.kava" text with
+  | Kava_refused why -> "kava refused: " ^ why
+  | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
+  | Compiled bytes ->
+      let exe = Filename.temp_file "x86-plant" "" in
+      Sys.remove exe;
+      Out_channel.with_open_gen [ Open_wronly; Open_creat; Open_excl; Open_binary ] 0o755 exe (fun o -> output_string o bytes);
+      let out = exe ^ ".out" in
+      let code = Sys.command (Filename.quote_command exe [] ~stdout:out ~stderr:out) in
+      let printed = In_channel.with_open_bin out In_channel.input_all in
+      Sys.remove exe;
+      Sys.remove out;
+      Printf.sprintf "%s[exit %d]" printed code
+
+let refused_with text what =
+  let got = ran text in
+  let prefix = "not compiled yet: " ^ what ^ ";" in
+  if String.length got >= String.length prefix && String.sub got 0 (String.length prefix) = prefix then prefix else got
+
+let () =
+  check "every boolean producer, through === with true and false"
+    (ran
+       "let x: i64 = 3;\nlet y: i64 = 4;\nlet c: boolean = x < y;\nlet k: boolean = true;\nlet n: boolean = !c;\nlet a: boolean = c && k;\n\
+        let o: boolean = n || c;\nlet m: boolean = c;\nm = n;\nlet s: boolean = x > 0 ? c : n;\nlet e: boolean = c === n;\n\
+        let f: boolean = x !== y;\n\
+        console.log(c === true, c === false, k === true, k === false, n === true, n === false);\n\
+        console.log(a === true, a === false, o === true, o === false, m === true, m === false);\n\
+        console.log(s === true, s === false, e === true, e === false, f === true, f === false);\n\
+        console.log(c, k, n, a, o, m, s, e, f);")
+    "true false true false false true\ntrue false true false false true\ntrue false false true true false\ntrue true false true true false true false true\n[exit 0]";
+  check "INT32_MIN % -1 is 0, and a remainder takes its dividend's sign"
+    (ran "let a: i32 = -2147483648;\nlet b: i32 = -1;\nlet p: i64 = -7;\nlet q: i64 = 2;\nlet r: i64 = 7;\nconsole.log(a % b, p % q, r % -q, p % -q);")
+    "0 -1 1 -1\n[exit 0]";
+  check "a remainder by 0 traps with its message"
+    (ran "let a: i64 = 5;\nlet b: i64 = 0;\nconsole.log(\"before\");\nconsole.log(a % b);")
+    "before\nkava: i64 remainder by zero: `%` (plant.kava, line 4, column 15)\n[exit 1]";
+  check "the bitwise operators on 32-bit words, a shift count's low 5 bits"
+    (ran "let p: i32 = -8;\nlet k: i32 = 33;\nconsole.log(p >> 1, p >>> 28, p << 2, ~p, p & 5, p | 1, p ^ 3, p << k, p >>> 0);")
+    "-4 15 -32 7 0 -7 -5 -16 4294967288\n[exit 0]";
+  check "evaluation order: an operand read before the right side writes it"
+    (ran "let x: i64 = 1;\nconsole.log(x + (x = 5), x);\nlet i: i64 = 0;\nconsole.log(i++, i++, i, --i);")
+    "6 5\n0 1 2 1\n[exit 0]";
+  check "fourteen values live around a loop: some spilled, every one right"
+    (ran
+       "let a1: i64 = 1; let a2: i64 = 2; let a3: i64 = 3; let a4: i64 = 4; let a5: i64 = 5; let a6: i64 = 6; let a7: i64 = 7;\n\
+        let a8: i64 = 8; let a9: i64 = 9; let a10: i64 = 10; let a11: i64 = 11; let a12: i64 = 12; let a13: i64 = 13; let a14: i64 = 14;\n\
+        for (let i: i64 = 0; i < 3; i++) { a1 += i; a2 += a1; a3 += a2; a4 += a3; a5 += a4; a6 += a5; a7 += a6; a8 += a7; a9 += a8; a10 += a9; a11 += a10; a12 += a11; a13 += a12; a14 += a13; }\n\
+        console.log(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14);")
+    "4 9 20 41 77 134 219 340 506 727 1014 1379 1835 2396\n[exit 0]";
+  check "a switch: the first case that holds, fall-through, the default written in the middle"
+    (ran
+       "for (let i: i64 = 0; i < 4; i++) {\n  switch (i) {\n    case 1: console.log(\"one\");\n    default: console.log(\"other\");\n    case 2: console.log(\"two\"); break;\n    case 3: console.log(\"three\");\n  }\n}")
+    "other\ntwo\none\nother\ntwo\ntwo\nthree\n[exit 0]";
+  check "while, do, break and continue, nested, a labelled break"
+    (ran
+       "let n: i64 = 0;\nouter: for (let i: i64 = 0; i < 5; i++) {\n  let j: i64 = 0;\n  while (true) {\n    j++;\n    if (j > i) break;\n    if (j === 3) break outer;\n    if (j % 2 === 0) continue;\n    n += j;\n  }\n}\nlet d: i64 = 0;\ndo { d++; } while (d < 4);\nconsole.log(n, d);")
+    "3 4\n[exit 0]";
+  check "an i64 product past 2^53 traps (the machine's overflow or the range)"
+    (ran "let a: i64 = 4294967296;\nlet b: i64 = 4294967296;\nconsole.log(a * 2);\nconsole.log(a * b);")
+    "8589934592\nkava: i64 overflow: `*` (plant.kava, line 4, column 15)\n[exit 1]";
+  check "refused: a function declaration"
+    (refused_with "function f(): void { console.log(\"f\"); }\nf();" "a function declaration") "not compiled yet: a function declaration;";
+  check "near miss: the same text at the top level" (ran "console.log(\"f\");") "f\n[exit 0]";
+  check "refused: a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(z);" "a binding of a kind other than an integer or a boolean (X3)")
+    "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";
+  check "near miss: an integer binding" (ran "let z: i64 = 1;\nconsole.log(z);") "1\n[exit 0]";
+  check "refused: divTrunc (a call, with the calls)"
+    (refused_with "let a: i64 = 7;\nconsole.log(divTrunc(a, 2));" "a call other than console.log (calls come next in X2)")
+    "not compiled yet: a call other than console.log (calls come next in X2);";
+  check "near miss: a remainder" (ran "let a: i64 = 7;\nconsole.log(a % 2);") "1\n[exit 0]";
+  check "refused: a string binding" (refused_with "let s: string = \"a\";\nconsole.log(s);" "a binding of a kind other than an integer or a boolean (X3)")
+    "not compiled yet: a binding of a kind other than an integer or a boolean (X3);";
+  check "near miss: a string literal printed" (ran "let one: i64 = 1;\nconsole.log(\"a\", one, true);") "a 1 true\n[exit 0]";
+  Printf.printf "X86 LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
+  if !failures > 0 then exit 1

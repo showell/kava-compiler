@@ -198,6 +198,15 @@
  (libraries wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The x86 lowering (x86/lowering/): plants compiled, run and held to what
+; JavaScript prints, each refusal beside its near miss. It prints
+; `X86 LOWERING: N of N cases`.
+(test
+ (name test_x86_lowering)
+ (modules test_x86_lowering)
+ (libraries x86_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; If_conversion (lowering_facts/if_conversion.ml): each converted shape
 ; beside its near miss, by the instructions of a compiled plant. It prints
 ; `LOWERING FACTS IF CONVERSION: N of N cases`.
