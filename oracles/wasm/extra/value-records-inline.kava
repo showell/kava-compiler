@@ -1,0 +1,69 @@
+// value-records-inline.kava: arrays of value records laid out inline
+// (Value_records' rule 6): each item its slots in the array's own memory
+// (Inline_layout.item_shift), read as a copy, stored and pushed in place.
+// A literal of them, a push, a store inside and one at the length, an
+// item read into a flat name and into a flat parameter, a for-of, a slice
+// (a copy: a later store into the source leaves it), an item of a nested
+// record, an item boxed into a reference record's field, number, i64 and
+// boolean slots, 100,000 stores that make no block (the run's pages held,
+// value-records-inline.kava.wasm-pages), and an unshift, which makes S's
+// arrays hold objects (rule 6). Each line node's.
+type V = { x: number, y: number };
+type Cell = { v: V, n: i64, on: boolean };
+type Tag = { cell: Cell, name: string };
+type S = { a: number, b: number };
+
+function cellOf(i: i64): own Cell {
+  return { v: { x: toNumber(i), y: toNumber(i) * 0.5 }, n: i * 3, on: i % 2 === 0 };
+}
+
+function copied(lent c: Cell): own Cell {
+  return { v: { x: c.v.x, y: c.v.y }, n: c.n, on: c.on };
+}
+
+function nOf(lent c: Cell): i64 {
+  return c.n;
+}
+
+function weight(lent c: Cell): number {
+  return c.v.x + c.v.y + toNumber(c.n) + (c.on ? 100 : 0);
+}
+
+function main(): void {
+  own const cells: Cell[] = [cellOf(1), cellOf(2)];
+  cells.push(cellOf(3));
+  cells[3] = cellOf(4);
+  cells[0] = cellOf(10);
+  const first: Cell = copied(lent cells[0]);
+  console.log(first.v.x, first.v.y, first.n, first.on, cells.length);
+  console.log(weight(lent cells[1]), weight(lent cells[3]));
+  let t: number = 0;
+  for (const c of cells) {
+    t = t + c.v.x + c.v.y + toNumber(c.n) + (c.on ? 100 : 0);
+  }
+  console.log(t);
+  cells[1] = cellOf(7);
+  console.log(nOf(lent cells[1]));
+  const tag: Tag = { cell: copied(lent cells[2]), name: "two" };
+  cells[2] = cellOf(20);
+  console.log(tag.cell.n, tag.name, nOf(lent cells[2]));
+  const vs: V[] = [];
+  for (let i: i64 = 0; i < 100; i++) {
+    vs.push({ x: toNumber(i), y: 1 });
+  }
+  let u: number = 0;
+  for (let r: i64 = 0; r < 100000; r++) {
+    const k: i64 = r % 100;
+    vs[k] = { x: vs[(r + 7) % 100].y, y: vs[k].x + 1 };
+    u = u + vs[k].y;
+  }
+  console.log(u);
+  const part: V[] = vs.slice(2, 4);
+  vs[2] = { x: -1, y: -1 };
+  console.log(part[0].x, part[1].y, vs[2].x, part.length);
+  const ss: S[] = [{ a: 1, b: 2 }];
+  ss.unshift({ a: 3, b: 4 });
+  console.log(ss[0].a, ss[1].b, ss.length);
+}
+
+main();

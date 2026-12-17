@@ -827,8 +827,21 @@ let () =
     "{axes, locals, points, spins} -> reference: its field locals is no scalar\n{numbers, seed} -> reference: its field numbers is no scalar\n{position, rotation} -> value\n{w, x, y, z} -> value\n{x, y, z} -> value";
   (* Where a place holds an object: a flat form boxed (a site of its own),
      an item moved as the object it is (no site). *)
-  plant "a call's answer pushed: boxed, a site of its own" ~owner:"main"
-    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [];\n  vs.push(add(a, a));\n  console.log(vs[0].x);\n") Boxed "local";
+  plant "a call's answer in a reference record's field: boxed, a site of its own" ~owner:"main"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const t: { v: V, s: string } = { v: add(a, a), s: \"t\" };\n  console.log(t.v.x, t.s);\n") Boxed "local";
+  plant "near miss: a call's answer pushed onto an inline array: its slots stored, no box" ~owner:"main"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [];\n  vs.push(add(a, a));\n  console.log(vs[0].x);\n") Boxed "";
+  plant "an array whose set's arrays hold objects (an unshift): the answer pushed boxed" ~owner:"main"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [];\n  vs.push(add(a, a));\n  vs.unshift(a);\n  console.log(vs[0].x);\n") Boxed "local; local";
+  values "rule 6: an unshift makes the set's arrays hold objects"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [a];\n  vs.unshift(add(a, a));\n  console.log(vs[0].x);\n")
+    "{x, y} -> value; its arrays hold objects: its array's unshift";
+  values "rule 6: a spread of one"
+    (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const ws: V[] = [...vs];\n  console.log(ws[0].x);\n")
+    "{x, y} -> value; its arrays hold objects: a spread of one";
+  values "rule 6 near miss: push, slice, length, items read and stored, a for-of: inline"
+    (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  vs.push({ x: 3, y: 4 });\n  vs[2] = vs[0];\n  const ws: V[] = vs.slice(0, 2);\n  let t: number = 0;\n  for (const v of ws) {\n    t = t + v.x;\n  }\n  console.log(t, vs.length);\n")
+    "{x, y} -> value";
   plant "near miss: an item moved into another array: no box" ~owner:"main"
     (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const ws: V[] = [];\n  ws.push(vs[0]);\n  console.log(ws[0].x);\n") Boxed "";
   (* Growth. *)

@@ -30,6 +30,13 @@
       template, any form this module has not been taught) makes the set a
       reference set, its first such place kept for the dump;
    4. a set with a field of a reference set is one too.
+   And of a value set's arrays (rule 6): they hold their items INLINE, each
+   item its slots in the array's own memory (Inline_layout.item_shift),
+   unless one of them meets a method but push and slice (sort, unshift,
+   take, pop, fill, join, ...), is spread, or is walked into a pattern;
+   then every array of the set holds objects, as a reference set's do. An
+   inline array's item is read as slots (copied), stored and pushed as
+   slots (in place: no block, nothing shared, nothing to free).
    No ownership is inferred: a value set is a fact of the program's text,
    and every place may keep a value as slots or as an object, a copy
    either way, exactly.
@@ -82,6 +89,10 @@ val answers_slots : t -> Program_facts.top_function -> bool
 (* Whether [e], of a value set, is lowered as slots where it is: a flat
    form at a flat place, or a flat form read for a field. *)
 val is_flat_form : t -> Ast.expression -> bool
+
+(* Whether an array of [kind] (an Array_boxed) holds its items inline
+   (rule 6). *)
+val is_inline_array : t -> Value_kind.t option -> bool
 
 (* Whether [e] is boxed where it is: a flat form at a place that holds an
    object. Escapes makes it a site (form Boxed). *)

@@ -39,8 +39,9 @@ end
 -- rocco's middle is 3,000 rounds, roc-js-interpreter's medium, again since
 -- value records (master a5fc66a6): its memory grows about 41 KiB a round,
 -- 128 MiB at 3,000 (benchmark_races/rocco/README.md); it was 300 rounds while
--- every returned record was a block (about 1 MiB a round). Its full size,
--- 60,000 rounds, waits on arrays of value records laid out inline.
+-- every returned record was a block (about 1 MiB a round). Since inline
+-- arrays (phase 2) a frame allocates nothing, 0.5 MiB at 3,000 and at
+-- 60,000 rounds, so its full size runs.
 function races()
   return {
     nibble = {kava = benchmark_kava_programs_dir() .. "/nibble_machine.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, middle = {"2500"}, small = {"300"}},

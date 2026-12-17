@@ -586,8 +586,9 @@ let array_length ctx =
 type item_index = First_item | Index_i64 of int | Index_i32 of int
 
 (* The address of the item at [index] of the array in local [array], as an
-   i32: the one home of an item's place. *)
-let item_address ?items ctx ~array ~index layout =
+   i32, an index shifted by [shift] to its place: the one home of an item's
+   place (an inline array's items, Inline_layout.item_shift, included). *)
+let item_address_shifted ?items ctx ~array ~index shift =
   (match items with
    | Some l -> local_get ctx l
    | None ->
@@ -595,7 +596,6 @@ let item_address ?items ctx ~array ~index layout =
        numeric ctx Numeric_op.I32_wrap_i64;
        record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_items_offset);
   let shifted () =
-    let shift = Item_layout.shift layout in
     if shift > 0 then (i32_const ctx shift; numeric ctx Numeric_op.I32_shl);
     numeric ctx Numeric_op.I32_add
   in
@@ -603,6 +603,8 @@ let item_address ?items ctx ~array ~index layout =
   | First_item -> ()
   | Index_i64 i -> local_get ctx i; numeric ctx Numeric_op.I32_wrap_i64; shifted ()
   | Index_i32 i -> local_get ctx i; shifted ()
+
+let item_address ?items ctx ~array ~index layout = item_address_shifted ?items ctx ~array ~index (Item_layout.shift layout)
 
 (* The item at the address on the stack, [offset] past it, as its kind. *)
 let item_loaded ctx layout ~offset =
@@ -878,6 +880,77 @@ let rec slots_boxed ctx kind (slots : slots) =
   in
   object_built ctx kind values
 
+(* Inline arrays (Value_records' rule 6): an array of value records whose
+   items are their slots in its own memory, each slot 8 bytes at its
+   place among the item's (Inline_layout.item_shift: a power of two). Its
+   block's kind code is I64Words' (raw: no item is a pointer), so Arrays'
+   new, reserve and slice move its items by the shift as they move words. *)
+
+(* An array kind's items' kind and shift, when the array is inline. *)
+let inline_items ctx (kind : Value_kind.t) =
+  if not (Value_records.is_inline_array ctx.shared.values (Some kind)) then None
+  else
+    match kind with
+    | Array_boxed (Kava_types.Record fields) -> Some (Value_kind.Object_boxed fields, Inline_layout.item_shift ctx.shared.facts.records fields)
+    | _ -> None
+
+let is_inline ctx kind : bool = inline_items ctx kind <> None
+
+(* A slot's load and store, [offset] bytes past the address on the stack. *)
+let slot_access (kind : Value_kind.t) =
+  match kind with
+  | F64 -> (Memory_access.F64_load, Memory_access.F64_store, 3)
+  | I64 -> (Memory_access.I64_load, Memory_access.I64_store, 3)
+  | Boolean_i32 -> (Memory_access.I32_load, Memory_access.I32_store, 2)
+  | Text_boxed | Array_boxed _ | Object_boxed _ | Map_boxed _ | Set_boxed _ -> invalid_arg "Lower: a slot of no scalar kind"
+
+(* The item at the i32 address in local [at], its slots loaded into new
+   locals. *)
+let item_slots_loaded ctx ~at (item : Value_kind.t) : slots =
+  Long_lists.mapi
+    (fun k slot_kind ->
+      let load, _, align = slot_access slot_kind in
+      local_get ctx at;
+      record_load ctx load ~align ~offset:(8 * k);
+      let l = new_local ctx slot_kind in
+      local_set ctx l;
+      (l, slot_kind))
+    (Inline_layout.kinds ctx.shared.facts.records (object_fields item))
+
+(* [slots] stored at the item whose i32 address is in local [at]. *)
+let item_slots_stored ctx ~at (slots : slots) =
+  List.iteri
+    (fun k (l, slot_kind) ->
+      let _, store, align = slot_access slot_kind in
+      local_get ctx at;
+      local_get ctx l;
+      add ctx (Wasm_instr.Store (Memory_access.store store ~align ~offset:(8 * k))))
+    slots
+
+(* The array in local [a] made one item longer (Arrays' reserve, then its
+   length), the new item's i32 address left in local [at]; the new length,
+   an i64, in [length]. *)
+let inline_appended ctx ~a ~shift ~at ~length =
+  local_get ctx a;
+  add ctx (Wasm_instr.I64_const 1L);
+  i32_const ctx shift;
+  array_call ctx Runtime.reserve_routine;
+  local_get ctx a;
+  array_length ctx;
+  local_set ctx length;
+  let index = new_local ctx Value_kind.I64 in
+  local_get ctx length;
+  local_set ctx index;
+  item_address_shifted ctx ~array:a ~index:(Index_i64 index) shift;
+  local_set ctx at;
+  local_get ctx a;
+  numeric ctx Numeric_op.I32_wrap_i64;
+  local_get ctx length;
+  add ctx (Wasm_instr.I64_const 1L);
+  numeric ctx Numeric_op.I64_add;
+  add ctx (Wasm_instr.Local_tee (Local_index.of_int length));
+  add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I64_store ~align:3 ~offset:Memory_layout.record_length_offset))
+
 (* The statement walk (below, after the expressions it calls), for an
    inlined copy's body, an expression's one way into it: set once, at this
    module's start, after statement is defined. *)
@@ -1122,6 +1195,11 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       let kind = match Node_kinds.natural facts e with Some k -> k | None -> hint in
       array_made ctx kind items;
       Some kind
+  | Index { receiver; _ } when (match Node_kinds.natural facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false) ->
+      invalid_arg "Lower: an inline array's item read as one value"
+  | Assign { target = To_index { receiver; _ }; operator = Set; _ }
+    when (match Node_kinds.natural facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false) ->
+      invalid_arg "Lower: a store into an inline array used as a value"
   (* A read Loop_spans proved inside its array, in a fast copy: no check,
      the items address the local read before the loop. *)
   | Index { receiver; key; _ } when is_proved_read ctx e ->
@@ -1154,6 +1232,20 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       known ctx ~kind:Value_kind.Text_boxed separator;
       array_call ctx Runtime.join_routine;
       Some Value_kind.Text_boxed
+  (* A push onto an inline array: the item's slots, then one more item. *)
+  | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ }
+    when (match Node_kinds.natural facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false) ->
+      let kind = array_kind facts receiver in
+      let item, shift = Option.get (inline_items ctx kind) in
+      known ctx ~kind receiver;
+      let a = new_local ctx kind in
+      local_set ctx a;
+      let s = slots ctx ~kind:item pushed in
+      let at = new_typed_local ctx Value_type.I32 and length = new_local ctx Value_kind.I64 in
+      inline_appended ctx ~a ~shift ~at ~length;
+      item_slots_stored ctx ~at s;
+      local_get ctx length;
+      Some Value_kind.I64
   | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single pushed ]; _ } ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
@@ -1167,12 +1259,16 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
   | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single start; Single stop ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
       let kind = array_kind facts receiver in
-      let layout = item_layout kind in
+      let shift, code =
+        match inline_items ctx kind with
+        | Some (_, shift) -> (shift, Arrays_runtime.words_code)
+        | None -> let layout = item_layout kind in (Item_layout.shift layout, Item_layout.code layout)
+      in
       known ctx ~kind receiver;
       known ctx ~kind:Value_kind.F64 start;
       known ctx ~kind:Value_kind.F64 stop;
-      i32_const ctx (Item_layout.shift layout);
-      i32_const ctx (Item_layout.code layout);
+      i32_const ctx shift;
+      i32_const ctx code;
       array_method_call ctx Array_methods.slice_routine;
       Some kind
   | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; _ }
@@ -1531,6 +1627,29 @@ and flat_lowered ctx ~kind (e : expression) : slots =
   | Member { receiver; key; _ } ->
       let outer = Option.get (Value_records.record_kind ctx.shared.values receiver) in
       field_slots ctx outer key (slots ctx ~kind:outer receiver)
+  (* An inline array's item (rule 6): its slots loaded, a copy; a read
+     Loop_spans proved inside its array has no check. *)
+  | Index { receiver; key; position; _ } ->
+      let array = array_kind ctx.shared.facts receiver in
+      let item, shift = match inline_items ctx array with Some x -> x | None -> invalid_arg "Lower: a flat item of no inline array" in
+      let at = new_typed_local ctx Value_type.I32 in
+      (match Program_facts.Node_table.find_opt ctx.proved_items e with
+       | Some items ->
+           known ctx ~kind:Value_kind.I64 key;
+           let i = new_local ctx Value_kind.I64 in
+           local_set ctx i;
+           item_address_shifted ~items ctx ~array:i ~index:(Index_i64 i) shift
+       | None ->
+           known ctx ~kind:array receiver;
+           let a = new_local ctx array in
+           local_set ctx a;
+           known ctx ~kind:Value_kind.I64 key;
+           let i = new_local ctx Value_kind.I64 in
+           local_set ctx i;
+           item_trap_checked ctx position Trap.Indexed ~array:a ~index:i;
+           item_address_shifted ctx ~array:a ~index:(Index_i64 i) shift);
+      local_set ctx at;
+      item_slots_loaded ctx ~at item
   | Conditional (test, yes, no) ->
       tested ctx test;
       let into = fresh_slots ctx kind in
@@ -1641,6 +1760,9 @@ and guarded_read ctx right =
    count: nothing moves the items while they are written. Left on the
    stack. *)
 and array_made ctx kind items =
+  match inline_items ctx kind with
+  | Some (item, shift) -> inline_made ctx kind item shift items
+  | None ->
   if List.exists (function Spread _ -> true | Single _ -> false) items then spread_made ctx kind items
   else
   let layout = item_layout kind in
@@ -1776,6 +1898,70 @@ and item_stored ctx ~store ~receiver ~key ~stored ~position =
   in
   Item_stores.stored writer layout ~proved:(proved <> None) ~array:a ~index:i ~value:x;
   local_get ctx x
+
+(* An array literal of an inline array: a new array of its count of items
+   (I64Words' code: raw), then each item's slots stored at its place, in
+   order. Left on the stack. *)
+and inline_made ctx kind item shift items =
+  i32_const ctx (List.length items);
+  i32_const ctx shift;
+  i32_const ctx Arrays_runtime.words_code;
+  array_call ctx Runtime.new_array_routine;
+  let a = new_local ctx kind in
+  local_set ctx a;
+  List.iteri
+    (fun i element ->
+      match element with
+      | Single v ->
+          let s = slots ctx ~kind:item v in
+          let at = new_typed_local ctx Value_type.I32 in
+          item_address_shifted ctx ~array:a ~index:First_item shift;
+          if i > 0 then (i32_const ctx (i lsl shift); numeric ctx Numeric_op.I32_add);
+          local_set ctx at;
+          item_slots_stored ctx ~at s
+      | Spread _ -> invalid_arg "Lower: a spread in an inline array (Value_records keeps it objects)")
+    items;
+  local_get ctx a
+
+(* `a[i] = v` into an inline array, a whole statement: the array, the
+   index and the value's slots in order, then the store's check; at the
+   length the array grows by one (Arrays' reserve), then the slots are
+   written at the item, in place. A store Loop_spans proved has neither
+   check nor growth. *)
+and inline_stored ctx ~store ~receiver ~key ~stored ~position =
+  let kind = array_kind ctx.shared.facts receiver in
+  let item, shift = Option.get (inline_items ctx kind) in
+  known ctx ~kind receiver;
+  let a = new_local ctx kind in
+  local_set ctx a;
+  known ctx ~kind:Value_kind.I64 key;
+  let i = new_local ctx Value_kind.I64 in
+  local_set ctx i;
+  let s = slots ctx ~kind:item stored in
+  let at = new_typed_local ctx Value_type.I32 in
+  (match Program_facts.Node_table.find_opt ctx.proved_items store with
+   | Some items -> item_address_shifted ~items ctx ~array:a ~index:(Index_i64 i) shift
+   | None ->
+       item_trap_checked ctx position Trap.Stored ~array:a ~index:i;
+       local_get ctx i;
+       local_get ctx a;
+       array_length ctx;
+       numeric ctx Numeric_op.I64_eq;
+       let label = Code.if_ ctx.code Block_type.Empty in
+       local_get ctx a;
+       add ctx (Wasm_instr.I64_const 1L);
+       i32_const ctx shift;
+       array_call ctx Runtime.reserve_routine;
+       local_get ctx a;
+       numeric ctx Numeric_op.I32_wrap_i64;
+       local_get ctx i;
+       add ctx (Wasm_instr.I64_const 1L);
+       numeric ctx Numeric_op.I64_add;
+       add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I64_store ~align:3 ~offset:Memory_layout.record_length_offset));
+       Code.end_ ctx.code label;
+       item_address_shifted ctx ~array:a ~index:(Index_i64 i) shift);
+  local_set ctx at;
+  item_slots_stored ctx ~at s
 
 (* The check of the item trap kava proved at [position]; one it didn't is
    its bug. *)
@@ -2056,6 +2242,10 @@ let statement_expression ctx (e : expression) =
         ~site:None ~position ~is_wanted:is_stepped_trap
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       printed ctx arguments
+  (* A store into an inline array (Value_records' rule 6), a whole statement. *)
+  | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ }
+    when (match Node_kinds.natural ctx.shared.facts receiver with Some (Array_boxed _ as k) -> is_inline ctx k | _ -> false) ->
+      inline_stored ctx ~store:e ~receiver ~key ~stored ~position
   (* A call answering a value record's slots, its answer dropped: the slots
      set and never read (Value_records places it a whole statement). *)
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when Value_records.is_flat_result ctx.shared.values binding ->
@@ -2299,12 +2489,24 @@ and plain_statement ctx (s : statement) =
       record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_length_offset;
       numeric ctx Numeric_op.I32_ge_u;
       Code.br_if ctx.code exit_label;
-      item_address ctx ~array:a ~index:(Index_i32 place) layout;
-      item_loaded ctx layout ~offset:0;
-      (* A flat name (Value_records) takes the item's fields. *)
-      (match target with
-       | Some target -> place_written ctx target
-       | None -> slots_copied ctx (unboxed ctx (item_kind kind)) (flat_slots ctx binding));
+      (match inline_items ctx kind with
+       | Some (item, shift) ->
+           (* An inline array's item: its slots, into the name's (or boxed
+              for a name that holds an object). *)
+           let at = new_typed_local ctx Value_type.I32 in
+           item_address_shifted ctx ~array:a ~index:(Index_i32 place) shift;
+           local_set ctx at;
+           let s = item_slots_loaded ctx ~at item in
+           (match target with
+            | Some target -> slots_boxed ctx item s; place_written ctx target
+            | None -> slots_copied ctx s (flat_slots ctx binding))
+       | None -> (
+           item_address ctx ~array:a ~index:(Index_i32 place) layout;
+           item_loaded ctx layout ~offset:0;
+           (* A flat name (Value_records) takes the item's fields. *)
+           match target with
+           | Some target -> place_written ctx target
+           | None -> slots_copied ctx (unboxed ctx (item_kind kind)) (flat_slots ctx binding)));
       local_get ctx place; i32_const ctx 1; numeric ctx Numeric_op.I32_add; local_set ctx place;
       let continue_label = Code.block ctx.code Block_type.Empty in
       ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;

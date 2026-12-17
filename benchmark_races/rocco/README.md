@@ -71,10 +71,18 @@ and only a pose stored into the locals or the worlds is a block: about 41
 KiB a round, kava-wasm's memory 128 MiB after 3,000 rounds (16 MiB after
 300; its memory's size after the run, this box, 2026-12-17), node's peak 172
 MiB at 3,000 (the race's own peak, box=here; roc-wasm's 53 MiB). **So the middle
-size is roc-js-interpreter's medium again, 3,000 rounds.** 60,000 rounds would
-take about 2.5 GiB at that rate, and waits on arrays of value records laid
-out inline (the record-values design's phase 2), where an overwritten pose
-is its array's own memory.
+size is roc-js-interpreter's medium again, 3,000 rounds.**
+
+**Since inline arrays (value records' phase 2, rule 6 of
+wasm/lowering/value_records.mli)** the locals and the worlds hold each pose
+as its seven numbers in the array's own memory, and `locals[i] = ...` writes
+them in place: a frame allocates nothing. kava-wasm's memory is 0.5 MiB after
+3,000 rounds and after 60,000, node's peak 50 MiB at both (roc-wasm's 53
+MiB), so **the full size, 60,000 rounds, runs**: box=here (2026-12-17),
+medians of 3, kava-wasm 1.29 s against roc-wasm's 0.71 s under
+`--no-liftoff`, and 1.24 s against 1.36 s under node's defaults (inside the
+spread); at 3,000 rounds 0.18 s against 0.13 s, and 0.15 s against 0.16 s.
+The verdict is the prod box's.
 
 **The middle size is mostly roc-wasm's start-up.** roc-wasm's module is 22
 KB and kava-wasm's 29 KB, so neither side's compile is a large share, but
@@ -131,7 +139,7 @@ and their order; the parent's index, `divTrunc(i - 1, 2)` against Roc's
 
 **Different, forced: disclosed.** None is the program's algorithm.
 
-1. **Records are heap values in kava.** Rocco's records are unboxed in Roc (in registers, on the stack, in a list's own memory); kava's are records with identity (it has no value marker, x86/ALLOCATION.md in roc-js-interpreter), and kava-wasm allocates each one a routine returns: 8 for each point moved (`rotationRotate`'s 7 and the last add), over 8,000 a frame. Roc allocates nothing in a frame.
+1. **Records are heap values in kava, values in kava-wasm where nothing can tell.** Rocco's records are unboxed in Roc (in registers, on the stack, in a list's own memory); kava's are records with identity (it has no value marker, x86/ALLOCATION.md in roc-js-interpreter). kava-wasm keeps a record type no program use can tell from a copy as wasm values (wasm/lowering/value_records.ml: no field written, no `===`, every use on an allow-list), in locals, parameters, multi-value results and an array's own memory, as Roc does; Vector, Rotation and Pose are such types here, so neither side allocates in a frame. Until value records (2026-12-17) kava-wasm allocated each record a routine returned, over 8,000 a frame.
 2. **The frame reads its poses through four small routines.** A loan stands only as an argument to a `lent` parameter (ITEM_LOANS.md, R5a: no `const w = lent xs[k]`), so each step's pose reads go into a routine of their own: `turned` (A), `copied` (B's first world), `worldTurn` (C) and `movedPoint` (D), each the Roc's expression for that step. Roc binds `local` and `world` with `item_at` and its LLVM build inlines everything; whether kava-wasm's calls cost is not measured. C's routine answers the turn, not its components' sum, so the frame adds them to `sum` in the Roc's order.
 3. **Copies are written out.** Roc copies a pose's values wherever it puts one: `worlds[0]` from the locals, a local's position into its turned pose, and the worlds' first copy of the locals in the first frame. kava must store a new value (ITEM_LOANS.md, A1), so `copied` and `turned` build the copies field by field. ITEM_LOANS.md sketches `{ ...local.pos }`, but kava-wasm refuses a spread in an object (`not compiled yet`), so the fields are written out: the same values. The worlds' first copy is made before the first frame, one pose at a time, where Roc copies the list once in the first frame.
 4. **In place: `inout`.** Roc's frame takes the locals and worlds in a record and hands them back, each the one reference to its list, so `List.set` writes in place; kava's takes them `inout` and stores in place. The scene is lent.

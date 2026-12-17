@@ -20,7 +20,8 @@ type place =
   | Bound of Binding.t  (* a declaration's value, or an assignment's to a name *)
   | Argument of Binding.t * int  (* an argument of a program function, by its number *)
   | Returned of Binding.t  (* a `return`'s value, in that function *)
-  | Held of Value_kind.t option  (* a place that holds an object (an item, a field of a record, a push), its kind *)
+  | Held of Value_kind.t option  (* a place that holds an object (a field of a reference record), its kind *)
+  | Held_item of Value_kind.t option  (* an array's item (a store, a push, an array literal's), the items' kind: slots where the array is inline *)
   | Field_of of expression * string  (* a field's value in that record literal *)
   | Receiver  (* the receiver of a field read *)
   | Arm_of of expression  (* an arm of that conditional *)
@@ -32,6 +33,7 @@ type t = {
   kinds : Value_kind.t option Nodes.t;
   sets : (string, string list) Hashtbl.t;  (* each field set met: its names, sorted *)
   references : (string, string) Hashtbl.t;  (* a reference set's key: why, its first place *)
+  uninlined : (string, string) Hashtbl.t;  (* a set whose arrays hold objects, not slots: why, its first place *)
   flat_forms : bool Nodes.t;
   boxed : unit Nodes.t;
   flat_bindings : bool B.t;  (* is_flat_binding's answers, each found once *)
@@ -43,7 +45,7 @@ type t = {
 }
 
 let empty facts =
-  { facts; places = Nodes.create 1; kinds = Nodes.create 1; sets = Hashtbl.create 1; references = Hashtbl.create 1;
+  { facts; places = Nodes.create 1; kinds = Nodes.create 1; sets = Hashtbl.create 1; references = Hashtbl.create 1; uninlined = Hashtbl.create 1;
     flat_forms = Nodes.create 1; boxed = Nodes.create 1; flat_bindings = B.create 1; value_fields = Fields_memo.create 1;
     keys = Fields_memo.create 1; noted = Fields_memo.create 1; lists = Hashtbl.create 1; function_bindings = Hashtbl.create 1 }
 
@@ -147,7 +149,7 @@ and placed_kind (t : t) facts (e : expression) : Value_kind.t option =
                 | Bound b -> Program_facts.binding_kind facts b
                 | Argument (f, i) -> parameter_kind facts f i
                 | Returned f -> Program_facts.result_kind facts f
-                | Held k -> k
+                | Held k | Held_item k -> k
                 | Field_of (record, key) -> (
                     match kind_of_walk t facts record with
                     | Some (Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
@@ -160,6 +162,15 @@ and placed_kind (t : t) facts (e : expression) : Value_kind.t option =
       k
 
 let is_record kind : bool = match kind with Some (Value_kind.Object_boxed _) -> true | _ -> false
+
+(* [e], when an array of a record's, makes that record's arrays hold
+   objects, its first reason kept. *)
+let array_uninlined w (e : expression) why =
+  match Node_kinds.natural w.facts_w e with
+  | Some (Value_kind.Array_boxed (Kava_types.Record fields)) ->
+      let key = set_key w.w fields in
+      if not (Hashtbl.mem w.w.uninlined key) then Hashtbl.replace w.w.uninlined key (why ^ place_text w.near)
+  | _ -> ()
 
 let item_kind facts receiver =
   match Node_kinds.natural facts receiver with Some (Value_kind.Array_boxed item) -> Value_kind.of_shape item | _ -> None
@@ -175,7 +186,7 @@ let expression_parts w (current : Binding.t option) (e : expression) =
   ignore current;
   match e with
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> placed w value (Bound binding)
-  | Assign { target = To_index { receiver; _ }; operator = Set; value; _ } -> placed w value (Held (item_kind facts receiver))
+  | Assign { target = To_index { receiver; _ }; operator = Set; value; _ } -> placed w value (Held_item (item_kind facts receiver))
   | Assign { target = To_member (receiver, key); operator; value; _ } ->
       receiver_written receiver;
       if operator = Set then
@@ -184,15 +195,29 @@ let expression_parts w (current : Binding.t option) (e : expression) =
   | Update { target = To_member (receiver, _); _ } -> receiver_written receiver
   | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments = [ Single pushed ]; _ }
     when (match Node_kinds.natural facts receiver with Some (Value_kind.Array_boxed _) -> true | _ -> false) ->
-      placed w pushed (Held (item_kind facts receiver))
+      placed w pushed (Held_item (item_kind facts receiver))
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem facts.functions binding ->
       List.iteri (fun i (a : element) -> match a with Single x -> placed w x (Argument (binding, i)) | Spread _ -> ()) arguments
   | Object_lit parts -> List.iter (function Field { key; value } -> placed w value (Field_of (e, key)) | Object_spread _ -> ()) parts
   | Array_lit (items, _) ->
       let item = match Node_kinds.natural facts e with Some (Value_kind.Array_boxed item) -> Value_kind.of_shape item | _ -> None in
-      List.iter (function Single x -> placed w x (Held item) | Spread _ -> ()) items
+      List.iter
+        (function
+          | Single x -> placed w x (Held_item item)
+          | Spread (operand, _) -> array_uninlined w operand "a spread of one")
+        items
   | Member { receiver; _ } -> placed w receiver Receiver
   | Conditional (_, yes, no) -> placed w yes (Arm_of e); placed w no (Arm_of e)
+  | _ -> ()
+
+(* Rule 6's uses: an array of value records is inline unless one of its
+   arrays meets a method but push and slice (sort, unshift, take, pop,
+   fill, join, ...), is spread, or is walked into a pattern. Read at the
+   parent, whatever form the array is. *)
+let array_uses w (e : expression) =
+  match e with
+  | Call { callee = Member { receiver; key; _ }; _ } when key <> "push" && key <> "slice" ->
+      array_uninlined w receiver (Printf.sprintf "its array's %s" key)
   | _ -> ()
 
 (* A store, or a call whose answer is dropped, that is a whole statement. *)
@@ -200,6 +225,9 @@ let whole_statement w (e : expression) = match e with Assign _ | Call _ -> place
 
 let statement_parts w (current : Binding.t option) (s : statement) =
   let facts = w.facts_w in
+  (match s with
+   | For_of { pattern = (Array_pattern _ | Object_pattern _); iterable; _ } -> array_uninlined w iterable "a walk of its array into a pattern"
+   | _ -> ());
   match s with
   | Declare (_, declarators) ->
       List.iter
@@ -234,6 +262,7 @@ let visit w current (node : Tree_nodes.node) =
   | Tree_nodes.A_pattern _ -> ()
   | Tree_nodes.An_expression e ->
       (match node_position e with Some p -> w.near <- Some p | None -> ());
+      array_uses w e;
       let kind = kind_of_walk w.w w.facts_w e in
       if is_record kind then begin
         kind_noted w kind;
@@ -265,6 +294,20 @@ let is_value_kind t (kind : Value_kind.t option) : bool =
   | _ -> false
 
 let record_kind t e = match t.facts with Some facts -> kind_of_walk t facts e | None -> None
+
+(* Whether an array whose items are [item] holds them inline, as slots:
+   a value record's, none of whose arrays met a use rule 6 refuses. *)
+let is_inline_item t (item : Kava_types.shape) : bool =
+  match item with
+  | Record fields -> is_value_kind t (Some (Value_kind.Object_boxed fields)) && not (Hashtbl.mem t.uninlined (set_key t fields))
+  | _ -> false
+
+let is_inline_kind t (kind : Value_kind.t option) : bool =
+  match kind with Some (Value_kind.Object_boxed fields) -> is_inline_item t (Kava_types.Record fields) | _ -> false
+
+(* Whether an array of [kind] (an Array_boxed) holds its items inline. *)
+let is_inline_array t (kind : Value_kind.t option) : bool =
+  match kind with Some (Value_kind.Array_boxed item) -> is_inline_item t item | _ -> false
 
 let is_flat_binding t binding : bool =
   match t.facts with
@@ -309,6 +352,7 @@ let rec flat_place t (e : expression) =
   | Some (Bound b) -> is_flat_binding t b
   | Some (Argument (f, i)) -> flat_parameter t f i
   | Some (Returned f) -> is_flat_result t f
+  | Some (Held_item k) -> is_inline_kind t k
   | Some (Held _) | Some Whole_statement | None -> false
   | Some (Field_of (record, _)) -> (match record with Object_lit _ -> is_value_kind t (record_kind t record) && flat_place t record | _ -> false)
   | Some (Arm_of c) -> flat_place t c
@@ -326,6 +370,7 @@ let rec flat_form t (e : expression) =
         | Name (_, Local { binding; _ }, _) -> is_flat_binding t binding
         | Call { callee = Name (_, Local { binding; _ }, _); _ } -> is_flat_result t binding
         | Member { receiver; _ } -> flat_form t receiver
+        | Index { receiver; _ } -> (match t.facts with Some facts -> is_inline_array t (Node_kinds.natural facts receiver) | None -> false)
         | _ -> false
       in
       Nodes.replace t.flat_forms e b;
@@ -405,7 +450,10 @@ let dump t =
         let verdict =
           match Hashtbl.find_opt t.references key with
           | Some why -> "reference: " ^ why
-          | None -> "value"
+          | None -> (
+              match Hashtbl.find_opt t.uninlined key with
+              | Some why -> "value; its arrays hold objects: " ^ why
+              | None -> "value")
         in
         Printf.sprintf "{%s} -> %s" (String.concat ", " names) verdict :: lines)
       t.sets []

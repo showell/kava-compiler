@@ -30,6 +30,17 @@ let kinds records fields = Long_lists.map (fun s -> s.kind) (record_slots record
 (* How many slots a record takes. *)
 let width records fields = List.length (record_slots records fields)
 
+(* An array's item of a value record, laid out inline (Value_records'
+   inline arrays): its slots, 8 bytes each (an f64, an i64, or an i32 in
+   its low 4 bytes), the stride padded to a power of two words so every
+   array routine that moves items by a shift (new, reserve, slice) moves
+   them: the shift of an index to its item's place. Pose's 7 slots take 64
+   bytes, a shift of 6. *)
+let item_shift records fields =
+  let n = width records fields in
+  let rec log2_up k shift = if k >= n then shift else log2_up (2 * k) (shift + 1) in
+  3 + log2_up 1 0
+
 (* Where field [key]'s slots start among its record's, and how many: a
    scalar's one, a nested value record's its width. *)
 let field_range records fields key =
