@@ -140,10 +140,14 @@ and function_declarations : 'name. _ -> 'name function_shape -> unit =
 
 (* The top-level bindings a top-level function's body names: read by a
    Name, or written by any of Local_writes' forms (the one home of what
-   writes a local), its nested functions' bodies included. Every backend
-   keeps them where each of its parts reaches them (wasm's globals, x86's
-   .bss words); the program's other top-level bindings are its entry's
-   own. *)
+   writes a local); Tree_nodes walks the functions written inside that
+   body too. Every backend keeps them where each of its parts reaches them
+   (wasm's globals, x86's .bss words); the program's other top-level
+   bindings are its entry's own. Only top-level declarations are walked:
+   a function written at the top level as a value (an arrow, a callback)
+   names bindings this misses, and that is sound today only because every
+   backend refuses such a function (closures come later, the x23 review's
+   F6); when one compiles, its body belongs here. *)
 let named_by_functions top_level (statements : statement list) =
   let named = Binding_table.create 16 in
   let note binding = if Binding_table.mem top_level binding then Binding_table.replace named binding () in
