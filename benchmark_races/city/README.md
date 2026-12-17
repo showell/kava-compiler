@@ -31,6 +31,10 @@ node's wasm grew it, by doubling, measured 2026-12-17). 15,000 days would
 near wasm32's 4 GiB. Roc frees by reference counting. The middle size, 300
 rounds, is the verdict until the frees land.
 
+## A first timing, on this box (2026-12-17, not the verdict)
+
+`run_wasm_race.shale race=city size=middle box=here` at f91b93ec, 300 rounds at SIZE 10, medians of 3, every run matched: under `--no-liftoff` kava-wasm 0.90 s against roc-wasm 2.77 s (spreads 21.9% and 10.8%); under node's defaults 0.87 s against 3.36 s (10.8% and 12.1%). At 30 rounds roc-wasm took 1.73 s and kava-wasm 0.19 s, so most of Roc's middle time is its start-up (V8 compiling its 1.29 MB module): past the start, a day costs about 3.9 ms in roc-wasm and 2.6 ms in kava-wasm. The verdict is the prod box's (docs/RACES.md), not yet run.
+
 ## The fair-fight audit (2026-12-17)
 
 `city.kava` against `CityRace.roc` and `city_wasm.roc`, line by line, from
