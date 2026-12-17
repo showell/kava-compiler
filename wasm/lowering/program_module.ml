@@ -54,7 +54,8 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
         else
           let escapes = Escapes.of_program read facts ~values in
           let scalars = Scalar_sites.of_program read facts escapes in
-          Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes scalars; scalars }
+          Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes scalars; scalars;
+                 owned = Owned_frees.of_program read facts escapes }
       in
       let inlining = Inlining.decided facts read.compilers_tree ~values ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.passes, f.scalars)) frees) in
       (* The program's one call graph, Inlining's. *)

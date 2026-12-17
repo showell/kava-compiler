@@ -50,7 +50,7 @@ module B = Program_facts.Binding_table
 
 (* The facts the frees read: where each site's value may go, and what is
    live after each statement. *)
-type frees = { escapes : Escapes.t; liveness : Liveness.t; passes : Pass_reset.t; scalars : Scalar_sites.t }
+type frees = { escapes : Escapes.t; liveness : Liveness.t; passes : Pass_reset.t; scalars : Scalar_sites.t; owned : Owned_frees.t }
 
 (* What the whole module's lowering shares: the facts, the functions'
    indexes, the runtime block's first index, the globals, the text
@@ -149,7 +149,8 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped =
              (fun n (s : Escapes.site) ->
                match s.outcome, s.form with
                | (Local | Passed_down), form
-                 when form <> Escapes.Grown && not (Pass_reset.is_in_proved_loop frees.passes n || Scalar_sites.is_replaced_site frees.scalars n) ->
+                 when form <> Escapes.Grown
+                      && not (Pass_reset.is_in_proved_loop frees.passes n || Scalar_sites.is_replaced_site frees.scalars n || Owned_frees.is_owner_held frees.owned n) ->
                    Hashtbl.add by_owner s.owner (n, form)
                | _ -> ())
              (Escapes.sites frees.escapes))
@@ -2332,7 +2333,8 @@ let with_frees ctx (s : statement) lower =
             if not is_freeable then None
             else
               match Escapes.site_index frees.escapes e, Escapes.site_at frees.escapes e with
-              | Some n, Some site when not (Pass_reset.is_in_proved_loop frees.passes n || Scalar_sites.is_replaced_site frees.scalars n) ->
+              | Some n, Some site
+                when not (Pass_reset.is_in_proved_loop frees.passes n || Scalar_sites.is_replaced_site frees.scalars n || Owned_frees.is_owner_held frees.owned n) ->
                   Some (n, site.form)
               | _ -> None)
           freeable

@@ -862,6 +862,29 @@ let () =
     "{x, y} -> value";
   plant "near miss: an item moved into another array: no box" ~owner:"main"
     (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const ws: V[] = [];\n  ws.push(vs[0]);\n  console.log(ws[0].x);\n") Boxed "";
+  (* ---- Owned_frees: the owners, their handovers, and the block sites an
+     owner may hold, left out of Escapes' frees; a string's site keeps them. *)
+  let owned text = guarded text (fun () -> ()) ; let read, facts, e = analysed text in Owned_frees.dump (Owned_frees.of_program read facts e) e in
+  let owned_plant what text expected = guarded what (fun () -> check_text what (owned text) expected) in
+  let rows = "type R = { n: i32, s: string };\n" in
+  owned_plant "an owned array of records: its literal and its records held, its string not"
+    (rows ^ "function main(): void {\n  own const rs: R[] = [];\n  for (let i: i32 = 0; i < 3; i++) rs.push({ n: i, s: `r${i}` });\n  console.log(rs.length);\n}\nmain();\n")
+    "owner main own const rs\nowner-held main array literal\nowner-held main object literal\n";
+  owned_plant "near miss: a Plain array: no owner, nothing held"
+    (rows ^ "function main(): void {\n  const rs: R[] = [];\n  for (let i: i32 = 0; i < 3; i++) rs.push({ n: i, s: `r${i}` });\n  console.log(rs.length);\n}\nmain();\n")
+    "";
+  owned_plant "an own parameter and an own result: handed over, held"
+    (rows ^ "function made(i: i32): own R[] {\n  own const rs: R[] = [{ n: i, s: \"a\" }];\n  return rs;\n}\nfunction used(own rs: R[]): i64 {\n  return rs.length;\n}\nfunction main(): void {\n  own const got = made(1);\n  console.log(used(own got));\n}\nmain();\n")
+    "owner made own const rs\nowner used own rs\nowner main own const got\nhandover rs 4:10 -> returned\nhandover got 11:24 -> an own argument\nowner-held made array literal\nowner-held made object literal\n";
+  (* The review's finding 5: one helper lent an owned array and a Plain
+     temporary joins their classes in Escapes; the temporary's site is read
+     by the program's words, so it keeps Escapes' free. *)
+  owned_plant "near miss: a Plain temporary lent to the owned array's helper stays Escapes'"
+    "function sum(lent xs: i32[]): i64 {\n  return xs.length;\n}\nfunction main(): void {\n  own const os: i32[] = [1, 2];\n  const ps: i32[] = [3];\n  console.log(sum(lent os) + sum(lent ps));\n}\nmain();\n"
+    "owner main own const os\nowner-held main array literal\n";
+  owned_plant "an owned Map's value and an owned record's field, stored after"
+    (rows ^ "function main(): void {\n  own const m: Map<string, R[]> = new Map();\n  m.set(\"a\", [{ n: 1, s: \"x\" }]);\n  own let r: R = { n: 0, s: \"y\" };\n  r = { n: 2, s: \"z\" };\n  console.log(m.size, r.n);\n}\nmain();\n")
+    "owner main own const m\nowner main own r\nowner-held main Map or Set\nowner-held main array literal\nowner-held main object literal\nowner-held main object literal\nowner-held main object literal\n";
   (* Growth. *)
   grows "a loop in each function of a call chain" loop_chain 40;
   grows "a call chain" call_chain 40;
