@@ -236,8 +236,12 @@ let decided (facts : Program_facts.t) (program : program) ~(limits : limits) ~(m
   let sites = Array.init count (fun u -> body_sites facts graph (body u)) in
   let cold = Nodes.create 64 and hot = Nodes.create 64 in
   let sizes = [| Array.make count 0; Array.make count 0 |] in
-  (* Each plan's calls still made at a hot site, through its copies. *)
+  (* Each plan's calls still made at a hot site, through its copies, each
+     callee once: [listed] marks the ones in the list being built, cleared
+     after it (a List.mem there cost n^2 on a body calling n functions,
+     q246). *)
   let hot_calls = [| Array.make count []; Array.make count [] |] in
+  let listed = Array.make count false in
   let plan_size c context = sizes.(context_index context).(c) in
   Array.iter
     (fun u ->
@@ -304,7 +308,7 @@ let decided (facts : Program_facts.t) (program : program) ~(limits : limits) ~(m
           let table = if context = Cold then cold else hot in
           sizes.(context_index context).(u) <- copied_size table;
           let calls = ref [] in
-          let add c = if not (List.mem c !calls) then calls := c :: !calls in
+          let add c = if not listed.(c) then begin listed.(c) <- true; calls := c :: !calls end in
           List.iter
             (fun (s : site) ->
               match Nodes.find_opt table s.call with
@@ -312,6 +316,7 @@ let decided (facts : Program_facts.t) (program : program) ~(limits : limits) ~(m
               | Some (Called _) -> if context = Hot || s.depth > 0 then add s.callee
               | None -> ())
             sites.(u);
+          List.iter (fun c -> listed.(c) <- false) !calls;
           hot_calls.(context_index context).(u) <- !calls)
         [ Cold; Hot ])
     graph.callee_first;

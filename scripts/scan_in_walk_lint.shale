@@ -43,7 +43,13 @@
 --   from (let rest = ref xs in);
 -- - a for or while loop, a let rec, or an init's function (List.init
 --   (List.length xs) (fun i -> ... List.nth xs i)), whose text holds
---   List.nth of L: L walked by index.
+--   List.nth of L: L walked by index;
+-- - a list reference grown by a push its scan guards, a set kept as a
+--   list (if not (List.mem c !calls) then calls := c :: !calls): the scan
+--   of !r is refused when `r :=` and `:: !r` follow it within
+--   DEDUPE_REACH characters, wherever the add is called from (q246: the
+--   inliner's hot calls, n distinct callees of a wide body, read 95
+--   instructions a pair under planner:wide_calls).
 --
 -- "The same list" is by what the code does, not one spelling: two
 -- arguments are the same when they are equal after following the file's
@@ -88,6 +94,8 @@ const FOLDERS = {"front_end", "middle", "lowering_facts", "wasm", "x86"}
 const SCANS = "^(length|nth|nth_opt|mem|memq|assoc|assoc_opt|assq|assq_opt|mem_assoc|mem_assq|exists|for_all|find|find_opt|find_map|find_all|find_index|find_mapi)([^A-Za-z0-9_']|$)"
 -- The walks: List.<name> or Long_lists.<name>.
 const WALKS = "^(map|mapi|map2|rev_map|iter|iteri|iter2|fold_left|fold_left2|fold_left_map|fold_right|filter|filteri|filter_map|concat_map|partition|partition_map|exists|exists2|for_all|for_all2|find|find_opt|find_map|find_all|flatten_map|to_seq)([^A-Za-z0-9_']|$)"
+-- How far past a scan of !r its guarded push may stand.
+const DEDUPE_REACH = 160
 -- Words that end an application's arguments.
 const KEYWORDS = {["in"] = true, ["then"] = true, ["else"] = true, ["with"] = true, ["do"] = true, ["done"] = true, ["to"] = true, ["downto"] = true, ["begin"] = true, ["end"] = true, ["let"] = true, ["match"] = true, ["fun"] = true, ["function"] = true, ["if"] = true, ["when"] = true, ["and"] = true, ["or"] = true, ["mod"] = true, ["land"] = true, ["lor"] = true, ["lxor"] = true, ["lsl"] = true, ["lsr"] = true, ["asr"] = true, ["of"] = true, ["try"] = true, ["as"] = true, ["rec"] = true, ["open"] = true, ["struct"] = true, ["sig"] = true, ["val"] = true, ["type"] = true, ["module"] = true, ["while"] = true, ["for"] = true}
 
@@ -108,6 +116,10 @@ const SELF_CHECKS = {
    text = "let m facts shared =\n  let functions = Long_lists.map (fun f -> ignore (List.length facts.function_order); Lower.top_function shared f) facts.function_order in\n  functions\n"},
   {name = "near miss: the same call on a different list", refused = false,
    text = "let m facts shared =\n  let functions = Long_lists.map (fun f -> ignore (List.length facts.comparator_order); Lower.top_function shared f) facts.function_order in\n  functions\n"},
+  {name = "a set kept as a list: a scan of a reference guarding its push (q246)", refused = true,
+   text = "let plan sites =\n  let calls = ref [] in\n  let add c = if not (List.mem c !calls) then calls := c :: !calls in\n  add 1\n"},
+  {name = "near miss: the reference scanned once, after its pushes", refused = false,
+   text = "let plan sites =\n  let calls = ref [] in\n  List.iter (fun c -> calls := c :: !calls) sites;\n  List.mem 3 !calls\n"},
   {name = "an alias of the walked list", refused = true,
    text = "let m facts =\n  let order = facts.function_order in\n  List.iter (fun f -> if List.mem f order then g f) facts.function_order\n"},
   {name = "near miss: an alias of another list", refused = false,
@@ -456,6 +468,16 @@ end
 function refused_places(text)
   local places = {}
   local aliases = aliases_of(text)
+  -- A set kept as a list: a scan of !r guarding r := ... :: !r.
+  for s in scans_in(text, 1, #text, aliases) do
+    local deref = re_find(s.list, "^\\(?!([a-z_][A-Za-z0-9_']*)\\)?$")
+    if deref ~= nil then
+      local r = deref.groups[1]
+      local reach = sub(text, s.at, s.at + DEDUPE_REACH)
+      local push = re_find(reach, "(?:^|[^A-Za-z0-9_'.])" .. r .. "[ \t\r\n]*:=[^;]*::[ \t\r\n]*!" .. r .. "(?:[^A-Za-z0-9_']|$)")
+      if push ~= nil then places["at" .. s.at] = s.list end
+    end
+  end
   -- Walks by a traversal.
   local at = next_match_at(text, "(?:List|Long_lists|Seq|Array)\\.", 1)
   while at ~= nil do

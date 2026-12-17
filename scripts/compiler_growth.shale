@@ -23,8 +23,16 @@
 --
 -- Dropped as a duplicate (q214): `read`, since typed runs Kava_program.read
 -- inside it (read is about 85% of typed's count; the lexer plant moved
--- typed's k from 8 to 303). About 45 s of CPU (36 s before the backends'
--- probes, q241).
+-- typed's k from 8 to 303). About 56 s of CPU (36 s before the backends'
+-- probes, q241; 53 s before the planner's and x86:integer_body at 100,
+-- q246).
+--
+-- The collector's work is not counted, and each count starts from a
+-- compacted heap (q246; counted_stubs.c and growth_counted.ml say why).
+-- The pristine values below were read with it counted, unless a comment
+-- says q246; each reads within a few instructions of its own or under it
+-- now (nested rose from 12.5 to 22.2), and a plant's quadratic is the
+-- work's own, so the bars stand.
 
 use("./counted_growth.shale")
 
@@ -72,7 +80,8 @@ const PROBES = {
   -- in one order are the same on every run); the plant added 172 (read
   -- 120 from -52). Catches 145 in any order seen, 49 in the best.
   {name = "escapes:ring", n = 160, k_bar_tenths = 900, holds = "a recursive ring"},
-  -- Pristine 12.5 a pair of loop levels. Catches 28.
+  -- Pristine 12.5 a pair of loop levels (22.2 with the collector out,
+  -- q246). Catches 18.
   {name = "escapes:nested", n = 24, k_bar_tenths = 400, holds = "nested loops"},
   -- Pristine -1.6 to 0.3 a pair of sites. Catches 5.
   {name = "escapes:appends", n = 300, k_bar_tenths = 50, holds = "`s +=` sites"},
@@ -109,12 +118,27 @@ const PROBES = {
   -- budget at N = 320 (x24). Without it k is GC's noise at small N (1125
   -- at 40, -57 at 80, 153 at 160), steady at 320: pristine -5.2 a pair of
   -- functions; a hash of every function's name at each function in
-  -- Program_executable read 182.9. Catches 105.
+  -- Program_executable read 182.9. Catches 105. With the collector out
+  -- (q246) it read 68.8 at 40, 8.2 at 80, 1.2 at 160 and 2.1 at 320.
   {name = "x86-uninlined:integer_chain", n = 320, k_bar_tenths = 1000, holds = "the x86 backend on many functions, the inliner off: Program_executable.limited"},
-  -- Pristine 339.0 a pair of statements (32 to 126 at N = 100 in other
-  -- orders); a List.length of the assembly's items at each item read
-  -- 6639. Catches 111.
-  {name = "x86:integer_body", n = 50, k_bar_tenths = 4500, holds = "the x86 backend on a long body: Program_executable.of_read"},
+  -- Pristine -22.0 to -19.5 a pair of statements with the probes before
+  -- it or none (-10.8 at 80, 3.6 at 160, 7.5 at 200): it read 339, 439.7
+  -- and -241.9 at N = 50 before the collector's work was taken out of the
+  -- counts (counted_stubs.c says why) and each count started from a
+  -- compacted heap (growth_counted.ml). A List.length of the assembly's
+  -- items at each item read 6280. Catches 81.
+  {name = "x86:integer_body", n = 100, k_bar_tenths = 600, holds = "the x86 backend on a long body: Program_executable.of_read"},
+  -- The inliner's planner alone, Inlining.decided by x86's limits: the
+  -- x86 probes run it with the inliner off, since with it on a chain's
+  -- copies grow by design (above). On a call chain: pristine -0.2 a pair
+  -- of functions in this order, 0.2 alone (2.5 at 100); a scan of the call graph's units at each
+  -- unit (Array.exists over callee_first) read 14.7. Catches 5.
+  {name = "planner:integer_chain", n = 200, k_bar_tenths = 50, holds = "the inliner's plans over a call chain: Inlining.decided"},
+  -- One loop calling 200 recursive functions, which stay calls: pristine
+  -- -0.5 a pair of callees (-0.4 alone) (-4.1 at 50, 3.0 at 100); the List.mem that
+  -- kept each body's hot calls, each callee once, read 95 (fixed, q246),
+  -- and the scan of the units at each unit 13.9. Catches 5.
+  {name = "planner:wide_calls", n = 200, k_bar_tenths = 50, holds = "the inliner's plans over a body calling many functions: Inlining.decided (each body's hot calls listed once, q246)"},
 }
 
 function main()

@@ -7,7 +7,10 @@
 -- totals are read back. Between JavaScript probes, whose inputs are their
 -- texts, instrumentation stays on: turning it on flushes callgrind's
 -- translations, which cost the tripwires 8 s of CPU. A count is the same on every run, whatever else
--- the box is doing, so no clock judges a probe.
+-- the box is doing, so no clock judges a probe. The collector's own work
+-- is not counted (counted_stubs.c: it runs when the heap's thresholds are
+-- crossed, not in step with a workload's size), and each count starts
+-- from a compacted heap (growth_counted.ml), q246.
 --
 -- No clock judges a probe. A runaway is held by CPU time, which load on
 -- the box barely moves: the run fails past its caller's CPU budget, and a
@@ -28,7 +31,7 @@
 
 -- A minor heap of 1M words (8 MiB), so few workloads here fill it: a
 -- collection's work steps with the heap's thresholds, not the work's size,
--- and counted it bent small probes' ratios (a loop in each function of a
+-- and counted, before q246 left it out, it bent small probes' ratios (a loop in each function of a
 -- call chain read 5.3 at 60 functions under the default, 4.3 under this).
 -- Words, held in dune test, see allocation. 8M words read the same and
 -- cost 8 s more under callgrind.

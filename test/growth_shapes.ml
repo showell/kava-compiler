@@ -70,4 +70,13 @@ let integer_body n =
   ^ repeat n (fun i -> Printf.sprintf "  if (t > %d) { t = t - k; } else { t = t + %d; }\n" i i)
   ^ "  return t;\n}\nconsole.log(f(3));\n"
 
+(* One loop calling each of n recursive functions (which stay calls), in
+   a wide body: the inliner's planner keeps the calls a body still makes
+   at a hot site, n of them here (Inlining.decided). *)
+let wide_calls n =
+  repeat n (fun i -> Printf.sprintf "function r%d(k: i64): i64 { if (k <= 0) { return 0; } return r%d(k - 1) + 1; }\n" i i)
+  ^ "function f(k: i64): i64 {\n  let t: i64 = 0;\n  for (let i: i64 = 0; i < k; i++) {\n"
+  ^ repeat n (fun i -> Printf.sprintf "    t = t + r%d(i);\n" i)
+  ^ "  }\n  return t;\n}\nconsole.log(f(3));\n"
+
 let appends n ="function f(): string {\n  let s: string = \"\";\n" ^ repeat n (fun i -> Printf.sprintf "  s += \"%d\";\n" i) ^ "  return s;\n}\nconsole.log(f());\n"

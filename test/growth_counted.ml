@@ -9,8 +9,9 @@
      growth_counted.exe <probe>:<n> ...
 
    Each probe's input is built and read uninstrumented (callgrind runs it
-   near native speed), then its workload runs once, from a settled heap
-   holding that input alone, counted alone and dumped under the label
+   near native speed), then its workload runs once, from a compacted heap
+   holding that input alone, counted alone (the collector's work left out:
+   counted_stubs.c) and dumped under the label
    `<probe>:<n>`. Before
    counting a workload it prints `counting <label>`, so a runaway is named
    by the last such line. *)
@@ -44,9 +45,9 @@ let shapes =
   Growth_shapes.
     [ ("loop_chain", loop_chain); ("call_chain", call_chain); ("ring", ring); ("nested", nested); ("appends", appends);
       ("nested_contents", nested_contents); ("linked_chain", linked_chain); ("linked_ring", linked_ring); ("wide", wide);
-      ("many_params", many_params); ("integer_chain", integer_chain); ("integer_body", integer_body) ]
+      ("many_params", many_params); ("integer_chain", integer_chain); ("integer_body", integer_body); ("wide_calls", wide_calls) ]
 
-let probes = "the probes are resolved, claims, typed, return_chain, escapes:<shape>, refusals:<shape>, wasm:<shape>, x86:<shape>, x86-uninlined:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
+let probes = "the probes are resolved, claims, typed, return_chain, escapes:<shape>, refusals:<shape>, planner:<shape>, wasm:<shape>, x86:<shape>, x86-uninlined:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
 
 let shape_of name n =
   match List.assoc_opt name shapes with Some make -> make n | None -> failwith ("growth_counted: no shape " ^ name ^ "; " ^ probes)
@@ -132,6 +133,17 @@ let prepared spec =
       let open Lowering_facts in
       (* From an empty memo, as one compile runs it. *)
       ((fun () -> Program_facts.Node_table.reset facts.kinds), fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
+    | [ "planner"; shape ] ->
+      (* The inliner's planner alone, Inlining.decided by x86's limits and
+         memory facts (its call graph, sites, sizes and both plans), on
+         the lowering's facts as Program_executable.limited builds them,
+         uncounted. The x86 probes can't hold it: with the inliner on, a
+         chain's copies grow by design until the depth budget is full, and
+         past it the lowering costs over compiler_growth's CPU budget. *)
+      let read = Lowering_facts.Comparators.lifted (read_of (shape_of shape n)) in
+      let facts = Lowering_facts.Program_facts.of_read ~exports:[] ~keep:[] read in
+      let limits = X86_lowering.Program_executable.inlining_limits and memory = X86_lowering.Program_executable.inlining_memory facts in
+      (nothing, fun () -> ignore (Lowering_facts.Inlining.decided facts read.compilers_tree ~limits ~memory : Lowering_facts.Inlining.t))
     | [ "wasm"; shape ] ->
       (* The wasm backend whole, from kava's read to the module's bytes:
          Program_module.module_of_read (the lowering's facts, refusals,
@@ -166,9 +178,14 @@ let prepared spec =
    probe's is its text. *)
 let is_js spec = String.length spec > 3 && String.sub spec 0 3 = "js:"
 
+(* Compacted, not only collected, before each count: a full major
+   collection leaves the heap (its size, its free blocks) as the probes
+   before it grew it, and allocating from it, and the collector's pace
+   over it, moved a count with the probes before it (x86:integer_body
+   read 339 after the gate's probes and -261.6 alone, at N = 50; q246). *)
 let[@inline never] counted ~keep label (before, work) =
   before ();
-  Gc.full_major ();
+  Gc.compact ();
   print_endline ("counting " ^ label);
   counting_start ();
   work ();

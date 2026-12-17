@@ -474,18 +474,25 @@ file and line.
 Then **the linear-time tripwires** (`scripts/linear_time_tripwires.shale`,
 about 12 s of CPU), which hold that a loop shape the VM runs in linear
 time stays linear, and **the compiler's growth**
-(`scripts/compiler_growth.shale`, about 45 s of CPU), the growth checks
+(`scripts/compiler_growth.shale`, about 56 s of CPU), the growth checks
 whose hazard is a scan that allocates nothing, moved out of dune test's
 CPU timings (q214). Each probe (a program under `checks/linear_time/`, run
 as js_vm.exe runs it, or a compiler workload: the resolved-tree compare's,
 claims_measured, typed, the escape analyses and Lower_refusals on
-`test/growth_shapes.ml`'s programs, and each backend whole, wasm and
-x86, from kava's read to the bytes) runs at N, 2N and 4N, every run
+`test/growth_shapes.ml`'s programs, the inliner's planner alone, and
+each backend whole, wasm and x86, from kava's read to the bytes) runs
+at N, 2N and 4N, every run
 counted alone in a single run of `test/growth_counted.exe` under
 valgrind's callgrind (`scripts/counted_growth.shale`; inputs are built
 uncounted, through `test/counted_stubs.c`'s client requests). A count is
 the same on every run whatever the box is doing, and it sees a scan that
-allocates nothing (which words miss).
+allocates nothing (which words miss). The collector's own work is not
+counted (`test/counted_stubs.c` turns counting off through OCaml's GC
+timing hooks), and each count starts from a compacted heap: collections
+run when the heap's thresholds are crossed, not in step with a
+workload's size, and counted they swung x86:integer_body's k between
+339, 439.7 and −241.9 by the probes before it (q246). Allocation itself
+stays counted, and words see it.
 
 The verdict is the quadratic term: for counts c(n) = a + b n + k n²,
 c(4N) − 3 c(2N) + 2 c(N) = 6 k N², so k, the instructions a pair of items
@@ -498,7 +505,9 @@ pristine k; N sits where that is small, and past a probe's step in cost
 (the call chain's and the ring's, which read as a negative k across
 them). Counts in one order of probes are the same on every run, but a
 probe's k can move by tens with the probes before it (a collection's
-timing), so the escapes bars leave that room. `read` was dropped as
+timing); with the collector out and the heap compacted (q246) that is
+about 3 (x86:integer_body read −22.0 to −19.5), and the escapes bars
+keep their room. `read` was dropped as
 typed's duplicate: typed runs Kava_program.read, about 85% of its count.
 A known cliff is quadratic by decision, and fails when its k drops under
 2. No clock judges a probe: a run past its CPU budget fails as a
@@ -518,6 +527,9 @@ Planted (q214), each uncommitted and reverted:
 | a scan of the body at each instruction in Encode.write_body (q241) | wasm:appends, 100 | 65.4 | 565.4 | 150 |
 | a hash of every function's name at each function in Program_executable (q241) | x86:integer_chain, 40 | 419.6 | 596.6 | 520 |
 | a List.length of the assembly's items at each item in Program_executable (q241) | x86:integer_body, 50 (and integer_chain, 40) | 339.0 (419.6) | 6639 (7588) | 450 (520) |
+| the same, the collector out (q246) | x86:integer_body, 100 | −22.0 to −19.5 | 6280 | 60 |
+| a scan of the call graph's units at each unit in Inlining.decided (q246) | planner:integer_chain, 200; planner:wide_calls, 200 | −0.2; −0.5 | 14.7; 13.9 | 5; 5 |
+| a List.mem of the hot calls listed so far at each, Inlining.decided as it was (q246, fixed) | planner:wide_calls, 200 | −0.5 | 95 | 5 |
 | a hash of every function's name at each function | escapes: loop_chain 60, call_chain 280, ring 160, linked_chain 80, linked_ring 60, wide 20 | 67, 5, −52, 28, 16, 36 | 239, 174, 120, 199, 188, 205 | 140, 60, 90, 100, 90, 110 |
 
 **The stages and their probes** (q241): every stage from source to bytes
@@ -532,7 +544,8 @@ runs under some counted probe, so a quadratic in any of them moves a k.
 | Value_records, Escapes, Liveness, Scalar_sites, Pass_reset | `escapes:<shape>`, `wasm:` |
 | Owned_frees, String_counts, Wasm_inlining, Proved_checks, Unrolled_loops, Wrapped_remainders | `wasm:` (Proved_checks `x86:` too) |
 | Lower, the sort routines, the runtime block and groups, Outlining, the module's assembly, Encode | `wasm:call_chain` (many functions), `wasm:appends` (a long body) |
-| x86: Call_graph, Walk, Select, Allocate, Assembly, Elf | `x86:integer_chain` (many functions), `x86:integer_body` (a long body) |
+| x86: Call_graph, Walk, Select, Allocate, Assembly, Elf | `x86-uninlined:integer_chain` (many functions), `x86:integer_body` (a long body) |
+| the inliner's planner, Inlining.decided (its call graph, sites, sizes and plans) | `planner:integer_chain` (a call chain), `planner:wide_calls` (a body calling many functions) |
 
 The backends' probes use the shapes their programs reach: no comparator,
 Map, export or string method, so the routines only those reach are
@@ -544,7 +557,9 @@ pair) passes them, as the table above shows. That class is held instead
 by gate 2's scan-in-walk lint (`scripts/scan_in_walk_lint.shale`, whose
 header says what it reads and what it can't see): no List.length, nth,
 mem, assoc, exists or find of a list inside a walk over that same list,
-each short list allowed by name with its reason.
+nor of a list reference guarding its own push (a set kept as a list,
+`if not (List.mem c !calls) then calls := c :: !calls`, the planner's
+quadratic of q246), each short list allowed by name with its reason.
 
 **Every words check has a counted twin, or is owed one.** A words check
 (test/) sees allocation; its twin, counted, sees a scan that allocates
