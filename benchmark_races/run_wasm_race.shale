@@ -12,7 +12,7 @@
 -- The rounds run on the prod box (prod_box.shale), an idle machine whose
 -- rounds differ by about 1%, unless box=here asks for this box.
 --
--- `race` is one of RACES' names: nibble, fib or squares. Each race is
+-- `race` is one of RACES' names: nibble, fib, squares or city. Each race is
 --   - `kava-wasm`: benchmark_kava_programs/<race>.kava, compiled by
 --     commands/kava_to_wasm.exe (the real free, Listing), its copy held
 --     byte for byte to the corpus's (`corpus`), so an edit to one can't
