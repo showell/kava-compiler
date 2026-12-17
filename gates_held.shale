@@ -259,6 +259,17 @@ const X86_RUNS = "X86 RUNS: 71 of 342 run and match; 271 refused not compiled ye
 -- trap a branch to its stub in the placed code. x86 lane X2 step 5: 71 of
 -- 71, the programs X86 RUNS compiles.
 const X86_CENSUS = "X86 CENSUS: 71 of 71 programs' traps equal to wasm's, each Checked with its branch"
+-- Gate 3's static count of fib's hot loop on x86 (the x86 design's F8;
+-- scripts/x86_hot_loop.shale): addInto's first loop, its items stood in
+-- for by integers, counted in the emitted code, exactly. x86 lane X2 close:
+-- 25 instructions a limb = 12 of core work (the loop's test and back
+-- jump 3, the sum 3, the carry's compare, setge and movzx 3, `s - carry *
+-- BASE` 2, `i + 1` 1) + 9 of the three range checks (3 each) + 4 moves
+-- (`last`'s, `carry`'s, and two around `i + 1`: Allocate's hints
+-- unmet); 4 conditional branches = the loop's exit and the three checks'
+-- `ja`. docs/X86.md has it beside V8's 30 for
+-- kava-wasm's addInto, items included.
+const X86_HOT_LOOP = "X86 HOT LOOP: fib's addInto, items stood in for: 25 instructions a limb, 4 conditional branches"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):

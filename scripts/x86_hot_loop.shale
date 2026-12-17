@@ -1,0 +1,75 @@
+-- x86_hot_loop.shale: the static count of fib's hot loop on x86 (the x86
+-- design's F8): checks/x86_hot_loop/add_into_integers.kava, addInto's first
+-- loop with its items stood in for by integers (X2 compiles no arrays),
+-- compiled by kava_to_x86 and disassembled by objdump; the loop is the
+-- instructions from its back jump's target to the back jump, in addInto's
+-- code, each run of it one limb. From the repository's root:
+--
+--   shale scripts/x86_hot_loop.shale
+--
+-- It prints `X86 HOT LOOP: fib's addInto, items stood in for: N instructions
+-- a limb, B conditional branches`, which gate 3 holds exactly
+-- (X86_HOT_LOOP): an exact count of the emitted code, never a time.
+-- docs/X86.md has it beside V8's code for kava-wasm's addInto.
+
+const WHO = "scripts/x86_hot_loop.shale"
+const WANT = "x86-hot-loop: objdump reads the emitted loop"
+const PROGRAM = "checks/x86_hot_loop/add_into_integers.kava"
+
+function parse_hex(text)
+  local digits = "0123456789abcdef"
+  local n = 0
+  for i = 1, #text do n = n * 16 + find(digits, sub(text, i, i)) - 1 end
+  return n
+end
+
+-- An objdump line's address and its instruction's text, or nil for a line
+-- that holds no instruction.
+function instruction(line)
+  local m = re_find(line, "^\\s+([0-9a-f]+):\\t(.*)$")
+  if m == nil then return nil end
+  return {address = parse_hex(m.groups[1]), text = trim(m.groups[2])}
+end
+
+-- A jump's target address, or nil: `jmp 400215 <addInto+0x19>`.
+function target(text)
+  local m = re_find(text, "^j[a-z]+\\s+([0-9a-f]+) <")
+  if m == nil then return nil end
+  return parse_hex(m.groups[1])
+end
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./commands/kava_to_x86.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "x86-hot-loop")
+  local exe = real(folder .. "/add_into_integers")
+  must(run({"dune", "exec", "--root", ".", "--no-build", "commands/kava_to_x86.exe", "--", PROGRAM, exe}, {timeout_ms = 60000, tail = 20}))
+  local dump = must(run({"objdump", "-d", "-M", "intel", "--no-show-raw-insn", exe}, {timeout_ms = 60000, whole = 4000000, want = WANT}))
+  local code = {}
+  local inside = false
+  for line in lines(dump.out) do
+    if contains(line, "<addInto>:") then inside = true
+    elseif inside and re_find(line, "^[0-9a-f]+ <") ~= nil then inside = false
+    elseif inside then
+      local i = instruction(line)
+      if i ~= nil then push(code, i) end
+    end
+  end
+  if #code == 0 then fail(WHO .. ": no addInto in the executable") end
+  -- The back jump: the first jump to an address at or before its own.
+  local back = 0
+  for k = 1, #code do
+    local t = target(code[k].text)
+    if back == 0 and t ~= nil and t <= code[k].address then back = k end
+  end
+  if back == 0 then fail(WHO .. ": addInto has no loop") end
+  local head = 0
+  for k = 1, back do if code[k].address == target(code[back].text) then head = k end end
+  if head == 0 then fail(WHO .. ": the loop's head is no instruction of addInto") end
+  local branches = 0
+  for k = head, back do
+    if starts_with(code[k].text, "j") and not starts_with(code[k].text, "jmp") then branches = branches + 1 end
+  end
+  print("X86 HOT LOOP: fib's addInto, items stood in for: " .. (back - head + 1) .. " instructions a limb, " .. branches .. " conditional branches")
+end
+
+main()
