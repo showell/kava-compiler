@@ -194,9 +194,11 @@ let added path =
 let plant name = "../oracles/wasm/extra/" ^ name
 
 let () =
-  check "nibble: main's round, and the bits loop inside it"
+  (* Since Unrolled_loops writes f's for-of over places once per item, the
+     bits loop's round holds no loop, so only main's round moves. *)
+  check "nibble: main's round (the bits loop's own round holds no loop since the unroll)"
     (added "../benchmark_kava_programs/nibble_machine.kava")
-    "main_outlined_1 (5 in, 3 out), main_outlined_2 (3 in, 1 out)";
+    "main_outlined_1 (4 in, 3 out)";
   check "written on some paths: last and every, in and out, with r"
     (added (plant "outlining-written-some-paths.kava")) "_start_outlined_1 (3 in, 2 out)";
   check "branches: inner's and outerContinue's rounds move, outerBreak's (a break of the outer loop) stays"

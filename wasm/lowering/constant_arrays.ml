@@ -28,12 +28,22 @@
    qualifying name drops). Then each parameter's items come from the roots
    alone: the items every call passes it, when those are all the same; a
    parameter only its own cycle passes (no root reaches it) has none.
-   Every value a qualifying parameter holds is a root's array, unchanged. *)
+   Every value a qualifying parameter holds is a root's array, unchanged.
+
+   The namings' sets (allowed, and those inside a nested function) are
+   keyed by a Name's offset alone. That is sound while no two Name nodes
+   share an offset: today only the class desugaring reuses offsets, and
+   only inside methods, whose names are all nested here anyway. The same
+   hazard is queued for Local_writes. *)
 
 open Ast
 module B = Program_facts.Binding_table
 
-type t = { items : expression list B.t }
+(* A for-of Constant_arrays answers for (walked): its name and the items
+   it takes, in order. *)
+type walk = { name : Binding.t; items : expression list }
+
+type t = { items : expression list B.t; walks : (int, walk) Hashtbl.t  (* by the for-of's position's offset *) }
 
 (* Whether [binding] is an i32[] or an i64[]. *)
 let is_integer_array facts binding : bool =
@@ -52,7 +62,7 @@ let literal_items (init : expression option) =
 
 (* Each Name of a function nested inside another (a top-level function's
    body is no nesting), by its offset: a capture's namings. *)
-let nested_names (facts : Program_facts.t) statements =
+let nested_offsets (facts : Program_facts.t) statements =
   let nested = Hashtbl.create 16 in
   let mark (body : statement list) =
     Tree_nodes.iter (function Tree_nodes.An_expression (Name (_, _, position)) -> Hashtbl.replace nested position.offset () | _ -> ()) body
@@ -119,7 +129,7 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
       | Tree_nodes.An_expression e -> Option.iter (fun named -> namings := named :: !namings) (candidate_name e)
       | _ -> ())
     statements;
-  let nested = nested_names facts statements in
+  let nested = nested_offsets facts statements in
   let dropped = B.create 16 in
   List.iter (fun (b, offset) -> if (not (Hashtbl.mem allowed offset)) || Hashtbl.mem nested offset then B.replace dropped b ()) !namings;
   (* A parameter some call passes anything but a candidate's name drops. *)
@@ -188,8 +198,25 @@ let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
         | _ -> ())
       !passes
   done;
-  { items }
+  (* Each for-of over such an array whose name nothing but its head writes
+     (its one write, Bound). *)
+  let walks = Hashtbl.create 8 in
+  Tree_nodes.iter
+    (function
+      | Tree_nodes.A_statement (For_of { pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); position; _ })
+        when B.find_opt writes name = Some 1 -> (
+          match B.find_opt items a with Some list -> Hashtbl.replace walks position.offset { name; items = list } | None -> ())
+      | _ -> ())
+    statements;
+  { items; walks }
 
 (* The whole literals [binding] holds for its whole life, in order, or
    None. *)
 let items t binding = B.find_opt t.items binding
+
+(* The one question about a for-of: for (const x of a), x written by
+   nothing but its head and a an array this module knows, its name and a's
+   items; None for any other for-of. Range_facts (x's range) and
+   Unrolled_loops (x read as each item) both ask it. *)
+let walked t (s : statement) =
+  match s with For_of { position; _ } -> Hashtbl.find_opt t.walks position.offset | _ -> None

@@ -101,13 +101,12 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- (12-17: 242, with oracles/wasm/extra's eleven if-conversion plants and its
 -- four range-step plants (Range_facts' steps at i64's edges); so POISONED,
 -- NO CRASHES and TRAPS. 247: oracles/wasm/extra's five outlining plants,
--- outlining-*.kava; so POISONED, NO CRASHES and TRAPS too.)
--- NO CRASHES and TRAPS.) 242 became 243: the literal-divisor plant
--- (division-literal-divisors.kava, Narrow_division.planned); so POISONED and
--- NO CRASHES. 248 became 249: trap-i32-trunc-negated-literal.kava, an i32's
--- divTrunc by -1 written as a negated literal, which keeps its overflow test.
--- 249 became 251: the unroll plants (Unrolled_loops), unroll-items.kava and
--- trap-unroll-zero-item.kava.
+-- outlining-*.kava; so POISONED, NO CRASHES and TRAPS too.) 247 became 251:
+-- the nibble lane's four plants, division-literal-divisors.kava
+-- (Narrow_division.planned), trap-i32-trunc-negated-literal.kava (an i32's
+-- divTrunc by -1 written as a negated literal, which keeps its overflow
+-- test), and the unroll plants unroll-items.kava and
+-- trap-unroll-zero-item.kava (Unrolled_loops); so POISONED and NO CRASHES.
 const WASM_RUNS = "WASM RUNS: 247 of 251 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
@@ -130,7 +129,9 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- Every .kava under oracles/ through the wasm compiler: each program kava
 -- accepts compiles or is refused by name; none crashes (scripts/wasm_no_crashes.shale).
 -- 1438 became 1442: the four range-step plants. 1449 became 1454: the five
--- outlining plants.
+-- outlining plants. 1454 became 1458: the nibble lane's four plants
+-- (division-literal-divisors, trap-i32-trunc-negated-literal, unroll-items,
+-- trap-unroll-zero-item).
 const WASM_NO_CRASHES = "NO CRASHES: 1458 of 1458 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
@@ -145,16 +146,16 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refu
 -- literal, a remainder plus a little, squares' left + 1 and right - left).
 -- 2038 became 2085: the five outlining plants' 47 traps (outlining moves
 -- code after the census is taken, so no program's own count moved).
--- 2038 traps became 2056 (the literal-divisor plant's 18), and 308 elided
--- became 400: each division by a nonzero whole literal writes no zero test
--- (nor an i32 quotient's overflow test, its literal never -1), so it can't
--- trap (Narrow_division.planned). That is 82 of the corpus's divisions and
--- the plant's 10: its 9 divisions by a nonzero literal and its loop's i++,
--- a step Range_facts proves; 1589 checked became 1515 (82 fewer, and the
--- plant's 8). 2056 became 2057 and 1515 checked 1516: the negated-literal
--- trap plant's one division. The unroll plants' traps (unroll-items.kava,
--- trap-unroll-zero-item.kava) are recorded once each, as a loop's were.
-const WASM_TRAPS = "TRAPS: 2124 of 2124 recorded; 1560 checked, 141 kept; 0 moved, 423 elided"
+-- 2085 became 2126 and 329 elided 426 (the nibble lane): each division by a
+-- nonzero whole literal writes no zero test (nor an i32 quotient's overflow
+-- test, its literal never -1), so it can't trap (Narrow_division.planned):
+-- 82 of the corpus's divisions and one in outlining-written-some-paths.kava;
+-- and four plants' 41 traps: division-literal-divisors.kava's 18 (10
+-- elided: its 9 literal divisions and its loop's i++, a step Range_facts
+-- proves), trap-i32-trunc-negated-literal.kava's 1, unroll-items.kava's 21
+-- (4 elided) and trap-unroll-zero-item.kava's 1. An unrolled body's traps
+-- are recorded once each, as the loop's were (Unrolled_loops).
+const WASM_TRAPS = "TRAPS: 2126 of 2126 recorded; 1559 checked, 141 kept; 0 moved, 426 elided"
 const WASM_RUNTIME_RUN = "validated 12 of 12 modules; ran 6636 of 6636 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token

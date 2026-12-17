@@ -19,17 +19,18 @@ let check what got expected =
 
 (* Each for-of of [text], in the order Tree_nodes meets it: "N items" when
    it is unrolled, "kept" when not; joined by "; ", or what stopped it. *)
-let decided text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+let decided ?(exports = []) text =
+  match Program_module.analysed ~file:"plant.kava" ~exports text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) ->
       let statements = read.compilers_tree.statements in
       let scalars = Scalar_sites.of_program read facts escapes in
       let passes = Pass_reset.proved_loops read facts escapes scalars in
       let liveness = Liveness.of_program read facts escapes in
-      let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) statements in
-      let inlining = Inlining.decided facts read.compilers_tree ~frees:(Some (escapes, passes, scalars)) in
-      let t = Unrolled_loops.of_program facts ~arrays ~inlining ~frees:(Some (escapes, liveness, passes, scalars)) statements in
+      let exported : bool = exports <> [] in
+      let inlining = Inlining.decided facts read.compilers_tree ~frees:(if exported then None else Some (escapes, passes, scalars)) in
+      let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) statements in
+      let t = Unrolled_loops.of_program ~arrays ~inlining ~frees:(if exported then None else Some (escapes, liveness, passes, scalars)) statements in
       let found = ref [] in
       Middle.Tree_nodes.iter
         (function
@@ -38,6 +39,40 @@ let decided text =
           | _ -> ())
         statements;
       String.concat "; " (List.rev !found)
+
+(* Whether Call_graph says top-level function [name] of [text] is only
+   called directly, read past the lowering's refusals (as Range_facts'
+   tests read), so a form the lowering refuses today is held here too. *)
+let direct text name =
+  match Middle.Kava_program.read ~file:"plant.kava" text with
+  | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
+  | Ok read ->
+      let facts = Program_facts.of_read ~exports:[] read in
+      let graph = Call_graph.of_program facts read.compilers_tree in
+      let found = ref "no such function" in
+      Program_facts.Binding_table.iter
+        (fun binding (_, (f : Program_facts.top_function)) ->
+          if f.definition.name = name then found := (if Call_graph.directly_called graph binding <> None then "direct" else "not direct"))
+        facts.functions;
+      !found
+
+(* Constant_arrays' items for the local [name] of [text] ("N items" or
+   "none"), read past the lowering's refusals, so a naming the lowering
+   refuses today (a spread, a pattern, printing) is held here too. *)
+let array_items text name =
+  match Middle.Kava_program.read ~file:"plant.kava" text with
+  | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
+  | Ok read ->
+      let facts = Program_facts.of_read ~exports:[] read in
+      let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) read.compilers_tree.statements in
+      let found = ref "no such local" in
+      Middle.Tree_nodes.iter
+        (function
+          | Middle.Tree_nodes.A_pattern (Ast.Leaf (Ast.To_name (n, Ast.Local { binding; _ }, _))) when n = name ->
+              found := (match Constant_arrays.items arrays binding with Some items -> Printf.sprintf "%d items" (List.length items) | None -> "none")
+          | _ -> ())
+        read.compilers_tree.statements;
+      !found
 
 let census text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
@@ -104,5 +139,27 @@ let () =
   check "an unrolled body's traps: one each, as the loop's"
     (census (plant "for (const p of ps) t = t + divTrunc(100, p) + p;"))
     (census (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" "for (const p of ps) t = t + divTrunc(100, p) + p;"));
+  (* The unroll plant's loops: each one its header says is unrolled is. *)
+  check "oracles/wasm/extra/unroll-items.kava, each for-of in Tree_nodes' order"
+    (decided (In_channel.with_open_bin "../oracles/wasm/extra/unroll-items.kava" In_channel.input_all))
+    "kept; kept; kept; kept; kept; 3 items; 3 items; 3 items; 3 items; 6 items; 6 items";
+  (* Call_graph's rule, read before the lowering's refusals. *)
+  check "a function only called: direct" (direct "function tick(): void { console.log(1); }\ntick();" "tick") "direct";
+  check "near miss: a function named as a value"
+    (direct "function tick(): void { console.log(1); }\nconst h = tick;\nh();\ntick();" "tick") "not direct";
+  let walker32 = "function w(xs: i32[]): i32 { let s: i32 = 0; for (const x of xs) s = s + x; return s; }\n" in
+  let main32 = walker32 ^ "function main(): void { const ps: i32[] = [1, 2, 3]; console.log(w(ps)); }\nmain();" in
+  check "an i32[] walked in a function only called: unrolled" (decided main32) "3 items";
+  check "near miss: the same function exported (a page passes what it likes)" (decided ~exports:[ "w" ] main32) "kept";
+  check "near miss: returned"
+    (decided "function mk(): i64[] { const ps: i64[] = [1, 2, 3]; let t: i64 = 0; for (const p of ps) t = t + p; console.log(t); return ps; }\nfunction main(): void { const qs: i64[] = mk(); console.log(qs.length); }\nmain();")
+    "kept";
+  (* Namings the lowering refuses today, held at Constant_arrays itself. An
+     i64[]'s `length` written is refused by kava's typing ("make a new
+     array"), so it can't be planted. *)
+  check "the plain plant's array: 3 items" (array_items (plant sum) "ps") "3 items";
+  check "near miss: spread into another array" (array_items (plant (sum ^ " const qs: i64[] = [...ps]; t = t + qs.length;")) "ps") "none";
+  check "near miss: taken apart by a pattern" (array_items (plant (sum ^ " const [a] = ps; t = t + 1;")) "ps") "none";
+  check "near miss: printed" (array_items (plant (sum ^ " console.log(ps);")) "ps") "none";
   Printf.printf "WASM UNROLLED LOOPS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

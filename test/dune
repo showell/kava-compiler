@@ -204,6 +204,7 @@
 (test
  (name test_wasm_unrolled_loops)
  (modules test_wasm_unrolled_loops)
+ (deps ../oracles/wasm/extra/unroll-items.kava)
  (libraries wasm_lowering middle compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 

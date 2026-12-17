@@ -39,8 +39,11 @@
      limit the body writes is still sound: its range holds every value.
 
    - a for-of's name over an array that holds its literal's items for its
-     whole life (Constant_arrays), written by nothing but its head: the
-     hull of the items.
+     whole life, written by nothing but its head (Constant_arrays.walked,
+     the one home of that question): the hull of the items. This range
+     reaches sums and steps; it does not reach Narrow_division.planned,
+     which reads a literal divisor alone (divisor_range), so a division by
+     such a name keeps its zero test.
    - a division's divisor (divisor_range): a whole literal's one value,
      so a nonzero literal divisor needs no zero test (Narrow_division).
 
@@ -289,22 +292,17 @@ let step_range t afar (loop : Stepped_loops.t) =
       | (Below | At_most), Down | (Above | At_least), Up -> None)
   | _ -> None
 
-(* Each for-of's name over an array Constant_arrays knows, `for (const x
-   of a)`, x written by nothing but its head (its one write, Bound): the
-   hull of a's items. *)
+(* Each for-of's name Constant_arrays.walked answers for: the hull of its
+   items (none when an item is past 2^53 - 1, which has no literal range). *)
 let item_ranges arrays (statements : statement list) =
-  let counts = Bindings.create 64 in
-  Local_writes.iter (fun b _ -> Bindings.replace counts b (1 + Option.value ~default:0 (Bindings.find_opt counts b))) statements;
   let ranges = Bindings.create 8 in
   Tree_nodes.iter
     (function
-      | Tree_nodes.A_statement (For_of { pattern = Leaf (To_name (_, Local { binding; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); _ })
-        when Bindings.find_opt counts binding = Some 1 -> (
-          match Constant_arrays.items arrays a with
-          | Some items -> (
-              (* Every item's range, or no fact: a literal past 2^53 - 1 has none. *)
+      | Tree_nodes.A_statement s -> (
+          match Constant_arrays.walked arrays s with
+          | Some { name; items } -> (
               match List.filter_map literal_range items with
-              | first :: rest when List.length rest + 1 = List.length items -> Bindings.replace ranges binding (List.fold_left hull first rest)
+              | first :: rest when List.length rest + 1 = List.length items -> Bindings.replace ranges name (List.fold_left hull first rest)
               | _ -> ())
           | None -> ())
       | _ -> ())

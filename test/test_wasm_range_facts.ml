@@ -60,6 +60,8 @@ let () =
     (proved (plant "for (let i: i64 = 0; i < n; i += 2) { t = t + xs[0]; }")) "none";
   check "a for-of's name over an array that keeps its literal: its items' hull"
     (proved (plant "const ps: i64[] = [1, 2, 3];\nfor (const p of ps) { const q: i64 = p + 1; t = t + q; }")) "sum 4:40";
+  check "an item 0: its hull holds 0, and p - 1 stays inside"
+    (proved (plant "const ps: i64[] = [0, 2, 3];\nfor (const p of ps) { const q: i64 = p - 1; t = t + q; }")) "sum 4:40";
   check "near miss: the array pushed later: no fact"
     (proved (plant "const ps: i64[] = [1, 2, 3];\nfor (const p of ps) { const q: i64 = p + 1; t = t + q; }\nps.push(4);")) "none";
   check "near miss: i stepped again in the body"

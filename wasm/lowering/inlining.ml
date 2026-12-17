@@ -148,6 +148,10 @@ let verdict_lines t =
       let u = i + 1 in
       Printf.sprintf "%s: %s (%d nodes)" (Call_graph.name t.graph u) (verdict_text t.verdicts.(u)) t.sizes.(u))
 
+(* The call graph Inlining decided over, the program's one
+   (Constant_arrays reads its directly_called). *)
+let call_graph t = t.graph
+
 (* [binding]'s function when it is inlined (its calls become copies),
    else None. Unrolled_loops counts a copy's nodes where it lands. *)
 let copied_function t binding =

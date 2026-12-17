@@ -7,9 +7,9 @@
      ==>  BODY with x = c1; ...; BODY with x = cN
 
    A for-of is unrolled when (an allow-list):
-   - its pattern is one name x, written by nothing but its head (x's one
-     write in the program, Bound), an integer; it has no labels;
-   - its iterable is a bare name a, Constant_arrays gives a's items, and
+   - Constant_arrays.walked answers for it (the one home of "a for-of's
+     name x, written by nothing but its head, over a bare name a whose
+     array keeps its literal's integer items"); it has no labels, and
      1 <= N <= [most_items] (an empty array keeps its loop, whose body's
      traps get their outcome there);
    - its body holds no `break`, `continue` or `return` (a return inside
@@ -35,7 +35,12 @@
    copy (Lower_traps.copy_entered), which holds them to copy 1's.
    Inlining.plan's is_constant and If_conversion's constant_kind read x as
    the copy's literal (Lower's ctx.constants): what they choose is code,
-   never an outcome. *)
+   never an outcome.
+
+   What a copy does not get: a division by x keeps its zero test. The
+   division's plan (Narrow_division.planned) reads only a literal divisor
+   (Range_facts.divisor_range), and x is a name, so each copy writes the
+   test; V8 sees the copy's constant and folds what it can. *)
 
 open Ast
 module B = Program_facts.Binding_table
@@ -60,8 +65,12 @@ let holds_a_refused_form (body : statement) : bool =
     [ body ];
   !found
 
-(* Whether the frees' facts answer anything for the loop [s] or its [body]. *)
-let holds_a_freed_value frees (s : statement) (body : statement) : bool =
+(* Whether the frees' facts answer anything for the loop [s] or its [body]:
+   an Escapes allocation site, a binding Scalar_sites replaces, a
+   statement Liveness.freeable_after frees a value at, or a loop
+   Pass_reset proves (the loop itself or one inside). Each is a fact
+   Lower's copy guard (copy_answered) refuses inside a copy. *)
+let holds_a_frees_fact frees (s : statement) (body : statement) : bool =
   match frees with
   | None -> false
   | Some ((escapes : Escapes.t), (liveness : Liveness.t), (passes : Pass_reset.t), (scalars : Scalar_sites.t)) ->
@@ -80,28 +89,22 @@ let holds_a_freed_value frees (s : statement) (body : statement) : bool =
         [ body ];
       !found
 
-let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (statements : statement list) : t =
-  let writes = B.create 64 in
-  Local_writes.iter (fun b _ -> B.replace writes b (1 + Option.value ~default:0 (B.find_opt writes b))) statements;
+let of_program ~(arrays : Constant_arrays.t) ~(inlining : Inlining.t) ~frees (statements : statement list) : t =
   let plans = Hashtbl.create 8 and decided = Hashtbl.create 8 and function_sizes = B.create 8 in
   (* The plan of for-of [s], decided once. *)
   let rec planned (s : statement) =
-    match s with
-    | For_of { labels = []; pattern = Leaf (To_name (_, Local { binding = name; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); body; position; _ } -> (
+    match s, Constant_arrays.walked arrays s with
+    | For_of { labels = []; body; position; _ }, Some { name; items } -> (
         match Hashtbl.find_opt decided position.offset with
         | Some answer -> answer
         | None ->
             let answer =
-              match Constant_arrays.items arrays a with
-              | Some items
-                when List.length items >= 1 && List.length items <= most_items
-                     && B.find_opt writes name = Some 1
-                     && Program_facts.binding_kind facts name = Some Value_kind.I64
-                     && (not (holds_a_refused_form body))
-                     && (not (holds_a_freed_value frees s body))
-                     && List.length items * size [ body ] <= most_nodes ->
-                  Some { name; items }
-              | _ -> None
+              if List.length items >= 1 && List.length items <= most_items
+                 && (not (holds_a_refused_form body))
+                 && (not (holds_a_frees_fact frees s body))
+                 && List.length items * size [ body ] <= most_nodes
+              then Some { name; items }
+              else None
             in
             Hashtbl.replace decided position.offset answer;
             Option.iter (fun p -> Hashtbl.replace plans position.offset p) answer;
