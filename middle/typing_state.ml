@@ -121,11 +121,14 @@ let add_operation_shape state operation position (known : Known.known) =
   | Declared shape | Plain shape -> state.facts <- Typing_facts.operation_added state.facts { operation; position } shape
   | Literal | Unassigned | Unknown _ -> ()
 
-(* A number literal's type kept at [position], when the walk settled one. *)
+(* A number literal's type kept at [position], when a want or a sibling
+   settled one (Declared); a literal no want reached (Plain, a fraction's
+   number by default, or Literal) keeps none, and kava's rule by its place
+   gives its kind (Node_kinds.literal). *)
 let add_literal_shape state position (known : Known.known) =
   match known with
-  | Declared shape | Plain shape -> state.facts <- Typing_facts.literal_added state.facts position shape
-  | Literal | Unassigned | Unknown _ -> ()
+  | Declared shape -> state.facts <- Typing_facts.literal_added state.facts position shape
+  | Plain _ | Literal | Unassigned | Unknown _ -> ()
 
 let signature_at state (position : position) : Typing_shapes.function_types =
   match Hashtbl.find_opt state.signatures position.offset with Some signature -> signature | None -> { name = None; parameters = []; result = Untyped_result }

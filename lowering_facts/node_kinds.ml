@@ -8,14 +8,17 @@
    operator's, which is JavaScript's own (operator_kind). An
    unjudged program has no tables, so its operations take the rule alone,
    its operators JavaScript's own.
-   A number literal's kind is the type typing settled it to, kept at its
-   token (Typing_facts.literal_shapes): its place's want, its sibling's
-   type, or kava's rule where no want reaches it (Typing_walk.literal_kept).
-   An operation of literals alone (`2 * 3`) in a typed place has the site
-   typing keeps for it (settle). A literal nothing settled, and an
-   operation of such literals, has [None] here (a comparison's literal
-   takes the other side's kind), and is JavaScript's number as a value
-   (literal). A conditional has no site: its kind is
+   A number literal's kind, judged or unjudged, is decided here alone
+   (literal, below, with its number): a bitwise operand's is an integer;
+   else the type typing settled it to, kept at its token
+   (Typing_facts.literal_shapes: its place's want or its sibling's type);
+   else kava's rule by its place where no want reached it
+   (Program_facts.wantless: an index key, a case on an integer, a
+   comparator's answer; wantless_kind). An operation of literals alone
+   (`2 * 3`) in a typed place has the site typing keeps for it (settle). A
+   literal none of these gives a kind, and an operation of such literals,
+   has [None] here (a comparison's literal takes the other side's kind),
+   and is JavaScript's number as a value. A conditional has no site: its kind is
    its arms' (the design's 3.3, the either rule), a number where one arm
    is a number and the other an integer. *)
 
@@ -84,10 +87,35 @@ let literal_kind (facts : Program_facts.t) position : Value_kind.t option =
   | Some shape -> Value_kind.of_shape shape
   | None -> None
 
+(* JavaScript's ToInt32 of a finite number: its integer part, modulo 2^32,
+   read signed. *)
+let to_int32 (f : float) : float =
+  let m = Float.rem (Float.trunc f) 4294967296.0 in
+  let m = if m < 0.0 then m +. 4294967296.0 else m in
+  if m >= 2147483648.0 then m -. 4294967296.0 else m
+
+let is_safe_whole (f : float) : bool = Float.is_integer f && Float.abs f <= 9007199254740991.0
+
+(* A number literal's kind where typing's walk gave it no want: kava's rule
+   by its place (Program_facts.wantless). A bitwise operand is an integer
+   whatever its value (the operator takes its ToInt32: literal, below); an
+   index key, a case on an integer discriminant or a comparator's answer is
+   one only when the literal is a whole number in kava's range, and is
+   JavaScript's number otherwise. *)
+let rec wantless_kind (facts : Program_facts.t) (f : float) (position : Lexer.source_position) : Value_kind.t option =
+  match Hashtbl.find_opt facts.wantless position.offset with
+  | Some Bitwise_operand -> Some Value_kind.Integer
+  | Some Index_key when is_safe_whole f -> Some Value_kind.Integer
+  | Some (Case_of discriminant) when is_safe_whole f -> (
+      match natural facts discriminant with Some Value_kind.Integer -> Some Value_kind.Integer | _ -> None)
+  | Some (Answer_of binding) when is_safe_whole f -> (
+      match Program_facts.result_kind facts binding with Some (Value_kind.Integer | Value_kind.Number as k) -> Some k | _ -> None)
+  | Some (Index_key | Case_of _ | Answer_of _) | None -> None
+
 (* A node's kind, found once a node: the memo in facts (keyed by the
    node itself) holds each answer, so a walk asking every node's kind
    costs each node once, not its subtree's size (a chain of n `+`s n^2). *)
-let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option =
+and natural (facts : Program_facts.t) (e : expression) : Value_kind.t option =
   match Program_facts.Node_table.find_opt facts.kinds e with
   | Some k -> k
   | None ->
@@ -101,7 +129,10 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   (* A literal the lowering made (Union_facts' zeros and tags), at no
      token: its spelling's kind. *)
   | Number (_, spelling, { origin = Desugared; _ }) -> Some (match spelling with Lexer.Integer -> Value_kind.Integer | Lexer.Decimal -> Value_kind.Number)
-  | Number (_, _, position) -> literal_kind facts position
+  (* A bitwise operand is an integer by kava's rule, before any sibling's
+     type typing settled it to (`1.5 | 0` settles the 0 to a number). *)
+  | Number (f, _, position) when Hashtbl.find_opt facts.wantless position.offset = Some Program_facts.Bitwise_operand -> wantless_kind facts f position
+  | Number (f, _, position) -> (match literal_kind facts position with Some k -> Some k | None -> wantless_kind facts f position)
   (* A negated literal is a literal (typing keeps its type at the number,
      and no unary site): its kind is the literal's. *)
   | Unary { operator = Negate; operand = Number _ as literal; _ } -> natural facts literal
@@ -273,18 +304,29 @@ and arm_kind_from_natural (e : expression) (k : Value_kind.t option Lazy.t) =
       if Float.is_integer f then Lazy.force k else Some Value_kind.Number
   | _ -> Lazy.force k
 
-(* A number literal's kind as a value, the one home of the rule: the type
-   typing settled it to (natural: a want, a sibling, or kava's rule for an
-   index key, an integer case, a bitwise operand, a comparator's answer),
-   and JavaScript's number for one nothing settled (a statement's value, a
-   template's piece, an argument of console.log). [natural] keeps None for
-   that one, since a comparison's literal takes the other side's kind. *)
-let literal (facts : Program_facts.t) (e : expression) : Value_kind.t =
-  match natural facts e with Some k -> k | None -> Value_kind.Number
+(* A number literal as a value, the one home of its kind and of the number
+   written for it, which every backend only reads: typing's settled kind
+   (a want or a sibling's type), else kava's rule by its place
+   (wantless_kind), else JavaScript's number. An integer's number is the
+   literal, but for a bitwise operand past kava's range or not whole
+   (`1.5 | 0`, `9007199254740993 | 0`), whose number is its ToInt32, as
+   JavaScript computes it; a bitwise operand inside the range is written
+   as itself, since the operator takes the low 32 bits (ToInt32) anyway. *)
+type literal = { kind : Value_kind.t; value : float }
+
+let literal (facts : Program_facts.t) (e : expression) : literal =
+  match e with
+  | Number (f, _, _) -> (
+      match natural facts e with
+      | Some Value_kind.Integer when is_safe_whole f -> { kind = Value_kind.Integer; value = f }
+      | Some Value_kind.Integer -> { kind = Value_kind.Integer; value = to_int32 f }
+      | _ -> { kind = Value_kind.Number; value = f })
+  | _ -> invalid_arg "Node_kinds.literal: no number literal"
 
 (* What a comparison or a switch's case compares at, the one home of the
-   rule: the two sides' kinds (a bare integer literal takes the other's, a
-   fractional one is a number's, arm_kind), one kind where they agree, a
+   rule: the two sides' kinds (a whole literal its own kind where one is
+   decided (natural), else the other side's; a fractional one is a
+   number's, arm_kind), one kind where they agree, a
    number where one is a number and the other an integer (the integer
    widened, exactly); and where they can never be equal (a string, a
    boolean, an array or an object beside another kind), Never_equal: `===`

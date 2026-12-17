@@ -480,8 +480,6 @@ and index_known (state : State.t) ~code ~receiver ~key ~at ~span ~here (object_k
      State.said_refused state (start_place receiver here) (Typing_texts.shared_item_refusal ~text:(spelling code) ~is_bare_loan (Array_of item))
    | _ -> ());
   let key_known = free state key in
-  (* A literal key is an integer's (item_read): kept as an i64. *)
-  if key_known = Literal then literal_kept state key (Kava_types.Whole I64);
   Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
   Typing_reads.item_read state ~code ~object_known ~key ~key_known ~at ~span:(edits_span span) ~is_loan
 
@@ -791,18 +789,6 @@ and either (state : State.t) ~left ~left_known ~right ~right_known ~want ~operat
       | _ -> unknown Unnamed Sides_differ)
     | agreed -> agreed)
 
-(* A bare literal leaf (a number, or one negated) kept as [shape] where
-   kava's rule gives a literal no want typing walks with: an index key, a
-   case on an integer, a bitwise operand, a comparator's answer (a
-   conditional's arms each). Only the literal's type is kept:
-   no refusal and no site, so typing's verdicts and its Roc-held tables
-   are unchanged. *)
-and literal_kept (state : State.t) (code : Ast.expression) shape =
-  match code with
-  | Number (_, _, at) | Unary { operator = Negate; operand = Number (_, _, at); _ } -> State.add_literal_shape state at (Declared shape)
-  | Conditional (_, yes, no) -> literal_kept state yes shape; literal_kept state no shape
-  | _ -> ()
-
 (* A literal operand typed [shape] once its sibling decides, as the Roc's
    second walk types it (the U4/U5 design's 4.2): each node of the literal
    part visited once, [here] set where that walk sets it. *)
@@ -890,8 +876,6 @@ and unary (state : State.t) ~(operator : Ast.unary_operator) ~operand ~at ~span 
     signed state ~operand ~known ~at ~span
   | Bit_not, _ ->
     let known = expression state operand want in
-    (* `~`'s operand is an i32's (LANGUAGE.md 2.3). *)
-    if known = Literal then literal_kept state operand (Kava_types.Whole I32);
     bit_not state ~operand ~known ~at
   | Not, _ ->
     ignore (free state operand);
@@ -1052,14 +1036,7 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
             operand_settled state ~at left shape;
             operand_settled state ~at right shape;
             `Settled (shape, true)
-          | _ ->
-            (* A bitwise operator's literal operands are i32s (LANGUAGE.md
-               2.3), whatever the place. *)
-            if is_bitwise operator then begin
-              Option.iter (fun code -> literal_kept state code (Kava_types.Whole I32)) (operand_code left);
-              Option.iter (fun code -> literal_kept state code (Kava_types.Whole I32)) (operand_code right)
-            end;
-            `Literals)
+          | _ -> `Literals)
         | _ -> `Loose
       in
       if operator = Power then begin
@@ -1342,8 +1319,6 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
 and item_written (state : State.t) ~receiver ~key ~bracket_at ~target_span ~change ~at =
   let object_known = free state receiver in
   let key_known = free state key in
-  (* A literal key is an integer's (item_read): kept as an i64. *)
-  if key_known = Literal then literal_kept state key (Kava_types.Whole I64);
   Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
   let written = spelling receiver ^ "[" ^ spelling key ^ "]" in
   match (object_known, change) with
@@ -1888,8 +1863,6 @@ let check_return (state : State.t) value =
   match state.frames with
   | { role = Comparator_role; result = Typed_result shape; _ } :: _ ->
     let known = free state value in
-    (* A comparator's literal answer is its result's (kept, not settled). *)
-    if known = Literal then literal_kept state value shape;
     let is_integer : bool = match known with Declared found | Plain found -> Typing_shapes.is_integer found | _ -> false in
     if not (Typing_shapes.is_fit known shape || known = Literal || is_integer) then
       State.refused state (start_place value state.here) (Typing_texts.comparator_answer_refusal (spelling value))
@@ -2071,14 +2044,7 @@ and statement (state : State.t) (code : Ast.statement) =
     List.iter
       (fun (each : Ast.case) ->
         state.narrowed <- entry;
-        Option.iter
-          (fun test ->
-            (* A literal case on an integer discriminant is compared as its
-               integer (Node_kinds.compared). *)
-            match free state test, discriminant_known with
-            | Literal, (Declared shape | Plain shape) when Typing_shapes.is_integer shape -> literal_kept state test shape
-            | _ -> ())
-          each.test;
+        Option.iter (fun test -> ignore (free state test)) each.test;
         statements state each.statements)
       switch.cases;
     state.narrowed <- entry

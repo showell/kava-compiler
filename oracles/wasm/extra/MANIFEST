@@ -12,6 +12,8 @@ array-store-order.kava
 array-strings-nested.kava
 bank.kava
 bitwise-edges.kava
+bitwise-literals-judged.kava
+bitwise-literals.kava
 c-for-update.kava
 c-global-update.kava
 case-fraction-on-i32.kava

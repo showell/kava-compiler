@@ -49,6 +49,14 @@ end)
 
 type top_function = { definition : Ast.declared_function; signature : Typing_facts.signature option }
 
+(* Where a number literal stands that no want reaches in typing's walk,
+   by the place kava's rule reads its kind from (Node_kinds.literal, the
+   rule's one home): an operand of a bitwise operator (`1 << 31`, `~0`), an
+   index key, a case's test (by its switch's discriminant), a comparator's
+   answer (by its function). A literal under a negation or in a
+   conditional's arm stands where they do. *)
+type wantless = Bitwise_operand | Index_key | Case_of of Ast.expression | Answer_of of Binding.t
+
 type t = {
   typing : Typing_facts.t;
   is_judged : bool;
@@ -63,7 +71,46 @@ type t = {
   exports : string list;  (* the top-level functions the module exports, in the order given *)
   kinds : Value_kind.t option Node_table.t;  (* each node's kind, found once (Node_kinds.natural) *)
   constant_bindings : Constant_bindings.t;  (* the top-level constants every read sees as their literal *)
+  wantless : (int, wantless) Hashtbl.t;  (* each wantless literal's place, by its token's offset *)
 }
+
+(* The program's wantless literals, by their places: one walk of the tree,
+   and of each comparator's returns. *)
+let wantless_places (statements : statement list) (comparators : (Binding.t * declared_function) list) =
+  let places = Hashtbl.create 16 in
+  let rec leaves place (e : expression) =
+    match e with
+    | Number (_, _, position) | Unary { operator = Negate; operand = Number (_, _, position); _ } -> Hashtbl.replace places position.offset place
+    | Conditional (_, yes, no) -> leaves place yes; leaves place no
+    | _ -> ()
+  in
+  let is_bitwise (operator : binary_operator) : bool =
+    match operator with
+    | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true
+    | Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal -> false
+  in
+  Tree_nodes.iter
+    (function
+      | Tree_nodes.An_expression (Binary { operator; left; right; _ }) when is_bitwise operator -> leaves Bitwise_operand left; leaves Bitwise_operand right
+      | Tree_nodes.An_expression (Unary { operator = Bit_not; operand; _ }) -> leaves Bitwise_operand operand
+      | Tree_nodes.An_expression (Index { key; _ } | Assign { target = To_index { key; _ }; _ } | Update { target = To_index { key; _ }; _ }) -> leaves Index_key key
+      | Tree_nodes.A_statement (Switch { discriminant; cases; _ }) -> List.iter (fun (c : case) -> Option.iter (leaves (Case_of discriminant)) c.test) cases
+      | _ -> ())
+    statements;
+  List.iter
+    (fun (binding, (f : declared_function)) ->
+      let rec returns (s : statement) =
+        match s with
+        | Return e -> leaves (Answer_of binding) e
+        | If (_, a, b) -> returns a; returns b
+        | Block_statement { statements; _ } -> List.iter returns statements
+        | While { body; _ } | For { body; _ } | For_of { body; _ } | Labelled (_, body) -> returns body
+        | Switch { cases; _ } -> List.iter (fun (c : case) -> List.iter returns c.statements) cases
+        | _ -> ()
+      in
+      List.iter returns f.statements)
+    comparators;
+  places
 
 (* A declaration's or a for-of's names: a plain name, or a Map's entry
    `[key, value]` (Map_forms.pattern_bindings). *)
@@ -139,7 +186,8 @@ let of_read ~exports (read : Kava_program.read) : t =
   { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; functions; function_order = List.rev !order;
     comparators; comparator_order = List.rev !comparator_order; comparator_parameters;
     records = Record_layout.of_typing typing; exports; kinds = Node_table.create 256;
-    constant_bindings = Constant_bindings.of_statements program.statements }
+    constant_bindings = Constant_bindings.of_statements program.statements;
+    wantless = wantless_places program.statements (List.rev_map (fun binding -> (binding, (snd (Binding_table.find functions binding)).definition)) !comparator_order) }
 
 let is_exported facts : bool = facts.exports <> []
 

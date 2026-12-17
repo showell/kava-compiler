@@ -47,9 +47,10 @@ type t = {
   first_declared_field : position option;  (* only the first is read (KavaTyping.roc:358) *)
   literal_shapes : Kava_types.shape Position_map.t;
       (* each number literal's type, by its token's position, where a want
-         or a sibling settled it (a step's 1 at its Update's position); a
-         literal nothing settled has none and is JavaScript's number
-         (Node_kinds). Not the Roc's: no oracle prints it. *)
+         or a sibling settled it (Declared; a step's 1 at its Update's
+         position); a literal nothing settled has none here, and the
+         lowering's Node_kinds.literal gives its kind by its place (kava's
+         rule) or JavaScript's number. Not the Roc's: no oracle prints it. *)
 }
 
 (* Every table empty: an unjudged program's (KavaTypingProved.nothing_proved). *)

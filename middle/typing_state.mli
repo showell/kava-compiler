@@ -108,8 +108,8 @@ val add_operation_shape :
   Typing_facts.operation ->
   Typing_facts.position -> Known.known -> unit
 
-(* A number literal's type kept at its token, when the walk settled one
-   (Declared or Plain); a bare Literal keeps none. *)
+(* A number literal's type kept at its token, when a want or a sibling
+   settled one (Declared); any other keeps none. *)
 val add_literal_shape : t -> Typing_facts.position -> Known.known -> unit
 val signature_at : t -> position -> Typing_shapes.function_types
 val is_typed_code : t -> bool

@@ -1412,15 +1412,13 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
       let kind = Option.get (Value_records.record_kind ctx.shared.values e) in
       slots_boxed ctx kind (flat_lowered ctx ~kind e);
       Some kind
-  | Number (f, _, _) -> (
+  (* A number literal: its kind and its number, Node_kinds.literal's (an
+     integer's is whole and inside ±(2^53 - 1), ToInt32's for a bitwise
+     operand past it). *)
+  | Number _ -> (
       match Node_kinds.literal facts e with
-      | Integer ->
-          (* kava proves an integer literal whole; a fraction here is its
-             bug, never truncated. *)
-          if Float.of_int (Float.to_int f) <> f || Float.abs f > 9007199254740991.0 then
-            failwith (Printf.sprintf "kava bug: the literal %h in an integer's place" f);
-          add ctx (Wasm_instr.I64_const (Int64.of_float f)); Some Value_kind.Integer
-      | _ -> add ctx (Wasm_instr.F64_const f); Some Value_kind.Number)
+      | { kind = Integer; value } -> add ctx (Wasm_instr.I64_const (Int64.of_float value)); Some Value_kind.Integer
+      | { value; _ } -> add ctx (Wasm_instr.F64_const value); Some Value_kind.Number)
   | Text s -> string_constant ctx s; Some Value_kind.Text
   | Template (parts, expressions, _) -> templated ctx parts expressions; Some Value_kind.Text
   | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean
@@ -2239,20 +2237,11 @@ and known ctx ~kind e =
   | Object_lit parts, Object _ when not (Value_records.is_flat_literal ctx.shared.values e) -> object_made ctx kind parts; site_kept ctx e
   (* An integer literal in a number's place: its widening folded, the
      double itself (exact: kava's integers are inside ±(2^53 - 1)). *)
-  | (Number (f, _, _) | Unary { operator = Negate; operand = Number (f, _, _); _ }), Value_kind.Number
+  | (Number _ | Unary { operator = Negate; operand = Number _; _ }), Value_kind.Number
     when Node_kinds.natural ctx.shared.facts e = Some Value_kind.Integer ->
-      add ctx (Wasm_instr.F64_const f);
+      let literal = match e with Unary { operand; _ } -> operand | _ -> e in
+      add ctx (Wasm_instr.F64_const (Node_kinds.literal ctx.shared.facts literal).value);
       (match e with Number _ -> () | _ -> numeric ctx Numeric_op.F64_neg)
-  (* An unjudged program's literal (typing keeps no types there, so it is
-     JavaScript's number) in an integer's place (`~1`, `7 | 0`): its
-     ToInt32, an exact conversion for a whole literal, folded. *)
-  | Number (f, _, _), Value_kind.Integer when (not ctx.shared.facts.is_judged) && Float.is_integer f && Float.abs f <= 2147483648.0 ->
-      add ctx (Wasm_instr.I64_const (Int64.of_float f))
-  | Unary { operator = Negate; operand = Number (f, _, _); _ }, Value_kind.Integer
-    when (not ctx.shared.facts.is_judged) && Float.is_integer f && Float.abs f <= 2147483648.0 ->
-      add ctx (Wasm_instr.I64_const 0L);
-      add ctx (Wasm_instr.I64_const (Int64.of_float f));
-      numeric ctx Numeric_op.I64_sub
   | _ ->
   match value ctx e, kind with
   | Some k, _ when Value_kind.equal k kind -> ()
