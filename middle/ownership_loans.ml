@@ -54,6 +54,13 @@ let element_code (element : Ast.element) = match element with Single code | Spre
 
 let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : flow) =
   let callee_name () = Expression_text.spelling callee in
+  (* The first spread's number (max_int for none), found once: whether a
+     spread comes before an argument is then one comparison, not a scan of
+     the arguments before it at each argument. *)
+  let first_spread =
+    let rec from number = function [] -> max_int | Ast.Spread _ :: _ -> number | Ast.Single _ :: rest -> from (number + 1) rest in
+    from 0 arguments
+  in
   List.iteri
     (fun number (argument : Ast.element) ->
       match argument with
@@ -134,7 +141,7 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                  Ownership_names.refuse place
                    (wrong (Printf.sprintf "%s goes to `%s` where it takes no parameter (an extra argument, or a rest one): pass it to a `lent` parameter" lent_text (callee_name ()))));
               (* A spread before the loan moves it to a parameter no one can name. *)
-              if List.exists (fun (element : Ast.element) -> match element with Spread _ -> true | Single _ -> false) (List.filteri (fun other _ -> other < number) arguments) then
+              if first_spread < number then
                 Ownership_names.refuse place
                   (wrong (Printf.sprintf "%s comes after a spread argument, so the parameter it goes to isn't known: pass the loan before the spread, or the spread's items one by one" lent_text));
               (* Check 4, the freeze: nothing else in the call changes the root (R4). *)
