@@ -154,6 +154,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | Name (("toI32" | "toI64" | "divTrunc" | "divFloor" | "wrapI32"), (Global _ | Undeclared), _) -> Some Value_kind.I64
         | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.I64
         | Name ("Number", (Global _ | Undeclared), _) -> Some Value_kind.F64
+        | Name ("String", (Global _ | Undeclared), _) -> Some Value_kind.Text_boxed
         | Member { key = "slice"; _ } when is_text -> Some Value_kind.Text_boxed
         | Member { key = "charCodeAt"; _ } when is_text -> Some Value_kind.F64
         | Member { key = "indexOf"; _ } when is_text -> Some Value_kind.I64

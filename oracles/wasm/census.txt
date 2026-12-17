@@ -190,6 +190,7 @@ oracles/wasm/extra/range-step-edges.kava	4 traps: 1 checked, 0 kept, 3 elided
 oracles/wasm/extra/range-step-past-two.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/short-circuit.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-joins.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/string-of-number.kava	2 traps: 0 checked, 1 kept, 1 elided
 oracles/wasm/extra/string-order-equal.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-slices.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/string-utf16-lengths.kava	0 traps: 0 checked, 0 kept, 0 elided

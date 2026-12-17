@@ -194,6 +194,9 @@ let rec expression facts own ~at (e : expression) =
   | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; position; _ } ->
       expression facts own ~at:(Some position) s;
       if Node_kinds.natural facts s <> Some Value_kind.Text_boxed then refuse "`Number` of anything but a string" (Some position)
+  | Call { callee = Name ("String", (Global _ | Undeclared), _); arguments = [ Single n ]; position; _ } ->
+      expression facts own ~at:(Some position) n;
+      numeric_operand facts n ~what:"`String` of a value that is not a number or an integer" (Some position)
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; position; _ } ->
       (* A page supplies no arguments, nor the imports that read them (Module_imports). *)
       if Program_facts.is_exported facts then refuse "process.argv in a module with exports (a page passes no arguments)" (Some position)
@@ -236,7 +239,7 @@ let rec expression facts own ~at (e : expression) =
           arguments
       else numeric_arguments facts arguments ~what:(Printf.sprintf "the string method `%s` of a value that is not a number or an integer" key) (Some member_at)
   | Call { position; _ } ->
-      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or a string's methods" (Some position)
+      refuse "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number, String or a string's methods" (Some position)
   | Text _ -> ()
   | Template (_, expressions, _) -> List.iter (expression facts own ~at) expressions
   | Member { receiver; key = "length"; position; _ } -> (

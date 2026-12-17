@@ -70,6 +70,7 @@ range-step-edges.kava
 range-step-past-two.kava
 short-circuit.kava
 string-joins.kava
+string-of-number.kava
 string-order-equal.kava
 string-slices.kava
 string-utf16-lengths.kava

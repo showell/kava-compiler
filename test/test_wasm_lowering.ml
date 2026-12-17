@@ -141,7 +141,11 @@ let () =
   compiled "const xs: i64[] = [1];\nconst ys: i64[] = xs;\nconsole.log(xs === ys, xs !== ys);";
   compiled "console.log(Number(\"1\"));";
   compiled "const args: string[] = process.argv;\nconsole.log(args.length, Number(args[0]));";
-  refused "console.log(String(1));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or a string's methods";
+  compiled "console.log(String(1));";
+  compiled "const n: number = 0.5;\nconst k: i64 = 3;\nconsole.log(String(n), String(k) === \"3\");";
+  refused "console.log(String(\"a\"));" "`String` of a value that is not a number or an integer";
+  refused "console.log(String(true));" "`String` of a value that is not a number or an integer";
+  refused "console.log(Symbol(1));" "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number, String or a string's methods";
   refused "console.log(Object);" "the global `Object`";
   refused "throw new Error(\"x\");" "throw";
   refused "const e = new Error(\"x\");\nconsole.log(1);" "`new` (classes come at W9)";

@@ -409,6 +409,8 @@ let () =
   (* Local, and its near miss, returned. *)
   plant "an array used only here is local" "function f(): number { const a: number[] = [1, 2]; return a[0]; }\nconsole.log(f());" ~owner:"f" Array_literal "local";
   plant "near miss: returned" "function f(): number[] { const a: number[] = [1, 2]; return a; }\nconsole.log(f().length);" ~owner:"f" Array_literal "returned";
+  plant "String(n)'s text used only here is local" "function f(n: number): i64 { const t: string = String(n); return t.length; }\nconsole.log(f(1));" ~owner:"f" Stringified "local";
+  plant "near miss: String(n)'s text returned" "function f(n: number): string { const t: string = String(n); return t; }\nconsole.log(f(1));" ~owner:"f" Stringified "returned";
   (* A value read back out of a field is the value stored there. *)
   plant "`o.k = s; return o.k` returns s"
     "type B = { s: string };\nfunction f(t: string): string { const o: B = { s: \"\" }; const s: string = t + \"!\"; o.s = s; return o.s; }\nconsole.log(f(\"a\"));"
@@ -575,8 +577,8 @@ let () =
     "hold";
   plant "s/d: a conditional's arm returned" "function f(n: number): string { const s: string = \"a\" + n; const t: string = n > 0 ? s : \"z\"; return t; }\nconsole.log(f(1));" ~owner:"f" Text_joined "returned";
   check_text "s/a: `s || \"z\"` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nconsole.log(f(1));") "`&&` or `||` of values that are not booleans";
-  check_text "s/b: String(s) is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nconsole.log(f(1));")
-    "a call of anything but a top-level function, Math's methods, toNumber, toI32, toI64, wrapI32, divTrunc, divFloor, indexOfFrom, Number or a string's methods";
+  check_text "s/b: String(s) of a string is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nconsole.log(f(1));")
+    "`String` of a value that is not a number or an integer";
   check_text "s/c: `t ||= s` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nconsole.log(f(1));") "this compound assignment";
   check_text "s/e: toString is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nconsole.log(f(1));")
     "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom)";

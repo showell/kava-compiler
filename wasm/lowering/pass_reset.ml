@@ -116,7 +116,7 @@ let rec expression w (e : expression) =
       let _, (f : Program_facts.top_function) = B.find w.facts.functions binding in
       met w (Call f.definition.name);
       elements arguments
-  | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom" | "Number"), (Global _ | Undeclared), _); arguments; _ }
+  | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom" | "Number" | "String"), (Global _ | Undeclared), _); arguments; _ }
   | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       elements arguments

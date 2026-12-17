@@ -22,6 +22,7 @@ type form =
   | Sliced  (* `s.slice(a, b)` *)
   | Joined  (* `xs.join(sep)` *)
   | Grown  (* `xs.push(v)`: its growth makes the receiver's next block *)
+  | Stringified  (* `String(n)`: a number's text *)
 
 (* Why a site's value may outlive its function, or be reached from where
    `_start`'s values live: the Roc's one "escape", split (the plan's Q7). *)

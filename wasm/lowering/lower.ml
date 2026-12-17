@@ -621,7 +621,7 @@ let slot_released ctx slot (form : Escapes.form) =
   local_get ctx slot;
   numeric ctx Numeric_op.I32_wrap_i64;
   match form with
-  | Text_joined | Text_appended | Templated | Sliced | Joined -> frees_call ctx Frees_runtime.release_text_routine
+  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified -> frees_call ctx Frees_runtime.release_text_routine
   | Array_literal -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
   | Object_literal -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
   | Grown -> invalid_arg "Lower: a push's growth released"
@@ -781,6 +781,11 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
       arguments_call ctx Arguments_runtime.number_routine;
       Some Value_kind.F64
+  (* String(n) of a number or an integer: its text, as `${n}` makes it
+     (JavaScript's String(n) and template give one text for a number). *)
+  | Call { callee = Name ("String", (Global _ | Undeclared), _); arguments = [ Single n ]; _ } ->
+      templated ctx [ ""; "" ] [ n ];
+      Some Value_kind.Text_boxed
   (* `~x`: the i32's bits flipped, an i32 again. *)
   | Unary { operator = Bit_not; operand; _ } ->
       known ctx ~kind:Value_kind.I64 operand;
