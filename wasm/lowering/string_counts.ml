@@ -369,7 +369,13 @@ let is_stable w (f : fn) (source : source) : bool =
    drops, or a drop point of its own (a string or a held block stored, a
    Map's set or delete that may drop, a global string given a new value).
    A heap read used in such an expression takes a unit for its statement
-   (the use, then the drop, must not free it under the use). *)
+   (the use, then the drop, must not free it under the use).
+   Its limit (the re-review's finding 4): a call is known only by a declared
+   function's name, so a call through a function value (a closure) is never
+   seen to drop, and a dropped string an array's pop, shift or splice hands
+   back is no drop point here. The wasm lowering refuses both today
+   (closures, and pop/shift/splice "not compiled yet"); whichever lands
+   first must teach this check, and drops(f)'s scan, about itself. *)
 let rec contains_drop w (f : fn) (e : expression) : bool =
   (match e with
    | Call { callee = Name (_, Local { binding; _ }, _); _ } -> (match function_name w binding with Some g -> drops w g | None -> false)
