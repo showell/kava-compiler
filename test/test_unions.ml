@@ -217,7 +217,10 @@ let () =
 let () =
   refused "inout on a union the function gives a new value"
     (fit_type ^ "function f(inout k: Fit): void {\n  k = { tag: \"NoRoom\" };\n}\nlet k: Fit = { tag: \"Prefix\", len: 1 };\nf(inout k);\nconsole.log(k.tag);\n")
-    "found 3:3 wrong: `k` is lent for change (`inout`), and a `Fit` is a union, which can't change in place: drop `inout` here and at the call, return the new value, and give it to the name at the call";
+    "typing 2:18 wrong: `inout` on `k`, a Fit, can't reach the caller, since a call can't change a union: drop `inout` and return the new value, `f(k: Fit): Fit`";
+  refused "near miss: inout on a number the function gives a new value, the same message"
+    "function f(inout n: i64): void {\n  n = 2;\n}\nlet n: i64 = 1;\nf(inout n);\nconsole.log(n);\n"
+    "typing 1:18 wrong: `inout` on `n`, an i64, can't reach the caller, since a call can't change a scalar: drop `inout` and return the new value, `f(n: i64): i64`";
   refused "near miss: inout on a record given a new value keeps \"change it in place\""
     ("type P = { x: number };\nfunction f(inout p: P): void {\n  p = { x: 2 };\n}\nlet p: P = { x: 1 };\nf(inout p);\nconsole.log(p.x);\n")
     "found 3:3 `p` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place"
