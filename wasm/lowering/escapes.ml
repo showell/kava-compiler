@@ -610,7 +610,7 @@ and plain_value st u (e : expression) : int option =
      Lower_refusals admits only its compiled_methods, each of which a test
      holds to have an answer. *)
   | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) && (array_method_write key).stores_arguments ->
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) && (let w = array_method_write key in w.stores_arguments || w.grows <> Never) ->
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
       elements_walked arguments ~each:(fun _ stored_value ->

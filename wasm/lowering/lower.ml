@@ -2449,6 +2449,8 @@ and item_stored ctx ~store ~receiver ~key ~stored ~position =
       push = (fun () -> array_call ctx (Item_layout.push_routine layout));
       append_guard =
         (match ctx.shared.frame_flag with
+         | None when Program_facts.Node_table.mem ctx.shared.trapped_appends store ->
+             invalid_arg "Lower: a trapped append lowered with no frame flag (start makes it before any code is lowered)"
          | Some flag when Program_facts.Node_table.mem ctx.shared.trapped_appends store ->
              Some
                (fun () ->
