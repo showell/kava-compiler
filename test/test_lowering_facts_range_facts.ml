@@ -1,10 +1,10 @@
-(* Range_facts (wasm/lowering/range_facts.ml): each fact beside its near
+(* Range_facts (lowering_facts/range_facts.ml): each fact beside its near
    miss, by which of a plant's traps Range_facts proves can't fire
    (is_safe, the question Trap_census.is_written asks), each named by its
    kind and place, so a case proves the traps it means; then a compiled
    plant's census. The runs at the edges of i64's range (a step of 2, <=
    and >= at the type's ends, a limit the body lowers) are oracles/wasm/extra's
-   range-step plants. Its line: `WASM RANGE FACTS: N of N cases`. *)
+   range-step plants. Its line: `LOWERING FACTS RANGE FACTS: N of N cases`. *)
 
 open Middle
 open Wasm_lowering
@@ -185,5 +185,5 @@ let () =
     (census (plant "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; }")) "3 traps, 2 checked, 0 kept, 1 elided";
   check "identity: a twin sum at one offset stops loudly" (twin_sum (plant "t = t + 1;") ~twin:true) "stopped, naming the sum's byte";
   check "near miss: no twin" (twin_sum (plant "t = t + 1;") ~twin:false) "sites found";
-  Printf.printf "WASM RANGE FACTS: %d of %d cases\n" (!checks - !failures) !checks;
+  Printf.printf "LOWERING FACTS RANGE FACTS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

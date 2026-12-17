@@ -1,9 +1,10 @@
-(* If_conversion (wasm/lowering/if_conversion.ml): each converted shape
+(* If_conversion (lowering_facts/if_conversion.ml), with wasm's budget, seen
+   through what wasm writes: each converted shape
    beside its near miss that must stay a branch, held by the instructions
    of the plant's function f: its selects, its ifs and the test's own
    widenings (a near miss's trap check adds its own if and i32.or). The runs (NaN, -0 and mixed arms, a guard whose right side
    would trap, a test that traps) are oracles/wasm/extra's if-conversion
-   plants. Its line: `WASM IF CONVERSION: N of N cases`. *)
+   plants. Its line: `LOWERING FACTS IF CONVERSION: N of N cases`. *)
 
 open Wasm_backend
 open Wasm_lowering
@@ -137,5 +138,5 @@ let () =
     (shape (plant "i64" "let z: number = -0; if (t) z++; console.log(z); return y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: if (c) total++, total a top-level binding: a branch"
     (shape (plant ~before:"let total: i64 = 0;\n" "i64" "if (t) total++; return total;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
-  Printf.printf "WASM IF CONVERSION: %d of %d cases\n" (!checks - !failures) !checks;
+  Printf.printf "LOWERING FACTS IF CONVERSION: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

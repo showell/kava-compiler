@@ -1,10 +1,10 @@
-(* Loop_spans (wasm/lowering/loop_spans.ml): each verdict beside its near
+(* Loop_spans (lowering_facts/loop_spans.ml): each verdict beside its near
    miss, held exactly, by the loops of a plant's tree; then the census of a
    versioned loop, whose proved traps stay Checked (the checked copy writes
    them). The runs (a break and a continue inside a fast copy, a span past
    an array trapping at the same item, two bindings naming one array) are
    oracles/wasm/extra's loop-spans plants. Its line:
-   `WASM LOOP SPANS: N of N cases`. *)
+   `LOWERING FACTS LOOP SPANS: N of N cases`. *)
 
 open Middle
 open Wasm_lowering
@@ -176,5 +176,5 @@ let () =
   check "a versioned loop's traps: each written once, by the checked copy (the step i++ elided, Range_facts: i < a.length bounds it)"
     (census (plant "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
     "6 traps, 5 checked, 0 kept, 1 elided";
-  Printf.printf "WASM LOOP SPANS: %d of %d cases\n" (!checks - !failures) !checks;
+  Printf.printf "LOWERING FACTS LOOP SPANS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

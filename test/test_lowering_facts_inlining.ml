@@ -1,6 +1,6 @@
-(* The wasm inliner (wasm/lowering/inlining.ml, W9): each verdict beside
+(* The inliner (lowering_facts/inlining.ml, W9), on wasm's limits and memory answers: each verdict beside
    its near miss, held exactly; then the lowering's copies (below). Its
-   line: `WASM INLINING: N of N cases`. *)
+   line: `LOWERING FACTS INLINING: N of N cases`. *)
 
 open Wasm_backend
 open Wasm_lowering
@@ -261,5 +261,5 @@ let () =
   check_text "a local's name, a literal" (planned third ~caller:"main") "aliased, constant";
   let global = "const G: i64 = 5;\nfunction g(a: i64, b: i64): i64 { return a + b; }\nfunction main(): void { console.log(g(G, 7)); }\nmain();" in
   check_text "a global's name is fresh, as lowered" (planned global ~caller:"main") "fresh, constant";
-  Printf.printf "WASM INLINING: %d of %d cases\n" (!checks - !failures) !checks;
+  Printf.printf "LOWERING FACTS INLINING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

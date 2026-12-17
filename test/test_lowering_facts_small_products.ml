@@ -1,9 +1,9 @@
-(* Small_products (wasm/lowering/small_products.ml): each kind of bounded
+(* Small_products (lowering_facts/small_products.ml): each kind of bounded
    operand beside its near miss, held by the trap census of a compiled plant:
    a product the operands bound is Elided, one they don't is Checked (a
    plant's loop step, i++ under i < xs.length, is Elided too: Range_facts,
    one more in each count of a plant with that loop). Its
-   line: `WASM SMALL PRODUCTS: N of N cases`. *)
+   line: `LOWERING FACTS SMALL PRODUCTS: N of N cases`. *)
 
 open Wasm_lowering
 
@@ -65,5 +65,5 @@ let () =
   check "near miss: an i32 square past 2^31: checked"
     (elided "function g(): i32 { let a: i32 = 65536; return a * a; }\nfunction main(): void { console.log(g()); }\nmain();")
     "0 elided";
-  Printf.printf "WASM SMALL PRODUCTS: %d of %d cases\n" (!checks - !failures) !checks;
+  Printf.printf "LOWERING FACTS SMALL PRODUCTS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
