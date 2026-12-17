@@ -51,13 +51,15 @@ let () =
     (match Union_facts.record_union [ ("tag", Whole I64); ("start", Whole I64) ] with Some u -> u.name | None -> "none") "none";
   (* Which comparisons of a tag a lowering compiles: === and !== alone. *)
   let tag_union (e : Ast.expression) = match e with Name ("k", _, _) -> Some piece_union | _ -> None in
-  let tag_of operator =
-    match Union_facts.compared_tag ~operator ~tag_union (Name ("k", Global 0, { line = 1; column = 1; offset = 0; origin = Written })) (Text "Word") with
+  let tag_written operator written =
+    match Union_facts.compared_tag ~operator ~tag_union (Name ("k", Global 0, { line = 1; column = 1; offset = 0; origin = Written })) (Text written) with
     | Some (u, t) -> Printf.sprintf "%s %s %d" u.name t (Union_facts.tag_number u t)
     | None -> "none"
   in
+  let tag_of operator = tag_written operator "Word" in
   check_text "=== of a tag and a written tag compares their numbers" (tag_of Strict_equal) "Piece Word 1";
   check_text "near miss: < of a tag is no tag comparison" (tag_of Less) "none";
+  check_text "near miss: a written tag no variant has is no tag comparison (tag_number is never asked of it)" (tag_written Strict_equal "Wurd") "none";
   check_text "a tag never meets an integer: a union's kind is no i64"
     (string_of_bool (Value_kind.equal (Option.get (Value_kind.of_shape (Union piece_union))) Value_kind.Integer)) "false";
   (* A literal's parts: the tag's number, the written fields, then 0s. *)

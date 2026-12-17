@@ -127,5 +127,10 @@ let compared_tag ~operator ~(tag_union : Ast.expression -> Kava_types.union opti
   if not (is_tag_compare operator) then None
   else
     match (left, right) with
-    | Text tag, other | other, Text tag -> Option.map (fun union -> (union, tag)) (tag_union other)
+    | Text tag, other | other, Text tag -> (
+      (* A written tag no variant has is no tag comparison (typing refuses
+         it as always false), so tag_number is never asked of one. *)
+      match tag_union other with
+      | Some union when Kava_types.tagged_variant union tag <> None -> Some (union, tag)
+      | _ -> None)
     | _ -> None

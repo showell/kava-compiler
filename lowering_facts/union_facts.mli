@@ -24,6 +24,8 @@ val lowered : Kava_types.shape -> Kava_types.shape
 (* Whether an operator compares a tag a lowering compiles: === and !==. *)
 val is_tag_compare : Ast.binary_operator -> bool
 
-(* The union and written tag a tag comparison compares, if it is one. *)
+(* The union and written tag a tag comparison compares, if it is one: `===`
+   or `!==` of a union's tag read and a written tag one of its variants
+   has, so tag_number of its answer never fails. *)
 val compared_tag :
   operator:Ast.binary_operator -> tag_union:(Ast.expression -> Kava_types.union option) -> Ast.expression -> Ast.expression -> (Kava_types.union * string) option
