@@ -266,6 +266,10 @@ let kept_recorded ctx position =
    Constant): its kind; None for any other binding. *)
 let constant_kind ctx binding = Option.map snd (B.find_opt ctx.constants binding)
 
+(* Whether the read at the position's [offset] is one Loop_spans proved, in
+   the fast copy being lowered. *)
+let is_proved_read ctx offset : bool = Hashtbl.mem ctx.proved_items offset
+
 let binding_kind_known ctx binding =
   match Program_facts.binding_kind ctx.shared.facts binding with
   | Some kind -> kind
@@ -925,12 +929,13 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
          | Nullish -> invalid_arg "Lower: `??`");
         Code.end_ ctx.code label
       in
-      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~kind:Value_kind.Boolean_i32 e with
+      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind:Value_kind.Boolean_i32 e with
+       | Guarded_read -> guarded_read ctx right
        | Combined -> (
            let start = Code.length ctx.code in
            known ctx ~kind:Value_kind.Boolean_i32 right;
            let stop = Code.length ctx.code in
-           match If_conversion.span_checked (Code.span ctx.code ~start ~stop) with
+           match If_conversion.span_checked ~at:start (Code.span ctx.code ~start ~stop) with
            | Converted -> numeric ctx (match operator with And -> Numeric_op.I32_and | Or -> Numeric_op.I32_or | Nullish -> invalid_arg "Lower: `??`")
            | Too_costly ->
                let span = Code.span ctx.code ~start ~stop in
@@ -951,8 +956,8 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
         Code.end_ ctx.code label
       in
       let lowered_arm arm () = known ctx ~kind arm in
-      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~kind e with
-       | Branch | Combined -> branched ~yes:(lowered_arm yes) ~no:(lowered_arm no)
+      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind e with
+       | Branch | Combined | Guarded_read -> branched ~yes:(lowered_arm yes) ~no:(lowered_arm no)
        | Integer_of_test { negated } -> (
            if negated then numeric ctx Numeric_op.I32_eqz;
            match kind with
@@ -969,7 +974,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
            known ctx ~kind no;
            let stop = Code.length ctx.code in
            let yes_span = Code.span ctx.code ~start ~stop:middle and no_span = Code.span ctx.code ~start:middle ~stop in
-           let verdict = If_conversion.span_checked (Code.span ctx.code ~start ~stop) in
+           let verdict = If_conversion.span_checked ~at:start (Code.span ctx.code ~start ~stop) in
            Code.rewind ctx.code start;
            match verdict with
            | Converted ->
@@ -1162,6 +1167,41 @@ and walked_dropped ctx e =
    comes through here: an operand, an argument, a declaration, an
    assignment, a returned value, an item and a field. Any other kind is
    kava's bug. *)
+(* `l && a[k]`'s right side, If_conversion's Guarded_read, with l's i32 on
+   the stack: l kept in a local as the guard, a and k into locals, the read
+   under the guard (Lower_traps.item_read_guarded: its check fires exactly
+   when the branch form's would, its address 0 when l is false), the span
+   checked, and the value masked by l. *)
+and guarded_read ctx right =
+  match right with
+  | Index { receiver; key; position; _ } -> (
+      let g = new_typed_local ctx Value_type.I32 in
+      add ctx (Wasm_instr.Local_tee (Local_index.of_int g));
+      let start = Code.length ctx.code in
+      let kind = array_kind ctx.shared.facts receiver in
+      let layout = item_layout kind in
+      known ctx ~kind receiver;
+      let a = new_local ctx kind in
+      local_set ctx a;
+      known ctx ~kind:Value_kind.I64 key;
+      let i = new_local ctx Value_kind.I64 in
+      local_set ctx i;
+      let trap =
+        match trap_found ctx position ~is_wanted:(fun op -> op = Trap.Item_trap Trap.Indexed) with
+        | Some trap -> trap
+        | None -> failwith "kava bug: an item's read with no trap proved"
+      in
+      let guarded =
+        Lower_traps.item_read_guarded (emitter ctx) ctx.shared.census trap ~guard:g ~array:a ~index:i
+          ~address:(fun () -> item_address ctx ~array:a ~index:(Index_i64 i) layout)
+          ~load:(Item_layout.load layout ~offset:0)
+      in
+      let stop = Code.length ctx.code in
+      match If_conversion.span_checked ~guarded ~at:start (Code.span ctx.code ~start ~stop) with
+      | Converted -> numeric ctx Numeric_op.I32_and
+      | Too_costly -> failwith "kava bug: If_conversion: a guarded read past its budget (its shape bounds it)")
+  | _ -> failwith "kava bug: If_conversion planned a guarded read of no item"
+
 and known ctx ~kind e =
   match value ctx ~hint:kind e, kind with
   | Some k, _ when Value_kind.equal k kind -> ()
@@ -1663,6 +1703,23 @@ let rec statement ctx (s : statement) =
           | _ -> invalid_arg "Lower: a declaration Lower_refusals refuses")
         declarators
   | Function_declaration _ -> ()
+  (* `if (c) x++` with c light and x an integer local (If_conversion's
+     Step_by_test): c first, then x + c (x - c) with the step's own check,
+     which can fire only when c is 1. *)
+  | If (test, Expression (Update { target = To_name (_, slot, _); step; position; _ }), Empty)
+    when If_conversion.planned_step ctx.shared.facts ctx.shared.census ~constant_kind:(constant_kind ctx)
+           ~is_wasm_local:(fun b -> match place_of_binding ctx b with Local_place _ -> true | Global_place _ -> false) s
+         = Step_by_test ->
+      tested ctx test;
+      numeric ctx Numeric_op.I64_extend_i32_u;
+      let c = new_local ctx Value_kind.I64 in
+      local_set ctx c;
+      let place = place_of_binding ctx (slot_binding slot) in
+      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
+      place_read ctx place;
+      local_get ctx c;
+      binary_applied ctx Value_kind.I64 (match step with Increment -> Add | Decrement -> Subtract) ~position ~is_wanted;
+      place_written ctx place
   | If (test, yes, no) ->
       tested ctx test;
       let label = Code.if_ ctx.code Block_type.Empty in

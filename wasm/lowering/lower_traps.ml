@@ -320,6 +320,44 @@ let item_checked e census (trap : Trap.t) ~array ~index =
    | _ -> failwith "lowering bug: an item check on a trap of no item read or store");
   trapped_when e message
 
+(* The positions in the code of what item_read_guarded wrote, and the
+   instructions themselves: the whole read from [start] to [stop], and in
+   it the cold trap call from [cold_start] (its if) to [cold_stop] (past its
+   end). If_conversion exempts exactly that span from its scan. *)
+type guarded_read = { start : int; stop : int; cold_start : int; cold_stop : int; written : Wasm_instr.t array }
+
+(* A boolean item's read under the i32 guard in local [guard] (If_conversion's
+   Guarded_read, `g && a[i]`): the item check of [trap], as item_checked
+   writes it but and-ed with the guard, so it fires exactly when the branch
+   form's would (the guard true, the index outside); then the item's
+   address, [address] writes it, redirected to address 0 when the guard is
+   false (memory's first byte, always there), and [load]. The caller masks
+   the value with the guard. Leaves the loaded i32. *)
+let item_read_guarded e census (trap : Trap.t) ~guard ~array ~index ~address ~load =
+  recorded census trap Checked;
+  let message = match census.messages trap, trap.operation with
+    | Trap_texts.Outside_message text, Item_trap Indexed -> text
+    | _ -> failwith "lowering bug: a guarded read on a trap of no item read"
+  in
+  let start = Code.length e.code in
+  local_get e guard;
+  local_get e index;
+  local_get e array;
+  numeric e Numeric_op.I32_wrap_i64;
+  add e (Wasm_instr.Load (Memory_access.load Memory_access.I64_load ~align:3 ~offset:Memory_layout.record_length_offset));
+  numeric e Numeric_op.I64_ge_u;
+  numeric e Numeric_op.I32_and;
+  let cold_start = Code.length e.code in
+  trapped_when e message;
+  let cold_stop = Code.length e.code in
+  address ();
+  i32_const e 0;
+  local_get e guard;
+  add e Wasm_instr.Select;
+  add e (Wasm_instr.Load load);
+  let stop = Code.length e.code in
+  { start; stop; cold_start; cold_stop; written = Code.span e.code ~start ~stop }
+
 (* Which kinds the lowering checks, the one allow-list Lower_refusals reads:
    any other trap refuses its program. *)
 let is_lowered (operation : Trap.operation) : bool =

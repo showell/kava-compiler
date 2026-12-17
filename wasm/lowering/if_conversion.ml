@@ -22,7 +22,22 @@
    instruction that could trap, call, touch memory or branch there is
    kava's bug, stopped loudly (the tree's rule and the lowering disagree);
    past [most_instructions] the parts are too costly to run on every path,
-   and Lower writes the branch form instead, with the same span. *)
+   and Lower writes the branch form instead, with the same span.
+
+   One right side of `&&` is no light part but is guarded: `g && a[k]`, a
+   a boolean[] local and k an integer local or literal (squares' inner
+   test). Its read runs on every path, through Lower_traps.item_read_guarded:
+   the item check and-ed with the guard g, so it fires exactly when the
+   branch form's would, and the address redirected to 0 when g is false;
+   the value is masked by g. The tree's shape bounds its cost, so the plan
+   is made from the tree alone (a second lowering of the read would meet its
+   trap twice); span_checked exempts exactly the emitter's span from its
+   scan, and counts its hot instructions, not its cold trap call, against
+   [most_guarded_instructions].
+
+   [planned_step] is the statements' entry: `if (c) x++` (or x--), x an
+   integer in a wasm local and c light, written as x + c (x - c) with the
+   step's own check, c first. *)
 
 open Ast
 
@@ -31,6 +46,7 @@ type plan =
   | Integer_of_test of { negated : bool }  (* `t ? 1 : 0`: the test's i32 itself, its eqz when negated, widened to the kind *)
   | Selected  (* both arms, then the test, then select *)
   | Combined  (* `l && r` or `l || r`: both sides, then i32.and or i32.or *)
+  | Guarded_read  (* `l && a[k]`: the guard l kept, a's item read under it (the header), then i32.and *)
 
 let is_scalar (kind : Value_kind.t option) : bool =
   match kind with Some (I64 | F64 | Boolean_i32) -> true | Some (Text_boxed | Array_boxed _ | Object_boxed _) | None -> false
@@ -77,11 +93,28 @@ let is_literal (kind : Value_kind.t) n (e : expression) : bool =
   | Boolean_i32, Boolean b -> b = (n = 1)
   | _ -> false
 
+(* Whether [e] is a guarded read's right side: `a[k]`, a a boolean[] local
+   (not an inlined constant) and k an integer local or a literal, and the
+   read not one Loop_spans proved ([is_proved_read], by its position's
+   offset), whose fast copy reads with no check. *)
+let is_guardable_read facts ~constant_kind ~is_proved_read (e : expression) : bool =
+  match e with
+  | Index { receiver = Name (_, Local { binding; _ }, _); key; position; _ } ->
+      constant_kind binding = None
+      && (match Program_facts.binding_kind facts binding with Some (Array_boxed Kava_types.Boolean) -> true | _ -> false)
+      && (match key with
+          | Number _ -> true
+          | Name (_, Local { binding = k; _ }, _) -> (match constant_kind k with Some kind -> kind = Value_kind.I64 | None -> Program_facts.binding_kind facts k = Some I64)
+          | _ -> false)
+      && not (is_proved_read position.offset)
+  | _ -> false
+
 (* What Lower writes for [e] of [kind], its value's kind there (a
    logical's is a boolean's). *)
-let planned (facts : Program_facts.t) census ~constant_kind ~(kind : Value_kind.t) (e : expression) =
+let planned (facts : Program_facts.t) census ~constant_kind ~is_proved_read ~(kind : Value_kind.t) (e : expression) =
   match e with
   | Logical ((And | Or), _, right) when is_light facts census ~constant_kind right -> Combined
+  | Logical (And, _, right) when is_guardable_read facts ~constant_kind ~is_proved_read right -> Guarded_read
   | Conditional (_, yes, no) when is_scalar (Some kind) ->
       if is_literal kind 1 yes && is_literal kind 0 no then Integer_of_test { negated = false }
       else if is_literal kind 0 yes && is_literal kind 1 no then Integer_of_test { negated = true }
@@ -93,6 +126,11 @@ let planned (facts : Program_facts.t) census ~constant_kind ~(kind : Value_kind.
    run on every path: measured against fib's carry (two literals, 2) and
    nibble's `run === 0` (3), with room for one more operation each. *)
 let most_instructions = 6
+
+(* The most hot instructions one guarded read runs on every path, its
+   receiver and key included: measured against squares' two reads
+   (study-squares v_bl2safe), each of which writes exactly this many. *)
+let most_guarded_instructions = 22
 
 type span_verdict = Converted | Too_costly
 
@@ -107,8 +145,40 @@ let is_forbidden (instruction : Wasm_instr.t) : bool =
       true
   | _ -> false
 
-(* The verdict on what Lower wrote for the light parts; a forbidden
-   instruction there is kava's bug (the header). *)
-let span_checked (span : Wasm_instr.t array) =
-  if Array.exists is_forbidden span then failwith "kava bug: If_conversion: a light part lowered to an instruction that can trap, call, touch memory or branch";
-  if Array.length span > most_instructions then Too_costly else Converted
+(* The verdict on what Lower wrote for the light parts, from the code's
+   position [at]; a forbidden instruction there is kava's bug (the header).
+   With [guarded], what Lower_traps.item_read_guarded wrote inside the
+   span: it must lie inside it and be exactly what the emitter wrote; it is
+   exempt from the scan, and its cold trap call from the count. *)
+let span_checked ?(guarded : Lower_traps.guarded_read option) ~at (span : Wasm_instr.t array) =
+  let length = Array.length span in
+  let scanned i = match guarded with Some g -> i + at < g.start || i + at >= g.stop | None -> true in
+  (match guarded with
+   | Some g ->
+       if not (at <= g.start && g.start <= g.cold_start && g.cold_start <= g.cold_stop && g.cold_stop <= g.stop && g.stop <= at + length
+               && Array.sub span (g.start - at) (g.stop - g.start) = g.written)
+       then failwith "kava bug: If_conversion: the guarded read's span is not what Lower_traps wrote"
+   | None -> ());
+  Array.iteri
+    (fun i instruction ->
+      if scanned i && is_forbidden instruction then failwith "kava bug: If_conversion: a light part lowered to an instruction that can trap, call, touch memory or branch")
+    span;
+  match guarded with
+  | None -> if length > most_instructions then Too_costly else Converted
+  | Some g -> if length - (g.cold_stop - g.cold_start) > most_guarded_instructions then Too_costly else Converted
+
+(* What Lower writes for an `if` statement: Step_by_test for `if (c) x++`
+   or `if (c) x--` with no else, x an integer binding in a wasm local
+   ([is_wasm_local]) and c light; Step_branch otherwise. A number's step
+   stays a branch (`x + 0` turns -0 into 0). *)
+type step_plan = Step_branch | Step_by_test
+
+let planned_step facts census ~constant_kind ~is_wasm_local (s : statement) =
+  match s with
+  | If (test, Expression (Update { target = To_name (_, Local { binding; _ }, _); _ }), Empty)
+    when constant_kind binding = None
+         && Program_facts.binding_kind facts binding = Some I64
+         && is_wasm_local binding
+         && is_light facts census ~constant_kind test ->
+      Step_by_test
+  | _ -> Step_branch

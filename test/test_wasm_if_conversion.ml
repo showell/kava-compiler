@@ -93,8 +93,8 @@ let () =
     (shape (plant "boolean" "return t && x === 0;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 1, or 0";
   check "|| of a light right side: i32.or"
     (shape (plant "boolean" "return t || x < y;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 1";
-  check "near miss: && whose right side reads an item: a branch"
-    (shape (plant "boolean" "return t && bs[1];")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "&& of a boolean item at a literal index: the guarded read"
+    (shape (plant "boolean" "return t && bs[1];")) "select 1, if 1, extend 0, convert 0, eqz 0, and 2, or 0";
   check "near miss: && whose right side calls: a branch"
     (shape (plant "boolean" "return t && g() > 1;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: && whose right side compares strings (a runtime call): a branch"
@@ -115,5 +115,25 @@ let () =
     (shape (plant "boolean" "return t && a * b * a * b - a > 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   check "a record's field || a light right side: i32.or"
     (shape (plant ~before:"type Cell = { on: boolean, size: i64 };\n" "boolean" "const c: Cell = { on: t, size: x }; return c.on || x > 1;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 1";
+  check "&& of a boolean item at a local index: the guarded read (one if, its cold trap; the address a select)"
+    (shape (plant "boolean" "return t && bs[x];")) "select 1, if 1, extend 0, convert 0, eqz 0, and 2, or 0";
+  check "near miss: || of a boolean item: a branch"
+    (shape (plant "boolean" "return t || bs[x];")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: && of an item at a computed index: a branch"
+    (shape (plant "boolean" "return t && bs[x + 1];")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: && of an integer item: a branch"
+    (shape (plant "boolean" "return t && xs[x] > 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "if (c) y++, y a parameter: y + c, the step's check"
+    (shape (plant "i64" "if (t) y++; return y;")) "select 0, if 1, extend 1, convert 0, eqz 0, and 0, or 0";
+  check "near miss: if (c) y++ with an else: a branch"
+    (shape (plant "i64" "if (t) y++; else x++; return y;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: if (c) { y++ } in a block: a branch"
+    (shape (plant "i64" "if (t) { y++; } return y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: if (c) y++, c a call: a branch"
+    (shape (plant "i64" "if (g() > 1) y++; return y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: if (c) z++, z a number: a branch"
+    (shape (plant "i64" "let z: number = -0; if (t) z++; console.log(z); return y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: if (c) total++, total a top-level binding: a branch"
+    (shape (plant ~before:"let total: i64 = 0;\n" "i64" "if (t) total++; return total;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   Printf.printf "WASM IF CONVERSION: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

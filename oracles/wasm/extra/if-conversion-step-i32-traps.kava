@@ -1,0 +1,9 @@
+// `if (c) x++` converted (If_conversion's step) at the i32 top, 2^31 - 1: the step's own trap
+// when c is true, its text at the ++.
+function f(): void {
+  const c: boolean = true;
+  let x: i32 = 2147483647;
+  if (c) x++;
+  console.log(x);
+}
+f();
