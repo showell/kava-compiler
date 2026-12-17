@@ -14,6 +14,7 @@ case-i32-on-fraction.kava
 case-number-on-boolean.kava
 case-number-on-string.kava
 case-string-on-number.kava
+city.kava
 compare-widened.kava
 conditional-mixed.kava
 divide-signs.kava

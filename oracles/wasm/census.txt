@@ -134,6 +134,7 @@ oracles/wasm/extra/case-i32-on-fraction.kava	0 traps: 0 checked, 0 kept, 0 elide
 oracles/wasm/extra/case-number-on-boolean.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/case-number-on-string.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/case-string-on-number.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/city.kava	138 traps: 118 checked, 0 kept, 20 elided
 oracles/wasm/extra/compare-widened.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/conditional-mixed.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/divide-signs.kava	4 traps: 4 checked, 0 kept, 0 elided

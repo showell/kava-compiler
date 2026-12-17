@@ -1,0 +1,76 @@
+# The city race
+
+A breadth race: a day in a little simulated city (a census written as text
+and parsed back, a clerk's registry lookups, a merge sort checked by the
+library sort, Dijkstra over a street map kept in Maps and Sets, a sieve, a
+newsletter's word counts, the evening's light count), run ROUNDS days at
+SIZE 10. It came from roc-js-interpreter (its benchmark_races/city/README.md
+has the history, the x86 race and the earlier audits); this folder holds
+the wasm race's own record.
+
+| here | what |
+|---|---|
+| `benchmark_kava_programs/city.kava` | the kava contestant, a copy of its corpus program `oracles/wasm/extra/city.kava` (held to it byte for byte by run_wasm_race.shale) |
+| `benchmark_roc_programs/CityRace.roc`, `city_wasm.roc` | the Roc contestant (benchmark_races/README.md, "What is where") |
+| `benchmark_races/wasm_race_contestants.shale` | the RACES entry (`30 10`, `300 10`, `15000 10`) and `CITY_HASHES`, the oracle |
+
+    shale benchmark_races/run_wasm_race.shale race=city size=small    # a check
+    shale benchmark_races/run_wasm_race.shale race=city size=middle   # the verdict, until the full size
+
+**The oracle** is node over the kava program's strip, its whole output held
+as a sha256 at 30, 300 and 15,000 rounds; at each, the last two lines (the
+seven ledgers and midnight's report) are the ones roc-js-interpreter's
+run_city_race.shale held for that count. Both contestants must match it,
+every run. The corpus copy runs at `2 10` in scripts/wasm_programs_compare.shale.
+
+**The full size waits on memory.** kava-wasm hands back none of a day's
+values across the rounds loop (the loop keeps `lastCity` and stores a
+ledger as an item, so Pass_reset can't prove it), so its memory grows with
+the rounds: 16 MB at 30, 256 MB at 300, 512 MB at 1,000 (the memory as
+node's wasm grew it, by doubling, measured 2026-12-17). 15,000 days would
+near wasm32's 4 GiB. Roc frees by reference counting. The middle size, 300
+rounds, is the verdict until the frees land.
+
+## The fair-fight audit (2026-12-17)
+
+`city.kava` against `CityRace.roc` and `city_wasm.roc`, line by line, from
+the state roc-js-interpreter's audits left (its README's "The Roc
+contestant", items 1 to 11, 2026-12-08: the two sides one algorithm, one
+data layout and one order of work, every lookup that can miss asked with
+`has` first on both sides).
+
+**Removed: the kava program moved toward the Roc (2026-12-17).** Each was a
+form kava's wasm refuses, rewritten as the Roc program already does it; the
+output is node's, byte for byte, at 30 and 15,000 rounds.
+
+1. `add`'s rest parameter became an array parameter, `add(inout c, values: string[])`, called with `[...]`: Roc's `add = |checksum, texts|` takes a list (kava's LANGUAGE.md, "Exactly N parameters").
+2. `(WIDTH - 1) ** 2 * 2` became `(WIDTH - 1) * (WIDTH - 1) * 2`, as CityRace.roc computes the crow's distance.
+3. `anyDoctor ||= ...` and `allAdults &&= ...` became `x = x || ...` and `x = x && ...`, as Roc's `$any_doctor = $any_doctor or ...`.
+4. `merged.push(left[i++])` became `merged.push(left[i]); i++`, as Roc's merge.
+5. `const eldest = []` is typed `string[]`; `String(agrees)` is a template, `${agrees}` (Roc's `"${agrees}"`).
+6. The eldest are printed through `laidOut`, as Roc's `shown_text(Items(...))`, not by `console.log` of an array.
+
+The ledgers at 30, 300 and 15,000 rounds are the ones roc-js-interpreter held for its city.kava, so the rewrite changed no output.
+
+**Checked the same, nothing to change:** the seeded source and every
+checksum; the census's text, its split on lines and fields and its trims;
+the clerk's `has` then `get` on an i64-keyed registry; the merge sort's
+recursion and merge order; Dijkstra's strict scan over `distance` in
+insertion order; the streets' `has`, `get`, append and set back; the
+sieve built by pushes from empty; the words' `has`, `get` and `set` and the
+ranking; the evening loop; the ledgers; the arguments, ROUNDS then SIZE,
+read where each module runs; the output, written once (kava by
+`console.log` a line, Roc as one byte list at the end; only the first day
+and the finale print).
+
+**Different, forced: disclosed.** None is the program's algorithm; each is
+a runtime's representation or kava's language, and each is the cost side
+named.
+
+1. **The library sort.** `expected.sort(...)` and the words' `ranked.sort(...)` are each language's own. kava defines sort as its VM's algorithm (docs/LANGUAGE.md: the leading run, binary insertion below 64 items, else a top-down merge sort), called once a comparison with the comparator called directly; Roc's `sort_with` is Fluxsort (stable, a quicksort partition and quadsort merges, its comparator through a pointer). Both stable, both about n log2 n comparisons; on random keys kava's makes 1 to 7% more than V8's TimSort (1,278 to 1,265 at 200 items, 550 to 534 and 566 to 531 at 100; Fluxsort's own count not measured). Every comparator is total, so the orders agree.
+2. **Copies the Roc doesn't make.** The merge sort's `items.slice`, `left.slice(i, ...)`, `right.slice(j, ...)` copy their items in kava's wasm; Roc's `take_first` and `drop_first` are seamless slices, O(1) (roc-js-interpreter's item 8). The census's `split` and `trim` and the newsletter's `split` make a fresh string for each piece in kava's wasm; Roc's are slices of the string (item 11). Favors Roc.
+3. **Strings walked by character.** `add` and `parseNumber` walk a string with `for (const ch of value)`, which in kava's wasm makes a 1-to-4-byte string for each character; Roc walks bytes (item 7). Every string is ASCII, so the sums agree. A cost to kava.
+4. **Memory.** Roc frees each day's values by reference counting; kava's wasm frees none across the rounds (above), so it pays growth and no frees. Neither is the program's.
+5. **Maps and Sets.** kava's wasm Map and Set follow Roc's Dict (the same index, probe, growth and wyhash, wasm/maps_runtime.ml), keyed here by strings and i64s, so the lookups and hashes are the same work. kava asks `has` then `get` where Roc asks `contains` then `get` (item 9); a corner's streets are appended in place in kava and inserted back in Roc (item 1, one more insert a street on Roc's side).
+6. **Integers.** kava's are i32 and i64, every overflow and every `toI32` checked; Roc's are U64 and I64, its arithmetic checked too. `ageRefusal`'s `age < 0` test is kava's alone (Roc's age is a U64).
+7. **Start-up.** Roc's module is 1.29 MB, kava's 74 KB; under `--no-liftoff` V8 compiles every function first, about 1.5 s for Roc's, so the small size is start-up and only the middle and full sizes give a verdict.
