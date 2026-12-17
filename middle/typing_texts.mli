@@ -6,6 +6,11 @@
    (power_allowed, comparator_name, verb_of, compound_text). The walk's own
    refusal texts join this module as U5-2 ports them. *)
 
+(* Why an i64 meets a number only through `toNumber` (Steve, 12-17), the
+   words every i64-to-number refusal gives; checks/beyond_roc.ml puts them
+   in place of the Roc's older words in the Roc-held oracles. *)
+val i64_to_number_why : string
+
 (* What a subject names: "" for none, a name, or an expression spelled. *)
 val subject_text : Known.subject -> string
 

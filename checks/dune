@@ -25,6 +25,7 @@
  (name strip_refusals)
  (wrapped false)
  (modules strip_refusals beyond_roc)
+ (libraries middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The port's text of each derived oracle file (oracle_texts.ml, with the

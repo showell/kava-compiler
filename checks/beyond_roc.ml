@@ -42,7 +42,10 @@ let listed =
    - The i64-to-number reason (Steve, 12-17): kava holds an i64 to
      ±(2^53 - 1), so "an i64 can exceed 2^53" is no longer true; the
      conversion is still written out, and the text says why. The kava
-     words are Typing_texts.i64_to_number_why. *)
+     words are Typing_texts.i64_to_number_why itself, one constant.
+
+   A listed program's oracle that lacks the Roc's text is a stale entry,
+   and [as_held] fails on it, naming the program. *)
 
 type reworded = { programs : string list; roc : string; kava : string }
 
@@ -52,26 +55,31 @@ let reworded =
         [ "kava/tests/refused/type-i64-number.kava"; "kava/tests/refused/type-mixed.kava"; "kava/tests/refused/type-comparison-mixed.kava";
           "kava/tests/refused/type-math-i64.kava"; "wasm/tests/refused/loop-bound-number-length.kava" ];
       roc = "an i64 can exceed 2^53, where a number may round it";
-      kava = "an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code" };
+      kava = Middle.Typing_texts.i64_to_number_why };
   ]
 
-(* [text] with every literal [roc] replaced by [kava]. *)
+(* [text] with every literal [roc] replaced by [kava], and how many. *)
 let replaced ~roc ~kava text =
   let roc_length = String.length roc and length = String.length text in
-  let out = Buffer.create length in
+  let out = Buffer.create length and count = ref 0 in
   let rec from i =
     if i > length - roc_length then Buffer.add_substring out text i (length - i)
-    else if String.sub text i roc_length = roc then (Buffer.add_string out kava; from (i + roc_length))
+    else if String.sub text i roc_length = roc then (incr count; Buffer.add_string out kava; from (i + roc_length))
     else (Buffer.add_char out text.[i]; from (i + 1))
   in
   from 0;
-  Buffer.contents out
+  (Buffer.contents out, !count)
 
 (* The oracle [text] of the program at [path], with kava's words in place
    of each Roc text [reworded] lists for it; any other program's unchanged. *)
 let as_held ~path text : string =
   List.fold_left
-    (fun text r -> if List.exists (fun p -> String.ends_with ~suffix:("/" ^ p) path) r.programs then replaced ~roc:r.roc ~kava:r.kava text else text)
+    (fun text r ->
+      if List.exists (fun p -> String.ends_with ~suffix:("/" ^ p) path) r.programs then
+        match replaced ~roc:r.roc ~kava:r.kava text with
+        | _, 0 -> failwith (Printf.sprintf "Beyond_roc.reworded: %s is listed, and its oracle lacks the Roc's text %S: a stale entry" path r.roc)
+        | held, _ -> held
+      else text)
     text reworded
 
 (* Whether the program at [path], refused at [step] with [why], is listed. *)

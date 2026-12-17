@@ -2208,6 +2208,18 @@ let () =
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   ()
 
+(* ---- Beyond_roc's reworded texts (the review's F8): kava's words are Typing_texts' one constant, and a stale entry fails ---- *)
+
+let () =
+  let path = "oracles/middle/programs/kava/tests/refused/type-mixed.kava" in
+  let roc = "kava: type: `a + b` adds i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(a)`)" in
+  same_text "Beyond_roc: a listed program's oracle gets kava's words, Typing_texts.i64_to_number_why"
+    (Beyond_roc.as_held ~path roc)
+    ("kava: type: `a + b` adds i64 and number, and " ^ Typing_texts.i64_to_number_why ^ ": convert one (`toNumber(a)`)");
+  check "Beyond_roc: a listed program's oracle without the Roc's text fails as a stale entry"
+    (match Beyond_roc.as_held ~path "kava: type: something else" with _ -> false | exception Failure _ -> true);
+  same_text "near miss: Beyond_roc: a program not listed keeps its oracle's text" (Beyond_roc.as_held ~path:"oracles/other.kava" roc) roc
+
 (* ---- Global loans (Steve, 2026-12-17): a top-level function's read of a top-level owned variable is a loan for the program's whole run; a handover of it is refused in every order of the lines, and reads, changes and a new value stay ---- *)
 
 let () =
