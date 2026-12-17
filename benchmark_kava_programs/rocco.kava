@@ -1,4 +1,4 @@
-// arguments: 40 63 1000
+// arguments: 2 63 1000
 // rocco.kava: the rocco race's kava contestant (benchmark_races/rocco/README.md),
 // a port of roc-js-interpreter's benchmark_roc_programs/rocco.roc and the
 // three Rocco files it imports (RoccoVector.roc, RoccoRotation.roc and

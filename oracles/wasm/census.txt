@@ -201,6 +201,7 @@ oracles/wasm/extra/range-step-at-least.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/range-step-at-most.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/range-step-edges.kava	4 traps: 1 checked, 0 kept, 3 elided
 oracles/wasm/extra/range-step-past-two.kava	1 traps: 1 checked, 0 kept, 0 elided
+oracles/wasm/extra/rocco.kava	39 traps: 27 checked, 1 kept, 11 elided
 oracles/wasm/extra/set-has-built-keys.kava	7 traps: 2 checked, 0 kept, 5 elided
 oracles/wasm/extra/set-walk-live-string.kava	1 traps: 0 checked, 0 kept, 1 elided
 oracles/wasm/extra/short-circuit.kava	0 traps: 0 checked, 0 kept, 0 elided
