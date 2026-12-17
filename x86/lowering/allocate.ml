@@ -19,7 +19,11 @@
    its own stack slot, [rbp - 8(k + 1)]. A move's destination takes its
    source's register when that is free (the coalescing hint; a move from a
    fixed register, a parameter's or a call's result, hints that register),
-   and a move from a register to itself is not written.
+   and a move from a register to itself is not written. A move into a
+   fixed register (an argument's, a result's, a dividend's, a shift
+   count's) that ends its source's interval doesn't forbid that register
+   to its source, and hints it at the source's start, so the value is
+   computed where it goes (the x22 review's Q1).
 
    Calls (the x21 review's F4, the design's calls plan): a kava call spoils
    every caller-saved register. An interval live across one takes a free
@@ -112,6 +116,7 @@ let allocated (s : Select.selected) : allocation =
   let touch r p = let v = interval r in v.start <- min v.start p; v.finish <- max v.finish p in
   let clobber_points = ref [] in
   let call_points = ref [] in  (* each kava call's place and weight *)
+  let moves_into = Hashtbl.create 16 in  (* a move into a fixed register, by its place: the register and its source *)
   Array.iteri
     (fun i (b : Select.machine_block) ->
       let first = starts.(i) and last = starts.(i) + List.length b.code in
@@ -123,13 +128,26 @@ let allocated (s : Select.selected) : allocation =
           let weight = power10 (min b.depth 6) in
           List.iter (fun r -> touch r p; (interval r).weight <- (interval r).weight + weight) (List.rev_append m.uses m.defs);
           if m.clobbers <> [] then clobber_points := (p, m.clobbers) :: !clobber_points;
+          Option.iter (fun target -> Hashtbl.replace moves_into p target) m.moves_into;
           if m.is_call then call_points := (p, weight) :: !call_points)
         b.code)
     blocks;
+  (* A clobber at p forbids its registers to every interval live across p,
+     but for a move into a fixed register at the end of its source's
+     interval: the source may sit in that register already (Select's
+     into_fixed, the x22 review's Q1). *)
+  let is_moved_into (v : interval) p r : bool = v.finish = p && Hashtbl.find_opt moves_into p = Some (r, v.register) in
   Hashtbl.iter
     (fun _ v ->
-      List.iter (fun (p, regs) -> if v.start < p && p <= v.finish then v.forbidden <- List.rev_append regs v.forbidden) !clobber_points)
+      List.iter
+        (fun (p, regs) ->
+          if v.start < p && p <= v.finish then v.forbidden <- List.rev_append (List.filter (fun r -> not (is_moved_into v p r)) regs) v.forbidden)
+        !clobber_points)
     intervals;
+  (* Each value an into_fixed move ends: the register it is moved to, its
+     hint where no move's is. *)
+  let target_hints = Hashtbl.create 16 in
+  Hashtbl.iter (fun p (r, source) -> match Hashtbl.find_opt intervals source with Some v when v.finish = p -> Hashtbl.replace target_hints source r | _ -> ()) moves_into;
   (* Each move's source, by its destination and place: the hint. *)
   let hints = Hashtbl.create 64 and fixed_hints = Hashtbl.create 16 in
   Array.iteri
@@ -159,11 +177,16 @@ let allocated (s : Select.selected) : allocation =
       active := List.filter (fun (a : interval) -> a.finish > v.start) !active;
       let taken = Long_lists.map machine_register !active in
       let free = List.filter (fun r -> not (List.mem r taken) && not (List.mem r v.forbidden)) allocatable in
+      (* The hints in order: its defining move's source's register, the
+         fixed register it is moved from, the fixed one it is moved to. *)
+      let is_free r : bool = List.mem r free in
       let hinted =
-        match Hashtbl.find_opt hints (v.register, v.start), Hashtbl.find_opt fixed_hints (v.register, v.start) with
-        | Some src, _ -> (match Hashtbl.find_opt placed src with Some (Machine r) when List.mem r free -> Some r | _ -> None)
-        | None, Some r when List.mem r free -> Some r
-        | None, _ -> None
+        match Option.bind (Hashtbl.find_opt hints (v.register, v.start)) (Hashtbl.find_opt placed) with
+        | Some (Machine r) when is_free r -> Some r
+        | _ -> (
+            match Hashtbl.find_opt fixed_hints (v.register, v.start) with
+            | Some r when is_free r -> Some r
+            | _ -> (match Hashtbl.find_opt target_hints v.register with Some r when is_free r -> Some r | _ -> None))
       in
       let crossings = crossed v in
       let choice =

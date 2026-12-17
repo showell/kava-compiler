@@ -36,6 +36,7 @@ type machine = {
   clobbers : Register.t list;  (* fixed registers it writes, or reads (a parameter's, a call's result): no other value is in them across it *)
   move : (int * int) option;  (* destination, source *)
   fixed_source : (int * Register.t) option;  (* destination, the fixed register it is moved from: a hint as [move] is *)
+  moves_into : (Register.t * int) option;  (* a move into a fixed register from a virtual one, its source free to sit there already *)
   is_call : bool;  (* a kava function's call: every caller-saved register spoilt *)
   emit : (int -> Register.t) -> X86_instr.t;
 }
@@ -47,7 +48,15 @@ type machine_block = { label : string; depth : int; code : machine list; success
    words its calls' stack arguments take at the bottom of its frame. *)
 type selected = { blocks : machine_block list; stubs : Assembly.item list; texts : Assembly.item list; registers : int; outgoing : int }
 
-let instruction ?(uses = []) ?(defs = []) ?(clobbers = []) ?move ?fixed_source ?(is_call = false) emit = { uses; defs; clobbers; move; fixed_source; is_call; emit }
+let instruction ?(uses = []) ?(defs = []) ?(clobbers = []) ?move ?fixed_source ?moves_into ?(is_call = false) emit =
+  { uses; defs; clobbers; move; fixed_source; moves_into; is_call; emit }
+
+(* [r] = [v], a move into a fixed register (an argument's, rax for a
+   result or a dividend, rcx for a shift's count): [r] clobbered for every
+   other value live across it, while [v], when this is its last read, may
+   sit in [r] already, so the move is no instruction (Allocate's
+   moves_into rule, the x22 review's Q1). *)
+let into_fixed r v = instruction ~uses:[ v ] ~clobbers:[ r ] ~moves_into:(r, v) (fun m -> Mov_rr (r, m v))
 let fixed i = instruction (fun _ -> i)
 
 (* The pinned range-test constants (docs/X86.md's overflow check): r14 =
@@ -238,7 +247,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 let shift s =
                   match b with
                   | Virtual r ->
-                      emit (instruction ~uses:[ r ] ~clobbers:[ Register.Rcx ] (fun m -> Mov_rr (Register.Rcx, m r)));
+                      emit (into_fixed Register.Rcx r);
                       emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Shift32_cl (s, m d)))
                   | Immediate n ->
                       let count = Int32.to_int n land 31 in
@@ -259,10 +268,10 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (sign_extended d)
             | Remainder (d, a, b) ->
                 let d = Ir.integer_number d and a = Ir.integer_number a and b = Ir.integer_number b in
-                emit (instruction ~uses:[ a ] ~clobbers:[ Register.Rax ] (fun m -> Mov_rr (Register.Rax, m a)));
+                emit (into_fixed Register.Rax a);
                 emit (instruction ~clobbers:[ Register.Rdx ] (fun _ -> Cqo));
                 emit (instruction ~uses:[ b ] ~clobbers:[ Register.Rax; Register.Rdx ] (fun m -> Idiv (m b)));
-                emit (instruction ~defs:[ d ] (fun m -> Mov_rr (m d, Register.Rdx)))
+                emit (instruction ~defs:[ d ] ~fixed_source:(d, Register.Rdx) (fun m -> Mov_rr (m d, Register.Rdx)))
             | Integer_of_boolean (d, b) -> emit (move (Ir.integer_number d) (Ir.boolean_number b))
             | Integer_select { destination; test; yes; no } ->
                 let d = Ir.integer_number destination and t = Ir.boolean_number test and y = Ir.integer_number yes in
@@ -319,11 +328,11 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                     emit (fixed (Jcc (E, target))))
             | Print_integer v ->
                 let v = Ir.integer_number v in
-                emit (instruction ~uses:[ v ] ~clobbers:[ Register.Rdi ] (fun m -> Mov_rr (Register.Rdi, m v)));
+                emit (into_fixed Register.Rdi v);
                 emit (fixed (Call "rt.print_i64"))
             | Print_boolean v ->
                 let v = Ir.boolean_number v in
-                emit (instruction ~uses:[ v ] ~clobbers:[ Register.Rdi ] (fun m -> Mov_rr (Register.Rdi, m v)));
+                emit (into_fixed Register.Rdi v);
                 emit (fixed (Call "rt.print_boolean"))
             | Print_text s ->
                 let l = text_label s in
@@ -345,7 +354,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 List.iteri
                   (fun k v -> emit (instruction ~uses:[ v ] (fun m -> Store (X86_instr.at ~displacement:(Int32.of_int (8 * k)) Register.Rsp, m v))))
                   on_stack;
-                List.iteri (fun k v -> let a = List.nth argument_registers k in emit (instruction ~uses:[ v ] ~clobbers:[ a ] (fun m -> Mov_rr (a, m v)))) in_registers;
+                List.iteri (fun k v -> emit (into_fixed (List.nth argument_registers k) v)) in_registers;
                 emit (instruction ~is_call:true (fun _ -> Call callee));
                 Option.iter
                   (fun d ->
@@ -362,7 +371,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           | Exit -> emit (fixed (Jmp "rt.exit")); []
           | Return value ->
               Option.iter
-                (fun v -> let v = Ir.register_number v in emit (instruction ~uses:[ v ] ~clobbers:[ Register.Rax ] (fun m -> Mov_rr (Register.Rax, m v))))
+                (fun v -> emit (into_fixed Register.Rax (Ir.register_number v)))
                 value;
               if following <> None then emit (fixed (Jmp (return_label part)));
               []
