@@ -4,7 +4,7 @@ module S = Reader_state
 
 (* A type argument on `new C` for a class: refused at its `<`. *)
 let class_type_argument_refusal made =
-  "a type argument on `new` is read for `Map` and `Set`; an instance of `" ^ made ^ "` has its class's type, so write `new " ^ made ^ "(...)`"
+  "a type argument on `new` is read for `Map`, `Set` and `Array`; an instance of `" ^ made ^ "` has its class's type, so write `new " ^ made ^ "(...)`"
 
 let annotation st ~is_proved : Check_texts.typed =
   let at = S.at st in
@@ -18,18 +18,31 @@ let annotation st ~is_proved : Check_texts.typed =
   S.set_place st read.next;
   { shape; written }
 
-(* `new Map<K, V>(...)` or `new Set<T>(...)`, the reader at the `Map` or
-   `Set`: the type it is made as, read as the type `Map<K, V>` written
-   there is (Type_syntax), its type argument deleted in both modes, and the
+(* `new Map<K, V>(...)`, `new Set<T>(...)` or `new Array<T>(n)`, the reader
+   at the `Map`, `Set` or `Array`: the type it is made as, read as the type
+   `Map<K, V>` written there is (Type_syntax), an Array's as `T[]`, its type argument deleted in both modes, and the
    reader past it. In ordinary code it is a fact for the typing pass; in a
    ghost's or a clause's code it is drafted, as an annotation there is. Any
    other class takes no type argument: its instance's type is its class. *)
 let made_type st ~made =
   let at = S.at st in
-  match made with
-  | "Map" | "Set" ->
-    let read = match Type_syntax.shape_at (S.tokens st) at with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
-    (match read.shape with Map_of _ | Set_of _ -> () | _ -> S.refuse_at st read.next ("expected `(` after `new " ^ made ^ "`'s type argument"));
+  let tokens = S.tokens st in
+  let shape_read =
+    match made with
+    | "Map" | "Set" ->
+      let read = match Type_syntax.shape_at tokens at with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
+      (match read.shape with Map_of _ | Set_of _ -> () | _ -> S.refuse_at st read.next ("expected `(` after `new " ^ made ^ "`'s type argument"));
+      Some read
+    (* `new Array<T>`: its item type, `T` written as any type is; the array
+       is a `T[]`. `Array<T>` is read here alone: a type is written `T[]`. *)
+    | "Array" ->
+      let item = match Type_syntax.shape_at tokens (Tokens.plus at 2) with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
+      if (Tokens.get tokens item.next).kind <> Punct ">" then S.refuse_at st item.next "expected `>` to close `new Array`'s item type: `new Array<i64>(n).fill(0)`";
+      Some { Type_syntax.shape = Array_of item.shape; next = Tokens.next item.next }
+    | _ -> None
+  in
+  match shape_read with
+  | Some read ->
     let shape = Type_aliases.resolved (S.aliases st) read.shape in
     let written = S.one_line st { first = at; past = read.next } in
     S.delete_in_both st { first = Tokens.next at; past = read.next };
@@ -37,7 +50,7 @@ let made_type st ~made =
       S.record st (fun b -> { b with typed_makes = { made_offset = Tokens.start_offset (S.tokens st) at; shape; written } :: b.typed_makes })
     else S.record st (fun b -> { b with drafted = { addition = Type_annotation { written }; index = at } :: b.drafted });
     S.set_place st read.next
-  | _ ->
+  | None ->
     S.advance st;
     S.refuse st (class_type_argument_refusal made)
 

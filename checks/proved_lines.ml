@@ -47,6 +47,7 @@ let trap_text (trap : Trap.t) =
     | Item_trap Indexed -> ("Indexed", "-")
     | Item_trap Stored -> ("Stored", "-")
     | Item_trap Missing -> ("Missing", "-")
+    | Made_length -> ("Made_length", "-")
   in
   place trap.position ^ "\t" ^ kind ^ "\t" ^ last
 

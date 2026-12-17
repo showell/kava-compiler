@@ -160,6 +160,9 @@ and plain_expression w (e : expression) =
   (* A Map or a Set made in a pass would be handed back at its jump back
      while a holder may outlive it: off the list. *)
   | New _ when Map_forms.is_made e -> met w Off_list
+  (* `new Array(n).fill(v)`: a new array of scalars, as an array literal. *)
+  | Call { callee = Member { receiver = New (Name ("Array", Global _, _), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; _ } ->
+      each [ length; filler ]
   | Call { callee = Member { receiver; key = "push" | "unshift" | "lastIndexOf" | "join" | "slice" | "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } ->
       expression w receiver;
       elements arguments

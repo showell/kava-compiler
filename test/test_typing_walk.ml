@@ -452,7 +452,7 @@ let () =
     "kava: type: `\"b\"` is string, and the Map<string, i64>'s value is i64: type the Map<string, i64>'s value as `string` (line 2, column 6)";
   same_text "a class's type argument on `new` is refused at its `<`"
     (outcome "class C {\n  n: i64 = 0;\n}\nconst c = new C<i64>();\nconsole.log(c.n);\n")
-    "kava: a type argument on `new` is read for `Map` and `Set`; an instance of `C` has its class's type, so write `new C(...)` (line 4, column 16)";
+    "kava: a type argument on `new` is read for `Map`, `Set` and `Array`; an instance of `C` has its class's type, so write `new C(...)` (line 4, column 16)";
   same_text "near miss: the class's `new` with none is read" (outcome "class C {\n  n: i64 = 0;\n}\nconst c = new C();\nconsole.log(c.n);\n") "ok";
   same_text "near miss: the comparison in parentheses is read as JavaScript reads it" (outcome "const b = (new Set()) < 3;\nconsole.log(b);\n") "ok";
   same_text "near miss: at a typed place, the comparison is typing's to refuse" (outcome "const b: boolean = (new Set()) < 3;\nconsole.log(b);\n")

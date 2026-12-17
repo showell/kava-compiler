@@ -4,7 +4,7 @@ type subject = Unnamed | Named of string | Written of Ast.expression
 
 type described = Described_shape of Kava_types.shape | Described_literal | Described_unassigned | Described_untyped
 
-type made = Made_map | Made_set
+type made = Made_map | Made_set | Made_array
 
 type unknowing =
   | Fits_no_type
@@ -13,6 +13,7 @@ type unknowing =
   | Is_function
   | Is_instance
   | Unproved_instance
+  | Array_holes  (* `new Array(n)` not filled: its items are holes *)
   | Destructuring
   | Given_by_pattern
   | Bound_by_pattern

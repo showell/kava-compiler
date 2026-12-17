@@ -126,6 +126,8 @@ oracles/wasm/extra/argv-one.kava	18204 bytes, md5 11467f4a139730a9658e66811e7117
 oracles/wasm/extra/argv-several.kava	19043 bytes, md5 5dde56c85e165d35f6b5b34ad75161b1
 oracles/wasm/extra/array-edges.kava	24642 bytes, md5 64c2fc21ceb45ccc6926669d29463368
 oracles/wasm/extra/array-empty-typed.kava	19184 bytes, md5 248645ca72e95199b2bffc9358366f7f
+oracles/wasm/extra/array-fill-length-trap.kava	17730 bytes, md5 c71244c63b39322c6e00668dcf7536a6
+oracles/wasm/extra/array-fill.kava	20896 bytes, md5 212e8e7306149adbc033a9805feb4245
 oracles/wasm/extra/array-loops-nested.kava	19516 bytes, md5 32a2310f8a2dd99490c5ebf1a2a6292d
 oracles/wasm/extra/array-methods.kava	26988 bytes, md5 191fdf2785c6ed2314284c1e72853771
 oracles/wasm/extra/array-store-order.kava	19122 bytes, md5 741a03c37995cb052949ce75d3fc0485

@@ -42,6 +42,7 @@ type messages =
   | Conversion_message of { before : string; after : string }  (* toI32, toI64 *)
   | Outside_message of string  (* an item's read or store *)
   | Missing_message of string  (* a Map's `get` or `take` *)
+  | Length_message of string  (* `new Array(n).fill(v)`'s length *)
   | Silent  (* wrapI32, and a conversion that keeps its value: nothing printed *)
 
 (* A trap's messages, in [file]. *)

@@ -244,6 +244,21 @@ let item_checked e census (trap : Trap.t) ~array ~index =
    | _ -> failwith "lowering bug: an item check on a trap of no item read or store");
   trapped_when e message
 
+(* `new Array(n).fill(v)`'s length, checked by [trap]: the i64 in local
+   [length] past 2^32 - 1, compared unsigned, so a negative length is past
+   it too: JavaScript's RangeError for a length no array has. Leaves
+   nothing. *)
+let length_checked e census (trap : Trap.t) ~length =
+  recorded census trap Checked;
+  let message = match census.messages trap with
+    | Trap_texts.Length_message text -> text
+    | _ -> failwith "lowering bug: an array length trap with no length message"
+  in
+  local_get e length;
+  add e (Wasm_instr.I64_const 4294967295L);
+  numeric e Numeric_op.I64_gt_u;
+  trapped_when e message
+
 (* The positions in the code of what item_read_guarded wrote: the whole
    read from [start] to [stop], and in it the cold trap call from
    [cold_start] (its if) to [cold_stop] (past its end) and the item's
@@ -305,5 +320,5 @@ let is_lowered (operation : Trap.operation) : bool =
   match operation with
   | Kept _ -> true
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _) -> true
-  | Item_trap (Indexed | Stored | Missing) -> true
+  | Item_trap (Indexed | Stored | Missing) | Made_length -> true
   | Integer_trap (Powered, _) -> false

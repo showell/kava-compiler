@@ -252,6 +252,15 @@ and plain_expression facts own ~at (e : expression) =
        | Some k, None when is_bare_number no && not (is_numeric k) -> refuse "a conditional whose arms are values of different kinds" at
        | None, Some k when is_bare_number yes && not (is_numeric k) -> refuse "a conditional whose arms are values of different kinds" at
        | _ -> ())
+  (* `new Array(n).fill(v)` (Typing_walk.array_filled): made here when its
+     items are scalars, laid out in place (Item_layout); any other is
+     refused by name. *)
+  | Call { callee = Member { receiver = New (Name ("Array", Global _, _), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; position; _ } -> (
+      expression facts own ~at length;
+      expression facts own ~at filler;
+      match Node_kinds.natural facts e with
+      | Some (Value_kind.Array (Number | Whole _ | Boolean)) -> ()
+      | _ -> refuse "an array filled with strings, arrays or objects (`new Array<T>(n).fill(v)` of scalars is)" (Some position))
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ }
     when Program_facts.Binding_table.mem facts.functions binding ->
       arguments_checked facts own ~at:(Some position) arguments;
@@ -732,7 +741,7 @@ let trap_named (trap : Trap.t) =
   match trap.operation with
   | Integer_trap (Powered, _) -> "an integer's `**` and its trap"
   | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Converted | Divided | Floored | Wrapped | Absolute), _)
-  | Item_trap (Indexed | Stored | Missing) | Kept _ ->
+  | Item_trap (Indexed | Stored | Missing) | Made_length | Kept _ ->
       "a trap the lowering checks (a bug in Lower_traps.is_lowered)"
 
 (* The program's first refusal in written order, then its first trap of

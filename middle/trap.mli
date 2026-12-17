@@ -47,6 +47,7 @@ type operation =
   | Integer_trap of integer_operation * Kava_integers.integer_type
   | Kept of kept_type  (* a conversion that keeps its value: widening, or to its own type *)
   | Item_trap of item_operation
+  | Made_length  (* `new Array(n).fill(v)`'s n outside 0 to 2^32 - 1, JavaScript's RangeError *)
 
 (* Where a trap's texts and patches anchor: the F6 span of the node it
    wraps, and the token a message quotes (F3), per the U6-U9 design's 2.4

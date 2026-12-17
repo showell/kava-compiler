@@ -74,7 +74,7 @@ let trap_edits tokens (trap : Trap.t) =
   | Integer_trap (Divided, _) -> division_edits tokens (token_index tokens trap.position) ~rounding:"trunc"
   | Integer_trap (Floored, _) -> division_edits tokens (token_index tokens trap.position) ~rounding:"floor"
   | Integer_trap (Wrapped, _) -> wrap_edits tokens (token_index tokens trap.position)
-  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Absolute | Powered), _) | Item_trap _ -> []
+  | Integer_trap ((Overflow | Remainder | Negated | Compound _ | Stepped _ | Absolute | Powered), _) | Item_trap _ | Made_length -> []
 
 let strip_edits tokens traps = Long_lists.concat_map (trap_edits tokens) traps
 

@@ -6,6 +6,8 @@ argv-one.kava
 argv-several.kava
 array-edges.kava
 array-empty-typed.kava
+array-fill-length-trap.kava
+array-fill.kava
 array-loops-nested.kava
 array-methods.kava
 array-store-order.kava

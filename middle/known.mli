@@ -20,7 +20,7 @@ type subject = Unnamed | Named of string | Written of Ast.expression
 type described = Described_shape of Kava_types.shape | Described_literal | Described_unassigned | Described_untyped
 
 (* The kind of collection made with no declared type. *)
-type made = Made_map | Made_set
+type made = Made_map | Made_set | Made_array
 
 (* Why a value's type isn't known: a tag with its data, as the Roc's
    Unknowing, each renamed to say what it is. Typing_texts.reason writes
@@ -32,6 +32,7 @@ type unknowing =
   | Is_function
   | Is_instance
   | Unproved_instance
+  | Array_holes  (* `new Array(n)` not filled: its items are holes *)
   | Destructuring
   | Given_by_pattern
   | Bound_by_pattern

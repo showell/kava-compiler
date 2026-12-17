@@ -48,7 +48,7 @@ let passed ~file tokens (trap : Middle.Trap.t) =
   match Middle.Trap_texts.messages ~file tokens trap with
   | Silent -> Nothing_passed
   | Conversion_message _ -> Place_alone place
-  | Overflow_message _ | Remainder_messages _ | Division_messages _ | Power_messages _ | Outside_message _ | Missing_message _ ->
+  | Overflow_message _ | Remainder_messages _ | Division_messages _ | Power_messages _ | Outside_message _ | Missing_message _ | Length_message _ ->
     Quoted_and_place (Middle.Check_texts.string_literal (Middle.Trap_texts.quoted_text quoted) ^ ", " ^ place)
 
 let is_digits text : bool = text <> "" && String.for_all (fun c -> c >= '0' && c <= '9') text
@@ -143,7 +143,7 @@ let checked_builds folder =
 (* Whether a printed line is one of [messages]. *)
 let is_message line (messages : Middle.Trap_texts.messages) : bool =
   match messages with
-  | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text -> line = text
+  | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text | Length_message text -> line = text
   | Division_messages { overflow; zero } -> line = overflow || line = zero
   | Power_messages { overflow; negative } -> line = overflow || line = negative
   | Conversion_message { before; after } ->

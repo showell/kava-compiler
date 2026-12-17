@@ -214,7 +214,7 @@ let () =
     "`Number` has no known type (it is a builtin), and `m` is number: `Number` is a builtin kava gives no type: write a number value in its place";
   let array_call = call (name "Array") [ integer 3.0 ] in
   same_text "a global with no known answer" (refusal ~text:(spelled array_call) (Known.unknown (Written array_call) (Unanswered "Array")) "`xs`" (Array_of (Whole I64)))
-    "`Array(3)` has no known type (it has no known type: `Array` has no known answer), and `xs` is i64[]: annotate where `Array(3)` comes from as `i64[]`";
+    "`Array(3)` has no known type (it has no known type: `Array` has no known answer), and `xs` is i64[]: make it filled, with its item type: `new Array<i64>(n).fill(v)`";
   let sqrt_call = call (member (name "Math") "sqrt") [ name "n" ] in
   same_text "Math on an i64, for a number place" (refusal ~text:(spelled sqrt_call) (Known.unknown (Written sqrt_call) (Math_on_i64 "sqrt")) "`r`" Number)
     "`Math.sqrt(n)` has no known type (it is `Math.sqrt` on an i64, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code), and `r` is number: convert it to its type where it comes from: `toNumber(...)` of a number, or annotate its source as `number`";

@@ -614,6 +614,12 @@ and plain_value st u (e : expression) : int option =
     when Program_facts.is_comparator facts binding ->
       ignore (value st u receiver);
       None
+  (* `new Array(n).fill(v)`: a new array of scalars (Lower_refusals refuses
+     any other), made as an array literal is. *)
+  | Call { callee = Member { receiver = New (Name ("Array", Global _, _), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; position; _ } ->
+      ignore (value st u length);
+      ignore (value st u filler);
+      Some (site st u Array_literal ~position:(Some position) e ~keys:[])
   (* An array's slice: a new array whose items are the receiver's, shared. *)
   | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single b ]; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
@@ -1182,6 +1188,7 @@ let site_number t (e : expression) =
   | Call { callee = Member { key; _ }; position; _ }
     when (match Receiver_writes.of_method key with Some { grows = Always; _ } -> true | _ -> false) -> (
       match at Grown position with Some n -> Some n | None -> at Collection_grown position)
+  | Call { callee = Member { receiver = New _; key = "fill"; _ }; position; _ } -> at Array_literal position
   | Call { callee = Member { key = "join"; _ }; position; _ } -> at Joined position
   | Call { callee = Member { key = "slice"; _ }; position; _ } -> (
       match at Sliced position with Some n -> Some n | None -> at Array_sliced position)

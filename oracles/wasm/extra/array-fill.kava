@@ -1,0 +1,30 @@
+// An array of n items made filled, `new Array<T>(n).fill(v)`, as
+// TypeScript writes it: its item type written or its place's, its length
+// an i32, an i64 or a literal; integers, numbers and booleans; returned,
+// stored into after, walked, and made anew in a loop (each pass's freed).
+function zeros(n: i32): i64[] {
+  return new Array<i64>(n).fill(0);
+}
+const sevens = new Array<i64>(3).fill(7);
+console.log(sevens[0], sevens[2], sevens.length);
+const halves: number[] = new Array(3).fill(0.5);
+console.log(halves[0] + halves[1] + halves[2]);
+const seen = new Array<boolean>(5).fill(false);
+seen[2] = true;
+console.log(seen[1], seen[2], seen.length);
+const counts = new Array<i32>(4).fill(0);
+for (let i: i32 = 0; i < 10; i++) {
+  counts[i % 4] = counts[i % 4] + 1;
+}
+for (const c of counts) {
+  console.log(c);
+}
+let total: i64 = 0;
+for (let round: i32 = 0; round < 50; round++) {
+  const row = zeros(100);
+  row[round] = 1;
+  for (const x of row) {
+    total = total + x;
+  }
+}
+console.log(total, zeros(0).length);
