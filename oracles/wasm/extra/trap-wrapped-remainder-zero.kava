@@ -1,0 +1,17 @@
+// A zero divisor kept as a counter's (Wrapped_remainders): the `%` traps
+// where it always did, with its message and place, the first time a trip
+// reaches it, after two trips that `continue` before it.
+function walk(n: i64): void {
+  for (let i: i64 = 0; i < 5; i++) {
+    console.log(`trip ${i}`);
+    if (i < 2) continue;
+    console.log(i % n);
+  }
+}
+
+function main(): void {
+  const xs: i64[] = [];
+  walk(xs.length);
+}
+
+main();

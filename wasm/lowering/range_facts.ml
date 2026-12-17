@@ -105,6 +105,7 @@ type t = {
   ranges : range option Program_facts.Node_table.t;  (* each expression's range, found once *)
   sites : (int * site, range) Hashtbl.t;
   items : range Bindings.t;  (* each for-of's name over a Constant_arrays array: its items' hull *)
+  afar : unit Bindings.t;  (* the bindings some function writes that it doesn't declare (written_afar) *)
 }
 
 (* A binding's integer type, from its declaring name's shape. *)
@@ -277,16 +278,24 @@ let writes_by_local (statements : statement list) =
   Bindings.filter_map_inplace (fun binding w -> if Bindings.mem declared binding then Some w else None) writes;
   writes
 
+(* Whether [binding] is a local only its own function's code writes: no
+   top-level binding (a function the code calls could write one), and none
+   another function writes (written_afar: a closure's write of it). So no
+   call can move it. The one test of a loop's owned index: step_range's,
+   and Wrapped_remainders' index and divisor. *)
+let is_own_local t binding : bool =
+  (not (Program_facts.Binding_table.mem t.facts.top_level binding)) && not (Bindings.mem t.afar binding)
+
 (* The range a loop's step leaves, where its test bounds it (the header's
    allow-list); None where it doesn't. *)
-let step_range t afar (loop : Stepped_loops.t) =
+let step_range t (loop : Stepped_loops.t) =
   let facts = t.facts in
   let integer_test =
     match loop.test with
     | Binary { left; right; _ } -> Node_kinds.compared facts left right = Node_kinds.Compared Value_kind.I64
     | _ -> false
   in
-  let own = not (Program_facts.Binding_table.mem facts.top_level loop.index) && not (Bindings.mem afar loop.index) in
+  let own = is_own_local t loop.index in
   match integer_test && own, binding_type_range facts loop.index, expression_range t loop.limit with
   | true, Some index, Some limit -> (
       match loop.bound, loop.direction with
@@ -321,8 +330,8 @@ let meet a b = { low = max a.low b.low; high = min a.high b.high }
    functions' writes, one for the sites and the loops. *)
 let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statements : statement list) : t =
   let writes = writes_by_local statements in
-  let t = { facts; writes; locals = Bindings.create 64; ranges = Program_facts.Node_table.create 256; sites = Hashtbl.create 64; items = item_ranges arrays statements } in
   let afar = written_afar statements in
+  let t = { facts; writes; locals = Bindings.create 64; ranges = Program_facts.Node_table.create 256; sites = Hashtbl.create 64; items = item_ranges arrays statements; afar } in
   (* Each key's node, met before its range is written: a second node at
      one key stops the walk (the same node met again, a loop's step, meets
      its ranges). *)
@@ -351,7 +360,7 @@ let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statemen
       | Tree_nodes.A_statement s -> (
           match Stepped_loops.of_loop s with
           | Some loop -> (
-              match step_site loop.step, step_range t afar loop with
+              match step_site loop.step, step_range t loop with
               | Some (key, node), Some r -> owned key node; proved key r
               | _ -> ())
           | None -> ())

@@ -1,0 +1,63 @@
+// Wrapped_remainders: `i % n` kept as a counter that wraps, at each edge
+// of its rule, every answer the `%`'s: i from 0, from 5 and from an
+// unknown start at least 0; n of 1, 3, negative and larger than the trip;
+// a while whose `continue` skips the step (and the counter's step with
+// it); an outer loop entering the inner one again with n changed; a
+// function holding such a loop, inlined twice (each copy its own
+// counter), once with a literal argument; a loop Loop_spans proves, its
+// fast and checked copies each with its counter; and two remainders by
+// one n sharing a counter.
+function sums(n: i64, start: i64, count: i64): i64 {
+  let t: i64 = 0;
+  for (let i: i64 = 0; i < count; i++) t = t * 3 + i % n;
+  let u: i64 = 0;
+  for (let i: i64 = 5; i < count; i++) u = u * 3 + i % n;
+  return t * 1000 + u + start;
+}
+
+function cycled(n: i64): i64 {
+  let s: i64 = 0;
+  for (let j: i64 = 0; j < 12; j++) s = s * 2 + j % n + j % n;
+  return s;
+}
+
+function main(): void {
+  console.log(sums(1, 0, 9), sums(3, 0, 9), sums(-4, 0, 9), sums(100, 0, 9), sums(-100, 0, 9));
+  const xs: i64[] = [4, 8, 15, 16, 23, 42];
+  const n: i64 = xs.length - 2;
+  // An unknown start at least 0: an array's length.
+  let w: i64 = 0;
+  for (let i: i64 = xs.length; i < 30; i++) w = w * 2 + i % n;
+  console.log(w);
+  // A while: a `continue` before the step skips it once.
+  let i: i64 = 0;
+  let skipped: boolean = false;
+  let line: string = "";
+  while (i < 11) {
+    if (i % n === 2 && !skipped) {
+      skipped = true;
+      line = line + "skip ";
+      continue;
+    }
+    line = line + `${i % n} `;
+    i = i + 1;
+  }
+  console.log(line);
+  // An outer loop: the inner loop entered again with n changed.
+  let outer: string = "";
+  for (let k: i64 = 1; k <= 4; k++) {
+    const d: i64 = k * 2 - 5;
+    let v: i64 = 0;
+    for (let j: i64 = 0; j < 7; j++) v = v * 10 + j % d;
+    outer = outer + `${d}:${v} `;
+  }
+  console.log(outer);
+  // Inlined twice, once with a literal argument.
+  console.log(cycled(5), cycled(n), cycled(-7));
+  // A loop Loop_spans proves: its index reads xs.
+  let p: i64 = 0;
+  for (let j: i64 = 0; j < xs.length; j++) p = p * 7 + xs[j] + j % n;
+  console.log(p);
+}
+
+main();

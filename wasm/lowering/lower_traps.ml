@@ -274,6 +274,22 @@ let divided_recorded e census (trap : Trap.t) ~constant_divisor =
   recorded census trap (if is_written census trap None then Checked else Elided);
   division_instructions e census trap ~constant_divisor
 
+(* A `%` Wrapped_remainders keeps as a counter: its zero test as the
+   division would write it ([divisor] pushes n; n == 0 traps with the
+   `%`'s message), recorded Checked, or Elided where its plan writes no
+   test, as is_written answers for the `%` itself; then the counter's
+   local, which holds the remainder. *)
+let wrapped_remainder e census (trap : Trap.t) ~divisor ~counter =
+  if is_written census trap (Some Ast.Remainder) then begin
+    recorded census trap Checked;
+    let _, zero = division census trap in
+    divisor ();
+    numeric e Numeric_op.I64_eqz;
+    trapped_when e zero
+  end
+  else recorded census trap Elided;
+  local_get e counter
+
 (* toI32 or toI64 of the f64 on the stack: whole and in range, else the
    trap with its value; left as an i64. *)
 let converted_checked e census trap =

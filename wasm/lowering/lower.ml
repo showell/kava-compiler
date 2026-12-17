@@ -80,6 +80,7 @@ type shared = {
   inlining : Inlining.t;  (* which calls are written as copies (Inlining's decision) *)
   unrolled : Unrolled_loops.t;  (* which for-ofs are written once per item (Unrolled_loops' decision) *)
   values : Value_records.t;  (* which records are kept as slots (Value_records' decision) *)
+  wrapped : Wrapped_remainders.t;  (* which loop index remainders are kept as counters (Wrapped_remainders' decision) *)
 }
 
 (* The module's fixed indexes (Program_module's header): the imports
@@ -105,7 +106,7 @@ let sort_index (shared : shared) binding =
   | Some order -> shared.start_index + 1 + List.length shared.facts.function_order + (2 * order)
   | None -> invalid_arg "Lower: a sort of no lifted comparator"
 
-let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values =
+let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped =
   let start_index = Module_imports.start_index ~exported:(Program_facts.is_exported facts) in
   {
     facts;
@@ -129,6 +130,7 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values =
     inlining;
     unrolled;
     values;
+    wrapped;
     boxed_kinds =
       (let kinds = Hashtbl.create 8 in
        Option.iter
@@ -195,6 +197,10 @@ type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t op
    when it is the copy's last statement (Inlining's Falls_through). *)
 type return_to = Function_end | Copy_end of { exit : Code.Label.t option; kind : Value_kind.t option; slots : (int * Value_kind.t) list option }
 
+(* A counter Wrapped_remainders keeps, in the loop being lowered: its
+   loop's step, its divisor, and its two locals, |n| and the remainder. *)
+type counter = { step : expression; divisor : Binding.t; magnitude : int; remainder : int }
+
 type context = {
   shared : shared;
   code : Code.t;
@@ -217,6 +223,7 @@ type context = {
   mutable unrolled_copies : int;  (* how many unrolled for-ofs' copies (Unrolled_loops) enclose the code being lowered *)
   flat : (int * Value_kind.t) list B.t;  (* a flat binding's slots: its locals, in Inline_layout's order (Value_records) *)
   flat_result : Value_kind.t list option;  (* the slots' kinds of a function that answers a value record's slots *)
+  mutable counters : counter list;  (* the enclosing loops' counters (Wrapped_remainders), innermost first *)
 }
 
 let add ctx instruction = Code.add ctx.code instruction
@@ -1362,6 +1369,20 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       known ctx ~kind:Value_kind.F64 from;
       read_call ctx String_reads.index_of_routine;
       Some Value_kind.I64
+  (* A loop index's remainder kept as a counter (Wrapped_remainders): the
+     zero test as the `%` writes it, then the counter. *)
+  | Binary { operator = Remainder; right; position; _ } when Wrapped_remainders.kept ctx.shared.wrapped e <> None ->
+      let step, n = Option.get (Wrapped_remainders.kept ctx.shared.wrapped e) in
+      let c =
+        match List.find_opt (fun (c : counter) -> c.step == step && Binding.compare c.divisor n = 0) ctx.counters with
+        | Some c -> c
+        | None -> invalid_arg "Lower: a kept remainder outside its loop's lowering"
+      in
+      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Remainder, _) -> true | _ -> false in
+      (match trap_found ctx position ~is_wanted with
+       | Some trap -> Lower_traps.wrapped_remainder (emitter ctx) ctx.shared.census trap ~divisor:(fun () -> known ctx ~kind:Value_kind.I64 right) ~counter:c.remainder
+       | None -> invalid_arg "Lower: a kept remainder with no trap");
+      Some Value_kind.I64
   | Binary { operator; left; right; position; _ } ->
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
       (* A number's operand may be an i32, which kava widens exactly. *)
@@ -2406,7 +2427,7 @@ and collection_walk ctx ({ pattern; body; labels; _ } : for_of_loop) (walk : Map
 
 and plain_statement ctx (s : statement) =
   match s with
-  | Expression e -> with_frees ctx s (fun () -> statement_expression ctx e)
+  | Expression e -> with_frees ctx s (fun () -> statement_expression ctx e; counters_stepped ctx e)
   | Declare (_, declarators) ->
       with_frees ctx s @@ fun () ->
       List.iter
@@ -2718,6 +2739,7 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
    false), the body in a continue block, the update, the test after, then
    back to the top. *)
 and loop_placed ctx s ~labels ~test_first ~body ~update ~test_after =
+  let entered = counters_entered ctx s in
   let mark = pass_marked ctx s in
   let exit_label = Code.block ctx.code Block_type.Empty in
   let top = Code.loop ctx.code Block_type.Empty in
@@ -2727,14 +2749,73 @@ and loop_placed ctx s ~labels ~test_first ~body ~update ~test_after =
   statement ctx body;
   ctx.loops <- List.tl ctx.loops;
   Code.end_ ctx.code continue_label;
-  Option.iter (statement_expression ctx) update;
+  Option.iter (fun u -> statement_expression ctx u; counters_stepped ctx u) update;
   pass_ended ctx mark;
   (match test_after with
    | Some test -> tested ctx test; Code.br_if ctx.code top
    | None -> Code.br ctx.code top);
   Code.end_ ctx.code top;
   Code.end_ ctx.code exit_label;
-  pass_exited ctx mark
+  pass_exited ctx mark;
+  ctx.counters <- entered
+
+(* A loop's counters (Wrapped_remainders) made at its entry, after a for
+   loop's init: m = |n| and r = (m == 0 ? 0 : i % m), neither able to trap;
+   pushed on ctx.counters. The counters as they were, to put back after
+   the loop. *)
+and counters_entered ctx s =
+  let before = ctx.counters in
+  let step = match s with For { update = Some u; _ } -> Some u | While { body = Block_statement { statements; _ }; _ } -> (match List.rev statements with Expression u :: _ -> Some u | _ -> None) | _ -> None in
+  Option.iter
+    (fun step ->
+      List.iter
+        (fun (w : Wrapped_remainders.counter) ->
+          let magnitude = new_typed_local ctx Value_type.I64 and remainder = new_typed_local ctx Value_type.I64 in
+          let n = new_typed_local ctx Value_type.I64 in
+          known ctx ~kind:Value_kind.I64 w.divisor_read;
+          local_set ctx n;
+          add ctx (Wasm_instr.I64_const 0L);
+          local_get ctx n;
+          numeric ctx Numeric_op.I64_sub;
+          local_get ctx n;
+          local_get ctx n;
+          add ctx (Wasm_instr.I64_const 0L);
+          numeric ctx Numeric_op.I64_lt_s;
+          add ctx Wasm_instr.Select;
+          local_set ctx magnitude;
+          local_get ctx magnitude;
+          numeric ctx Numeric_op.I64_eqz;
+          let label = Code.if_ ctx.code (Block_type.Value Value_type.I64) in
+          add ctx (Wasm_instr.I64_const 0L);
+          Code.else_ ctx.code label;
+          known ctx ~kind:Value_kind.I64 w.index;
+          local_get ctx magnitude;
+          numeric ctx Numeric_op.I64_rem_s;
+          Code.end_ ctx.code label;
+          local_set ctx remainder;
+          ctx.counters <- { step; divisor = w.divisor; magnitude; remainder } :: ctx.counters)
+        (Wrapped_remainders.counters ctx.shared.wrapped step))
+    step;
+  before
+
+(* After a loop's step S, each of its counters stepped with the index:
+   r + 1, or 0 where that is m. *)
+and counters_stepped ctx e =
+  List.iter
+    (fun (c : counter) ->
+      if c.step == e then begin
+        add ctx (Wasm_instr.I64_const 0L);
+        local_get ctx c.remainder;
+        add ctx (Wasm_instr.I64_const 1L);
+        numeric ctx Numeric_op.I64_add;
+        add ctx (Wasm_instr.Local_tee (Local_index.of_int c.remainder));
+        local_get ctx c.remainder;
+        local_get ctx c.magnitude;
+        numeric ctx Numeric_op.I64_eq;
+        add ctx Wasm_instr.Select;
+        local_set ctx c.remainder
+      end)
+    ctx.counters
 
 let () = copy_statement := statement
 
@@ -2764,7 +2845,7 @@ let context ?flat_result shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
     return_to = Function_end; constants = B.create 4; proved_items = Program_facts.Node_table.create 4; unrolled_copies = 0;
-    flat = B.create 4; flat_result }
+    flat = B.create 4; flat_result; counters = [] }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each

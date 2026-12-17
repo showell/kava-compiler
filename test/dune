@@ -198,6 +198,17 @@
  (libraries wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; Wrapped_remainders (wasm/lowering/wrapped_remainders.ml): which loop
+; index remainders are kept as counters, each rule beside its near miss,
+; and what a compiled plant writes. It prints
+; `WASM WRAPPED REMAINDERS: N of N cases`.
+(test
+ (name test_wasm_wrapped_remainders)
+ (modules test_wasm_wrapped_remainders)
+ (deps ../oracles/wasm/extra/wrapped-remainders.kava)
+ (libraries wasm_lowering wasm_backend middle)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; Range_facts (wasm/lowering/range_facts.ml): each fact beside its near
 ; miss, by the traps it proves in a plant, and a compiled plant's census.
 ; It prints `WASM RANGE FACTS: N of N cases`.
