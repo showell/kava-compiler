@@ -2775,7 +2775,7 @@ let combined ?(counted = false) ctx place operator value_expression ~site ~posit
     place_read ctx place;
     (* A global's old value takes a unit while the right side runs (a call
        there may give the global a new one), dropped by counted_written. *)
-    let is_global = counted && (match place with Global_place _ -> true | Local_place _ -> false) in
+    let is_global : bool = counted && (match place with Global_place _ -> true | Local_place _ -> false) in
     if is_global then text_shared ctx;
     let a = piece_made ctx Value_kind.Text in
     let b = piece ctx value_expression in

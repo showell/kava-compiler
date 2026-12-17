@@ -215,7 +215,7 @@ let taken w (e : expression) =
   | _ -> ()
 
 (* Whether [e], given to [binding], is its append: `s += x` or `s + x`. *)
-let appended_by binding (e : expression) : bool =
+let is_own_append binding (e : expression) : bool =
   match e with
   | Assign { target = To_name (_, Local { binding = b; _ }, _); operator = Combine Add; _ } -> Binding.compare b binding = 0
   | Binary { operator = Add; left = Name (_, Local { binding = b; _ }, _); _ } -> Binding.compare b binding = 0
@@ -225,7 +225,7 @@ let rec scanned w (f : fn) (e : expression) =
   (match e with
    (* A global's append keeps no slot: the global holds its one unit. *)
    | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; _ } when is_global w f binding && is_text_binding w binding -> taken w e
-   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } when is_global w f binding && is_text_binding w binding && appended_by binding value -> taken w value
+   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } when is_global w f binding && is_text_binding w binding && is_own_append binding value -> taken w value
    | _ -> ());
   (match e with
    | Assign { target = To_member _ | To_index _; operator = Set; value; _ } -> taken w value
@@ -448,7 +448,7 @@ let rec placed_statement w (f : fn) ~result_text (s : statement) =
   let statement = placed_statement w f ~result_text in
   match s with
   | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { operator = Add; right; _ } as value; _ } as e)
-    when is_text_binding w binding && appended_by binding value ->
+    when is_text_binding w binding && is_own_append binding value ->
       top ~key:e right (fun () -> bound w f binding value)
   | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } as e) -> top e (fun () -> bound w f binding value)
   (* An append's own write is no drop under its right side: its risk is
@@ -541,7 +541,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~pa
       match source with
       | Value (Assign { target = To_name _; operator = Combine Add; _ } as e)
       | Value (Binary { operator = Add; left = Name (_, Local { binding = _; _ }, _); _ } as e)
-        when B.mem t.holding binding && appended_by binding e -> taken w e
+        when B.mem t.holding binding && is_own_append binding e -> taken w e
       | _ -> ())
     !(w.given);
   (* The sites a Borrowed local may name (its value, an arm of it): their
