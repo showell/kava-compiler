@@ -177,9 +177,14 @@ let class_part_name local =
   let drop prefix text = if String.starts_with ~prefix text then Some (String.sub text (String.length prefix) (String.length text - String.length prefix)) else None in
   match drop "#methods " local with Some class_name -> Some class_name | None -> drop "#construct " local
 
-(* A function with no result type, named: whether it makes closures, and
-   its body, which says whether it returns a value ([is_valueless]). *)
-let with_untyped_result (state : State.t) variable (signature : Typing_shapes.function_types) (definition : _ Ast.function_shape) =
+(* A function, named: how many parameters it declares, when they are
+   plain names (no rest, pattern or default); and, with no result type,
+   whether it makes closures, and its body, which says whether it returns
+   a value ([is_valueless]). *)
+let named_function_noted (state : State.t) variable (signature : Typing_shapes.function_types) (definition : _ Ast.function_shape) =
+  (match definition.parameters.binding with
+   | Plain -> Hashtbl.replace state.parameter_counts variable (List.length definition.parameters.names)
+   | Patterned _ -> ());
   if signature.result = Untyped_result then begin
     if returns_closure definition.statements then Hashtbl.replace state.closure_makers variable ();
     Hashtbl.replace state.untyped_bodies variable definition.statements
@@ -1448,6 +1453,7 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
   | Name (local, Local { binding = variable; _ }, name_at) -> (
     match State.variable_binding state variable with
     | Callable signature ->
+      arity_held state ~function_name:local ~variable ~arguments ~at:name_at;
       let known = direct_call state ~function_name:local ~signature ~arguments ~at:name_at in
       if Hashtbl.mem state.closure_makers variable then unknown (Written code) (Closure_made local)
       else if signature.result = Untyped_result && is_valueless state variable then unknown Unnamed (Call_void { callee = local; is_said = false })
@@ -1832,6 +1838,19 @@ and callbacks_held (state : State.t) ~method_name ~(arguments : Ast.element list
     Typing_locals.kept_typed state ~known ~text:(fun () -> spelling initial) ~place:Accumulated ~at:(fun () -> start_place initial at)
   | _ -> ()
 
+(* Every call passes exactly its function's parameters (LANGUAGE.md,
+   "Exactly N parameters"; the x23 review's F1): an argument past them is
+   refused, at the first. A function whose parameters aren't plain names
+   (a rest) isn't counted here. *)
+and arity_held (state : State.t) ~function_name ~variable ~(arguments : Ast.element list) ~at =
+  match Hashtbl.find_opt state.parameter_counts variable with
+  | Some parameters -> (
+    match List.nth_opt arguments parameters with
+    | Some (Single value | Spread (value, _)) ->
+      State.refused state (start_place value at) (Typing_texts.extra_argument_refusal ~function_name ~parameters ~arguments:(List.length arguments))
+    | None -> ())
+  | None -> ()
+
 (* A call of a function the program declares. *)
 and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.function_types) ~(arguments : Ast.element list) ~at =
   let filled = Typing_shapes.filled_parameters signature (List.length arguments) in
@@ -1909,7 +1928,7 @@ let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.de
         State.bound state variable (Local (unknown (Named local) Class_part))
       | Some (Function definition), None when binding = Const ->
         let signature = { (State.signature_at state definition.position) with name = Some local } in
-        with_untyped_result state variable signature definition;
+        named_function_noted state variable signature definition;
         State.bound state variable (Callable signature);
         State.function_met state definition
       | Some value, None ->
@@ -1996,7 +2015,7 @@ and statements (state : State.t) (codes : Ast.statement list) =
       match each with
       | Function_declaration { definition; slot = Local { binding = variable; _ } } ->
         let signature = { (State.signature_at state definition.position) with name = Some definition.name } in
-        with_untyped_result state variable signature definition;
+        named_function_noted state variable signature definition;
         State.bound state variable (Callable signature)
       | Declare (_, declarators) ->
         List.iter

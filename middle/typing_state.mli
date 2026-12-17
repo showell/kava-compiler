@@ -56,6 +56,7 @@ type t = {
   literal_given : (Binding.t, literal_given) Hashtbl.t;
   closure_makers : (Binding.t, unit) Hashtbl.t;
   untyped_bodies : (Binding.t, Ast.statement list) Hashtbl.t;  (* the body of each function with no result type, by its name: whether it returns a value *)
+  parameter_counts : (Binding.t, int) Hashtbl.t;  (* how many parameters each named function declares, when they are plain names *)
   mutable discarded_call : int option;  (* the offset of the call whose value the walk is discarding (a statement of its own): no value is read *)
   expects_met : (int, unit) Hashtbl.t;
   mutable frames : frame list;

@@ -144,6 +144,9 @@ val typed_function_assigned_refusal : string -> string
 val step_refusal : text:string -> local:string -> Kava_types.shape -> string
 val typed_member_reach_refusal : text:string -> object_text:string -> string -> string
 val spread_parameters_refusal : string -> string
+(* A call with more arguments than its function declares parameters (no
+   rest), at the first one past them (the x23 review's F1). *)
+val extra_argument_refusal : function_name:string -> parameters:int -> arguments:int -> string
 val missing_argument_refusal : function_name:string -> parameter:string -> Kava_types.shape -> string
 val spread_place_refusal : Kava_types.shape -> string
 val rest_type_refusal : parameter:string -> Kava_types.shape -> string

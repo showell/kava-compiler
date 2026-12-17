@@ -10,16 +10,26 @@
    - The case rule (Steve, 12-17; Early_calls.case_declarations_held): a
      case's `let` is its own, and both programs write `label`, declared
      in case "x", from case "y", where JavaScript throws (the Roc's x86
-     compile refuses assigned-unready.kava for that reason too). *)
+     compile refuses assigned-unready.kava for that reason too).
+
+   - Exactly N parameters (LANGUAGE.md; Steve 12-17, "yes, add both to
+     beyond_roc"; Typing_walk.arity_held): both programs call `sq` with
+     an extra argument, which typing refuses by name, where the Roc
+     refuses them later, at the bytecode ("a call with 2 arguments to 1
+     parameter"). *)
 
 type listed = { path : string; step : string; why : string }
 
 let case_rule = "`label` is written here, but it is declared in another case of this switch"
 
+let arity_rule = "type: `sq` takes 1 parameter, and this call passes 2 arguments"
+
 let listed =
   [
     { path = "x86/tests/coercion.kava"; step = "early-calls"; why = case_rule };
     { path = "x86/tests/refused/assigned-unready.kava"; step = "early-calls"; why = case_rule };
+    { path = "x86/tests/kava/integer-count.kava"; step = "typing"; why = arity_rule };
+    { path = "x86/tests/kava/integer-count-nested.kava"; step = "typing"; why = arity_rule };
   ]
 
 (* Whether the program at [path], refused at [step] with [why], is listed. *)

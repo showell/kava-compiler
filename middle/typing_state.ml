@@ -38,6 +38,7 @@ type t = {
   literal_given : (Binding.t, literal_given) Hashtbl.t;
   closure_makers : (Binding.t, unit) Hashtbl.t;
   untyped_bodies : (Binding.t, Ast.statement list) Hashtbl.t;  (* the body of each function with no result type, by its name: whether it returns a value *)
+  parameter_counts : (Binding.t, int) Hashtbl.t;  (* how many parameters each named function declares, when they are plain names *)
   mutable discarded_call : int option;  (* the offset of the call whose value the walk is discarding (a statement of its own): no value is read *)
   expects_met : (int, unit) Hashtbl.t;
   mutable frames : frame list;
@@ -70,7 +71,7 @@ let start ~tokens ~classes ~typed_names ~signatures ~expect_spans ~is_typed_prog
   Array.stable_sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) expect_spans;
   { tokens; classes; typed_names; signatures; expect_spans; is_typed_program; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
-    literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; discarded_call = None; expects_met = Hashtbl.create 8; frames = []; findings = [];
+    literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
     pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
     literal_ends = Hashtbl.create 16; loans = table loans; bare_items = table bare_items; narrowed = Bindings.empty;

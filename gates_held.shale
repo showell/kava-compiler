@@ -61,13 +61,22 @@ const HANDOVERS = "handovers: 77 in 1389 programs (18 returned, 0 thrown, 17 bou
 -- x86/tests/coercion.kava and x86/tests/refused/assigned-unready.kava, which the
 -- Roc's oracles read: each counted apart as refused beyond the Roc
 -- (checks/beyond_roc.ml, an allow-list; Steve 12-17: "yes, keep beyond_roc").
-const PROVED_RULES = "proved rules: 1575 of 1603 match (998 reads, 577 refusals); 26 refused by a later layer (contracts); 2 refused beyond the Roc (Beyond_roc); 0 differ"
+-- x23 F1 (Steve 12-17, "yes, add both to beyond_roc"): typing refuses an extra
+-- argument, so x86/tests/kava/integer-count.kava and integer-count-nested.kava,
+-- which the Roc refuses later (at the bytecode), are refused beyond the Roc
+-- (checks/beyond_roc.ml): 1575 - 2 = 1573 match (998 - 2 = 996 reads), 2 + 2 = 4 refused beyond the Roc.
+const PROVED_RULES = "proved rules: 1573 of 1603 match (996 reads, 577 refusals); 26 refused by a later layer (contracts); 4 refused beyond the Roc (Beyond_roc); 0 differ"
 -- U8-b's trap texts: each trap's quoted operation and place present in its
 -- program's checked build, and each trapping wasm run printing one of its
 -- traps' messages (checks/trap_texts_in_checked.ml).
 -- x86 lane X2.0: 820 - 2 = 818 programs' checked builds, 2 refused beyond the
 -- Roc: the case rule's two (PROVED_RULES); their traps printed nothing (2815 unmoved).
-const TRAP_TEXTS = "trap texts: 2815 of 2815 traps' strings in 818 programs' checked builds (105 traps print nothing); 575 programs the port refuses alike; 208 programs a later layer; 2 refused beyond the Roc (Beyond_roc); 0 differ"
+-- x23 F1 (Steve 12-17, "yes, add both to beyond_roc"): typing refuses an extra
+-- argument, so x86/tests/kava/integer-count.kava and integer-count-nested.kava,
+-- which the Roc refuses later (at the bytecode), are refused beyond the Roc
+-- (checks/beyond_roc.ml): 818 - 2 = 816 programs' checked builds, their 2815 - 2812 = 3 traps no
+-- longer read; 2 + 2 = 4 refused beyond the Roc.
+const TRAP_TEXTS = "trap texts: 2812 of 2812 traps' strings in 816 programs' checked builds (105 traps print nothing); 575 programs the port refuses alike; 208 programs a later layer; 4 refused beyond the Roc (Beyond_roc); 0 differ"
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
 -- (12-17: 44 plants: oracles/wasm/extra's seven if-conversion trap plants and
 -- its three range-step ones, range-step-past-two, -at-most and -at-least,
@@ -86,7 +95,8 @@ const PLANT_TRAPS = "plant traps: 53 of 53 plants that trap print a line in kava
 -- U8's compilers' tree (C3): each program's top-level expects dropped,
 -- checked against the reparse with expects cut, and every function visited.
 -- x86 lane X2.0: 1026 - 2 = 1024: the case rule's two (PROVED_RULES) are no longer read.
-const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the reparse's statements by start; 1024 programs' functions all visited; 0 differ"
+-- x23 F1: 1024 - 2 = 1022: the two programs typing now refuses for an extra argument (PROVED_RULES).
+const COMPILERS_TREES = "compilers' trees: 7 programs with expects, each C3 the reparse's statements by start; 1022 programs' functions all visited; 0 differ"
 -- Gate 3's wasm runtime compare (scripts/wasm_runtime_compare.shale): the
 -- runtime's routines against oracles/wasm/runtime/runtime.txt, the bodies
 -- not ported yet named, never counted as differing; then node validates
@@ -370,6 +380,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 134 of 134 page calls under the p
 -- 1544 + 1 = 1545: the eager-fonts lane's exports-page-append.kava (WASM_RUNS).
 -- 1545 + 2 = 1547: the eager-fonts re-review's exports-start-grows-through-frame-step.kava and exports-start-fills-through-helper.kava (WASM_RUNS).
 const WASM_NO_CRASHES = "NO CRASHES: 1547 of 1547 programs kava accepts compile or are refused by name"
+-- 1544 - 2 = 1542: typing refuses the two extra-argument programs (x23 F1, PROVED_RULES).
+const WASM_NO_CRASHES = "NO CRASHES: 1542 of 1542 programs kava accepts compile or are refused by name"
 -- The string counts' class check (scripts/string_drop_class.shale): a string
 -- read, then dropped by something evaluated before the read is used, in
 -- every position the language reads a string in, each program compiled

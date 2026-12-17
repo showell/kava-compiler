@@ -154,7 +154,10 @@ let () =
   refused "console.log(\"abc\".indexOf(1));" "`indexOf` of a value that is not a string";
   refused "console.log(indexOfFrom(\"abc\", \"b\", \"1\"));" "`indexOfFrom` from a place that is not a number or an integer";
   refused "console.log(Math.abs(\"3\"));" "`Math.abs` of a value that is not a number or an integer";
-  refused "function sq(n: i32): i32 { return n * n; }\nconsole.log(sq(3, 4));" "a call with more arguments than its function's parameters";
+  (* Typing refuses an extra argument first (the x23 review's F1); the
+     lowering's refusal stays behind it. *)
+  refused "function sq(n: i32): i32 { return n * n; }\nconsole.log(sq(3, 4));"
+    "kava refused: type: `sq` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (line 2, column 13)";
   compiled "function sq(n: i32): i32 { return n * n; }\nconsole.log(sq(3));";
   refused "function f() { return 1; }\nconsole.log(f());" "a value returned from a function with no result type";
   compiled "function f() { return; }\nf();";

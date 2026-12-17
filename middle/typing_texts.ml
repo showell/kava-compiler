@@ -516,6 +516,11 @@ let typed_member_reach_refusal ~text ~object_text method_name =
 
 let spread_parameters_refusal function_name = "a spread can't give `" ^ function_name ^ "`'s typed parameters their values: pass each one"
 
+let extra_argument_refusal ~function_name ~parameters ~arguments =
+  let counted count noun = string_of_int count ^ " " ^ noun ^ if count = 1 then "" else "s" in
+  "`" ^ function_name ^ "` takes " ^ counted parameters "parameter" ^ ", and this call passes " ^ counted arguments "argument"
+  ^ ": pass exactly one for each parameter (JavaScript would drop the rest)"
+
 let missing_argument_refusal ~function_name ~parameter shape = "`" ^ function_name ^ "`'s parameter `" ^ parameter ^ "` is " ^ name shape ^ ", and this call gives it no value"
 
 let spread_place_refusal shape = "a spread into a " ^ name shape ^ "'s place isn't proved: write each argument out"

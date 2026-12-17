@@ -116,14 +116,17 @@ let () =
     (refused_with "function f(s: string): void { console.log(s); }\nf(\"a\");" "a parameter of a kind other than an integer or a boolean (X3)")
     "not compiled yet: a parameter of a kind other than an integer or a boolean (X3);";
   check "near miss: a function with an integer parameter" (ran "function f(i: i64): void { console.log(i); }\nf(3);") "3\n[exit 0]";
-  (* Typing lets these past (the x23 review's F1 to F3): each a refusal by
-     name, never a kava bug, beside its near miss. *)
+  (* Typing lets a rest parameter and an unsigned function past (the x23
+     review's F2, F3): each a refusal by name, never a kava bug, beside its
+     near miss. An extra argument is typing's refusal (F1), x86's own
+     refusal of it a backstop behind it (its plant: 79ae7a7f). *)
   let extra = "a call with other than one argument for each parameter" in
+  let typing_extra at = "kava refused: type: `f` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest) (" ^ at ^ ")" in
   check "refused: an extra argument to a copied (inlined) function"
-    (refused_with "let one: i64 = 1;\nfunction f(a: i64): i64 { return a; }\nconsole.log(f(one, one));" extra) ("not compiled yet: " ^ extra ^ ";");
+    (refused_with "let one: i64 = 1;\nfunction f(a: i64): i64 { return a; }\nconsole.log(f(one, one));" extra) (typing_extra "line 3, column 20");
   check "refused: an extra argument to a called (recursive) function"
     (refused_with "let one: i64 = 1;\nfunction f(a: i64): i64 { if (a > 5) return a; return f(a + 1, one); }\nconsole.log(f(one));" extra)
-    ("not compiled yet: " ^ extra ^ ";");
+    (typing_extra "line 2, column 64");
   check "near miss: one argument each" (ran "let one: i64 = 1;\nfunction f(a: i64): i64 { if (a > 5) return a; return f(a + 1); }\nconsole.log(f(one));") "6\n[exit 0]";
   check "refused: a rest parameter"
     (refused_with "function f(...xs: i64[]): i64 { return 0; }\nconsole.log(1);" "a function's rest parameter (X3)") "not compiled yet: a function's rest parameter (X3);";

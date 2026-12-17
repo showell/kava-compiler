@@ -344,7 +344,11 @@ end
 -- exactly.
 -- x86 lane X2.0: 820 - 2 = 818 strip texts match, 2 refused beyond the Roc:
 -- the case rule's two (gates_held.shale's PROVED_RULES).
-const STRIP = "strip: 818 of 820 strip texts match; 575 of 783 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 2 refused beyond the Roc (Beyond_roc); 0 differ"
+-- x23 F1 (Steve 12-17, "yes, add both to beyond_roc"): typing refuses an extra
+-- argument, so x86/tests/kava/integer-count.kava and integer-count-nested.kava,
+-- which the Roc refuses later (at the bytecode), are refused beyond the Roc
+-- (checks/beyond_roc.ml): 818 - 2 = 816 strip texts match, 2 + 2 = 4 refused beyond the Roc.
+const STRIP = "strip: 816 of 820 strip texts match; 575 of 783 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 4 refused beyond the Roc (Beyond_roc); 0 differ"
 function strips(misses)
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "strip: [^\n]*")

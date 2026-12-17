@@ -2799,6 +2799,20 @@ let () =
   typed "near miss: a loop's update discards it" "for (let i: i64 = 0; i < 3; a()) { i += 1; }\n";
   typed "near miss: a callback that passes it on" "const xs: i64[] = [1, 2];\nxs.forEach((x) => a());\n"
 
+(* ---- A call with more arguments than its function's parameters is
+   refused at typing (the x23 review's F1), beside its near misses. ---- *)
+
+let () =
+  let program body = "let one: i64 = 1;\nfunction f(a: i64): i64 { return a; }\nfunction g(...xs: i64[]): i64 { return 0; }\nfunction h() { return 2; }\n" ^ body in
+  let outcome body = typed_outcome (program body) in
+  same_text "an extra argument is refused" (outcome "console.log(f(one, one));\n")
+    "typing 5:20 type: `f` takes 1 parameter, and this call passes 2 arguments: pass exactly one for each parameter (JavaScript would drop the rest)";
+  same_text "near miss: exactly one" (outcome "console.log(f(one));\n") "typed";
+  same_text "one to a function of no parameters" (outcome "console.log(h(one));\n")
+    "typing 5:15 type: `h` takes 0 parameters, and this call passes 1 argument: pass exactly one for each parameter (JavaScript would drop the rest)";
+  same_text "near miss: none to it" (outcome "console.log(h());\n") "typed";
+  same_text "near miss: a rest parameter takes them all" (outcome "console.log(g(one, one, one));\n") "typed"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
