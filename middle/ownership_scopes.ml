@@ -10,7 +10,8 @@ let shared_hold name : Ownership_facts.parameter_hold = { name; hold = Shared }
 
 (* The flow with a declared name tracked as owned when `own let` or `own
    const` declared it, of [count] declarators: its type the declared one, or
-   a string's or a number's when a literal starts it. *)
+   a string's or a number's when a literal, a conversion (`String(v)`,
+   `Number(v)`) or `typeof` starts it. *)
 let owned_declared ~name ~slot ~(at : Lexer.source_position) ~count ~(init : Ast.expression option) (flow : flow) =
   match Ownership_facts.owned_at (facts flow.walk) at.offset with
   | None -> flow
@@ -20,9 +21,11 @@ let owned_declared ~name ~slot ~(at : Lexer.source_position) ~count ~(init : Ast
     let shape : Kava_types.shape option =
       match (fact.shape, init) with
       | Some declared, _ -> Some declared
-      | None, Some (Text _ | Template _) -> Some Text
+      | None, Some (Text _ | Template _ | Unary { operator = Type_of; _ }) -> Some Text
       | None, Some (Number _) -> Some Number
-      | None, _ -> None
+      | None, Some made -> (
+        match Global_conversions.called made with Some (String_of _) -> Some Text | Some (Number_of _) -> Some Number | None -> None)
+      | None, None -> None
     in
     Ownership_names.declared ~name ~slot ~mode ~shape flow
 

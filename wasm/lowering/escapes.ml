@@ -473,14 +473,21 @@ let rec value st u (e : expression) : int option =
       ignore (value st u a);
       ignore (value st u b);
       Some (site st u Sliced ~position:(Some position) e ~keys:[])
-  (* String(n): a number's text, made fresh, as a template's is. *)
-  | Call { callee = Name ("String", (Global _ | Undeclared), _); arguments; position; _ } ->
-      elements_walked arguments ~each:(fun _ a -> ignore (value st u a));
-      Some (site st u Stringified ~position:(Some position) e ~keys:[])
+  (* String(n): a number's text, made fresh, as a template's is; Number(s)
+     keeps nothing and answers no heap value. *)
+  | Call { position; _ } when Option.is_some (Global_conversions.called e) -> (
+      match Global_conversions.called e with
+      | Some (String_of a) ->
+          ignore (value st u a);
+          Some (site st u Stringified ~position:(Some position) e ~keys:[])
+      | Some (Number_of a) ->
+          ignore (value st u a);
+          direct st a Use_argument ~is_known:false ~is_top_target:false;
+          None
+      | None -> invalid_arg "Escapes: a conversion recognised, then not")
   (* The calls that keep nothing and answer no heap value: Math's, the
-     conversions, Number, indexOfFrom, divTrunc, divFloor, a string's
-     reads. *)
-  | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom" | "Number"), (Global _ | Undeclared), _); arguments; _ }
+     conversions, indexOfFrom, divTrunc, divFloor, a string's reads. *)
+  | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ }
   | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
     when not (is_heap_value facts e) ->
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
@@ -797,7 +804,7 @@ let site_number t (e : expression) =
   | Template (_, _, _) -> Physical.find_opt t.at_object e
   | Binary { position; _ } -> at Text_joined position
   | Assign { position; _ } -> at Text_appended position
-  | Call { callee = Name ("String", (Global _ | Undeclared), _); position; _ } -> at Stringified position
+  | Call { position; _ } when (match Global_conversions.called e with Some (String_of _) -> true | _ -> false) -> at Stringified position
   | Call { callee = Member { key = "push"; _ }; position; _ } -> at Grown position
   | Call { callee = Member { key = "join"; _ }; position; _ } -> at Joined position
   | Call { callee = Member { key = "slice"; _ }; position; _ } -> at Sliced position

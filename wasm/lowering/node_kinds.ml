@@ -92,6 +92,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   | Name (("NaN" | "Infinity"), Global _, _) -> Some Value_kind.F64
   | Name (_, Local { binding; _ }, _) -> Program_facts.binding_kind facts binding
   | Unary { operator = Not; _ } -> Some Value_kind.Boolean_i32
+  | Unary { operator = Type_of; _ } -> Some Value_kind.Text_boxed
   | Unary { operator; operand; position } -> (
       match natural facts operand with
       | None -> None
@@ -148,13 +149,15 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
       let is_text : bool = receiver_kind = Some Value_kind.Text_boxed in
       let is_array : bool = match receiver_kind with Some (Value_kind.Array_boxed _) -> true | _ -> false in
       let expected =
+        match Global_conversions.called e, callee with
+        | Some (String_of _), _ -> Some Value_kind.Text_boxed
+        | Some (Number_of _), _ -> Some Value_kind.F64
+        | None, callee ->
         match callee with
         | Member { receiver = Name ("Math", Global _, _); _ } -> None  (* a number, or an integer of an integer *)
         | Name ("toNumber", (Global _ | Undeclared), _) -> Some Value_kind.F64
         | Name (("toI32" | "toI64" | "divTrunc" | "divFloor" | "wrapI32"), (Global _ | Undeclared), _) -> Some Value_kind.I64
         | Name ("indexOfFrom", (Global _ | Undeclared), _) -> Some Value_kind.I64
-        | Name ("Number", (Global _ | Undeclared), _) -> Some Value_kind.F64
-        | Name ("String", (Global _ | Undeclared), _) -> Some Value_kind.Text_boxed
         | Member { key = "slice"; _ } when is_text -> Some Value_kind.Text_boxed
         | Member { key = "charCodeAt"; _ } when is_text -> Some Value_kind.F64
         | Member { key = "indexOf"; _ } when is_text -> Some Value_kind.I64

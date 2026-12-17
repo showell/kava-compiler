@@ -1286,12 +1286,12 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
       (match slot with
        | Global _ | Undeclared -> ignore (builtin_read state ~builtin:(Of_global name) ~arguments ~at ~receiver:Unspelled)
        | _ -> untyped_reached state ~values:arguments ~place:(Untyped_code name));
-      match (name, slot) with
-      | "String", Global _ -> made_text state
-      | "Number", Global _ -> Plain Number
-      | _, (Global _ | Undeclared) -> (
+      match (Global_conversions.called code, slot) with
+      | Some (String_of _), _ -> made_text state
+      | Some (Number_of _), _ -> Plain Number
+      | None, (Global _ | Undeclared) -> (
         match Builtin_table.answer (Of_global name) with Some shape -> Plain shape | None -> unknown (Written code) (Unanswered name))
-      | _ -> unknown (Written code) (Unanswered name)
+      | None, _ -> unknown (Written code) (Unanswered name)
     end
   | Member { receiver = Name ("Math", Global _, _); key = method_name; position = dot_at; _ } -> math_call state ~code ~method_name ~arguments ~at ~dot_at ~span
   | Member { receiver = Name ("Array", Global _, _); key = "isArray"; _ } ->

@@ -875,6 +875,13 @@ let () =
   same_text "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nconsole.log(a, b);\n")
     "found 1:9 `own let` and `own const` declare one name";
   same_text "near miss: one name each" (ownership_outcome "own let a = \"x\";\nown let b = \"y\";\nconsole.log(a, b);\n") "moves [] appends [] takes []";
+  (* Ownership_scopes: a conversion or typeof starting an owned name gives
+     it a string's or a number's shape, as a literal does, so a string's
+     character read is a value, never a part it lends. *)
+  same_text "an owned String(n)'s character is a value" (ownership_outcome "own let s = String(1);\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
+  same_text "an owned typeof answer's character is a value" (ownership_outcome "own let s = typeof 1;\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") "moves [] appends [] takes []";
+  same_text "near miss: an owned name nothing types lends its item" (ownership_outcome "function g() { return \"1\"; }\nown let s = g();\nconst c = s[0];\ns = \"b\";\nconsole.log(c);\n") 
+    "found 3:11 `s[...]` is lent by `s`, and this use would keep it: use it in place, or take it out (`s.take(i)`)";
   (* Ownership_walk: an append's two forms, and a move in a loop's body. *)
   same_text "appends: `s = s + x` at its `s` and `+`; `s += x` at the target"
     (ownership_outcome "own let s = \"\";\ns = s   +   \"a\";\n  s    +=   \"b\";\nconsole.log(s);\n") "moves [] appends [2:5+2:9,3:3+3:3] takes []";

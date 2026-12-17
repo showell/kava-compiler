@@ -775,17 +775,20 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
      whitespace trimmed, empty text 0, a sign and up to 15 digits their
      number; any other text stops the run with the runtime's stop text, a
      string constant of the module's. *)
-  | Call { callee = Name ("Number", (Global _ | Undeclared), _); arguments = [ Single s ]; _ } ->
-      known ctx ~kind:Value_kind.Text_boxed s;
-      ctx.shared.number_text_at <- Some (string_constant_address ctx.shared Arguments_runtime.number_text);
-      Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
-      arguments_call ctx Arguments_runtime.number_routine;
-      Some Value_kind.F64
   (* String(n) of a number or an integer: its text, as `${n}` makes it
      (JavaScript's String(n) and template give one text for a number). *)
-  | Call { callee = Name ("String", (Global _ | Undeclared), _); arguments = [ Single n ]; _ } ->
-      templated ctx [ ""; "" ] [ n ];
-      Some Value_kind.Text_boxed
+  | Call _ when Option.is_some (Global_conversions.called e) -> (
+      match Global_conversions.called e with
+      | Some (Number_of s) ->
+          known ctx ~kind:Value_kind.Text_boxed s;
+          ctx.shared.number_text_at <- Some (string_constant_address ctx.shared Arguments_runtime.number_text);
+          Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
+          arguments_call ctx Arguments_runtime.number_routine;
+          Some Value_kind.F64
+      | Some (String_of n) ->
+          templated ctx [ ""; "" ] [ n ];
+          Some Value_kind.Text_boxed
+      | None -> invalid_arg "Lower: a conversion recognised, then not")
   (* `~x`: the i32's bits flipped, an i32 again. *)
   | Unary { operator = Bit_not; operand; _ } ->
       known ctx ~kind:Value_kind.I64 operand;
