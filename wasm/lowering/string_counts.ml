@@ -174,14 +174,14 @@ let block_kind w (e : expression) =
 
 (* ---- Pass 1: drop points, calls, the values given to string locals. ---- *)
 
-let elements items = List.map (function Single x -> x | Spread (x, _) -> x) items
+let elements items = Long_lists.map (function Single x -> x | Spread (x, _) -> x) items
 
 let children (e : expression) : expression list =
   match e with
   | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ -> []
   | Template (_, xs, _) -> xs
   | Array_lit (items, _) -> elements items
-  | Object_lit parts -> List.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) parts
+  | Object_lit parts -> Long_lists.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) parts
   | Unary { operand; _ } -> [ operand ]
   | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
   | Conditional (a, b, c) -> [ a; b; c ]
@@ -498,7 +498,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~pa
     Long_lists.map
       (fun (f : Program_facts.top_function) ->
         ( { name = f.definition.name; is_start = false; statements = f.definition.statements;
-            parameters = List.mapi (fun i _ -> Binding.nth f.definition.base i) f.definition.parameters.names },
+            parameters = Long_lists.mapi (fun i _ -> Binding.nth f.definition.base i) f.definition.parameters.names },
           f ))
       facts.function_order
   in
@@ -594,7 +594,7 @@ let dump (facts : Program_facts.t) t =
     List.sort compare
       (B.fold (fun binding () acc -> match B.find_opt facts.declarations binding with Some (p : Lexer.source_position) -> p.line :: acc | None -> acc) t.holding [])
   in
-  Buffer.add_string b (Printf.sprintf "holding locals %d, declared at lines %s\n" (B.length t.holding) (String.concat " " (List.map string_of_int lines)));
+  Buffer.add_string b (Printf.sprintf "holding locals %d, declared at lines %s\n" (B.length t.holding) (String.concat " " (Long_lists.map string_of_int lines)));
   let counts = Hashtbl.create 8 in
   Nodes.iter (fun _ a -> Hashtbl.replace counts a (1 + Option.value ~default:0 (Hashtbl.find_opt counts a))) t.actions;
   List.iter
