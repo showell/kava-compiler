@@ -110,6 +110,25 @@ let operand_wanted facts (e : expression) ~(wanted : Value_kind.t) ~what positio
 
 let numeric_operand facts e ~what position = operand_wanted facts e ~wanted:Number ~what position
 
+(* The methods the lowering compiles, by their receiver: the one list of
+   each, which expression's arms ask first (a name off its list is refused
+   before its arity is read), and compiled_methods, every one of them, which
+   a test holds Receiver_writes to: every method compiled has an answer for
+   what it writes into its receiver. *)
+let array_methods = [ "push"; "unshift"; "join"; "slice"; "sort"; "lastIndexOf" ]
+let text_methods = Long_lists.append [ "slice"; "charCodeAt"; "indexOf"; "includes" ] String_methods.keys
+let compiled_methods = Long_lists.append array_methods (Long_lists.append text_methods Map_forms.method_names)
+
+let array_method_text key =
+  Printf.sprintf
+    "the method `%s` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value)"
+    key
+
+let text_method_text key count =
+  Printf.sprintf
+    "the string method `%s` of %d arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)"
+    key count
+
 (* [own] is the current function's bindings; a name is its own, a
    top-level value, or (as a callee only) a top-level function. *)
 let rec expression facts own ~at (e : expression) =
@@ -278,6 +297,7 @@ and plain_expression facts own ~at (e : expression) =
          when not (Typing_facts.Site_map.mem { operation = Array_literal; position = at_bracket } facts.typing.operation_shapes) ->
            refuse "a method of an array written with no typed place" (Some member_at)
        | _ -> ());
+      if not (List.mem key array_methods) then refuse (array_method_text key) (Some member_at);
       (match key, arguments with
        | ("push" | "unshift"), [ Single _ ] -> ()
        | "join", [ Single _ ] when item = Kava_types.Text -> ()
@@ -287,27 +307,18 @@ and plain_expression facts own ~at (e : expression) =
            refuse "a sort used as a value, or one whose comparator is not written at its call (kava sorts in a statement of its own, `xs.sort((a, b) => ...);`)" (Some member_at)
        | "lastIndexOf", [ Single sought ] when item = Kava_types.Boolean ->
            operand_wanted facts sought ~wanted:Value_kind.Boolean ~what:"a boolean[]'s `lastIndexOf` of a value that is not a boolean" (Some member_at)
-       | _ ->
-           refuse
-             (Printf.sprintf
-                "the method `%s` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value)"
-                key)
-             (Some member_at));
+       | _ -> refuse (array_method_text key) (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       expression facts own ~at receiver;
       let count = List.length arguments in
+      if not (List.mem key text_methods) then refuse (text_method_text key count) (Some member_at);
       (match key with
        | "slice" when count = 2 -> ()  (* kava's arity rule asks both ends *)
        | ("charCodeAt" | "indexOf" | "includes") when count = 1 -> ()
        | _ when (match String_methods.arguments_of_key key with Some kinds -> List.length kinds = count | None -> false) -> ()
-       | _ ->
-           refuse
-             (Printf.sprintf
-                "the string method `%s` of %d arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)"
-                key count)
-             (Some member_at));
+       | _ -> refuse (text_method_text key count) (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments;
       (* Each argument at the kind Lower takes it: String_methods' by
          arguments_of_key (a number or an integer, or a string); indexOf's

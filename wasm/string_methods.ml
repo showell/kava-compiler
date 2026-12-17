@@ -48,6 +48,9 @@ let routine_of_key = function
    on one the VM stops on); a Text argument is a string. *)
 type argument = Text_argument | Number_argument
 
+(* The methods arguments_of_key knows, the one list of them. *)
+let keys = [ "trim"; "toUpperCase"; "toLowerCase"; "repeat"; "padEnd"; "replaceAll"; "split" ]
+
 let arguments_of_key = function
   | "trim" | "toUpperCase" | "toLowerCase" -> Some []
   | "repeat" -> Some [ Number_argument ]

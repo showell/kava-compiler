@@ -533,6 +533,13 @@ let () =
     (trapped_appends ~exports:[ "appended" ] "function appended(t: number): number { const xs: number[] = []; for (let i: number = 0; i < t; i++) xs[xs.length] = t; return toNumber(xs.length); }\nconsole.log(appended(2));") "";
   check_text "near miss: a store `_start` makes is `_start`'s own, never trapped"
     (trapped_appends ~exports:[ "draw" ] "const G: number[] = [];\nfor (let i: number = 0; i < 3; i++) G[G.length] = i;\nfunction draw(t: number): number { return G[0] + t; }\nconsole.log(draw(1));") "";
+  (* Receiver_writes, the one home of what a method writes into its
+     receiver, answers every method the lowering compiles, so Escapes' one
+     array-method arm and its collection methods never meet a compiled
+     method it can't judge. *)
+  check_text "every method Lower_refusals compiles has a Receiver_writes answer"
+    (String.concat " " (List.filter (fun key -> Receiver_writes.of_method key = None) Lower_refusals.compiled_methods)) "";
+  check "near miss: a name the lowering doesn't compile has none" (Receiver_writes.of_method "copyWithin" = None);
   (* The lowering holds a module with exports to the contract. *)
   check_text "the lowering refuses a page breaking the contract"
     (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nconsole.log(draw(1));")

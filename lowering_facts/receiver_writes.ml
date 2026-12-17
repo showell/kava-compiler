@@ -17,12 +17,17 @@ type growth = Never | Always | At_the_length
 type write = { grows : growth; stores_arguments : bool }
 
 (* A method's write by its name, whatever its receiver's kind (kava's
-   checks have settled which names a receiver has); None for a method that
-   writes nothing into its receiver. *)
+   checks have settled which names a receiver has): an answer for every
+   method the lowering compiles (Lower_refusals.compiled_methods, which a
+   test holds to this) and for owned_frees' fill and splice; None for a
+   name this doesn't know, which its readers treat as a fault. *)
 let of_method (key : string) : write option =
   match key with
   | "push" | "unshift" | "splice" | "set" | "add" -> Some { grows = Always; stores_arguments = true }
   | "fill" -> Some { grows = Never; stores_arguments = true }
+  | "join" | "slice" | "sort" | "lastIndexOf" | "charCodeAt" | "indexOf" | "includes" | "trim" | "toUpperCase" | "toLowerCase" | "repeat"
+  | "padEnd" | "replaceAll" | "split" | "get" | "has" | "delete" ->
+      Some { grows = Never; stores_arguments = false }
   | _ -> None
 
 (* `a[i] = v`. *)

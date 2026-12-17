@@ -409,6 +409,13 @@ let receiver_written st u (e : expression) ~(receiver : expression) ~(r : int op
   | At_the_length, _, _ -> st.item_stores <- (e, receiver) :: st.item_stores
   | (Always | Never), _, _ -> ()
 
+(* An array method's write (Receiver_writes); a name it doesn't know is a
+   fault (the plain_value arm's comment says why). *)
+let array_method_write key : Receiver_writes.write =
+  match Receiver_writes.of_method key with
+  | Some w -> w
+  | None -> kava_fault (Printf.sprintf "the array method `%s`, which Receiver_writes has no answer for" key)
+
 let elements_walked arguments ~each =
   List.iteri
     (fun number argument ->
@@ -442,19 +449,19 @@ and collection_method st u (e : expression) (c : Map_forms.call) =
     (match value st u x, r, field with Some v, Some r, Some field -> mutated st v r ~key:field ~receiver:c.receiver ~stored_value:(Some x) | _ -> ());
     direct st x Use_argument ~is_known:false ~is_top_target:false
   in
-  let is_kept : bool = match c.operation with Put | Add -> true | Get | Has | Delete -> false in
+  let write =
+    match Receiver_writes.of_method (Map_forms.operation_name c.operation) with
+    | Some w -> w
+    | None -> kava_fault (Printf.sprintf "the collection method `%s`, which Receiver_writes has no answer for" (Map_forms.operation_name c.operation))
+  in
+  let is_kept : bool = write.stores_arguments in
   walked (if is_kept then Some key_field else None) c.key;
   Option.iter (walked (Some "")) c.value;
   (* The frames' walk: a put may grow the collection's table, a block of
      its own, as a push grows an array; one into a collection `_start`
      made is kept there (of_program). The whole program's walk frees no
      such block, so it makes no site. *)
-  (match c.operation with
-   | Put | Add ->
-       Option.iter
-         (receiver_written st u e ~receiver:c.receiver ~r ~position:(Some c.position) ~growth_site:(if st.is_frames then Some Collection_grown else None))
-         (Receiver_writes.of_method (match c.operation with Put -> "set" | _ -> "add"))
-   | Get | Has | Delete -> ());
+  receiver_written st u e ~receiver:c.receiver ~r ~position:(Some c.position) ~growth_site:(if st.is_frames then Some Collection_grown else None) write;
   match c.operation, r with
   | Get, Some r when is_heap_value st.facts e -> Some (contents_class st r ~key:"")
   | (Put | Add), _ -> r
@@ -595,21 +602,21 @@ and plain_value st u (e : expression) : int option =
       st.near <- Some position;
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); plain st a Use_printed);
       None
-  | Call { callee = Member { receiver; key = ("push" as key); _ }; arguments = [ Single pushed ]; position; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
+  (* A method of an array, every one asked of Receiver_writes, the one home
+     of what a method writes into its receiver: one that stores its
+     arguments has each stored into the receiver's items, and its growth
+     judged (receiver_written); one that writes nothing goes on to its
+     answer's arm below. A name Receiver_writes doesn't know is a fault:
+     Lower_refusals admits only its compiled_methods, each of which a test
+     holds to have an answer. *)
+  | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
+    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) && (array_method_write key).stores_arguments ->
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
-      Option.iter (fun v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some pushed)) (value st u pushed);
-      plain st pushed Use_stored;
-      Option.iter (receiver_written st u e ~receiver ~r:(Some r) ~position:(Some position) ~growth_site:(Some Grown)) (Receiver_writes.of_method key);
-      None
-  | Call { callee = Member { receiver; key = ("unshift" as key); _ }; arguments = [ Single pushed ]; position; _ }
-    when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
-      st.near <- Some position;
-      let r = Option.get (value st u receiver) in
-      Option.iter (fun v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some pushed)) (value st u pushed);
-      plain st pushed Use_stored;
-      Option.iter (receiver_written st u e ~receiver ~r:(Some r) ~position:(Some position) ~growth_site:(Some Grown)) (Receiver_writes.of_method key);
+      elements_walked arguments ~each:(fun _ stored_value ->
+          Option.iter (fun v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some stored_value)) (value st u stored_value);
+          plain st stored_value Use_stored);
+      receiver_written st u e ~receiver ~r:(Some r) ~position:(Some position) ~growth_site:(Some Grown) (array_method_write key);
       None
   (* A sort statement (Comparators lifted its comparator): its items move
      inside the array; nothing is kept or answered. *)
@@ -1162,7 +1169,9 @@ let site_number t (e : expression) =
   | Binary { position; _ } -> at Text_joined position
   | Assign { position; _ } -> at Text_appended position
   | Call { position; _ } when (match Global_conversions.called e with Some (String_of _) -> true | _ -> false) -> at Stringified position
-  | Call { callee = Member { key = "push" | "unshift"; _ }; position; _ } -> at Grown position
+  | Call { callee = Member { key; _ }; position; _ }
+    when (match Receiver_writes.of_method key with Some { grows = Always; _ } -> true | _ -> false) -> (
+      match at Grown position with Some n -> Some n | None -> at Collection_grown position)
   | Call { callee = Member { key = "join"; _ }; position; _ } -> at Joined position
   | Call { callee = Member { key = "slice"; _ }; position; _ } -> (
       match at Sliced position with Some n -> Some n | None -> at Array_sliced position)

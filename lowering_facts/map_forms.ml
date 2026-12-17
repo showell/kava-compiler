@@ -25,6 +25,12 @@ type call = {
   position : Lexer.source_position;  (* the call's, where kava proved get's trap *)
 }
 
+(* Each operation's method name, as method_call reads it. *)
+let operation_name = function Get -> "get" | Put -> "set" | Has -> "has" | Delete -> "delete" | Add -> "add"
+
+(* Every method name method_call writes, the one list of them. *)
+let method_names = [ operation_name Get; operation_name Put; operation_name Has; operation_name Delete; operation_name Add ]
+
 let is_collection (kind : Value_kind.t option) : bool =
   match kind with
   | Some (Map _ | Set _) -> true
