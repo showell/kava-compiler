@@ -259,11 +259,11 @@ let () =
     { parameters = [ { typed_n with shape = Untyped }; typed_n ]; result = Void; required = []; ensured = []; invariants = []; olds = [] }
   in
   same_text "each typed parameter guarded by its place"
-    (String.concat "; " (List.map (fun (g : Check_texts.edge_guard) -> Printf.sprintf "%d %s" g.argument_index g.test) (Check_texts.edge_guards contract)))
+    (String.concat "; " (List.map (fun (g : Check_texts.edge_guard) -> Printf.sprintf "%d %s" g.argument_index (Check_texts.edge_guard_test g)) (Check_texts.edge_guards contract)))
     "1 $kava_is_i32($kava_a[1])";
   same_text "near miss: a rest parameter tests the arguments from its place"
     (String.concat "; "
-       (List.map (fun (g : Check_texts.edge_guard) -> g.test ^ " / " ^ g.what) (Check_texts.edge_guards { contract with parameters = [ { typed_n with rest = true } ] })))
+       (List.map (fun (g : Check_texts.edge_guard) -> Check_texts.edge_guard_test g ^ " / " ^ g.what) (Check_texts.edge_guards { contract with parameters = [ { typed_n with rest = true } ] })))
     "$kava_is_i32($kava_a.slice(0)) / type n: i32";
   same_text "a pattern is never guarded" (string_of_int (List.length (Check_texts.edge_guards { contract with parameters = [ { typed_n with name = Patterned } ] }))) "0";
   (* The entry's and the exits' checks, in the Roc's order. *)

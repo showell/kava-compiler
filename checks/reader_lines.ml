@@ -195,7 +195,7 @@ let facts_lines (facts : Reader_facts.t) =
     (Long_lists.map
        (fun (guarded : Reader_facts.edge_guarded) ->
          let guard (each : Check_texts.edge_guard) =
-           record [ ("position", int_text each.argument_index); ("test", quoted each.test); ("what", quoted each.what); ("line", int_text each.line) ]
+           record [ ("position", int_text each.argument_index); ("test", quoted (Check_texts.edge_guard_test each)); ("what", quoted each.what); ("line", int_text each.line) ]
          in
          record [ ("name", quoted guarded.function_name); ("guards", listed (Long_lists.map guard guarded.guards)) ])
        facts.edge_guards);

@@ -530,6 +530,8 @@ Planted (q214), each uncommitted and reverted:
 | the same, the collector out (q246) | x86:integer_body, 100 | −22.0 to −19.5 | 6280 | 60 |
 | a scan of the call graph's units at each unit in Inlining.decided (q246) | planner:integer_chain, 200; planner:wide_calls, 200 | −0.2; −0.5 | 14.7; 13.9 | 5; 5 |
 | a List.mem of the hot calls listed so far at each, Inlining.decided as it was (q246, fixed) | planner:wide_calls, 200 | −0.5 | 95 | 5 |
+| each function's edge guard spelling its type's whole check, Check_texts.edge_guards as it was (q174, fixed) | reader:wide, 40 | −0.8 alone (6.1 in the gate's order) | 1264.4 | 15 |
+| a visit of the record's fields at each use, in Check_texts.edge_guards (q174) | reader:wide, 40 | −0.8 alone | 23.6 alone | 15 |
 | a hash of every function's name at each function | escapes: loop_chain 60, call_chain 280, ring 160, linked_chain 80, linked_ring 60, wide 20 | 67, 5, −52, 28, 16, 36 | 239, 174, 120, 199, 188, 205 | 140, 60, 90, 100, 90, 110 |
 
 **The stages and their probes** (q241): every stage from source to bytes
@@ -538,7 +540,7 @@ runs under some counted probe, so a quadratic in any of them moves a k.
 | stage | counted by |
 |---|---|
 | the front end: lexer, parser, resolver, the tree's printing | `resolved` (and `typed`, through read) |
-| the middle, Kava_program.read: reader, tree, expects, ownership, claims, the type rules | `typed` (expects), `claims` |
+| the middle, Kava_program.read: reader, tree, expects, ownership, claims, the type rules | `typed` (expects), `claims`, `reader:wide` (a record of N fields that N functions take) |
 | Comparators, Program_facts | `escapes:`, `refusals:`, `wasm:`, `x86:` |
 | Lower_refusals, Lower_exports' check | `refusals:<shape>`; `wasm:` (no exports) |
 | Value_records, Escapes, Liveness, Scalar_sites, Pass_reset | `escapes:<shape>`, `wasm:` |

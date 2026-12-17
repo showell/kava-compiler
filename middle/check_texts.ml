@@ -9,7 +9,7 @@ type result_type = Typed_result of { typed : typed; line : int } | Void | Untype
 type old = { local : string; code : string }
 type contract = { parameters : parameter list; result : result_type; required : clause list; ensured : clause list; invariants : clause list; olds : old list }
 type failure = { file : string; what : string; line : int }
-type edge_guard = { argument_index : int; test : string; what : string; line : int }
+type edge_guard = { argument_index : int; shape : Kava_types.shape; rest : bool; what : string; line : int }
 
 let string_literal text =
   let out = Buffer.create (String.length text + 2) in
@@ -66,12 +66,15 @@ let edge_guards contract =
        (fun argument_index (parameter : parameter) ->
          match (parameter.name, parameter.shape) with
          | Named name, Typed { shape; written } ->
-           let subject =
-             if parameter.rest then Printf.sprintf "$kava_a.slice(%d)" argument_index else Printf.sprintf "$kava_a[%d]" argument_index
-           in
-           [ { argument_index; test = Kava_types.check_text shape subject; what = Printf.sprintf "type %s: %s" name written; line = parameter.line } ]
+           [ { argument_index; shape; rest = parameter.rest; what = Printf.sprintf "type %s: %s" name written; line = parameter.line } ]
          | _ -> [])
        contract.parameters)
+
+let edge_guard_test (guard : edge_guard) =
+  let subject =
+    if guard.rest then Printf.sprintf "$kava_a.slice(%d)" guard.argument_index else Printf.sprintf "$kava_a[%d]" guard.argument_index
+  in
+  Kava_types.check_text guard.shape subject
 
 let exit_checks file contract =
   let result =

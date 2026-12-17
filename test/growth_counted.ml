@@ -47,7 +47,7 @@ let shapes =
       ("nested_contents", nested_contents); ("linked_chain", linked_chain); ("linked_ring", linked_ring); ("wide", wide);
       ("many_params", many_params); ("integer_chain", integer_chain); ("integer_body", integer_body); ("wide_calls", wide_calls) ]
 
-let probes = "the probes are resolved, claims, typed, return_chain, escapes:<shape>, refusals:<shape>, planner:<shape>, wasm:<shape>, x86:<shape>, x86-uninlined:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
+let probes = "the probes are resolved, claims, typed, return_chain, reader:<shape>, escapes:<shape>, refusals:<shape>, planner:<shape>, wasm:<shape>, x86:<shape>, x86-uninlined:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
 
 let shape_of name n =
   match List.assoc_opt name shapes with Some make -> make n | None -> failwith ("growth_counted: no shape " ^ name ^ "; " ^ probes)
@@ -114,6 +114,10 @@ let prepared spec =
   | "typed" ->
     let text = expects ~typed:true n in
     (nothing, fun () -> match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error _ -> ())
+  | other when String.length other > 7 && String.sub other 0 7 = "reader:" ->
+    (* Kava's reader alone, Kava_reader.read, on a shape's program. *)
+    let text = shape_of (String.sub other 7 (String.length other - 7)) n in
+    (nothing, fun () -> match Kava_reader.read ~file:"t.kava" text with Ok _ -> () | Error (refusal : Refusal.t) -> failwith ("growth_counted: kava refused: " ^ refusal.why))
   | "return_chain" ->
     let text = return_chain n in
     (nothing, fun () -> match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error (refusal : Refusal.t) -> failwith ("growth_counted: kava refused the return chain: " ^ refusal.why))

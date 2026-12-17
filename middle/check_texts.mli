@@ -35,9 +35,12 @@ type contract = { parameters : parameter list; result : result_type; required : 
 type failure = { file : string; what : string; line : int }
 
 (* A typed parameter's guard on a call from untyped code: the parameter's
-   place in the list (counted from 0), the test of the argument there, what
-   its failure says, and the line. *)
-type edge_guard = { argument_index : int; test : string; what : string; line : int }
+   place in the list (counted from 0), its type, whether it is the rest
+   parameter, what its failure says, and the line. The test's text is
+   [edge_guard_test]'s, spelled when it is printed: a type's check is as wide
+   as the type, so spelled at each function a wide record's uses cost its
+   width each, a quadratic of the reader's (q174). *)
+type edge_guard = { argument_index : int; shape : Kava_types.shape; rest : bool; what : string; line : int }
 
 (* A text as a JavaScript string literal in double quotes: a double quote,
    a backslash and a line break escaped, every other byte as it is. *)
@@ -60,6 +63,9 @@ val exit_checks : string -> contract -> string
 (* The guards a call from untyped code writes for each typed parameter,
    each testing its argument in `$kava_a`. *)
 val edge_guards : contract -> edge_guard list
+
+(* The test of [guard]'s argument in `$kava_a`. *)
+val edge_guard_test : edge_guard -> string
 
 (* The functions a checked build calls, declared after the program. *)
 val helpers : string
