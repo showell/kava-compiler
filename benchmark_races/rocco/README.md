@@ -56,13 +56,13 @@ records a routine returns (the discovery of 2026-12-17: Escapes is one
 class per program, and `rotationRotate(points[j], ...)` puts the scene's
 items in the helpers' class), and an overwritten pose in `locals[i] = ...`
 and `worlds[i] = ...` isn't freed either. So kava-wasm's memory grows
-about 1 MB a round: node's peak was 93 MB at 40 rounds, 364 MB at 300,
-1.1 GB at 1,000, 2.1 GB at 2,000, 3.1 GB at 3,000 and 3.7 GB at 3,500, and
+about 1 MiB a round: node's peak was 91 MiB at 40 rounds, 355 MiB at 300,
+1,066 MiB at 1,000, 2,080 MiB at 2,000, 3,096 MiB at 3,000 and 3,603 MiB at 3,500, and
 at 4,500 the module stops, `kava: out of memory: the heap can't grow past
-what wasm32's memory holds` (/usr/bin/time, `--no-liftoff`, 2026-12-17).
-roc-wasm's peak is 53 MB at every size, 60,000 rounds included. **The
+what wasm32's memory holds` (/usr/bin/time's maximum resident size, `--no-liftoff`, 2026-12-17; the race's own peaks agree).
+roc-wasm's peak is 53 MiB at every size, 60,000 rounds included. **The
 middle size is 300 rounds** (kava-wasm's peak 355 MiB), not roc-js-interpreter's
-medium of 3,000, which fits wasm32 but peaks at 3.1 GB: the prod box, where
+medium of 3,000, which fits wasm32 but peaks at 3,096 MiB: the prod box, where
 verdicts are timed, also serves a live site, so no run there takes
 gigabytes until kava-wasm frees returned records. 60,000 waits on kava-wasm's frees of a call's result (or small records
 returned without the heap), and the frees at the store.
@@ -91,7 +91,7 @@ Past the start-up the gap is wider: roc-wasm ran 60,000 rounds in 1.08 s
 (about 16 µs a round), kava-wasm about 0.9 ms a round (its 3,000-round
 median less its 40-round time, over 2,960 rounds). Roc allocates nothing in
 a frame; kava-wasm allocates every record a routine returns, over 8,000 a
-round, and grows its memory to 3 GB doing it. The verdict is the prod
+round, and grows its memory to 3,096 MiB doing it at 3,000 rounds. The verdict is the prod
 box's (docs/RACES.md), not yet run.
 
 ## The fair-fight audit (2026-12-17)

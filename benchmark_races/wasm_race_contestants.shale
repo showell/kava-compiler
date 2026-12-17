@@ -38,9 +38,9 @@ end
 -- 1.29 MB module, about 1.5 s), so its full size gives the honest verdict.
 -- rocco's full size, 60,000 rounds, waits on kava-wasm's frees too: no
 -- record a call returns is handed back (benchmark_races/rocco/README.md), so
--- its memory grows about 1 MB a round (1.1 GB at 1,000 rounds, 3.2 GB at
--- 3,000, node's peak, 2026-12-17) and 60,000 can't fit wasm32's 4 GiB. Its
--- middle is 300 rounds (364 MB), not the 3,000 that fit: the prod box
+-- its memory grows about 1 MiB a round (1,066 MiB at 1,000 rounds, 3,096 MiB
+-- at 3,000, node's peak, 2026-12-17) and 60,000 can't fit wasm32's 4 GiB. Its
+-- middle is 300 rounds (355 MiB), not the 3,000 that fit: the prod box
 -- also serves a live site, so no run there takes gigabytes, until
 -- kava-wasm frees returned records.
 function races()
@@ -221,7 +221,7 @@ function oracle(race, given)
     if given[2] ~= "10" or not has_key(CITY_HASHES, given[1]) then fail(WHO .. ": no city oracle for " .. join(given, " ") .. " (CITY_HASHES holds SIZE 10 at 30, 1000 and 15000 rounds)") end
     return {hash = CITY_HASHES[given[1]]}
   elseif race == "rocco" then
-    if given[2] ~= "63" or given[3] ~= "1000" or not has_key(ROCCO_CHECKSUMS, given[1]) then fail(WHO .. ": no rocco checksum for " .. join(given, " ") .. " (ROCCO_CHECKSUMS holds 63 nodes and 1000 points at 40, 3000 and 60000 rounds)") end
+    if given[2] ~= "63" or given[3] ~= "1000" or not has_key(ROCCO_CHECKSUMS, given[1]) then fail(WHO .. ": no rocco checksum for " .. join(given, " ") .. " (ROCCO_CHECKSUMS holds 63 nodes and 1000 points at 40, 300 and 60000 rounds)") end
     return {text = given[1] .. " rounds of 63 nodes and 1000 points\nchecksum " .. ROCCO_CHECKSUMS[given[1]] .. "\n"}
   elseif race == "bank" then
     if not has_key(BANK_FINAL_CHECKSUMS, given[1]) then fail(WHO .. ": no bank checksum for " .. given[1] .. " transfers (BANK_FINAL_CHECKSUMS)") end
