@@ -47,12 +47,20 @@ type check =
   | Product_outside of { product : integer; left : integer; right : source }  (* product = left * right (i64): the machine's overflow or the range *)
   | Zero of integer  (* a divisor of 0 *)
 
-(* A trap's stub: its number in its graph, the message it prints, and the
-   trap whose check branches to it (the stub count's key). Each stub is
-   one check written, made before its branch, so the stub count holds
-   each to exactly one branch (the x23 review's F5): a copy's or a second
-   test's check that loses its branch leaves its stub with none. *)
-type stub = { stub : int; message : string; trap : Trap.t }
+(* A trap's stub: its number in its graph, the message it prints, the
+   trap whose check branches to it (the stub count's key), and the
+   branches its check writes to it ([check_writes]). Each stub is one
+   check written, made before its branch, so the stub count holds each to
+   exactly its branches (the x23 review's F5, the x24 review's F3): a
+   copy's or a second test's check that loses its branch, or a product's
+   that loses one of its two, leaves its stub short. *)
+type stub = { stub : int; message : string; trap : Trap.t; writes : int }
+
+(* The branches a check writes to its stub, Select's to emit: a product's
+   two (the machine's overflow, `jo`, and the range test), every other
+   check's one. Recorded on the stub when it is made, apart from Select,
+   so the stub count catches a branch Select loses. *)
+val check_writes : check -> int
 
 (* A register of either class, where a call, a parameter or a .bss word
    takes both: a kava function's parameters and result, a top-level

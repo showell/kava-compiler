@@ -15,13 +15,16 @@ type refusal = Refusals.refusal = { what : string; position : Lexer.source_posit
    check of stands in code the entry doesn't reach (Select places none of
    it); and each check written (a stub, per copy and per function body:
    the x23 review's F5) with how many branches reach it, placed or in
-   unreached code, at least 1 for every check. *)
+   unreached code: exactly the branches the check writes (Ir.check_writes;
+   an unplaced check's, as written, since none of it is emitted). *)
+type check_write = { trap : Trap.t; branches : int; writes : int }
+
 type executable = {
   bytes : string;
   census : Trap_census.counts;
   stub_branches : Trap.t list;
   unplaced_traps : Trap.t list;
-  check_writes : (Trap.t * int) list;
+  check_writes : check_write list;
 }
 
 type outcome = Compiled of executable | Kava_refused of string | Lowering_refused of refusal
@@ -48,13 +51,16 @@ let stub_branches (selected : Select.selected) (items : Assembly.item list) : Ir
   List.filter_map (function Assembly.Instruction (X86_instr.Jcc (_, label)) -> Hashtbl.find_opt by_label label | _ -> None) items
 
 (* Each of a part's checks (its stubs), with the branches that reach it:
-   placed, or in a block the entry doesn't reach. *)
-let check_writes (selected : Select.selected) (branches : Ir.stub list) : (Trap.t * int) list =
+   placed, or in a block the entry doesn't reach (its check's writes, as
+   written), and the branches its check writes. *)
+let check_writes (selected : Select.selected) (branches : Ir.stub list) : check_write list =
   let reaching = Hashtbl.create 16 in
-  let met (s : Ir.stub) = Hashtbl.replace reaching s.stub (1 + Option.value ~default:0 (Hashtbl.find_opt reaching s.stub)) in
-  List.iter met branches;
-  List.iter met selected.unplaced_stubs;
-  Long_lists.map (fun (_, (s : Ir.stub)) -> (s.trap, Option.value ~default:0 (Hashtbl.find_opt reaching s.stub))) selected.stub_traps
+  let met n (s : Ir.stub) = Hashtbl.replace reaching s.stub (n + Option.value ~default:0 (Hashtbl.find_opt reaching s.stub)) in
+  List.iter (met 1) branches;
+  List.iter (fun (s : Ir.stub) -> met s.writes s) selected.unplaced_stubs;
+  Long_lists.map
+    (fun (_, (s : Ir.stub)) -> { trap = s.trap; branches = Option.value ~default:0 (Hashtbl.find_opt reaching s.stub); writes = s.writes })
+    selected.stub_traps
 
 let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item list * Select.selected * Ir.stub list =
   let open X86_instr in

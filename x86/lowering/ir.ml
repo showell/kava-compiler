@@ -21,7 +21,9 @@ type check =
   | Product_outside of { product : integer; left : integer; right : source }
   | Zero of integer
 
-type stub = { stub : int; message : string; trap : Trap.t }
+type stub = { stub : int; message : string; trap : Trap.t; writes : int }
+
+let check_writes (check : check) : int = match check with Product_outside _ -> 2 | Outside _ | Zero _ -> 1
 
 type register_class = Integer_class | Boolean_class
 
@@ -129,24 +131,25 @@ let boolean_or t a b = let d = fresh t in add t (Boolean_or (d, a, b)); d
 let boolean_equal t a b = let d = fresh t in add t (Boolean_equal (d, a, b)); d
 let boolean_select t test ~yes ~no = let d = fresh t in add t (Boolean_select { destination = d; test; yes; no }); d
 
-let stub_made t trap message =
-  let stub = { stub = t.next_stub; message; trap } in
+let stub_made t trap message check =
+  let stub = { stub = t.next_stub; message; trap; writes = check_writes check } in
   t.next_stub <- t.next_stub + 1;
   t.stubs <- stub :: t.stubs;
   stub
 
 let trap_branch t census trap ~message check =
   Trap_census.recorded census trap Trap_census.Checked;
-  let stub = stub_made t trap message in
+  let stub = stub_made t trap message check in
   add t (Trap_if (check, stub))
 
 let quotient ?into t ~floored a b = let d = destination t into in add t (Quotient { destination = d; dividend = a; divisor = b; floored }); d
 
 let checked_quotient ?into t census trap ~floored ~(zero : string option) ~(overflow : string option) a b =
   Trap_census.recorded census trap Trap_census.Checked;
-  Option.iter (fun message -> let stub = stub_made t trap message in add t (Trap_if (Zero b, stub))) zero;
+  let branch check message = add t (Trap_if (check, stub_made t trap message check)) in
+  Option.iter (branch (Zero b)) zero;
   let d = quotient ?into t ~floored a b in
-  Option.iter (fun message -> let stub = stub_made t trap message in add t (Trap_if (Outside (d, Kava_integers.I32), stub))) overflow;
+  Option.iter (branch (Outside (d, Kava_integers.I32))) overflow;
   d
 
 let absolute t a = let d = fresh t in add t (Absolute (d, a)); d

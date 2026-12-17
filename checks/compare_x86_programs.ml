@@ -83,10 +83,13 @@ let census_differences ~file text (x86 : X86_lowering.Program_executable.executa
       | _ -> ())
     x86.census.trap_outcomes;
   (* Each check where it is written (a stub: per inlined copy, per function
-     body, per test of one trap), with a branch to it (a product's check
-     writes two, the machine's overflow and the range). *)
+     body, per test of one trap), with exactly the branches it writes to
+     its stub (a product's two, the machine's overflow and the range; one
+     otherwise: Ir.check_writes, the x24 review's F3). *)
   List.iter
-    (fun ((trap : Middle.Trap.t), n) -> if n = 0 then differ (Printf.sprintf "%s: a check written with no branch to its stub" (named trap)))
+    (fun (w : X86_lowering.Program_executable.check_write) ->
+      if w.branches <> w.writes then
+        differ (Printf.sprintf "%s: a check written with %d branches to its stub, %d reaching it" (named w.trap) w.writes w.branches))
     x86.check_writes;
   List.rev !differences
 
