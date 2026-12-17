@@ -42,7 +42,7 @@
  (libraries vm_commands)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The tripwire for Compile time that grows faster than the program
+; The tripwire for Compile work that grows faster than the program
 ; (test_compile_growth.ml): its own stanza, since it needs the VM's library.
 (test
  (name test_compile_growth)

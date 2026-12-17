@@ -1941,22 +1941,41 @@ let () =
   (* An untyped program, so the type rules' walk is left out: the typed
      twin below holds that walk's growth. *)
   let program n = "const a = 1;\n" ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n" in
+  let read_once text = match Kava_program.read ~file:"t.kava" text with Ok read -> ignore (List.length read.expect_traps) | Error _ -> () in
+  (* The least CPU time of five runs, as typed's twin below takes it: load
+     on the box only adds time, so the least run is the one closest to the
+     work's own cost (the median of three read 8.76 once while two lanes
+     built, past the bound). *)
   let seconds n =
     let text = program n in
     let once () =
       let started = Sys.time () in
-      (match Kava_program.read ~file:"t.kava" text with Ok read -> ignore (List.length read.expect_traps) | Error _ -> ());
+      read_once text;
       Sys.time () -. started
     in
-    List.nth (List.sort compare [ once (); once (); once () ]) 1
+    List.fold_left Float.min infinity (List.init 5 (fun _ -> once ()))
+  in
+  let words n =
+    let text = program n in
+    Gc.full_major ();
+    let before = Gc.allocated_bytes () in
+    read_once text;
+    (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
   in
   (match Kava_program.read ~file:"t.kava" (program 3) with
    | Ok read -> same_text "the growth program's expects are dropped" (string_of_int (List.length read.compilers_tree.statements)) "2"
    | Error refusal -> same_text "the growth program reads" refusal.why "");
+  (* Words hold what read allocates, the same on every run: linear 4,
+     quadratic 16. They can't see a square scan that allocates nothing (C3
+     once matched each statement against every expect's span), so time
+     holds that too, the least of five. *)
+  let word_ratio = words 32_000 /. Float.max (words 8_000) 1.0 in
+  if word_ratio >= 6.0 then Printf.printf "read at 32000 expects against 8000: words ratio %.2f\n" word_ratio;
+  check "read at 32,000 expects allocates under 6 times its words at 8,000 (linear 4, quadratic 16)" (word_ratio < 6.0);
   let small = seconds 8_000 and large = seconds 32_000 in
   let ratio = large /. Float.max small 0.001 in
-  if ratio >= 8.0 then Printf.printf "read at 32000 expects against 8000: median ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
-  check "read at 32,000 expects takes under 8 times its time at 8,000 (a square would be 16)" (ratio < 8.0)
+  if ratio >= 8.0 then Printf.printf "read at 32000 expects against 8000: least-of-5 ratio %.2f (%.3f s, %.3f s)\n" ratio small large;
+  check "read at 32,000 expects takes under 8 times its time at 8,000, least of five (a square would be 16)" (ratio < 8.0)
 
 (* ---- A literal argument of a number-valued Math call is settled to
    number, as the integer branch's are: its operation has a row ---- *)

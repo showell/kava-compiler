@@ -46,9 +46,9 @@ links and the middle's walks, each 40,000 long, with the stack's
 high-water mark held to its start (no growth), which catches a recursion
 once per 4 items or more often past the 128 kB Linux maps at exec; the stack audit's sizes, 100,000 to 400,000, run
 on demand in scripts/long_inputs_full.shale) and the VM's (test/test_vm_printing.ml, and
-test/test_compile_growth.ml, a tripwire on Compile's time growing faster
-than the program: N against 4N, the median of five interleaved ratios,
-bound 8). Then the name lint (scripts/name_lint.shale),
+test/test_compile_growth.ml, a tripwire on Compile's work growing faster
+than the program: the words one run allocates at N against 4N, bound 5,
+the same on every run, so a busy box moves nothing). Then the name lint (scripts/name_lint.shale),
 over every .ml under front_end/, commands/, checks/ and middle/, comments blanked first (the
 stripper scripts/ocaml_comments.shale, which the fault-text inventory
 shares, so a comment line starting with `and` is no binding): a binding at a line's start
