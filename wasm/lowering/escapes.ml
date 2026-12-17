@@ -38,7 +38,7 @@
 
 open Ast
 
-type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified
+type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split
 
 type reason =
   | Returned
@@ -67,6 +67,8 @@ let form_text = function
   | Joined -> "join"
   | Grown -> "push growth"
   | Stringified -> "String(n)"
+  | Remade -> "string method"
+  | Split -> "split"
 
 let reason_text = function
   | Returned -> "returned"
@@ -109,7 +111,7 @@ end)
 
 let form_number = function
   | Array_literal -> 0 | Object_literal -> 1 | Text_joined -> 2 | Text_appended -> 3
-  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8
+  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10
 
 type made = {
   made_form : form;
@@ -473,6 +475,13 @@ let rec value st u (e : expression) : int option =
       ignore (value st u a);
       ignore (value st u b);
       Some (site st u Sliced ~position:(Some position) e ~keys:[])
+  (* A String_methods call: a new string, or split's new string[]; it
+     keeps none of its operands. *)
+  | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
+    when Option.is_some (String_methods.routine_of_key key) && Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
+      ignore (value st u receiver);
+      elements_walked arguments ~each:(fun _ a -> ignore (value st u a));
+      Some (site st u (if key = "split" then Split else Remade) ~position:(Some position) e ~keys:[])
   (* String(n): a number's text, made fresh, as a template's is; Number(s)
      keeps nothing and answers no heap value. *)
   | Call { position; _ } when Option.is_some (Global_conversions.called e) -> (
@@ -808,6 +817,8 @@ let site_number t (e : expression) =
   | Call { callee = Member { key = "push"; _ }; position; _ } -> at Grown position
   | Call { callee = Member { key = "join"; _ }; position; _ } -> at Joined position
   | Call { callee = Member { key = "slice"; _ }; position; _ } -> at Sliced position
+  | Call { callee = Member { key = "split"; _ }; position; _ } -> at Split position
+  | Call { callee = Member { key; _ }; position; _ } when String_methods.is_remade key -> at Remade position
   | _ -> None
 
 let site_at t e = Option.map (fun n -> t.all.(n)) (site_number t e)

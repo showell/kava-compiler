@@ -23,6 +23,8 @@ type form =
   | Joined  (* `xs.join(sep)` *)
   | Grown  (* `xs.push(v)`: its growth makes the receiver's next block *)
   | Stringified  (* `String(n)`: a number's text *)
+  | Remade  (* a string method's new text: trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll *)
+  | Split  (* `s.split(sep)`: a new string[] (its pieces have no site) *)
 
 (* Why a site's value may outlive its function, or be reached from where
    `_start`'s values live: the Roc's one "escape", split (the plan's Q7). *)

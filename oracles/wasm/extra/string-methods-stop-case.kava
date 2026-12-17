@@ -1,0 +1,4 @@
+// toUpperCase of text that isn't ASCII stops, as the VM stops: JavaScript's
+// case mapping is Unicode's (ß to SS), which kava doesn't compile.
+console.log("abc".toUpperCase());
+console.log("straße".toUpperCase());

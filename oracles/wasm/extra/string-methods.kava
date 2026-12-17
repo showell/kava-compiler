@@ -1,0 +1,22 @@
+// String methods that make new text, at their edges: trim (JavaScript's
+// white space, ASCII and not), the ASCII case mappings, repeat, padEnd,
+// replaceAll and split (every empty piece kept), each against node.
+const blank: string = "";
+const spaced: string = " \t\n a b \r\n";
+console.log(`[${spaced.trim()}]`, spaced.trim().length, `[${blank.trim()}]`, `[${"   ".trim()}]`);
+const wide: string = "  x y　﻿ ";
+console.log(`[${wide.trim()}]`, wide.trim().length, `[${"é  ".trim()}]`, `[${"᠎".trim()}]`.length);
+console.log("Hello, World 123 [az]".toUpperCase(), "Hello, World 123 @AZ".toLowerCase(), `[${blank.toUpperCase()}]`);
+console.log(`[${"ab".repeat(0)}]`, "ab".repeat(3), `[${blank.repeat(5)}]`, "é😀".repeat(2), "é😀".repeat(2).length);
+console.log(`[${"abc".padEnd(6, "12")}]`, `[${"abc".padEnd(2, "x")}]`, `[${"abc".padEnd(8, "xyz")}]`, `[${"abc".padEnd(6, "")}]`, `[${blank.padEnd(3, "-")}]`, `[${"abc".padEnd(-1, "x")}]`);
+console.log("a.b.c.".replaceAll(".", ""), "aaaaa".replaceAll("aa", "b"), "abc".replaceAll("x", "y"), "héllo héllo".replaceAll("é", "e"));
+console.log("xx".replaceAll("x", "yyy"), `[${blank.replaceAll("a", "b")}]`, "a😀b😀".replaceAll("😀", "é"), "a😀b😀".replaceAll("😀", "é").length);
+const pieces: string[] = "a,b,,c,".split(",");
+console.log(pieces.join("|"), pieces.length, ",".split(",").length, blank.split(",").length, blank.split("").length);
+console.log("héllo".split("").join("|"), "a😀b".split("😀").join("|"), "one  two".split(" ").join("|"), "abc".split("abc").length, "ab".split("abc").join("|"));
+let words: string = "";
+for (const line of "x; y ;z\n\n w ;v\n".split("\n")) {
+  if (line.trim() === "") continue;
+  for (const field of line.split(";")) words = words + "<" + field.trim().toUpperCase() + ">";
+}
+console.log(words);

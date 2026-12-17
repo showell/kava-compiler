@@ -1,0 +1,3 @@
+// repeat of a fraction stops, as the VM stops (JavaScript truncates it).
+console.log("ab".repeat(2));
+console.log("ab".repeat(1.5));

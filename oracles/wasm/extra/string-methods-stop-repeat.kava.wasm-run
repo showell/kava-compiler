@@ -1,0 +1,3 @@
+abab
+unsupported: `repeat` of anything but a whole number of times (line 4)
+[exit 1]

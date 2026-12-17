@@ -67,6 +67,7 @@ type shared = {
   string_addresses : (string, int) Hashtbl.t;  (* each string constant, laid out *)
   runtime_calls : (int, unit) Hashtbl.t;
   mutable reads_called : bool;  (* a String_reads routine is called *)
+  mutable methods_called : bool;  (* a String_methods routine is called *)
   mutable arguments_called : bool;  (* process.argv is read *)
   mutable number_text_at : int option;  (* Number(s) is called: its stop text's address *)
   census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
@@ -108,6 +109,7 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled =
     string_addresses = Hashtbl.create 16;
     runtime_calls = Hashtbl.create 8;
     reads_called = false;
+    methods_called = false;
     arguments_called = false;
     number_text_at = None;
     frees;
@@ -229,6 +231,16 @@ let frees_call ctx index =
 let read_call ctx index =
   ctx.shared.reads_called <- true;
   add ctx (Wasm_instr.Call (Func_index.of_int (frees_first ctx.shared + Frees_runtime.count + index)))
+
+(* A String_methods routine (trim, case, repeat, padEnd, replaceAll,
+   split): its group follows String_reads', which a module calling one gets
+   too, so the index is fixed; each routine may stop through the trap
+   routine, marked called. *)
+let method_call ctx index =
+  ctx.shared.reads_called <- true;
+  ctx.shared.methods_called <- true;
+  Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
+  add ctx (Wasm_instr.Call (Func_index.of_int (frees_first ctx.shared + Frees_runtime.count + Array.length String_reads.names + index)))
 
 (* An Arguments routine (process.argv's array, Number of a string), in its
    group just past the block. *)
@@ -621,8 +633,9 @@ let slot_released ctx slot (form : Escapes.form) =
   local_get ctx slot;
   numeric ctx Numeric_op.I32_wrap_i64;
   match form with
-  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified -> frees_call ctx Frees_runtime.release_text_routine
-  | Array_literal -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
+  | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade -> frees_call ctx Frees_runtime.release_text_routine
+  (* A split's record and items; its pieces are left (no site of their own). *)
+  | Array_literal | Split -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
   | Object_literal -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
   | Grown -> invalid_arg "Lower: a push's growth released"
 
@@ -929,6 +942,28 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
        | _ -> invalid_arg "Lower: a slice Lower_refusals refuses");
       runtime_call ctx Runtime.slice_routine;
       Some Value_kind.Text_boxed
+  (* A string method of String_methods: the receiver, the arguments, then
+     the stop's text (the VM's, with the call's line) where it has one. *)
+  | Call { callee = Member { receiver; key; _ }; arguments; position; _ }
+    when Option.is_some (String_methods.routine_of_key key) && Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
+      known ctx ~kind:Value_kind.Text_boxed receiver;
+      let text_handed text =
+        i32_const ctx (constant_address ctx.shared text);
+        i32_const ctx (String.length text)
+      in
+      (match key, arguments with
+       | "trim", [] -> ()
+       | ("toUpperCase" | "toLowerCase"), [] -> i32_const ctx (if key = "toUpperCase" then 1 else 0)
+       | "repeat", [ Single times ] -> known ctx ~kind:Value_kind.F64 times
+       | "padEnd", [ Single target; Single fill ] -> known ctx ~kind:Value_kind.F64 target; known ctx ~kind:Value_kind.Text_boxed fill
+       | "replaceAll", [ Single sought; Single replacement ] ->
+           known ctx ~kind:Value_kind.Text_boxed sought; known ctx ~kind:Value_kind.Text_boxed replacement
+       | "split", [ Single separator ] -> known ctx ~kind:Value_kind.Text_boxed separator
+       | _ -> invalid_arg "Lower: a string method Lower_refusals refuses");
+      Option.iter text_handed (String_methods.stop_text key ~line:position.line);
+      if key = "repeat" then text_handed (String_methods.too_long_text ~line:position.line);
+      method_call ctx (Option.get (String_methods.routine_of_key key));
+      Some (if key = "split" then Value_kind.Array_boxed Kava_types.Text else Value_kind.Text_boxed)
   | Call { callee = Member { receiver; key = "charCodeAt"; _ }; arguments = [ Single index ]; _ } ->
       known ctx ~kind:Value_kind.Text_boxed receiver;
       known ctx ~kind:Value_kind.F64 index;

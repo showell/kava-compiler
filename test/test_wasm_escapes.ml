@@ -411,6 +411,10 @@ let () =
   plant "near miss: returned" "function f(): number[] { const a: number[] = [1, 2]; return a; }\nconsole.log(f().length);" ~owner:"f" Array_literal "returned";
   plant "String(n)'s text used only here is local" "function f(n: number): i64 { const t: string = String(n); return t.length; }\nconsole.log(f(1));" ~owner:"f" Stringified "local";
   plant "near miss: String(n)'s text returned" "function f(n: number): string { const t: string = String(n); return t; }\nconsole.log(f(1));" ~owner:"f" Stringified "returned";
+  plant "a string method's new text used only here is local" "function f(s: string): i64 { const t: string = s.trim(); return t.length; }\nconsole.log(f(\" a \"));" ~owner:"f" Remade "local";
+  plant "near miss: a string method's new text returned" "function f(s: string): string { const t: string = s.toUpperCase(); return t; }\nconsole.log(f(\"a\"));" ~owner:"f" Remade "returned";
+  plant "a split's array used only here is local" "function f(s: string): i64 { const t: string[] = s.split(\",\"); return t.length; }\nconsole.log(f(\"a,b\"));" ~owner:"f" Split "local";
+  plant "near miss: a split's array returned" "function f(s: string): string[] { const t: string[] = s.split(\",\"); return t; }\nconsole.log(f(\"a,b\").length);" ~owner:"f" Split "returned";
   (* A value read back out of a field is the value stored there. *)
   plant "`o.k = s; return o.k` returns s"
     "type B = { s: string };\nfunction f(t: string): string { const o: B = { s: \"\" }; const s: string = t + \"!\"; o.s = s; return o.s; }\nconsole.log(f(\"a\"));"
@@ -581,7 +585,7 @@ let () =
     "`String` of a value that is not a number or an integer";
   check_text "s/c: `t ||= s` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nconsole.log(f(1));") "this compound assignment";
   check_text "s/e: toString is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nconsole.log(f(1));")
-    "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom)";
+    "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)";
   (* The third review: O2's question answered at the end of the statement,
      with "never escapes" inside it. *)
   let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; i++) {\n    %s\n    console.log(cur);\n  }\n  return 0;\n}\nconsole.log(f(3));"

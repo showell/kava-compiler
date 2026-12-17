@@ -1,0 +1,5 @@
+// split by the empty string of text with a character past U+FFFF stops,
+// as the VM stops (JavaScript would split the pair into its halves).
+const none: string = "";
+console.log("ab".split(none).join("|"));
+console.log("a😀".split(none).join("|"));

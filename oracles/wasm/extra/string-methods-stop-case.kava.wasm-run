@@ -1,0 +1,3 @@
+ABC
+unsupported: `toUpperCase` on a string with non-ASCII text (line 4)
+[exit 1]

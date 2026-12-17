@@ -124,6 +124,9 @@ let rec expression w (e : expression) =
   | Call { callee = Member { receiver; key = "push" | "join" | "slice" | "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } ->
       expression w receiver;
       elements arguments
+  | Call { callee = Member { receiver; key; _ }; arguments; _ } when Option.is_some (String_methods.routine_of_key key) ->
+      expression w receiver;
+      elements arguments
   | _ -> met w Off_list
 
 (* The allow-list of a pass's statements; a loop's own parts walked in its

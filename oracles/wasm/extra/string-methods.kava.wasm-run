@@ -1,0 +1,11 @@
+[a b] 3 [] []
+[x y] 3 [é] 3
+HELLO, WORLD 123 [AZ] hello, world 123 @az []
+[] ababab [] é😀é😀 6
+[abc121] [abc] [abcxyzxy] [abc] [---] [abc]
+abc bba abc hello hello
+yyyyyy [] aébé 4
+a|b||c| 5 2 1 0
+h|é|l|l|o a|b one||two 2 ab
+<X><Y><Z><W><V>
+[exit 0]

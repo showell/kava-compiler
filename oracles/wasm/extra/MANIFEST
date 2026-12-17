@@ -70,6 +70,12 @@ range-step-edges.kava
 range-step-past-two.kava
 short-circuit.kava
 string-joins.kava
+string-methods-stop-case.kava
+string-methods-stop-repeat-fraction.kava
+string-methods-stop-repeat.kava
+string-methods-stop-replace-all.kava
+string-methods-stop-split.kava
+string-methods.kava
 string-of-number.kava
 string-order-equal.kava
 string-slices.kava

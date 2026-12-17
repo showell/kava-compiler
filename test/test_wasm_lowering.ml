@@ -59,8 +59,11 @@ let () =
   compiled "console.log(Math.floor(1.5));";
   compiled "console.log(Math.min(1, 2));";
   compiled "console.log(\"a\" + \"b\");";
-  refused "const s: string = \"ab\";\nconsole.log(s.toUpperCase());"
-    "the string method `toUpperCase` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom)";
+  compiled "const s: string = \"ab\";\nconsole.log(s.toUpperCase(), s.trim(), s.repeat(2), s.padEnd(4, \".\"), s.replaceAll(\"a\", \"b\"), s.split(\"\").join(\",\"));";
+  (* Near miss: a string method String_methods doesn't lower (kava's arity
+     rule holds every one it does to its count). *)
+  refused "const s: string = \"ab\";\nconsole.log(s.padStart(4, \".\"));"
+    "the string method `padStart` of 2 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)";
   compiled "const s: string = \"ab\";\nconsole.log(s.slice(0, 1), s.charCodeAt(0), s.indexOf(\"b\"), s.includes(\"a\"), s.length);";
   compiled "console.log(\"a\", \"b\");";
   compiled "const x: number = 1;\nconsole.log(`${x}`);";

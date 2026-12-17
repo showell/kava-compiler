@@ -73,6 +73,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       let first_wrapper =
         Lower.frees_first shared + Frees_runtime.count
         + (if shared.reads_called then Array.length String_reads.names else 0)
+        + (if shared.methods_called then String_methods.count else 0)
       in
       let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
       let counts = Lower_traps.counted census in
@@ -163,7 +164,22 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                    body = Array.of_list routine.body; code_name = Some String_reads.names.(index) })
                (Runtime.reads ~first))
       in
-      if first_wrapper <> shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes + List.length frees_codes + List.length read_codes
+      (* String_methods' group, after String_reads' (which a module calling
+         one gets too), only where a code calls one. *)
+      let method_codes =
+        if not shared.methods_called then []
+        else
+          Array.to_list
+            (Array.mapi
+               (fun index (routine : Runtime_routine.t) ->
+                 { code_type_index = type_index routine.signature; locals = routine.locals;
+                   body = Array.of_list routine.body; code_name = Some String_methods.names.(index) })
+               (String_methods.routines ~allocate:(first + Runtime.allocate_routine)
+                  ~trap:(first + Runtime.own_offset + Runtime.trap_routine)
+                  ~new_array:(first + Runtime.arrays_offset + Runtime.new_array_routine)
+                  ~value_push:(first + Runtime.arrays_offset + Runtime.value_push_routine)))
+      in
+      if first_wrapper <> shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes + List.length frees_codes + List.length read_codes + List.length method_codes
       then failwith "lowering bug: the export wrappers' first index is not past every other code";
       let wrapper_codes =
         Long_lists.map
@@ -178,7 +194,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       let lowered_codes, added_codes =
         if exported then (lowered_codes, [])
         else
-          let others = Long_lists.append runtime_codes (Long_lists.append arguments_codes (Long_lists.append frees_codes read_codes)) in
+          let others = Long_lists.append runtime_codes (Long_lists.append arguments_codes (Long_lists.append frees_codes (Long_lists.append read_codes method_codes))) in
           let first_added = shared.start_index + List.length lowered_codes + List.length others + List.length wrapper_codes in
           let taken = List.filter_map (fun (c : code) -> c.code_name) others in
           let o = Outlining.outlined ~start_index:shared.start_index ~first_added ~taken program in
@@ -196,7 +212,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           codes =
             Long_lists.append lowered_codes
               (Long_lists.append runtime_codes
-                 (Long_lists.append arguments_codes (Long_lists.append frees_codes (Long_lists.append read_codes (Long_lists.append wrapper_codes added_codes)))));
+                 (Long_lists.append arguments_codes (Long_lists.append frees_codes (Long_lists.append read_codes (Long_lists.append method_codes (Long_lists.append wrapper_codes added_codes))))));
           memories = [ Limits.memory ~min_pages:1 ];
           globals =
             { mutability = Mutable; initial_value = heap_start }

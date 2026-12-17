@@ -166,6 +166,8 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | Member { key = "charCodeAt"; _ } when is_text -> Some Value_kind.F64
         | Member { key = "indexOf"; _ } when is_text -> Some Value_kind.I64
         | Member { key = "includes"; _ } when is_text -> Some Value_kind.Boolean_i32
+        | Member { key = "split"; _ } when is_text -> Some (Value_kind.Array_boxed Kava_types.Text)
+        | Member { key; _ } when is_text && String_methods.is_remade key -> Some Value_kind.Text_boxed
         | Member { key = "push"; _ } when is_array -> Some Value_kind.I64
         | Member { key = "join"; _ } when is_array -> Some Value_kind.Text_boxed
         | Name (_, Local { binding; _ }, _) -> Program_facts.result_kind facts binding
