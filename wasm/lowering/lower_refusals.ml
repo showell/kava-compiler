@@ -264,6 +264,8 @@ and plain_expression facts own ~at (e : expression) =
        | "join", [ Single _ ] when item = Kava_types.Text -> ()
        | "slice", [ Single _; Single _ ] ->
            numeric_arguments facts arguments ~what:"the array method `slice` of a value that is not a number or an integer" (Some member_at)
+       | "sort", _ ->
+           refuse "a sort used as a value, or one whose comparator is not written at its call (kava sorts in a statement of its own, `xs.sort((a, b) => ...);`)" (Some member_at)
        | "lastIndexOf", [ Single sought ] when item = Kava_types.Boolean ->
            operand_wanted facts sought ~wanted:Value_kind.Boolean_i32 ~what:"a boolean[]'s `lastIndexOf` of a value that is not a boolean" (Some member_at)
        | _ ->
@@ -416,6 +418,13 @@ let statement_expression facts own ~at (e : expression) =
   | Update { target = To_name (name, slot, p); _ } -> expression facts own ~at (Name (name, slot, p))
   | Update { target = To_member (receiver, _); position; _ } -> object_read facts own ~at receiver (Some position)
   | Update { position; _ } -> refuse "a step of an item" (Some position)
+  | Call { callee = Member { receiver; key = "sort"; position = member_at; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
+    when Program_facts.is_comparator facts binding -> (
+      expression facts own ~at receiver;
+      (* Sort_runtime moves 8-byte items: every array's but a boolean[]'s. *)
+      match Node_kinds.natural facts receiver with
+      | Some (Array_boxed item as kind) when is_lowered_kind kind && item <> Kava_types.Boolean -> ()
+      | _ -> refuse "a sort of anything but an array of numbers, integers, strings, arrays or objects" (Some member_at))
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; position; _ } ->
       List.iter
         (function
@@ -487,9 +496,14 @@ and plain_statement facts own ~result ~top ~at (s : statement) =
           | Leaf (To_name _), None -> refuse "a declaration with no value" (Some d.position)
           | _ -> refuse "a destructuring" (Some d.position))
         declarators
-  | Function_declaration { definition; _ } ->
+  | Function_declaration { definition; slot } ->
       if not top then refuse "a function declared inside a function" (Some definition.position)
-      else function_checked facts definition
+      else begin
+        (match slot with
+         | Local { binding; _ } when Program_facts.is_comparator facts binding -> comparator_checked facts definition
+         | _ -> ());
+        function_checked facts definition
+      end
   | If (test, yes, no) ->
       expression facts own ~at test;
       statement facts own ~result ~top:false ~at yes;
@@ -560,6 +574,94 @@ and function_checked facts (f : declared_function) =
   in
   List.iter (statement facts own ~result ~top:false ~at) f.statements;
   if f.captures then refuse "a function a closure captures" at
+
+(* A sort's comparator, and every function it calls, held to reading (the
+   comparators' allow-list): it reads its two items, its own locals and
+   top-level numbers, integers, booleans and strings, calls the program's
+   functions (each held the same), Math's methods, the conversions and a
+   string's charCodeAt, indexOf and includes, and writes only its own
+   locals. So a comparator neither prints, allocates, sorts, writes
+   anything another call could read, nor names the array being sorted (a
+   variable of the function around the sort, or a top-level array or
+   record): the order of its calls is never seen but through its answers
+   and its traps. Each comparator's own bindings are its own table, built
+   as function_checked builds one. Every other form is left to the walk
+   of each function, which refuses it by its own name. *)
+and comparator_checked facts (comparator : declared_function) =
+  let refused what position =
+    refuse
+      (Printf.sprintf
+         "a sort's comparator that %s (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)"
+         what)
+      position
+  in
+  let visited = Program_facts.Binding_table.create 8 in
+  let rec function_read (f : declared_function) =
+    let own = Program_facts.Binding_table.create 16 in
+    Program_facts.function_declarations own f;
+    let is_own binding : bool = Program_facts.Binding_table.mem own binding in
+    let is_text e : bool = Node_kinds.natural facts e = Some Value_kind.Text_boxed in
+    let rec expression (e : expression) =
+      match e with
+      | Name (name, Local { binding; _ }, position) ->
+          if is_own binding then ()
+          else if Program_facts.Binding_table.mem facts.top_level binding then (
+            match Program_facts.binding_kind facts binding with
+            | Some (Array_boxed _ | Object_boxed _) -> refused (Printf.sprintf "names the top-level array or record `%s`" name) (Some position)
+            | _ -> ())
+          else if Program_facts.Binding_table.mem facts.functions binding then refused "uses a function as a value" (Some position)
+          else refused "names a variable of the function around its sort" (Some position)
+      | Binary { operator = Add; left; right; position; _ } when is_text left || is_text right -> refused "joins strings (it allocates)" (Some position)
+      | Unary { operand; _ } -> expression operand
+      | Binary { left; right; _ } | Logical (_, left, right) -> expression left; expression right
+      | Conditional (test, yes, no) -> expression test; expression yes; expression no
+      | Member { receiver; _ } -> expression receiver
+      | Index { receiver; key; _ } -> expression receiver; expression key
+      | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Program_facts.Binding_table.mem facts.functions binding ->
+          arguments_read arguments;
+          if not (Program_facts.Binding_table.mem visited binding) then begin
+            Program_facts.Binding_table.replace visited binding ();
+            function_read (snd (Program_facts.Binding_table.find facts.functions binding)).definition
+          end
+      | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; position; _ } -> refused "prints" (Some position)
+      | Call { callee = Member { key = "sort"; _ }; position; _ } -> refused "sorts" (Some position)
+      | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
+      | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ } ->
+          arguments_read arguments
+      | Call { callee = Member { receiver; key = "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } when is_text receiver ->
+          expression receiver;
+          arguments_read arguments
+      | Call { position; _ } ->
+          refused "calls something but the program's functions, Math's methods, the conversions and a string's charCodeAt, indexOf and includes" (Some position)
+      | Template (_, _, position :: _) -> refused "writes a template (it allocates)" (Some position)
+      | Array_lit (_, position) -> refused "writes an array (it allocates)" (Some position)
+      | Object_lit _ -> refused "writes an object (it allocates)" (Some f.position)
+      | Assign { target = To_name (_, Local { binding; _ }, _); value; position; operator; _ } when is_own binding ->
+          if operator = Combine Add && Program_facts.binding_kind facts binding = Some Value_kind.Text_boxed then
+            refused "joins strings (it allocates)" (Some position);
+          expression value
+      | Update { target = To_name (_, Local { binding; _ }, _); _ } when is_own binding -> ()
+      | Assign { position; _ } | Update { position; _ } -> refused "writes something but its own locals" (Some position)
+      | _ -> ()
+    and arguments_read arguments = List.iter (function Single e | Spread (e, _) -> expression e) arguments in
+    let rec statement (s : statement) =
+      match s with
+      | Expression e | Return e -> expression e
+      | Declare (_, declarators) -> List.iter (fun (d : declarator) -> Option.iter expression d.init) declarators
+      | If (test, yes, no) -> expression test; statement yes; statement no
+      | While { test; body; _ } -> expression test; statement body
+      | For { init; test; update; body; _ } -> statement init; Option.iter expression test; Option.iter expression update; statement body
+      | For_of { position; _ } -> refused "walks with for-of (a string's walk allocates each character)" (Some position)
+      | Block_statement { statements; _ } -> List.iter statement statements
+      | Labelled (_, inner) -> statement inner
+      | Switch { discriminant; cases; _ } ->
+          expression discriminant;
+          List.iter (fun (case : case) -> Option.iter expression case.test; List.iter statement case.statements) cases
+      | Function_declaration _ | Throw _ | Try _ | Break _ | Continue _ | Empty -> ()
+    in
+    List.iter statement f.statements
+  in
+  function_read comparator
 
 (* A trap kind Lower_traps doesn't check yet, by name. No text here can be
    reached today: each kind's operation is refused earlier, by its own form

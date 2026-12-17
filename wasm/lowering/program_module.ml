@@ -8,8 +8,10 @@
    and args_get in a module with no exports), so every index is one fixed
    fact of whether the module has exports (no pre-pass, no renumbering; an
    unused import costs a few bytes); `_start` is the function just past
-   them, the top-level functions follow in written order, then
-   Runtime.count routines from the block's first, then Arguments' two
+   them, the top-level functions follow in written order (a sort's
+   comparator, lifted by Comparators, after them), then each comparator's
+   two sort routines (Sort_runtime), then Runtime.count routines from the
+   block's first, then Arguments' two
    (each a stub where unused), then the frees' group (Frees_runtime, each
    a stub where unused), then String_reads' group where a code calls one,
    then Lower_exports' wrappers. Memory 0 holds the text constants
@@ -33,6 +35,7 @@ let zero_of_kind (kind : Value_kind.t) =
 (* The module, with its trap census's counts (Lower_traps) and the exports
    whose integer answer crosses as an f64 (Lower_exports' wrappers). *)
 let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_module.t * Lower_traps.counts * string list, Lower_refusals.refusal) result =
+  let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports read in
   let exported = Program_facts.is_exported facts in
   match
@@ -64,6 +67,44 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       let shared = Lower.shared_of_facts facts ~census ~frees ~inlining ~unrolled in
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.map (Lower.top_function shared) facts.function_order in
+      (* Each comparator's two sort routines (Sort_runtime), just past the
+         functions, among the program's codes, so Outlining reads their
+         calls of the comparators. *)
+      let sort_codes =
+        Long_lists.concat_map
+          (fun binding ->
+            let f = snd (Program_facts.Binding_table.find facts.functions binding) in
+            let passed =
+              match Program_facts.parameter_kinds f with
+              | Some kind :: _ -> Value_kind.value_type kind
+              | _ -> invalid_arg "Program_module: a comparator with no item kind"
+            in
+            (* The items as the array holds them (Item_layout). *)
+            let stored =
+              match Option.bind (Program_facts.Binding_table.find_opt facts.comparator_parameters (Binding.nth f.definition.base 0)) Item_layout.of_item with
+              | Some (Doubles | Integer_doubles) -> Value_type.F64
+              | Some (Words | Values) -> Value_type.I64
+              | Some Bytes | None -> invalid_arg "Program_module: a comparator's items of no 8-byte layout"
+            in
+            let answer =
+              match Program_facts.result_kind facts binding with
+              | Some kind -> Value_kind.value_type kind
+              | None -> invalid_arg "Program_module: a comparator with no answer kind"
+            in
+            let allocate = shared.runtime_first + Runtime.allocate_routine and free = shared.runtime_first + Runtime.free_routine in
+            Hashtbl.replace shared.runtime_calls allocate ();
+            if not exported then Hashtbl.replace shared.runtime_calls free ();
+            let sort_at = Lower.sort_index shared binding in
+            let sort, merged =
+              Sort_runtime.routines ~comparator:(Lower.function_index shared binding) ~merge:(sort_at + 1) ~allocate
+                ~free:(if exported then None else Some free) ~stored ~passed ~answer
+            in
+            let lowered (routine : Runtime_routine.t) : Lower.lowered =
+              { parameters = routine.signature.parameters; results = routine.signature.results; locals = routine.locals; body = Array.of_list routine.body }
+            in
+            [ (lowered sort, f.definition.name ^ " sort"); (lowered merged, f.definition.name ^ " merge") ])
+          facts.comparator_order
+      in
       let names =
         Lower_exports.start_name :: Long_lists.map (fun (f : Program_facts.top_function) -> f.definition.name) facts.function_order
       in
@@ -128,7 +169,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
             { code_type_index = type_index { parameters = lowered.parameters; results = lowered.results };
               locals = lowered.locals; body = lowered.body; code_name = Some name })
       in
-      let program = Long_lists.combine (start :: functions) names in
+      let program = Long_lists.append (Long_lists.combine (start :: functions) names) sort_codes in
       let lowered_codes = as_codes program in
       let runtime_codes =
         List.init Runtime.count (fun offset ->
@@ -227,7 +268,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                (Maps_runtime.routines calls))
       in
       let method_codes = Long_lists.append method_codes (Long_lists.append array_method_codes map_codes) in
-      if first_wrapper <> shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes + List.length frees_codes + List.length read_codes + List.length method_codes
+      if first_wrapper <> shared.start_index + 1 + List.length functions + List.length sort_codes + List.length runtime_codes + List.length arguments_codes + List.length frees_codes + List.length read_codes + List.length method_codes
       then failwith "lowering bug: the export wrappers' first index is not past every other code";
       let wrapper_codes =
         Long_lists.map
@@ -313,6 +354,7 @@ let analysed ~file ~exports text =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) -> Error ("kava refused: " ^ refusal.why)
   | Ok read -> (
+      let read = Comparators.lifted read in
       let facts = Program_facts.of_read ~exports read in
       match Result.bind (Lower_refusals.check facts read.compilers_tree read.program_traps) (fun () -> Lower_exports.check facts) with
       | Error refusal -> Error refusal.what

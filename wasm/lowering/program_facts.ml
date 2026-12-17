@@ -40,6 +40,9 @@ type t = {
   top_level : unit Binding_table.t;  (* the program scope's bindings that are values *)
   functions : (int * top_function) Binding_table.t;  (* a top-level function: its order and itself *)
   function_order : top_function list;
+  comparators : int Binding_table.t;  (* a lifted sort comparator (Comparators): its order among them *)
+  comparator_order : Binding.t list;  (* the lifted comparators, in written order *)
+  comparator_parameters : Kava_types.shape Binding_table.t;  (* a comparator's parameter, by its binding: its shape, the sort's items' (typing places it; it has no written type) *)
   records : Record_layout.t;  (* each record's entry order *)
   exports : string list;  (* the top-level functions the module exports, in the order given *)
   kinds : Value_kind.t option Node_table.t;  (* each node's kind, found once (Node_kinds.natural) *)
@@ -92,10 +95,37 @@ let of_read ~exports (read : Kava_program.read) : t =
           order := f :: !order
       | _ -> ())
     program.statements;
+  (* The comparators the sorts name (Comparators.sort_comparator), each once. *)
+  let comparators = Binding_table.create 4 in
+  let comparator_order = ref [] in
+  Tree_nodes.iter
+    (function
+      | Tree_nodes.A_statement s -> (
+          match Comparators.sort_comparator s with
+          | Some binding when Binding_table.mem functions binding && not (Binding_table.mem comparators binding) ->
+              Binding_table.replace comparators binding (Binding_table.length comparators);
+              comparator_order := binding :: !comparator_order
+          | _ -> ())
+      | _ -> ())
+    program.statements;
+  let comparator_parameters = Binding_table.create 4 in
+  List.iter
+    (fun binding ->
+      let f = snd (Binding_table.find functions binding) in
+      match f.signature with
+      | Some s ->
+          List.iteri
+            (fun i (p : Typing_facts.parameter) -> Option.iter (Binding_table.replace comparator_parameters (Binding.nth f.definition.base i)) p.shape)
+            s.parameters
+      | None -> ())
+    !comparator_order;
   { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; functions; function_order = List.rev !order;
+    comparators; comparator_order = List.rev !comparator_order; comparator_parameters;
     records = Record_layout.of_typing typing; exports; kinds = Node_table.create 256 }
 
 let is_exported facts : bool = facts.exports <> []
+
+let is_comparator facts binding : bool = Binding_table.mem facts.comparators binding
 
 (* A binding's kind: its declaring name's shape. A binding with no shape
    in a judged program has none (Lower_refusals names it). *)
@@ -105,7 +135,7 @@ let binding_kind facts binding =
   | Some position -> (
       match Typing_facts.Position_map.find_opt position facts.typing.binding_shapes with
       | Some shape -> Value_kind.of_shape shape
-      | None -> None)
+      | None -> Option.bind (Binding_table.find_opt facts.comparator_parameters binding) Value_kind.of_shape)
 
 (* A parameter's kind, from its function's signature. *)
 let parameter_kinds (f : top_function) =

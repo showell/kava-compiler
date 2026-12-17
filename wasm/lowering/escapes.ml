@@ -517,6 +517,12 @@ and plain_value st u (e : expression) : int option =
       plain st pushed Use_stored;
       union st r (site st u Grown ~position:(Some position) e ~keys:[]);
       None
+  (* A sort statement (Comparators lifted its comparator): its items move
+     inside the array; nothing is kept or answered. *)
+  | Call { callee = Member { receiver; key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
+    when Program_facts.is_comparator facts binding ->
+      ignore (value st u receiver);
+      None
   (* An array's slice: a new array whose items are the receiver's, shared. *)
   | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single b ]; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->

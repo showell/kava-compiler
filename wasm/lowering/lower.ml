@@ -96,13 +96,20 @@ let function_index (shared : shared) binding =
   | Some (order, _) -> shared.start_index + 1 + order
   | None -> invalid_arg "Lower: a call of no top-level function"
 
+(* A comparator's two sort routines (Sort_runtime), just past the program's
+   functions, two for each comparator in its order: sort, then merge. *)
+let sort_index (shared : shared) binding =
+  match B.find_opt shared.facts.comparators binding with
+  | Some order -> shared.start_index + 1 + List.length shared.facts.function_order + (2 * order)
+  | None -> invalid_arg "Lower: a sort of no lifted comparator"
+
 let shared_of_facts facts ~census ~frees ~inlining ~unrolled =
   let start_index = Module_imports.start_index ~exported:(Program_facts.is_exported facts) in
   {
     facts;
     census;
     start_index;
-    runtime_first = start_index + 1 + List.length facts.Program_facts.function_order;
+    runtime_first = start_index + 1 + List.length facts.Program_facts.function_order + (2 * List.length facts.comparator_order);
     globals = B.create 16;
     global_kinds = [];
     global_count = 0;
@@ -1814,6 +1821,12 @@ let statement_expression ctx (e : expression) =
         ~site:None ~position ~is_wanted:is_stepped_trap
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       printed ctx arguments
+  (* A sort statement, its comparator lifted (Comparators): the array, then
+     the comparator's sort routine, which sorts it in place. *)
+  | Call { callee = Member { receiver; key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
+    when Program_facts.is_comparator ctx.shared.facts binding ->
+      known ctx ~kind:(array_kind ctx.shared.facts receiver) receiver;
+      add ctx (Wasm_instr.Call (Func_index.of_int (sort_index ctx.shared binding)))
   | _ -> (
       match value ctx ~hint:Value_kind.F64 e with
       | Some _ -> add ctx Wasm_instr.Drop

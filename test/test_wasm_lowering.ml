@@ -234,5 +234,33 @@ let () =
   let two = "let s: string = \"\";\nlet n: i32 = 0;\nfunction v(x: number): number { return x + n; }\nfor (let i: i32 = 0; i < 3; i++) s = s + \"ab\";\nconsole.log(s.length, v(1));" in
   check_value "top-level bindings a function names, as globals" (globals [] two) "3";
   check_value "top-level bindings in a module with exports, as globals" (globals [ "v" ] two) "4";
+  (* A sort with its comparator written at the call (Comparators,
+     Lower_refusals.comparator_checked): a statement of its own, the
+     comparator reading only, each refusal beside its near miss. *)
+  compiled "const xs: number[] = [2, 1];\nxs.sort((a, b) => a - b);\nconsole.log(xs.length);";
+  refused "const xs: number[] = [2, 1];\nconst ys: number[] = xs.sort((a, b) => a - b);\nconsole.log(ys.length);"
+    "a sort used as a value, or one whose comparator is not written at its call (kava sorts in a statement of its own, `xs.sort((a, b) => ...);`)";
+  compiled "function f(k: number): void {\n  const xs: number[] = [2, k];\n  xs.sort((a, b) => a - b);\n  console.log(xs.length);\n}\nf(1);";
+  refused "function f(k: number): void {\n  const xs: number[] = [2, 1];\n  xs.sort((a, b) => a - b + k);\n  console.log(xs.length);\n}\nf(1);"
+    "a sort's comparator that names a variable of the function around its sort (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+  refused "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  console.log(a);\n  return a - b;\n});\nconsole.log(xs.length);"
+    "a sort's comparator that prints (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+  compiled "const ws: string[] = [\"b\", \"a\"];\nws.sort((a, b) => (a < b ? -1 : 1));\nconsole.log(ws.length);";
+  refused "const ws: string[] = [\"b\", \"a\"];\nws.sort((a, b) => (a + \"x\" < b + \"x\" ? -1 : 1));\nconsole.log(ws.length);"
+    "a sort's comparator that joins strings (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+  refused "type P = { n: number };\nconst ps: P[] = [{ n: 2 }, { n: 1 }];\nps.sort((a, b) => {\n  a.n = 0;\n  return a.n - b.n;\n});\nconsole.log(ps.length);"
+    "a sort's comparator that writes something but its own locals (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+  compiled "function g(a: number): number {\n  let t: number = a;\n  t = t + 1;\n  return t;\n}\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => g(a) - g(b));\nconsole.log(xs.length);";
+  refused "let total: number = 0;\nfunction g(a: number): number {\n  total = total + 1;\n  return a;\n}\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => g(a) - b);\nconsole.log(xs.length, total);"
+    "a sort's comparator that writes something but its own locals (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+  refused "const shift: number[] = [1];\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => a - b + toNumber(shift.length));\nconsole.log(xs.length);"
+    "a sort's comparator that names the top-level array or record `shift` (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+  compiled "const shift: number = 1;\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => a - b + shift);\nconsole.log(xs.length);";
+  refused "const rows: number[][] = [[2], [1]];\nfunction h(r: number[]): number {\n  r.sort((p, q) => p - q);\n  return r[0];\n}\nrows.sort((a, b) => h(a) - h(b));\nconsole.log(rows.length);"
+    "a sort's comparator that sorts (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+  refused "const xs: number[] = [2, 1];\nxs.sort((a, b) => `${a}` < `${b}` ? -1 : 1);\nconsole.log(xs.length);"
+    "a sort's comparator that writes a template (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+  refused "const bs: boolean[] = [true, false];\nbs.sort((a, b) => (a ? 1 : 0) - (b ? 1 : 0));\nconsole.log(bs.length);"
+    "a sort of anything but an array of numbers, integers, strings, arrays or objects";
   Printf.printf "WASM LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
