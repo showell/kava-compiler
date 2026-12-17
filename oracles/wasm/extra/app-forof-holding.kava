@@ -1,0 +1,12 @@
+function label(n: i64): string {
+  return "L" + n;
+}
+function main(): void {
+  let s: string = label(123);
+  for (const c of s) {
+    const pad = "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP" + c;
+    s += c + pad.length;
+  }
+  console.log(s);
+}
+main();

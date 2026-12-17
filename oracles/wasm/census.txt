@@ -118,6 +118,8 @@ oracles/wasm/programs/wasm/tests/traps/store-ternary.kava	2 traps: 2 checked, 0 
 oracles/wasm/programs/wasm/tests/traps/sum-under-conversion.kava	2 traps: 1 checked, 0 kept, 1 elided
 oracles/wasm/programs/wasm/tests/traps/to-i32.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/traps/words-read-outside.kava	2 traps: 2 checked, 0 kept, 0 elided
+oracles/wasm/extra/app-forof-global.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/app-forof-holding.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/argv-body-comment.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/argv-none.kava	2 traps: 1 checked, 0 kept, 1 elided
 oracles/wasm/extra/argv-one.kava	2 traps: 2 checked, 0 kept, 0 elided

@@ -372,7 +372,7 @@ let rec contains_drop w (f : fn) (e : expression) : bool =
 
 let recorded w e action = if action <> Nothing then Nodes.replace w.t.actions e action
 
-let action_at w (f : fn) (place : place) (v : value) =
+let action_at w (place : place) (v : value) =
   match place, v with
   | (Take | Arm_share), Owned -> Nothing
   | (Take | Arm_share), Static -> Nothing
@@ -386,15 +386,19 @@ let action_at w (f : fn) (place : place) (v : value) =
      statement. *)
   | Argument g, Heap_read when drops w g || w.risky_now -> Share_drop_after
   | Argument _, _ -> Nothing
+  (* A string a for-of walks or a switch dispatches on outlives its
+     statement: any but a constant or a new one takes a unit for the scope,
+     so an append to its name inside the body (in place at count 0) or a
+     drop can't touch the block under the walk. *)
   | Hold, Owned -> Held
-  | Hold, Heap_read when drops w f.name -> Share_held
-  | Hold, _ -> Nothing
+  | Hold, Static -> Nothing
+  | Hold, (Stable | Local_held | Heap_read) -> Share_held
   | Inert, _ -> Nothing
 
 let rec placed w (f : fn) (place : place) (e : expression) =
   if is_text w e then begin
     let v = value_class w f e in
-    recorded w e (action_at w f place v);
+    recorded w e (action_at w place v);
     match e with
     | Conditional (test, a, b) ->
         placed w f Use test;
