@@ -95,18 +95,18 @@ let is_literal (kind : Value_kind.t) n (e : expression) : bool =
 
 (* Whether [e] is a guarded read's right side: `a[k]`, a a boolean[] local
    (not an inlined constant) and k an integer local or a literal, and the
-   read not one Loop_spans proved ([is_proved_read], by its position's
-   offset), whose fast copy reads with no check. *)
+   read not one Loop_spans proved ([is_proved_read], by the node itself),
+   whose fast copy reads with no check. *)
 let is_guardable_read facts ~constant_kind ~is_proved_read (e : expression) : bool =
   match e with
-  | Index { receiver = Name (_, Local { binding; _ }, _); key; position; _ } ->
+  | Index { receiver = Name (_, Local { binding; _ }, _); key; _ } ->
       constant_kind binding = None
       && (match Program_facts.binding_kind facts binding with Some (Array_boxed Kava_types.Boolean) -> true | _ -> false)
       && (match key with
           | Number _ -> true
           | Name (_, Local { binding = k; _ }, _) -> (match constant_kind k with Some kind -> kind = Value_kind.I64 | None -> Program_facts.binding_kind facts k = Some I64)
           | _ -> false)
-      && not (is_proved_read position.offset)
+      && not (is_proved_read e)
   | _ -> false
 
 (* What Lower writes for [e] of [kind], its value's kind there (a

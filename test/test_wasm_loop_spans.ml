@@ -48,7 +48,44 @@ let census text =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
+(* Identity by node: [text]'s first for loop, with a twin of its first read
+   a[i] added to its body, the twin at the read's very offset but reading b
+   (as a future desugaring could build it). Each proved access's array as
+   Lower's table (keyed physically) gives it back: "read a, twin b" when
+   the two are kept apart. *)
+let twin_reads text =
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  | Error why -> "stopped: " ^ why
+  | Ok (read, facts, _) ->
+      let first pick =
+        let found = ref None in
+        Tree_nodes.iter (fun node -> if !found = None then found := pick node) read.compilers_tree.statements;
+        Option.get !found
+      in
+      let loop = first (function Tree_nodes.A_statement (Ast.For loop) -> Some loop | _ -> None) in
+      let a_read = first (function Tree_nodes.An_expression (Ast.Index { receiver = Ast.Name ("a", _, _); _ } as e) -> Some e | _ -> None) in
+      let b_name = first (function Tree_nodes.An_expression (Ast.Name ("b", _, _) as e) -> Some e | _ -> None) in
+      let twin = match a_read with Ast.Index r -> Ast.Index { r with receiver = b_name } | _ -> a_read in
+      let body = Ast.Block_statement { statements = [ loop.body; Ast.Expression twin ]; scope = None; captures = false } in
+      (match Loop_spans.of_loop facts (Ast.For { loop with body }) with
+       | None -> "kept"
+       | Some plan ->
+           let table = Program_facts.Node_table.create 4 in
+           List.iter (fun (access, a) -> Program_facts.Node_table.replace table access a) plan.accesses;
+           let binding_of (e : Ast.expression) = match e with Ast.Name (_, Ast.Local { binding; _ }, _) -> Some binding | _ -> None in
+           let a_array = match a_read with Ast.Index r -> binding_of r.receiver | _ -> None in
+           let named e =
+             match Program_facts.Node_table.find_opt table e with
+             | Some array when Some array = a_array -> "a"
+             | Some array when Some array = binding_of b_name -> "b"
+             | Some _ -> "another"
+             | None -> "unproved"
+           in
+           "read " ^ named a_read ^ ", twin " ^ named twin)
+
 let () =
+  check "identity: a twin read at one offset over another array is kept apart"
+    (twin_reads (plant "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i] + b[0]; }\nreturn t;")) "read a, twin b";
   check "fib's shape: a while, its step last, reads of a and b, a store into a"
     (verdicts (plant "const n: i64 = a.length; let i: i64 = 0;\nwhile (i < n) { const s: i64 = a[i] + b[i]; a[i] = s; i = i + 1; }\nreturn a[0];"))
     "versioned: 2 arrays, 3 accesses";

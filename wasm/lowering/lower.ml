@@ -188,7 +188,7 @@ type context = {
   fields : (int * string, int) Hashtbl.t;  (* a replaced site's number and key: its field's local (Scalar_sites) *)
   mutable return_to : return_to;
   constants : (expression * Value_kind.t) B.t;  (* a copy's parameters read as their call's literal (Inlining's Constant) *)
-  proved_items : (int, int) Hashtbl.t;  (* inside a fast copy (Loop_spans): each proved access's offset, its array's items-address local *)
+  proved_items : int Program_facts.Node_table.t;  (* inside a fast copy (Loop_spans): each proved access (its node, physically), its array's items-address local *)
   mutable unrolled_copies : int;  (* how many unrolled for-ofs' copies (Unrolled_loops) enclose the code being lowered *)
 }
 
@@ -272,9 +272,9 @@ let kept_recorded ctx position =
    Constant): its kind; None for any other binding. *)
 let constant_kind ctx binding = Option.map snd (B.find_opt ctx.constants binding)
 
-(* Whether the read at the position's [offset] is one Loop_spans proved, in
-   the fast copy being lowered. *)
-let is_proved_read ctx offset : bool = Hashtbl.mem ctx.proved_items offset
+(* Whether the read [e] (the node itself) is one Loop_spans proved, in the
+   fast copy being lowered. *)
+let is_proved_read ctx (e : expression) : bool = Program_facts.Node_table.mem ctx.proved_items e
 
 let binding_kind_known ctx binding =
   match Program_facts.binding_kind ctx.shared.facts binding with
@@ -871,13 +871,13 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       Some kind
   (* A read Loop_spans proved inside its array, in a fast copy: no check,
      the items address the local read before the loop. *)
-  | Index { receiver; key; position; _ } when Hashtbl.mem ctx.proved_items position.offset ->
+  | Index { receiver; key; _ } when is_proved_read ctx e ->
       let kind = array_kind facts receiver in
       let layout = item_layout kind in
       known ctx ~kind:Value_kind.I64 key;
       let i = new_local ctx Value_kind.I64 in
       local_set ctx i;
-      item_address ~items:(Hashtbl.find ctx.proved_items position.offset) ctx ~array:i ~index:(Index_i64 i) layout;
+      item_address ~items:(Program_facts.Node_table.find ctx.proved_items e) ctx ~array:i ~index:(Index_i64 i) layout;
       item_loaded ctx layout ~offset:0;
       Some (item_kind kind)
   | Index { receiver; key; position; _ } ->
@@ -894,7 +894,7 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       item_loaded ctx layout ~offset:0;
       Some (item_kind kind)
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ } ->
-      item_stored ctx ~receiver ~key ~stored ~position;
+      item_stored ctx ~store:e ~receiver ~key ~stored ~position;
       Some (item_kind (array_kind facts receiver))
   | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; _ } ->
       known ctx ~kind:(array_kind facts receiver) receiver;
@@ -1356,7 +1356,7 @@ and item_value ctx kind v =
    may push), then the store (Item_stores), which overwrites inside the
    array and appends at its length; in a fast copy, a store Loop_spans
    proved has neither check nor append. Leaves the value stored. *)
-and item_stored ctx ~receiver ~key ~stored ~position =
+and item_stored ctx ~store ~receiver ~key ~stored ~position =
   let kind = array_kind ctx.shared.facts receiver in
   let layout = item_layout kind in
   known ctx ~kind receiver;
@@ -1369,7 +1369,7 @@ and item_stored ctx ~receiver ~key ~stored ~position =
   known ctx ~kind:item stored;
   let x = new_local ctx item in
   local_set ctx x;
-  let proved = Hashtbl.find_opt ctx.proved_items position.offset in
+  let proved = Program_facts.Node_table.find_opt ctx.proved_items store in
   if proved = None then item_trap_checked ctx position Trap.Stored ~array:a ~index:i;
   let writer : Item_stores.writer =
     { code = ctx.code;
@@ -1945,7 +1945,7 @@ and switched ctx discriminant cases =
    fast copy (it is innermost), nor for a loop Pass_reset marks. *)
 and loop ctx s ~labels ~test_first ~body ~update ~test_after =
   let pass_proved = match ctx.shared.frees with Some frees -> Pass_reset.is_proved frees.passes s | None -> false in
-  match if Hashtbl.length ctx.proved_items = 0 && not pass_proved then Loop_spans.of_loop ctx.shared.facts s else None with
+  match if Program_facts.Node_table.length ctx.proved_items = 0 && not pass_proved then Loop_spans.of_loop ctx.shared.facts s else None with
   | None -> loop_placed ctx s ~labels ~test_first ~body ~update ~test_after
   | Some plan ->
       place_read ctx (place_of_binding ctx plan.index);
@@ -1971,11 +1971,19 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
             (a, l))
           plan.arrays
       in
-      List.iter (fun (offset, a) -> Hashtbl.replace ctx.proved_items offset (snd (List.find (fun (b, _) -> Binding.compare a b = 0) items))) plan.accesses;
+      List.iter
+        (fun ((access : expression), a) ->
+          let local = snd (List.find (fun (b, _) -> Binding.compare a b = 0) items) in
+          match Program_facts.Node_table.find_opt ctx.proved_items access with
+          | Some had when had <> local ->
+              let offset = match access with Index { position; _ } | Assign { position; _ } -> position.offset | _ -> -1 in
+              failwith (Printf.sprintf "kava bug: the proved access at byte %d is one node with two arrays" offset)
+          | Some _ | None -> Program_facts.Node_table.replace ctx.proved_items access local)
+        plan.accesses;
       Lower_traps.copy_entered ctx.shared.census;
       loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;
       Lower_traps.copy_left ctx.shared.census;
-      Hashtbl.reset ctx.proved_items;
+      Program_facts.Node_table.reset ctx.proved_items;
       Code.else_ ctx.code label;
       loop_placed ctx s ~labels ~test_first ~body ~update ~test_after;
       Code.end_ ctx.code label
@@ -2025,7 +2033,7 @@ let finished ctx ~parameters =
 let context shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
-    return_to = Function_end; constants = B.create 4; proved_items = Hashtbl.create 4; unrolled_copies = 0 }
+    return_to = Function_end; constants = B.create 4; proved_items = Program_facts.Node_table.create 4; unrolled_copies = 0 }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each

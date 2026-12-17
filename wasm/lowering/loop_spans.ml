@@ -33,8 +33,9 @@ open Ast
 
 (* What the fast copy needs: the index, the limit, the arrays the span test
    holds (each once, in first-met order), and each proved access by its
-   node's offset (a read's Index, a store's Assign) with its array. *)
-type t = { index : Binding.t; limit : expression; arrays : Binding.t list; accesses : (int * Binding.t) list }
+   node itself (a read's Index, a store's Assign; Lower keys them
+   physically, never by offset) with its array. *)
+type t = { index : Binding.t; limit : expression; arrays : Binding.t list; accesses : (expression * Binding.t) list }
 
 let same = Stepped_loops.same
 
@@ -63,11 +64,11 @@ let of_loop (facts : Program_facts.t) (s : statement) : t option =
           ~each:(function
             | Tree_nodes.A_statement (While _ | For _ | For_of _) -> raise Kept
             | Tree_nodes.An_expression (Call _ | Optional_call _ | New _ | Function _ | Destructure _) -> raise Kept
-            | Tree_nodes.An_expression (Assign { target = To_index { receiver; key; _ }; operator = Set; position; _ }) when is_index i key -> (
-                match named receiver with Some a -> accesses := (position.offset, a, true) :: !accesses | None -> raise Kept)
+            | Tree_nodes.An_expression (Assign { target = To_index { receiver; key; _ }; operator = Set; _ } as store) when is_index i key -> (
+                match named receiver with Some a -> accesses := (store, a, true) :: !accesses | None -> raise Kept)
             | Tree_nodes.An_expression (Assign { target = To_index _; _ } | Update { target = To_index _; _ }) -> raise Kept
-            | Tree_nodes.An_expression (Index { receiver; key; position; _ }) when is_index i key -> (
-                match named receiver with Some a -> accesses := (position.offset, a, false) :: !accesses | None -> ())
+            | Tree_nodes.An_expression (Index { receiver; key; _ } as read) when is_index i key -> (
+                match named receiver with Some a -> accesses := (read, a, false) :: !accesses | None -> ())
             | _ -> ())
           (fun b _ -> wrote b)
           walked;
@@ -84,7 +85,7 @@ let of_loop (facts : Program_facts.t) (s : statement) : t option =
            append: the loop keeps its checks. A read of one stays checked. *)
         let inside a = steady a && is_whole_array facts a in
         if List.exists (fun (_, a, is_store) -> is_store && not (inside a)) !accesses then raise Kept;
-        let proved = List.filter_map (fun (offset, a, _) -> if inside a then Some (offset, a) else None) !accesses in
+        let proved = List.filter_map (fun (access, a, _) -> if inside a then Some (access, a) else None) !accesses in
         if not limit_steady || not (is_integer facts i) || proved = [] then None
         else
           let arrays = List.rev (List.fold_left (fun found (_, a) -> if List.exists (same a) found then found else a :: found) [] (List.rev proved)) in

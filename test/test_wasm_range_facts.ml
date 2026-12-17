@@ -38,6 +38,25 @@ let proved text =
       let proved = List.sort (fun (a : Trap.t) (b : Trap.t) -> compare a.position.offset b.position.offset) proved in
       match proved with [] -> "none" | _ -> String.concat ", " (List.map named proved)
 
+(* Identity by node: Range_facts over [text]'s statements, with a twin of
+   its first `+` added when [twin] (a node at the sum's very offset, as a
+   future desugaring could build it). *)
+let twin_sum text ~twin =
+  match Kava_program.read ~file:"plant.kava" text with
+  | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
+  | Ok read ->
+      let facts = Program_facts.of_read ~exports:[] read in
+      let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) read.compilers_tree.statements in
+      let found = ref None in
+      Tree_nodes.iter (function Tree_nodes.An_expression (Ast.Binary { operator = Ast.Add; _ } as e) when !found = None -> found := Some e | _ -> ()) read.compilers_tree.statements;
+      let sum = Option.get !found in
+      let offset = match sum with Ast.Binary { position; _ } -> position.offset | _ -> -1 in
+      let twins = match sum with Ast.Binary b when twin -> [ Ast.Expression (Ast.Binary { b with right = b.right }) ] | _ -> [] in
+      (match Range_facts.of_program facts ~arrays (read.compilers_tree.statements @ twins) with
+       | _ -> "sites found"
+       | exception Failure why ->
+           if why = Printf.sprintf "kava bug: Range_facts: two nodes at byte %d hold one trap site" offset then "stopped, naming the sum's byte" else "stopped: " ^ why)
+
 let census text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
   | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
@@ -163,5 +182,7 @@ let () =
     (proved (plant "let c: i64 = 0;\nconst f = (): void => { t = n; };\nf();\nt = c + 1;")) "sum 6:7";
   check "a compiled plant: the step elided, the sum checked"
     (census (plant "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; }")) "3 traps, 2 checked, 0 kept, 1 elided";
+  check "identity: a twin sum at one offset stops loudly" (twin_sum (plant "t = t + 1;") ~twin:true) "stopped, naming the sum's byte";
+  check "near miss: no twin" (twin_sum (plant "t = t + 1;") ~twin:false) "sites found";
   Printf.printf "WASM RANGE FACTS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

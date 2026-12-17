@@ -86,7 +86,10 @@ let clamped r (bounds : range) = { low = max bounds.low (min r.low bounds.high);
 (* Where a proved range sits: a `+` or `-` (its Overflow trap), a
    compound `+=` or `-=` (Compound), a step (Stepped), a division's
    divisor (Divisor: a `%`'s, a `%=`'s, a divTrunc's or a divFloor's);
-   each keyed by its node's offset, as its trap is. *)
+   each keyed by its node's offset, as its trap is (a trap names no node).
+   So the key must name one node: of_program stops, naming the offset, when
+   two nodes meet at one key, never letting one's range stand for the
+   other's. *)
 type site = Sum | Compound | Step | Divisor
 
 (* A declared local's writes: the values written, and whether it is ever
@@ -235,12 +238,13 @@ let written_afar (statements : statement list) =
     statements;
   afar
 
-(* The step's site, keyed as its trap is. *)
+(* The step's site, keyed as its trap is, with the node its trap is at
+   (the Update, the Assign, or the Set's Binary), as the sites' walk meets
+   it. *)
 let step_site (step : expression) =
   match step with
-  | Update { position; _ } -> Some (position.offset, Step)
-  | Assign { operator = Combine _; position; _ } -> Some (position.offset, Compound)
-  | Assign { operator = Set; value = Binary { position; _ }; _ } -> Some (position.offset, Sum)
+  | Update { position; _ } | Assign { operator = Combine _; position; _ } -> Some ((position.offset, (match step with Update _ -> Step | _ -> Compound)), step)
+  | Assign { operator = Set; value = Binary { position; _ } as sum; _ } -> Some ((position.offset, Sum), sum)
   | _ -> None
 
 (* Every write of every local a declarator declares, by kind (the
@@ -318,26 +322,36 @@ let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statemen
   let writes = writes_by_local statements in
   let t = { facts; writes; locals = Bindings.create 64; ranges = Program_facts.Node_table.create 256; sites = Hashtbl.create 64; items = item_ranges arrays statements } in
   let afar = written_afar statements in
-  let proved key r = Hashtbl.replace t.sites key (match Hashtbl.find_opt t.sites key with Some had -> meet had r | None -> r) in
-  let site key a b ~add = match a, b with Some a, Some b -> proved key (sum_range a b ~add) | _ -> () in
+  (* Each key's node, met before its range is written: a second node at
+     one key stops the walk (the same node met again, a loop's step, meets
+     its ranges). *)
+  let owners = Hashtbl.create 64 in
+  let owned ((offset, _) as key) (node : expression) =
+    match Hashtbl.find_opt owners key with
+    | Some had when had != node -> failwith (Printf.sprintf "kava bug: Range_facts: two nodes at byte %d hold one trap site" offset)
+    | Some _ -> ()
+    | None -> Hashtbl.replace owners key node
+  in
+  let proved key node r = owned key node; Hashtbl.replace t.sites key (match Hashtbl.find_opt t.sites key with Some had -> meet had r | None -> r) in
+  let site key node a b ~add = owned key node; match a, b with Some a, Some b -> proved key node (sum_range a b ~add) | _ -> () in
   let one = Some { low = 1; high = 1 } in
-  let divisor (position : Lexer.source_position) e = Option.iter (fun r -> Hashtbl.replace t.sites (position.offset, Divisor) r) (literal_range e) in
+  let divisor (position : Lexer.source_position) node e = owned (position.offset, Divisor) node; Option.iter (fun r -> Hashtbl.replace t.sites (position.offset, Divisor) r) (literal_range e) in
   Tree_nodes.iter
     (function
-      | Tree_nodes.An_expression (Binary { operator = Remainder; right; position; _ }) -> divisor position right
-      | Tree_nodes.An_expression (Assign { operator = Combine Remainder; value; position; _ }) -> divisor position value
-      | Tree_nodes.An_expression (Call { callee = Name (("divTrunc" | "divFloor"), (Global _ | Undeclared), at); arguments = [ Single _; Single b ]; _ }) -> divisor at b
-      | Tree_nodes.An_expression (Binary { operator = (Add | Subtract) as operator; left; right; position; _ }) ->
-          site (position.offset, Sum) (expression_range t left) (expression_range t right) ~add:(operator = Add)
-      | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract) as operator); value; position; _ }) ->
-          site (position.offset, Compound) (local_range t binding) (expression_range t value) ~add:(operator = Add)
-      | Tree_nodes.An_expression (Update { target = To_name (_, Local { binding; _ }, _); step; position; _ }) ->
-          site (position.offset, Step) (local_range t binding) one ~add:(step = Increment)
+      | Tree_nodes.An_expression (Binary { operator = Remainder; right; position; _ } as node) -> divisor position node right
+      | Tree_nodes.An_expression (Assign { operator = Combine Remainder; value; position; _ } as node) -> divisor position node value
+      | Tree_nodes.An_expression (Call { callee = Name (("divTrunc" | "divFloor"), (Global _ | Undeclared), at); arguments = [ Single _; Single b ]; _ } as node) -> divisor at node b
+      | Tree_nodes.An_expression (Binary { operator = (Add | Subtract) as operator; left; right; position; _ } as node) ->
+          site (position.offset, Sum) node (expression_range t left) (expression_range t right) ~add:(operator = Add)
+      | Tree_nodes.An_expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine ((Add | Subtract) as operator); value; position; _ } as node) ->
+          site (position.offset, Compound) node (local_range t binding) (expression_range t value) ~add:(operator = Add)
+      | Tree_nodes.An_expression (Update { target = To_name (_, Local { binding; _ }, _); step; position; _ } as node) ->
+          site (position.offset, Step) node (local_range t binding) one ~add:(step = Increment)
       | Tree_nodes.A_statement s -> (
           match Stepped_loops.of_loop s with
           | Some loop -> (
               match step_site loop.step, step_range t afar loop with
-              | Some key, Some r -> proved key r
+              | Some (key, node), Some r -> proved key node r
               | _ -> ())
           | None -> ())
       | _ -> ())
