@@ -1,0 +1,179 @@
+-- budget: steps=50000000
+-- benchmark_races/time_wasm_modules.shale: a study (benchmark_races/README.md,
+-- "Studies"): wasm modules timed against each other, each under one or more
+-- sets of node's flags, each run by node under the wasm races' host, on the
+-- prod box by default. It answers both of the studies' timing questions:
+-- these modules against each other (one flag set), and one module under
+-- these flag sets (one module). From the repository's root:
+--
+--   shale benchmark_races/time_wasm_modules.shale modules=build:x/roc.wasm,build:x/kava.wasm given=2500
+--   shale benchmark_races/time_wasm_modules.shale modules=build:x/kava.wasm given=140000 flag_sets=--no-liftoff|
+--   shale benchmark_races/time_wasm_modules.shale --args-stdin    # a value with a space or | goes on stdin, one NAME=VALUE a line
+--   shale benchmark_races/time_wasm_modules.shale modules=build:x/a.wasm,build:x/b.wasm given=1000 box=here   # the self-check: this box, no prod box
+--
+-- `modules` is a comma-separated list of Shale paths to .wasm files, each
+-- labelled by its file's name less .wasm (so no two may share one);
+-- `given` the program's arguments, split at spaces; `flag_sets` node's
+-- flag sets, split at |, each set's flags split at spaces and labelled by
+-- them, an empty set node's defaults (labelled defaults), --no-liftoff by
+-- default; `rounds` the timed rounds, 5 by default. Two runs or more:
+-- two modules, two sets, or both (every module under every set).
+--
+-- The timing is the races', from their homes: the modules shipped to this
+-- checkout's folder on the prod box (prod_box.shale's prod_shipped, named
+-- study-<label>.wasm there), each run under the prod box's timing lock
+-- (prod_ran); a warm-up round, discarded, then the rounds, the runs taking
+-- turns (race_timing.shale's race_order); every run must print what the
+-- first printed, else it stops. It prints each run's time, the output's
+-- sha256, each run's median and spread (spread_of), and the verdicts
+-- (verdict_text): each module against the first module under each set,
+-- and each set against the first set for each module. box=here runs the
+-- rounds on this box instead, pinned but unguarded (race_timing.shale's
+-- pinned_run): a check of the study, not a verdict.
+--
+-- One script, not one per question: a Shale library can't call another
+-- library's functions, so the rounds that use race_timing.shale and
+-- prod_box.shale together live in a script, and one script keeps them in
+-- one copy.
+
+use("./race_timing.shale")
+
+use("./wasm_race_contestants.shale")
+
+use("./prod_box.shale")
+
+const WHO_STUDY = "benchmark_races/time_wasm_modules.shale"
+
+
+-- A study's `box` argument, held to prod (the default) or here.
+function study_box(box)
+  if box ~= "prod" and box ~= "here" then fail(WHO_STUDY .. ": box=" .. box .. " is not prod (the default) or here") end
+  return box
+end
+
+-- Run `r` of a study once on `box`: {out, ms, line}, the line what
+-- the run's print says after its time. A run that exits non-zero stops.
+function study_ran(box, r, given)
+  if box == "prod" then
+    local p = prod_ran(r.name, given, r.flags, TIMEOUT_MS)
+    if p.code ~= 0 then fail(WHO_STUDY .. ": " .. r.label .. " on the prod box exited " .. p.code .. ": " .. sub(p.out, 1, 2000)) end
+    return {out = p.out, ms = p.ms, line = ""}
+  end
+  local h = pinned_run(contestant_argv(r.module, given, r.flags), race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 4000000, want = want_node(), label = r.label, guard = false})
+  if h.ended ~= "exit" or h.code ~= 0 then fail(WHO_STUDY .. ": " .. r.label .. " ended " .. h.ended .. " " .. h.code .. ": " .. sub(h.out, 1, 2000)) end
+  return {out = h.out, ms = h.ms, line = " " .. usage_text(h.cpu_ms, h.rss_kb) .. "; box " .. health_text(h.health)}
+end
+
+-- The study's timed rounds on `box`: a warm-up round, discarded, then
+-- `rounds` rounds in race_order's order, every run printing exactly what
+-- the first printed (else it stops); then each run's median and spread,
+-- each module's verdict against the first module's under each flag set,
+-- and each flag set's against the first set's for each module. Prints as
+-- it goes. `runs` are flagged_runs': labelled "<module> <set>".
+function study_timed(runs, module_labels, set_labels, given, rounds, box)
+  local where = " on the prod box"
+  if box == "prod" then
+    local ship = {}
+    for r in runs do
+      local dup = false
+      for s in ship do
+        if s.name == r.name then dup = true end
+      end
+      if not dup then push(ship, {["local"] = r.module, name = r.name}) end
+    end
+    prod_shipped(ship)
+    print("prod box before: " .. prod_uptime())
+  else
+    where = " here"
+    print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
+  end
+  local labels = {}
+  local by = {}
+  local times = {}
+  for r in runs do
+    if has_key(by, r.label) then fail(WHO_STUDY .. ": two runs are labelled " .. r.label) end
+    push(labels, r.label)
+    by[r.label] = r
+    times[r.label] = {}
+  end
+  local want = nil
+  for step in race_order(labels, rounds) do
+    local r = by[step.who]
+    local t = study_ran(box, r, given)
+    if want == nil then want = t.out end
+    if t.out ~= want then fail(WHO_STUDY .. ": " .. r.label .. " printed " .. json_write(sub(t.out, 1, 200)) .. ", the first run " .. json_write(sub(want, 1, 200))) end
+    if step.warm then
+      print(r.label .. where .. ": warm-up, discarded: " .. secs(t.ms) .. t.line)
+    else
+      push(times[r.label], t.ms)
+      print(r.label .. where .. ": round " .. step.i .. ": " .. secs(t.ms) .. t.line)
+    end
+  end
+  print("all printed the same, sha256 " .. sub(sha256(want), 1, 16) .. ": " .. sub(trim(want), 1, 200))
+  if box == "prod" then
+    print("prod box after: " .. prod_uptime())
+  else
+    print("box after: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
+    print("here: unguarded rounds on this box, whose rounds differ by about 15%: a check of the study, not a verdict")
+  end
+  for l in labels do print(l .. ": median " .. spread_text(spread_of(times[l]))) end
+  local said = "verdict" .. where .. ", medians of " .. rounds .. ": "
+  for set in set_labels do
+    for i = 2, #module_labels do
+      local a = module_labels[i] .. " " .. set
+      local b = module_labels[1] .. " " .. set
+      print(said .. verdict_text(a, spread_of(times[a]), b, spread_of(times[b])))
+    end
+  end
+  for m in module_labels do
+    for i = 2, #set_labels do
+      local a = m .. " " .. set_labels[i]
+      local b = m .. " " .. set_labels[1]
+      print(said .. verdict_text(a, spread_of(times[a]), b, spread_of(times[b])))
+    end
+  end
+  return nil
+end
+
+-- A study's `given` argument, the program's arguments, split at spaces.
+function study_given(text)
+  if trim(text) == "" then fail(WHO_STUDY .. ": given= (the program's arguments) is required") end
+  return words(text)
+end
+
+function main()
+  local box = study_box(arg("box", "prod"))
+  local given = study_given(arg("given", ""))
+  local rounds = arg("rounds", 5)
+  if rounds < 1 then fail(WHO_STUDY .. ": rounds=" .. rounds .. " is not 1 or more") end
+  local paths = split(arg("modules", ""), ",")
+  local sets = split(arg("flag_sets", "--no-liftoff"), "|")
+  local module_labels = {}
+  local by_label = {}
+  local sizes = {}
+  for p in paths do
+    if not ends_with(p, ".wasm") then fail(WHO_STUDY .. ": " .. p .. " is not a .wasm file") end
+    if not exists(p) then fail(WHO_STUDY .. ": no " .. p) end
+    local label = sub(basename(p), 1, -6)
+    if has_key(by_label, label) then fail(WHO_STUDY .. ": two modules are named " .. label .. ".wasm") end
+    by_label[label] = p
+    push(module_labels, label)
+    push(sizes, label .. " " .. stat(p).size)
+  end
+  local set_labels = {}
+  local runs = {}
+  for set in sets do
+    local flags = words(set)
+    local set_label = join(flags, " ")
+    if set_label == "" then set_label = "defaults" end
+    push(set_labels, set_label)
+    for label in module_labels do
+      push(runs, {label = label .. " " .. set_label, module = by_label[label], name = "study-" .. label .. ".wasm", flags = flags})
+    end
+  end
+  if #runs < 2 then fail(WHO_STUDY .. ": one run: give two modules or more (modules=a.wasm,b.wasm), two flag sets or more (flag_sets=--no-liftoff|), or both") end
+  print("study: modules " .. join(sizes, ", ") .. " bytes; flag sets " .. join(set_labels, " | ") .. "; given `" .. join(given, " ") .. "`; " .. rounds .. " rounds")
+  return study_timed(runs, module_labels, set_labels, given, rounds, box)
+end
+
+main()

@@ -1,0 +1,83 @@
+-- benchmark_races/probe_cpu_costs.shale: a study (benchmark_races/README.md,
+-- "Studies"): the box's CPU costs under node's wasm, each probe of
+-- probe_cpu_costs.wat in nanoseconds a pass: a plain loop, a branchy one,
+-- and i32 and i64 divides by a divisor the wasm doesn't carry as a constant.
+-- It says what a machine charges for what a race's module does, so two
+-- boxes' race times can be read against each other (the prod box against
+-- this one). From the repository's root:
+--
+--   shale benchmark_races/probe_cpu_costs.shale              # on the prod box, 50000000 passes a probe
+--   shale benchmark_races/probe_cpu_costs.shale box=here     # on this box, pinned: the self-check, no prod box
+--   shale benchmark_races/probe_cpu_costs.shale iterations=1000000
+--
+-- The module is built from the .wat by binaryen's wasm-as into this
+-- checkout's race folder (wasm_race_contestants.shale's race_dir), then run
+-- by node under `flags` (--no-liftoff by default, split at spaces) as
+-- `node probe_cpu_costs.mjs probe_cpu_costs.wasm <iterations>`: on the
+-- prod box shipped to this checkout's folder there and run under its
+-- timing lock (prod_box.shale's prod_shipped and prod_timed_command); here
+-- pinned to core 1 under the box's timing lock (race_timing.shale's
+-- pinned_run, unguarded). It prints the probes' lines and the run's time.
+
+use("./race_timing.shale")
+
+use("./wasm_race_contestants.shale")
+
+use("./prod_box.shale")
+
+const WHO_PROBE = "benchmark_races/probe_cpu_costs.shale"
+const PROBES = {"plain", "branchy", "div32", "div64"}
+
+-- The probes' module, built from the .wat. Its path.
+function probe_module()
+  local out = race_dir() .. "/probe_cpu_costs.wasm"
+  if exists(out) then remove(out) end
+  must(run({"wasm-as", real(benchmark_races_dir() .. "/probe_cpu_costs.wat"), "-o", real(dirname(out)) .. "/" .. basename(out)}, {timeout_ms = 60000, tail = 20, nice = 19}))
+  return out
+end
+
+-- Stops unless `out` holds one line for each of PROBES, in order.
+function probes_checked(out, where)
+  local ls = lines(trim(out))
+  local i = 0
+  for p in PROBES do
+    i = i + 1
+    if i > #ls or not starts_with(ls[i], p .. " ") then fail(WHO_PROBE .. ": the probes " .. where .. " printed no " .. p .. " line: " .. sub(out, 1, 2000)) end
+  end
+  return nil
+end
+
+function main()
+  local box = arg("box", "prod")
+  if box ~= "prod" and box ~= "here" then fail(WHO_PROBE .. ": box=" .. box .. " is not prod (the default) or here") end
+  local iterations = arg("iterations", 50000000)
+  if iterations < 1 then fail(WHO_PROBE .. ": iterations=" .. iterations .. " is not 1 or more") end
+  local flags = words(arg("flags", "--no-liftoff"))
+  local module = probe_module()
+  local mjs = benchmark_races_dir() .. "/probe_cpu_costs.mjs"
+  print("cpu probes, " .. iterations .. " passes each, node flags `" .. join(flags, " ") .. "`, module " .. stat(module).size .. " bytes")
+  if box == "prod" then
+    prod_shipped({{["local"] = module, name = "probe_cpu_costs.wasm"}, {["local"] = mjs, name = "probe_cpu_costs.mjs"}})
+    print("prod box before: " .. prod_uptime())
+    local r = prod_timed_command("probe_cpu_costs", "$HOME/kava-races/node/bin/node " .. join(flags, " ") .. " probe_cpu_costs.mjs probe_cpu_costs.wasm " .. iterations, TIMEOUT_MS)
+    if r.code ~= 0 then fail(WHO_PROBE .. ": the probes on the prod box exited " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+    probes_checked(r.out, "on the prod box")
+    print(trim(r.out))
+    print("on the prod box, " .. secs(r.ms) .. " in all")
+    print("prod box after: " .. prod_uptime())
+    return nil
+  end
+  local argv = {"node"}
+  for f in flags do push(argv, f) end
+  push(argv, real(mjs))
+  push(argv, real(module))
+  push(argv, "" .. iterations)
+  local h = pinned_run(argv, race_dir() .. "/pinned.time", {timeout_ms = TIMEOUT_MS, whole = 100000, want = "study: node runs the CPU probes, " .. mjs, label = "probe_cpu_costs", guard = false})
+  if h.ended ~= "exit" or h.code ~= 0 then fail(WHO_PROBE .. ": the probes here ended " .. h.ended .. " " .. h.code .. ": " .. sub(h.out, 1, 2000)) end
+  probes_checked(h.out, "here")
+  print(trim(h.out))
+  print("here, pinned, " .. secs(h.ms) .. " in all " .. usage_text(h.cpu_ms, h.rss_kb) .. "; box " .. health_text(h.health))
+  return nil
+end
+
+main()
