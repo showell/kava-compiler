@@ -68,6 +68,8 @@ type t = {
   mutable bodies_met : int;
   mutable literal_target : Binding.t option;
   literal_ends : (int, (Ast.expression * position) list) Hashtbl.t;
+  loans : (int, unit) Hashtbl.t;  (* B's accepted item loans' reads, by their `[`'s offset (Ownership_facts.found) *)
+  bare_items : (int, unit) Hashtbl.t;  (* item reads passed bare to a `lent` parameter *)
 }
 val start :
   tokens:Tokens.t ->
@@ -77,7 +79,9 @@ val start :
   expect_spans:Edits.span list ->
   is_typed_program:bool ->
   written_methods:Bindings_facts.Names.t ->
-  power_literals:(int, string * string) Hashtbl.t -> t
+  power_literals:(int, string * string) Hashtbl.t ->
+  loans:int list ->
+  bare_items:int list -> t
 val expect_span_at : t -> int -> Edits.span option
 val variable_binding : t -> Binding.t -> binding
 val bound : t -> Binding.t -> binding -> unit

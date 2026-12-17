@@ -418,8 +418,13 @@ let set_source_refusal ~text ~item ~(found : Kava_types.shape option) =
 let rest_array_refusal ~text ~array ~place shape =
   "`" ^ text ^ "` is " ^ name array ^ ", and " ^ place ^ " is " ^ name shape ^ ": each argument there is one item: pass its items one by one"
 
-let shared_item_refusal ~text array =
-  "`" ^ text ^ "`: an item read of a " ^ name array ^ " would share the item, which can change: loop with `for (const item of ...)`, where each item is lent in place"
+let shared_item_refusal ~text ~is_bare_loan array =
+  let shares = "`" ^ text ^ "`: an item read of a " ^ name array ^ " would share the item, which can change: " in
+  Refusal_kinds.said Fact_left_out
+    (if is_bare_loan then shares ^ "lend it to the call, `lent " ^ text ^ "`"
+     else
+       shares ^ "pass it straight to a function's `lent` parameter (`f(lent " ^ text
+       ^ ")`), or loop with `for (const item of ...)`, where each item is lent in place")
 
 let field_missing_refusal ~object_text record key =
   "`" ^ object_text ^ "` is " ^ name record ^ ", which has no field `" ^ key ^ "`: add `" ^ key ^ "` to its type"

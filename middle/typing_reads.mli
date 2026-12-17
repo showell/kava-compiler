@@ -8,7 +8,7 @@ val item_read :
   object_known:Known.known ->
   key:Ast.expression ->
   key_known:Known.known ->
-  at:Trap.position -> span:Edits.span -> Known.known
+  at:Trap.position -> span:Edits.span -> is_loan:bool -> Known.known
 type agreed = Agreed of Kava_types.shape | Literals_alone | Disagreed
 val agreed_item : Ast.element list -> Known.known list -> agreed
 val literal :

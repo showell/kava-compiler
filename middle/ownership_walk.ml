@@ -642,6 +642,7 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
   Ownership_holds.take_met ~callee ~call_at called;
   let visiting = Ownership_holds.visiting ~callee ~receiver ~count:(List.length arguments) in
   let names = lazy (Ownership_handlings.call_names ~callee_ids:(callee_ids ()) ~arguments) in
+  Ownership_loans.loan_met ~callee ~arguments called;
   method_stored callee ~receiver arguments call_at called;
   let declared = match callee with Name (_, slot, _) -> Option.bind (variable slot) (Ownership_paths.callee called.walk) | _ -> None in
   let _, walked =

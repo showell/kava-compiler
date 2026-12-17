@@ -1,10 +1,10 @@
 kava-reader 1
 file	"array-item-read.kava"
 strip_edits	1
-strip_edits	0	{start=201, end=220, text=""}
+strip_edits	0	{start=282, end=301, text=""}
 checked_edits	2
-checked_edits	0	{start=201, end=220, text=""}
-checked_edits	1	{start=236, end=236, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"a\"]) && (Array.isArray($kava_item_1.a) && $kava_item_1.a.every(($kava_item_2) => typeof $kava_item_2 === \"number\"))))))) $kava_fail(\"kava: type rs: { a: number[] }[] failed (array-item-read.kava, line 2)\");"}
+checked_edits	0	{start=282, end=301, text=""}
+checked_edits	1	{start=317, end=317, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"a\"]) && (Array.isArray($kava_item_1.a) && $kava_item_1.a.every(($kava_item_2) => typeof $kava_item_2 === \"number\"))))))) $kava_fail(\"kava: type rs: { a: number[] }[] failed (array-item-read.kava, line 2)\");"}
 body_wraps	0
 uses	6
 uses	0	{name="rs", index=1, line=2, column=7, role=Bound, code=Ordinary}

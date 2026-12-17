@@ -109,6 +109,9 @@ type gathered = {
   untyped_maps : (int, unit) Hashtbl.t;
   (* Each variable whose type is written where it is declared, by id. *)
   declared_typed : (int, unit) Hashtbl.t;
+  (* B's accepted item loans' and bare items' reads, by offset. *)
+  loans : (int, unit) Hashtbl.t;
+  bare_items : (int, unit) Hashtbl.t;
   moves : Lexer.source_position appender;
   appends : Ownership_facts.append appender;
   appended : (int * int, unit) Hashtbl.t;
@@ -139,7 +142,7 @@ let captured_frame () = { used = appender (); seen = Hashtbl.create 8 }
 
 let started facts ~classes ~binding_count =
   let gathered =
-    { facts; classes; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; declared_shapes = Hashtbl.create 16; untyped_maps = Hashtbl.create 16; declared_typed = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
+    { facts; classes; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; declared_shapes = Hashtbl.create 16; untyped_maps = Hashtbl.create 16; declared_typed = Hashtbl.create 16; loans = Hashtbl.create 16; bare_items = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
       held = appender (); held_seen = Hashtbl.create 16; handovers = appender (); handover_seen = Hashtbl.create 16; spent = appender ();
       callees = Hashtbl.create 16; matched = Hashtbl.create 16; captured_frames = [ captured_frame () ];
       scope_bases = Array.make binding_count None }
@@ -373,7 +376,12 @@ let add_handover walk (tracked : tracked) ~(at : Lexer.source_position) (into : 
 let found walk : Ownership_facts.found =
   let takes = in_order walk.gathered.takes in
   { moves = in_order walk.gathered.moves; appends = in_order walk.gathered.appends; takes; held = in_order walk.gathered.held;
-    handovers = in_order walk.gathered.handovers }
+    handovers = in_order walk.gathered.handovers;
+    loans = List.sort compare (Hashtbl.fold (fun offset () all -> offset :: all) walk.gathered.loans []);
+    bare_items = List.sort compare (Hashtbl.fold (fun offset () all -> offset :: all) walk.gathered.bare_items []) }
+
+let add_loan walk offset = Hashtbl.replace walk.gathered.loans offset ()
+let add_bare_item walk offset = Hashtbl.replace walk.gathered.bare_items offset ()
 
 let add_callee walk binding callee = Hashtbl.replace walk.gathered.callees (Binding.to_int binding) callee
 let callee walk binding = Hashtbl.find_opt walk.gathered.callees (Binding.to_int binding)

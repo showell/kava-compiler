@@ -69,12 +69,19 @@ type handover = { binding : Binding.t; name : string; at : Lexer.source_position
    didn't write, each owned append, and each `take`, in the walk's order;
    and the holds proved and the owned variables' handovers, each once, in
    the order first met. *)
+(* [loans]: the byte offset of each item read (its `[`) inside an item
+   loan the rules accepted, `f(lent xs[k])` (ITEM_LOANS.md, B), which the
+   type rules read as lent, not shared; [bare_items]: each item read passed
+   bare to a `lent` parameter, whose refusal there says to lend it. Neither
+   is printed by `kava-found 1`. *)
 type found = {
   moves : Lexer.source_position list;
   appends : append list;
   takes : take list;
   held : held list;
   handovers : handover list;
+  loans : int list;
+  bare_items : int list;
 }
 
 (* A parameter's hold. The name of a parameter written as a pattern is ""

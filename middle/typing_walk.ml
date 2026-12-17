@@ -456,13 +456,17 @@ and spine (state : State.t) (code : Ast.expression) (want : want) : known =
 
 (* An item read, its array walked. *)
 and index_known (state : State.t) ~code ~receiver ~key ~at ~span ~here (object_known : known) =
+  (* An item read inside an accepted loan is lent, not shared (B): the
+     ownership rules' one predicate, Ownership_loans. *)
+  let is_loan : bool = Hashtbl.mem state.loans at.offset in
   (match object_known with
-   | Declared (Array_of item) when not (Typing_shapes.is_read_by_index item) ->
-     State.refused state (start_place receiver here) (Typing_texts.shared_item_refusal ~text:(spelling code) (Array_of item))
+   | Declared (Array_of item) when (not is_loan) && not (Typing_shapes.is_read_by_index item) ->
+     let is_bare_loan : bool = Hashtbl.mem state.bare_items at.offset in
+     State.said_refused state (start_place receiver here) (Typing_texts.shared_item_refusal ~text:(spelling code) ~is_bare_loan (Array_of item))
    | _ -> ());
   let key_known = free state key in
   Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
-  Typing_reads.item_read state ~code ~object_known ~key ~key_known ~at ~span:(edits_span span)
+  Typing_reads.item_read state ~code ~object_known ~key ~key_known ~at ~span:(edits_span span) ~is_loan
 
 (* A pattern that takes a typed value apart: refused when a part could
    change in place; its names unknown, but a top-level rest of an array (a

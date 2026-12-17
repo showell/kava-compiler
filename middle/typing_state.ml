@@ -50,9 +50,16 @@ type t = {
   mutable bodies_met : int;
   mutable literal_target : Binding.t option;
   literal_ends : (int, (Ast.expression * position) list) Hashtbl.t;
+  loans : (int, unit) Hashtbl.t;  (* B's accepted item loans' reads, by their `[`'s offset (Ownership_facts.found) *)
+  bare_items : (int, unit) Hashtbl.t;  (* item reads passed bare to a `lent` parameter *)
 }
 
-let start ~tokens ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals =
+let start ~tokens ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals ~loans ~bare_items =
+  let table offsets =
+    let found = Hashtbl.create 8 in
+    List.iter (fun offset -> Hashtbl.replace found offset ()) offsets;
+    found
+  in
   let expect_spans = Array.of_list expect_spans in
   Array.stable_sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) expect_spans;
   { tokens; classes; typed_names; signatures; expect_spans; is_typed_program; written_methods; power_literals;
@@ -60,7 +67,7 @@ let start ~tokens ~classes ~typed_names ~signatures ~expect_spans ~is_typed_prog
     literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;
     pending = Bindings.empty; deferred = []; bodies_met = 0; literal_target = None;
-    literal_ends = Hashtbl.create 16 }
+    literal_ends = Hashtbl.create 16; loans = table loans; bare_items = table bare_items }
 
 (* The expect whose span holds a byte, by binary search: the spans are
    sorted and never overlap, so the one starting last at or before the

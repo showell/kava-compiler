@@ -5,8 +5,9 @@ open Known
 module State = Typing_state
 
 (* An item read `xs[i]`: a typed array of scalars read at an integer gives
-   its item, with a bounds trap. *)
-let item_read (state : State.t) ~code ~(object_known : known) ~key ~(key_known : known) ~at ~span =
+   its item, with a bounds trap, and so does one inside an item loan
+   ([is_loan], ITEM_LOANS.md B), whatever its items. *)
+let item_read (state : State.t) ~code ~(object_known : known) ~key ~(key_known : known) ~at ~span ~is_loan =
   let key_type =
     match key_known with
     | (Declared found | Plain found) when Typing_shapes.is_integer found -> `Integer
@@ -15,7 +16,7 @@ let item_read (state : State.t) ~code ~(object_known : known) ~key ~(key_known :
     | _ -> `Untyped
   in
   match (object_known, key_type) with
-  | Declared (Array_of item), `Integer when Typing_shapes.is_read_by_index item ->
+  | Declared (Array_of item), `Integer when is_loan || Typing_shapes.is_read_by_index item ->
     State.add_trap state ~at ~span ~operator:at ~operation:(Item_trap Indexed);
     Declared item
   | Declared (Array_of _), `Typed found -> unknown (Written code) (Index_not_integer (key, found))

@@ -51,8 +51,8 @@ type typed = { ruled : ruled; proved : Typing.proved }
 let typed ~file text =
   let ( let* ) = Result.bind in
   let* ruled = ruled ~file text in
-  let { reader; tree; bindings; _ } = ruled.owned in
-  let* proved = Typing.proved_program reader tree ~written_methods:bindings.written_methods in
+  let { reader; tree; bindings; found; _ } = ruled.owned in
+  let* proved = Typing.proved_program ~loans:found.loans ~bare_items:found.bare_items reader tree ~written_methods:bindings.written_methods in
   (* The contracts (U7) would be here. *)
   let* () = arity_reported ruled in
   Ok { ruled; proved }

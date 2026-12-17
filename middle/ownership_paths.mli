@@ -174,6 +174,11 @@ val add_held : walk -> tracked -> unit
 val add_handover : walk -> tracked -> at:Lexer.source_position -> Ownership_facts.into -> unit
 val found : walk -> Ownership_facts.found
 
+(* An accepted item loan's item read, and an item read passed bare to a
+   `lent` parameter, by the offset of its `[`. *)
+val add_loan : walk -> int -> unit
+val add_bare_item : walk -> int -> unit
+
 (* The functions the program declares, by binding. *)
 val add_callee : walk -> Binding.t -> callee -> unit
 val callee : walk -> Binding.t -> callee option

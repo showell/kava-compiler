@@ -1,4 +1,4 @@
-// refused: type: `grid[1]`: an item read of a i64[][] would share the item, which can change: loop with `for (const item of ...)`, where each item is lent in place (line 4, column 3)
+// refused: fact left out: `grid[1]`: an item read of a i64[][] would share the item, which can change: pass it straight to a function's `lent` parameter (`f(lent grid[1])`), or loop with `for (const item of ...)`, where each item is lent in place (line 4, column 3)
 function g(): i64 {
   const grid: i64[][] = [[1], [2]];
   grid[1][5] = 1;

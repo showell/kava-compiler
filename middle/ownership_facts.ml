@@ -24,6 +24,8 @@ type found = {
   takes : take list;
   held : held list;
   handovers : handover list;
+  loans : int list;
+  bare_items : int list;
 }
 type parameter_hold = { name : string; hold : Kava_types.hold }
 type owned = { is_fixed : bool; shape : Kava_types.shape option }

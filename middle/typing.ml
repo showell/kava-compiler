@@ -98,7 +98,7 @@ let proved_tables (reader : Reader_facts.t) (state : State.t) flat =
     flat.traps;
   { typing = facts; traps = flat.traps }
 
-let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods classes =
+let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods ~loans ~bare_items classes =
   let typed_names = Hashtbl.create 16 in
   List.iter (fun (typed : Reader_facts.typed_name) -> Hashtbl.replace typed_names typed.name_offset typed.shape) reader.typed_names;
   let signatures = Hashtbl.create 16 in
@@ -111,7 +111,7 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
   in
   let state =
     State.start ~tokens:reader.tokens ~classes ~typed_names ~signatures ~expect_spans:(Long_lists.map fst expects)
-      ~is_typed_program:(reader.typed_names <> [] || reader.signatures <> []) ~written_methods ~power_literals:(power_literals reader)
+      ~is_typed_program:(reader.typed_names <> [] || reader.signatures <> []) ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
   in
   Typing_walk.program state resolved.tree;
   let flat = flattened state in
@@ -123,8 +123,8 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
   | [], None, [] -> (
     match Typing_hold_words.refusal reader resolved state with Some refused -> Error refused | None -> Ok (proved_tables reader state flat))
 
-let proved_program (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods =
+let proved_program ?(loans = []) ?(bare_items = []) (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods =
   match reserved_name_refusal reader with
   | Some refused -> Error refused
   | None when not (Judged.is_judged reader) -> ( match unjudged_power_refusal reader with Some refused -> Error refused | None -> Ok nothing_proved)
-  | None -> ( match Class_checks.checked_classes reader resolved with Error refused -> Error refused | Ok classes -> walked reader resolved ~written_methods classes)
+  | None -> ( match Class_checks.checked_classes reader resolved with Error refused -> Error refused | Ok classes -> walked reader resolved ~written_methods ~loans ~bare_items classes)

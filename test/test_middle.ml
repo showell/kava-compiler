@@ -2178,6 +2178,80 @@ let () =
     "typing 1:1 wrong: `own` on a result of a number does nothing, since a scalar is copied: drop it, `): number`";
   ()
 
+(* ---- B: the loan f(lent xs[i]) (docs/ITEM_LOANS.md, B): each refusal beside its fix, and the forms that compose ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  pair "R1: a bare item read passed to a lent parameter"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(xs[0]));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "typing 9:17 fact left out: `xs[0]`: an item read of a { x: number, tags: number[] }[] would share the item, which can change: lend it to the call, `lent xs[0]`";
+  pair "R1: a bare item read anywhere else"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst ys: V[] = [{ x: 1, tags: [] }];\nconst a = ys[0];\nconsole.log(a.x);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst ys: V[] = [{ x: 1, tags: [] }];\nfor (const a of ys) console.log(a.x);\n"
+    "typing 9:11 fact left out: `ys[0]`: an item read of a { x: number, tags: number[] }[] would share the item, which can change: pass it straight to a function's `lent` parameter (`f(lent ys[0])`), or loop with `for (const item of ...)`, where each item is lent in place";
+  pair "R4: a closure in the call names the root; two loans and a length beside one compose"
+    "function c(lent a, g) {\n  return a.length + g();\n}\nown const xs = [[1], [2]];\nconsole.log(c(lent xs[0], () => xs.length));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(f(lent xs[0], lent xs[1]), one(lent xs[0]), xs.length);\n"
+    "found 5:27 wrong: `lent xs[0]` lends `xs` to this call, and a closure in the call names it, so could change it during the call: read what the closure needs before the call, and pass that";
+  pair "R4: the array lent for change beside a loan"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction g(lent a: V, inout b: V[]): void {\n  b.push({ x: a.x, tags: [] });\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\ng(lent xs[0], inout xs);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction g(lent a: V, inout b: V[]): void {\n  b.push({ x: a.x, tags: [] });\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nown const ys: V[] = [];\ng(lent xs[0], inout ys);\n"
+    "found 12:21 wrong: `lent xs[0]` lends `xs` to this call, and `inout xs` would change it during the call: make the change in a statement of its own, before or after the call";
+  pair "R4: a changing method in the call"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(h(lent xs[0], xs.push({ x: 3, tags: [] })));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst n: i64 = xs.push({ x: 3, tags: [] });\nconsole.log(h(lent xs[0], n));\n"
+    "found 12:29 wrong: `lent xs[0]` lends `xs` to this call, and `push` would change it during the call: make the change in a statement of its own, before or after the call";
+  pair "R4: a change in the loan's own index"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction k(inout b: V[]): i64 {\n  return 0;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[k(inout xs)]));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction k(inout b: V[]): i64 {\n  return 0;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst i: i64 = k(inout xs);\nconsole.log(one(lent xs[i]));\n"
+    "found 12:33 wrong: `lent xs[k(xs)]` lends `xs` to this call, and `inout xs` would change it during the call: make the change in a statement of its own, before or after the call";
+  pair "R2: the root is a Plain local"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst xs: V[] = [{ x: 1, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "found 9:22 fact left out: `lent xs[0]` reaches into `xs`, which isn't held, so nothing keeps it unchanged during the call: declare it `own const xs` with a new value";
+  pair "R2: the root is a Plain parameter"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction m(ws: V[]): number {\n  return one(lent ws[0]);\n}\nconsole.log(m([{ x: 1, tags: [] }]));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction m(lent ws: V[]): number {\n  return one(lent ws[0]);\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(m(lent xs));\n"
+    "found 9:19 fact left out: `lent ws[0]` reaches into `ws`, which isn't held, so nothing keeps it unchanged during the call: take it as `lent ws` (`inout ws` if this function changes it)";
+  pair "R3: a Plain parameter takes no loan"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction p(a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(p(lent xs[0]));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "found 12:20 fact left out: `p`'s parameter `a` isn't `lent`, so it may keep `xs[0]`: declare it `lent a`";
+  pair "R3o: an own parameter takes no loan"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction p(own a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(p(lent xs[0]));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "found 12:20 wrong: `p`'s parameter `a` takes what it is given, and `lent xs[0]` only lends it: take the item out, `xs.take(k)`";
+  pair "R3i: an inout parameter takes no item loan"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction p(inout a: V): void {\n  a.tags.push(1);\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\np(lent xs[0]);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "found 12:8 not built yet: `p`'s parameter `a` changes what it is lent, and an item can't be lent for change yet: pass `inout xs` and the index";
+  pair "R7: a method callee takes no item loan"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst o = { m: function (a) { return 1; } };\nconsole.log(o.m(lent xs[0]));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "found 10:22 not built yet: `lent xs[0]` goes to `o.m`, and only a declared function's `lent` parameter takes a loan of an item yet: call a declared function whose parameter is `lent`";
+  pair "R9: a Map's value isn't lent"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const m: Map<string, V> = new Map();\nconsole.log(one(lent m.get(\"a\")));\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction inMap(lent m: Map<string, V>, key: string): number {\n  return 0;\n}\nown const m: Map<string, V> = new Map();\nconsole.log(inMap(lent m, \"a\"));\n"
+    "found 9:22 not built yet: `lent m.get(\"a\")` lends a Map's value, which kava can't lend yet: lend the Map (`lent m`) and pass the key";
+  pair "R10: a callback's item as root"
+    "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nws.forEach((w) => console.log(one(lent w.vs[0])));\n"
+    "type W = { vs: V[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const ws: W[] = [{ vs: [{ x: 1, tags: [] }] }];\nfor (const w of ws) console.log(one(lent w.vs[0]));\n"
+    "found 10:40 not built yet: `w` is a callback's item of `ws`, which kava can't lend from yet: loop by index, `f(lent ws[i]...)`";
+  pair "a field loan's root is held (open question 2), and an index then a field is lent"
+    "type H = { v: V };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nconst h: H = { v: { x: 1, tags: [] } };\nconsole.log(one(lent h.v));\n"
+    "type H = { v: V };\ntype HS = { hs: H[] };\ntype V = { x: number, tags: number[] };\nfunction f(lent a: V, lent b: V): number {\n  return a.x + b.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const s: HS = { hs: [{ v: { x: 1, tags: [] } }] };\nconsole.log(one(lent s.hs[0].v));\n"
+    "found 10:22 fact left out: `lent h.v` reaches into `h`, which isn't held, so nothing keeps it unchanged during the call: declare it `own const h` with a new value";
+  ()
+
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)
 
 let () =

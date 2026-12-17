@@ -1,17 +1,17 @@
 kava-reader 1
 file	"holes-p19_grid_row.kava"
 strip_edits	3
-strip_edits	0	{start=196, end=201, text=""}
-strip_edits	1	{start=216, end=225, text=""}
-strip_edits	2	{start=261, end=266, text=""}
+strip_edits	0	{start=279, end=284, text=""}
+strip_edits	1	{start=299, end=308, text=""}
+strip_edits	2	{start=344, end=349, text=""}
 checked_edits	7
-checked_edits	0	{start=196, end=201, text=""}
-checked_edits	1	{start=216, end=225, text=""}
-checked_edits	2	{start=233, end=233, text=" if (!((Array.isArray(grid) && grid.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type grid: i64[][] failed (holes-p19_grid_row.kava, line 3)\");"}
-checked_edits	3	{start=261, end=266, text=""}
-checked_edits	4	{start=280, end=280, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p19_grid_row.kava, line 5)\");"}
-checked_edits	5	{start=283, end=289, text="{ const result ="}
-checked_edits	6	{start=292, end=292, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p19_grid_row.kava, line 2)\"); return result; }"}
+checked_edits	0	{start=279, end=284, text=""}
+checked_edits	1	{start=299, end=308, text=""}
+checked_edits	2	{start=316, end=316, text=" if (!((Array.isArray(grid) && grid.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type grid: i64[][] failed (holes-p19_grid_row.kava, line 3)\");"}
+checked_edits	3	{start=344, end=349, text=""}
+checked_edits	4	{start=363, end=363, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p19_grid_row.kava, line 5)\");"}
+checked_edits	5	{start=366, end=372, text="{ const result ="}
+checked_edits	6	{start=375, end=375, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p19_grid_row.kava, line 2)\"); return result; }"}
 body_wraps	0
 uses	9
 uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
