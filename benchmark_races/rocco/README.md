@@ -20,10 +20,10 @@ wasm race's own record.
 |---|---|
 | `benchmark_kava_programs/rocco.kava` | the kava contestant, a port of roc-js-interpreter's benchmark_roc_programs/rocco.roc with RoccoVector.roc, RoccoRotation.roc and RoccoPose.roc (Rocco's packages/linalg/ Vec3, Quat and Pose at b1194ae, in F64), a copy of its corpus program `oracles/wasm/extra/rocco.kava` (held to it byte for byte by run_wasm_race.shale) |
 | `benchmark_roc_programs/rocco_wasm.roc`, `RoccoVector.roc`, `RoccoRotation.roc`, `RoccoPose.roc` | the Roc contestant: rocco.roc's definitions byte for byte, its `main!` made `race_bytes` on wasm_platform/, and its three Rocco files byte for byte (benchmark_races/README.md, "What is where") |
-| `benchmark_races/wasm_race_contestants.shale` | the RACES entry (`40 63 1000`, `300 63 1000`, `60000 63 1000`) and `ROCCO_CHECKSUMS`, the oracle |
+| `benchmark_races/wasm_race_contestants.shale` | the RACES entry (`40 63 1000`, `3000 63 1000`, `60000 63 1000`) and `ROCCO_CHECKSUMS`, the oracle |
 
     shale benchmark_races/run_wasm_race.shale race=rocco size=small    # a check
-    shale benchmark_races/run_wasm_race.shale race=rocco size=middle   # 300 rounds: a provisional verdict, until the full size
+    shale benchmark_races/run_wasm_race.shale race=rocco size=middle   # 3,000 rounds: a provisional verdict, until the full size
 
 The port compiles since item loans part B landed (master d9133a7f). The
 corpus copy runs at `2 63 1000` in scripts/wasm_programs_compare.shale.
@@ -35,8 +35,8 @@ the run is the full size.
 | size | arguments | checksum |
 |---|---|---|
 | small | `40 63 1000` | -27649710216 |
-| middle | `300 63 1000` | -205615632042 |
-| roc-js-interpreter's medium, not raced (memory, below) | `3000 63 1000` | -2182098052971 |
+| 300 rounds, the middle size before value records | `300 63 1000` | -205615632042 |
+| middle, roc-js-interpreter's medium | `3000 63 1000` | -2182098052971 |
 | full | `60000 63 1000` | -42564921633626 |
 
 **The oracle** is node over the port's strip (each run prints
@@ -60,12 +60,21 @@ about 1 MiB a round: node's peak was 91 MiB at 40 rounds, 355 MiB at 300,
 1,066 MiB at 1,000, 2,080 MiB at 2,000, 3,096 MiB at 3,000 and 3,603 MiB at 3,500, and
 at 4,500 the module stops, `kava: out of memory: the heap can't grow past
 what wasm32's memory holds` (/usr/bin/time's maximum resident size, `--no-liftoff`, 2026-12-17; the race's own peaks agree).
-roc-wasm's peak is 53 MiB at every size, 60,000 rounds included. **The
-middle size is 300 rounds** (kava-wasm's peak 355 MiB), not roc-js-interpreter's
-medium of 3,000, which fits wasm32 but peaks at 3,096 MiB: the prod box, where
+roc-wasm's peak is 53 MiB at every size, 60,000 rounds included. The middle
+size was 300 rounds then (kava-wasm's peak 355 MiB): the prod box, where
 verdicts are timed, also serves a live site, so no run there takes
-gigabytes until kava-wasm frees returned records. 60,000 waits on kava-wasm's frees of a call's result (or small records
-returned without the heap), and the frees at the store.
+gigabytes.
+
+**Since value records (master a5fc66a6)** the vectors, rotations and poses a
+routine returns are wasm values, not blocks (wasm/lowering/value_records.ml),
+and only a pose stored into the locals or the worlds is a block: about 41
+KiB a round, kava-wasm's memory 128 MiB after 3,000 rounds (16 MiB after
+300; its memory's size after the run, this box, 2026-12-17), node's peak 172
+MiB at 3,000 (the race's own peak, box=here; roc-wasm's 53 MiB). **So the middle
+size is roc-js-interpreter's medium again, 3,000 rounds.** 60,000 rounds would
+take about 2.5 GiB at that rate, and waits on arrays of value records laid
+out inline (the record-values design's phase 2), where an overwritten pose
+is its array's own memory.
 
 **The middle size is mostly roc-wasm's start-up.** roc-wasm's module is 22
 KB and kava-wasm's 29 KB, so neither side's compile is a large share, but
