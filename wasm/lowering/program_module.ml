@@ -41,7 +41,8 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
   | Error refusal -> Error refusal
   | Ok () ->
       let tokens = read.typed.ruled.owned.reader.tokens in
-      let ranges = Range_facts.of_program facts read.compilers_tree.statements in
+      let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) read.compilers_tree.statements in
+      let ranges = Range_facts.of_program facts ~arrays read.compilers_tree.statements in
       let products = Small_products.of_statements ranges read.compilers_tree.statements in
       let census = Lower_traps.census_of_traps ~messages:(Trap_texts.messages ~file tokens) ~products ~ranges read.program_traps in
       (* The escape facts only where values are freed: a module with exports
@@ -54,7 +55,12 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes scalars; scalars }
       in
       let inlining = Inlining.decided facts read.compilers_tree ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.passes, f.scalars)) frees) in
-      let shared = Lower.shared_of_facts facts ~census ~frees ~inlining in
+      let unrolled =
+        Unrolled_loops.of_program facts ~arrays ~inlining
+          ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.liveness, f.passes, f.scalars)) frees)
+          read.compilers_tree.statements
+      in
+      let shared = Lower.shared_of_facts facts ~census ~frees ~inlining ~unrolled in
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.map (Lower.top_function shared) facts.function_order in
       let names =

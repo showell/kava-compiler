@@ -148,6 +148,11 @@ let verdict_lines t =
       let u = i + 1 in
       Printf.sprintf "%s: %s (%d nodes)" (Call_graph.name t.graph u) (verdict_text t.verdicts.(u)) t.sizes.(u))
 
+(* [binding]'s function when it is inlined (its calls become copies),
+   else None. Unrolled_loops counts a copy's nodes where it lands. *)
+let copied_function t binding =
+  Option.bind (Call_graph.unit_of_binding t.graph binding) (fun u -> Option.map (fun (c : copy) -> c.callee) t.copies.(u))
+
 type plan = { copy : copy; arguments : argument list }
 
 (* Whether [binding] is a wasm local where [in_start] says the code is

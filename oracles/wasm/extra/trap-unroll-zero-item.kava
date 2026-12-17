@@ -1,0 +1,7 @@
+// An unrolled for-of whose second item is 0: the first copy prints, the
+// second traps at its divTrunc, with the loop's message and place.
+function main(): void {
+  const ds: i64[] = [5, 0, 2];
+  for (const d of ds) console.log(divTrunc(100, d));
+}
+main();

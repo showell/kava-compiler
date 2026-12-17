@@ -38,6 +38,9 @@
      call in the body can move it. Only E's value at the test matters, so a
      limit the body writes is still sound: its range holds every value.
 
+   - a for-of's name over an array that holds its literal's items for its
+     whole life (Constant_arrays), written by nothing but its head: the
+     hull of the items.
    - a division's divisor (divisor_range): a whole literal's one value,
      so a nonzero literal divisor needs no zero test (Narrow_division).
 
@@ -95,6 +98,7 @@ type t = {
   locals : resolution Bindings.t;  (* each local's range, found on demand *)
   ranges : range option Program_facts.Node_table.t;  (* each expression's range, found once *)
   sites : (int * site, range) Hashtbl.t;
+  items : range Bindings.t;  (* each for-of's name over a Constant_arrays array: its items' hull *)
 }
 
 (* A binding's integer type, from its declaring name's shape. *)
@@ -163,7 +167,8 @@ and local_range t binding : range option =
   | Some bounds -> (
       match Bindings.find_opt t.locals binding, Bindings.find_opt t.writes binding with
       | Some (Resolved r), _ -> Some r
-      | Some Resolving, _ | None, None -> Some bounds
+      | Some Resolving, _ -> Some bounds
+      | None, None -> Some (match Bindings.find_opt t.items binding with Some r -> clamped r bounds | None -> bounds)
       | None, Some w when w.other -> Bindings.replace t.locals binding (Resolved bounds); Some bounds
       | None, Some w ->
           Bindings.replace t.locals binding Resolving;
@@ -284,14 +289,36 @@ let step_range t afar (loop : Stepped_loops.t) =
       | (Below | At_most), Down | (Above | At_least), Up -> None)
   | _ -> None
 
+(* Each for-of's name over an array Constant_arrays knows, `for (const x
+   of a)`, x written by nothing but its head (its one write, Bound): the
+   hull of a's items. *)
+let item_ranges arrays (statements : statement list) =
+  let counts = Bindings.create 64 in
+  Local_writes.iter (fun b _ -> Bindings.replace counts b (1 + Option.value ~default:0 (Bindings.find_opt counts b))) statements;
+  let ranges = Bindings.create 8 in
+  Tree_nodes.iter
+    (function
+      | Tree_nodes.A_statement (For_of { pattern = Leaf (To_name (_, Local { binding; _ }, _)); iterable = Name (_, Local { binding = a; _ }, _); _ })
+        when Bindings.find_opt counts binding = Some 1 -> (
+          match Constant_arrays.items arrays a with
+          | Some items -> (
+              (* Every item's range, or no fact: a literal past 2^53 - 1 has none. *)
+              match List.filter_map literal_range items with
+              | first :: rest when List.length rest + 1 = List.length items -> Bindings.replace ranges binding (List.fold_left hull first rest)
+              | _ -> ())
+          | None -> ())
+      | _ -> ())
+    statements;
+  ranges
+
 (* Two ranges a site has, each sound: what both allow. *)
 let meet a b = { low = max a.low b.low; high = min a.high b.high }
 
 (* The ranges of a program: one walk for the locals' writes, one for the
    functions' writes, one for the sites and the loops. *)
-let of_program (facts : Program_facts.t) (statements : statement list) : t =
+let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statements : statement list) : t =
   let writes = writes_by_local statements in
-  let t = { facts; writes; locals = Bindings.create 64; ranges = Program_facts.Node_table.create 256; sites = Hashtbl.create 64 } in
+  let t = { facts; writes; locals = Bindings.create 64; ranges = Program_facts.Node_table.create 256; sites = Hashtbl.create 64; items = item_ranges arrays statements } in
   let afar = written_afar statements in
   let proved key r = Hashtbl.replace t.sites key (match Hashtbl.find_opt t.sites key with Some had -> meet had r | None -> r) in
   let site key a b ~add = match a, b with Some a, Some b -> proved key (sum_range a b ~add) | _ -> () in

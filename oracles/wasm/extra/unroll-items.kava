@@ -1,0 +1,38 @@
+// For-ofs Unrolled_loops writes once per item: over a local literal, an
+// i32[], negative items, through a function only called directly (as
+// nibble's places), nested, and in an inlined copy; beside them loops it
+// keeps (an array pushed later, a break, 9 items). Each prints what the loop
+// would, in order.
+function walk(xs: i64[], n: i64): i64 {
+  let s: i64 = 0;
+  for (const x of xs) s = s * 10 + divTrunc(n, x) % 10;
+  return s;
+}
+function main(): void {
+  const ps: i64[] = [1024, 256, 64, 16, 4, 1];
+  const small: i32[] = [3, -2, 7];
+  const signs: i64[] = [-5, 0, 5];
+  const nine: i64[] = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+  const grown: i64[] = [1, 2];
+  let t: i64 = 0;
+  for (const p of ps) t = t * 4 + divTrunc(3000, p) % 4;
+  console.log(t);
+  let u: i32 = 0;
+  for (const k of small) u = u * 3 + k;
+  console.log(u);
+  for (const v of signs) console.log(v, v * v - 1);
+  console.log(walk(ps, 4095), walk(ps, 1234567));
+  let w: i64 = 0;
+  for (const a of small) { for (const b of signs) w = w + a * b + a; }
+  console.log(w);
+  let z: i64 = 0;
+  for (const g of grown) z = z + g;
+  grown.push(3);
+  for (const g of grown) z = z + g;
+  console.log(z);
+  let y: i64 = 0;
+  for (const e of nine) { if (e > 6) break; y = y + e; }
+  for (const e of nine) y = y + e;
+  console.log(y);
+}
+main();

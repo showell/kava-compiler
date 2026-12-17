@@ -28,7 +28,8 @@ let proved text =
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
   | Ok read ->
       let facts = Program_facts.of_read ~exports:[] read in
-      let ranges = Range_facts.of_program facts read.compilers_tree.statements in
+      let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) read.compilers_tree.statements in
+      let ranges = Range_facts.of_program facts ~arrays read.compilers_tree.statements in
       let named (trap : Trap.t) =
         let kind = match trap.operation with Integer_trap (Overflow, _) -> "sum" | Integer_trap (Compound _, _) -> "compound" | Integer_trap (Stepped _, _) -> "step" | _ -> "other" in
         Printf.sprintf "%s %d:%d" kind trap.position.line trap.position.column
@@ -57,6 +58,10 @@ let () =
     (proved (plant "for (let i: i64 = 0; i < xs.length; i += 1) { t = t + xs[i]; }")) "compound 3:37";
   check "near miss: a step of 2 (near 2^53 it passes the bound's end)"
     (proved (plant "for (let i: i64 = 0; i < n; i += 2) { t = t + xs[0]; }")) "none";
+  check "a for-of's name over an array that keeps its literal: its items' hull"
+    (proved (plant "const ps: i64[] = [1, 2, 3];\nfor (const p of ps) { const q: i64 = p + 1; t = t + q; }")) "sum 4:40";
+  check "near miss: the array pushed later: no fact"
+    (proved (plant "const ps: i64[] = [1, 2, 3];\nfor (const p of ps) { const q: i64 = p + 1; t = t + q; }\nps.push(4);")) "none";
   check "near miss: i stepped again in the body"
     (proved (plant "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; i += 1; }")) "none";
   check "near miss: i written in the test"

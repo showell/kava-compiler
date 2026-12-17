@@ -1,0 +1,108 @@
+(* Unrolled_loops (wasm/lowering/unrolled_loops.ml) and Constant_arrays
+   (wasm/lowering/constant_arrays.ml), the nibble lane's B: each for-of's
+   decision, unrolled with its count of items or kept, each rule beside its
+   near miss, held exactly; then the census of an unrolled plant. The runs
+   (output, traps at the right copy) are oracles/wasm/extra's unroll
+   plants. Its line: `WASM UNROLLED LOOPS: N of N cases`. *)
+
+open Wasm_lowering
+
+let failures = ref 0
+let checks = ref 0
+
+let check what got expected =
+  incr checks;
+  if got <> expected then begin
+    incr failures;
+    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
+  end
+
+(* Each for-of of [text], in the order Tree_nodes meets it: "N items" when
+   it is unrolled, "kept" when not; joined by "; ", or what stopped it. *)
+let decided text =
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  | Error why -> "stopped: " ^ why
+  | Ok (read, facts, escapes) ->
+      let statements = read.compilers_tree.statements in
+      let scalars = Scalar_sites.of_program read facts escapes in
+      let passes = Pass_reset.proved_loops read facts escapes scalars in
+      let liveness = Liveness.of_program read facts escapes in
+      let arrays = Constant_arrays.of_program facts (Call_graph.of_program facts read.compilers_tree) statements in
+      let inlining = Inlining.decided facts read.compilers_tree ~frees:(Some (escapes, passes, scalars)) in
+      let t = Unrolled_loops.of_program facts ~arrays ~inlining ~frees:(Some (escapes, liveness, passes, scalars)) statements in
+      let found = ref [] in
+      Middle.Tree_nodes.iter
+        (function
+          | Middle.Tree_nodes.A_statement (Ast.For_of _ as s) ->
+              found := (match Unrolled_loops.plan t s with Some p -> Printf.sprintf "%d items" (List.length p.items) | None -> "kept") :: !found
+          | _ -> ())
+        statements;
+      String.concat "; " (List.rev !found)
+
+let census text =
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
+  | Kava_refused why -> "kava refused: " ^ why
+  | Lowering_refused r -> r.what
+
+(* A main holding [body] after `const ps: i64[] = ITEMS;` and `let t`,
+   printing t; [before] goes above it. *)
+let plant ?(before = "") ?(items = "[1, 2, 3]") body =
+  before ^ "function main(): void {\nconst ps: i64[] = " ^ items ^ ";\nlet t: i64 = 0;\n" ^ body ^ "\nconsole.log(t);\n}\nmain();"
+
+let sum = "for (const p of ps) t = t + p;"
+
+let () =
+  (* The array's life (Constant_arrays): every naming by its parent. An
+     item's step or compound store (`ps[0]++`, `ps[1] += 2`), a closure
+     (a capture) and a function taken as a value are refused before the
+     lowering (kava's typing, Lower_refusals), so no case here reaches them;
+     Constant_arrays drops each all the same (its header). *)
+  check "a local literal only walked: unrolled" (decided (plant sum)) "3 items";
+  check "read by item and length too: unrolled" (decided (plant (sum ^ " t = t + ps[0] + ps.length;"))) "3 items";
+  check "near miss: pushed later" (decided (plant (sum ^ " ps.push(4);"))) "kept";
+  check "near miss: an item stored" (decided (plant (sum ^ " ps[0] = 5;"))) "kept";
+  check "near miss: aliased" (decided (plant (sum ^ " const qs: i64[] = ps; t = t + qs[0];"))) "kept";
+  check "near miss: held in a record's field" (decided (plant (sum ^ " const r: { a: i64[] } = { a: ps }; t = t + r.a[0];"))) "kept";
+  check "near miss: one item a negated literal (no fact)" (decided (plant ~items:"[1, 2, -3]" sum)) "kept";
+  (* Through parameters (Call_graph.directly_called). *)
+  let walker = "function w(xs: i64[]): i64 { let s: i64 = 0; for (const x of xs) s = s + x; return s; }\n" in
+  check "passed to a function only called directly: unrolled there" (decided (plant ~before:walker "t = w(ps);")) "3 items";
+  check "two callers passing equal items: unrolled"
+    (decided (plant ~before:walker "const qs: i64[] = [1, 2, 3];\nt = w(ps) + w(qs);")) "3 items";
+  check "near miss: two callers passing different items"
+    (decided (plant ~before:walker "const qs: i64[] = [1, 2, 4];\nt = w(ps) + w(qs);")) "kept";
+  check "near miss: one caller passing a literal, no name"
+    (decided (plant ~before:walker "t = w(ps) + w([1, 2, 3]);")) "kept";
+  check "near miss: the callee stores into it (an inout loan)"
+    (decided (plant ~before:"function s(inout xs: i64[]): void { xs[0] = 9; }\n" (sum ^ " s(inout ps);"))) "kept";
+  check "a recursive caller with a root: unrolled"
+    (decided (plant ~before:"function r(xs: i64[], n: i64): i64 { let s: i64 = 0; for (const x of xs) s = s + x; return n === 0 ? s : r(xs, n - 1); }\n" "t = r(ps, 2);"))
+    "3 items";
+  check "near miss: a parameter only its own cycle passes"
+    (decided "function r(xs: i64[], n: i64): i64 { let s: i64 = 0; for (const x of xs) s = s + x; return n === 0 ? s : r(xs, n - 1); }\nconsole.log(1);")
+    "kept";
+  (* The loop's own shape. *)
+  check "near miss: a break" (decided (plant "for (const p of ps) { if (p > 1) break; t = t + p; }")) "kept";
+  check "near miss: a continue" (decided (plant "for (const p of ps) { if (p > 1) continue; t = t + p; }")) "kept";
+  check "near miss: labelled" (decided (plant "outer: for (const p of ps) t = t + p;")) "kept";
+  check "near miss: an empty array" (decided (plant ~items:"[]" sum)) "kept";
+  check "8 items: unrolled" (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8]" sum)) "8 items";
+  check "near miss: 9 items" (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" sum)) "kept";
+  check "near miss: a body that allocates (an Escapes site)"
+    (decided (plant "let s: string = \"\";\nfor (const p of ps) { s = s + \"x\"; t = t + s.length + p; }")) "kept";
+  check "the same without the string: unrolled"
+    (decided (plant "for (const p of ps) { t = t + 1 + p; }")) "3 items";
+  let big = String.concat " " (List.init 12 (fun _ -> "t = t + p * p - p;")) in
+  check "near miss: 8 copies past the node bound" (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8]" ("for (const p of ps) { " ^ big ^ " }"))) "kept";
+  check "the same body, 3 copies: under the bound" (decided (plant ("for (const p of ps) { " ^ big ^ " }"))) "3 items";
+  check "nested, 3 by 3: both unrolled"
+    (decided (plant "for (const p of ps) { for (const q of ps) t = t + p * q; }")) "3 items; 3 items";
+  check "near miss: nested 8 by 8 past the bound: the inner one alone"
+    (decided (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8]" "for (const p of ps) { for (const q of ps) t = t + p * q + p - q; }")) "kept; 8 items";
+  (* The census: each trap once, whatever the copies. *)
+  check "an unrolled body's traps: one each, as the loop's"
+    (census (plant "for (const p of ps) t = t + divTrunc(100, p) + p;"))
+    (census (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" "for (const p of ps) t = t + divTrunc(100, p) + p;"));
+  Printf.printf "WASM UNROLLED LOOPS: %d of %d cases\n" (!checks - !failures) !checks;
+  if !failures > 0 then exit 1

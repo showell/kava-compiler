@@ -74,6 +74,7 @@ type shared = {
   frees_called : bool array;  (* each Frees_runtime routine a code calls *)
   released_sites : (string, int * Escapes.form) Hashtbl.t;  (* a function's sites whose value never leaves it (find_all) *)
   inlining : Inlining.t;  (* which calls are written as copies (Inlining's decision) *)
+  unrolled : Unrolled_loops.t;  (* which for-ofs are written once per item (Unrolled_loops' decision) *)
 }
 
 (* The module's fixed indexes (Program_module's header): the imports
@@ -92,7 +93,7 @@ let function_index (shared : shared) binding =
   | Some (order, _) -> shared.start_index + 1 + order
   | None -> invalid_arg "Lower: a call of no top-level function"
 
-let shared_of_facts facts ~census ~frees ~inlining =
+let shared_of_facts facts ~census ~frees ~inlining ~unrolled =
   let start_index = Module_imports.start_index ~exported:(Program_facts.is_exported facts) in
   {
     facts;
@@ -111,6 +112,7 @@ let shared_of_facts facts ~census ~frees ~inlining =
     number_text_at = None;
     frees;
     inlining;
+    unrolled;
     frees_called = Array.make Frees_runtime.count false;
     released_sites =
       (let by_owner = Hashtbl.create 16 in
@@ -187,19 +189,23 @@ type context = {
   mutable return_to : return_to;
   constants : (expression * Value_kind.t) B.t;  (* a copy's parameters read as their call's literal (Inlining's Constant) *)
   proved_items : (int, int) Hashtbl.t;  (* inside a fast copy (Loop_spans): each proved access's offset, its array's items-address local *)
+  mutable unrolled_copies : int;  (* how many unrolled for-ofs' copies (Unrolled_loops) enclose the code being lowered *)
 }
 
 let add ctx instruction = Code.add ctx.code instruction
 
 (* Inside an inlined copy the frees' facts answer nothing: Inlining
-   refuses a function that owns a site or holds a proved loop. One that
-   answers there is a bug, stopped here, at each of the five lookups:
+   refuses a function that owns a site or holds a proved loop; and inside
+   an unrolled for-of's copies neither: Unrolled_loops refuses a body any
+   of them answers for. One that answers there is a bug, stopped here, at
+   each of the five lookups:
    site_kept and appended_site (Escapes.site_index), scalar_site
    (Scalar_sites.site_of_binding), with_frees (Liveness.freeable_after)
    and pass_marked (Pass_reset.is_proved). *)
 let copy_answered ctx what (answered : bool) =
   match ctx.return_to with
   | Copy_end _ when answered -> invalid_arg ("Lower: " ^ what ^ " answered inside an inlined copy")
+  | _ when answered && ctx.unrolled_copies > 0 -> invalid_arg ("Lower: " ^ what ^ " answered inside an unrolled for-of's copy")
   | _ -> ()
 let numeric ctx op = add ctx (Wasm_instr.Numeric op)
 let i32_const ctx n = add ctx (Wasm_instr.I32_const (Wasm_i32.of_int32 (Int32.of_int n)))
@@ -1756,6 +1762,24 @@ let rec statement ctx (s : statement) =
       match ctx.return_to with
       | Function_end -> floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
       | Copy_end { exit; _ } -> Option.iter (Code.br ctx.code) exit)
+  | For_of { body; _ } when Unrolled_loops.plan ctx.shared.unrolled s <> None ->
+      (* A for-of Unrolled_loops writes once per item: its body, its name
+         read as each item's literal (ctx.constants, as an inlined copy's
+         Constant parameter is), in order; copies 2..N inside the census's
+         copy, held to copy 1's outcomes. The iterable is a bare name, so
+         nothing is evaluated for it. *)
+      let plan = Option.get (Unrolled_loops.plan ctx.shared.unrolled s) in
+      let had = B.find_opt ctx.constants plan.name in
+      ctx.unrolled_copies <- ctx.unrolled_copies + 1;
+      List.iteri
+        (fun k item ->
+          if k > 0 then Lower_traps.copy_entered ctx.shared.census;
+          B.replace ctx.constants plan.name (item, Value_kind.I64);
+          statement ctx body;
+          if k > 0 then Lower_traps.copy_left ctx.shared.census)
+        plan.items;
+      ctx.unrolled_copies <- ctx.unrolled_copies - 1;
+      (match had with Some c -> B.replace ctx.constants plan.name c | None -> B.remove ctx.constants plan.name)
   | For_of { pattern = Leaf (To_name (_, slot, _)); iterable; body; labels; _ }
     when (match Node_kinds.natural ctx.shared.facts iterable with Some (Array_boxed _) -> true | _ -> false) ->
       (* An array's items by a counted loop: an i32 place from 0, below the
@@ -1989,7 +2013,7 @@ let finished ctx ~parameters =
 let context shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
-    return_to = Function_end; constants = B.create 4; proved_items = Hashtbl.create 4 }
+    return_to = Function_end; constants = B.create 4; proved_items = Hashtbl.create 4; unrolled_copies = 0 }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each

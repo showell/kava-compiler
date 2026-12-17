@@ -198,6 +198,15 @@
  (libraries wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; Unrolled_loops and Constant_arrays (wasm/lowering/unrolled_loops.ml,
+; constant_arrays.ml): each for-of's decision beside its near miss, and an
+; unrolled plant's census. It prints `WASM UNROLLED LOOPS: N of N cases`.
+(test
+ (name test_wasm_unrolled_loops)
+ (modules test_wasm_unrolled_loops)
+ (libraries wasm_lowering middle compiler)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and
 ; the counter's own rules. It prints `COUNTER: N of N cases`.
 (test

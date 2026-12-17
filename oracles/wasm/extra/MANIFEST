@@ -111,7 +111,9 @@ trap-to-i32-low.kava
 trap-to-i32.kava
 trap-to-i64-low.kava
 trap-to-i64.kava
+trap-unroll-zero-item.kava
 typed-answer-arithmetic.kava
+unroll-items.kava
 widen-binary-items.kava
 widen-binary.kava
 widen-declared-argument.kava

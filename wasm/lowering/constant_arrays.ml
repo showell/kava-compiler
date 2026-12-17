@@ -1,0 +1,195 @@
+(* Arrays that hold their literal's items for their whole life: the one
+   home of that fact, which Range_facts (a for-of's name ranges over the
+   items) and Unrolled_loops (a for-of written once per item) read. One
+   entry, of_program; one question, items.
+
+   An allow-list, solved over the whole program:
+
+   - a root: a local (not top-level) declared once with an array literal of
+     whole number literals, of an i32[] or an i64[], and never written
+     again (Local_writes: its declarator is its one write);
+   - a parameter p of a top-level function only ever called directly
+     (Call_graph.directly_called: never a value, never exported, plain
+     parameters, no spread), p an i32[] or an i64[] the function never
+     writes;
+   - every naming of such a binding, anywhere in the program, by its parent
+     node: a for-of's iterable, an item read's receiver (`x[i]`; a store's
+     receiver is a target's, never an item read), `x.length`'s receiver
+     (a read; `x.length = k` is a target's), or a direct call's plain
+     argument whose parameter qualifies. Any other naming (a method's
+     receiver such as `x.push`, a store, an alias `let y = x`, a
+     return, a field, a spread, an argument of anything else) drops it, and
+     so does any naming inside a function nested in another (a capture).
+     A call passing x with `inout` or `own` passes the bare name, so its
+     parameter's own namings decide: a callee that stores into it drops it.
+
+   Dropping is iterated until nothing more drops (a binding passed to a
+   dropped parameter drops; a parameter some call passes anything but a
+   qualifying name drops). Then each parameter's items come from the roots
+   alone: the items every call passes it, when those are all the same; a
+   parameter only its own cycle passes (no root reaches it) has none.
+   Every value a qualifying parameter holds is a root's array, unchanged. *)
+
+open Ast
+module B = Program_facts.Binding_table
+
+type t = { items : expression list B.t }
+
+(* Whether [binding] is an i32[] or an i64[]. *)
+let is_integer_array facts binding : bool =
+  match Program_facts.binding_kind facts binding with Some (Value_kind.Array_boxed (Kava_types.Whole _)) -> true | _ -> false
+
+let is_whole_literal (e : expression) : bool = match e with Number (f, _) -> Float.is_integer f | _ -> false
+
+(* A root's items: its declarator's array literal, every item a whole
+   literal. *)
+let literal_items (init : expression option) =
+  match init with
+  | Some (Array_lit (elements, _)) ->
+      let items = List.filter_map (function Single e when is_whole_literal e -> Some e | _ -> None) elements in
+      if List.length items = List.length elements then Some items else None
+  | _ -> None
+
+(* Each Name of a function nested inside another (a top-level function's
+   body is no nesting), by its offset: a capture's namings. *)
+let nested_names (facts : Program_facts.t) statements =
+  let nested = Hashtbl.create 16 in
+  let mark (body : statement list) =
+    Tree_nodes.iter (function Tree_nodes.An_expression (Name (_, _, position)) -> Hashtbl.replace nested position.offset () | _ -> ()) body
+  in
+  Tree_nodes.iter
+    (function
+      | Tree_nodes.An_expression (Function g) -> mark g.statements
+      | Tree_nodes.A_statement (Function_declaration { definition; slot = Local { binding; _ } }) when not (B.mem facts.functions binding) -> mark definition.statements
+      | Tree_nodes.A_statement (Function_declaration { definition; slot = Global _ | Undeclared | Unresolved }) -> mark definition.statements
+      | _ -> ())
+    statements;
+  nested
+
+let of_program (facts : Program_facts.t) (graph : Call_graph.t) (statements : statement list) : t =
+  (* The candidates: roots with their items, parameters by (function, i). *)
+  let roots = B.create 16 and writes = B.create 64 in
+  Local_writes.iter (fun b _ -> B.replace writes b (1 + Option.value ~default:0 (B.find_opt writes b))) statements;
+  Tree_nodes.iter
+    (function
+      | Tree_nodes.A_statement (Declare (_, declarators)) ->
+          List.iter
+            (fun (d : declarator) ->
+              match d.pattern, literal_items d.init with
+              | Leaf (To_name (_, Local { binding; _ }, _)), Some items
+                when is_integer_array facts binding && (not (B.mem facts.top_level binding)) && B.find_opt writes binding = Some 1 ->
+                  B.replace roots binding items
+              | _ -> ())
+            declarators
+      | _ -> ())
+    statements;
+  let parameters = B.create 16 in  (* a parameter's binding: its function's binding and its place *)
+  B.iter
+    (fun f_binding (_, (f : Program_facts.top_function)) ->
+      match Call_graph.directly_called graph f_binding with
+      | Some direct ->
+          List.iteri
+            (fun i _ ->
+              let p = Binding.nth f.definition.base i in
+              if (not direct.written.(i)) && is_integer_array facts p then B.replace parameters p (f_binding, i))
+            f.definition.parameters.names
+      | None -> ())
+    facts.functions;
+  let is_candidate b : bool = B.mem roots b || B.mem parameters b in
+  (* Every naming of a candidate, by its parent: the allowed ones by offset,
+     and the passes, a candidate given to a parameter. *)
+  let allowed = Hashtbl.create 32 and namings = ref [] and passes = ref [] in
+  let candidate_name (e : expression) = match e with Name (_, Local { binding; _ }, position) when is_candidate binding -> Some (binding, position.offset) | _ -> None in
+  let allow (e : expression) = Option.iter (fun (_, offset) -> Hashtbl.replace allowed offset ()) (candidate_name e) in
+  Tree_nodes.iter
+    (function
+      | Tree_nodes.A_statement (For_of { iterable; _ }) -> allow iterable
+      | Tree_nodes.An_expression (Index { receiver; _ }) -> allow receiver
+      | Tree_nodes.An_expression (Member { receiver; key = "length"; _ }) -> allow receiver
+      | Tree_nodes.An_expression (Call { callee = Name (_, Local { binding = g; _ }, _); arguments; _ }) when Call_graph.directly_called graph g <> None ->
+          List.iteri
+            (fun i (argument : element) ->
+              match argument with
+              | Single a -> (
+                  match candidate_name a with
+                  | Some (b, offset) -> Hashtbl.replace allowed offset (); passes := (b, g, i) :: !passes
+                  | None -> ())
+              | Spread _ -> ())
+            arguments
+      | Tree_nodes.An_expression e -> Option.iter (fun named -> namings := named :: !namings) (candidate_name e)
+      | _ -> ())
+    statements;
+  let nested = nested_names facts statements in
+  let dropped = B.create 16 in
+  List.iter (fun (b, offset) -> if (not (Hashtbl.mem allowed offset)) || Hashtbl.mem nested offset then B.replace dropped b ()) !namings;
+  (* A parameter some call passes anything but a candidate's name drops. *)
+  B.iter
+    (fun p (g, i) ->
+      match Call_graph.directly_called graph g with
+      | Some direct ->
+          List.iter
+            (fun arguments ->
+              match List.nth_opt arguments i with
+              | Some a when candidate_name a <> None -> ()
+              | _ -> B.replace dropped p ())
+            direct.arguments
+      | None -> B.replace dropped p ())
+    parameters;
+  let nth_parameter g i =
+    let found = ref None in
+    B.iter (fun p (g', i') -> if Binding.compare g g' = 0 && i = i' then found := Some p) parameters;
+    !found
+  in
+  (* Drop until nothing more drops: a candidate passed to a dropped
+     parameter, and a parameter passed a dropped candidate. *)
+  let changed = ref true in
+  while !changed do
+    changed := false;
+    List.iter
+      (fun (b, g, i) ->
+        match nth_parameter g i with
+        | Some p ->
+            if B.mem dropped p && not (B.mem dropped b) then (B.replace dropped b (); changed := true);
+            if B.mem dropped b && not (B.mem dropped p) then (B.replace dropped p (); changed := true)
+        | None -> if not (B.mem dropped b) then (B.replace dropped b (); changed := true))
+      !passes
+  done;
+  (* The items: the roots', then each parameter's from what reaches it from
+     a root, the same items from every call, or none. *)
+  let items = B.create 16 in
+  B.iter (fun b list -> if not (B.mem dropped b) then B.replace items b list) roots;
+  let conflicted = B.create 8 in
+  let same (a : expression list) (b : expression list) : bool =
+    List.length a = List.length b && List.for_all2 (fun (x : expression) (y : expression) -> match x, y with Number (m, _), Number (n, _) -> m = n | _ -> false) a b
+  in
+  let changed = ref true in
+  while !changed do
+    changed := false;
+    List.iter
+      (fun (b, g, i) ->
+        match nth_parameter g i, B.find_opt items b with
+        | Some p, Some given when not (B.mem dropped p || B.mem conflicted p) -> (
+            match B.find_opt items p with
+            | None -> B.replace items p given; changed := true
+            | Some had when same had given -> ()
+            | Some _ -> B.remove items p; B.replace conflicted p (); changed := true)
+        | _ -> ())
+      !passes
+  done;
+  (* A parameter whose items came from a root but which some call passes a
+     binding with none (a cycle-only one, or a conflicted one) has none. *)
+  let changed = ref true in
+  while !changed do
+    changed := false;
+    List.iter
+      (fun (b, g, i) ->
+        match nth_parameter g i with
+        | Some p when B.mem items p && not (B.mem items b) -> B.remove items p; changed := true
+        | _ -> ())
+      !passes
+  done;
+  { items }
+
+(* The whole literals [binding] holds for its whole life, in order, or
+   None. *)
+let items t binding = B.find_opt t.items binding
