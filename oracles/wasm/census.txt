@@ -150,6 +150,7 @@ oracles/wasm/extra/equal-i32-fraction.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/exports-arrays.kava	5 traps: 2 checked, 1 kept, 2 elided
 oracles/wasm/extra/exports-integers.kava	5 traps: 3 checked, 2 kept, 0 elided
 oracles/wasm/extra/exports-numbers.kava	1 traps: 0 checked, 1 kept, 0 elided
+oracles/wasm/extra/fc-combine.kava	1 traps: 0 checked, 0 kept, 1 elided
 oracles/wasm/extra/for-of-written.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/if-conversion-arms.kava	2 traps: 2 checked, 0 kept, 0 elided
 oracles/wasm/extra/if-conversion-guarded-traps.kava	1 traps: 1 checked, 0 kept, 0 elided

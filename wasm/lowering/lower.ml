@@ -2376,6 +2376,10 @@ and field_combined ?site ctx ~receiver ~key operator right ~position ~is_wanted 
   field_loaded ctx field ~offset;
   let before = new_local ctx field in
   local_set ctx before;
+  (* String_counts' target read: the old string takes a unit while the
+     right side runs, when that may give the field a new one. *)
+  let is_held : bool = field = Value_kind.Text && (match site with Some e -> String_counts.is_target_read_held (counts ctx) e | None -> false) in
+  if is_held then begin local_get ctx before; text_shared ctx; add ctx Wasm_instr.Drop end;
   (if field = Value_kind.Text then begin
      let b = piece ctx right in
      pieces_joined ctx (Piece_text before) b ~after:""
@@ -2396,10 +2400,23 @@ and field_combined ?site ctx ~receiver ~key operator right ~position ~is_wanted 
     text_shared ctx;
     add ctx Wasm_instr.Drop
   end;
+  (* Held, the right side may have given the field a new value: the one
+     the store overwrites is dropped, then the old one's unit. *)
+  let current =
+    if is_held then begin
+      let c = new_local ctx field in
+      entries_address ctx o;
+      field_loaded ctx field ~offset;
+      local_set ctx c;
+      c
+    end
+    else before
+  in
   entries_address ctx o;
   local_get ctx after;
   field_stored ctx field ~offset;
-  if is_counted then begin local_get ctx before; text_dropped ctx end;
+  if is_counted then begin local_get ctx current; text_dropped ctx end;
+  if is_held then begin local_get ctx before; text_dropped ctx end;
   (before, after)
 
 (* An item's value, as its array's layout holds it: an i32[]'s integer as
@@ -2929,7 +2946,7 @@ let statement_expression ctx (e : expression) =
           if is_counted_place ctx (slot_binding slot) place then counted_written ctx place else place_written ctx place
       | Combine op ->
           let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
-          let old_held = match String_counts.append_plan (counts ctx) e with Some p -> p.old_held | None -> false in
+          let old_held = String_counts.is_target_read_held (counts ctx) e in
           combined ~counted:(is_counted_place ctx (slot_binding slot) place) ~old_held ctx place op right ~site:(Some e) ~position ~is_wanted
       | Logically _ -> invalid_arg "Lower: a logical assignment")
   | Update { target = To_name (_, slot, _); step; position; _ } ->

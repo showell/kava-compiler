@@ -1,0 +1,17 @@
+type R = { name: string };
+function drop(r: R): string {
+  r.name = "n" + r.name.length;
+  return "!";
+}
+function main(): void {
+  const r: R = { name: "a" + "b" };
+  let last: string = "";
+  for (let i: i64 = 0; i < 40; i++) {
+    const pad = "PPPPPPPPPPPPPPPPPPPP" + i;
+    r.name += drop(r);
+    last = r.name + pad.length;
+    r.name = r.name.slice(0, 2);
+  }
+  console.log(last, r.name);
+}
+main();
