@@ -135,7 +135,7 @@ oracles/wasm/extra/case-i32-on-fraction.kava	1635 bytes, md5 ae94ff82f9069d90cfe
 oracles/wasm/extra/case-number-on-boolean.kava	1641 bytes, md5 f4f102c71530522f885b0babd1504213
 oracles/wasm/extra/case-number-on-string.kava	1662 bytes, md5 cd98a28348a7837980c91a21ee633857
 oracles/wasm/extra/case-string-on-number.kava	1652 bytes, md5 b41f168cb0e6743c77b7beb83cf6c34e
-oracles/wasm/extra/city.kava	74657 bytes, md5 b87e833e69c96f021a05de6fd1ea4a23
+oracles/wasm/extra/city.kava	79490 bytes, md5 ccd210fa5a049947c789ac76a74f10de
 oracles/wasm/extra/compare-widened.kava	13338 bytes, md5 4ece63165494df747382f5b6cbd274c5
 oracles/wasm/extra/conditional-mixed.kava	13091 bytes, md5 d47bd9c33d41e0444858116d9b0e62fa
 oracles/wasm/extra/divide-signs.kava	24685 bytes, md5 c2355b59c072af5f273d5714b150fce1

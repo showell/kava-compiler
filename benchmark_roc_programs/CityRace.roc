@@ -197,31 +197,45 @@ CityRace :: [].{
 
 	## The JS's `mergeSort`: each half sorted, then merged, the left first on a
 	## tie, and what is left of each half put after; the order is
-	## `district_then_age_order`, called by name, as the JS calls its own.
-	merge_sort : List(Resident) -> List(Resident)
-	merge_sort = |items|
+	## `district_then_age_order`, called by name, as the JS calls its own. It
+	## sorts the residents' places in `residents`, as the kava contestant does
+	## (benchmark_races/city/README.md, "Residents by place").
+	merge_sort : List(Resident), List(U64) -> List(U64)
+	merge_sort = |residents, items|
 		if items.len() <= 1 {
 			items
 		} else {
 			middle = items.len() // 2
-			left = merge_sort(items.take_first(middle))
-			right = merge_sort(items.drop_first(middle))
+			left = merge_sort(residents, items.take_first(middle))
+			right = merge_sort(residents, items.drop_first(middle))
 			var $merged = []
 			var $i = 0.U64
 			var $j = 0.U64
 			while $i < left.len() and $j < right.len() {
-				left_item = item_at(left, $i)
-				right_item = item_at(right, $j)
-				if district_then_age_order(left_item, right_item) != After {
-					$merged = $merged.append(left_item)
+				left_place = item_at(left, $i)
+				right_place = item_at(right, $j)
+				if district_then_age_order(item_at(residents, left_place), item_at(residents, right_place)) != After {
+					$merged = $merged.append(left_place)
 					$i = $i + 1
 				} else {
-					$merged = $merged.append(right_item)
+					$merged = $merged.append(right_place)
 					$j = $j + 1
 				}
 			}
 			List.join([$merged, left.drop_first($i), right.drop_first($j)])
 		}
+
+	## A resident's place in the order as one number, as the kava contestant's
+	## `orderKey`: its district's place in `districts` (written in the order of
+	## the names), then the eldest first, then the id.
+	order_key : Resident -> U64
+	order_key = |resident| {
+		var $place = 0.U64
+		while item_at(districts, $place) != resident.district {
+			$place = $place + 1
+		}
+		$place * 1099511627776 + (1000 - resident.age) * 16777216 + resident.id.to_u64_wrap()
+	}
 
 	## The homes whose lights are on at `hour`: each turns them on at an hour
 	## of its own, from 18:00 to 23:00.
@@ -544,7 +558,9 @@ CityRace :: [].{
 		}
 
 		var $by_district = Dict.empty()
-		var $oldest = item_at(residents, 0)
+		# The oldest by its place in `residents`, as the kava contestant keeps it.
+		var $oldest = 0.U64
+		var $census_place = 0.U64
 		var $any_doctor = False
 		var $all_adults = True
 		var $benefits = 0.U64
@@ -560,14 +576,15 @@ CityRace :: [].{
 				district,
 				{ people: counted.people + 1, total_age: counted.total_age + age },
 			)
-			if age > $oldest.age {
-				$oldest = person
+			if age > item_at(residents, $oldest).age {
+				$oldest = $census_place
 			}
+			$census_place = $census_place + 1
 			$any_doctor = $any_doctor or job == "doctor"
 			$all_adults = $all_adults and age >= 18
 			$benefits = $benefits + benefits_of(sector_of(job))
 		}
-		oldest = $oldest
+		oldest = item_at(residents, $oldest)
 
 		for (district, { people, total_age }) in $by_district {
 			$checksum = $checksum.add([district, people.to_str(), total_age.to_str()])
@@ -609,9 +626,10 @@ CityRace :: [].{
 
 		# ── Stage 2: the clerk's office, where lookups can miss ──
 
+		# Each resident's place in `residents`, by id, as the kava contestant's.
 		var $registry = Dict.empty()
-		for resident in residents {
-			$registry = $registry.insert(resident.id, resident)
+		for place in 0..<residents.len() {
+			$registry = $registry.insert(item_at(residents, place).id, place)
 		}
 		registry = $registry
 		var $lookups = 0.U64
@@ -621,7 +639,7 @@ CityRace :: [].{
 			if registry.contains(id) {
 				# The JS asks `has` before `get`, and so does the port.
 				name = match registry.get(id) {
-					Ok(person) => person.name
+					Ok(place) => item_at(residents, place).name
 					Err(KeyNotFound) => crash "city: resident ${id.to_str()} read after `contains`"
 				}
 				$checksum = $checksum.add([name])
@@ -641,23 +659,25 @@ CityRace :: [].{
 
 		# ── Stage 3: the residents in order, by merge sort, checked by sort ──
 
-		ordered = merge_sort(residents)
-		expected = residents.sort_with(district_then_age_order)
+		ordered = merge_sort(residents, residents.map_with_index(|_, place| place))
+		# The check sorts each resident's order key, as the kava contestant's.
+		keys = residents.map(order_key)
+		expected = keys.sort_with(|left, right| if (left < right) Before else if (left > right) After else Same)
 		var $agrees = True
 		for place in 0..<ordered.len() {
-			if item_at(ordered, place).id != item_at(expected, place).id {
+			if item_at(keys, item_at(ordered, place)) != item_at(expected, place) {
 				$agrees = False
 			}
 		}
 		var $place = 0.U64
 		while $place < ordered.len() {
-			$checksum = $checksum.add([item_at(ordered, $place).id.to_str()])
+			$checksum = $checksum.add([item_at(residents, item_at(ordered, $place)).id.to_str()])
 			$place = $place + 25
 		}
 		eldest = districts.map(
 			|district|
-				match ordered.find_first(|resident| resident.district == district) {
-					Ok(resident) => resident.name
+				match ordered.find_first(|place| item_at(residents, place).district == district) {
+					Ok(place) => item_at(residents, place).name
 					Err(NotFound) => "nobody"
 				},
 		)
