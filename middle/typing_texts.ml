@@ -545,6 +545,10 @@ let void_return_refusal function_name =
   let named = function_name_text function_name in
   named ^ "'s result is `void`, so a `return` gives no value: write `return;`, or give " ^ named ^ " its result's type"
 
+let void_value_refusal callee =
+  "`" ^ callee ^ "`'s result is `void`, so its call gives no value to use here: call it as a statement of its own, or give `" ^ callee
+  ^ "` its result's type"
+
 let result_place function_name = match function_name with Anonymous -> "the function's result" | _ -> function_name_text function_name ^ "'s result"
 
 let expect_refusal ~text known = "an `expect` states a boolean, and `" ^ text ^ "` is " ^ known_text known ^ ": compare it (`===`)"

@@ -39,6 +39,14 @@ let first_place (code : Ast.expression) : Lexer.source_position option =
 
 let start_place code fallback = match first_place code with Some place -> place | None -> fallback
 
+(* A void call's value where a value is used (an arm of a conditional or
+   a logical, a builtin's argument): refused by name, since a void gives
+   none (the x22 review's M1); a void call is a statement of its own. *)
+let void_value_refused (state : State.t) (code : Ast.expression) (known : known) =
+  match known with
+  | Unknown { why = Call_void callee; _ } -> State.refused state (start_place code state.here) (Typing_texts.void_value_refusal callee)
+  | _ -> ()
+
 let is_quotient (code : Ast.expression) : bool = match code with Binary { operator = Divide; _ } -> true | _ -> false
 
 let is_comparison (operator : Ast.binary_operator) : bool =
@@ -282,7 +290,8 @@ and untyped_read (state : State.t) ~(values : Ast.element list) ~place =
 
 and untyped_reached state ~values ~place = ignore (untyped_read state ~values ~place)
 
-and elements_walked state (items : Ast.element list) = List.iter (fun (item : Ast.element) -> match item with Single value | Spread (value, _) -> ignore (free state value)) items
+and elements_walked state (items : Ast.element list) =
+  List.iter (fun (item : Ast.element) -> match item with Single value | Spread (value, _) -> void_value_refused state value (free state value)) items
 
 and expression (state : State.t) (code : Ast.expression) (want : want) : known =
   match code with
@@ -762,6 +771,8 @@ and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
 
 (* The type two values agree on, of `&&`, `||`, `??` or `?:`. *)
 and either (state : State.t) ~left ~left_known ~right ~right_known ~want ~operator =
+  void_value_refused state left left_known;
+  void_value_refused state right right_known;
   match (left_known, right_known) with
   | Literal, Literal -> (
     match numeric_want want with

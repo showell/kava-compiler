@@ -2755,6 +2755,20 @@ let () =
            "kava: get of a key the Map doesn't hold: `get` (t.kava, line 13, column 20)"; "kava: i32 overflow: `*` (t.kava, line 14, column 20)"; "nothing";
            "kava: i32 overflow: `+` (t.kava, line 16, column 12)" ])
 
+(* ---- A void call's value used as a value is refused at typing (the x22
+   review's M1), each beside its near miss, the call a statement of its
+   own. ---- *)
+
+let () =
+  let program body = "let n: i64 = 0;\nfunction a(): void { n += 1; }\nfunction b(): void { n += 100; }\nlet t: boolean = n === 0;\n" ^ body in
+  let refusal = "`a`'s result is `void`, so its call gives no value to use here: call it as a statement of its own, or give `a` its result's type" in
+  same_text "a void call as a conditional's arm is refused" (typed_outcome (program "t ? a() : b();\n")) ("typing 5:5 type: " ^ refusal);
+  same_text "near miss: the same as an if" (typed_outcome (program "if (t) a(); else b();\n")) "typed";
+  same_text "a void call as a logical's operand is refused" (typed_outcome (program "t && a();\n")) ("typing 5:6 type: " ^ refusal);
+  same_text "near miss: the same as an if" (typed_outcome (program "if (t) a();\n")) "typed";
+  same_text "a void call printed is refused" (typed_outcome (program "console.log(a());\n")) ("typing 5:13 type: " ^ refusal);
+  same_text "near miss: the call, then a print" (typed_outcome (program "a();\nconsole.log(n);\n")) "typed"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
