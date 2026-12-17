@@ -145,7 +145,10 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- oracles/wasm/extra/pose_tree.kava; so POISONED, NO CRASHES and TRAPS.
 -- 279 + 1 = 280, 275 + 1 = 276: the rocco race's kava contestant,
 -- oracles/wasm/extra/rocco.kava at 2 63 1000; so POISONED, NO CRASHES and TRAPS.
-const WASM_RUNS = "WASM RUNS: 276 of 280 run and match; 4 refused not compiled yet; 0 differ"
+-- 280 + 2 = 282, 276 + 2 = 278: the value records' two plants,
+-- value-records.kava and value-records-boxed-copy.kava; so POISONED, HELD
+-- PAGES (the second), NO CRASHES and TRAPS.
+const WASM_RUNS = "WASM RUNS: 278 of 282 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -168,12 +171,15 @@ const WASM_PAGES = "PAGES: 78 of 81 at or below Roc; 3 above (array-free.kava, o
 -- its free.
 -- 272 became 273: city.kava (WASM_RUNS). 273 became 274: bank.kava.
 -- 274 + 1 = 275: pose_tree.kava (WASM_RUNS). 275 + 1 = 276: rocco.kava.
-const WASM_POISONED = "POISONED: 276 of 276 run and match under the poisoned free"
+-- 276 + 2 = 278: the value records' two plants.
+const WASM_POISONED = "POISONED: 278 of 278 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
--- set-has-built-keys.kava (two million keys built for lookups, freed: 1 page).
-const WASM_HELD_PAGES = "HELD PAGES: 3 of 3 plants at or below their held pages"
+-- set-has-built-keys.kava (two million keys built for lookups, freed: 1 page);
+-- value-records-boxed-copy.kava (200,000 item-to-item moves of value records,
+-- each a pointer moved, no block: 1 page, held at 2).
+const WASM_HELD_PAGES = "HELD PAGES: 4 of 4 plants at or below their held pages"
 -- 118 became 121: exports-integers.kava's three calls past an i64
 -- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"
@@ -190,7 +196,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- 1479 became 1483: the city-sort lane's four sort plants.
 -- 1483 became 1484: city.kava. 1484 became 1485: bank.kava.
 -- 1485 + 1 = 1486: pose_tree.kava. 1486 + 1 = 1487: rocco.kava.
-const WASM_NO_CRASHES = "NO CRASHES: 1487 of 1487 programs kava accepts compile or are refused by name"
+-- 1487 + 2 = 1489: the value records' two plants.
+const WASM_NO_CRASHES = "NO CRASHES: 1489 of 1489 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -240,7 +247,9 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- 506 + 10 = 516 elided): pose_tree.kava's 25 traps (oracles/wasm/census.txt).
 -- 2511 + 39 = 2550 recorded (1845 + 27 = 1872 checked, 150 + 1 = 151 kept,
 -- 516 + 11 = 527 elided): rocco.kava's 39 traps (oracles/wasm/census.txt).
-const WASM_TRAPS = "TRAPS: 2550 of 2550 recorded; 1872 checked, 151 kept; 0 moved, 527 elided"
+-- 2550 + 17 = 2567 recorded (1872 + 9 = 1881 checked, 151 + 2 = 153 kept,
+-- 527 + 6 = 533 elided): the value records' two plants' 5 and 12 traps.
+const WASM_TRAPS = "TRAPS: 2567 of 2567 recorded; 1881 checked, 153 kept; 0 moved, 533 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 const WASM_RUNTIME_RUN = "validated 13 of 13 modules; ran 6690 of 6690 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"

@@ -1,0 +1,81 @@
+// value-records.kava: value records (Value_records) kept as wasm values in
+// locals, parameters and results, boxed where a place holds an object (an
+// item, a reference record's field), unboxed where an object meets a
+// flat place (an item read, a field of a reference record, a loop's name);
+// a key order that differs from the layout's, a copy whose sources are the
+// destination's own slots, a conditional of values, a comparator's boxed
+// parameters. Each line node's over the strip.
+type V = { x: number, y: number };
+type Box = { lo: V, hi: V, n: i64 };
+type Tagged = { v: V, name: string };
+
+function add(a: V, b: V): V {
+  return { x: a.x + b.x, y: a.y + b.y };
+}
+
+// Written y first: the literal's values in written order, each at its entry.
+function scaled(a: V, k: number): V {
+  return { y: a.y * k, x: a.x * k };
+}
+
+function boxOf(lo: V, hi: V, n: i64): Box {
+  return { lo: lo, hi: hi, n: n };
+}
+
+// q's new value reads q's own slots, crossed.
+function swapped(p: Box): Box {
+  let q: Box = p;
+  q = { lo: q.hi, hi: q.lo, n: q.n + 1 };
+  return q;
+}
+
+function widest(b: Box): V {
+  return add(b.lo, b.hi);
+}
+
+function pick(c: boolean, a: V, b: V): V {
+  return c ? a : b;
+}
+
+function total(vs: V[]): number {
+  let t: number = 0;
+  for (const v of vs) {
+    t = t + v.x + v.y;
+  }
+  return t;
+}
+
+function main(): void {
+  const a: V = { x: 1, y: 2 };
+  const b: V = scaled(a, 3);
+  const c: V = add(a, b);
+  console.log(c.x, c.y);
+  const box: Box = boxOf(a, c, 7);
+  const turned: Box = swapped(box);
+  console.log(turned.lo.x, turned.lo.y, turned.hi.x, turned.hi.y, turned.n);
+  const w: V = widest(turned);
+  console.log(w.x, w.y);
+  const p: V = pick(w.x > 10, a, b);
+  console.log(p.x, p.y);
+  const q: V = a.x > 0 ? add(a, a) : { x: 0, y: 0 };
+  console.log(q.x, q.y);
+  const vs: V[] = [];
+  vs.push(a);
+  vs.push(add(b, c));
+  vs.push({ x: 5, y: 6 });
+  vs[1] = scaled(vs[0], 10);
+  console.log(total(vs));
+  const ws: V[] = [];
+  for (let i: i64 = 2; i >= 0; i--) {
+    ws.push(vs[i]);
+  }
+  ws.sort((l, r) => l.x - r.x);
+  for (const v of ws) {
+    console.log(v.x, v.y);
+  }
+  const tagged: Tagged = { v: add(a, a), name: "t" };
+  const u: V = tagged.v;
+  console.log(u.x + u.y, tagged.name);
+}
+
+main();

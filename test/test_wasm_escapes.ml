@@ -51,6 +51,48 @@ let outcomes ?exports text ~owner form =
 
 let plant what text ~owner form expected = guarded what (fun () -> check_text what (outcomes text ~owner form) expected)
 
+(* ---- Value_records. ---- *)
+
+(* A dump's lines with each reason's place (` (line:column)`) cut. *)
+let without_places text =
+  let b = Buffer.create (String.length text) in
+  let n = String.length text in
+  let i = ref 0 in
+  while !i < n do
+    let is_place =
+      text.[!i] = ' ' && !i + 1 < n && text.[!i + 1] = '('
+      &&
+      match String.index_from_opt text (!i + 1) ')' with
+      | Some close -> String.for_all (fun c -> (c >= '0' && c <= '9') || c = ':') (String.sub text (!i + 2) (close - !i - 2))
+      | None -> false
+    in
+    if is_place then i := String.index_from text (!i + 1) ')' + 1
+    else begin
+      Buffer.add_char b text.[!i];
+      incr i
+    end
+  done;
+  Buffer.contents b
+
+let values_dump text =
+  let read, facts, _ = analysed text in
+  without_places (String.trim (Value_records.dump (Value_records.of_program read facts)))
+
+let values what text expected = guarded what (fun () -> check_text what (values_dump text) expected)
+
+(* The rule read before Lower_refusals: a use the lowering refuses for an
+   object (console.log) still makes the set a reference. *)
+let values_unrefused what text expected =
+  guarded what (fun () ->
+      match Middle.Kava_program.read ~file:"plant.kava" text with
+      | Error (refusal : Middle.Refusal.t) -> raise (Stopped ("kava refused: " ^ refusal.why))
+      | Ok read ->
+          let read = Comparators.lifted read in
+          let facts = Program_facts.of_read ~exports:[] read in
+          check_text what (without_places (String.trim (Value_records.dump (Value_records.of_program read facts)))) expected)
+
+let read_text path = In_channel.with_open_bin path In_channel.input_all
+
 let kept text name number =
   let _, _, e = analysed text in
   Escapes.kept e name number
@@ -724,6 +766,41 @@ let () =
   reset "a pass whose only allocation is a replaced literal: nothing to hand back" ~owner:"f"
     (fn "  for (let i: i32 = 0; i < n; i++) {\n    const o: { k: number } = { k: 1 };\n    t = t + o.k;\n  }\n")
     "kept";
+  (* Value_records: which record types are values, each rule beside its
+     near miss; rocco's records held as values (the race's gate). *)
+  let v1 = "type V = { x: number, y: number };\n" in
+  let adder = "function add(a: V, b: V): V {\n  return { x: a.x + b.x, y: a.y + b.y };\n}\n" in
+  let main_of body = "function main(): void {\n" ^ body ^ "}\nmain();\n" in
+  values "a record only built, passed, returned and read: a value"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const b: V = add(a, a);\n  console.log(b.x);\n") "{x, y} -> value";
+  values "near miss: `===` of two"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const b: V = add(a, a);\n  console.log(a === b);\n")
+    "{x, y} -> reference: a use the allow-list doesn't name";
+  values "near miss: a field written"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  a.x = 3;\n  console.log(add(a, a).x);\n")
+    "{x, y} -> reference: a field written";
+  values "near miss: a string field"
+    ("type V = { x: number, s: string };\n" ^ main_of "  const a: V = { x: 1, s: \"a\" };\n  console.log(a.x);\n")
+    "{s, x} -> reference: its field s is no scalar";
+  values "near miss: a field of a reference record (its field written)"
+    (v1 ^ "type W = { v: V, k: number };\n" ^ main_of "  const a: W = { v: { x: 1, y: 2 }, k: 3 };\n  a.v.x = 4;\n  console.log(a.k);\n")
+    "{k, v} -> reference: its field v is a reference record\n{x, y} -> reference: a field written";
+  values "near miss: 17 slots"
+    ("type V = { a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number, l: number, m: number, n: number, o: number, p: number, q: number };\n"
+     ^ main_of "  const v: V = { a: 1, b: 1, c: 1, d: 1, e: 1, f: 1, g: 1, h: 1, i: 1, j: 1, k: 1, l: 1, m: 1, n: 1, o: 1, p: 1, q: 1 };\n  console.log(v.q);\n")
+    "{a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q} -> reference: 17 slots, past 16";
+  values_unrefused "near miss: an argument of a builtin (console.log, which the lowering refuses for an object)"
+    (v1 ^ main_of "  const a: V = { x: 1, y: 2 };\n  console.log(a);\n")
+    "{x, y} -> reference: a use the allow-list doesn't name";
+  values "rocco: Vector, Rotation and Pose are values"
+    (read_text "../benchmark_kava_programs/rocco.kava")
+    "{axes, locals, points, spins} -> reference: its field locals is no scalar\n{numbers, seed} -> reference: its field numbers is no scalar\n{position, rotation} -> value\n{w, x, y, z} -> value\n{x, y, z} -> value";
+  (* Where a place holds an object: a flat form boxed (a site of its own),
+     an item moved as the object it is (no site). *)
+  plant "a call's answer pushed: boxed, a site of its own" ~owner:"main"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [];\n  vs.push(add(a, a));\n  console.log(vs[0].x);\n") Boxed "local";
+  plant "near miss: an item moved into another array: no box" ~owner:"main"
+    (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const ws: V[] = [];\n  ws.push(vs[0]);\n  console.log(ws[0].x);\n") Boxed "";
   (* Growth. *)
   grows "a loop in each function of a call chain" loop_chain 40;
   grows "a call chain" call_chain 40;

@@ -1,0 +1,30 @@
+// value-records-boxed-copy.kava: an item of an array of value records
+// (Value_records) stored into another array's item, round after round. The
+// place holds an object, so the item moves as the object it already is: no
+// new block is made (a copy each round would take about 150 pages). The
+// run's pages are held (value-records-boxed-copy.kava.wasm-pages).
+type V = { x: number, y: number };
+
+function made(i: i64): V {
+  return { x: toNumber(i), y: toNumber(i) * 2 };
+}
+
+function main(): void {
+  const xs: V[] = [];
+  for (let i: i64 = 0; i < 100; i++) {
+    xs.push(made(i));
+  }
+  const ys: V[] = [];
+  for (let i: i64 = 0; i < 100; i++) {
+    ys.push(xs[i]);
+  }
+  let t: number = 0;
+  for (let round: i64 = 0; round < 200000; round++) {
+    const k: i64 = round % 100;
+    ys[k] = xs[(round + 1) % 100];
+    t = t + ys[k].x;
+  }
+  console.log(t);
+}
+
+main();

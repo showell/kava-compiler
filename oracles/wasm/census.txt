@@ -263,6 +263,8 @@ oracles/wasm/extra/trap-to-i64.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/trap-unroll-zero-item.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/typed-answer-arithmetic.kava	5 traps: 4 checked, 0 kept, 1 elided
 oracles/wasm/extra/unroll-items.kava	21 traps: 17 checked, 0 kept, 4 elided
+oracles/wasm/extra/value-records-boxed-copy.kava	12 traps: 5 checked, 2 kept, 5 elided
+oracles/wasm/extra/value-records.kava	5 traps: 4 checked, 0 kept, 1 elided
 oracles/wasm/extra/widen-binary-items.kava	7 traps: 7 checked, 0 kept, 0 elided
 oracles/wasm/extra/widen-binary.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/widen-declared-argument.kava	0 traps: 0 checked, 0 kept, 0 elided

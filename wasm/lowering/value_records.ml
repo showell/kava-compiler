@@ -95,7 +95,13 @@ let rec noted w (fields : (string * Kava_types.shape) list) =
 let kind_noted w (kind : Value_kind.t option) = match kind with Some (Object_boxed fields) -> noted w fields | _ -> ()
 
 
-let placed w (e : expression) place = Nodes.replace w.w.places e place
+(* Only a form that may be a record is placed: a literal of a scalar has no
+   place to keep, and Node_table hashes a node with no position by its
+   shape, so keeping every `1` would chain them in one bucket. *)
+let placed w (e : expression) place =
+  match e with
+  | Object_lit _ | Name (_, Local _, _) | Member _ | Index _ | Call _ | Conditional _ | Assign _ -> Nodes.replace w.w.places e place
+  | _ -> ()
 
 let parameter_kind facts f i =
   match B.find_opt facts.Program_facts.functions f with
@@ -116,6 +122,13 @@ let record_candidate facts (e : expression) : Value_kind.t option =
 (* [e]'s kind: its own, or a literal's (or a conditional of literals') from
    its place. *)
 let rec kind_of_walk (t : t) facts (e : expression) : Value_kind.t option =
+  match e with
+  | Object_lit _ | Conditional _ -> placed_kind t facts e
+  | _ -> record_candidate facts e
+
+(* A literal's or a conditional's kind, from its place where it has none
+   of its own, found once. *)
+and placed_kind (t : t) facts (e : expression) : Value_kind.t option =
   match Nodes.find_opt t.kinds e with
   | Some k -> k
   | None ->
