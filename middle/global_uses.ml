@@ -4,11 +4,20 @@
    for itself). Made once per program, from the tree before the ownership
    walk (Kava_program.owned), and read by ownership's global-loan rule
    (Ownership_global_loans), wasm's escapes and both backends' choice of the
-   variables kept where every function reaches them
-   (Program_facts.named_by_functions).
+   variables kept where every function reaches them (wasm's globals, x86's
+   .bss words), each asking it directly.
+
+   It reads the tree the ownership rules judge, before Kava_program drops
+   the top-level `expect` statements to make the compilers' tree (whose
+   bindings are the same). The two agree on what this finds only because
+   an expect may not call sort: an expect holds no function declaration,
+   and a comparator written at a sort inside one would be walked here but
+   lifted from no backend's tree. If that rule goes, this must read the
+   compilers' tree.
 
    A top-level variable is a binding of the program's scope that no
-   top-level function declaration declares. A top-level function's body,
+   top-level function declaration declares ([top_level_variables], the
+   rule's one home, which Program_facts reads too). A top-level function's body,
    the functions written inside it included (Tree_nodes walks them), names
    one when it
 
@@ -48,18 +57,29 @@ type t = {
 
 let id binding = Binding.to_int binding
 
+let top_level_variables (program : program) : Binding.t list =
+  let declared_functions = Hashtbl.create 16 in
+  List.iter
+    (fun (statement : statement) ->
+      match statement with
+      | Function_declaration { slot = Local { binding; _ }; _ } -> Hashtbl.replace declared_functions (id binding) ()
+      | _ -> ())
+    program.statements;
+  let found = ref [] in
+  (match program.scope with
+   | Some { names; base } ->
+       List.iteri (fun i _ -> let b = Binding.nth base i in if not (Hashtbl.mem declared_functions (id b)) then found := b :: !found) names
+   | None -> ());
+  List.rev !found
+
 let of_program (program : program) : t =
   let top_level = Hashtbl.create 16 in
-  (match program.scope with
-   | Some { names; base } -> List.iteri (fun i _ -> Hashtbl.replace top_level (id (Binding.nth base i)) ()) names
-   | None -> ());
+  List.iter (fun b -> Hashtbl.replace top_level (id b) ()) (top_level_variables program);
   let functions =
     List.filter_map
       (fun (statement : statement) ->
         match statement with
-        | Function_declaration { definition; slot = Local { binding; _ } } ->
-            Hashtbl.remove top_level (id binding);
-            Some (binding, definition)
+        | Function_declaration { definition; slot = Local { binding; _ } } -> Some (binding, definition)
         | _ -> None)
       program.statements
   in

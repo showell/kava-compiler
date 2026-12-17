@@ -795,7 +795,7 @@ type t = {
   iterated : (int, Lexer.source_position) Hashtbl.t;  (* a class's for-ofs iterating it (find_all) *)
   kept_parameters : (string, bool array) Hashtbl.t;
   called : (string, string list) Hashtbl.t;
-  named_by_functions : unit Program_facts.Binding_table.t;
+  global_uses : Global_uses.t;  (* what each top-level function names and writes (is_named_by_a_function) *)
 }
 
 (* Which code the walk reads: the whole program (every function and
@@ -878,22 +878,21 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
       | _ -> ())
     st.handovers;
   (* The globals: every top-level binding a function names
-     (Global_uses, the fact's one home, through
-     Program_facts.named_by_functions). In the frames' walk, one a function
+     (Global_uses, the fact's one home). In the frames' walk, one a function
      gives a new value is a global (the value assigned is kept
      there); one the functions only read holds `_start`'s value, which a
      fresh value may share a class with (a function returning either its
      parameter or a new one) without being kept: its fields are a
      global's, and a push growing it is kept (below). *)
-  Program_facts.Binding_table.iter
-    (fun binding () ->
+  List.iter
+    (fun binding ->
       let flag =
         match context with
         | Whole_program -> flag_top
         | Frames_only _ -> if Global_uses.is_given_new_value st.facts.global_uses binding then flag_top else flag_global_read
       in
       match Hashtbl.find_opt st.bindings (Binding.to_int binding) with Some (n, _) -> mark st n flag | None -> ())
-    st.facts.named_by_functions;
+    (Global_uses.named st.facts.global_uses);
   (* The frames' walk: an array a page passes an export outside the keep set
      lives below the page's mark, as `_start`'s values do (Lower_exports'
      contract), so it is marked the page's (flag_page_passed); a keep export's parameter is the keep
@@ -1157,7 +1156,7 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
   let called = Hashtbl.create 16 in
   Array.iter (fun (f : unit_facts) -> Hashtbl.replace called f.name (List.rev_map (fun c -> units.(c).name) f.callee_order)) units;
   { all; trapped_appends = !trapped_appends; at_place = st.positioned; at_object = st.objects; at_boxed = st.boxes; site_roots; members; parents; iterated; kept_parameters; called;
-    named_by_functions = st.facts.named_by_functions }
+    global_uses = st.facts.global_uses }
 
 let of_program read facts ~values = walked Whole_program read facts ~values
 let of_frames read facts ~values ~reached =
@@ -1203,7 +1202,7 @@ let kept t name number =
   | Some k when number >= 0 && number < Array.length k -> k.(number)
   | _ -> invalid_arg (Printf.sprintf "Escapes.kept: no parameter %d of `%s`" number name)
 
-let is_named_by_a_function t binding : bool = Program_facts.Binding_table.mem t.named_by_functions binding
+let is_named_by_a_function t binding : bool = Global_uses.is_named t.global_uses binding
 
 let callees t name = Option.value ~default:[] (Hashtbl.find_opt t.called name)
 

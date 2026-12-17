@@ -234,10 +234,10 @@ let () =
     (ran "const on: boolean = true;\nfunction pick(b: boolean, x: i64): i64 { return b ? x : 0; }\nconsole.log(on, pick(on, 5), pick(false, 5));") "true 5 0\n[exit 0]";
   check "a function named _start compiles: the entry's symbol holds a `.` (Elf.entry), so no kava name meets it"
     (ran "function _start(n: i64): i64 { return n + 1; }\nconsole.log(_start(41));") "42\n[exit 0]";
-  (* Program_facts.named_by_functions, the table both backends read of
-     Global_uses (the fact's one home, x22 review D1): a top-level binding a
+  (* Global_uses.is_named, the fact's one home both backends ask (x22
+     review D1): a top-level binding a
      function reads, assigns or steps, beside one only the entry names. *)
-  let named_by_functions text =
+  let named_by_a_function text =
     match Middle.Kava_program.read ~file:"plant.kava" text with
     | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
     | Ok read ->
@@ -249,7 +249,7 @@ let () =
                 List.iter
                   (fun (d : Ast.declarator) ->
                     match d.pattern with
-                    | Leaf (To_name (name, Local { binding; _ }, _)) when Lowering_facts.Program_facts.Binding_table.mem facts.named_by_functions binding -> names := name :: !names
+                    | Leaf (To_name (name, Local { binding; _ }, _)) when Middle.Global_uses.is_named facts.global_uses binding -> names := name :: !names
                     | _ -> ())
                   declarators
             | _ -> ())
@@ -257,8 +257,8 @@ let () =
         String.concat " " (List.sort compare !names)
   in
   check "the top-level bindings a function reads, assigns or steps"
-    (named_by_functions "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet own: i64 = 4;\nfunction f(): void { console.log(r); w = 5; s++; }\nf();\nown = r + w + s;\nconsole.log(own);")
+    (named_by_a_function "let r: i64 = 1;\nlet w: i64 = 2;\nlet s: i64 = 3;\nlet own: i64 = 4;\nfunction f(): void { console.log(r); w = 5; s++; }\nf();\nown = r + w + s;\nconsole.log(own);")
     "r s w";
-  check "near miss: no function names one" (named_by_functions "let own: i64 = 4;\nfunction f(): void { console.log(1); }\nf();\nown++;\nconsole.log(own);") "";
+  check "near miss: no function names one" (named_by_a_function "let own: i64 = 4;\nfunction f(): void { console.log(1); }\nf();\nown++;\nconsole.log(own);") "";
   Printf.printf "X86 LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

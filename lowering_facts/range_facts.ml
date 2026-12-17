@@ -211,7 +211,10 @@ let pattern_leaves (pattern : pattern) add =
    function's of a top-level binding. A function's own locals are its
    parameters, its declarations and those of the functions inside it (a
    write by an inner function of a local the outer declares is the inner
-   function's, from afar). Every write Local_writes names counts. *)
+   function's, from afar). Every write Local_writes names counts. Its
+   top-level half (a function's write of a top-level variable) overlaps
+   the middle's Global_uses (Global_uses.is_given_new_value); the closure
+   half, a write of an outer function's local, is this walk's alone. *)
 let written_afar (statements : statement list) =
   let afar = Bindings.create 16 in
   let parameters_declared declared (f : _ function_shape) =

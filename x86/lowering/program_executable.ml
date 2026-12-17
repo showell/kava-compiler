@@ -138,7 +138,7 @@ let inlining_memory (facts : Program_facts.t) : Inlining.memory =
     flat_literals = (fun _ -> false);
     owning_functions = [];
     proved_loops = (fun _ -> false);
-    start_locals = (fun binding -> not (Program_facts.Binding_table.mem facts.named_by_functions binding));
+    start_locals = (fun binding -> not (Global_uses.is_named facts.global_uses binding));
     replaced_bindings = (fun _ -> false);
   }
 

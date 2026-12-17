@@ -783,7 +783,7 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
   in
   List.iter (fun (binding, definition) -> Hashtbl.replace functions (Binding.to_int binding) (declared_callee facts binding definition)) declared;
   let names = top_level_names statements in
-  let named = Program_facts.Binding_table.fold (fun binding () acc -> binding :: acc) facts.named_by_functions [] in
+  let named = Global_uses.named facts.global_uses in
   let words =
     List.filter_map
       (fun binding ->

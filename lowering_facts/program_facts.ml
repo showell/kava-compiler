@@ -62,9 +62,8 @@ type t = {
   typing : Typing_facts.t;
   is_judged : bool;
   declarations : Lexer.source_position Binding_table.t;  (* every local and parameter, by its binding *)
-  top_level : unit Binding_table.t;  (* the program scope's bindings that are values *)
+  top_level : unit Binding_table.t;  (* the program's top-level variables (Global_uses.top_level_variables) *)
   global_uses : Global_uses.t;  (* what each top-level function names and writes of the top-level variables (the one home, made once by Kava_program.owned) *)
-  named_by_functions : unit Binding_table.t;  (* the top-level ones a top-level function's body names (Global_uses.named, in its order) *)
   functions : (int * top_function) Binding_table.t;  (* a top-level function: its order and itself *)
   function_order : top_function list;
   comparators : int Binding_table.t;  (* a lifted sort comparator (Comparators): its order among them *)
@@ -141,24 +140,13 @@ and function_declarations : 'name. _ -> 'name function_shape -> unit =
     f.parameters.names;
   List.iter (statement_declarations table) f.statements
 
-(* The top-level variables a top-level function names, as a table filled in
-   Global_uses' order (the fact's one home): each backend keeps them where
-   each of its parts reaches them (wasm's globals, x86's .bss words); the
-   program's other top-level bindings are its entry's own. *)
-let named_by_functions uses =
-  let named = Binding_table.create 16 in
-  List.iter (fun binding -> Binding_table.replace named binding ()) (Global_uses.named uses);
-  named
-
 let of_read ~exports ~keep (read : Kava_program.read) : t =
   let program = read.compilers_tree in
   let typing = read.typed.proved.typing in
   let declarations = Binding_table.create 64 in
   List.iter (statement_declarations declarations) program.statements;
   let top_level = Binding_table.create 16 in
-  (match program.scope with
-   | Some { names; base } -> List.iteri (fun i _ -> Binding_table.replace top_level (Binding.nth base i) ()) names
-   | None -> ());
+  List.iter (fun binding -> Binding_table.replace top_level binding ()) (Global_uses.top_level_variables program);
   let functions = Binding_table.create 16 in
   let order = ref [] in
   List.iter
@@ -167,7 +155,6 @@ let of_read ~exports ~keep (read : Kava_program.read) : t =
       | Function_declaration { definition; slot = Local { binding; _ } } ->
           let signature = Typing_facts.Function_map.find_opt definition.number typing.signatures in
           let f = { definition; signature } in
-          Binding_table.remove top_level binding;
           Binding_table.replace functions binding (Binding_table.length functions, f);
           order := f :: !order
       | _ -> ())
@@ -196,7 +183,7 @@ let of_read ~exports ~keep (read : Kava_program.read) : t =
             s.parameters
       | None -> ())
     !comparator_order;
-  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; global_uses = read.typed.ruled.owned.uses; named_by_functions = named_by_functions read.typed.ruled.owned.uses; functions; function_order = List.rev !order;
+  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; global_uses = read.typed.ruled.owned.uses; functions; function_order = List.rev !order;
     comparators; comparator_order = List.rev !comparator_order; comparator_parameters;
     records = Record_layout.of_typing typing; exports; keep; kinds = Node_table.create 256;
     constant_bindings =

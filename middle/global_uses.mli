@@ -4,6 +4,11 @@
 
 type t
 
+(* The program's top-level variables, in its scope's order: the bindings
+   of its scope that no top-level function declaration declares (the
+   rule's one home). *)
+val top_level_variables : Ast.program -> Binding.t list
+
 (* The uses of [program]'s top-level functions, each walked once. *)
 val of_program : Ast.program -> t
 
