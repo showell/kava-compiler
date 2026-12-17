@@ -49,12 +49,24 @@ module Nodes = Program_facts.Node_table
    it (read at the loop's entry). *)
 type counter = { index : expression; divisor : Binding.t; divisor_read : expression }
 
+(* A loop statement, by its node, compared physically, as Node_table keys
+   an expression. *)
+module Loops = Hashtbl.Make (struct
+  type t = statement
+  let equal = ( == )
+  let hash = Hashtbl.hash
+end)
+
+(* A loop's counters, and its step S, Stepped_loops' (the one home of S:
+   Lower writes each counter's step after it). *)
+type loop_counters = { step : expression; counters : counter list }
+
 type t = {
   remainders : (expression * Binding.t) Nodes.t;  (* each kept `%`: its loop's step S, its divisor *)
-  steps : counter list Nodes.t;  (* each loop's step S: its counters *)
+  loops : loop_counters Loops.t;  (* each loop keeping a counter: its S and its counters *)
 }
 
-let none = { remainders = Nodes.create 1; steps = Nodes.create 1 }
+let none = { remainders = Nodes.create 1; loops = Loops.create 1 }
 
 let same a b = Binding.compare a b = 0
 
@@ -81,12 +93,12 @@ let writes binding statements =
   !found
 
 let of_program (facts : Program_facts.t) (ranges : Range_facts.t) (statements : statement list) : t =
-  let t = { remainders = Nodes.create 8; steps = Nodes.create 8 } in
+  let t = { remainders = Nodes.create 8; loops = Loops.create 8 } in
   let index_kept (loop : Stepped_loops.t) =
     loop.direction = Up && is_i64 facts loop.index && Range_facts.is_own_local ranges loop.index
     && match Range_facts.local_range ranges loop.index with Some r -> r.low >= 0 | None -> false
   in
-  let loop_met (loop : Stepped_loops.t) =
+  let loop_met s (loop : Stepped_loops.t) =
     let nested = nested_remainders loop.walked in
     let divisor_kept n = is_i64 facts n && (not (same n loop.index)) && Range_facts.is_own_local ranges n && not (writes n loop.walked) in
     Tree_nodes.iter
@@ -94,22 +106,22 @@ let of_program (facts : Program_facts.t) (ranges : Range_facts.t) (statements : 
         | Tree_nodes.An_expression (Binary { operator = Remainder; left; right = Name (_, Local { binding = n; _ }, _) as divisor_read; _ } as e)
           when Stepped_loops.is_index loop.index left && (not (Nodes.mem nested e)) && divisor_kept n ->
             Nodes.replace t.remainders e (loop.step, n);
-            let counters = Option.value ~default:[] (Nodes.find_opt t.steps loop.step) in
+            let counters = match Loops.find_opt t.loops s with Some l -> l.counters | None -> [] in
             if not (List.exists (fun (c : counter) -> same c.divisor n) counters) then
-              Nodes.replace t.steps loop.step ({ index = left; divisor = n; divisor_read } :: counters)
+              Loops.replace t.loops s { step = loop.step; counters = { index = left; divisor = n; divisor_read } :: counters }
         | _ -> ())
       loop.walked
   in
   Tree_nodes.iter
     (function
-      | Tree_nodes.A_statement s -> (match Stepped_loops.of_loop s with Some loop when index_kept loop -> loop_met loop | _ -> ())
+      | Tree_nodes.A_statement s -> (match Stepped_loops.of_loop s with Some loop when index_kept loop -> loop_met s loop | _ -> ())
       | _ -> ())
     statements;
   t
 
-(* The counters a loop keeps, by its step S (a for loop's update, a while
-   loop's last statement's expression); [] for any other. *)
-let counters t (step : expression) = Option.value ~default:[] (Nodes.find_opt t.steps step)
+(* The counters the loop statement [s] keeps, with its step S; None for a
+   loop that keeps none, or any other statement. *)
+let loop_counters t (s : statement) = Loops.find_opt t.loops s
 
 (* A kept `%`'s loop step and divisor; None for any other expression. *)
 let kept t (e : expression) = Nodes.find_opt t.remainders e

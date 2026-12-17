@@ -286,4 +286,5 @@ oracles/wasm/extra/widen-items.kava	4 traps: 4 checked, 0 kept, 0 elided
 oracles/wasm/extra/widen-push.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/extra/widen-store.kava	2 traps: 2 checked, 0 kept, 0 elided
 oracles/wasm/extra/wrap-i32-edges.kava	7 traps: 0 checked, 7 kept, 0 elided
+oracles/wasm/extra/wrapped-remainders-exits.kava	18 traps: 9 checked, 0 kept, 9 elided
 oracles/wasm/extra/wrapped-remainders.kava	38 traps: 29 checked, 0 kept, 9 elided

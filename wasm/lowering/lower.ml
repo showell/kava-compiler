@@ -2765,9 +2765,8 @@ and loop_placed ctx s ~labels ~test_first ~body ~update ~test_after =
    the loop. *)
 and counters_entered ctx s =
   let before = ctx.counters in
-  let step = match s with For { update = Some u; _ } -> Some u | While { body = Block_statement { statements; _ }; _ } -> (match List.rev statements with Expression u :: _ -> Some u | _ -> None) | _ -> None in
   Option.iter
-    (fun step ->
+    (fun ({ step; counters } : Wrapped_remainders.loop_counters) ->
       List.iter
         (fun (w : Wrapped_remainders.counter) ->
           let magnitude = new_typed_local ctx Value_type.I64 and remainder = new_typed_local ctx Value_type.I64 in
@@ -2794,8 +2793,8 @@ and counters_entered ctx s =
           Code.end_ ctx.code label;
           local_set ctx remainder;
           ctx.counters <- { step; divisor = w.divisor; magnitude; remainder } :: ctx.counters)
-        (Wrapped_remainders.counters ctx.shared.wrapped step))
-    step;
+        counters)
+    (Wrapped_remainders.loop_counters ctx.shared.wrapped s);
   before
 
 (* After a loop's step S, each of its counters stepped with the index:

@@ -205,7 +205,7 @@
 (test
  (name test_wasm_wrapped_remainders)
  (modules test_wasm_wrapped_remainders)
- (deps ../oracles/wasm/extra/wrapped-remainders.kava)
+ (deps ../oracles/wasm/extra/wrapped-remainders.kava ../oracles/wasm/extra/wrapped-remainders-exits.kava)
  (libraries wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 

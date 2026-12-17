@@ -1,0 +1,58 @@
+// Wrapped_remainders: a loop's exits around its kept `%`, every answer
+// the `%`'s: a for loop's `continue` (it goes to the update, so the
+// counter steps with i); the outer loop's `continue` after an inner
+// loop's `break` (kava refuses a labelled `continue outer` and asks for
+// this form), each loop with its own counter; a `break`, then the same
+// loop entered again by an outer loop, its counter made again; and a
+// `continue` inside a switch in the loop.
+function main(): void {
+  const xs: i64[] = [1, 2, 3, 4];
+  const n: i64 = xs.length - 1;
+  let a: string = "";
+  for (let i: i64 = 0; i < 10; i++) {
+    if (i % 4 === 1) continue;
+    a = a + `${i % n} `;
+  }
+  console.log(a);
+  let t: i64 = 0;
+  let b: string = "";
+  for (let i: i64 = 0; i < 8; i++) {
+    let skip: boolean = false;
+    for (let j: i64 = 0; j < 3; j++) {
+      if (j === 1 && i % 2 === 0) {
+        skip = true;
+        break;
+      }
+      b = b + `${j % n}`;
+    }
+    if (skip) continue;
+    t = t + i % n;
+    b = b + `:${i % n} `;
+  }
+  console.log(t, b);
+  let c: string = "";
+  for (let k: i64 = 0; k < 3; k++) {
+    for (let i: i64 = 0; i < 10; i++) {
+      if (i === 4 + k) break;
+      c = c + `${i % n}`;
+    }
+    c = c + " ";
+  }
+  console.log(c);
+  let d: string = "";
+  for (let i: i64 = 0; i < 9; i++) {
+    switch (i % n) {
+      case 0:
+        continue;
+      case 1:
+        d = d + "one ";
+        break;
+      default:
+        d = d + `${i % n} `;
+    }
+    d = d + "| ";
+  }
+  console.log(d);
+}
+
+main();

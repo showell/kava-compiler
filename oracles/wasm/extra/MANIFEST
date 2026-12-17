@@ -166,4 +166,5 @@ widen-items.kava
 widen-push.kava
 widen-store.kava
 wrap-i32-edges.kava
+wrapped-remainders-exits.kava
 wrapped-remainders.kava
