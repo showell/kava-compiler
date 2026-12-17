@@ -1,0 +1,121 @@
+-- scripts/string_drop_class.shale: the string counts' class check (the
+-- re-review's two use-after-free bugs, as a class): a string read, then
+-- dropped by something evaluated before the read is used. From the
+-- repository's root:
+--
+--   shale scripts/string_drop_class.shale
+--
+-- It writes programs that put a dropping call (one giving a field, a
+-- global or a Map's entry a new string) beside a string read of that same
+-- place, in every position the language reads a string in: each of a
+-- call's argument positions, an operand of + and of a comparison, a
+-- return, a template's part, an array's and an object's literal item, a
+-- Map's set, a for-of's subject, an if's and a while's condition; and a
+-- for-of whose body appends to its own subject (a Holding local, a
+-- global). Each program's expected output is node's, running its strip
+-- (kava_strip). checks/compare_wasm_programs.exe compiles each plain and
+-- poisoned, and checks/wasm_programs.mjs runs both and holds each to node's.
+-- Prints `STRING DROP CLASS: n of n programs (p positions) run and match,
+-- plain and poisoned`, and fails on any difference.
+
+const WHO = "scripts/string_drop_class.shale"
+const WANT = "string-drop-class: node runs the generated programs and their strips"
+const PASSES = "40"
+
+-- Each position: its name and its statements, which leave the string s.
+const POSITIONS = {
+  {"arg1", "const s: string = two(READ, DROP);"},
+  {"arg2", "const s: string = two(DROP, READ);"},
+  {"arg_middle", "const s: string = three(DROP, READ, DROP);"},
+  {"plus", "const s: string = READ + DROP;"},
+  {"less", "const s: string = READ < DROP ? \"lt\" : \"ge\";"},
+  {"equal", "const s: string = READ === DROP ? \"eq\" : \"ne\";"},
+  {"return", "const s: string = RET;"},
+  {"template", "const s: string = `${READ}${DROP}`;"},
+  {"array", "const xs: string[] = [READ, DROP];\n    const s: string = xs.join(\"\");"},
+  {"object", "const o: P = { a: READ, b: DROP };\n    const s: string = o.a + o.b;"},
+  {"map_set", "const mm: Map<string, string> = new Map();\n    mm.set(READ, DROP);\n    let s: string = \"\";\n    for (const k of mm.keys()) s = s + k + mm.get(k);"},
+  {"for_of", "let s: string = \"\";\n    for (const c of READ) s = s + c + DROP;"},
+  {"if", "let s: string = \"no\";\n    if (READ + DROP === \"zz\") s = \"yes\";\n    else s = \"else\";"},
+  {"while", "let s: string = \"\";\n    let k: i64 = 0;\n    while (k < 2 && (READ + DROP).length > 0) {\n      s = s + k;\n      k = k + 1;\n    }"},
+}
+
+-- Each place a string is read from: its declarations, the read, the
+-- dropping call, the read and drop inside a returning function, a
+-- position function's parameters and arguments, its reset, and main's own
+-- declarations.
+const KINDS = {
+  {name = "field", prelude = "type R = { name: string };\nfunction drop(r: R): string {\n  r.name = \"n\" + r.name.length;\n  return \"!\";\n}\nfunction ret(r: R): string {\n  return r.name + drop(r);\n}\n",
+   read = "r.name", dropping = "drop(r)", ret = "ret(r)", params = "r: R", args = "r", reset = "r.name = \"a\" + \"b\";",
+   made = "const r: R = { name: \"a\" + \"b\" };"},
+  {name = "global", prelude = "let g: string = \"a\" + \"b\";\nfunction drop(): string {\n  g = \"n\" + g.length;\n  return \"!\";\n}\nfunction ret(): string {\n  return g + drop();\n}\n",
+   read = "g", dropping = "drop()", ret = "ret()", params = "", args = "", reset = "g = \"a\" + \"b\";", made = ""},
+  {name = "map", prelude = "function drop(m: Map<string, string>): string {\n  m.set(\"a\", \"n\" + m.get(\"a\").length);\n  return \"!\";\n}\nfunction ret(m: Map<string, string>): string {\n  return m.get(\"a\") + drop(m);\n}\n",
+   read = "m.get(\"a\")", dropping = "drop(m)", ret = "ret(m)", params = "m: Map<string, string>", args = "m", reset = "m.set(\"a\", \"a\" + \"b\");",
+   made = "const m: Map<string, string> = new Map();\n  m.set(\"a\", \"a\" + \"b\");"},
+}
+
+const COMMON = "type P = { a: string, b: string };\nfunction two(a: string, b: string): string {\n  return a + b;\n}\nfunction three(a: string, b: string, c: string): string {\n  return a + b + c;\n}\n"
+
+-- A for-of whose body appends to its own subject: a Holding local (given a
+-- call's answer) and a global.
+const APPENDS = "function label(n: i64): string {\n  return \"L\" + n;\n}\nlet gs: string = \"G\" + 1;\nfunction grown(): void {\n  for (const c of gs) gs += c + \"x\";\n}\nfunction main(): void {\n  let s: string = label(123);\n  for (const c of s) s += c + \"x\";\n  console.log(\"holding\", s);\n  grown();\n  console.log(\"global\", gs);\n}\nmain();\n"
+
+function replaced(text, old, new)
+  return join(split(text, old), new)
+end
+
+function program(kind)
+  local parts = {"// The string drop class (scripts/string_drop_class.shale), the " .. kind.name .. " read.\n", COMMON, kind.prelude}
+  local calls = {}
+  for p in POSITIONS do
+    local body = replaced(replaced(replaced(p[2], "READ", kind.read), "DROP", kind.dropping), "RET", kind.ret)
+    push(parts, "function p_" .. p[1] .. "(" .. kind.params .. "): void {\n  " .. kind.reset .. "\n  let total: i64 = 0;\n  let last: string = \"\";\n  for (let i: i64 = 0; i < " .. PASSES .. "; i++) {\n    " .. body .. "\n    total = total + s.length;\n    last = s;\n  }\n  console.log(\"" .. p[1] .. "\", total, last);\n}\n")
+    push(calls, "  p_" .. p[1] .. "(" .. kind.args .. ");")
+  end
+  push(parts, "function main(): void {\n  " .. kind.made .. "\n" .. join(calls, "\n") .. "\n}\nmain();\n")
+  return join(parts, "")
+end
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
+  local root = fresh_dir("scratch:", "string-drop-class")
+  mkdir(root .. "/extra")
+  mkdir(root .. "/programs")
+  create(root .. "/MANIFEST", "runs\t0\n")
+  local names = {}
+  for kind in KINDS do
+    local name = "drop-class-" .. kind.name .. ".kava"
+    create(root .. "/extra/" .. name, program(kind))
+    push(names, name)
+  end
+  create(root .. "/extra/drop-class-append.kava", "// The string drop class (scripts/string_drop_class.shale), appends to a for-of's subject.\n" .. APPENDS)
+  push(names, "drop-class-append.kava")
+  create(root .. "/extra/MANIFEST", join(names, "\n") .. "\n")
+  -- Each program's expected output: node over its strip.
+  for name in names do
+    local strip = must(run({"dune", "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(root .. "/extra/" .. name)}, {timeout_ms = 60000, whole = 1000000}))
+    create(root .. "/extra/" .. name .. ".js", strip.out)
+    local r = must(run({"node", real(root .. "/extra/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
+    create(root .. "/extra/" .. name .. ".wasm-run", r.out .. "[exit 0]\n")
+  end
+  local out = fresh_dir("scratch:", "string-drop-class-out")
+  local compiled = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_wasm_programs.exe", "--", real(root), real(out)}, {timeout_ms = 120000, tail = 40})
+  if not exists(out .. "/manifest.txt") then
+    print(compiled.out)
+    fail(WHO .. ": compiling the generated programs failed (above)")
+  end
+  local r = run({"node", checks_dir() .. "/wasm_programs.mjs", real(out)}, {timeout_ms = 120000, tail = 120, want = WANT})
+  local runs = re_find(r.out, "WASM RUNS: (\\d+) of (\\d+) run and match")
+  local poisoned = re_find(r.out, "POISONED: (\\d+) of (\\d+) run and match")
+  local n = #names
+  local held = runs ~= nil and poisoned ~= nil and parse_int(runs.groups[1]) == n and parse_int(runs.groups[2]) == n
+    and parse_int(poisoned.groups[1]) == n and parse_int(poisoned.groups[2]) == n
+  if not held then
+    print(r.out)
+    fail(WHO .. ": a generated program's run differs from node's (above)")
+  end
+  print("STRING DROP CLASS: " .. n .. " of " .. n .. " programs (" .. (#POSITIONS * #KINDS + 2) .. " positions) run and match, plain and poisoned")
+end
+
+main()
