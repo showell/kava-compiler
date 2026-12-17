@@ -62,3 +62,25 @@ module runs.
 5. **A count below 100,000.** Roc crashes with its usage line; typed kava can't exit, so it prints the line and makes no transfers, and the race's check fails it. The race never gives one.
 6. **Output.** kava prints each line with `console.log`; Roc answers one byte list at the end, which the host writes. Three lines, so neither costs.
 7. **Start-up.** Roc's module is about 104 KB, kava's about 31 KB; the small size is mostly start-up, so only the middle and full sizes give a verdict.
+
+## A check on this box (2026-12-17), not a verdict
+
+Verdicts come from the prod box only (docs/RACES.md). Before the prod runs,
+`run_wasm_race.shale race=bank box=here` timed the middle and full sizes
+on this box (kava-compiler 4e1c3a5e before its rebase; Roc 0.1.0_RC1; node
+v22.23.2; load 1.4 to 2.3 with the city lane beside it, steal at most
+1.9%, others on core 1 at most 2.9%), a warm-up and 3 rounds each, every
+run matching verify.js's lines. Medians of 3:
+
+| size | flags | roc-wasm median (spread) | kava-wasm median (spread) |
+|---|---|---|---|
+| 5,000,000 transfers | `--no-liftoff` | 2.33 s (3.3%) | 1.89 s (5.9%) |
+| 5,000,000 transfers | defaults | 3.37 s (33.1%) | 1.77 s (15.8%) |
+| 110,000,000 transfers | `--no-liftoff` | 51.38 s (17.6%) | 37.99 s (5.2%) |
+| 110,000,000 transfers | defaults | 63.49 s (11.6%) | 37.15 s (9.7%) |
+
+Peak memory was 50 to 51 MiB for kava-wasm and 69 to 70 MiB for roc-wasm
+at every size (node's own share most of each); one unpinned run each at
+110,000,000 peaked at 51.8 MB (kava) and 71.6 MB (Roc). The small size on
+the prod box (1,000,000 transfers, one round): roc-wasm 0.68 s and 0.73 s,
+kava-wasm 0.37 s and 0.34 s (`--no-liftoff`, defaults), all matched.
