@@ -1675,7 +1675,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
            let start = Code.length ctx.code in
            known ctx ~kind:Value_kind.Boolean right;
            let stop = Code.length ctx.code in
-           match If_conversion.span_checked ~at:start (Code.span ctx.code ~start ~stop) with
+           match Converted_spans.span_checked ~at:start (Code.span ctx.code ~start ~stop) with
            | Converted -> numeric ctx (match operator with And -> Numeric_op.I32_and | Or -> Numeric_op.I32_or | Nullish -> invalid_arg "Lower: `??`")
            | Too_costly ->
                let span = Code.span ctx.code ~start ~stop in
@@ -1714,7 +1714,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
            known ctx ~kind no;
            let stop = Code.length ctx.code in
            let yes_span = Code.span ctx.code ~start ~stop:middle and no_span = Code.span ctx.code ~start:middle ~stop in
-           let verdict = If_conversion.span_checked ~at:start (Code.span ctx.code ~start ~stop) in
+           let verdict = Converted_spans.span_checked ~at:start (Code.span ctx.code ~start ~stop) in
            Code.rewind ctx.code start;
            match verdict with
            | Converted ->
@@ -2070,7 +2070,7 @@ and guarded_read ctx right =
           ~load:(Item_layout.load layout ~offset:0)
       in
       let stop = Code.length ctx.code in
-      match If_conversion.span_checked ~guarded ~at:start (Code.span ctx.code ~start ~stop) with
+      match Converted_spans.span_checked ~guarded ~at:start (Code.span ctx.code ~start ~stop) with
       | Converted -> numeric ctx Numeric_op.I32_and
       | Too_costly -> failwith "kava bug: If_conversion: a guarded read past its budget (its shape bounds it)")
   | _ -> failwith "kava bug: If_conversion planned a guarded read of no item"
@@ -2796,7 +2796,7 @@ and plain_statement ctx (s : statement) =
      only when c is 1. *)
   | If (test, Expression (Update { target = To_name (_, slot, _); step; position; _ }), Empty)
     when If_conversion.planned_step ctx.shared.facts ~constant_kind:(constant_kind ctx)
-           ~is_wasm_local:(fun b -> not (is_global_binding ctx b)) s
+           ~is_target_local:(fun b -> not (is_global_binding ctx b)) s
          = Test_added ->
       tested ctx test;
       numeric ctx Numeric_op.I64_extend_i32_u;

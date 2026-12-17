@@ -135,7 +135,7 @@
  (libraries lowering_facts wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; Map and Set in the wasm lowering (wasm/lowering/map_forms.ml,
+; Map and Set in the wasm lowering (lowering_facts/map_forms.ml,
 ; wasm/maps_runtime.ml): each refusal beside its near miss, and the hash
 ; held to Roc's vectors. It prints `WASM MAPS: N of N cases`.
 (test
@@ -144,7 +144,7 @@
  (libraries wasm_lowering wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The wasm inliner (wasm/lowering/inlining.ml): each verdict beside its
+; The wasm inliner (lowering_facts/inlining.ml): each verdict beside its
 ; near miss, and the lowering's copies beside calls kept. It prints
 ; `WASM INLINING: N of N cases`.
 (test
@@ -163,7 +163,7 @@
  (libraries lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; Loop_spans (wasm/lowering/loop_spans.ml): each verdict beside its near
+; Loop_spans (lowering_facts/loop_spans.ml): each verdict beside its near
 ; miss, and a versioned loop's census. It prints `WASM LOOP SPANS: N of N cases`.
 (test
  (name test_wasm_loop_spans)
@@ -171,7 +171,7 @@
  (libraries lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; Small_products (wasm/lowering/small_products.ml): each kind of bounded
+; Small_products (lowering_facts/small_products.ml): each kind of bounded
 ; operand beside its near miss, by the census of a compiled plant. It
 ; prints `WASM SMALL PRODUCTS: N of N cases`.
 (test
@@ -180,7 +180,7 @@
  (libraries wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; If_conversion (wasm/lowering/if_conversion.ml): each converted shape
+; If_conversion (lowering_facts/if_conversion.ml): each converted shape
 ; beside its near miss, by the instructions of a compiled plant. It prints
 ; `WASM IF CONVERSION: N of N cases`.
 (test
@@ -210,7 +210,7 @@
  (libraries lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; Range_facts (wasm/lowering/range_facts.ml): each fact beside its near
+; Range_facts (lowering_facts/range_facts.ml): each fact beside its near
 ; miss, by the traps it proves in a plant, and a compiled plant's census.
 ; It prints `WASM RANGE FACTS: N of N cases`.
 (test
@@ -220,7 +220,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Unrolled_loops and Constant_arrays (wasm/lowering/unrolled_loops.ml,
-; constant_arrays.ml): each for-of's decision beside its near miss, and an
+; lowering_facts/constant_arrays.ml): each for-of's decision beside its near miss, and an
 ; unrolled plant's census. It prints `WASM UNROLLED LOOPS: N of N cases`.
 (test
  (name test_wasm_unrolled_loops)
