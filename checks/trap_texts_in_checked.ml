@@ -253,7 +253,10 @@ let plant_line_fault ~file ~source line =
                   if quoted <> "`" ^ method_name ^ "`" then fault "a Map's trap quoting another method"
                   else if not (at_place method_name) then fault "its Map's method isn't at its place"
                   else None
-              | _ -> fault "neither an integer's trap, a conversion's, an item's nor a Map's")
+              (* `new Array(n).fill(v)`'s length, quoting its `Array`. *)
+              | [ "array"; "made"; "with"; "a"; "length"; "outside"; "0"; "to"; "2^32"; "-"; "1:"; "`Array`" ] ->
+                  if not (at_place "Array") then fault "its `Array` isn't at its place" else None
+              | _ -> fault "neither an integer's trap, a conversion's, an item's, a Map's nor an array's length")
 
 let plant_traps folder =
   let plants = ref 0 and held = ref 0 in

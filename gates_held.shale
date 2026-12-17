@@ -24,10 +24,14 @@
 -- 170 at the earlier steps.
 -- city-residents (12-17) added refused/own-result-plain.kava, which the
 -- reader reads (1545 + 1 = 1546 read; 1602 + 1 = 1603).
-const READER = "reader: 1603 of 1603 match (1546 read, 57 refused); 0 differ"
+-- new-array-fill (12-17) took away refused/holes-p05_new_array_fill.kava,
+-- which kava now reads (1546 - 1 = 1545 read; 1603 - 1 = 1602).
+const READER = "reader: 1602 of 1602 match (1545 read, 57 refused); 0 differ"
 -- city-residents (12-17): refused/own-result-plain.kava is refused at an
 -- earlier step (ownership, Q8): 170 + 1 = 171, 1275 + 1 = 1276 of 1603.
-const READER_STRIPS = "reader strips: 1276 of 1603 match (701 strip texts, 57 the reader's refusals, 335 refused at typing, 12 at arity, 171 at the earlier steps); 37 match once the conversions the type rules prove are erased; 208 refused by a later layer, not compared (182 at cost, 26 at the contracts); 82 differ only on lines calling another later layer's strip edits; 0 differ"
+-- new-array-fill (12-17): holes-p05, refused at typing, taken away: 335 - 1
+-- = 334, 1276 - 1 = 1275 of 1602.
+const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 the reader's refusals, 334 refused at typing, 12 at arity, 171 at the earlier steps); 37 match once the conversions the type rules prove are erased; 208 refused by a later layer, not compared (182 at cost, 26 at the contracts); 82 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's compare of the middle's unit U3, the ownership rules
 -- (checks/compare_found.ml): its summary line against the `kava-found 1`
 -- oracles, held exactly, as READER_STRIPS is: a program moving between
