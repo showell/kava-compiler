@@ -198,7 +198,20 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- 303 + 1 = 304, 299 + 1 = 300: the unions lane's unions-locals.kava; so
 -- POISONED, NO CRASHES and TRAPS. 304 + 2 = 306, 300 + 2 = 302: its
 -- unions-containers.kava and unions-memory.kava (HELD PAGES too).
-const WASM_RUNS = "WASM RUNS: 302 of 306 run and match; 4 refused not compiled yet; 0 differ"
+-- 306 + 14 = 320, 302 + 14 = 316: the string-counts lane's fourteen plants:
+-- strings-counted-{conditional, share-then-drop, split-item, temporaries,
+-- churn, append-holding, append-global, risky-use, scalar-fields},
+-- delete-{missing, map-only, set-only} and split-hole-{a,c}; so POISONED,
+-- NO CRASHES, TRAPS, X86 RUNS and HELD PAGES (three of them).
+-- 320 + 4 = 324, 316 + 4 = 320: the re-review's four plants (risk-arg-sibling,
+-- risk-global-arg, app-forof-holding, app-forof-global); so POISONED, NO
+-- CRASHES, TRAPS and X86 RUNS.
+-- 324 + 1 = 325, 320 + 1 = 321: fc-combine.kava, the second re-review's (a
+-- field's compound assignment whose right side drops it); the same four.
+-- 325 + 2 = 327, 321 + 2 = 323: c-for-update.kava and c-global-update.kava,
+-- the third re-review's (a field's and a global's compound assignment as a
+-- for's update, its right side dropping it); the same four.
+const WASM_RUNS = "WASM RUNS: 323 of 327 run and match; 4 refused not compiled yet; 0 differ"
 -- Gate 3's x86 lines (the x86 design's X1): the encoder held to GNU as and
 -- objdump both ways (scripts/x86_encodings.shale), and the programs with a
 -- `.wasm-run` oracle compiled to executables, run and held to it
@@ -206,7 +219,10 @@ const WASM_RUNS = "WASM RUNS: 302 of 306 run and match; 4 refused not compiled y
 -- literals: one program of 303.
 const X86_ENCODINGS = "X86 ENCODINGS: 1780 of 1780 assembled by as to our bytes; 1801 of 1801 disassembled by objdump to their text"
 -- 303 + 3 = 306: the unions lane's three unions-*.kava plants, each refused.
-const X86_RUNS = "X86 RUNS: 1 of 306 run and match; 305 refused not compiled yet; 0 differ"
+-- 306 + 14 + 4 + 1 + 2 = 327: the string-counts lane's fourteen plants, the
+-- re-review's four, fc-combine.kava and the third re-review's two
+-- (WASM_RUNS names them), each refused not compiled yet.
+const X86_RUNS = "X86 RUNS: 1 of 327 run and match; 326 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -222,7 +238,8 @@ const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 19 n, wo
 -- poisoned free, which fills a freed block and never reuses it.
 -- 77 became 78: campfire_digest.kava's small records became value records
 -- (Value_records), kept as slots, not allocated, so it fell to the Roc's
--- pages.
+-- pages. 78 became 79: string-utf16.kava fell to the Roc's pages when the
+-- string counts freed its strings (the string-counts lane).
 const WASM_PAGES = "PAGES: 79 of 81 at or below Roc; 2 above (array-free.kava, owned-free.kava)"
 -- 268 became 272: the city-sort lane's four sort plants (WASM_RUNS says
 -- which); sort-scratch-poison.kava holds the sort's scratch zeroed before
@@ -242,7 +259,10 @@ const WASM_PAGES = "PAGES: 79 of 81 at or below Roc; 2 above (array-free.kava, o
 -- 300 - 1 = 299: owned-result-plain.kava taken away (Q8).
 -- 299 + 1 = 300: unions-locals.kava. 300 + 2 = 302: unions-containers.kava
 -- and unions-memory.kava.
-const WASM_POISONED = "POISONED: 302 of 302 run and match under the poisoned free"
+-- 302 + 14 = 316: the string-counts lane's fourteen plants. 316 + 4 = 320:
+-- the re-review's four. 320 + 1 = 321: fc-combine.kava. 321 + 2 = 323:
+-- c-for-update.kava and c-global-update.kava.
+const WASM_POISONED = "POISONED: 323 of 323 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -265,7 +285,9 @@ const WASM_POISONED = "POISONED: 302 of 302 run and match under the poisoned fre
 -- 16 - 1 = 15: owned-result-plain.kava taken away (Q8: kava refuses what it held).
 -- 15 + 1 = 16: the unions lane's unions-memory.kava (1: a union holds no heap;
 -- its records made objects, as a plant, took 4,096).
-const WASM_HELD_PAGES = "HELD PAGES: 16 of 16 plants at or below their held pages"
+-- 16 + 3 = 19: strings-counted-churn (1 page), strings-counted-append-holding
+-- (32) and strings-counted-append-global (16), the string-counts lane's.
+const WASM_HELD_PAGES = "HELD PAGES: 19 of 19 plants at or below their held pages"
 -- 118 became 121: exports-integers.kava's three calls past an i64
 -- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"
@@ -295,7 +317,21 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- 1511 - 1 = 1510: owned-result-plain.kava taken away (Q8).
 -- 1510 + 1 = 1511: unions-locals.kava. 1511 + 2 = 1513: unions-containers.kava
 -- and unions-memory.kava.
-const WASM_NO_CRASHES = "NO CRASHES: 1513 of 1513 programs kava accepts compile or are refused by name"
+-- 1513 + 14 = 1527: the string-counts lane's fourteen plants. 1527 + 4 =
+-- 1531: the re-review's four. 1531 + 1 = 1532: fc-combine.kava. 1532 + 2 =
+-- 1534: c-for-update.kava and c-global-update.kava.
+const WASM_NO_CRASHES = "NO CRASHES: 1534 of 1534 programs kava accepts compile or are refused by name"
+-- The string counts' class check (scripts/string_drop_class.shale): a string
+-- read, then dropped by something evaluated before the read is used, in
+-- every position the language reads a string in, each program compiled
+-- plain and poisoned and held to node over its strip. 7 programs, 236
+-- positions: 37 positions (14 + the second re-review's 21 + 2 with a drop
+-- two calls deep) for 6 places (a field, a global, a Map value set over, a
+-- Map value deleted and set, a nested field, a record in an array), 222;
+-- the place's own compound assignment (plain, deep, and as a for's update,
+-- the third re-review's) for the 4 that can be assigned, 12; the two for-of
+-- appends, 2. 222 + 12 + 2 = 236.
+const STRING_DROP_CLASS = "STRING DROP CLASS: 7 of 7 programs (236 positions) run and match, plain and poisoned"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -379,14 +415,23 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- unions-locals.kava's 7 traps. 2859 + 25 = 2884 recorded (2061 + 14 = 2075
 -- checked, 198 + 3 = 201 kept, 600 + 8 = 608 elided): unions-containers.kava's
 -- 19 and unions-memory.kava's 6.
-const WASM_TRAPS = "TRAPS: 2884 of 2884 recorded; 2075 checked, 201 kept; 0 moved, 608 elided"
+-- 2884 + 76 = 2960 recorded (2075 + 52 = 2127 checked, 608 + 24 = 632
+-- elided): the string-counts lane's fourteen plants' traps. 2960 + 8 = 2968
+-- recorded (2127 + 6 = 2133 checked, 632 + 2 = 634 elided): the re-review's
+-- four's. 2968 + 1 = 2969 recorded (634 + 1 = 635 elided): fc-combine.kava's
+-- one. 2969 + 2 = 2971 recorded (2133 + 2 = 2135 checked): c-for-update.kava's
+-- and c-global-update.kava's one each. Kept unchanged.
+const WASM_TRAPS = "TRAPS: 2971 of 2971 recorded; 2135 checked, 201 kept; 0 moved, 635 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold
 -- each block a power of two, new(4, 3)'s case and object_new's for seven
 -- counts of entries. 1386 became 1388: a reserve past 2^31 stops out of
 -- memory (class_payload_instructions), with frees and without.
-const WASM_RUNTIME_RUN = "validated 13 of 13 modules; ran 6690 of 6690 cases; swept 105094 of 105094 numbers; stepped 1388 of 1388 heap steps"
+-- 13 + 2 = 15 modules, 6690 + 2 = 6692 cases, 1388 + 29 = 1417 heap steps: the
+-- string counts' scenario (countsScenario: text_shared, text_dropped,
+-- texts_shared and append's count test), on a listing and a poisoning module.
+const WASM_RUNTIME_RUN = "validated 15 of 15 modules; ran 6692 of 6692 cases; swept 105094 of 105094 numbers; stepped 1417 of 1417 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
@@ -829,6 +874,17 @@ function wasm_no_crashes(misses)
   if held_in(misses, "WASM_NO_CRASHES", r.out, WASM_NO_CRASHES) then print("ok   3 " .. WASM_NO_CRASHES .. " (" .. r.ms .. " ms)") end
 end
 
+-- Gate 3's class check for the string counts (scripts/string_drop_class.shale):
+-- the script failing stops the run; its line, STRING_DROP_CLASS, held.
+function string_drop_class(misses)
+  local r = run({"shale", "scripts/string_drop_class.shale"}, {timeout_ms = 120000, tail = 40})
+  if r.ended ~= "exit" or r.code ~= 0 then
+    print(r.out)
+    fail(WHO .. ": 3 string drop class failed (above)")
+  end
+  if held_in(misses, "STRING_DROP_CLASS", r.out, STRING_DROP_CLASS) then print("ok   3 " .. STRING_DROP_CLASS .. " (" .. r.ms .. " ms)") end
+end
+
 -- Gate 3's x86 checks: each script's line held exactly.
 function x86_checks(misses)
   for check in {{script = "scripts/x86_encodings.shale", name = "X86_ENCODINGS", line = X86_ENCODINGS}, {script = "scripts/x86_programs_compare.shale", name = "X86_RUNS", line = X86_RUNS}} do
@@ -923,6 +979,7 @@ function gate_three(misses)
   wasm_runtime(misses)
   wasm_programs(misses)
   wasm_no_crashes(misses)
+  string_drop_class(misses)
   x86_checks(misses)
   -- The browser targets (scripts/browser_targets.shale): the compares and
   -- two unit tests built for js_of_ocaml (32-bit int) and wasm_of_ocaml
