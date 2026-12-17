@@ -83,6 +83,7 @@ range-step-at-most.kava
 range-step-edges.kava
 range-step-past-two.kava
 reassigned-nested-free.kava
+reassigned-nested-kept.kava
 rocco.kava
 set-has-built-keys.kava
 set-walk-live-string.kava

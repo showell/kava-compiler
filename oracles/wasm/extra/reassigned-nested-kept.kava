@@ -1,0 +1,64 @@
+// reassigned-nested-kept.kava: the cases where a binding written in a loop
+// with nested literals must NOT free a nested part's previous value
+// (Liveness.fresh_parts' near misses), each read after its loop, so the
+// poisoned free's compare catches a block freed while still held: a name
+// keeping g.a, live past the statement (`keep = g.a`); an array and a Map
+// holding g.a, filled before the write; a field from a call (`b: pick(g)`);
+// and a field from a name holding the older block (`const t = g.b`, then
+// `b: t`). V is written (`moved`), so it is no value record.
+type V = { x: number, y: number };
+type P = { a: V, b: V };
+
+function moved(v: V): void {
+  v.x = v.x + 1;
+}
+
+function pick(p: P): V {
+  return p.b;
+}
+
+let g: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };
+let keep: V = g.a;
+for (let i: i64 = 1; i <= 1000; i++) {
+  keep = g.a;
+  g = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
+}
+console.log("keep", keep.x, keep.y, g.a.x);
+
+let h: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };
+const held: V[] = [];
+for (let i: i64 = 1; i <= 1000; i++) {
+  held.push(h.a);
+  h = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
+}
+let heldSum: number = 0;
+for (const v of held) {
+  heldSum = heldSum + v.x + v.y;
+}
+console.log("array", heldSum, held.length);
+
+let k: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };
+const byStep: Map<i64, V> = new Map();
+for (let i: i64 = 1; i <= 1000; i++) {
+  byStep.set(i, k.a);
+  k = { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
+}
+let mapSum: number = 0;
+for (const v of byStep.values()) {
+  mapSum = mapSum + v.x + v.y;
+}
+console.log("map", mapSum, byStep.size);
+
+let c: P = { a: { x: 0, y: 0 }, b: { x: 7, y: 8 } };
+for (let i: i64 = 1; i <= 1000; i++) {
+  c = { a: { x: toNumber(i), y: 1 }, b: pick(c) };
+}
+console.log("call", c.a.x, c.b.x, c.b.y);
+
+let d: P = { a: { x: 0, y: 0 }, b: { x: 5, y: 6 } };
+for (let i: i64 = 1; i <= 1000; i++) {
+  const t: V = d.b;
+  d = { a: { x: toNumber(i), y: 1 }, b: t };
+}
+moved(d.a);
+console.log("name", d.a.x, d.b.x, d.b.y);

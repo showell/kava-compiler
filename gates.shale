@@ -160,7 +160,10 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- 289 + 1 = 290, 285 + 1 = 286: reassigned-nested-free.kava (a literal made
 -- whole by its statement frees its nested parts' previous values); so
 -- POISONED, HELD PAGES, NO CRASHES and TRAPS.
-const WASM_RUNS = "WASM RUNS: 286 of 290 run and match; 4 refused not compiled yet; 0 differ"
+-- 290 + 1 = 291, 286 + 1 = 287: reassigned-nested-kept.kava (the review's
+-- danger cases, each part still held, read after its loop); so POISONED,
+-- NO CRASHES and TRAPS.
+const WASM_RUNS = "WASM RUNS: 287 of 291 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -187,8 +190,8 @@ const WASM_PAGES = "PAGES: 78 of 81 at or below Roc; 3 above (array-free.kava, o
 -- 278 + 3 = 281: the code review's three.
 -- 281 + 1 = 282: value-records-inline.kava.
 -- 282 + 2 = 284: the phase 2 review's two. 284 + 1 = 285: object-free-reused.kava.
--- 285 + 1 = 286: reassigned-nested-free.kava.
-const WASM_POISONED = "POISONED: 286 of 286 run and match under the poisoned free"
+-- 285 + 1 = 286: reassigned-nested-free.kava. 286 + 1 = 287: reassigned-nested-kept.kava.
+const WASM_POISONED = "POISONED: 287 of 287 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -222,8 +225,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- 1489 + 3 = 1492: the code review's three.
 -- 1492 + 1 = 1493: value-records-inline.kava.
 -- 1493 + 2 = 1495: the phase 2 review's two. 1495 + 1 = 1496: object-free-reused.kava.
--- 1496 + 1 = 1497: reassigned-nested-free.kava.
-const WASM_NO_CRASHES = "NO CRASHES: 1497 of 1497 programs kava accepts compile or are refused by name"
+-- 1496 + 1 = 1497: reassigned-nested-free.kava. 1497 + 1 = 1498: reassigned-nested-kept.kava.
+const WASM_NO_CRASHES = "NO CRASHES: 1498 of 1498 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -285,7 +288,9 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- 539 + 3 = 542 elided): object-free-reused.kava's 6 traps.
 -- 2632 + 8 = 2640 recorded (1928 + 1 = 1929 checked, 162 + 5 = 167 kept,
 -- 542 + 2 = 544 elided): reassigned-nested-free.kava's 8 traps.
-const WASM_TRAPS = "TRAPS: 2640 of 2640 recorded; 1929 checked, 167 kept; 0 moved, 544 elided"
+-- 2640 + 13 = 2653 recorded (167 + 8 = 175 kept, 544 + 5 = 549 elided):
+-- reassigned-nested-kept.kava's 13 traps.
+const WASM_TRAPS = "TRAPS: 2653 of 2653 recorded; 1929 checked, 175 kept; 0 moved, 549 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold
