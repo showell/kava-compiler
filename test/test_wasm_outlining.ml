@@ -35,6 +35,17 @@ let outlined ?(taken = []) program =
     (List.map (fun ((l : Lower.lowered), name) -> Printf.sprintf "%s: %d in, %d out" name (List.length l.parameters) (List.length l.results)) o.added
     @ o.lines)
 
+(* Each added function of [program] and the loops its body holds. *)
+let deepest_shape program =
+  let named = List.mapi (fun i l -> (l, if i = 0 then "_start" else Printf.sprintf "f%d" i)) program in
+  let o = Outlining.outlined ~start_index:10 ~first_added:100 ~taken:[] named in
+  String.concat "; "
+    (List.map
+       (fun ((l : Lower.lowered), name) ->
+         let n = Array.fold_left (fun n (i : Wasm_instr.t) -> match i with Loop _ -> n + 1 | _ -> n) 0 l.body in
+         Printf.sprintf "%s: %d loop%s" name n (if n = 1 then "" else "s"))
+       o.added)
+
 (* An outer loop around [region]. *)
 let around region = (Wasm_instr.Loop Empty :: region) @ [ Wasm_instr.Br 0; Wasm_instr.End ]
 
@@ -119,7 +130,47 @@ let () =
   check "called once from _start and once by itself: not moved"
     (outlined [ lowered [ call 11 ]; lowered (call 11 :: around (nest [])) ])
     "";
-  check "never called: not moved" (outlined [ lowered []; nested ]) ""
+  check "never called: not moved" (outlined [ lowered []; nested ]) "";
+  check "f1 and f2 calling each other once, _start calling f1: neither runs once"
+    (outlined [ lowered [ call 11 ]; lowered [ call 12 ]; lowered (call 11 :: around (nest [])) ])
+    "";
+  check "f1 and f2 calling each other once, no call from _start: neither runs once"
+    (outlined [ lowered []; lowered (call 12 :: around (nest [])); lowered (call 11 :: around (nest [])) ])
+    "";
+  check "the near miss, f2 called once by f1 alone: moved"
+    (outlined [ lowered [ call 11 ]; lowered [ call 12 ]; lowered (around (nest [])) ])
+    "f2_outlined_1: 0 in, 0 out; f2: the block at 1 outlined as f2_outlined_1, 0 in, 0 out";
+  (* A region in an if's arm. *)
+  let one = Wasm_instr.I32_const (Wasm_i32.of_int32 1l) in
+  check "a region in an if's else arm: moved"
+    (outlined [ lowered (around ([ one; Wasm_instr.If Empty; Wasm_instr.Else ] @ nest [] @ [ Wasm_instr.End ])) ])
+    "_start_outlined_1: 0 in, 0 out; _start: the block at 4 outlined as _start_outlined_1, 0 in, 0 out";
+  check "a region in an if's then arm whose branch leaves the if: refused"
+    (outlined [ lowered (around ([ one; Wasm_instr.If Empty ] @ nest [ Wasm_instr.Br 2 ] @ [ Wasm_instr.Else; Wasm_instr.End ])) ])
+    "_start: the block at 3 refused: a branch leaves it; _start: the block at 4 refused: a branch leaves it";
+  (* A br_table's other targets. *)
+  check "a br_table whose non-default target leaves the region: refused"
+    (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_table ([| 2 |], 0) ])) ])
+    "_start: the block at 1 refused: a branch leaves it; _start: the block at 2 refused: a branch leaves it";
+  check "a br_table whose non-default target is the region's own label: moved"
+    (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_table ([| 1 |], 0) ])) ])
+    "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
+  (* most_crossing: a block reading locals 0 to n - 1 around a nest. *)
+  let reading n = List.concat (List.init n (fun x -> [ get x; Wasm_instr.Drop ])) in
+  check "a region of 33 parameters: refused, its inner block moved"
+    (outlined [ lowered ~locals:40 (around ([ Wasm_instr.Block Empty ] @ reading 33 @ nest [] @ [ Wasm_instr.End ])) ])
+    "_start_outlined_1: 0 in, 0 out; _start: the block at 1 refused: 33 parameters, past 32; _start: the block at 68 outlined as _start_outlined_1, 0 in, 0 out";
+  check "a region of 32 parameters: moved"
+    (outlined [ lowered ~locals:40 (around ([ Wasm_instr.Block Empty ] @ reading 32 @ nest [] @ [ Wasm_instr.End ])) ])
+    "_start_outlined_1: 32 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 32 in, 0 out";
+  (* deepest: each added function searched again, to 3 levels. *)
+  let rec nests k = if k = 0 then [] else nest (nests (k - 1)) in
+  check "a nest 5 deep: 3 levels of added functions, the third not searched again (its 3 loops kept)"
+    (deepest_shape [ lowered (around (nests 5)) ])
+    "_start_outlined_1: 1 loop; _start_outlined_2: 1 loop; _start_outlined_3: 3 loops";
+  check "a nest 3 deep: 3 levels, each keeping its own loop"
+    (deepest_shape [ lowered (around (nests 3)) ])
+    "_start_outlined_1: 1 loop; _start_outlined_2: 1 loop; _start_outlined_3: 1 loop"
 
 (* The added functions of a compiled plant, `name (P in, R out)`, in index
    order. *)

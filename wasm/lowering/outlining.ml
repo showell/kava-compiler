@@ -74,7 +74,7 @@ let referenced_local (instruction : Wasm_instr.t) =
   | Local_get x | Local_set x | Local_tee x -> Some (x :> int)
   | _ -> None
 
-let is_written (instruction : Wasm_instr.t) : bool =
+let writes_local (instruction : Wasm_instr.t) : bool =
   match instruction with Local_set _ | Local_tee _ -> true | _ -> false
 
 let has_loop (body : Wasm_instr.t array) ~first ~last : bool =
@@ -121,39 +121,48 @@ let arms ends elses (body : Wasm_instr.t array) ~first ~last =
 
 type crossing = { parameters : int list; results : int list; own : int list }
 
+(* How many times [body] references each of its [count] locals: one pass
+   per searched function, so a region's locals referenced outside it are
+   those it holds fewer references of than the body does. *)
+let references (body : Wasm_instr.t array) ~count =
+  let counts = Array.make count 0 in
+  Array.iter (fun i -> match referenced_local i with Some x -> counts.(x) <- counts.(x) + 1 | None -> ()) body;
+  counts
+
 (* The region's locals: parameters (in index order), results (the written
-   parameters) and the new function's own. *)
-let crossing ends elses (body : Wasm_instr.t array) ~first ~last =
+   parameters) and the new function's own. [counts] is the body's
+   references (references). *)
+let crossing ends elses counts (body : Wasm_instr.t array) ~first ~last =
   let arm_first, arm_last = arms ends elses body ~first ~last in
   (* Each local's first reference, whether the region writes it, and
      whether a get of it lies outside its first reference's arm. *)
   let first_seen = Hashtbl.create 16 and written = Hashtbl.create 16 and loose = Hashtbl.create 16 in
+  let inside = Hashtbl.create 16 in
   for k = first to last do
     match referenced_local body.(k) with
     | None -> ()
     | Some x -> (
-        if is_written body.(k) then Hashtbl.replace written x ();
+        Hashtbl.replace inside x (1 + Option.value ~default:0 (Hashtbl.find_opt inside x));
+        if writes_local body.(k) then Hashtbl.replace written x ();
         match Hashtbl.find_opt first_seen x with
         | None -> Hashtbl.replace first_seen x k
         | Some p ->
-            if (not (is_written body.(k))) && (k < arm_first.(p - first) || k > arm_last.(p - first)) then Hashtbl.replace loose x ())
+            if (not (writes_local body.(k))) && (k < arm_first.(p - first) || k > arm_last.(p - first)) then Hashtbl.replace loose x ())
   done;
-  let outside = Hashtbl.create 16 in
-  Array.iteri (fun k i -> if k < first || k > last then match referenced_local i with Some x -> Hashtbl.replace outside x () | None -> ()) body;
-  let is_fresh x : bool = is_written body.(Hashtbl.find first_seen x) && not (Hashtbl.mem loose x) in
+  let is_referenced_outside x : bool = counts.(x) > Hashtbl.find inside x in
+  let is_fresh x : bool = writes_local body.(Hashtbl.find first_seen x) && not (Hashtbl.mem loose x) in
   let locals = List.sort compare (Hashtbl.fold (fun x _ xs -> x :: xs) first_seen []) in
-  let own, parameters = List.partition (fun x -> is_fresh x && not (Hashtbl.mem outside x)) locals in
+  let own, parameters = List.partition (fun x -> is_fresh x && not (is_referenced_outside x)) locals in
   { parameters; results = List.filter (Hashtbl.mem written) parameters; own }
 
 type func = { lowered : Lower.lowered; name : string; root : string }
 
-let local_type (l : Lower.lowered) x =
-  let n = List.length l.parameters in
-  if x < n then List.nth l.parameters x else List.nth l.locals (x - n)
+(* Each local's type, the parameters first. *)
+let local_types (l : Lower.lowered) = Array.of_list (Long_lists.append l.parameters l.locals)
 
 (* The largest call-shaped regions in [first, last] of a body: each
    accepted region with its crossing, and a line for each one met. *)
-let regions (f : func) ends elses ~first ~last =
+let regions (f : func) ends elses counts ~first ~last =
   let body = f.lowered.body in
   let found = ref [] and lines = ref [] in
   let rec search first last =
@@ -167,7 +176,7 @@ let regions (f : func) ends elses ~first ~last =
            match leaving body ~first:i ~last:j with
            | Some why -> refused why
            | None ->
-               let c = crossing ends elses body ~first:i ~last:j in
+               let c = crossing ends elses counts body ~first:i ~last:j in
                if List.length c.parameters > most_crossing then refused (Printf.sprintf "%d parameters, past %d" (List.length c.parameters) most_crossing)
                else found := (i, j, c) :: !found)
        | Block _ | Loop _ | If _ when ends.(i) > i -> search (i + 1) (ends.(i) - 1)
@@ -193,6 +202,7 @@ let outermost_loops (body : Wasm_instr.t array) ends =
    function, numbered from [next] and named by [named]. *)
 let rewritten (f : func) found ~next ~named =
   let body = f.lowered.body in
+  let types = local_types f.lowered in
   let code = ref [] and added = ref [] and lines = ref [] in
   let emit i = code := i :: !code in
   let k = ref 0 and index = ref next in
@@ -216,7 +226,7 @@ let rewritten (f : func) found ~next ~named =
       in
       let region = Array.init (j - i + 1) (fun n -> renumbered body.(i + n)) in
       let gets = Array.of_list (Long_lists.map (fun x -> Wasm_instr.Local_get (Local_index.of_int (Hashtbl.find number x))) c.results) in
-      let typed = Long_lists.map (local_type f.lowered) in
+      let typed = Long_lists.map (fun x -> types.(x)) in
       let lowered : Lower.lowered =
         { parameters = typed c.parameters; results = typed c.results; locals = typed c.own; body = Array.append region gets }
       in
@@ -291,10 +301,11 @@ let outlined ~start_index ~first_added ~taken (program : (Lower.lowered * string
      [deepest] levels. *)
   let rec searched (f : func) level =
     let ends, elses = structure f.lowered.body in
+    let counts = references f.lowered.body ~count:(List.length f.lowered.parameters + List.length f.lowered.locals) in
     let found, met =
       List.fold_left
         (fun (found, met) (l, e) ->
-          let more, lines = regions f ends elses ~first:(l + 1) ~last:(e - 1) in
+          let more, lines = regions f ends elses counts ~first:(l + 1) ~last:(e - 1) in
           (Long_lists.append found more, Long_lists.append met lines))
         ([], []) (outermost_loops f.lowered.body ends)
     in
@@ -305,7 +316,10 @@ let outlined ~start_index ~first_added ~taken (program : (Lower.lowered * string
       next := !next + List.length found;
       let f', made, moved = rewritten f found ~next:first ~named in
       lines := List.rev_append moved !lines;
-      let slots = Long_lists.map (fun g -> let r = ref g in added := r :: !added; r) made in
+      (* Each pushed in index order first, then searched (its own added ones
+         numbered after them all). *)
+      let slots = Long_lists.map ref made in
+      List.iter (fun r -> added := r :: !added) slots;
       List.iter (fun r -> if level < deepest then r := searched !r (level + 1)) slots;
       f'
     end

@@ -101,15 +101,17 @@ kava-this df4cb631 (Outlining, wasm/lowering/outlining.ml) against kava-base f9e
 | race | size | no-liftoff base / this | verdict | defaults base / this | verdict |
 |---|---|---|---|---|---|
 | nibble | 2,500 rounds | 1.65 s / 1.59 s | 4% faster, inside the spread (9.7%) | 4.28 s / 1.54 s | 64% faster |
-| outlined_short_inner | 50,000,000 rounds | 0.67 s / 0.81 s | 21% slower, inside the spread (40.7%) | 1.27 s / 0.80 s | 37% faster |
+| outlined_short_inner | 50,000,000 rounds | 0.66 s / 0.69 s | 5% slower median; the spreads (3.0%, 5.8%) too wide to call | 1.25 s / 0.75 s | 40% faster |
 | outlined_few_rounds | 3 rounds of 20,000,000 | 1.56 s / 1.69 s | 8% slower | 3.23 s / 1.61 s | 50% faster |
 
 - **nibble under the defaults now runs as fast as under --no-liftoff:** main runs once, so its round moved into
   main_outlined_1 (5 in, 3 out), and f's copy inside it into main_outlined_2. Instructions executed: 0.9% more
   (the calls and their locals' moves).
 - **The cost, where the races were built to show it:** a call per outer pass. Under --no-liftoff it is all
-  cost: outlined_few_rounds 8% slower (its middle loop's pass, 4 inner passes, is a call), outlined_short_inner's
-  gap inside a 40.7% spread (one slow round of 1.02 s). Instructions: 3.1% and 1.7% more.
+  cost: outlined_few_rounds 8% slower (its middle loop's pass, 4 inner passes, is a call); outlined_short_inner
+  5% slower by its median, too close for its spreads to call. Its first run (0.67 s against 0.81 s, 21% slower
+  by the median) had one slow round of 1.02 s, a 40.7% spread; the row is its rerun (9c3385ed's code, the
+  same module). Instructions: 3.1% and 1.7% more.
 
 ### The three races against Roc, middle size, on the prod box, both flag sets (2026-12-17)
 
