@@ -62,18 +62,23 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
           (fun number (each : Reader_facts.parameter_hold) ->
             let shape = Option.join (List.nth_opt shapes number) in
             match (each.hold, List.nth_opt names number) with
-            | (Owned | Lent | In_out) as hold, Some named when Ownership_facts.is_scalar shape ->
-              let typed = named.name ^ ": " ^ spelled shape in
+            | In_out, Some named when Ownership_facts.is_unchanging shape ->
               let function_name = Option.value written.name ~default:"f" in
               add
                 (wrong named.position
-                   (match hold with
-                    | In_out ->
+                   (if shape = Some Text then
+                      (* A string's wording, which Steve saw (12-17). *)
+                      Printf.sprintf
+                        "a string can't be changed in place, and a new value wouldn't reach the caller: drop `inout` and return the new string: `%s(%s: string): string`"
+                        function_name named.name
+                    else
                       Printf.sprintf "`inout` on `%s`, %s, can't reach the caller, since a call can't change %s: drop `inout` and return the new value, `%s(%s): %s`"
-                        named.name (Typing_shapes.articled_name (Option.get shape)) (copied shape) function_name typed (spelled shape)
-                    | _ ->
-                      Printf.sprintf "`%s` on `%s`, %s, does nothing, since %s is copied: drop it, `%s`" (hold_word hold) named.name
-                        (Typing_shapes.articled_name (Option.get shape)) (copied shape) typed))
+                        named.name (Typing_shapes.articled_name (Option.get shape)) (copied shape) function_name (named.name ^ ": " ^ spelled shape) (spelled shape)))
+            | ((Owned | Lent) as hold), Some named when Ownership_facts.is_scalar shape ->
+              add
+                (wrong named.position
+                   (Printf.sprintf "`%s` on `%s`, %s, does nothing, since %s is copied: drop it, `%s`" (hold_word hold) named.name
+                      (Typing_shapes.articled_name (Option.get shape)) (copied shape) (named.name ^ ": " ^ spelled shape)))
             | _ -> ())
           held.holds)
     reader.parameter_holds;
@@ -169,7 +174,7 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
                 add (wrong at (Printf.sprintf "`lent %s` lends a string item, which is copied and isn't owned: drop it, %s" (text ()) (call_with (text ()))))
               | (Lent | Owned), _ when Ownership_facts.is_scalar shape ->
                 add (wrong at (Printf.sprintf "`%s %s` on %s does nothing, since %s is copied: drop it, %s" (hold_word hold) (text ()) (Typing_shapes.articled_name (Option.get shape)) (copied shape) (call_with (text ()))))
-              | In_out, _ when Ownership_facts.is_scalar shape -> (
+              | In_out, _ when Ownership_facts.is_unchanging shape -> (
                 let is_const : bool =
                   match tree with
                   | Name (_, slot, _) -> (

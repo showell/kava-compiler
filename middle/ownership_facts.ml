@@ -20,6 +20,8 @@ type handover = { binding : Binding.t; name : string; at : Lexer.source_position
 
 let is_scalar (shape : Kava_types.shape option) : bool = match shape with Some (Number | Whole _ | Boolean | Big | Union _) -> true | _ -> false
 
+let is_unchanging (shape : Kava_types.shape option) : bool = is_scalar shape || shape = Some Text
+
 type found = {
   moves : Lexer.source_position list;
   appends : append list;

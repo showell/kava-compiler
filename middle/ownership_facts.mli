@@ -141,7 +141,13 @@ val parameter_name_text : Check_texts.parameter_name -> string
 (* Whether a type is a scalar to the ownership words: a number, an i32 or
    an i64, a boolean, a bigint, or a union (a record of scalars, copied).
    Each is copied, so `lent`, `inout` and `own` on one are refused
-   (Typing_hold_words, ITEM_LOANS.md part C) and an `inout` one given a new
-   value is left to that refusal (Ownership_names). A string is not one:
-   it keeps `lent` and `own`. The one list. *)
+   (Typing_hold_words, ITEM_LOANS.md part C). A string is not one: it
+   keeps `lent` and `own`. The one list. *)
 val is_scalar : Kava_types.shape option -> bool
+
+(* Whether no call can change a value of this type in place: a scalar
+   ([is_scalar]) or a string (Steve, 12-17: "yes, refuse inout on
+   strings"). `inout` on one is refused (Typing_hold_words, at a parameter
+   and at an argument), and an `inout` one given a new value is left to
+   that refusal (Ownership_names). The one rule for `inout`. *)
+val is_unchanging : Kava_types.shape option -> bool

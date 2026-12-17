@@ -79,13 +79,11 @@ let name_assigned ~name ~slot ~at (flow : flow) : flow =
     let named = "`" ^ name ^ "`" in
     match tracked flow.path binding with
     | Some { mode = Owned_const; _ } -> refuse at (named ^ " is an owned `const`: it can't be given a new value")
-    (* A scalar or a union can't change in place, so `inout` on one is
-       wrong whatever the body does: typing refuses it with its one message
-       (Typing_hold_words, part C), which names the fix. Ownership says
-       nothing here, so that message speaks. A string is left out: part C
-       keeps words on strings, and an `inout` string given a new value
-       keeps this rule's refusal below. *)
-    | Some { mode = In_out; shape; _ } when Ownership_facts.is_scalar shape -> { flow with path = renew flow.path binding }
+    (* A scalar, a union or a string can't change in place, so `inout` on
+       one is wrong whatever the body does: typing refuses it with its one
+       message (Typing_hold_words, part C), which names the fix. Ownership
+       says nothing here, so that message speaks. *)
+    | Some { mode = In_out; shape; _ } when Ownership_facts.is_unchanging shape -> { flow with path = renew flow.path binding }
     | Some { mode = In_out; _ } ->
       refuse at (named ^ " is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place")
     (* A function changes nothing it didn't create (Steve's style, "pure
