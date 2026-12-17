@@ -2,7 +2,10 @@
    through what wasm writes: each converted shape
    beside its near miss that must stay a branch, held by the instructions
    of the plant's function f: its selects, its ifs and the test's own
-   widenings (a near miss's trap check adds its own if and i32.or). The runs (NaN, -0 and mixed arms, a guard whose right side
+   widenings (a near miss's trap check adds its own if and i32.or). Then
+   [planned] itself under a budget other than wasm's (every truth light, as
+   x86's will be), beside wasm's, so the neutral rule is held to its
+   parameter (docs/X86.md's owed test). The runs (NaN, -0 and mixed arms, a guard whose right side
    would trap, a test that traps) are oracles/wasm/extra's if-conversion
    plants. Its line: `LOWERING FACTS IF CONVERSION: N of N cases`. *)
 
@@ -44,6 +47,43 @@ let plant ?(before = "") answer body =
   ^ "function f(t: boolean, x: i64, y: i64, a: number, b: number, xs: i64[], s: string, bs: boolean[]): " ^ answer ^ " {\n" ^ body ^ "\n}\n"
   ^ "function main(): void { console.log(f(xs0() > 1, 3, 4, 1.5, 2.5, [1, 9, 4], \"a\", [true, false])); }\n"
   ^ "function xs0(): i64 { return 2; }\nmain();"
+
+(* The plan If_conversion.planned gives the first logical of [text] under a
+   budget of [light_truths], read from the tree alone (no backend writes
+   it), so the neutral rule is held to its parameter. *)
+let planned_with ~light_truths text =
+  match Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  | Error why -> "stopped: " ^ why
+  | Ok (read, facts, _) -> (
+      let graph = Lowering_facts.Call_graph.of_program facts read.compilers_tree in
+      let arrays = Lowering_facts.Constant_arrays.of_program facts graph read.compilers_tree.statements in
+      let ranges = Lowering_facts.Range_facts.of_program facts ~arrays read.compilers_tree.statements in
+      let products = Lowering_facts.Small_products.of_statements ranges read.compilers_tree.statements in
+      let census =
+        Lowering_facts.Trap_census.census_of_traps
+          ~messages:(Middle.Trap_texts.messages ~file:"plant.kava" read.typed.ruled.owned.reader.tokens)
+          ~products ~ranges read.program_traps
+      in
+      let found = ref None in
+      Middle.Tree_nodes.iter
+        (function Middle.Tree_nodes.An_expression (Ast.Logical _ as e) when !found = None -> found := Some e | _ -> ())
+        read.compilers_tree.statements;
+      match !found with
+      | None -> "no logical"
+      | Some e -> (
+          match
+            Lowering_facts.If_conversion.planned facts census ~budget:{ light_truths } ~constant_kind:(fun _ -> None)
+              ~is_proved_read:(fun _ -> false) ~kind:Lowering_facts.Value_kind.Boolean e
+          with
+          | Branch -> "Branch"
+          | Integer_of_test _ -> "Integer_of_test"
+          | Selected -> "Selected"
+          | Combined -> "Combined"
+          | Guarded_read -> "Guarded_read"))
+
+(* b && !n, n a number: its truth is light only where the budget says. *)
+let logical_plant =
+  "function f(b: boolean, n: number): boolean { return b && !n; }\nfunction main(): void { console.log(f(true, 0.5)); }\nmain();"
 
 let none = "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 0"
 
@@ -140,5 +180,9 @@ let () =
     (shape (plant "i64" "let z: number = -0; if (t) z++; console.log(z); return y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   check "near miss: if (c) total++, total a top-level binding: a branch"
     (shape (plant ~before:"let total: i64 = 0;\n" "i64" "if (t) total++; return total;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "a budget with every truth light (x86's kind of budget): b && !n Combined"
+    (planned_with ~light_truths:(fun _ -> true) logical_plant) "Combined";
+  check "near miss: wasm's budget, a number's truth not light: b && !n a Branch"
+    (planned_with ~light_truths:Converted_spans.budget.light_truths logical_plant) "Branch";
   Printf.printf "LOWERING FACTS IF CONVERSION: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
