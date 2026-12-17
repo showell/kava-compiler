@@ -1,7 +1,10 @@
 (* The union rules of every lowering, one home: union_facts.ml's header
    says what each answers. *)
 
-(* A union's record: `tag` (an i64), then each payload field name once. *)
+(* The type of every union record's `tag`: its variant's number, an i64. *)
+val tag_shape : Kava_types.shape
+
+(* A union's record: `tag` (tag_shape), then each payload field name once. *)
 val record_fields : Kava_types.union -> (string * Kava_types.shape) list
 
 (* The union a record's fields list lowers, if it is a union record. *)
@@ -29,3 +32,13 @@ val is_tag_compare : Ast.binary_operator -> bool
    has, so tag_number of its answer never fails. *)
 val compared_tag :
   operator:Ast.binary_operator -> tag_union:(Ast.expression -> Kava_types.union option) -> Ast.expression -> Ast.expression -> (Kava_types.union * string) option
+
+(* The receiver a lowering reads for [side], one operand of `left operator
+   right`, when [side] is a union's tag read in a tag comparison; None for
+   any other side. *)
+val compared_tag_receiver :
+  operator:Ast.binary_operator -> tag_union:(Ast.expression -> Kava_types.union option) -> Ast.expression -> Ast.expression -> Ast.expression -> Ast.expression option
+
+(* What a lowering refuses, in its refusal's words, for a union's tag read
+   anywhere but a tag comparison. *)
+val tag_read_refusal : string

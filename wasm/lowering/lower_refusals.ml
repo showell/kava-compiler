@@ -174,12 +174,11 @@ and plain_expression facts own ~at (e : expression) =
       | None ->
           if Map_forms.is_made left || Map_forms.is_made right then refuse "a Map or a Set made as an operand" (Some position);
           (* A union's tag beside a written tag: the read's receiver, then
-             the two numbers (Node_kinds.union_tag_compared). *)
-          let tag_side side = match side with Member { receiver; key = "tag"; _ } when Node_kinds.tag_read_union facts side <> None -> Some receiver | _ -> None in
+             the two numbers (Union_facts.compared_tag_receiver). *)
           let walked side =
-            match tag_side side with
-            | Some receiver when Node_kinds.union_tag_compared facts ~operator left right -> object_read facts own ~at receiver (Some position)
-            | _ -> expression facts own ~at side
+            match Union_facts.compared_tag_receiver ~operator ~tag_union:(Node_kinds.tag_read_union facts) left right side with
+            | Some receiver -> object_read facts own ~at receiver (Some position)
+            | None -> expression facts own ~at side
           in
           walked left;
           walked right;
@@ -367,7 +366,7 @@ and plain_expression facts own ~at (e : expression) =
           | Object_spread (_, p) -> refuse "a spread in an object" (Some p))
         parts
   | Member { key = "tag"; position; _ } when Node_kinds.tag_read_union facts e <> None ->
-      refuse "a union's tag used as a string (compare it with a written tag, `u.tag === \"A\"`)" (Some position)
+      refuse Union_facts.tag_read_refusal (Some position)
   | Member { receiver; position; _ } when (match Node_kinds.natural facts receiver with Some (Object _) -> true | _ -> false) ->
       object_read facts own ~at receiver (Some position)
   | Assign { target = To_member (receiver, _); operator = Set; value; position; _ } ->

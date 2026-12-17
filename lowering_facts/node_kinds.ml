@@ -96,6 +96,11 @@ let to_int32 (f : float) : float =
 
 let is_safe_whole (f : float) : bool = Float.is_integer f && Float.abs f <= 9007199254740991.0
 
+(* A union's tag read's kind on the compiled targets: its union record's
+   `tag` (Union_facts.tag_shape), a scalar, so a kind always. *)
+let tag_kind : Value_kind.t =
+  match Value_kind.of_shape Union_facts.tag_shape with Some k -> k | None -> invalid_arg "Node_kinds: a union's tag of no kind"
+
 (* A number literal's kind where typing's walk gave it no want: kava's rule
    by its place (Program_facts.wantless). A bitwise operand is an integer
    whatever its value (the operator takes its ToInt32: literal, below); an
@@ -160,9 +165,9 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Some (Value_kind.Array Kava_types.Text)
   | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> Some Value_kind.Number
   (* A union's tag is its variant's number on the compiled targets (its
-     union record's `tag`, Union_facts.record_fields), where typing proves the
+     union record's `tag`, Union_facts.tag_shape), where typing proves the
      string JavaScript holds. *)
-  | Member { key = "tag"; _ } when tag_read_union facts e <> None -> Some Value_kind.Integer
+  | Member { key = "tag"; _ } when tag_read_union facts e <> None -> Some tag_kind
   | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object _) -> true | _ -> false) ->
       site_kind facts Typing_facts.Member_read position ~what:"a field read" ~expected:None
   | Member { receiver; key = "size"; position; _ } when Map_forms.is_collection (natural facts receiver) ->
@@ -348,4 +353,4 @@ let tag_compared facts ~operator left right = Union_facts.compared_tag ~operator
 
 let union_tag_compared facts ~operator left right : bool = tag_compared facts ~operator left right <> None
 
-let compared facts ~operator left right = if union_tag_compared facts ~operator left right then Compared Value_kind.Integer else compared_kinds (arm_kind facts left) (arm_kind facts right)
+let compared facts ~operator left right = if union_tag_compared facts ~operator left right then Compared tag_kind else compared_kinds (arm_kind facts left) (arm_kind facts right)

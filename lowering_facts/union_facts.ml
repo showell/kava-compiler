@@ -18,7 +18,14 @@
 
    A tag is compared only by `===` and `!==` with a written tag
    (compared_tag): typing refuses an order on a tag, and a lowering
-   compares the two numbers. *)
+   compares the two numbers. A tag read is compiled there alone, by its
+   receiver (compared_tag_receiver); any other use of one is refused
+   (tag_read_refusal), since a target holds the number, not the string. *)
+
+(* The type of every union record's `tag`: an integer, its variant's
+   number. A lowering reads a tag read's kind from here, never JavaScript's
+   string, which typing proves. *)
+let tag_shape : Kava_types.shape = Whole I64
 
 (* A record's fields list, by its physical identity, held weakly. *)
 module Fields_memo = Ephemeron.K1.Make (struct
@@ -55,7 +62,7 @@ let record_fields (union : Kava_types.union) : (string * Kava_types.shape) list 
                 v.payload
           | None -> ())
         (Kava_types.tags union);
-      let fields = ("tag", Kava_types.Whole I64) :: List.rev !slots in
+      let fields = ("tag", tag_shape) :: List.rev !slots in
       Union_memo.replace union_records union fields;
       Fields_memo.replace record_unions fields union;
       fields
@@ -146,3 +153,17 @@ let compared_tag ~operator ~(tag_union : Ast.expression -> Kava_types.union opti
       | Some union when Kava_types.tagged_variant union tag <> None -> Some (union, tag)
       | _ -> None)
     | _ -> None
+
+(* The receiver a lowering reads for [side], one operand of `left operator
+   right`, when [side] is a union's tag read in a tag comparison
+   (compared_tag): the comparison reads the receiver's tag number, so the
+   tag read itself is never compiled as a value. None for any other side. *)
+let compared_tag_receiver ~operator ~(tag_union : Ast.expression -> Kava_types.union option) (left : Ast.expression) (right : Ast.expression)
+    (side : Ast.expression) : Ast.expression option =
+  match side with
+  | Member { receiver; key = "tag"; _ } when tag_union side <> None && compared_tag ~operator ~tag_union left right <> None -> Some receiver
+  | _ -> None
+
+(* What a lowering refuses, in its refusal's words, for a union's tag read
+   anywhere but a tag comparison. *)
+let tag_read_refusal = "a union's tag used as a string (compare it with a written tag, `u.tag === \"A\"`)"

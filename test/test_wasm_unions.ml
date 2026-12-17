@@ -60,6 +60,25 @@ let () =
   check_text "=== of a tag and a written tag compares their numbers" (tag_of Strict_equal) "Piece Word 1";
   check_text "near miss: < of a tag is no tag comparison" (tag_of Less) "none";
   check_text "near miss: a written tag no variant has is no tag comparison (tag_number is never asked of it)" (tag_written Strict_equal "Wurd") "none";
+  (* Which tag reads a lowering compiles (compared_tag_receiver): one side
+     of a tag comparison, read by its receiver; any other is refused. *)
+  let at : Lexer.source_position = { line = 1; column = 1; offset = 0; origin = Written } in
+  let k : Ast.expression = Name ("k", Global 0, at) in
+  let read : Ast.expression = Member { receiver = k; key = "tag"; position = at; span = { start_offset = 0; end_offset = 5 } } in
+  let read_union (e : Ast.expression) = match e with Member { receiver = Name ("k", _, _); key = "tag"; _ } -> Some piece_union | _ -> None in
+  let receiver_of operator left right side =
+    match Union_facts.compared_tag_receiver ~operator ~tag_union:read_union left right side with
+    | Some (Name (name, _, _)) -> name
+    | Some _ -> "another"
+    | None -> "none"
+  in
+  check_text "a tag read compared with a written tag is read by its receiver" (receiver_of Strict_equal read (Text "Word") read) "k";
+  check_text "either way round" (receiver_of Strict_not_equal (Text "Word") read read) "k";
+  check_text "near miss: the written tag's side is no tag read" (receiver_of Strict_equal read (Text "Word") (Text "Word")) "none";
+  check_text "near miss: a tag read in an order is not compiled there" (receiver_of Less read (Text "Word") read) "none";
+  check_text "near miss: a tag read beside a tag no variant has is not compiled there" (receiver_of Strict_equal read (Text "Wurd") read) "none";
+  check_text "the tag's type in every union record is Union_facts.tag_shape"
+    (string_of_bool (Kava_types.equal (List.assoc "tag" (Union_facts.record_fields piece_union)) Union_facts.tag_shape)) "true";
   check_text "a tag never meets an integer: a union's kind is no i64"
     (string_of_bool (Value_kind.equal (Option.get (Value_kind.of_shape (Union piece_union))) Value_kind.Integer)) "false";
   (* A literal's parts: the tag's number, the written fields, then 0s. *)
