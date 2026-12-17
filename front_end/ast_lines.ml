@@ -374,7 +374,8 @@ and print_form printer ~parent ~field (expression : Ast.expression) =
     let id = print_node printer ~parent ~field "ArrayLit" in
     print_elements printer ~parent:id ~field:"1" items;
     print_place printer ~parent:id ~field:"2" position
-  | Object_lit parts ->
+  | Object_lit (parts, _) ->
+    (* The Roc's ObjectLit carries no place, so its `{`'s is not printed. *)
     let id = print_node printer ~parent ~field "ObjectLit" in
     print_object_parts printer ~parent:id ~field:"1" parts
   | Unary { operator; operand; position; span = _ } ->

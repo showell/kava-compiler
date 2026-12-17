@@ -709,7 +709,7 @@ and primary parser : Ast.expression * state =
   | Punct "[" ->
     let items, after_items = expression_list after ~close:"]" ~what:"item" in
     (Ast.Array_lit (items, site), after_items)
-  | Punct "{" -> object_rest after
+  | Punct "{" -> object_rest after site
   | Punct "/" -> refuse_here parser "unsupported: regular expressions"
   | Punct "#" -> or_fault (refusal_here parser Private_names)
   | Punct "@" -> refuse_here parser "unsupported: decorators"
@@ -790,10 +790,10 @@ and new_callee parser : Ast.expression * state =
   let first, after = primary parser in
   more first after
 
-(* An object literal after its `{`. *)
-and object_rest parser : Ast.expression * state =
+(* An object literal after its `{`, which is at [site]. *)
+and object_rest parser site : Ast.expression * state =
   let rec more state parts =
-    if is_punct state "}" then (Ast.Object_lit (List.rev parts), next_state state)
+    if is_punct state "}" then (Ast.Object_lit (List.rev parts, site), next_state state)
     else
       let part, after =
         if is_punct state "..." then

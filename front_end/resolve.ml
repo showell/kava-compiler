@@ -167,13 +167,14 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
     | Template (texts, parts, places) -> up (Template (texts, Long_lists.map each parts, places))
     | Name (name, _, site) -> up (Name (name, slot scopes name, site))
     | Array_lit (items, position) -> up (Array_lit (Long_lists.map (element scopes) items, position))
-    | Object_lit parts ->
+    | Object_lit (parts, position) ->
       up
         (Object_lit
-           (parts |> Long_lists.map (fun (part : Ast.object_part) : Ast.object_part ->
+           ( parts |> Long_lists.map (fun (part : Ast.object_part) : Ast.object_part ->
                 match part with
                 | Field p -> Field { p with value = each p.value }
-                | Object_spread (spread, site) -> Object_spread (each spread, site))))
+                | Object_spread (spread, site) -> Object_spread (each spread, site)),
+             position ))
     | Unary unary -> up (Unary { unary with operand = each unary.operand })
     | Conditional (test, yes, no) -> up (Conditional (each test, each yes, each no))
     | Assign assign -> up (Assign { assign with target = target scopes assign.target; value = each assign.value })

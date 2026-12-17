@@ -38,7 +38,7 @@ let iter visit (statements_given : Ast.statement list) =
     | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ -> rest
     | Template (_, parts, _) -> List.fold_left (fun pending part -> An_expression part :: pending) rest parts
     | Array_lit (items, _) -> elements items rest
-    | Object_lit parts ->
+    | Object_lit (parts, _) ->
       List.fold_left
         (fun pending (part : Ast.object_part) -> match part with Field property -> An_expression property.value :: pending | Object_spread (inner, _) -> An_expression inner :: pending)
         rest parts

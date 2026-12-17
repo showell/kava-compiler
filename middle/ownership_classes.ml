@@ -18,7 +18,7 @@ let functions_by_number (tree : Ast.program) ~literal_methods =
         Hashtbl.replace found definition.number { statements = definition.statements; position = definition.position }
       | A_statement (Function_declaration { definition; _ }) ->
         Hashtbl.replace found definition.number { statements = definition.statements; position = definition.position }
-      | An_expression (Object_lit parts) ->
+      | An_expression (Object_lit (parts, _)) ->
         List.iter
           (fun (part : Ast.object_part) ->
             match part with Field { key; value = Function definition } -> literal_methods := (key, definition.number) :: !literal_methods | _ -> ())

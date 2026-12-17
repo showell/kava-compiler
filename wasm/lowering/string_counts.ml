@@ -201,7 +201,7 @@ let children (e : expression) : expression list =
   | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ -> []
   | Template (_, xs, _) -> xs
   | Array_lit (items, _) -> elements items
-  | Object_lit parts -> Long_lists.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) parts
+  | Object_lit (parts, _) -> Long_lists.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) parts
   | Unary { operand; _ } -> [ operand ]
   | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
   | Conditional (a, b, c) -> [ a; b; c ]
@@ -246,7 +246,7 @@ let rec scanned w (f : fn) (e : expression) =
    | Assign { target = To_member _ | To_index _; operator = Set; value; _ } -> taken w value
    | Assign { target = To_member _; operator = Combine _; _ } -> taken w e
    | Array_lit (items, _) -> List.iter (function Single x -> taken w x | Spread _ -> ()) items
-   | Object_lit parts -> List.iter (function Field { value; _ } -> taken w value | Object_spread _ -> ()) parts
+   | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> taken w value | Object_spread _ -> ()) parts
    | Call { callee = Member { key = "push" | "unshift"; _ }; arguments; _ } -> List.iter (function Single x -> taken w x | Spread _ -> ()) arguments
    | _ -> ());
   (match e with
@@ -478,7 +478,7 @@ and inner w (f : fn) (e : expression) =
   | None -> (
       match e with
       | Array_lit (items, _) -> List.iter (function Single x -> take x | Spread (x, _) -> use x) items
-      | Object_lit parts -> List.iter (function Field { value; _ } -> take value | Object_spread (x, _) -> use x) parts
+      | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> take value | Object_spread (x, _) -> use x) parts
       | Assign { target = To_member (r, _); operator = Set; value; _ } -> use r; take value
       | Assign { target = To_index { receiver; key; _ }; operator = Set; value; _ } -> use receiver; use key; take value
       | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> bound w f binding value

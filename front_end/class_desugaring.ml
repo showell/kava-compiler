@@ -288,7 +288,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
            Ast.Field { key = method_name; value = Function { (with_this method_definition) with form = Method } } :: parts)
          [] body.methods)
   in
-  let methods_table = Ast.Object_lit (Long_lists.append inherited_parts (Long_lists.append own_parts super_parts)) in
+  let methods_table = Ast.Object_lit (Long_lists.append inherited_parts (Long_lists.append own_parts super_parts), position) in
   let construct = { (with_this constructor) with name = None } in
   let parameters, binding, forwarded =
     match constructor.parameters.binding with

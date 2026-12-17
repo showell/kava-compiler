@@ -120,7 +120,7 @@ let early_calls_held (resolved : Resolve.resolved_program) =
       named_values := (binding, existence region) :: !named_values
     | Template (_, parts, _) -> next (Long_lists.map (value region) parts)
     | Array_lit (items, _) -> next (elements region items)
-    | Object_lit parts ->
+    | Object_lit (parts, _) ->
       next (Long_lists.map (fun (part : Ast.object_part) -> match part with Field { value = v; _ } -> value region v | Object_spread (source, _) -> value region source) parts)
     | Unary { operator = Type_of; operand = Name (name, Local { binding; _ }, position); _ } -> met region (Read_met { binding; name; position })
     | Unary { operand; _ } | Chain operand -> next [ value region operand ]

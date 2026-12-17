@@ -168,7 +168,7 @@ let holder_names ?(nth = 0) text ~owner form =
     | Call { arguments; callee; _ } -> walk_expression callee; List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) arguments
     | Member { receiver; _ } -> walk_expression receiver
     | Array_lit (items, _) -> List.iter (function Ast.Single a | Spread (a, _) -> walk_expression a) items
-    | Object_lit parts -> List.iter (function Ast.Field { value; _ } | Object_spread (value, _) -> walk_expression value) parts
+    | Object_lit (parts, _) -> List.iter (function Ast.Field { value; _ } | Object_spread (value, _) -> walk_expression value) parts
     | _ -> ()
   and walk_statement (s : Ast.statement) =
     match s with

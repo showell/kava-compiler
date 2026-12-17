@@ -304,6 +304,18 @@ let () =
   refused "const bs: boolean[] = [true, false];\nbs.sort((a, b) => (a ? 1 : 0) - (b ? 1 : 0));\nconsole.log(bs.length);"
     "a sort of anything but an array of numbers, integers, strings, arrays or objects";
   compiled "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const d: number = a - b;\n  return d;\n});\nconsole.log(xs.length);";
+  (* An object literal is refused at its `{` (q174: Object_lit carried no
+     place, so the refusal pointed at the comparator). *)
+  check_value "a comparator's object literal is refused at its `{`"
+    (match
+       Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing
+         "type P = { n: number };\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const p: P = { n: a };\n  return p.n - b;\n});\nconsole.log(xs.length);"
+     with
+     | Lowering_refused { what; position = Some at; _ } -> Printf.sprintf "%s (line %d, column %d)" what at.line at.column
+     | Lowering_refused { what; position = None; _ } -> what ^ " (no place)"
+     | Compiled _ -> "compiled"
+     | Kava_refused why -> "kava refused: " ^ why)
+    "a sort's comparator that writes an object (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals) (line 4, column 16)";
   refused "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const m: Map<string, i32> = new Map();\n  m.set(\"k\", 1);\n  return a - b;\n});\nconsole.log(xs.length);"
     "a sort's comparator that calls `new` (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
   (* Text_methods.is_remade, kava's fact, against the keys wasm's

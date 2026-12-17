@@ -120,7 +120,7 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
                     wrong
                       (Printf.sprintf "`...%s` copies items that can change, so %s would share them: build a new value from each"
                          (Expression_text.spelling spread) into) })
-    | Object_lit parts ->
+    | Object_lit (parts, _) ->
       let fields = match shape with Some (Record fields) -> Some fields | _ -> None in
       first_found parts (fun (part : Ast.object_part) ->
           match part with
@@ -268,7 +268,7 @@ let rec owned_result_call (code : Ast.expression) (flow : flow) : (string * Ast.
     | Some { result = { is_owned = true; _ }; _ } -> Some (called, code)
     | _ -> None)
   | Array_lit (items, _) -> List.find_map (fun (item : Ast.element) -> match item with Single tree -> owned_result_call tree flow | Spread _ -> None) items
-  | Object_lit parts ->
+  | Object_lit (parts, _) ->
     List.find_map (fun (part : Ast.object_part) -> match part with Field property -> owned_result_call property.value flow | Object_spread _ -> None) parts
   | Conditional (_, yes, no) | Logical (_, yes, no) -> (
     (* Either arm may give the value, as a derivation follows both. *)

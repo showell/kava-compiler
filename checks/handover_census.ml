@@ -170,7 +170,7 @@ let tree_facts (program : Ast.program) : tree_facts =
       | Chain inner -> expression ?into inner
       | Logical (_, left, right) -> expression left; expression right
       | Array_lit (items, _) -> arguments ~into:Stored items
-      | Object_lit parts ->
+      | Object_lit (parts, _) ->
         List.iter
           (fun (part : Ast.object_part) -> match part with Field p -> expression ~into:Stored p.value | Object_spread (s, _) -> expression s)
           parts

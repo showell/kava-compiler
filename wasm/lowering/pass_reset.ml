@@ -126,7 +126,7 @@ and plain_expression w (e : expression) =
   (match e with
    | Assign { target = To_member _ | To_index _; value; _ } -> kept value
    | Array_lit (items, _) -> List.iter (function Single x -> kept x | Spread _ -> ()) items
-   | Object_lit parts -> List.iter (function Field { value; _ } -> kept value | Object_spread _ -> ()) parts
+   | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> kept value | Object_spread _ -> ()) parts
    | Call { callee = Member { key = "push" | "unshift"; _ }; arguments; _ } -> List.iter (function Single x -> kept x | Spread _ -> ()) arguments
    | Call { callee = Member { receiver; key = "slice"; _ }; _ } when Node_kinds.natural w.facts receiver = Some (Value_kind.Array Kava_types.Text) -> met w Off_list
    | _ -> ());
@@ -147,7 +147,7 @@ and plain_expression w (e : expression) =
   | Update { target = To_name (_, Local _, _); _ } -> ()
   | Update { target = To_member (receiver, _); _ } -> expression w receiver
   | Array_lit (items, _) -> elements items
-  | Object_lit parts -> List.iter (function Field { value; _ } -> expression w value | Object_spread _ -> met w Off_list) parts
+  | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> expression w value | Object_spread _ -> met w Off_list) parts
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts.functions binding ->
       let _, (f : Program_facts.top_function) = B.find w.facts.functions binding in
       met w (Call f.definition.name);

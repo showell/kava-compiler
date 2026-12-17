@@ -89,7 +89,7 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
      | _ -> ());
     match e with
     | Array_lit (items, _) -> List.iter (function Ast.Single x -> new_value x | Spread _ -> ()) items
-    | Object_lit parts -> List.iter (function Ast.Field { value; _ } -> new_value value | Object_spread _ -> ()) parts
+    | Object_lit (parts, _) -> List.iter (function Ast.Field { value; _ } -> new_value value | Object_spread _ -> ()) parts
     | Conditional (_, yes, no) | Logical (_, yes, no) -> new_value yes; new_value no
     | _ -> ()
   in

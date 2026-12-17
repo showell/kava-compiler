@@ -126,7 +126,7 @@ let rec expr w ~recording (e : expression) live =
   | Call { callee = Member { receiver; _ }; arguments; _ } -> before_all (receiver :: elements arguments) live
   | Call { arguments; _ } | Optional_call { arguments; _ } -> before_all (elements arguments) live
   | Array_lit (items, _) -> before_all (elements items) live
-  | Object_lit parts ->
+  | Object_lit (parts, _) ->
       before_all (List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)) live
   | Chain inner -> expr w ~recording inner live
   | New _ when Map_forms.is_made e -> live
@@ -339,7 +339,7 @@ let subexpressions (e : expression) : expression list =
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ receiver; key ]
   | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } -> callee :: elements arguments
   | Array_lit (items, _) -> elements items
-  | Object_lit parts -> List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)
+  | Object_lit (parts, _) -> List.rev (List.fold_left (fun acc part -> match part with Field { value; _ } | Object_spread (value, _) -> value :: acc) [] parts)
   | Chain inner -> [ inner ]
   | Instance_of (a, b, _, _) -> [ a; b ]
 
@@ -376,7 +376,7 @@ let subexpressions (e : expression) : expression list =
 let fresh_parts t (whole : expression) : expression list =
   let rec made (e : expression) : expression list option =
     match Escapes.site_at t.escapes e, e with
-    | Some { form = Object_literal; _ }, Object_lit parts
+    | Some { form = Object_literal; _ }, Object_lit (parts, _)
       when List.for_all (function Field _ -> true | Object_spread _ -> false) parts -> all_made e
     | Some { form = Array_literal; _ }, Array_lit (items, _)
       when List.for_all (function Single _ -> true | Spread _ -> false) items -> all_made e

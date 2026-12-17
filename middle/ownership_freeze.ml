@@ -212,7 +212,7 @@ let root_handed ~(root : Binding.t) ~(argument_hold : Lexer.source_position -> K
       | A_statement (Declare (_, declarators)) -> List.iter (fun (d : Ast.declarator) -> Option.iter (fun init -> met init (Printf.sprintf "giving `%s` to a new name")) d.init) declarators
       | An_expression (Assign { target = To_name _; value; _ }) -> met value (Printf.sprintf "giving `%s` to another name")
       | An_expression (Array_lit (items, _)) -> List.iter (function Ast.Single x -> met x (Printf.sprintf "putting `%s` in an array") | Spread _ -> ()) items
-      | An_expression (Object_lit parts) -> List.iter (function Ast.Field { value; _ } -> met value (Printf.sprintf "putting `%s` in a record") | Object_spread _ -> ()) parts
+      | An_expression (Object_lit (parts, _)) -> List.iter (function Ast.Field { value; _ } -> met value (Printf.sprintf "putting `%s` in a record") | Object_spread _ -> ()) parts
       | An_expression (Call { arguments; _ }) | An_expression (Optional_call { arguments; _ }) ->
         List.iter
           (fun (argument : Ast.element) ->

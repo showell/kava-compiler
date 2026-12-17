@@ -158,7 +158,7 @@ and statement_returns_closure (code : Ast.statement) =
   let inside (block : Ast.block) = returns_closure block.statements in
   match code with
   | Return (Function _) -> true
-  | Return (Object_lit parts) -> List.exists (fun (part : Ast.object_part) -> match part with Field { value = Function _; _ } -> true | _ -> false) parts
+  | Return (Object_lit (parts, _)) -> List.exists (fun (part : Ast.object_part) -> match part with Field { value = Function _; _ } -> true | _ -> false) parts
   | If (_, yes, no) -> statement_returns_closure yes || statement_returns_closure no
   | While loop -> statement_returns_closure loop.body
   | For loop -> statement_returns_closure loop.body
@@ -410,7 +410,7 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
   | Undefined -> unknown (Named "undefined") Fits_no_type
   | Name (local, slot, at) -> Typing_reads.name_read state ~local ~slot ~at ~want
   | Array_lit (items, at) -> array_type state ~items ~at ~want ~is_kept:true
-  | Object_lit parts -> object_type state ~parts ~want
+  | Object_lit (parts, _) -> object_type state ~parts ~want
   | Unary { operator; operand; position; span } ->
     let known = unary state ~operator ~operand ~at:position ~span ~want in
     if known = Literal then State.literal_end_kept state ~bucket:position.offset code state.here;

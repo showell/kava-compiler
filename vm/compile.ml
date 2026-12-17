@@ -383,7 +383,7 @@ let rec is_pure (expression : Ast.expression) : bool =
 | Ast.Name (_, _, _) -> (true)
 | Ast.Template (_, parts, _) -> ((List.for_all is_pure parts))
 | Ast.Array_lit (items, _) -> ((List.for_all is_pure_element items))
-| Ast.Object_lit (parts) -> ((List.for_all (fun part ->
+| Ast.Object_lit (parts, _) -> ((List.for_all (fun part ->
 (match part with
 | Ast.Field (p) -> ((is_pure ((p : Ast.property).value)))
 | Ast.Object_spread (spread, _) -> ((is_pure (spread))))) parts))
@@ -750,7 +750,7 @@ let done_ = (singles (state) (items)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do ((Bytecode.Make_array { count = (List.length (items)); at = at }))))))
 end))
 end)
-| Ast.Object_lit (parts) -> (begin
+| Ast.Object_lit (parts, _) -> (begin
 let state' = ref (state) in
 let ops' = ref ((Emitted_ops.of_list [ Do (Bytecode.New_object) ])) in
 List.iter (fun part ->

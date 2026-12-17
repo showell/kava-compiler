@@ -269,7 +269,7 @@ let rec add_source_text (buffer : Buffer.t) (expression : Ast.expression) : unit
   | Ast.Boolean truth -> add (if truth then "true" else "false")
   | Ast.Null -> add "null"
   | Ast.Undefined -> add "undefined"
-  | Ast.Object_lit [] -> add "{}"
+  | Ast.Object_lit ([], _) -> add "{}"
   | Ast.Object_lit _ -> add "{(intermediate value)}"
   | Ast.Array_lit (items, _) ->
     add "[";

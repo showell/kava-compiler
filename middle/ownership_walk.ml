@@ -564,7 +564,7 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
     let part_handling = if List.exists (fun text -> text <> "") texts then Lent else Kept in
     List.fold_left (fun flow part -> expression part part_handling flow) flow parts
   | Array_lit (items, _) -> elements items (Moved Stored) flow
-  | Object_lit parts ->
+  | Object_lit (parts, _) ->
     List.fold_left
       (fun flow (part : Ast.object_part) ->
         match part with

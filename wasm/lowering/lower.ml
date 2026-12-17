@@ -2021,7 +2021,7 @@ and slots ctx ~kind (e : expression) : slots =
    receiver's; a conditional's arm's, into new locals. *)
 and flat_lowered ctx ~kind (e : expression) : slots =
   match e with
-  | Object_lit parts ->
+  | Object_lit (parts, _) ->
       let parts = Union_facts.literal_parts (object_fields kind) parts in
       let values =
         Long_lists.map
@@ -2171,7 +2171,7 @@ and known ctx ~kind e =
         local_get ctx m
       end;
       site_kept ctx e
-  | Object_lit parts, Object _ when not (Value_records.is_flat_literal ctx.shared.values e) -> object_made ctx kind parts; site_kept ctx e
+  | Object_lit (parts, _), Object _ when not (Value_records.is_flat_literal ctx.shared.values e) -> object_made ctx kind parts; site_kept ctx e
   (* An integer literal in a number's place: its widening folded, the
      double itself (exact: kava's integers are inside ±(2^53 - 1)). *)
   | (Number _ | Unary { operator = Negate; operand = Number _; _ }), Value_kind.Number
@@ -2741,7 +2741,7 @@ let printed ctx arguments =
    another of its bindings is nothing. *)
 let scalar_bound ctx binding (v : expression) =
   match v, scalar_site ctx binding with
-  | Object_lit parts, Some n ->
+  | Object_lit (parts, _), Some n ->
       let kind = binding_kind_known ctx binding in
       let parts = Union_facts.literal_parts (object_fields kind) parts in
       List.iter

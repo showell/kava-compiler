@@ -34,7 +34,7 @@ module Node_table = Hashtbl.Make (struct
     | Index { position; _ } | Call { position; _ } | Assign { position; _ } ->
         Some position
     | (Object_lit _ | Conditional _) when depth = 0 -> None
-    | Object_lit parts ->
+    | Object_lit (parts, _) ->
         List.fold_left
           (fun found (part : Ast.object_part) ->
             match found, part with

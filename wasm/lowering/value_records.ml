@@ -199,7 +199,7 @@ let expression_parts w (current : Binding.t option) (e : expression) =
       placed w pushed (Held_item (item_kind facts receiver))
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem facts.functions binding ->
       List.iteri (fun i (a : element) -> match a with Single x -> placed w x (Argument (binding, i)) | Spread _ -> ()) arguments
-  | Object_lit parts -> List.iter (function Field { key; value } -> placed w value (Field_of (e, key)) | Object_spread _ -> ()) parts
+  | Object_lit (parts, _) -> List.iter (function Field { key; value } -> placed w value (Field_of (e, key)) | Object_spread _ -> ()) parts
   | Array_lit (items, _) ->
       let item = match Node_kinds.natural facts e with Some (Value_kind.Array item) -> Value_kind.of_shape item | _ -> None in
       List.iter
@@ -233,7 +233,7 @@ let array_uses w (e : expression) =
   | Member { receiver; key = "length"; _ } -> array_allowed w receiver
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem w.facts_w.functions binding ->
       List.iter (function Single x -> array_allowed w x | Spread _ -> ()) arguments
-  | Object_lit parts -> List.iter (function Field { value; _ } -> array_allowed w value | Object_spread _ -> ()) parts
+  | Object_lit (parts, _) -> List.iter (function Field { value; _ } -> array_allowed w value | Object_spread _ -> ()) parts
   | Array_lit (items, _) -> List.iter (function Single x -> array_allowed w x | Spread _ -> ()) items
   | Conditional (_, yes, no) -> array_allowed w yes; array_allowed w no
   | _ -> ()
@@ -318,7 +318,7 @@ let visit w current (node : Tree_nodes.node) =
       end
       else (
         match e with
-        | Object_lit parts when not (Nodes.mem w.w.places e) ->
+        | Object_lit (parts, _) when not (Nodes.mem w.w.places e) ->
             (* A literal in a place that gives it no type: its set by its keys. *)
             let names = List.filter_map (function Field { key; _ } -> Some key | Object_spread _ -> None) parts in
             referenced w (Record_layout.key names) "a literal in a place the allow-list doesn't name"

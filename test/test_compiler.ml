@@ -123,7 +123,7 @@ let () =
     (match class_declarators "class A { m(x) {} }" with
      | [ table; _; _ ] -> (
        match table.init with
-       | Some (Object_lit [ Field { value = Function { parameters = { names = [ this; x ]; _ }; _ }; _ } ]) ->
+       | Some (Object_lit ([ Field { value = Function { parameters = { names = [ this; x ]; _ }; _ }; _ } ], _)) ->
          this.position.origin = Desugared && x.position = { line = 1; column = 13; offset = 12; origin = Written }
        | _ -> false)
      | _ -> false);

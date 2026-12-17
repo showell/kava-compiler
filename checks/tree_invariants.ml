@@ -71,7 +71,7 @@ let rec expression (v : visitor) (e : Ast.expression) =
          token invariants hold them. *)
       | Template (_, parts, _) -> Long_lists.map each parts
       | Array_lit (elements, position) -> at position; Long_lists.map (element v) elements
-      | Object_lit parts ->
+      | Object_lit (parts, _) ->
         Long_lists.map
           (fun (part : Ast.object_part) ->
             match part with Field { value; _ } -> each value | Object_spread (source, position) -> Work (fun () -> at position; [ each source ]))
@@ -345,7 +345,7 @@ let operands (e : Ast.expression) : Ast.expression list =
   | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ -> []
   | Template (_, parts, _) -> parts
   | Array_lit (elements, _) -> element_values elements
-  | Object_lit parts -> Long_lists.map (fun (part : Ast.object_part) -> match part with Field { value; _ } -> value | Object_spread (source, _) -> source) parts
+  | Object_lit (parts, _) -> Long_lists.map (fun (part : Ast.object_part) -> match part with Field { value; _ } -> value | Object_spread (source, _) -> source) parts
   | Unary { operand; _ } -> [ operand ]
   | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> [ left; right ]
   | Conditional (test, yes, no) -> [ test; yes; no ]
@@ -612,7 +612,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
        | Punct "." -> placed (i - 1) (i + 1)
        | _ -> broken "F6: a name at %d:%d sits at no name and no static member's `.`" position.line position.column)
     | Array_lit (_, position) -> if position.origin = Desugared then Unwritten else let i = token_index "an array" position in placed i (bracket_partner "an array" i)
-    | Object_lit _ -> Unplaced
+    | Object_lit (_, position) -> if position.origin = Desugared then Unwritten else let i = token_index "an object" position in placed i (bracket_partner "an object" i)
     | Function definition when definition.position.origin = Desugared -> Unwritten
     | Function definition ->
       let body = if Array.length operands = 1 then Some (operands.(0), extents.(0)) else None in
@@ -1001,7 +1001,7 @@ let check_bindings (resolved : Resolve.resolved_program) =
         | Name (name, s, _) -> slot stack name s; []
         | Template (_, parts, _) -> Long_lists.map each parts
         | Array_lit (elements, _) -> Long_lists.map (element stack) elements
-        | Object_lit parts -> Long_lists.map (fun (part : Ast.object_part) -> match part with Field { value; _ } -> each value | Object_spread (source, _) -> each source) parts
+        | Object_lit (parts, _) -> Long_lists.map (fun (part : Ast.object_part) -> match part with Field { value; _ } -> each value | Object_spread (source, _) -> each source) parts
         | Unary { operand; _ } -> [ each operand ]
         | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> [ each left; each right ]
         | Conditional (test, yes, no) -> [ each test; each yes; each no ]
@@ -1150,7 +1150,7 @@ let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) 
           Hashtbl.replace declared_functions f.number f;
           if f.form = Ordinary && not (takes_this f) then own_met true name f
         | _, Some (Function f) -> Hashtbl.replace declared_functions f.number f
-        | _, Some (Object_lit parts) ->
+        | _, Some (Object_lit (parts, _)) ->
           List.iter
             (fun (part : Ast.object_part) -> match part with Field { key; value = Function f } when f.form = Method && takes_this f -> own_met false key f | _ -> ())
             parts

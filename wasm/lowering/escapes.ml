@@ -109,9 +109,9 @@ module Ints = struct
     g.length <- g.length + 1
 end
 
-(* A table keyed by the node itself, for object literals, which carry no
-   place of their own (a finding for the front end: Object_lit has no
-   position). *)
+(* A table keyed by the node itself, for object literals: a class's
+   methods table, which the desugaring builds, carries its class keyword's
+   place, which other nodes share. *)
 module Physical = Hashtbl.Make (struct
   type t = Ast.expression
   let equal = ( == )
@@ -549,14 +549,14 @@ and plain_value st u (e : expression) : int option =
         items;
       Some n
   (* A literal kept as slots: no site, no heap value; its values walked. *)
-  | Object_lit parts when Value_records.is_flat_literal st.values e ->
+  | Object_lit (parts, _) when Value_records.is_flat_literal st.values e ->
       List.iter
         (function
           | Field { value = item; _ } -> ignore (value st u item); plain st item Use_stored
           | Object_spread (_, p) -> refused_form (Printf.sprintf "a spread (line %d)" p.line))
         parts;
       None
-  | Object_lit parts ->
+  | Object_lit (parts, _) ->
       let keys = List.rev (List.fold_left (fun keys part -> match part with Field { key; _ } -> key :: keys | Object_spread _ -> keys) [] parts) in
       let n = site st u Object_literal ~position:None e ~keys in
       List.iter

@@ -90,7 +90,7 @@ let class_functions (declarators : Ast.declarator list) positions =
     (fun (declarator : Ast.declarator) ->
       match declarator.init with
       | Some (Function definition) -> add definition
-      | Some (Object_lit parts) -> List.iter (fun (part : Ast.object_part) -> match part with Field { value = Function definition; _ } -> add definition | _ -> ()) parts
+      | Some (Object_lit (parts, _)) -> List.iter (fun (part : Ast.object_part) -> match part with Field { value = Function definition; _ } -> add definition | _ -> ()) parts
       | _ -> ())
     declarators
 

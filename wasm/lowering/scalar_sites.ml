@@ -75,7 +75,7 @@ let children (e : expression) : expression list =
   | Number _ | Text _ | Boolean _ | Null | Undefined | Name _ | Function _ -> []
   | Template (_, xs, _) -> xs
   | Array_lit (items, _) -> elements items
-  | Object_lit parts -> Long_lists.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) parts
+  | Object_lit (parts, _) -> Long_lists.map (function Field { value; _ } -> value | Object_spread (x, _) -> x) parts
   | Unary { operand; _ } -> [ operand ]
   | Binary { left; right; _ } | Logical (_, left, right) -> [ left; right ]
   | Conditional (a, b, c) -> [ a; b; c ]
@@ -188,7 +188,7 @@ type t = {
 
 let literal_keys (e : expression) =
   match e with
-  | Object_lit parts ->
+  | Object_lit (parts, _) ->
       if List.exists (function Object_spread _ -> true | Field _ -> false) parts then None
       else Some (List.filter_map (function Field { key; _ } -> Some key | Object_spread _ -> None) parts)
   | _ -> None
@@ -261,7 +261,7 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
         && (List.exists
               (fun s ->
                 match s with
-                | Object_lit parts -> List.exists (function Field { key; value } -> List.mem key keys && not (Constant_texts.is_constant value) | Object_spread _ -> true) parts
+                | Object_lit (parts, _) -> List.exists (function Field { key; value } -> List.mem key keys && not (Constant_texts.is_constant value) | Object_spread _ -> true) parts
                 | _ -> true)
               sites
            || List.exists (fun (k, v) -> List.mem k keys && not (Constant_texts.is_constant v)) (Option.value ~default:[] (B.find_opt w.field_values b)))

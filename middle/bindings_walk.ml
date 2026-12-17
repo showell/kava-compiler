@@ -283,7 +283,7 @@ let facts (resolved : Resolve.resolved_program) =
     | Template (_, parts, _) -> next (expressions parts)
     | Name (name, slot, position) -> name_met name position; name_placed st slot position; globals_met name slot position
     | Array_lit (items, _) -> next (elements items)
-    | Object_lit parts ->
+    | Object_lit (parts, _) ->
       next
         (Long_lists.map
               (fun (part : Ast.object_part) ->

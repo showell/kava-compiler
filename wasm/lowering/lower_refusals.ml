@@ -382,7 +382,7 @@ and plain_expression facts own ~at (e : expression) =
   | Assign { target = To_index { receiver; key; position = bracket_at; _ }; operator = Set; value; _ } ->
       item_stored facts own ~at ~receiver ~key ~value ~bracket_at
   | Null | Undefined -> refuse "null or undefined" at
-  | Object_lit parts ->
+  | Object_lit (parts, _) ->
       List.iter
         (function
           | Field { value; _ } -> expression facts own ~at value
@@ -685,7 +685,7 @@ and comparator_checked facts (comparator : declared_function) =
       | Template (_, _, position :: _) -> refused "writes a template (it allocates)" (Some position)
       | Template (_, _, []) -> refused "writes a template (it allocates)" (Some f.position)
       | Array_lit (_, position) -> refused "writes an array (it allocates)" (Some position)
-      | Object_lit _ -> refused "writes an object (it allocates)" (Some f.position)
+      | Object_lit (_, position) -> refused "writes an object (it allocates)" (Some position)
       | Assign { target = To_name (_, Local { binding; _ }, _); value; position; operator; _ } when is_own binding ->
           if operator = Combine Add && Program_facts.binding_kind facts binding = Some Value_kind.Text then
             refused "joins strings (it allocates)" (Some position);
