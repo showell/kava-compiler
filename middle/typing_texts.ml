@@ -214,7 +214,8 @@ let fix (known : Known.known) fitting =
       "a pattern's names have no type: read the part from the typed value " ^ "itself, a field `<value>." ^ named ^ "` or an item `<array>[i]`"
     (* A Map or a Set made with no type, read through the local that holds
        it: the local is typed where it is declared, which types the source
-       made there. Annotating the `new` itself is no kava (q174). *)
+       made there (q174). The `new` may carry its type instead,
+       `new Map<K, V>(...)`. *)
     | Unproved_instance when is_collection_place && is_local_name fitting.text ->
       "type `" ^ fitting.text ^ "` where it is declared: `let " ^ fitting.text ^ ": " ^ target ^ " = ...`"
     | _ when convert <> "" -> "convert it to its type where it comes from: `" ^ convert ^ "(...)` " ^ "of a number, or annotate its source as `" ^ target ^ "`"

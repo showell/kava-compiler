@@ -101,6 +101,8 @@ let proved_tables (reader : Reader_facts.t) (state : State.t) flat =
 let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~written_methods ~loans ~bare_items classes =
   let typed_names = Hashtbl.create 16 in
   List.iter (fun (typed : Reader_facts.typed_name) -> Hashtbl.replace typed_names typed.name_offset typed.shape) reader.typed_names;
+  let typed_makes = Hashtbl.create 8 in
+  List.iter (fun (made : Reader_facts.typed_make) -> Hashtbl.replace typed_makes made.made_offset made.shape) reader.typed_makes;
   let signatures = Hashtbl.create 16 in
   List.iter
     (fun (signature : Reader_facts.signature) ->
@@ -110,8 +112,8 @@ let walked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) ~writ
     Long_lists.map (fun (expected : Reader_facts.expected) -> (Reader_facts.expect_span reader expected, (Tokens.get reader.tokens expected.keyword).position)) reader.expects
   in
   let state =
-    State.start ~tokens:reader.tokens ~classes ~typed_names ~signatures ~expect_spans:(Long_lists.map fst expects)
-      ~is_typed_program:(reader.typed_names <> [] || reader.signatures <> []) ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
+    State.start ~tokens:reader.tokens ~classes ~typed_names ~typed_makes ~signatures ~expect_spans:(Long_lists.map fst expects)
+      ~is_typed_program:(reader.typed_names <> [] || reader.typed_makes <> [] || reader.signatures <> []) ~written_methods ~power_literals:(power_literals reader) ~loans ~bare_items
   in
   Typing_walk.program state resolved.tree;
   let flat = flattened state in

@@ -193,6 +193,7 @@ oracles/wasm/extra/map-get-missing-inlined.kava	1 traps: 1 checked, 0 kept, 0 el
 oracles/wasm/extra/map-memory-drop.kava	8 traps: 4 checked, 0 kept, 4 elided
 oracles/wasm/extra/map-number-values.kava	11 traps: 9 checked, 1 kept, 1 elided
 oracles/wasm/extra/map-set-value-order.kava	4 traps: 3 checked, 0 kept, 1 elided
+oracles/wasm/extra/map-type-arguments.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/extra/math-constants-division.kava	3 traps: 1 checked, 1 kept, 1 elided
 oracles/wasm/extra/math-integers.kava	7 traps: 5 checked, 1 kept, 1 elided
 oracles/wasm/extra/math-round-edges.kava	0 traps: 0 checked, 0 kept, 0 elided

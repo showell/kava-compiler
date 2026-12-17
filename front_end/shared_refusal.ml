@@ -8,8 +8,9 @@
    - Private_names: `#` starting an expression or after `.` (a class's
      `#` member has its own text);
    - Colon_expected: an object literal's or pattern's property;
-   - New_type_arguments: a `<` right after `new Name`, in the parser
-     and in kava's reader (middle/reader_grammar.ml), which reads first.
+   - New_type_arguments: a `<` right after `new Name` the parser meets:
+     only in plain JavaScript, since kava's reader reads first and cuts a
+     Map's or a Set's type argument (Reader_annotations.made_type).
    The module's name says less than this (not every site is a property);
    it is held for the owner. *)
 
@@ -22,4 +23,4 @@ let refusal_text (refusal : t) =
   | Computed_names -> "unsupported: computed property names"
   | Private_names -> "unsupported: private names"
   | Colon_expected -> "expected `:` after a property's name"
-  | New_type_arguments -> "a type argument on `new` isn't read: declare the binding's type instead, `const s: Set<i64> = new Set([...])`"
+  | New_type_arguments -> "a type argument on `new` is kava's, read in a .kava file; JavaScript reads `new Set<i64>(xs)` as the comparisons `(new Set < i64) > (xs)`"

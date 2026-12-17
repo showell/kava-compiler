@@ -9,6 +9,15 @@
    is a fact for it; any other is drafted. *)
 val annotation : Reader_state.t -> is_proved:bool -> Check_texts.typed
 
+(* At the `Map` or `Set` of `new Map<K, V>(...)`: its type argument read
+   as the type it is made as, deleted in both modes, and a fact for the
+   typing pass in ordinary code (drafted in any other); the reader past it.
+   A class named [made] takes none: refused at its `<`. *)
+val made_type : Reader_state.t -> made:string -> unit
+
+(* The refusal of a type argument on `new` for a class. *)
+val class_type_argument_refusal : string -> string
+
 (* A function's parameters and result recorded for the typing pass when any
    has a type, by the token its function starts at. *)
 val add_signature : Reader_state.t -> site:Tokens.index -> parameters:Check_texts.parameter list -> result:Check_texts.result_type -> unit

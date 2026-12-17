@@ -44,6 +44,7 @@ type t = {
   tokens : Tokens.t;
   classes : Class_table.t;
   typed_names : (int, Kava_types.shape) Hashtbl.t;
+  typed_makes : (int, Kava_types.shape) Hashtbl.t;  (* each `new Map<K, V>` or `new Set<T>`'s type, by its `Map`'s or `Set`'s offset *)
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
   expect_spans : Edits.span array;  (* sorted by start; the spans never overlap *)
   is_typed_program : bool;
@@ -83,6 +84,7 @@ val start :
   tokens:Tokens.t ->
   classes:Class_table.t ->
   typed_names:(int, Kava_types.shape) Hashtbl.t ->
+  typed_makes:(int, Kava_types.shape) Hashtbl.t ->
   signatures:(int, Typing_shapes.function_types) Hashtbl.t ->
   expect_spans:Edits.span list ->
   is_typed_program:bool ->

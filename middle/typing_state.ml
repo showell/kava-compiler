@@ -26,6 +26,7 @@ type t = {
   tokens : Tokens.t;
   classes : Class_table.t;
   typed_names : (int, Kava_types.shape) Hashtbl.t;
+  typed_makes : (int, Kava_types.shape) Hashtbl.t;  (* each `new Map<K, V>` or `new Set<T>`'s type, by its `Map`'s or `Set`'s offset *)
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
   expect_spans : Edits.span array;  (* sorted by start; the spans never overlap *)
   is_typed_program : bool;
@@ -62,7 +63,7 @@ type t = {
   mutable has_unions : bool;  (* the program writes a union type: narrowing reads no test otherwise *)
 }
 
-let start ~tokens ~classes ~typed_names ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals ~loans ~bare_items =
+let start ~tokens ~classes ~typed_names ~typed_makes ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals ~loans ~bare_items =
   let table offsets =
     let found = Hashtbl.create 8 in
     List.iter (fun offset -> Hashtbl.replace found offset ()) offsets;
@@ -70,7 +71,7 @@ let start ~tokens ~classes ~typed_names ~signatures ~expect_spans ~is_typed_prog
   in
   let expect_spans = Array.of_list expect_spans in
   Array.stable_sort (fun (a : Edits.span) (b : Edits.span) -> compare a.start b.start) expect_spans;
-  { tokens; classes; typed_names; signatures; expect_spans; is_typed_program; written_methods; power_literals;
+  { tokens; classes; typed_names; typed_makes; signatures; expect_spans; is_typed_program; written_methods; power_literals;
     bindings = Hashtbl.create 64; placed = Hashtbl.create 8; declared_places = Hashtbl.create 64; bodies = Hashtbl.create 16;
     literal_given = Hashtbl.create 8; closure_makers = Hashtbl.create 8; untyped_bodies = Hashtbl.create 8; valueless_settled = Hashtbl.create 8; parameter_counts = Hashtbl.create 16; discarded_call = None; expects_met = Hashtbl.create 8; frames = []; findings = [];
     here = { line = 1; column = 1; offset = 0; origin = Written }; here_moves = 0; in_class = None; declared = []; facts = Typing_facts.nothing_proved;

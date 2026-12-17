@@ -339,8 +339,9 @@ let () =
   check_outcome "extends of a class declared in a block that has ended" "{ class A {} } class B extends A {}" ("1:32 " ^ out_of_scope);
   check_outcome "extends of a class declared earlier in the same scope" "function f() { class A {} class B extends A {} }" "parsed";
   check_outcome "extends of a class declared earlier in an enclosing scope" "class A {} function f() { class B extends A {} }" "parsed";
-  (* A type argument on `new` (the port's own refusal), at its `<`. *)
-  let type_argument = "a type argument on `new` isn't read: declare the binding's type instead, `const s: Set<i64> = new Set([...])`" in
+  (* A type argument on `new` in plain JavaScript (the port's own refusal),
+     at its `<`; kava's reader reads a Map's or a Set's first. *)
+  let type_argument = "a type argument on `new` is kava's, read in a .kava file; JavaScript reads `new Set<i64>(xs)` as the comparisons `(new Set < i64) > (xs)`" in
   check_outcome "a type argument on new" "const s = new Set<i64>([1]);" ("1:18 " ^ type_argument);
   check_outcome "new's instance compared, in parentheses" "const b = (new Set) < 3;" "parsed";
   check_outcome "new's instance compared, after its arguments" "const b = new Set() < 3;" "parsed";

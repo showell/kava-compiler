@@ -193,6 +193,7 @@ oracles/wasm/extra/map-get-missing-inlined.kava	21358 bytes, md5 1f6f17c64949809
 oracles/wasm/extra/map-memory-drop.kava	21714 bytes, md5 fd438a7b51a7bac48431db86a6b6a74d
 oracles/wasm/extra/map-number-values.kava	24715 bytes, md5 6db4d9e130182dcc1cc04ed731350306
 oracles/wasm/extra/map-set-value-order.kava	22080 bytes, md5 1e024a01d136ec7dbb44d91dee1caa08
+oracles/wasm/extra/map-type-arguments.kava	23742 bytes, md5 d4be4a7c7a074a9885fea1e0030d9565
 oracles/wasm/extra/math-constants-division.kava	13784 bytes, md5 db83e16e387fbd4319bff8cf7a665303
 oracles/wasm/extra/math-integers.kava	14701 bytes, md5 d25708c067c3831b6e674fcd79de3ea3
 oracles/wasm/extra/math-round-edges.kava	14270 bytes, md5 8eea7034fb3ebaa194b87bf9f92feb16

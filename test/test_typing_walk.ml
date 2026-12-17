@@ -427,17 +427,33 @@ let () =
   same_text "near miss: the Set made empty, each item converted and added, is read"
     (outcome "const xs: i32[] = [1];\nconst s: Set<i64> = new Set();\nfor (const x of xs) {\n  s.add(toI64(x));\n}\nconsole.log(s.size);\n") "ok"
 
-(* ---- A type argument on `new`: refused at its `<` by kava's reader, which
-   reads first, where JavaScript would read comparisons; the parser's own
-   refusal is planted in test_compiler.ml. ---- *)
+(* ---- A type argument on `new` (Steve 12-17: kava matches TypeScript
+   here): `new Map<K, V>(...)` and `new Set<T>(...)` are made as the type
+   written, at a typed place or none; a class's `new` takes none; the
+   parser's own refusal, for plain JavaScript, is planted in
+   test_compiler.ml. ---- *)
 let () =
-  let text = "a type argument on `new` isn't read: declare the binding's type instead, `const s: Set<i64> = new Set([...])`" in
-  same_text "the refusal's text" (Shared_refusal.refusal_text New_type_arguments) text;
-  let refused column = "kava: " ^ text ^ " (line 1, column " ^ column ^ ")" in
-  same_text "a Set's type argument on `new` is refused" (outcome "const s = new Set<i64>([\"a\"]);\nconsole.log(s.has(1));\n") (refused "18");
-  same_text "a Map's type arguments on `new` are refused" (outcome "const m = new Map<string, i64>();\nm.set(\"a\", \"b\");\nconsole.log(m.size);\n") (refused "18");
-  same_text "a type argument at a typed place is refused" (outcome "const s: Set<i64> = new Set<i64>([1]);\nconsole.log(s.size);\n") (refused "28");
-  same_text "near miss: the fix, the binding's type declared, is read" (outcome "const s: Set<i64> = new Set([1, 2]);\nconsole.log(s.has(1));\n") "ok";
+  same_text "the parser's refusal names JavaScript's reading" (Shared_refusal.refusal_text New_type_arguments)
+    "a type argument on `new` is kava's, read in a .kava file; JavaScript reads `new Set<i64>(xs)` as the comparisons `(new Set < i64) > (xs)`";
+  same_text "a Map made with its type, held by an untyped local, is read"
+    (outcome "const m = new Map<string, i64>();\nm.set(\"a\", 1);\nconsole.log(m.size);\n") "ok";
+  same_text "a Set made with its type from items in place is read" (outcome "const s = new Set<i64>([1, 2]);\nconsole.log(s.has(1));\n") "ok";
+  same_text "the same type at a typed place is read" (outcome "const s: Set<i64> = new Set<i64>([1]);\nconsole.log(s.size);\n") "ok";
+  same_text "a typed make passed to a typed parameter is read"
+    (outcome "function count(m: Map<i64, i64>): i64 {\n  return m.size;\n}\nconsole.log(count(new Map<i64, i64>()));\n") "ok";
+  same_text "another type at a typed place is refused, naming the type written"
+    (outcome "const m: Map<i64, i64> = new Map<string, i64>();\nconsole.log(m.size);\n")
+    "kava: type: `new Map()` is Map<string, i64>, and `m` is Map<i64, i64>: type `m` as `Map<string, i64>` (line 1, column 26)";
+  same_text "a typed make's items are held to its type"
+    (outcome "const s = new Set<i64>([\"a\"]);\nconsole.log(s.size);\n")
+    "kava: type: `\"a\"` is string, and the Set<i64>'s item is i64: type the Set<i64>'s item as `string` (line 1, column 7)";
+  same_text "a typed make's methods are held to its type"
+    (outcome "const m = new Map<string, i64>();\nm.set(\"a\", \"b\");\nconsole.log(m.size);\n")
+    "kava: type: `\"b\"` is string, and the Map<string, i64>'s value is i64: type the Map<string, i64>'s value as `string` (line 2, column 6)";
+  same_text "a class's type argument on `new` is refused at its `<`"
+    (outcome "class C {\n  n: i64 = 0;\n}\nconst c = new C<i64>();\nconsole.log(c.n);\n")
+    "kava: a type argument on `new` is read for `Map` and `Set`; an instance of `C` has its class's type, so write `new C(...)` (line 4, column 16)";
+  same_text "near miss: the class's `new` with none is read" (outcome "class C {\n  n: i64 = 0;\n}\nconst c = new C();\nconsole.log(c.n);\n") "ok";
   same_text "near miss: the comparison in parentheses is read as JavaScript reads it" (outcome "const b = (new Set()) < 3;\nconsole.log(b);\n") "ok";
   same_text "near miss: at a typed place, the comparison is typing's to refuse" (outcome "const b: boolean = (new Set()) < 3;\nconsole.log(b);\n")
     "kava: type: `new Set()` and `3` are compared, but `new Set()` has no proved type: annotate where it comes from with its type (line 1, column 32)"

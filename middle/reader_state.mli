@@ -50,6 +50,7 @@ type building = {
   drafted : Reader_facts.draft list;
   contracted_functions : Reader_facts.contracted list;
   typed_names : Reader_facts.typed_name list;
+  typed_makes : Reader_facts.typed_make list;
   signatures : Reader_facts.signature list;
   typed_parameters : Reader_facts.typed_parameter list;
   typed_fields : Reader_facts.typed_field list;

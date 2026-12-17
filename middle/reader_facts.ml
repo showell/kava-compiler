@@ -114,6 +114,10 @@ type contracted = {
 (* A typed `let` or `const`, by its name's offset. *)
 type typed_name = { name_offset : int; shape : Kava_types.shape; written : string }
 
+(* A Map or a Set made with its type written, `new Map<K, V>(...)`, by its
+   `Map`'s or `Set`'s offset: the type it is made as. *)
+type typed_make = { made_offset : int; shape : Kava_types.shape; written : string }
+
 type signed_parameter = { name : Check_texts.parameter_name; shape : Check_texts.parameter_type; is_rest : bool }
 
 type signed_result = Typed_result of Check_texts.typed | Void_result | Untyped_result
@@ -169,6 +173,7 @@ type t = {
   drafted : draft list;
   contracted_functions : contracted list;
   typed_names : typed_name list;
+  typed_makes : typed_make list;
   signatures : signature list;
   typed_parameters : typed_parameter list;
   typed_fields : typed_field list;

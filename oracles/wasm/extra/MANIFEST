@@ -73,6 +73,7 @@ map-get-missing-inlined.kava
 map-memory-drop.kava
 map-number-values.kava
 map-set-value-order.kava
+map-type-arguments.kava
 math-constants-division.kava
 math-integers.kava
 math-round-edges.kava

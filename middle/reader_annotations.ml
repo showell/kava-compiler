@@ -2,6 +2,10 @@
 
 module S = Reader_state
 
+(* A type argument on `new C` for a class: refused at its `<`. *)
+let class_type_argument_refusal made =
+  "a type argument on `new` is read for `Map` and `Set`; an instance of `" ^ made ^ "` has its class's type, so write `new " ^ made ^ "(...)`"
+
 let annotation st ~is_proved : Check_texts.typed =
   let at = S.at st in
   let read = match Type_syntax.shape_at (S.tokens st) (Tokens.next at) with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
@@ -13,6 +17,29 @@ let annotation st ~is_proved : Check_texts.typed =
     S.record st (fun b -> { b with drafted = { addition = Type_annotation { written }; index = at } :: b.drafted });
   S.set_place st read.next;
   { shape; written }
+
+(* `new Map<K, V>(...)` or `new Set<T>(...)`, the reader at the `Map` or
+   `Set`: the type it is made as, read as the type `Map<K, V>` written
+   there is (Type_syntax), its type argument deleted in both modes, and the
+   reader past it. In ordinary code it is a fact for the typing pass; in a
+   ghost's or a clause's code it is drafted, as an annotation there is. Any
+   other class takes no type argument: its instance's type is its class. *)
+let made_type st ~made =
+  let at = S.at st in
+  match made with
+  | "Map" | "Set" ->
+    let read = match Type_syntax.shape_at (S.tokens st) at with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
+    (match read.shape with Map_of _ | Set_of _ -> () | _ -> S.refuse_at st read.next ("expected `(` after `new " ^ made ^ "`'s type argument"));
+    let shape = Type_aliases.resolved (S.aliases st) read.shape in
+    let written = S.one_line st { first = at; past = read.next } in
+    S.delete_in_both st { first = Tokens.next at; past = read.next };
+    if S.code st = Ordinary then
+      S.record st (fun b -> { b with typed_makes = { made_offset = Tokens.start_offset (S.tokens st) at; shape; written } :: b.typed_makes })
+    else S.record st (fun b -> { b with drafted = { addition = Type_annotation { written }; index = at } :: b.drafted });
+    S.set_place st read.next
+  | _ ->
+    S.advance st;
+    S.refuse st (class_type_argument_refusal made)
 
 let is_typed (parameter : Check_texts.parameter) : bool = match parameter.shape with Typed _ -> true | Untyped -> false
 

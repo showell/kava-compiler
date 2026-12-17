@@ -1,0 +1,27 @@
+// A Map or a Set made with its type written on it, `new Map<K, V>()`, as
+// TypeScript writes it: held by a local with no type, reassigned, passed to
+// a typed parameter, returned, and keyed by strings.
+function count(m: Map<i64, i64>): i64 {
+  return m.size;
+}
+function made(): Map<i64, i64> {
+  return new Map<i64, i64>();
+}
+const m = new Map<i64, i64>();
+m.set(1, 2);
+m.set(3, 4);
+console.log(m.size, m.has(1), m.has(2));
+let n = new Map<i64, i64>();
+n.set(5, 6);
+n = new Map<i64, i64>();
+console.log(n.size, count(new Map<i64, i64>()), count(m), made().size);
+const s = new Set<i64>();
+s.add(3);
+s.add(3);
+s.add(7);
+for (const x of s) {
+  console.log(x);
+}
+const names = new Map<string, string>();
+names.set("k", "v");
+console.log(names.size, names.has("k"));

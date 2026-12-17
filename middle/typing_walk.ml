@@ -466,54 +466,16 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
     let signature = State.constructor_types state class_name in
     ignore (direct_call state ~function_name:class_name ~signature ~arguments ~at:name_at);
     Declared (Instance class_name)
-  | New (Name (("Map" | "Set") as made, Global _, _), [], _) -> (
-    match want with
-    | Want (Map_of (key, value)) when made = "Map" -> Declared (Map_of (key, value))
-    | Want (Set_of item) when made = "Set" -> Declared (Set_of item)
-    | _ -> unknown (Written code) (Made_untyped (if made = "Map" then Made_map else Made_set)))
-  | New ((Name ("Map", Global _, _) as callee), ([ Single source ] as arguments), _) -> (
-    match (want, source) with
-    (* A typed Map's source is its pairs written in place: each key held as
-       the Map's key (a key place), each value as its value. *)
-    | Want (Map_of (key, value)), Array_lit (pairs, _) ->
-      pairs_held state ~pairs ~key ~value;
-      Declared (Map_of (key, value))
-    | Want (Map_of _ as map), _ ->
-      let at = start_place source state.here in
-      ignore (free state source);
-      State.refused state at (Typing_texts.map_source_refusal ~text:(spelling source) map);
-      Declared map
-    | _ -> untyped_new state ~code ~callee ~arguments)
-  | New (Name ("Set", Global _, _), [ Single source ], _) -> (
-    match want with
-    | Want (Set_of item) -> (
-      match source with
-      (* An array literal's items are the Set's items, each held as one (a key
-         place), not as an array's item. *)
-      | Array_lit (items, _) ->
-        items_held state ~items ~item ~place:("the " ^ Typing_shapes.written_name (Set_of item) ^ "'s item") ~is_key_place:true;
-        Declared (Set_of item)
-      | _ ->
-        (* Any other source is typed by its own declared type: an array or
-           a Set of the item, or a typed Map's keys() or values() written in
-           place (iterator_items). *)
-        let at = start_place source state.here in
-        let source_known =
-          match source with
-          | Call { callee = Member { receiver; key = ("entries" | "keys" | "values") as part; _ }; arguments = []; position; span } ->
-            iterator_items state ~iterable:source ~receiver ~part ~position ~span
-          | New (Name ("Set", Global _, _), _, _) -> expression state source (Want (Set_of item))
-          | _ -> expression state source (Want (Array_of item))
-        in
-        let refuse found = State.refused state at (Typing_texts.set_source_refusal ~text:(spelling source) ~item ~found) in
-        (match source_known with
-         | Declared (Array_of found | Set_of found) when found = item -> ()
-         | Declared (Array_of found | Set_of found) -> refuse (Some found)
-         | _ -> refuse None);
-        Declared (Set_of item))
-    | _ ->
-      ignore (free state source);
-      unknown (Written code) Unproved_instance)
+  (* A Map or a Set made: as its type argument says, `new Map<K, V>(...)`,
+     kept at its `new` for the backends where no typed place gives it; else
+     as its place wants. *)
+  | New (Name (("Map" | "Set"), Global _, name_at), _, new_at) -> (
+    match Hashtbl.find_opt state.typed_makes name_at.offset with
+    | Some made ->
+      let known = collection_made state code (Want made) in
+      site_kept state Call new_at known;
+      known
+    | None -> collection_made state code want)
   | New (callee, arguments, _) -> untyped_new state ~code ~callee ~arguments
   | Instance (_, methods) ->
     ignore (free state methods);
@@ -1335,6 +1297,62 @@ and walked_end (state : State.t) walk =
 
 (* An instance made of no class or type kava proves: the callee and the
    arguments walked, the instance unproved. *)
+(* `new Map(...)` or `new Set(...)` as [want] has it: the one home of what a
+   made collection is, whether its type is written on it or wanted by its
+   place. *)
+and collection_made (state : State.t) (code : Ast.expression) (want : want) : known =
+  match code with
+  | New (Name (("Map" | "Set") as made, Global _, _), [], _) -> (
+    match want with
+    | Want (Map_of (key, value)) when made = "Map" -> Declared (Map_of (key, value))
+    | Want (Set_of item) when made = "Set" -> Declared (Set_of item)
+    | _ -> unknown (Written code) (Made_untyped (if made = "Map" then Made_map else Made_set)))
+  | New ((Name ("Map", Global _, _) as callee), ([ Single source ] as arguments), _) -> (
+    match (want, source) with
+    (* A typed Map's source is its pairs written in place: each key held as
+       the Map's key (a key place), each value as its value. *)
+    | Want (Map_of (key, value)), Array_lit (pairs, _) ->
+      pairs_held state ~pairs ~key ~value;
+      Declared (Map_of (key, value))
+    | Want (Map_of _ as map), _ ->
+      let at = start_place source state.here in
+      ignore (free state source);
+      State.refused state at (Typing_texts.map_source_refusal ~text:(spelling source) map);
+      Declared map
+    | _ -> untyped_new state ~code ~callee ~arguments)
+  | New (Name ("Set", Global _, _), [ Single source ], _) -> (
+    match want with
+    | Want (Set_of item) -> (
+      match source with
+      (* An array literal's items are the Set's items, each held as one (a key
+         place), not as an array's item. *)
+      | Array_lit (items, _) ->
+        items_held state ~items ~item ~place:("the " ^ Typing_shapes.written_name (Set_of item) ^ "'s item") ~is_key_place:true;
+        Declared (Set_of item)
+      | _ ->
+        (* Any other source is typed by its own declared type: an array or
+           a Set of the item, or a typed Map's keys() or values() written in
+           place (iterator_items). *)
+        let at = start_place source state.here in
+        let source_known =
+          match source with
+          | Call { callee = Member { receiver; key = ("entries" | "keys" | "values") as part; _ }; arguments = []; position; span } ->
+            iterator_items state ~iterable:source ~receiver ~part ~position ~span
+          | New (Name ("Set", Global _, _), _, _) -> expression state source (Want (Set_of item))
+          | _ -> expression state source (Want (Array_of item))
+        in
+        let refuse found = State.refused state at (Typing_texts.set_source_refusal ~text:(spelling source) ~item ~found) in
+        (match source_known with
+         | Declared (Array_of found | Set_of found) when found = item -> ()
+         | Declared (Array_of found | Set_of found) -> refuse (Some found)
+         | _ -> refuse None);
+        Declared (Set_of item))
+    | _ ->
+      ignore (free state source);
+      unknown (Written code) Unproved_instance)
+  | New (callee, arguments, _) -> untyped_new state ~code ~callee ~arguments
+  | _ -> invalid_arg "Typing_walk.collection_made: not a `new`"
+
 and untyped_new (state : State.t) ~code ~callee ~arguments =
   ignore (free state callee);
   elements_walked state arguments;
