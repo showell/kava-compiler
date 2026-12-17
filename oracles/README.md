@@ -323,6 +323,11 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   reason), written by the compare and held byte for byte, so a program
   that stops compiling, or a plant refused, is a difference until its line
   is taken by hand. gates_derived.shale counts the WASM RUNS line from it.
+- `wasm/x86_compiled.txt`: the programs with a `.wasm-run` oracle that the
+  x86 lowering compiles, one path a line, held byte for byte the same way
+  by checks/compare_x86_programs.exe (the compiled list, the smaller one,
+  so a plant x86 refuses changes nothing). gates_derived.shale counts the
+  X86 RUNS and X86 CENSUS lines from it.
 - `wasm/refusals.txt`: one line per program with a `.wasm-refusal`
   oracle, its outcome under this lowering (its "not compiled yet" text,
   kava's refusal, or `compiled`), written by the compare and held byte for

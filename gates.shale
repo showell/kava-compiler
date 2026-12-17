@@ -539,7 +539,7 @@ end
 function x86_checks(misses)
   local x86_scripts = {
     {script = "scripts/x86_encodings.shale", lines = {{name = "X86_ENCODINGS", line = X86_ENCODINGS}}},
-    {script = "scripts/x86_programs_compare.shale", lines = {{name = "X86_RUNS", line = X86_RUNS}, {name = "X86_CENSUS", line = X86_CENSUS}}},
+    {script = "scripts/x86_programs_compare.shale", lines = {{name = "X86_RUNS", line = derived_x86_runs()}, {name = "X86_CENSUS", line = derived_x86_census()}}},
     {script = "scripts/x86_hot_loop.shale", lines = {{name = "X86_HOT_LOOP", line = X86_HOT_LOOP}}},
   }
   for check in x86_scripts do

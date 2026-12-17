@@ -99,6 +99,7 @@ let () =
       let runs = List.rev_append (List.rev (files_under ~suffix:".wasm-run" (Filename.concat oracles "programs"))) (files_under ~suffix:".wasm-run" (Filename.concat oracles "extra")) in
       let reasons = Hashtbl.create 16 and rows = Buffer.create 256 in
       let refused = ref 0 and differ = ref 0 and n = ref 0 and census_compared = ref 0 and census_differ = ref 0 in
+      let compiled = ref [] in
       List.iter
         (fun oracle ->
           incr n;
@@ -113,6 +114,7 @@ let () =
               Hashtbl.replace reasons refusal.what (1 + Option.value ~default:0 (Hashtbl.find_opt reasons refusal.what))
           | Compiled ({ bytes; _ } as x86) ->
               incr census_compared;
+              compiled := (program ^ "\n") :: !compiled;
               (match census_differences ~file:(Filename.basename program) text x86 with
                | [] -> ()
                | found -> incr census_differ; List.iter (fun d -> Printf.printf "CENSUS DIFFERS %s: %s\n" program d) found);
@@ -126,6 +128,20 @@ let () =
                 Buffer.add_string rows (Printf.sprintf "%s\t%s\n" file oracle)
               end)
         runs;
+      (* The programs x86 compiles held to oracles/wasm/x86_compiled.txt, one
+         path a line, byte for byte: a program that stops compiling, or one
+         that starts, is a difference until the file takes it, and
+         gates_derived.shale counts the X86 RUNS line from it. The list held
+         is the compiled one, the smaller: most plants x86 refuses, so a
+         new plant leaves it alone. *)
+      let compiled_text = String.concat "" (List.sort compare !compiled) in
+      Out_channel.with_open_bin (Filename.concat output "x86_compiled.txt") (fun c -> output_string c compiled_text);
+      let held_compiled = Filename.concat oracles "x86_compiled.txt" in
+      if (if Sys.file_exists held_compiled then In_channel.with_open_bin held_compiled In_channel.input_all else "") <> compiled_text
+      then begin
+        incr differ;
+        Printf.printf "DIFFER oracles/wasm/x86_compiled.txt: this run's (%s) is not the held one\n" (Filename.concat output "x86_compiled.txt")
+      end;
       let counted = Hashtbl.fold (fun what count found -> (what, count) :: found) reasons [] in
       List.iter (fun (what, count) -> Printf.printf "refused %d: %s\n" count what) (List.sort compare counted);
       Printf.printf "X86 CENSUS: %d of %d programs' traps equal to wasm's, each Checked with its branch\n" (!census_compared - !census_differ) !census_compared;

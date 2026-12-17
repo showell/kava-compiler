@@ -124,34 +124,11 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- runtime's byte load and store (movzx r32, byte [m]; mov byte [m], r8),
 -- each over all 16 registers and 4 memory operands.
 const X86_ENCODINGS = "X86 ENCODINGS: 3295 of 3295 assembled by as to our bytes; 3319 of 3319 disassembled by objdump to their text"
--- 303 + 3 = 306: the unions lane's three unions-*.kava plants, each refused.
--- 306 + 14 + 4 + 1 + 2 = 327: the string-counts lane's fourteen plants, the
--- re-review's four, fc-combine.kava and the third re-review's two
--- (WASM_RUNS names them), each refused not compiled yet.
--- 327 + 3 = 330: the fire checks' three plants (WASM_RUNS names them), each
--- refused not compiled yet.
--- x86 lane X2.0: 330 + 4 = 334 programs (WASM_RUNS' four plants), each refused.
--- 334 + 1 = 335 (333 + 1 = 334 refused): the middle-tidy lane's
--- owned-global-read-by-function.kava (WASM_RUNS), refused.
--- x86 lane X2 step 3 (the IR, the walk, selection, allocation; a program's
--- top-level statements of integers and booleans): 1 + 16 = 17 run and
--- match, 334 - 16 = 318 refused.
--- 335 + 2 = 337, 318 + 2 = 320: the leaks lane's two plants (WASM_RUNS), each refused.
--- 337 + 2 = 339, 320 + 2 = 322: the re-review's two plants (WASM_RUNS), each refused.
--- x86 lane X2 step 4 (calls, frames and recursion; the program's own
--- functions of integers and booleans): 17 + 34 = 51 run and match,
--- 322 - 34 = 288 refused.
--- 339 + 1 = 340, 288 + 1 = 289 refused: the eager-fonts lane's exports-page-append.kava (WASM_RUNS).
--- 340 + 2 = 342, 289 + 2 = 291 refused: the eager-fonts re-review's exports-start-grows-through-frame-step.kava and exports-start-fills-through-helper.kava (WASM_RUNS).
--- x86 lane X2 step 4b (divTrunc, divFloor, wrapI32 and Math's integer
--- methods): 51 + 20 = 71 run and match, 291 - 20 = 271 refused.
-const X86_RUNS = "X86 RUNS: 71 of 342 run and match; 271 refused not compiled yet; 0 differ"
--- The census equality test (the X2 design's section 4, F5), the compiling
--- half of scripts/x86_programs_compare.shale: each program x86 compiles
--- has every trap's outcome equal to wasm's build of it, and each Checked
--- trap a branch to its stub in the placed code. x86 lane X2 step 5: 71 of
--- 71, the programs X86 RUNS compiles.
-const X86_CENSUS = "X86 CENSUS: 71 of 71 programs' traps equal to wasm's, each Checked with its branch"
+-- X86 RUNS and X86 CENSUS are derived (gates_derived.shale): every program
+-- with a .wasm-run oracle, and oracles/wasm/x86_compiled.txt, the programs
+-- x86 compiles, which the compare holds byte for byte. The census test (the
+-- X2 design's section 4, F5): each program x86 compiles has every trap's
+-- outcome equal to wasm's build of it, each Checked trap a branch to its stub.
 -- Gate 3's static count of fib's hot loop on x86 (the x86 design's F8;
 -- scripts/x86_hot_loop.shale): addInto's first loop, its items stood in
 -- for by integers, counted in the emitted code, exactly. x86 lane X2 close:
