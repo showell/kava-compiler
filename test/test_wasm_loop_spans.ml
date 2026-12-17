@@ -83,7 +83,54 @@ let twin_reads text =
            in
            "read " ^ named a_read ^ ", twin " ^ named twin)
 
+(* Through Lower itself: f's trap checks (calls of the trap routine) when
+   its first for loop is lowered, with [twin] a read b[0] whose Index node
+   sits at a[i]'s very offset (as a future desugaring could build it) added
+   to the loop's body. Loop_spans proves a[i], not b[0] (its key is no
+   index), so the twin must be checked in both copies: a proved table keyed
+   by offset would take it for a[i] and read it unchecked in the fast copy.
+   The census is held in copying mode, so the twin may meet a[i]'s trap
+   again (a real program's census would stop on that, a trap met twice). *)
+let lowered_checks text ~twin =
+  match Kava_program.read ~file:"plant.kava" text with
+  | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
+  | Ok read ->
+      let facts = Program_facts.of_read ~exports:[] read in
+      let statements = read.compilers_tree.statements in
+      let first pick =
+        let found = ref None in
+        Tree_nodes.iter (fun node -> if !found = None then found := pick node) statements;
+        Option.get !found
+      in
+      let a_read = first (function Tree_nodes.An_expression (Ast.Index { receiver = Ast.Name ("a", _, _); _ } as e) -> Some e | _ -> None) in
+      let b_read = first (function Tree_nodes.An_expression (Ast.Index { receiver = Ast.Name ("b", _, _); _ } as e) -> Some e | _ -> None) in
+      let twin_read = match a_read, b_read with Ast.Index a, Ast.Index b -> Ast.Index { b with position = a.position } | _ -> b_read in
+      let with_twin (s : Ast.statement) =
+        match s with
+        | Ast.For loop when twin -> Ast.For { loop with body = Ast.Block_statement { statements = [ loop.body; Ast.Expression twin_read ]; scope = None; captures = false } }
+        | _ -> s
+      in
+      let f = List.find (fun (f : Program_facts.top_function) -> f.definition.name = "f") facts.function_order in
+      let f = { f with definition = { f.definition with statements = List.map with_twin f.definition.statements } } in
+      let inlining = Inlining.decided facts read.compilers_tree ~frees:None in
+      let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) statements in
+      let ranges = Range_facts.of_program facts ~arrays statements in
+      let products = Small_products.of_statements ranges statements in
+      let census = Lower_traps.census_of_traps ~messages:(Trap_texts.messages ~file:"plant.kava" read.typed.ruled.owned.reader.tokens) ~products ~ranges read.program_traps in
+      let unrolled = Unrolled_loops.of_program ~arrays ~inlining ~frees:None statements in
+      let shared = Lower.shared_of_facts facts ~census ~frees:None ~inlining ~unrolled in
+      Lower_traps.copy_entered census;
+      let lowered = Lower.top_function shared f in
+      let trap_routine = shared.runtime_first + Lower.own_routine Wasm_backend.Runtime.trap_routine in
+      let calls = Array.fold_left (fun n (i : Wasm_backend.Wasm_instr.t) -> match i with Call index when (index :> int) = trap_routine -> n + 1 | _ -> n) 0 lowered.body in
+      string_of_int calls
+
 let () =
+  (let plain = "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i]; }\nreturn t + b[0];" in
+   match int_of_string_opt (lowered_checks (plant plain) ~twin:false), int_of_string_opt (lowered_checks (plant plain) ~twin:true) with
+   | Some without, Some with_twin ->
+       check "identity through Lower: a twin b[0] at a[i]'s offset is checked in both copies (two more checks)" (string_of_int (with_twin - without)) "2"
+   | _ -> check "identity through Lower: lowered" (lowered_checks (plant plain) ~twin:true) "a count");
   check "identity: a twin read at one offset over another array is kept apart"
     (twin_reads (plant "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i] + b[0]; }\nreturn t;")) "read a, twin b";
   check "fib's shape: a while, its step last, reads of a and b, a store into a"

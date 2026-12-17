@@ -1974,6 +1974,11 @@ and loop ctx s ~labels ~test_first ~body ~update ~test_after =
       List.iter
         (fun ((access : expression), a) ->
           let local = snd (List.find (fun (b, _) -> Binding.compare a b = 0) items) in
+          (* Defensive: it can't fire today. Loop_spans gives each access once,
+             as the node it meets (a node has one receiver, so one array),
+             and the table is empty when a plan is entered (a fast copy holds
+             no plan inside it). Only a tree sharing one node at two places
+             with two plans' arrays could reach it. *)
           match Program_facts.Node_table.find_opt ctx.proved_items access with
           | Some had when had <> local ->
               let offset = match access with Index { position; _ } | Assign { position; _ } -> position.offset | _ -> -1 in

@@ -243,7 +243,8 @@ let written_afar (statements : statement list) =
    it. *)
 let step_site (step : expression) =
   match step with
-  | Update { position; _ } | Assign { operator = Combine _; position; _ } -> Some ((position.offset, (match step with Update _ -> Step | _ -> Compound)), step)
+  | Update { position; _ } -> Some ((position.offset, Step), step)
+  | Assign { operator = Combine _; position; _ } -> Some ((position.offset, Compound), step)
   | Assign { operator = Set; value = Binary { position; _ } as sum; _ } -> Some ((position.offset, Sum), sum)
   | _ -> None
 
@@ -332,8 +333,8 @@ let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statemen
     | Some _ -> ()
     | None -> Hashtbl.replace owners key node
   in
-  let proved key node r = owned key node; Hashtbl.replace t.sites key (match Hashtbl.find_opt t.sites key with Some had -> meet had r | None -> r) in
-  let site key node a b ~add = owned key node; match a, b with Some a, Some b -> proved key node (sum_range a b ~add) | _ -> () in
+  let proved key r = Hashtbl.replace t.sites key (match Hashtbl.find_opt t.sites key with Some had -> meet had r | None -> r) in
+  let site key node a b ~add = owned key node; match a, b with Some a, Some b -> proved key (sum_range a b ~add) | _ -> () in
   let one = Some { low = 1; high = 1 } in
   let divisor (position : Lexer.source_position) node e = owned (position.offset, Divisor) node; Option.iter (fun r -> Hashtbl.replace t.sites (position.offset, Divisor) r) (literal_range e) in
   Tree_nodes.iter
@@ -351,7 +352,7 @@ let of_program (facts : Program_facts.t) ~(arrays : Constant_arrays.t) (statemen
           match Stepped_loops.of_loop s with
           | Some loop -> (
               match step_site loop.step, step_range t afar loop with
-              | Some (key, node), Some r -> proved key node r
+              | Some (key, node), Some r -> owned key node; proved key r
               | _ -> ())
           | None -> ())
       | _ -> ())
