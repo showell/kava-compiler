@@ -45,9 +45,11 @@
 -- "The same list" is by what the code does, not one spelling: two
 -- arguments are the same when they are equal after following the file's
 -- aliases, each let NAME = EXPR in whose EXPR is a single name or field
--- path, and each record taken apart, let { order; b = c; _ } = facts in
--- (order stands for facts.order); a name aliased several times stands for
--- each.
+-- path, each record taken apart, let { order; b = c; _ } = facts in
+-- (order stands for facts.order), and each list made by a call on one
+-- line, let order = List.rev facts.order in (a List, Long_lists or Array
+-- function; order stands for its last argument); a name aliased several
+-- times stands for each.
 --
 -- What it does not see, said plainly: a walk given a named function
 -- (List.iter check xs, where check scans xs); a scan inside a function the
@@ -148,6 +150,10 @@ const SELF_CHECKS = {
    text = "let rec each = function\n  | [] -> ()\n  | (x :: rest) as all -> g (x + List.length all); each rest\n"},
   {name = "an alias by a record taken apart", refused = true,
    text = "let m facts =\n  let { order; _ } = facts in\n  List.iter (fun f -> if List.mem f order then g f) facts.order\n"},
+  {name = "an alias bound to a call's result (the re-review's n10)", refused = true,
+   text = "let m facts =\n  let order = List.rev facts.order in\n  List.iter (fun f -> if List.mem f order then g f) facts.order\n"},
+  {name = "near miss: an alias bound to a call on another list", refused = false,
+   text = "let m facts =\n  let order = List.rev facts.others in\n  List.iter (fun f -> if List.mem f order then g f) facts.order\n"},
   {name = "near miss: another field taken apart", refused = false,
    text = "let m facts =\n  let { others; _ } = facts in\n  List.iter (fun f -> if List.mem f others then g f) facts.order\n"},
   {name = "a bracketed expression piped into the walk", refused = true,
@@ -231,6 +237,23 @@ function aliases_of(text)
       local name = m.groups[1]
       if not has_key(found, name) then found[name] = {} end
       push(found[name], m.groups[2])
+      from = m.at + #m.text
+    end
+  end
+  -- A list made from another by a call: let order = List.rev facts.order
+  -- in (List, Long_lists or Array, the list its last argument), order
+  -- standing for facts.order.
+  for hit in re_lines(text, "let [a-z_][A-Za-z0-9_']* *= *(?:List|Long_lists|Array)\\.[a-z_]+[ \t]") do
+    local from = 1
+    while true do
+      local m = re_find(hit.text, "let ([a-z_][A-Za-z0-9_']*) *= *(?:List|Long_lists|Array)\\.[a-z_]+[ \t]", {from = from})
+      if m == nil then break end
+      local args = arguments_at(hit.text, m.at + #m.text, #hit.text)
+      if #args > 0 then
+        local name = m.groups[1]
+        if not has_key(found, name) then found[name] = {} end
+        for n in list_names(args[#args]) do push(found[name], n) end
+      end
       from = m.at + #m.text
     end
   end
