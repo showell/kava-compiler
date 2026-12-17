@@ -136,7 +136,10 @@ let planned text ~caller =
       match !first with
       | None -> "no call"
       | Some (binding, arguments, call) -> (
-          match Inlining.plan t ~context:(Inlining.standalone_of_function t f) ~in_start:false ~is_constant:(fun _ -> false) ~call binding arguments with
+          match Inlining.plan t ~context:(Inlining.standalone_of_function t f) ~in_start:false ~read_literal:(fun b ->
+              Option.map (fun (c : Constant_bindings.constant) -> c.literal)
+                (Constant_bindings.constant facts.constant_bindings (Constant_bindings.carried_table ()) b))
+              ~call binding arguments with
           | None -> "a call"
           | Some p ->
               String.concat ", "
@@ -259,7 +262,14 @@ let () =
   check_text "a computed argument, a written parameter's local" (planned second ~caller:"main") "fresh, fresh";
   let third = "function g(a: i64, b: i64): i64 { return a + b; }\nfunction main(): void { const x: i64 = 2; console.log(g(x, 7)); }\nmain();" in
   check_text "a local's name, a literal" (planned third ~caller:"main") "aliased, constant";
+  (* A name read as a literal (Constant_bindings: a top-level constant) is
+     planned as its literal; near miss, a top-level let: a fresh local. *)
+  let named binding = binding ^ "\nfunction add(a: i64, b: i64): i64 { return a + b; }\nfunction main(): void { let x: i64 = 1; console.log(add(x, K)); }\nmain();" in
+  check_text "a top-level constant's name: constant" (planned (named "const K: i64 = 7;") ~caller:"main") "aliased, constant";
+  check_text "near miss: a top-level let's name: fresh" (planned (named "let K: i64 = 7;") ~caller:"main") "aliased, fresh";
   let global = "const G: i64 = 5;\nfunction g(a: i64, b: i64): i64 { return a + b; }\nfunction main(): void { console.log(g(G, 7)); }\nmain();" in
-  check_text "a global's name is fresh, as lowered" (planned global ~caller:"main") "fresh, constant";
+  check_text "a top-level constant's name is its literal, as lowered" (planned global ~caller:"main") "constant, constant";
+  check_text "near miss: a top-level let's name is fresh, as lowered"
+    (planned ("let G: i64 = 5;\nfunction g(a: i64, b: i64): i64 { return a + b; }\nfunction main(): void { console.log(g(G, 7)); }\nmain();") ~caller:"main") "fresh, constant";
   Printf.printf "LOWERING FACTS INLINING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

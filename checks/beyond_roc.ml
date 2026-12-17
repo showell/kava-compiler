@@ -5,6 +5,7 @@
    step or for another reason, still differs. The middle's compares
    (compare_proved, compare_strips, trap_texts_in_checked) count these
    apart, as refused beyond the Roc, since the Roc's oracles read them.
+   Steve, 2026-12-17: "yes, keep beyond_roc".
 
    - The case rule (Steve, 12-17; Early_calls.case_declarations_held): a
      case's `let` is its own, and both programs write `label`, declared

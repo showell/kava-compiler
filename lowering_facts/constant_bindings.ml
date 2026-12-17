@@ -16,7 +16,8 @@
 
    Every consumer asks [constant]: the read itself, Narrow_division's
    constant divisor (Lower.is_carried_constant), Inlining.plan's
-   is_constant, If_conversion's constant_kind. A numeric constant is
+   read_literal (an argument naming one is a Constant, its literal),
+   If_conversion's constant_kind. A numeric constant is
    written as [number] says, its kind and its number; any other (an inlined
    boolean or string literal) is its literal lowered. Small_products and
    Range_facts bound the same top-level bindings by their ranges, which

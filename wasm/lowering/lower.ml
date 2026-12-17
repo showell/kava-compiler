@@ -2033,7 +2033,7 @@ and plain_lowered ctx (e : expression) : Value_kind.t option =
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
       if Value_records.is_flat_result ctx.shared.values binding then invalid_arg "Lower: a call answering slots read as one value";
-      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~is_constant:(fun b -> Option.is_some (read_constant ctx b)) ~call:e binding arguments with
+      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~read_literal:(fun b -> Option.map (fun (c : Constant_bindings.constant) -> c.literal) (read_constant ctx b)) ~call:e binding arguments with
       | Some plan -> inlined_call ctx plan arguments ~into:None
       | None ->
       arguments_pushed ctx binding arguments;
@@ -2101,7 +2101,7 @@ and flat_lowered ctx ~kind (e : expression) : slots =
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
       let into = fresh_slots ctx kind in
-      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~is_constant:(fun b -> Option.is_some (read_constant ctx b)) ~call:e binding arguments with
+      match Inlining.plan ctx.shared.inlining ~context:ctx.inline_context ~in_start:ctx.is_start ~read_literal:(fun b -> Option.map (fun (c : Constant_bindings.constant) -> c.literal) (read_constant ctx b)) ~call:e binding arguments with
       | Some plan -> ignore (inlined_call ctx plan arguments ~into:(Some into)); into
       | None ->
           arguments_pushed ctx binding arguments;

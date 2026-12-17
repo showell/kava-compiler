@@ -63,9 +63,9 @@
    enclosing copy reads as a constant, the body never writes that
    parameter, and no later argument writes that local, which the copy
    would otherwise see), or
-   Constant (a number, boolean or string literal for a parameter the body
-   never writes: each read of the parameter is the literal, one const,
-   with no local); and
+   Constant (a number, boolean or string literal, or a name read as one,
+   Constant_bindings', for a parameter the body never writes: each read
+   of the parameter is the literal, one const, with no local); and
    the copy's exit, Falls_through when its one `return` is its last
    top-level statement or it is void with none, else Block.
 
@@ -388,10 +388,15 @@ let is_target_local t ~in_start binding : bool =
 let is_replaced t binding : bool = t.memory.replaced_bindings binding
 
 (* The call [call] of [binding] with [arguments], in a body lowered in
-   [context], in `_start` when [in_start], where [is_constant] says which
-   names the enclosing copies read as constants: its plan when its site's
-   decision is a copy, else None (the call stays a call). *)
-let plan t ~context ~in_start ~(is_constant : Binding.t -> bool) ~(call : expression) binding (arguments : element list) =
+   [context], in `_start` when [in_start], where [read_literal] gives the
+   literal a name is read as where the call stands (Constant_bindings: a
+   top-level constant, an enclosing copy's Constant parameter, an unrolled
+   item): its plan when its site's decision is a copy, else None (the call
+   stays a call). An argument that is such a name is planned Constant with
+   its literal, as a literal argument is: it has no local to alias, and a
+   Fresh local would only store what every read can write as an
+   immediate. *)
+let plan t ~context ~in_start ~(read_literal : Binding.t -> expression option) ~(call : expression) binding (arguments : element list) =
   match copied_at t ~context call, Option.bind (Call_graph.unit_of_binding t.graph binding) (fun u -> t.copies.(u)) with
   | None, _ | _, None -> None
   | Some (_, copy_context), Some copy ->
@@ -402,7 +407,7 @@ let plan t ~context ~in_start ~(is_constant : Binding.t -> bool) ~(call : expres
         && (match Program_facts.binding_kind t.facts b, kinds.(i) with Some k, Some kind -> Value_kind.equal k kind | _ -> false)
         && is_target_local t ~in_start b
         && (not (is_replaced t b))
-        && not (is_constant b)
+        && read_literal b = None
       in
       let rec planned i = function
         | [] -> []
@@ -410,6 +415,8 @@ let plan t ~context ~in_start ~(is_constant : Binding.t -> bool) ~(call : expres
             let a =
               match argument with
               | Single ((Number _ | Boolean _ | Text _) as literal) when i < Array.length copy.written && not copy.written.(i) -> Constant literal
+              | Single (Name (_, Local { binding = b; _ }, _)) when i < Array.length copy.written && not copy.written.(i) && read_literal b <> None ->
+                  Constant (Option.get (read_literal b))
               | Single (Name (_, Local { binding = b; _ }, _)) when i < Array.length copy.written && not copy.written.(i) && is_aliasable i b ->
                   (* No compiled program reaches the Fresh here: Lower_refusals
                      refuses an assignment or a step used as a value ("an

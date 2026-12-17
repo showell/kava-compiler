@@ -33,9 +33,9 @@
    (Range_facts gives x the items' hull, never one copy's item), so each
    copy's outcome is the same; Lower lowers copies 2..N inside the census's
    copy (Trap_census.copy_entered), which holds them to copy 1's.
-   Inlining.plan's is_constant and If_conversion's constant_kind read x as
-   the copy's literal (Lower's ctx.constants): what they choose is code,
-   never an outcome.
+   Inlining.plan's read_literal and If_conversion's constant_kind read x as
+   the copy's literal (Constant_bindings, through Lower's ctx.constants):
+   what they choose is code, never an outcome.
 
    What a copy does not get: a division by x keeps its zero test. The
    division's plan (Narrow_division.planned) reads only a literal divisor
