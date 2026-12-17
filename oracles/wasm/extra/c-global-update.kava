@@ -1,0 +1,16 @@
+let g: string = "a" + "b";
+function dropG(): string {
+  g = "n" + g.length;
+  return "!";
+}
+function main(): void {
+  let last: string = "";
+  for (let k: i64 = 0; k < 40; g += dropG()) {
+    const pad = "PPPPPPPPPPPPPPPPPPPP" + k;
+    k = k + 1;
+    last = g + pad.length;
+    g = g.slice(0, 2);
+  }
+  console.log(last, g);
+}
+main();

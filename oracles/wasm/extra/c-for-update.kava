@@ -1,0 +1,21 @@
+type R = { name: string, other: string };
+function drop(r: R): string {
+  r.name = "n" + r.name.length;
+  return "!";
+}
+function drop2(r: R): string {
+  return drop(r) + "";
+}
+function main(): void {
+  const r: R = { name: "a" + "b", other: "o" };
+  let last: string = "";
+  let i: i64 = 0;
+  for (let k: i64 = 0; k < 40; r.name += drop(r)) {
+    const pad = "PPPPPPPPPPPPPPPPPPPP" + k;
+    k = k + 1;
+    last = r.name + pad.length;
+    r.name = r.name.slice(0, 2);
+  }
+  console.log(last, r.name);
+}
+main();

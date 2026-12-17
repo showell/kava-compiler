@@ -291,62 +291,86 @@ let given w (f : fn) binding source =
   B.replace w.locals binding ();
   w.given := (binding, source, f.name) :: !(w.given)
 
+(* A statement's parts, in the order it runs them: the ONE list every
+   walk here takes (scanned_statement, risk_marked, placed_statement), so no
+   walk can skip a part another sees (the third re-review: the risk walk
+   left out a for's update). Each part's role says how its value is used:
+   an expression statement's expression, a declarator, a test, a subject
+   that outlives its statement (a for-of's iterable, a switch's
+   discriminant), a returned value, and a statement inside (a for's init,
+   its update as the expression statement Lower lowers it as, a body). *)
+type part =
+  | Effect of expression
+  | Declared of declarator
+  | Test of expression
+  | Subject of expression
+  | Returned of expression
+  | Inner of statement
+
+let parts (s : statement) : part list =
+  match s with
+  | Expression e -> [ Effect e ]
+  | Declare (_, declarators) -> Long_lists.map (fun d -> Declared d) declarators
+  | If (test, yes, no) -> [ Test test; Inner yes; Inner no ]
+  | While { test; body; _ } -> [ Test test; Inner body ]
+  | For { init; test; update; body; _ } ->
+      Long_lists.append (Inner init :: Option.to_list (Option.map (fun t -> Test t) test))
+        (Long_lists.append (Option.to_list (Option.map (fun u -> Inner (Expression u)) update)) [ Inner body ])
+  | For_of { iterable; body; _ } -> [ Subject iterable; Inner body ]
+  | Block_statement { statements; _ } -> Long_lists.map (fun s -> Inner s) statements
+  | Return e -> [ Returned e ]
+  | Switch { discriminant; cases; _ } ->
+      Subject discriminant
+      :: Long_lists.concat_map (fun (c : case) -> Long_lists.append (Option.to_list (Option.map (fun t -> Test t) c.test)) (Long_lists.map (fun s -> Inner s) c.statements)) cases
+  | Labelled (_, s) -> [ Inner s ]
+  | Function_declaration _ | Break _ | Continue _ | Empty | Throw _ | Try _ -> []
+
 let rec scanned_statement w (f : fn) (s : statement) =
   let expr = scanned w f in
-  (* A string name's append, kept for its plan (of_program). *)
+  (* A for-of's names, given each item. *)
   (match s with
-   | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value; _ } as e) when is_text_binding w binding ->
-       w.appends := (f, e, binding, value) :: !(w.appends)
-   | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { right; _ } as value; _ } as e)
-     when is_text_binding w binding && is_own_append binding value ->
-       w.appends := (f, e, binding, right) :: !(w.appends)
+   | For_of { pattern; iterable; _ } -> (
+      let target_given source t =
+        match (t : Map_forms.target).slot with
+        | Local { binding; _ } when Program_facts.binding_kind w.facts binding = Some Value_kind.Text && not (is_global w f binding) -> given w f binding source
+        | _ -> ()
+      in
+      match Map_forms.walked ~kind_of:(Node_kinds.natural w.facts) iterable with
+      | Some _ ->
+          Option.iter (target_given Heap_item) (Map_forms.named pattern);
+          Option.iter (fun (k, v) -> target_given Heap_item k; target_given Heap_item v) (Map_forms.entry_targets pattern)
+      | None ->
+          let source = if is_text w iterable then Fresh_character else Heap_item in
+          Option.iter (target_given source) (Map_forms.named pattern))
    | _ -> ());
-  match s with
-  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator; value; _ } as e)
-    when is_text_binding w binding && not (is_global w f binding) ->
-      given w f binding (Value (match operator with Set -> value | Combine _ | Logically _ -> e));
-      expr e
-  | Expression e -> expr e
-  | Declare (_, declarators) ->
-      List.iter
-        (fun (d : declarator) ->
+  List.iter
+    (fun part ->
+      match part with
+      | Effect e ->
+          (* A string name's append, kept for its plan (of_program). *)
+          (match e with
+           | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value; _ } when is_text_binding w binding ->
+               w.appends := (f, e, binding, value) :: !(w.appends)
+           | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = Binary { right; _ } as value; _ }
+             when is_text_binding w binding && is_own_append binding value ->
+               w.appends := (f, e, binding, right) :: !(w.appends)
+           | _ -> ());
+          (match e with
+           | Assign { target = To_name (_, Local { binding; _ }, _); operator; value; _ } when is_text_binding w binding && not (is_global w f binding) ->
+               given w f binding (Value (match operator with Set -> value | Combine _ | Logically _ -> e))
+           | _ -> ());
+          expr e
+      | Declared d ->
           (match d.pattern, d.init with
            | Leaf (To_name (_, Local { binding; _ }, _)), Some init when Program_facts.binding_kind w.facts binding = Some Value_kind.Text ->
                if Owned_frees.is_owner w.owned binding then dropping w f;
                if not (is_global w f binding) then given w f binding (Value init)
            | Leaf (To_name (_, Local { binding; _ }, _)), _ -> if Owned_frees.is_owner w.owned binding then dropping w f
            | _ -> ());
-          Option.iter expr d.init)
-        declarators
-  | If (test, yes, no) -> expr test; scanned_statement w f yes; scanned_statement w f no
-  | While { test; body; _ } -> expr test; scanned_statement w f body
-  | For { init; test; update; body; _ } ->
-      scanned_statement w f init;
-      Option.iter expr test;
-      Option.iter (fun u -> scanned_statement w f (Expression u)) update;
-      scanned_statement w f body
-  | For_of { pattern; iterable; body; _ } ->
-      expr iterable;
-      let target_given source t =
-        match (t : Map_forms.target).slot with
-        | Local { binding; _ } when Program_facts.binding_kind w.facts binding = Some Value_kind.Text && not (is_global w f binding) -> given w f binding source
-        | _ -> ()
-      in
-      (match Map_forms.walked ~kind_of:(Node_kinds.natural w.facts) iterable with
-       | Some _ ->
-           Option.iter (target_given Heap_item) (Map_forms.named pattern);
-           Option.iter (fun (k, v) -> target_given Heap_item k; target_given Heap_item v) (Map_forms.entry_targets pattern)
-       | None ->
-           let source = if is_text w iterable then Fresh_character else Heap_item in
-           Option.iter (target_given source) (Map_forms.named pattern));
-      scanned_statement w f body
-  | Block_statement { statements; _ } -> List.iter (scanned_statement w f) statements
-  | Return e -> expr e
-  | Switch { discriminant; cases; _ } ->
-      expr discriminant;
-      List.iter (fun (c : case) -> Option.iter expr c.test; List.iter (scanned_statement w f) c.statements) cases
-  | Labelled (_, s) -> scanned_statement w f s
-  | Function_declaration _ | Break _ | Continue _ | Empty | Throw _ | Try _ -> ()
+          Option.iter expr d.init
+      | Test e | Subject e | Returned e -> expr e
+      | Inner s -> scanned_statement w f s)
+    (parts s)
 
 (* ---- The values. ---- *)
 
@@ -479,34 +503,6 @@ and inner w (f : fn) (e : expression) =
 and bound w (f : fn) binding value =
   if is_global w f binding || B.mem w.t.holding binding then placed w f Take value else placed w f Inert value
 
-(* The expressions a statement runs itself (its nested statements apart),
-   each a root of the risk rule: a node is under risk when its root may drop
-   a string while it runs (contains_drop). A statement's own last write to
-   a name is no drop under its reads: an assignment's root is its value. *)
-let roots (s : statement) : expression list =
-  let of_expression (e : expression) = match e with Assign { target = To_name _; value; _ } -> value | _ -> e in
-  match s with
-  | Expression e -> [ of_expression e ]
-  | Declare (_, declarators) -> List.filter_map (fun (d : declarator) -> d.init) declarators
-  | If (test, _, _) | While { test; _ } -> [ test ]
-  | For { test; update; _ } -> Long_lists.append (Option.to_list test) (Option.to_list (Option.map of_expression update))
-  | For_of { iterable; _ } -> [ iterable ]
-  | Return e -> [ e ]
-  | Switch { discriminant; cases; _ } -> discriminant :: List.filter_map (fun (c : case) -> c.test) cases
-  | Block_statement _ | Labelled _ | Function_declaration _ | Break _ | Continue _ | Empty | Throw _ | Try _ -> []
-
-(* The statements directly inside [s]. *)
-let inner_statements (s : statement) : statement list =
-  match s with
-  | If (_, yes, no) -> [ yes; no ]
-  | While { body; _ } | For_of { body; _ } -> [ body ]
-  | For { init; body; _ } -> [ init; body ]
-  | Block_statement { statements; _ } -> statements
-  | Switch { cases; _ } -> Long_lists.concat_map (fun (c : case) -> c.statements) cases
-  | Labelled (_, s) -> [ s ]
-  | Expression _ | Declare _ | Return _ | Function_declaration _ | Break _ | Continue _ | Empty | Throw _ | Try _ -> []
-
-(* Every node under a root that may drop, marked under risk. *)
 (* A compound assignment's read of its own target (`p += v`: p's old
    value read, then v run, then the joined value written) is a read the
    tree has no node for: Lower's combined makes it. Read in this walk as
@@ -514,9 +510,9 @@ let inner_statements (s : statement) : statement list =
    when v may drop p's string (held_reads), whatever p's kind: a field, a
    global. A Holding local's needs none (nothing else can drop it). Lower
    asks is_target_read_held and carries it out. *)
-let target_read_held w (f : fn) (s : statement) =
-  match s with
-  | Expression (Assign { target; operator = Combine _; value; _ } as e) ->
+let target_read_held w (f : fn) (e : expression) =
+  match e with
+  | Assign { target; operator = Combine _; value; _ } ->
       let counted_place =
         match target with
         | To_member _ -> is_text_store w e
@@ -526,49 +522,46 @@ let target_read_held w (f : fn) (s : statement) =
       if counted_place && contains_drop w f value then Nodes.replace w.t.held_reads e ()
   | _ -> ()
 
+(* Every node under a root that may drop, marked under risk: a root is an
+   expression a statement runs itself (each part but a statement inside).
+   A statement's own last write to a name is no drop under its reads: an
+   assignment's root is its value. *)
 let rec risk_marked w (f : fn) (s : statement) =
-  target_read_held w f s;
+  let marked root =
+    if contains_drop w f root then begin
+      let rec mark (e : expression) = Nodes.replace w.t.under_risk e (); List.iter mark (children e) in
+      mark root
+    end
+  in
   List.iter
-    (fun root ->
-      if contains_drop w f root then begin
-        let rec mark (e : expression) = Nodes.replace w.t.under_risk e (); List.iter mark (children e) in
-        mark root
-      end)
-    (roots s);
-  List.iter (risk_marked w f) (inner_statements s)
+    (fun part ->
+      match part with
+      | Effect e ->
+          target_read_held w f e;
+          marked (match e with Assign { target = To_name _; value; _ } -> value | _ -> e)
+      | Declared d -> Option.iter marked d.init
+      | Test e | Subject e | Returned e -> marked e
+      | Inner s -> risk_marked w f s)
+    (parts s)
 
 let rec placed_statement w (f : fn) ~result_text (s : statement) =
   let use = placed w f Use in
-  let statement = placed_statement w f ~result_text in
-  match s with
-  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> bound w f binding value
-  | Expression (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; value; _ }) when is_text_binding w binding -> use value
-  | Expression e -> use e
-  | Declare (_, declarators) ->
-      List.iter
-        (fun (d : declarator) ->
+  List.iter
+    (fun part ->
+      match part with
+      | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ }) -> bound w f binding value
+      | Effect (Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; value; _ }) when is_text_binding w binding -> use value
+      | Effect e -> use e
+      | Declared d -> (
           match d.pattern, d.init with
           | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> bound w f binding init
           | _, Some init -> use init
           | _, None -> ())
-        declarators
-  | If (test, yes, no) -> use test; statement yes; statement no
-  | While { test; body; _ } -> use test; statement body
-  | For { init; test; update; body; _ } ->
-      statement init;
-      Option.iter use test;
-      Option.iter (fun u -> statement (Expression u)) update;
-      statement body
-  | For_of { iterable; body; _ } ->
-      placed w f (if is_text w iterable then Hold else Use) iterable;
-      statement body
-  | Block_statement { statements; _ } -> List.iter statement statements
-  | Return e -> placed w f (if result_text then Take else Use) e
-  | Switch { discriminant; cases; _ } ->
-      placed w f (if is_text w discriminant then Hold else Use) discriminant;
-      List.iter (fun (c : case) -> Option.iter use c.test; List.iter statement c.statements) cases
-  | Labelled (_, s) -> statement s
-  | Function_declaration _ | Break _ | Continue _ | Empty | Throw _ | Try _ -> ()
+      | Test e -> use e
+      | Subject e -> placed w f (if is_text w e then Hold else Use) e
+      | Returned e -> placed w f (if result_text then Take else Use) e
+      | Inner s -> placed_statement w f ~result_text s)
+    (parts s)
 
 let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~passes ~scalars ~owned ~values : t =
   let t =

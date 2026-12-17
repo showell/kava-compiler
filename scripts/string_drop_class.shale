@@ -16,7 +16,8 @@
 -- a field store, a global's = and +=, a Holding local's += and s = s + x,
 -- two declarators, push, a conditional's test, String(n); a drop two calls
 -- deep; the place's own compound assignment (READ += DROP, whose read of
--- its target is implicit) for each place that can be assigned; read from
+-- its target is implicit), as a statement and as a for's update, for each
+-- place that can be assigned; read from
 -- a field, a global, a Map value (set over, or deleted and set), a nested
 -- field and a record in an array; and a for-of whose body appends to its
 -- own subject (a Holding local, a global). Each program's expected output is node's, running its strip
@@ -73,6 +74,7 @@ const POSITIONS = {
 -- The positions that write the read place itself (a compound assignment
 -- reads its own target implicitly): for the kinds a place can be.
 const ASSIGNING = {
+  {"combine_for_update", "let s: string = \"\";\n    for (let k: i64 = 0; k < 2; READ += DROP) {\n      s = s + k;\n      k = k + 1;\n    }\n    s = s + READ;"},
   {"combine", "READ += DROP;\n    const s: string = READ;"},
   {"combine_deep", "READ += DROP2;\n    const s: string = READ;"},
 }
