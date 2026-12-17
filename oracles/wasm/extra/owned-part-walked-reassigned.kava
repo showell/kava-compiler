@@ -1,13 +1,13 @@
 // An owner given a new value while a loop walks a part of it (ITEM_LOANS
 // A4): the old value is walked to the end, so its release waits for the
 // walk (Lower's walk_released), as a walk of the owner's own name does;
-// before, it was never released: 128 pages here. The run's pages are held
+// before, it was never released: 512 pages here. The run's pages are held
 // (owned-part-walked-reassigned.kava.wasm-pages); the poisoned build holds
 // that no part is freed under its walk. Each loop keeps an array, so
 // Pass_reset proves none. Beside it the near misses: a part walk whose
 // owner is given two values in one walk (the second old value is no
 // walk's, released at once), a Map's values walked as a part, a part walk
-// inside a walk of the owner's own name, and a part walk left by a break
+// inside a walk of the same part, and a part walk left by a break
 // after its owner was given a new value.
 type R = { n: number, parts: number[] };
 type H = { n: number, m: Map<i64, number[]> };
