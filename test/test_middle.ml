@@ -2590,8 +2590,9 @@ let () =
   (* Words hold what read allocates, the same on every run: linear 4,
      quadratic 16. They can't see a square scan that allocates nothing (C3
      once matched each statement against every expect's span), so
-     scripts/compiler_growth.shale holds that by the instructions read
-     executes (test/growth_counted.ml's `read`). *)
+     scripts/compiler_growth.shale holds that by the instructions of
+     test/growth_counted.ml's `typed`, which runs read: its bar on the
+     quadratic term catches a scan of 11 instructions a pair of expects. *)
   let word_ratio = words 32_000 /. Float.max (words 8_000) 1.0 in
   if word_ratio >= 6.0 then Printf.printf "read at 32000 expects against 8000: words ratio %.2f\n" word_ratio;
   check "read at 32,000 expects allocates under 6 times its words at 8,000 (linear 4, quadratic 16)" (word_ratio < 6.0)

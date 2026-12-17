@@ -4,13 +4,27 @@
 -- valgrind's callgrind with instrumentation off until a workload starts:
 -- every input is built near native speed, then each workload is counted
 -- alone and dumped under its label (test/counted_stubs.c), and the dumps'
--- totals are read back. A count is the same on every run, whatever else
+-- totals are read back. Between JavaScript probes, whose inputs are their
+-- texts, instrumentation stays on: turning it on flushes callgrind's
+-- translations, which cost the tripwires 8 s of CPU. A count is the same on every run, whatever else
 -- the box is doing, so no clock judges a probe.
 --
--- The one clock: the run is stopped after its runaway bound, so a
--- quadratic regression ends rather than hangs; it fails naming the
--- workload being counted (growth_counted.exe prints `counting <label>`
--- before each).
+-- No clock judges a probe. A runaway is held by CPU time, which load on
+-- the box barely moves: the run fails past its caller's CPU budget, and a
+-- wall timeout of RUNAWAY_WALL_MS (about 15 times a loaded run) stops one
+-- that would not end, naming the workload being counted
+-- (growth_counted.exe prints `counting <label>` before each).
+--
+-- The verdict is the quadratic term, from three sizes. For counts
+-- c(n) = a + b n + k n^2, c(4N) - 3 c(2N) + 2 c(N) = 6 k N^2 exactly: the
+-- start-up a and the linear work b cancel, so k, the instructions a pair
+-- of items costs, is read alone, however small beside b n. A probe names
+-- the cheapest quadratic it must catch as a k (a scan of the items so far
+-- at each step costs about its instructions a visit, halved for a scan
+-- that stops halfway on average), and fails when the measured k passes its
+-- bar. Work that is linear but lumpy (a table resized, n log n) gives a k
+-- that shrinks as N grows (n log n gives b / 3N), so N is chosen where the
+-- pristine k sits far under the bar.
 
 -- A minor heap of 1M words (8 MiB), so few workloads here fill it: a
 -- collection's work steps with the heap's thresholds, not the work's size,
@@ -19,28 +33,33 @@
 -- Words, held in dune test, see allocation. 8M words read the same and
 -- cost 8 s more under callgrind.
 const MINOR_HEAP = {OCAMLRUNPARAM = "s=1M"}
+const RUNAWAY_WALL_MS = 600000
 
 -- The instructions each of [specs] (`<probe>:<n>`, growth_counted.exe's
 -- words) executes, as a map from spec to count; [who] names the caller in
--- a failure.
-function counted_instructions(who, specs, runaway_ms)
+-- a failure; [cpu_budget_ms] is the run's CPU bound.
+function counted_instructions(who, specs, cpu_budget_ms)
   must(run({"dune", "build", "--root", ".", "./test/growth_counted.exe"}, {timeout_ms = 600000, tail = 20}))
   local dir = fresh_dir("scratch:", "counted-growth")
   local argv = {"valgrind", "--tool=callgrind", "--instr-atstart=no", "--collect-atstart=no", "--callgrind-out-file=" .. real(dir) .. "/counts", build_default() .. "/test/growth_counted.exe"}
   for spec in specs do push(argv, spec) end
-  local r = run(argv, {timeout_ms = runaway_ms, tail = 30, env = MINOR_HEAP})
+  local r = run(argv, {timeout_ms = RUNAWAY_WALL_MS, tail = 30, env = MINOR_HEAP, cpu_budget_ms = cpu_budget_ms, stage = who .. ": the counted run (a runaway past its CPU budget)"})
   if r.ended == "timeout" then
     local at = last(re_lines(r.out, "^counting "), 1)
     local what = "before any workload"
     if #at == 1 then what = sub(at[1].text, 10) end
-    fail(who .. ": a runaway, stopped after " .. runaway_ms .. " ms under callgrind while counting " .. what)
+    fail(who .. ": a runaway, stopped after " .. RUNAWAY_WALL_MS .. " ms of wall time under callgrind while counting " .. what)
   end
   if r.ended ~= "exit" or r.code ~= 0 then fail(who .. ": growth_counted.exe ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. r.out) end
+  -- A dump's head holds the command line, every spec, then the label.
+  local head = 4096
+  for spec in specs do head = head + #spec + 1 end
+  print("--   counted " .. #specs .. " workloads in " .. r.cpu_ms .. " ms of CPU (" .. r.ms .. " ms of wall time)")
   local counts = {}
   for f in glob(dir .. "/counts.*") do
     -- The head holds the label and the summary, which is the totals line
     -- at the dump's end; a dump runs to megabytes.
-    local text = read(f, 0, 4096)
+    local text = read(f, 0, head)
     local label = re_find(text, "\ndesc: Trigger: Client Request: ([^\n]+)\n")
     local total = re_find(text, "\nsummary: ([0-9]+)\n")
     if label == nil or total == nil then fail(who .. ": " .. f .. " holds no label or no summary line in its head") end
@@ -55,4 +74,23 @@ end
 -- [n] tenths as `a.b`.
 function tenths(n)
   return tostring(n // 10) .. "." .. tostring(n % 10)
+end
+
+-- The three sizes a probe of size [n] is counted at.
+function sizes(n)
+  return {n, 2 * n, 4 * n}
+end
+
+-- [at] is the counts at n, 2n and 4n: the quadratic term k (instructions a
+-- pair of items costs) in tenths, and the linear cost a item, b, near
+-- enough to print.
+function quadratic_term(at, n)
+  local second = at[3] - 3 * at[2] + 2 * at[1]
+  return {k_tenths = (second * 10) // (6 * n * n), b = (at[2] - at[1]) // n}
+end
+
+-- [n] tenths as `a.b`, a minus sign kept.
+function signed_tenths(n)
+  if n < 0 then return "-" .. tenths(0 - n) end
+  return tenths(n)
 end

@@ -14,23 +14,39 @@
 #endif
 #endif
 
+#ifdef HAVE_CALLGRIND
+/* Whether instrumentation is on: turning it on or off flushes callgrind's
+   translations, about a quarter second each time, so a run of workloads
+   with little to build between them keeps it on. */
+static int instrumented = 0;
+#endif
+
 value growth_counting_start(value unit) {
   (void)unit;
 #ifdef HAVE_CALLGRIND
-  CALLGRIND_START_INSTRUMENTATION;
+  if (!instrumented) {
+    CALLGRIND_START_INSTRUMENTATION;
+    instrumented = 1;
+  }
   CALLGRIND_ZERO_STATS;
   CALLGRIND_TOGGLE_COLLECT;
 #endif
   return Val_unit;
 }
 
-value growth_counting_stop(value label) {
+/* [keep] leaves instrumentation on for the next workload, whose input is
+   cheap to build (a JavaScript probe's text). */
+value growth_counting_stop(value label, value keep) {
 #ifdef HAVE_CALLGRIND
   CALLGRIND_TOGGLE_COLLECT;
   CALLGRIND_DUMP_STATS_AT(String_val(label));
-  CALLGRIND_STOP_INSTRUMENTATION;
+  if (!Bool_val(keep)) {
+    CALLGRIND_STOP_INSTRUMENTATION;
+    instrumented = 0;
+  }
 #else
   (void)label;
+  (void)keep;
 #endif
   return Val_unit;
 }

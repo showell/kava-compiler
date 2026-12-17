@@ -632,11 +632,13 @@ function gate_three(misses)
   for h in re_lines(browser.out, "^ok   ") do push(browser_said, "ok   3 " .. sub(h.text, 6)) end
   print(join(browser_said, "\n") .. " (" .. browser.ms .. " ms in all)")
   -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
-  -- checks/linear_time/): each probe at N and 4N, held by the instructions
-  -- the VM executes, counted by callgrind (linear 4, quadratic 16; each
-  -- fails past its measured ratio plus 1), so load on the box cannot move a verdict; a known cliff must
-  -- stay quadratic until it is fixed. About 20 s.
-  local trip = run({"shale", "scripts/linear_time_tripwires.shale"}, {timeout_ms = 300000, tail = 60})
+  -- checks/linear_time/): each probe at N, 2N and 4N, held by the
+  -- quadratic term of the instructions the VM executes, counted by
+  -- callgrind (scripts/counted_growth.shale), so load on the box cannot
+  -- move a verdict; a known cliff must stay quadratic until it is fixed.
+  -- About 12 s of CPU. The wall timeout is the counted run's own (600 s)
+  -- and more: its runaway bound is CPU time.
+  local trip = run({"shale", "scripts/linear_time_tripwires.shale"}, {timeout_ms = 900000, tail = 60})
   if trip.ended ~= "exit" or trip.code ~= 0 then
     print(trip.out)
     fail(WHO .. ": 3 linear-time tripwires failed")
@@ -650,9 +652,10 @@ function gate_three(misses)
   print(join(trip_said, "\n") .. " (" .. trip.ms .. " ms in all)")
   -- The compiler's growth checks whose hazard is a scan that allocates
   -- nothing (scripts/compiler_growth.shale, test/growth_counted.ml): each
-  -- workload at N and 4N, held by the instructions it executes, counted by
-  -- callgrind, so load on the box cannot move a verdict. About 18 s.
-  local growth = run({"shale", "scripts/compiler_growth.shale"}, {timeout_ms = 300000, tail = 30})
+  -- workload at N, 2N and 4N, held by the quadratic term of the
+  -- instructions it executes, counted by callgrind, so load on the box
+  -- cannot move a verdict. About 33 s of CPU.
+  local growth = run({"shale", "scripts/compiler_growth.shale"}, {timeout_ms = 900000, tail = 30})
   if growth.ended ~= "exit" or growth.code ~= 0 then
     print(growth.out)
     fail(WHO .. ": 3 compiler growth failed")

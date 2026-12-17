@@ -18,7 +18,7 @@
 open Middle
 
 external counting_start : unit -> unit = "growth_counting_start"
-external counting_stop : string -> unit = "growth_counting_stop"
+external counting_stop : string -> bool -> unit = "growth_counting_stop"
 
 (* claims_measured: a size of n roots over n parameters, each found by a
    table (test_middle.ml holds its outcome). *)
@@ -39,7 +39,7 @@ let shapes =
       ("nested_contents", nested_contents); ("linked_chain", linked_chain); ("linked_ring", linked_ring); ("wide", wide);
       ("many_params", many_params) ]
 
-let probes = "the probes are resolved, claims, read, typed, escapes:<shape>, refusals:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
+let probes = "the probes are resolved, claims, typed, escapes:<shape>, refusals:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
 
 let shape_of name n =
   match List.assoc_opt name shapes with Some make -> make n | None -> failwith ("growth_counted: no shape " ^ name ^ "; " ^ probes)
@@ -94,9 +94,6 @@ let prepared spec =
   | "claims" ->
     let reader = match Kava_reader.read ~file:"t.kava" (claimed n) with Ok facts -> facts | Error refusal -> failwith ("refused: " ^ refusal.why) in
     (nothing, fun () -> ignore (Rules_on_reader.claims_measured reader : (unit, Refusal.t) result))
-  | "read" ->
-    let text = expects ~typed:false n in
-    (nothing, fun () -> match Kava_program.read ~file:"t.kava" text with Ok read -> ignore (List.length read.expect_traps) | Error _ -> ())
   | "resolved" ->
     let text = functions n in
     (nothing, fun () -> ignore (Ast_lines.resolved_lines text))
@@ -124,13 +121,17 @@ let prepared spec =
       (nothing, js_run (with_n source n))
     | _ -> failwith ("growth_counted: no probe " ^ other ^ "; " ^ probes))
 
-let[@inline never] counted label (before, work) =
+(* Whether [spec]'s input is cheap to build instrumented: a JavaScript
+   probe's is its text. *)
+let is_js spec = String.length spec > 3 && String.sub spec 0 3 = "js:"
+
+let[@inline never] counted ~keep label (before, work) =
   before ();
   Gc.full_major ();
   print_endline ("counting " ^ label);
   counting_start ();
   work ();
-  counting_stop label
+  counting_stop label keep
 
 let () =
   match List.tl (Array.to_list Sys.argv) with
@@ -143,4 +144,11 @@ let () =
     js_run "console.log(1);" ();
     (* Each input built just before its count and dropped after it, so the
        heap a count's collections walk holds that input alone. *)
-    List.iter (fun spec -> counted spec (prepared spec)) specs
+    let rec each = function
+      | [] -> ()
+      | spec :: rest ->
+        let keep = match rest with next :: _ -> is_js next | [] -> false in
+        counted ~keep spec (prepared spec);
+        each rest
+    in
+    each specs

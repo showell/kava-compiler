@@ -472,37 +472,47 @@ a frame's number changed in a sample's `.log`; each kind failed, naming the
 file and line.
 
 Then **the linear-time tripwires** (`scripts/linear_time_tripwires.shale`,
-about 20 s), which hold that a loop shape the VM runs in linear time stays
-linear. Each probe under `checks/linear_time/` runs at N and at 4N as
-js_vm.exe runs it, and the measure is the instructions each run executes,
-every one counted alone in a single run of `test/growth_counted.exe`
-under valgrind's callgrind (`scripts/counted_growth.shale`; instrumentation
-is on only while a workload is counted, through `test/counted_stubs.c`'s
-client requests). A count is the same on every run whatever the box is
-doing, so one pair decides, and it sees a scan that allocates nothing
-(which words missed). Since counts are exact, each probe's bar is its
-measured ratio plus 1 (3.3 to 4.1 measured, so bars of 4.3 to 5.1;
-quadratic is 16). A known cliff is quadratic by decision, and fails when
-it drops under 8. No clock judges a probe; the run is stopped at 120 s
-as a runaway, naming the workload being counted.
-Planted (q214): an indexOf over the whole text inside index_of_scan.js's
-loop read 12.9; the same scan on one pass in 64 read 5.1, past the bar
-of 4.5.
+about 12 s of CPU), which hold that a loop shape the VM runs in linear
+time stays linear, and **the compiler's growth**
+(`scripts/compiler_growth.shale`, about 33 s of CPU), the growth checks
+whose hazard is a scan that allocates nothing, moved out of dune test's
+CPU timings (q214). Each probe (a program under `checks/linear_time/`, run
+as js_vm.exe runs it, or a compiler workload: the resolved-tree compare's,
+claims_measured, typed, the escape analyses and Lower_refusals on
+`test/growth_shapes.ml`'s programs) runs at N, 2N and 4N, every run
+counted alone in a single run of `test/growth_counted.exe` under
+valgrind's callgrind (`scripts/counted_growth.shale`; inputs are built
+uncounted, through `test/counted_stubs.c`'s client requests). A count is
+the same on every run whatever the box is doing, and it sees a scan that
+allocates nothing (which words miss).
 
-Then **the compiler's growth** (`scripts/compiler_growth.shale`, about
-18 s): the growth checks whose hazard is a scan that allocates nothing,
-moved out of dune test's CPU timings. `test/growth_counted.exe` runs each
-workload (the resolved-tree compare's, claims_measured, typed, the escape
-analyses and Lower_refusals on `test/growth_shapes.ml`'s programs) at N
-and 4N, counted as the tripwires are, each input built uncounted; each
-fails past its measured ratio plus 1. `read` was dropped as typed's
-duplicate: typed runs Kava_program.read, about 85% of its count. A
-minor heap of 1M words keeps collections, which step with the heap's
-thresholds, from bending small probes' ratios.
-Planted (q214): a per-root scan of the parameters in claims_measured read
-12.9 (bar 5.0); a hash of every function's name per function in Escapes
-failed the call chain (8.5, bar 7.8), the ring (8.0, bar 7.8) and the
-linked chain (6.4, bar 5.4).
+The verdict is the quadratic term: for counts c(n) = a + b n + k n²,
+c(4N) − 3 c(2N) + 2 c(N) = 6 k N², so k, the instructions a pair of items
+costs, is read with the start-up and the linear work cancelled. A
+quadratic term adds to k whatever the linear work (the typed plant below
+added 32 at N = 100, 250 and 500 alike), so each probe's bar is its
+pristine k plus the cheapest quadratic it must catch, named in its table
+line. Lumpy linear work (a table resized, a step in a cost) moves the
+pristine k; N sits where that is small, and past a probe's step in cost
+(the call chain's and the ring's, which read as a negative k across
+them). Counts in one order of probes are the same on every run, but a
+probe's k can move by tens with the probes before it (a collection's
+timing), so the escapes bars leave that room. `read` was dropped as
+typed's duplicate: typed runs Kava_program.read, about 85% of its count.
+A known cliff is quadratic by decision, and fails when its k drops under
+2. No clock judges a probe: a run past its CPU budget fails as a
+runaway, and a wall timeout of 600 s stops one that would not end.
+
+Planted (q214), each uncommitted and reverted:
+
+| plant | probe, N | pristine k | planted k | bar |
+|---|---|---|---|---|
+| an indexOf over the whole text on one pass in 64 | index_of_scan.js, 376 | 0.0 | 1.3 | 1.0 |
+| Heap.Properties never builds its key index | object_dictionary.js, 80 | 3.9 | 91.8 | 20 |
+| a List.length of the parameters at each root | claims, 1000 | 0.0 | 7.0 | 2 |
+| expect_span_at scanning the spans one by one (C3) | typed, 150 | 4.5 | 36.5 | 15 |
+| a List.length of the tokens so far at each token | resolved, 5 | 213 | 22,011 | 1000 |
+| a hash of every function's name at each function | escapes: loop_chain 60, call_chain 280, ring 160, linked_chain 80, linked_ring 60, wide 20 | 67, 5, −52, 28, 16, 36 | 239, 174, 120, 199, 188, 205 | 140, 60, 90, 100, 90, 110 |
 
 Then **the trap texts** (`checks/trap_texts_in_checked.exe
 oracles/middle/programs oracles/wasm/programs`, about 1 s), U8-b's check:

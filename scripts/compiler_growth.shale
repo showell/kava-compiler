@@ -5,71 +5,102 @@
 --
 --   shale scripts/compiler_growth.shale
 --
--- Each probe is a workload of test/growth_counted.ml at N and at 4N, every
--- one counted alone in a single run under callgrind
+-- Each probe is a workload of test/growth_counted.ml at N, 2N and 4N,
+-- every one counted alone in a single run under callgrind
 -- (scripts/counted_growth.shale): the inputs are built uncounted, so a
 -- count is the work's own, the same on every run whatever the box is
--- doing. The verdict reads no clock. A linear probe grows about 4 times
--- and a quadratic one 16; since a count is exact, each probe's bar is its
--- measured ratio plus about 1, so a quadratic term fails it while still a
--- small share of the work at N. A change that moves a ratio past its bar
--- is a change in growth, worth a look before the bar moves.
+-- doing. The verdict is the quadratic term k, the instructions a pair of
+-- items costs, read from the three counts with the linear work cancelled
+-- (counted_growth.shale says how), against the probe's bar. No clock
+-- judges a probe.
+--
+-- A quadratic term adds to k whatever the linear work: planted (q214), the
+-- C3 scan (expect_span_at searching the spans one by one) added 32 to
+-- typed's k at N = 100, 250 and 500 alike. So each probe's bar is its
+-- pristine k (measured at its N, in its comment) plus the cheapest
+-- quadratic it must catch, named in its comment, and plants prove the
+-- bars bite at these N (docs/GATES.md has the table).
 --
 -- Dropped as a duplicate (q214): `read`, since typed runs Kava_program.read
--- inside it (read is about 85% of typed's count), so typed's bar holds
--- read's hazard too. About 10 s.
+-- inside it (read is about 85% of typed's count; the lexer plant moved
+-- typed's k from 8 to 303). About 33 s of CPU.
 
 use("./counted_growth.shale")
 
 const WHO = "scripts/compiler_growth.shale"
-const RUNAWAY_MS = 120000
+-- About twice a quiet run's CPU (33 s).
+const CPU_BUDGET_MS = 70000
 
--- Each probe: its name in growth_counted.ml, its N, its bar in tenths (the
--- ratio measured at this N, at the head of what it holds, plus about 1),
--- and what it holds. A call chain and a ring read 6.7 and 6.8 at 80
--- functions, 4.1 to 4.2 from 200 to 320 up: a step in the analyses' cost a
--- function between those sizes, not a square (it does not grow on), so
--- their bars sit at 7.8 and their N stays small.
+-- Each probe: its name in growth_counted.ml, its N, its bar on k in
+-- tenths of an instruction a pair, and what it holds. The comment above
+-- each: pristine k at its N, and the cheapest quadratic its bar catches.
 const PROBES = {
   -- The resolved-tree compare's parse, resolution and printing (gate 3's
-  -- wall-time bound on it retired for this count).
-  {name = "resolved", n = 10, bar_tenths = 50, holds = "(4.0) an input is parsed, resolved and printed in linear work (Ast_lines.resolved_lines)"},
-  {name = "claims", n = 1000, bar_tenths = 50, holds = "(4.0) a claim's roots are found by a table (Rules_on_reader.claims_measured)"},
-  {name = "typed", n = 100, bar_tenths = 48, holds = "(3.8) read meets each expect once, and the type rules' walk finds each expect's span once (C3; Typing_walk.expect_held)"},
+  -- wall-time bound on it retired for this count). Pristine 145 a pair of
+  -- functions at N = 10 and 213 at 5 (about 150 tokens a function); a
+  -- scan of the tokens so far at each token (3 instructions a token) reads
+  -- 22,000. Catches a quadratic over tokens of any cost, or one over
+  -- functions of 800 instructions a pair.
+  {name = "resolved", n = 5, k_bar_tenths = 10000, holds = "an input is parsed, resolved and printed in linear work (Ast_lines.resolved_lines)"},
+  -- Pristine 0.0; a List.length of the parameters at each root read 7.0.
+  -- Catches 2 instructions a pair.
+  {name = "claims", n = 1000, k_bar_tenths = 20, holds = "a claim's roots are found by a table (Rules_on_reader.claims_measured)"},
+  -- Pristine 4.0; the C3 scan, expect_span_at visiting the spans one by
+  -- one, adds 32 (read 54.8, 37.2 and 42.4 at N = 100, 250 and 500, against
+  -- pristine 22.9, 5.3 and 10.4). Catches 11 instructions a pair of expects.
+  {name = "typed", n = 150, k_bar_tenths = 150, holds = "read meets each expect once, and the type rules' walk finds each expect's span once (C3; Typing_walk.expect_held)"},
   -- The escape analyses (Escapes, Liveness, Pass_reset) on
   -- test/growth_shapes.ml's programs, as test_wasm_escapes.ml holds their
-  -- words.
-  {name = "escapes:loop_chain", n = 60, bar_tenths = 53, holds = "(4.3) a loop in each function of a call chain"},
-  {name = "escapes:call_chain", n = 80, bar_tenths = 78, holds = "(6.7) a call chain"},
-  {name = "escapes:ring", n = 80, bar_tenths = 78, holds = "(6.8) a recursive ring"},
-  {name = "escapes:nested", n = 24, bar_tenths = 53, holds = "(4.3) nested loops"},
-  {name = "escapes:appends", n = 500, bar_tenths = 50, holds = "(4.0) `s +=` sites"},
-  {name = "escapes:nested_contents", n = 24, bar_tenths = 49, holds = "(3.9) nested contents"},
-  {name = "escapes:linked_chain", n = 80, bar_tenths = 54, holds = "(4.4) linked parameters down a call chain"},
-  {name = "escapes:linked_ring", n = 60, bar_tenths = 52, holds = "(4.2) linked parameters round a ring"},
-  {name = "escapes:wide", n = 20, bar_tenths = 52, holds = "(4.2) a wide record shared by many functions"},
+  -- words. The plant for the five shapes of many functions: a hash of every
+  -- function's name at each function, about 130 to 240 a pair.
+  -- Pristine 67; planted 239. Catches 73 a pair of functions.
+  {name = "escapes:loop_chain", n = 60, k_bar_tenths = 1400, holds = "a loop in each function of a call chain"},
+  -- Past the step in its cost a function between 160 and 400 functions
+  -- (k read 296 at 80, -58 at 160, -40 at 200: a step inside the sizes
+  -- reads as a negative k). Pristine -10 to 3 at 280; the plant added about
+  -- 170. Catches 57.
+  {name = "escapes:call_chain", n = 280, k_bar_tenths = 600, holds = "a call chain"},
+  -- Past its step (k -253 at 80, -135 at 120). Pristine -55 to 41 at 160,
+  -- with the order of the probes before it (a collection's timing; counts
+  -- in one order are the same on every run); the plant added 172 (read
+  -- 120 from -52). Catches 145 in any order seen, 49 in the best.
+  {name = "escapes:ring", n = 160, k_bar_tenths = 900, holds = "a recursive ring"},
+  -- Pristine 12.5 a pair of loop levels. Catches 28.
+  {name = "escapes:nested", n = 24, k_bar_tenths = 400, holds = "nested loops"},
+  -- Pristine -1.6 to 0.3 a pair of sites. Catches 5.
+  {name = "escapes:appends", n = 300, k_bar_tenths = 50, holds = "`s +=` sites"},
+  -- Pristine 43.6 a pair of levels. Catches 37.
+  {name = "escapes:nested_contents", n = 24, k_bar_tenths = 800, holds = "nested contents"},
+  -- Pristine 28; planted 200. Catches 72.
+  {name = "escapes:linked_chain", n = 80, k_bar_tenths = 1000, holds = "linked parameters down a call chain"},
+  -- Pristine 16; planted 187. Catches 74.
+  {name = "escapes:linked_ring", n = 60, k_bar_tenths = 900, holds = "linked parameters round a ring"},
+  -- Pristine 36 a pair of fields and functions; planted 209. Catches 74.
+  {name = "escapes:wide", n = 20, k_bar_tenths = 1100, holds = "a wide record shared by many functions"},
   -- Lower_refusals' check, from an empty memo: each object's kind read once
   -- per fields list (Value_kind.of_shape), each node's kind found once
   -- (Node_kinds' memo; asked again at each `+` it cost 3^n).
-  {name = "refusals:wide", n = 40, bar_tenths = 52, holds = "(4.2) a wide record shared by many functions, checked for refusals"},
-  {name = "refusals:many_params", n = 8, bar_tenths = 52, holds = "(4.2) a callee of many string[] parameters, summed back, checked for refusals"},
+  -- Pristine -10.4. Catches 30.
+  {name = "refusals:wide", n = 40, k_bar_tenths = 200, holds = "a wide record shared by many functions, checked for refusals"},
+  -- Pristine 145 a pair of parameters at N = 8; the 3^n it was written for
+  -- read 3^n. Catches 155.
+  {name = "refusals:many_params", n = 8, k_bar_tenths = 3000, holds = "a callee of many string[] parameters, summed back, checked for refusals"},
 }
 
 function main()
   local specs = {}
   for probe in PROBES do
-    push(specs, probe.name .. ":" .. probe.n)
-    push(specs, probe.name .. ":" .. (4 * probe.n))
+    for m in sizes(probe.n) do push(specs, probe.name .. ":" .. m) end
   end
-  local counts = counted_instructions(WHO, specs, RUNAWAY_MS)
+  local counts = counted_instructions(WHO, specs, CPU_BUDGET_MS)
   local failed = {}
   for probe in PROBES do
-    local at_n = counts[probe.name .. ":" .. probe.n]
-    local at_4n = counts[probe.name .. ":" .. (4 * probe.n)]
-    if at_n < 100000 then fail(WHO .. ": " .. probe.name .. " at " .. probe.n .. ": only " .. at_n .. " instructions counted: raise its N") end
-    local ratio = (at_4n * 10) // at_n
-    local said = probe.name .. ": instructions grow " .. tenths(ratio) .. " times from N = " .. probe.n .. " to 4N (" .. at_n .. " to " .. at_4n .. "; bar " .. tenths(probe.bar_tenths) .. ", linear 4, quadratic 16): " .. probe.holds
-    if ratio > probe.bar_tenths then
+    local at = {}
+    for m in sizes(probe.n) do push(at, counts[probe.name .. ":" .. m]) end
+    if at[1] < 100000 then fail(WHO .. ": " .. probe.name .. " at " .. probe.n .. ": only " .. at[1] .. " instructions counted: raise its N") end
+    local q = quadratic_term(at, probe.n)
+    local said = probe.name .. ": quadratic term " .. signed_tenths(q.k_tenths) .. " instructions a pair at N = " .. probe.n .. " (bar " .. tenths(probe.k_bar_tenths) .. "; linear " .. q.b .. " an item): " .. probe.holds
+    if q.k_tenths > probe.k_bar_tenths then
       print("FAIL " .. said)
       push(failed, probe.name)
     else

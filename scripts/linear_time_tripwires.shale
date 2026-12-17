@@ -6,115 +6,118 @@
 --   shale scripts/linear_time_tripwires.shale
 --
 -- Each probe is a JavaScript program under checks/linear_time/ whose loop
--- runs `__N__` passes, run as js_vm.exe runs it at N and at 4N; a linear
--- loop's work grows 4 times, a quadratic one's 16.
---
--- The measure is the instructions each run executes, every one counted
--- alone in a single run of test/growth_counted.exe under callgrind
+-- runs `__N__` passes, run as js_vm.exe runs it at N, 2N and 4N, every run
+-- counted alone in a single run of test/growth_counted.exe under callgrind
 -- (scripts/counted_growth.shale; the VM's set-up is run first, uncounted).
--- A count is the same on every run, whatever else the box is doing, so one
--- pair decides, and it sees a scan that allocates nothing a step (a text's
--- length counted byte by byte, an indexOf searched from the start), which
--- words missed. Since a count is exact, each probe's bar is its measured
--- ratio plus about 1 (in its table line), so a quadratic term fails it
--- while still a small share of the work at N. No clock judges a probe;
--- the run is stopped at RUNAWAY_MS as a runaway.
+-- A count is the same on every run, whatever else the box is doing, and it
+-- sees a scan that allocates nothing a step (a text's length counted byte
+-- by byte, an indexOf searched from the start), which words missed.
+--
+-- The verdict is the quadratic term k, the instructions a pair of passes
+-- costs, read from the three counts with the start-up and the linear work
+-- cancelled (counted_growth.shale says how), against the probe's bar. A
+-- quadratic term adds to k whatever the linear work, so the bar is the
+-- pristine k plus the cheapest quadratic the probe must catch. No clock
+-- judges a probe.
 --
 -- A known cliff (KNOWN_CLIFFS) is a shape the VM is quadratic on by
--- decision. It stays a cliff while its count grows above CLIFF_TENTHS, and
+-- decision. It stays a cliff while its k is above CLIFF_K_TENTHS, and
 -- fails when it drops under, so the list is updated rather than left
 -- stale.
 --
 -- One `ok` line a probe, then one summary line; nothing is written but a
 -- line of output. Every probe must exit 0, so a probe the VM refuses fails
--- rather than measuring a refusal. About 15 s.
+-- rather than measuring a refusal. About 12 s of CPU.
 
 use("./counted_growth.shale")
 
 const WHO = "scripts/linear_time_tripwires.shale"
 const PROBES_DIR = checks_linear_time()
-const RUNAWAY_MS = 120000
--- A known cliff reads 14 or so; under 8 it has turned linear.
-const CLIFF_TENTHS = 80
+-- About 4 times a quiet run's CPU (12 s).
+const CPU_BUDGET_MS = 50000
+-- The known cliff reads 55 at its N; at 2 it has turned linear.
+const CLIFF_K_TENTHS = 20
 
 -- Each linear probe: its file under PROBES_DIR, its N (even: probes halve
--- it), and its bar in
--- tenths (the ratio measured at this N, in the comment, plus 1). A ratio
--- under 4 is the run's fixed work (the program's compile) beside its loop.
+-- it), and its bar on k in tenths of an instruction a pair of passes. A
+-- probe with no comment on its bar reads a pristine k within 0.2 of 0
+-- and is barred at 1.0, so it catches a scan of one instruction a pair:
+-- planted (q214), an indexOf over the whole text on one pass in 64 inside
+-- index_of_scan.js's loop read 1.4.
 const PROBES = {
-  {file = "array_walk.js", n = 250, bar_tenths = 43}, -- 3.3
-  {file = "length_walk.js", n = 750, bar_tenths = 45}, -- 3.5
-  {file = "index_walk.js", n = 400, bar_tenths = 45}, -- 3.5
-  {file = "char_code_walk.js", n = 400, bar_tenths = 45}, -- 3.5
+  {file = "array_walk.js", n = 126, k_bar_tenths = 10},
+  {file = "length_walk.js", n = 376, k_bar_tenths = 10},
+  {file = "index_walk.js", n = 200, k_bar_tenths = 10},
+  {file = "char_code_walk.js", n = 200, k_bar_tenths = 10},
   -- Its UTF-16 index is built once; a rebuild or a scan a read shows in
   -- the count.
-  {file = "char_code_walk_non_ascii.js", n = 300, bar_tenths = 45}, -- 3.5
+  {file = "char_code_walk_non_ascii.js", n = 150, k_bar_tenths = 10},
   -- The index is the store's: an append then a read indexes the new bytes.
-  {file = "append_then_char_code.js", n = 250, bar_tenths = 45}, -- 3.5
-  {file = "append_local.js", n = 1000, bar_tenths = 47}, -- 3.7
-  {file = "append_assign.js", n = 750, bar_tenths = 46}, -- 3.6
-  {file = "append_captured.js", n = 400, bar_tenths = 45}, -- 3.5
-  {file = "append_field.js", n = 500, bar_tenths = 46}, -- 3.6
-  {file = "append_template.js", n = 250, bar_tenths = 46}, -- 3.6
-  {file = "index_of_scan.js", n = 750, bar_tenths = 45}, -- 3.5
-  {file = "built_text_method_walk.js", n = 200, bar_tenths = 45}, -- 3.5
-  {file = "array_early_hit.js", n = 150, bar_tenths = 43}, -- 3.3
+  {file = "append_then_char_code.js", n = 126, k_bar_tenths = 10},
+  {file = "append_local.js", n = 500, k_bar_tenths = 10},
+  {file = "append_assign.js", n = 376, k_bar_tenths = 10},
+  {file = "append_captured.js", n = 200, k_bar_tenths = 10},
+  {file = "append_field.js", n = 250, k_bar_tenths = 10},
+  {file = "append_template.js", n = 126, k_bar_tenths = 10},
+  {file = "index_of_scan.js", n = 376, k_bar_tenths = 10},
+  {file = "built_text_method_walk.js", n = 100, k_bar_tenths = 10},
+  {file = "array_early_hit.js", n = 76, k_bar_tenths = 10},
   -- 4N is exactly the 1000-level limit of nesting an array may have to
-  -- become text; the old ancestor scan showed in words (7.6).
-  {file = "array_text_nesting.js", n = 250, bar_tenths = 51}, -- 4.1
+  -- become text; the old ancestor scan showed in words (7.6). Pristine
+  -- 12.9 a pair of levels (the converts' fixed walk). Catches 12.
+  {file = "array_text_nesting.js", n = 250, k_bar_tenths = 250},
   -- Linear since P6's key index (a cliff until then); its hazard is the
-  -- key scan.
-  {file = "object_dictionary.js", n = 80, bar_tenths = 45}, -- 3.5
+  -- key scan. Pristine 3.9 (16 at N = 40, so N stays 80); planted
+  -- (Heap.Properties never building its index) 91.8. Catches 16.
+  {file = "object_dictionary.js", n = 80, k_bar_tenths = 200},
 }
 
 -- Each known cliff: its file under PROBES_DIR, its N, and why it stays.
 const KNOWN_CLIFFS = {
-  {file = "append_with_temporary.js", n = 250, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
+  {file = "append_with_temporary.js", n = 126, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
 }
 
 function spec(probe, n)
   return "js:" .. real(PROBES_DIR .. "/" .. probe.file) .. ":" .. n
 end
 
--- [probe]'s counts at N and 4N and their ratio in tenths.
+-- [probe]'s quadratic term.
 function measure(probe, counts)
-  local at_n = counts[spec(probe, probe.n)]
-  local at_4n = counts[spec(probe, 4 * probe.n)]
-  return {at_n = at_n, at_4n = at_4n, tenths = (at_4n * 10) // at_n}
+  local at = {}
+  for m in sizes(probe.n) do push(at, counts[spec(probe, m)]) end
+  return quadratic_term(at, probe.n)
 end
 
-function said_of(probe, m)
-  return probe.file .. ": instructions grow " .. tenths(m.tenths) .. " times from N = " .. probe.n .. " to 4N (" .. m.at_n .. " to " .. m.at_4n .. ")"
+function said_of(probe, q)
+  return probe.file .. ": quadratic term " .. signed_tenths(q.k_tenths) .. " instructions a pair at N = " .. probe.n .. " (linear " .. q.b .. " a pass)"
 end
 
 function main()
   local specs = {}
-  for probe in PROBES do
+  local all = {}
+  for probe in PROBES do push(all, probe) end
+  for cliff in KNOWN_CLIFFS do push(all, cliff) end
+  for probe in all do
     if not contains(read(PROBES_DIR .. "/" .. probe.file), "__N__") then fail(WHO .. ": " .. probe.file .. " holds no __N__") end
-    push(specs, spec(probe, probe.n))
-    push(specs, spec(probe, 4 * probe.n))
+    for m in sizes(probe.n) do push(specs, spec(probe, m)) end
   end
-  for cliff in KNOWN_CLIFFS do
-    push(specs, spec(cliff, cliff.n))
-    push(specs, spec(cliff, 4 * cliff.n))
-  end
-  local counts = counted_instructions(WHO, specs, RUNAWAY_MS)
+  local counts = counted_instructions(WHO, specs, CPU_BUDGET_MS)
   local failed = {}
   for probe in PROBES do
-    local m = measure(probe, counts)
-    if m.tenths > probe.bar_tenths then
-      print("FAIL " .. said_of(probe, m) .. ": above its bar " .. tenths(probe.bar_tenths) .. " (linear is 4, quadratic 16)")
+    local q = measure(probe, counts)
+    if q.k_tenths > probe.k_bar_tenths then
+      print("FAIL " .. said_of(probe, q) .. ": above its bar " .. tenths(probe.k_bar_tenths))
       push(failed, probe.file)
     else
-      print("ok   " .. said_of(probe, m) .. "; bar " .. tenths(probe.bar_tenths))
+      print("ok   " .. said_of(probe, q) .. "; bar " .. tenths(probe.k_bar_tenths))
     end
   end
   for cliff in KNOWN_CLIFFS do
-    local m = measure(cliff, counts)
-    if m.tenths > CLIFF_TENTHS then
-      print("ok   known cliff " .. said_of(cliff, m) .. " (" .. cliff.why .. ")")
+    local q = measure(cliff, counts)
+    if q.k_tenths > CLIFF_K_TENTHS then
+      print("ok   known cliff " .. said_of(cliff, q) .. " (" .. cliff.why .. ")")
     else
-      print("FAIL known cliff " .. said_of(cliff, m) .. ": linear now; move it to PROBES")
+      print("FAIL known cliff " .. said_of(cliff, q) .. ": linear now; move it to PROBES")
       push(failed, cliff.file)
     end
   end
