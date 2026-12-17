@@ -93,7 +93,8 @@ let reason = function
   | Map_iterator (map, iterator) ->
     let walk = "walk it in place, `for (const k of " ^ Expression_text.spelling iterator ^ ")`" in
     "is an iterator of a " ^ name map ^ ": " ^ walk
-  | Call_void callee -> "is a call of `" ^ callee ^ "`, whose result is `void`"
+  | Call_void { callee; is_said = true } -> "is a call of `" ^ callee ^ "`, whose result is `void`"
+  | Call_void { callee; is_said = false } -> "is a call of `" ^ callee ^ "`, whose body returns no value"
   | Call_untyped callee -> "is a call of `" ^ callee ^ "`, which has no result type"
   | Named_untyped callee -> "has no known type: `" ^ callee ^ "` has no result type"
   | Untyped_callee -> "has no known type: what it calls has no result type"
@@ -545,9 +546,13 @@ let void_return_refusal function_name =
   let named = function_name_text function_name in
   named ^ "'s result is `void`, so a `return` gives no value: write `return;`, or give " ^ named ^ " its result's type"
 
-let void_value_refusal callee =
-  "`" ^ callee ^ "`'s result is `void`, so its call gives no value to use here: call it as a statement of its own, or give `" ^ callee
-  ^ "` its result's type"
+let void_value_refusal ~callee ~is_said =
+  if is_said then
+    "`" ^ callee ^ "`'s result is `void`, so its call gives no value to use here: call it as a statement of its own, or give `" ^ callee
+    ^ "` its result's type"
+  else
+    "`" ^ callee ^ "` returns no value (no `return` in its body gives one), so its call gives no value to use here: call it as a statement of its own, or return a value from `"
+    ^ callee ^ "` and give it its result's type"
 
 let result_place function_name = match function_name with Anonymous -> "the function's result" | _ -> function_name_text function_name ^ "'s result"
 

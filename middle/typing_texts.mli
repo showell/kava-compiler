@@ -156,9 +156,11 @@ val try_refusal : string
 val comparator_answer_refusal : string -> string
 val void_return_refusal : Known.function_name -> string
 
-(* A void call's value used as a value (an arm of a conditional or a
-   logical, a builtin's argument), naming the function. *)
-val void_value_refusal : string -> string
+(* A void call's value used as a value (anywhere but a statement of its
+   own, a loop's update, or a result passed on by a function with no result
+   type), naming the function: one whose `: void` is written, or one with no
+   result type whose body returns no value. *)
+val void_value_refusal : callee:string -> is_said:bool -> string
 
 (* A function's result as a place: `` `f`'s result ``, `the function's result`. *)
 val result_place : Known.function_name -> string

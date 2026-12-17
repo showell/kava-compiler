@@ -81,7 +81,7 @@ type unknowing =
   | Index_not_integer of Ast.expression * Kava_types.shape  (* the key, and its type *)
   | Index_unknown of Ast.expression  (* the key *)
   | Map_iterator of Kava_types.shape * Ast.expression  (* the Map's type, and the iterator *)
-  | Call_void of string  (* the callee's name *)
+  | Call_void of { callee : string; is_said : bool }  (* the callee's name; whether its `: void` is written, or its body returns no value *)
   | Call_untyped of string
   | Named_untyped of string  (* a callee of no function type, by its name *)
   | Untyped_callee

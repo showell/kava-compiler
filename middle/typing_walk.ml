@@ -39,12 +39,14 @@ let first_place (code : Ast.expression) : Lexer.source_position option =
 
 let start_place code fallback = match first_place code with Some place -> place | None -> fallback
 
-(* A void call's value where a value is used (an arm of a conditional or
-   a logical, a builtin's argument): refused by name, since a void gives
-   none (the x22 review's M1); a void call is a statement of its own. *)
+(* A void call's value where a value is used: refused by name, since a
+   void gives none (the x22 review's M1, the x23 review's F4). The one
+   check, run by [expression] at every call it walks, but the call whose
+   value is discarded ([State.discarded_call]: a statement of its own, a
+   loop's update, a result a function with no result type passes on). *)
 let void_value_refused (state : State.t) (code : Ast.expression) (known : known) =
   match known with
-  | Unknown { why = Call_void callee; _ } -> State.refused state (start_place code state.here) (Typing_texts.void_value_refusal callee)
+  | Unknown { why = Call_void { callee; is_said }; _ } -> State.refused state (start_place code state.here) (Typing_texts.void_value_refusal ~callee ~is_said)
   | _ -> ()
 
 let is_quotient (code : Ast.expression) : bool = match code with Binary { operator = Divide; _ } -> true | _ -> false
@@ -175,8 +177,54 @@ let class_part_name local =
   let drop prefix text = if String.starts_with ~prefix text then Some (String.sub text (String.length prefix) (String.length text - String.length prefix)) else None in
   match drop "#methods " local with Some class_name -> Some class_name | None -> drop "#construct " local
 
-let with_closure_maker (state : State.t) variable (signature : Typing_shapes.function_types) (definition : _ Ast.function_shape) =
-  if signature.result = Untyped_result && returns_closure definition.statements then Hashtbl.replace state.closure_makers variable ()
+(* A function with no result type, named: whether it makes closures, and
+   its body, which says whether it returns a value ([is_valueless]). *)
+let with_untyped_result (state : State.t) variable (signature : Typing_shapes.function_types) (definition : _ Ast.function_shape) =
+  if signature.result = Untyped_result then begin
+    if returns_closure definition.statements then Hashtbl.replace state.closure_makers variable ();
+    Hashtbl.replace state.untyped_bodies variable definition.statements
+  end
+
+(* Whether every value a body's `return`s give meets [gives], its nested
+   functions' aside. *)
+let rec returns_only (gives : Ast.expression -> bool) codes : bool = List.for_all (statement_returns_only gives) codes
+
+and statement_returns_only gives (code : Ast.statement) : bool =
+  let inside (block : Ast.block) = returns_only gives block.statements in
+  match code with
+  | Return value -> gives value
+  | If (_, yes, no) -> statement_returns_only gives yes && statement_returns_only gives no
+  | While loop -> statement_returns_only gives loop.body
+  | For loop -> statement_returns_only gives loop.body
+  | For_of loop -> statement_returns_only gives loop.body
+  | Block_statement block -> inside block
+  | Try { block; handler; finalizer } ->
+    inside block && (match handler with Some clause -> inside clause.body | None -> true) && (match finalizer with Some final -> inside final | None -> true)
+  | Switch switch -> List.for_all (fun (each : Ast.case) -> returns_only gives each.statements) switch.cases
+  | Labelled (_, body) -> statement_returns_only gives body
+  | _ -> true
+
+(* Whether a named function with no result type returns no value: each of
+   its `return`s gives none (`return;`) or passes on a call of a function
+   that returns none, its `: void` written or found here. A function met
+   again inside its own question returns what its other returns give. *)
+let is_valueless (state : State.t) variable : bool =
+  let rec valueless visiting variable =
+    List.mem variable visiting
+    || match Hashtbl.find_opt state.untyped_bodies variable with
+       | None -> false
+       | Some statements -> returns_only (gives_none (variable :: visiting)) statements
+  and gives_none visiting (value : Ast.expression) =
+    match value with
+    | Undefined -> true
+    | Call { callee = Name (_, Local { binding = callee; _ }, _); _ } -> (
+      match State.variable_binding state callee with
+      | Callable { result = Void_result; _ } -> true
+      | Callable { result = Untyped_result; _ } -> valueless visiting callee
+      | _ -> false)
+    | _ -> false
+  in
+  valueless [] variable
 
 let edits_span (span : Ast.span) : Edits.span = { start = span.start_offset; stop = span.end_offset }
 
@@ -291,9 +339,22 @@ and untyped_read (state : State.t) ~(values : Ast.element list) ~place =
 and untyped_reached state ~values ~place = ignore (untyped_read state ~values ~place)
 
 and elements_walked state (items : Ast.element list) =
-  List.iter (fun (item : Ast.element) -> match item with Single value | Spread (value, _) -> void_value_refused state value (free state value)) items
+  List.iter (fun (item : Ast.element) -> match item with Single value | Spread (value, _) -> ignore (free state value)) items
+
+(* A value whose walk discards it: a call's value is read by nothing. *)
+and discarded (state : State.t) (code : Ast.expression) =
+  let outer = state.discarded_call in
+  state.discarded_call <- (match plain_chain (match code with Chain inner -> inner | _ -> code) with Call { position; _ } -> Some position.offset | _ -> None);
+  let known = free state code in
+  state.discarded_call <- outer;
+  known
 
 and expression (state : State.t) (code : Ast.expression) (want : want) : known =
+  let known = expression_walked state code want in
+  (match code with Call { position; _ } when state.discarded_call <> Some position.offset -> void_value_refused state code known | _ -> ());
+  known
+
+and expression_walked (state : State.t) (code : Ast.expression) (want : want) : known =
   match code with
   | Number (value, spelling, at) -> Typing_reads.literal state ~at ~value ~spelling ~want
   | Text _ -> made_text state
@@ -771,8 +832,6 @@ and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
 
 (* The type two values agree on, of `&&`, `||`, `??` or `?:`. *)
 and either (state : State.t) ~left ~left_known ~right ~right_known ~want ~operator =
-  void_value_refused state left left_known;
-  void_value_refused state right right_known;
   match (left_known, right_known) with
   | Literal, Literal -> (
     match numeric_want want with
@@ -1390,7 +1449,9 @@ and call_type (state : State.t) ~code ~callee ~(arguments : Ast.element list) ~a
     match State.variable_binding state variable with
     | Callable signature ->
       let known = direct_call state ~function_name:local ~signature ~arguments ~at:name_at in
-      if Hashtbl.mem state.closure_makers variable then unknown (Written code) (Closure_made local) else known
+      if Hashtbl.mem state.closure_makers variable then unknown (Written code) (Closure_made local)
+      else if signature.result = Untyped_result && is_valueless state variable then unknown Unnamed (Call_void { callee = local; is_said = false })
+      else known
     | binding ->
       let place, why =
         match binding with
@@ -1801,7 +1862,7 @@ and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.fun
     signature.parameters;
   match signature.result with
   | Typed_result shape -> Declared shape
-  | Void_result -> unknown Unnamed (Call_void function_name)
+  | Void_result -> unknown Unnamed (Call_void { callee = function_name; is_said = true })
   | Untyped_result -> unknown Unnamed (Call_untyped function_name)
 
 (* ---- declarations and statements ---- *)
@@ -1848,7 +1909,7 @@ let declaration (state : State.t) ~(binding : Ast.binding) ~(declarator : Ast.de
         State.bound state variable (Local (unknown (Named local) Class_part))
       | Some (Function definition), None when binding = Const ->
         let signature = { (State.signature_at state definition.position) with name = Some local } in
-        with_closure_maker state variable signature definition;
+        with_untyped_result state variable signature definition;
         State.bound state variable (Callable signature);
         State.function_met state definition
       | Some value, None ->
@@ -1882,7 +1943,7 @@ let check_return (state : State.t) value =
     match value with Undefined -> () | _ -> State.refused state (start_place value state.here) (Typing_texts.void_return_refusal function_name))
   | { function_name; _ } :: _ ->
     let at = start_place value state.here in
-    let known = free state value in
+    let known = discarded state value in
     Typing_locals.kept_typed state ~known ~text:(fun () -> spelling value) ~place:(Function_result function_name) ~at:(fun () -> at)
   | [] -> ignore (free state value)
 
@@ -1935,7 +1996,7 @@ and statements (state : State.t) (codes : Ast.statement list) =
       match each with
       | Function_declaration { definition; slot = Local { binding = variable; _ } } ->
         let signature = { (State.signature_at state definition.position) with name = Some definition.name } in
-        with_closure_maker state variable signature definition;
+        with_untyped_result state variable signature definition;
         State.bound state variable (Callable signature)
       | Declare (_, declarators) ->
         List.iter
@@ -1952,7 +2013,7 @@ and statements (state : State.t) (codes : Ast.statement list) =
 and statement (state : State.t) (code : Ast.statement) =
   match code with
   | Expression value ->
-    let known = free state value in
+    let known = discarded state value in
     expect_held state value known
   | Declare (binding, declarators) ->
     List.iter
@@ -1996,7 +2057,7 @@ and statement (state : State.t) (code : Ast.statement) =
     (* The update runs after the body, which may have given a name a new
        value: it is read under the loop's head facts alone. *)
     state.narrowed <- entry;
-    Option.iter (fun update -> ignore (free state update)) loop.update;
+    Option.iter (fun update -> ignore (discarded state update)) loop.update;
     state.narrowed <- in_body;
     statement state loop.body;
     state.narrowed <- entry

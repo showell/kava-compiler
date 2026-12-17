@@ -62,7 +62,7 @@ type unknowing =
   | Index_not_integer of Ast.expression * Kava_types.shape
   | Index_unknown of Ast.expression
   | Map_iterator of Kava_types.shape * Ast.expression
-  | Call_void of string
+  | Call_void of { callee : string; is_said : bool }
   | Call_untyped of string
   | Named_untyped of string
   | Untyped_callee

@@ -2769,6 +2769,36 @@ let () =
   same_text "a void call printed is refused" (typed_outcome (program "console.log(a());\n")) ("typing 5:13 type: " ^ refusal);
   same_text "near miss: the call, then a print" (typed_outcome (program "a();\nconsole.log(n);\n")) "typed"
 
+(* ---- Every value position refuses a void call's value, and a function
+   with no result type whose body returns no value is void (the x23
+   review's F4); each beside its near miss. ---- *)
+
+let () =
+  let program body = "let n: i64 = 0;\nfunction a(): void { n += 1; }\nfunction u() { n += 1; }\nlet t: boolean = n === 0;\n" ^ body in
+  let said = "`a`'s result is `void`, so its call gives no value to use here: call it as a statement of its own, or give `a` its result's type" in
+  let unsaid =
+    "`u` returns no value (no `return` in its body gives one), so its call gives no value to use here: call it as a statement of its own, or return a value from `u` and give it its result's type"
+  in
+  let refused name body at text = same_text name (typed_outcome (program body)) ("typing " ^ at ^ " type: " ^ text) in
+  let typed name body = same_text name (typed_outcome (program body)) "typed" in
+  refused "an unannotated void function's call printed is refused" "console.log(u());\n" "5:13" unsaid;
+  typed "near miss: the call, then a print" "u();\nconsole.log(n);\n";
+  typed "near miss: a function with no result type that returns a value" "function v() { return 1; }\nconsole.log(v());\n";
+  refused "a function passing on a void call's value is void" "function w() { return u(); }\nconsole.log(w());\n" "6:13" "`w` returns no value (no `return` in its body gives one), so its call gives no value to use here: call it as a statement of its own, or return a value from `w` and give it its result's type";
+  typed "near miss: it called as a statement" "function w() { return u(); }\nw();\n";
+  refused "an if's test" "if (a()) n += 1;\n" "5:5" said;
+  refused "an unannotated one's, too" "if (u()) n += 1;\n" "5:5" unsaid;
+  typed "near miss: a boolean test" "if (t) a();\n";
+  refused "a while's test" "while (a()) n += 1;\n" "5:8" said;
+  refused "a not" "console.log(!a());\n" "5:14" said;
+  refused "a switch's discriminant" "switch (a()) { case 1: n += 1; }\n" "5:9" said;
+  refused "a let's initializer" "let w = a();\n" "5:9" said;
+  refused "an array's item" "const xs: i64[] = [a()];\n" "5:20" said;
+  refused "a comparison's operand" "console.log(a() === undefined);\n" "5:13" said;
+  refused "typeof's operand" "console.log(typeof a());\n" "5:20" said;
+  typed "near miss: a loop's update discards it" "for (let i: i64 = 0; i < 3; a()) { i += 1; }\n";
+  typed "near miss: a callback that passes it on" "const xs: i64[] = [1, 2];\nxs.forEach((x) => a());\n"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
