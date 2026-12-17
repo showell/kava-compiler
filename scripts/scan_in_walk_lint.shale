@@ -33,8 +33,10 @@
 --   parentheses ((List.rev xs)) stands for its last name too;
 -- - a let rec whose patterns take a list apart (| x :: rest ->): L is
 --   each such tail, each list a match there takes apart (match xs with),
---   and each as-pattern's name ((x :: rest) as all); a list built by :: in
---   an expression, an accumulator, is not the walked list;
+--   and each as-pattern's name ((x :: rest) as all); and each list it
+--   builds by :: in an expression, an accumulator or a path carried down
+--   (each (x :: seen) rest), which, scanned at each step, is the same
+--   quadratic;
 -- - a for or while loop, a let rec, or an init's function (List.init
 --   (List.length xs) (fun i -> ... List.nth xs i)), whose text holds
 --   List.nth of L: L walked by index.
@@ -88,6 +90,7 @@ function allowed()
   return {
     ["wasm/lowering/lower.ml loop_depth rest"] = "the loops open at a place (their nesting, short); and its length is taken once, where the walk stops",
     ["x86/lowering/select.ml selected argument_registers"] = "the six System V argument registers, a constant list",
+    ["middle/typing_reads.ml agreed_item literals"] = "scanned once, in the arm where the walk ends ([], _), never at a step",
   }
 end
 
@@ -115,8 +118,12 @@ const SELF_CHECKS = {
    text = "let rec each seen = function\n  | [] -> ()\n  | x :: rest -> if List.mem x seen then g x; each seen rest\n"},
   {name = "a for loop walking a list by index", refused = true,
    text = "let m xs =\n  for i = 0 to List.length xs - 1 do\n    g (List.nth xs i)\n  done\n"},
-  {name = "near miss: a recursive walk consing an accumulator it scans", refused = false,
+  {name = "a recursive walk scanning the accumulator it builds", refused = true,
    text = "let rec each seen = function\n  | [] -> ()\n  | x :: rest -> if List.mem x seen then g x; each (x :: seen) rest\n"},
+  {name = "a recursive chain scanning the path it carries", refused = true,
+   text = "let rec target l visited =\n  if List.mem l visited then l else target (next l) (l :: visited)\n"},
+  {name = "near miss: an accumulator built and reversed, never scanned", refused = false,
+   text = "let rec each acc = function\n  | [] -> List.rev acc\n  | x :: rest -> each (x :: acc) rest\n"},
   -- The post-merge review's spellings (12-17), each refused.
   {name = "a piped scan inside the walk", refused = true,
    text = "let m xs =\n  List.iter (fun x -> g (x + (xs |> List.length))) xs\n"},
@@ -451,10 +458,18 @@ function refused_places(text)
     local stop = next_match_at(text, "\n(?:let|and)[ \n]", at + 8)
     if stop == nil then stop = #text end
     local tails = {}
+    local accumulators = {}
     local p = next_match_at(text, "::", at)
     while p ~= nil and p < stop do
       local t = re_find(sub(text, p + 2, p + 80), "^[ \t\r\n]*([a-z_][A-Za-z0-9_']*)[ \t\r\n]*\\)?[ \t\r\n]*(?:as[ \t]+[a-z_][A-Za-z0-9_']*[ \t\r\n]*)?(?:,[^-=\n]*)?(?:->|when )")
-      if t ~= nil and t.groups[1] ~= "_" then push(tails, t.groups[1]) end
+      if t ~= nil and t.groups[1] ~= "_" then push(tails, t.groups[1])
+      elseif t == nil then
+        -- A list built by :: in an expression: the walk's accumulator, or
+        -- a path it carries down (x :: seen); scanned at each step, it is
+        -- the same quadratic.
+        local a = re_find(sub(text, p + 2, p + 60), "^[ \t\r\n]*(!?[a-z_][A-Za-z0-9_'.]*)")
+        if a ~= nil and not has_key(KEYWORDS, a.groups[1]) then push(accumulators, a.groups[1]) end
+      end
       p = next_match_at(text, "::", p + 2)
     end
     -- A walk that takes its list apart walks the whole list too: each
@@ -473,9 +488,10 @@ function refused_places(text)
       end
     end
     local walked = closure(tails, aliases)
+    local built = closure(accumulators, aliases)
     local by_index = index_walked(text, at, stop, aliases)
     for s in scans_in(text, at, stop, aliases) do
-      if overlaps(s.names, walked) or overlaps(s.names, by_index) then places["at" .. s.at] = s.list end
+      if overlaps(s.names, walked) or overlaps(s.names, by_index) or overlaps(s.names, built) then places["at" .. s.at] = s.list end
     end
     at = next_match_at(text, "let rec ", stop)
   end
