@@ -23,12 +23,28 @@ let count_one (counts : int Binding_table.t) binding = Binding_table.replace cou
 module Node_table = Hashtbl.Make (struct
   type t = Ast.expression
   let equal = ( == )
-  let hash (e : Ast.expression) =
+
+  (* A node's own place, or for a record literal or a conditional (which
+     carry none) the place of the first part that has one, a few levels
+     down: hashed by shape, every `{ x: 1 }` would share one bucket. *)
+  let rec place depth (e : Ast.expression) : Lexer.source_position option =
     match e with
     | Name (_, _, position) | Array_lit (_, position) | Binary { position; _ } | Unary { position; _ } | Member { position; _ }
     | Index { position; _ } | Call { position; _ } | Assign { position; _ } ->
-        Hashtbl.hash position
-    | _ -> Hashtbl.hash e
+        Some position
+    | (Object_lit _ | Conditional _) when depth = 0 -> None
+    | Object_lit parts ->
+        List.fold_left
+          (fun found (part : Ast.object_part) ->
+            match found, part with
+            | Some _, _ -> found
+            | None, (Field { value = inner; _ } | Object_spread (inner, _)) -> place (depth - 1) inner)
+          None parts
+    | Conditional (test, yes, no) -> (
+        match place (depth - 1) test with Some p -> Some p | None -> (match place (depth - 1) yes with Some p -> Some p | None -> place (depth - 1) no))
+    | _ -> None
+
+  let hash (e : Ast.expression) = match place 3 e with Some position -> Hashtbl.hash position | None -> Hashtbl.hash e
 end)
 
 type top_function = { definition : Ast.declared_function; signature : Typing_facts.signature option }

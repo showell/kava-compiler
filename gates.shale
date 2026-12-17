@@ -148,7 +148,10 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- 280 + 2 = 282, 276 + 2 = 278: the value records' two plants,
 -- value-records.kava and value-records-boxed-copy.kava; so POISONED, HELD
 -- PAGES (the second), NO CRASHES and TRAPS.
-const WASM_RUNS = "WASM RUNS: 278 of 282 run and match; 4 refused not compiled yet; 0 differ"
+-- 282 + 3 = 285, 278 + 3 = 281: the code review's three, value-records-map-walk.kava,
+-- value-records-nested-free.kava and value-records-same-names.kava; so POISONED,
+-- NO CRASHES and TRAPS.
+const WASM_RUNS = "WASM RUNS: 281 of 285 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -172,7 +175,8 @@ const WASM_PAGES = "PAGES: 78 of 81 at or below Roc; 3 above (array-free.kava, o
 -- 272 became 273: city.kava (WASM_RUNS). 273 became 274: bank.kava.
 -- 274 + 1 = 275: pose_tree.kava (WASM_RUNS). 275 + 1 = 276: rocco.kava.
 -- 276 + 2 = 278: the value records' two plants.
-const WASM_POISONED = "POISONED: 278 of 278 run and match under the poisoned free"
+-- 278 + 3 = 281: the code review's three.
+const WASM_POISONED = "POISONED: 281 of 281 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -197,7 +201,8 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- 1483 became 1484: city.kava. 1484 became 1485: bank.kava.
 -- 1485 + 1 = 1486: pose_tree.kava. 1486 + 1 = 1487: rocco.kava.
 -- 1487 + 2 = 1489: the value records' two plants.
-const WASM_NO_CRASHES = "NO CRASHES: 1489 of 1489 programs kava accepts compile or are refused by name"
+-- 1489 + 3 = 1492: the code review's three.
+const WASM_NO_CRASHES = "NO CRASHES: 1492 of 1492 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
@@ -249,7 +254,9 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- 516 + 11 = 527 elided): rocco.kava's 39 traps (oracles/wasm/census.txt).
 -- 2550 + 17 = 2567 recorded (1872 + 9 = 1881 checked, 151 + 2 = 153 kept,
 -- 527 + 6 = 533 elided): the value records' two plants' 5 and 12 traps.
-const WASM_TRAPS = "TRAPS: 2567 of 2567 recorded; 1881 checked, 153 kept; 0 moved, 533 elided"
+-- 2567 + 4 = 2571 recorded (1881 checked, 153 + 3 = 156 kept, 533 + 1 = 534
+-- elided): the code review's three's 1, 3 and 0 traps.
+const WASM_TRAPS = "TRAPS: 2571 of 2571 recorded; 1881 checked, 156 kept; 0 moved, 534 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 const WASM_RUNTIME_RUN = "validated 13 of 13 modules; ran 6690 of 6690 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"

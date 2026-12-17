@@ -7,9 +7,10 @@
    A record's field set (Record_layout's, its names in any order) is a
    VALUE SET when nothing in the program can tell a copy of one of its
    records from the record itself:
-   1. every field is a number, an i32, an i64, a boolean or a record of a
-      value set (no string, array, Map, Set or instance), and its slots,
-      nested records flattened, number at most [widest];
+   1. in every record type of the set's names (each fields list met, not
+      the first alone), every field is a number, an i32, an i64, a boolean
+      or a record of a value set (no string, array, Map, Set or instance),
+      and its slots, nested records flattened, number at most [widest];
    2. no statement writes a field of one (`r.k = v`, `r.k op= v`,
       `r.k++`, `r.k--`);
    3. every expression of the type is used only in one of these forms, an
@@ -19,8 +20,11 @@
       array's `push` or `unshift`; an item store's value, `xs[i] = v`;
       a field store's value, `r.k = v`; a field's value in a record
       literal; an item of an array literal; the receiver of a field read;
-      an arm of `?:`; an assignment or a store that is a whole statement.
-      A for-of may name the items of an array of them. Every other use
+      an arm of `?:`; an assignment, a store or a call that is a whole
+      statement (a call's answer dropped).
+      A for-of's plain name may take the items of an array of them; a walk
+      of a Map or a Set, or a pattern, naming one makes a reference. Every
+      other use
       (`===`, `!==`, a switch, console.log, an array method that
       compares items, a sort's comparator argument, a Map's value, a
       template, any form this module has not been taught) makes the set a
@@ -40,9 +44,11 @@
    place that holds an object is lowered as an object, BOXED (an object
    made from its slots: a Boxed site of Escapes') when it is a flat form (a
    flat binding's name, a call of a program function, a field read of a
-   flat form), else as the object it already is (an item read, a field of
-   an object, a top-level binding: the pointer moves, never copied). A
-   module with exports keeps every record an object: [none]. *)
+   flat form) or any field read of a value record (one read from an object
+   is copied, so a block a boxed value holds is never shared, and is freed
+   with it), else as the object it already is (an item read, a top-level
+   binding: the pointer moves, never copied). A module with exports keeps
+   every record an object: [none]. *)
 
 type t
 
@@ -80,6 +86,10 @@ val is_flat_form : t -> Ast.expression -> bool
 (* Whether [e] is boxed where it is: a flat form at a place that holds an
    object. Escapes makes it a site (form Boxed). *)
 val is_boxed : t -> Ast.expression -> bool
+
+(* Every boxed expression and its kind (Lower frees a box's nested blocks
+   with it). *)
+val boxed_values : t -> (Ast.expression * Value_kind.t) list
 
 (* Whether a record literal is lowered as slots: no allocation, no site. *)
 val is_flat_literal : t -> Ast.expression -> bool

@@ -37,6 +37,7 @@ type t = {
   flat_bindings : bool B.t;  (* is_flat_binding's answers, each found once *)
   keys : string Fields_memo.t;  (* each fields list's set key, found once *)
   noted : unit Fields_memo.t;  (* the fields lists rule 1 has read *)
+  lists : (string, (string * Kava_types.shape) list) Hashtbl.t;  (* every fields list of a set, by its key (find_all) *)
   function_bindings : (int, Binding.t) Hashtbl.t;  (* a top-level function's number: its binding *)
   value_fields : bool Fields_memo.t;  (* is_value_kind's, by the fields list's identity *)
 }
@@ -44,7 +45,7 @@ type t = {
 let empty facts =
   { facts; places = Nodes.create 1; kinds = Nodes.create 1; sets = Hashtbl.create 1; references = Hashtbl.create 1;
     flat_forms = Nodes.create 1; boxed = Nodes.create 1; flat_bindings = B.create 1; value_fields = Fields_memo.create 1;
-    keys = Fields_memo.create 1; noted = Fields_memo.create 1; function_bindings = Hashtbl.create 1 }
+    keys = Fields_memo.create 1; noted = Fields_memo.create 1; lists = Hashtbl.create 1; function_bindings = Hashtbl.create 1 }
 
 let none = empty None
 
@@ -75,13 +76,17 @@ let place_text (p : Lexer.source_position option) = match p with Some p -> Print
 let referenced w key why =
   if not (Hashtbl.mem w.w.references key) then Hashtbl.replace w.w.references key (why ^ place_text w.near)
 
-(* A record's fields met, and every record inside it: rule 1 read here. *)
+(* A record's fields list met, and every record inside it: rule 1 read
+   here, of EVERY fields list, not once a set: two record types of one name
+   set (`{ p: number, q: number }` and `{ p: V, q: number }`) share
+   Record_layout's set, and either's field can make it a reference. Each
+   list is kept beside its set for rules 1's width and 4. *)
 let rec noted w (fields : (string * Kava_types.shape) list) =
   if not (Fields_memo.mem w.w.noted fields) then begin
-  Fields_memo.replace w.w.noted fields ();
-  let key = set_key w.w fields in
-  if not (Hashtbl.mem w.w.sets key) then begin
-    Hashtbl.replace w.w.sets key (List.sort_uniq compare (Record_layout.names_once fields));
+    Fields_memo.replace w.w.noted fields ();
+    let key = set_key w.w fields in
+    if not (Hashtbl.mem w.w.sets key) then Hashtbl.replace w.w.sets key (List.sort_uniq compare (Record_layout.names_once fields));
+    Hashtbl.add w.w.lists key fields;
     List.iter
       (fun (name, (shape : Kava_types.shape)) ->
         match shape with
@@ -89,7 +94,6 @@ let rec noted w (fields : (string * Kava_types.shape) list) =
         | Record inner -> noted w inner
         | Text | Array_of _ | Map_of _ | Set_of _ | Big | Instance _ -> referenced w key (Printf.sprintf "its field %s is no scalar" name))
       fields
-  end
   end
 
 let kind_noted w (kind : Value_kind.t option) = match kind with Some (Object_boxed fields) -> noted w fields | _ -> ()
@@ -191,7 +195,8 @@ let expression_parts w (current : Binding.t option) (e : expression) =
   | Conditional (_, yes, no) -> placed w yes (Arm_of e); placed w no (Arm_of e)
   | _ -> ()
 
-let whole_statement w (e : expression) = match e with Assign _ -> placed w e Whole_statement | _ -> ()
+(* A store, or a call whose answer is dropped, that is a whole statement. *)
+let whole_statement w (e : expression) = match e with Assign _ | Call _ -> placed w e Whole_statement | _ -> ()
 
 let statement_parts w (current : Binding.t option) (s : statement) =
   let facts = w.facts_w in
@@ -206,13 +211,21 @@ let statement_parts w (current : Binding.t option) (s : statement) =
   | Expression e -> whole_statement w e
   | For { update = Some e; _ } -> whole_statement w e
   | Return e -> Option.iter (fun f -> placed w e (Returned f)) current
-  | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, _)); iterable; _ } -> (
-      let kind = Program_facts.binding_kind facts binding in
-      kind_noted w kind;
-      match kind, Node_kinds.natural facts iterable with
-      | Some (Object_boxed fields), Some (Array_boxed _) -> ignore fields
-      | Some (Object_boxed fields), _ -> referenced w (set_key w.w fields) "a walk of a Map or a Set names one"
-      | _ -> ())
+  (* A for-of's name over an array of records takes an item; every name a
+     walk of anything else binds (a Map's or a Set's, a key, a value, an
+     entry's pattern) or a pattern binds makes its record a reference. *)
+  | For_of { pattern; iterable; _ } ->
+      let is_array_name : bool =
+        match pattern, Node_kinds.natural facts iterable with Leaf (To_name _), Some (Array_boxed _) -> true | _ -> false
+      in
+      List.iter
+        (fun (binding, _, _) ->
+          let kind = Program_facts.binding_kind facts binding in
+          kind_noted w kind;
+          match kind with
+          | Some (Object_boxed fields) when not is_array_name -> referenced w (set_key w.w fields) "a walk of a Map or a Set, or a pattern, names one"
+          | _ -> ())
+        (Map_forms.pattern_bindings pattern)
   | _ -> ()
 
 let visit w current (node : Tree_nodes.node) =
@@ -328,6 +341,8 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
       kind_noted w (Program_facts.result_kind facts binding))
     facts.functions;
   B.iter (fun b ((_, f) : int * Program_facts.top_function) -> Hashtbl.replace t.function_bindings f.definition.number b) facts.functions;
+  (* Every binding's record, declared and never used too. *)
+  B.iter (fun binding _ -> kind_noted w (Program_facts.binding_kind facts binding)) facts.declarations;
   List.iter
     (fun (top : Program_facts.top_function) ->
       let binding = Hashtbl.find_opt t.function_bindings top.definition.number in
@@ -337,20 +352,9 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
   w.near <- None;
   let start = List.filter (function Function_declaration _ -> false | _ -> true) read.compilers_tree.statements in
   Tree_nodes.iter (visit w None) start;
-  (* Rule 1's width, then rule 4 to its fixed point. *)
-  let set_fields = Hashtbl.create 16 in
-  List.iter
-    (fun e -> match record_kind t e with Some (Value_kind.Object_boxed fields) -> Hashtbl.replace set_fields (set_key t fields) fields | _ -> ())
-    w.met;
-  B.iter
-    (fun binding ((_, top) : int * Program_facts.top_function) ->
-      List.iter (function Some (Value_kind.Object_boxed fields) -> Hashtbl.replace set_fields (set_key t fields) fields | _ -> ())
-        (Program_facts.result_kind facts binding :: Program_facts.parameter_kinds top))
-    facts.functions;
-  let rec inner_noted fields =
-    List.iter (fun (_, (shape : Kava_types.shape)) -> match shape with Record inner when not (Hashtbl.mem set_fields (set_key t inner)) -> Hashtbl.replace set_fields (set_key t inner) inner; inner_noted inner | _ -> ()) fields
-  in
-  Hashtbl.iter (fun _ fields -> inner_noted fields) (Hashtbl.copy set_fields);
+  (* Rule 1's width, then rule 4 to its fixed point, over every fields list
+     met (noted kept each, its nested ones too). *)
+  let set_fields = t.lists in
   let changed = ref true in
   while !changed do
     changed := false;
@@ -374,18 +378,24 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
         let n = if List.length fields > widest then List.length fields else Inline_layout.width facts.records fields in
         if n > widest then (w.near <- None; referenced w key (Printf.sprintf "%d slots, past %d" n widest)))
     set_fields;
-  (* The boxes: a flat form at a place that holds an object. *)
+  (* The boxes: a flat form at a place that holds an object, and a value
+     record's field read from an object there: copied, so a block a boxed
+     value holds is never shared, and its free frees it (Lower's
+     slot_released). A dropped answer is no place. *)
   List.iter
     (fun e ->
-      if is_value_kind t (record_kind t e) && not (flat_place t e) then
+      if is_value_kind t (record_kind t e) && not (flat_place t e) && Nodes.find_opt t.places e <> Some Whole_statement then
         match e with
         | Object_lit _ | Conditional _ -> ()
+        | Member _ -> Nodes.replace t.boxed e ()
         | _ -> if flat_form t e then Nodes.replace t.boxed e ())
     w.met;
   t
 
 let is_flat_form t e : bool = match t.facts with None -> false | Some _ -> flat_form t e && (match e with Object_lit _ | Conditional _ -> true | _ -> flat_place t e)
 let is_boxed t e : bool = Nodes.mem t.boxed e
+
+let boxed_values t = Nodes.fold (fun e () acc -> match record_kind t e with Some k -> (e, k) :: acc | None -> acc) t.boxed []
 let is_flat_literal t e : bool = match e with Object_lit _ -> is_flat_form t e | _ -> false
 
 let dump t =

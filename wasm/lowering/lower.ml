@@ -76,6 +76,7 @@ type shared = {
   frees : frees option;  (* the escape and liveness facts, in a module that frees; None with exports *)
   frees_called : bool array;  (* each Frees_runtime routine a code calls *)
   released_sites : (string, int * Escapes.form) Hashtbl.t;  (* a function's sites whose value never leaves it (find_all) *)
+  boxed_kinds : (int, Value_kind.t) Hashtbl.t;  (* a Boxed site's number: its value record's kind (Value_records) *)
   inlining : Inlining.t;  (* which calls are written as copies (Inlining's decision) *)
   unrolled : Unrolled_loops.t;  (* which for-ofs are written once per item (Unrolled_loops' decision) *)
   values : Value_records.t;  (* which records are kept as slots (Value_records' decision) *)
@@ -128,6 +129,15 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values =
     inlining;
     unrolled;
     values;
+    boxed_kinds =
+      (let kinds = Hashtbl.create 8 in
+       Option.iter
+         (fun (frees : frees) ->
+           List.iter
+             (fun (e, kind) -> Option.iter (fun n -> Hashtbl.replace kinds n kind) (Escapes.site_index frees.escapes e))
+             (Value_records.boxed_values values))
+         frees;
+       kinds);
     frees_called = Array.make Frees_runtime.count false;
     released_sites =
       (let by_owner = Hashtbl.create 16 in
@@ -199,7 +209,7 @@ type context = {
   mutable freeable_now : int list;  (* the sites whose previous value the statement being lowered may free *)
   mutable marks : int list;  (* the enclosing proved loops' marks' locals, innermost first *)
   mutable moved : int list;  (* those freed at its end through [previous]: all but an in-place append's *)
-  mutable released : (int * Escapes.form) list;  (* the slots each return and a void function's end release *)
+  mutable released : (int * int * Escapes.form) list;  (* the slots each return and a void function's end release: each slot, its site and form *)
   fields : (int * string, int) Hashtbl.t;  (* a replaced site's number and key: its field's local (Scalar_sites) *)
   mutable return_to : return_to;
   constants : (expression * Value_kind.t) B.t;  (* a copy's parameters read as their call's literal (Inlining's Constant) *)
@@ -672,21 +682,53 @@ let site_kept ctx (e : expression) =
           | None -> ())
       | None -> ())
 
-(* The value in [slot], made by a site of [form], released. *)
-let slot_released ctx slot (form : Escapes.form) =
+(* A boxed value's nested records' blocks, held in [o]'s fields (a value
+   record's [kind]), each released, theirs first: slots_boxed made each
+   fresh, and a field of one read into a place that holds an object is
+   copied (Value_records), so no other value holds them. *)
+let rec nested_released ctx o kind =
+  List.iter
+    (fun name ->
+      let field = field_kind kind name in
+      if Value_records.is_value_kind ctx.shared.values (Some field) then begin
+        entries_address ctx o;
+        field_loaded ctx field ~offset:(field_offset ctx kind name);
+        let inner = new_local ctx field in
+        local_set ctx inner;
+        nested_released ctx inner field;
+        local_get ctx inner;
+        numeric ctx Numeric_op.I32_wrap_i64;
+        i32_const ctx Memory_layout.object_record_bytes;
+        frees_call ctx Frees_runtime.release_record_routine
+      end)
+    (Record_layout.order ctx.shared.facts.records (object_fields kind))
+
+(* The value in [slot], made by site [n] of [form], released. A Boxed
+   value's nested blocks go with it, when the site ran (its slot not 0). *)
+let slot_released ctx slot n (form : Escapes.form) =
+  (match form, Hashtbl.find_opt ctx.shared.boxed_kinds n with
+   | Boxed, Some kind ->
+       local_get ctx slot;
+       add ctx (Wasm_instr.I64_const 0L);
+       numeric ctx Numeric_op.I64_ne;
+       let label = Code.if_ ctx.code Block_type.Empty in
+       nested_released ctx slot kind;
+       Code.end_ ctx.code label
+   | Boxed, None -> invalid_arg "Lower: a Boxed site with no kind"
+   | _ -> ());
   local_get ctx slot;
   numeric ctx Numeric_op.I32_wrap_i64;
   match form with
   | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade -> frees_call ctx Frees_runtime.release_text_routine
   (* A split's record and items; its pieces are left (no site of their own). *)
   | Array_literal | Split | Array_sliced -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
-  (* A boxed value's own record; its nested records' blocks are left. *)
+  (* An object's record; a boxed value's nested ones released above. *)
   | Object_literal | Boxed -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
   | Collection -> maps_call ctx Maps_runtime.release_routine
   | Grown -> invalid_arg "Lower: a push's growth released"
 
 (* Each slot released, before a `return` or a void function's end. *)
-let slots_released ctx = List.iter (fun (slot, form) -> slot_released ctx slot form) ctx.released
+let slots_released ctx = List.iter (fun (slot, n, form) -> slot_released ctx slot n form) ctx.released
 
 (* Scalar replacement (Scalar_sites decides; W8's L5): a replaced literal's
    bindings have no local of their own; each field of its site is a local of
@@ -2014,6 +2056,10 @@ let statement_expression ctx (e : expression) =
         ~site:None ~position ~is_wanted:is_stepped_trap
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       printed ctx arguments
+  (* A call answering a value record's slots, its answer dropped: the slots
+     set and never read (Value_records places it a whole statement). *)
+  | Call { callee = Name (_, Local { binding; _ }, _); _ } when Value_records.is_flat_result ctx.shared.values binding ->
+      ignore (flat_lowered ctx ~kind:(Option.get (Program_facts.result_kind ctx.shared.facts binding)) e)
   (* A sort statement, its comparator lifted (Comparators): the array, then
      the comparator's sort routine, which sorts it in place. *)
   | Call { callee = Member { receiver; key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
@@ -2058,7 +2104,7 @@ let with_frees ctx (s : statement) lower =
         List.iter
           (fun (n, form) ->
             let previous = site_local ctx.previous ctx n in
-            slot_released ctx previous form;
+            slot_released ctx previous n form;
             add ctx (Wasm_instr.I64_const 0L);
             local_set ctx previous)
           freed;
@@ -2496,7 +2542,7 @@ let slots_made ctx ~owner =
     (fun (n, form) ->
       let slot = new_typed_local ctx Value_type.I64 in
       Hashtbl.replace ctx.slots n slot;
-      ctx.released <- (slot, form) :: ctx.released)
+      ctx.released <- (slot, n, form) :: ctx.released)
     (List.rev (Hashtbl.find_all ctx.shared.released_sites owner))
 
 let start shared (program : program) =

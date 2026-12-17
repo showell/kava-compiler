@@ -1,0 +1,43 @@
+// value-records-same-names.kava: two record types of one name set share
+// Record_layout's set, so Value_records reads every fields list of it: A
+// is { p: number, q: number } beside B { p: V, q: number } whose V is
+// written, and D { r: number, s: number } beside E { r: string, s: number };
+// neither set is a value, though A's and D's own fields are all numbers.
+// Each line node's over the strip.
+type V = { x: number, y: number };
+type A = { p: number, q: number };
+type B = { p: V, q: number };
+type D = { r: number, s: number };
+type E = { r: string, s: number };
+
+function bump(v: V): void {
+  v.x = v.x + 1;
+}
+
+function sumA(a: A): number {
+  return a.p + a.q;
+}
+
+function madeB(i: number): B {
+  return { p: { x: i, y: i * 2 }, q: i };
+}
+
+function sumD(d: D): number {
+  return d.r * d.s;
+}
+
+function madeE(i: number): E {
+  return { r: "e" + i, s: i };
+}
+
+function main(): void {
+  const a: A = { p: 1, q: 2 };
+  const b: B = madeB(3);
+  bump(b.p);
+  console.log(sumA(a), b.p.x, b.p.y, b.q);
+  const d: D = { r: 4, s: 5 };
+  const e: E = madeE(6);
+  console.log(sumD(d), e.r, e.s);
+}
+
+main();

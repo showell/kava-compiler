@@ -159,6 +159,16 @@ let () =
   check_text "an object read only where it is made is replaced" (replaced read_here ~owner:"main") "1 replaced";
   check_text "the same object passed to a copy is not" (replaced scalar ~owner:"main") "0 replaced";
   calls_held "and its callee is a copy" scalar ~caller:"main" ~callee:"sum" "0 calls";
+  (* A boxed value record (Value_records) freed at its function's return
+     takes its nested records' blocks with it: one release_record for the
+     box and one for each nested record, beside a box of no nested record. *)
+  let made = "type V = { x: number, y: number };\ntype P = { a: V, b: V };\nfunction made(i: number): P { return { a: { x: i, y: 1 }, b: { x: 2, y: i } }; }\n" in
+  calls_held "a boxed record holding two: its block and both nested ones released"
+    (made ^ "type W = { p: P, s: string };\nfunction once(i: number): number { const w: W = { p: made(i), s: \"a\" }; return w.p.a.x; }\nconsole.log(once(1));")
+    ~caller:"once" ~callee:"release_record" "3 calls";
+  calls_held "near miss: a boxed record holding none: its block alone"
+    (made ^ "type W = { v: V, s: string };\nfunction once(i: number): number { const w: W = { v: made(i).a, s: \"a\" }; return w.v.x; }\nconsole.log(once(1));")
+    ~caller:"once" ~callee:"release_record" "1 calls";
   (* The census: a trap in a function copied twice is one trap, checked
      once, as without copies. *)
   check_text "a trap copied twice is one trap, checked once" (census "function half(a: i64, b: i64): i64 { return divTrunc(a, b); }\nfunction main(): void { console.log(half(9, 2), half(8, 2)); }\nmain();") "1 traps, 1 checked, 0 kept";

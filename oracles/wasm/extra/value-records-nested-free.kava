@@ -1,0 +1,42 @@
+// value-records-nested-free.kava: a value record holding value records
+// (Value_records), boxed into a field of a reference record 1,000 times,
+// each in a call whose return frees the box and its nested records' blocks
+// with it (Lower's slot_released); a field of the box read into another
+// object's field is a copy, so no other value holds a nested block. Run
+// under the poisoned free too, where a block freed while still held reads
+// 0xFF and the sums would differ from node's.
+type V = { x: number, y: number };
+type P = { a: V, b: V };
+type W = { p: P, s: string };
+type Q = { v: V, s: string };
+
+function made(i: i64): P {
+  return { a: { x: toNumber(i), y: 1 }, b: { x: 2, y: toNumber(i) } };
+}
+
+function once(i: i64): number {
+  const w: W = { p: made(i), s: "a" };
+  return w.p.a.x + w.p.b.y;
+}
+
+function kept(i: i64): Q {
+  const w: W = { p: made(i), s: "w" };
+  const q: Q = { v: w.p.b, s: "q" };
+  return q;
+}
+
+function main(): void {
+  const qs: Q[] = [];
+  let t: number = 0;
+  for (let i: i64 = 0; i < 1000; i++) {
+    t = t + once(i);
+    qs.push(kept(i));
+  }
+  let u: number = 0;
+  for (const q of qs) {
+    u = u + q.v.x + q.v.y;
+  }
+  console.log(t, u);
+}
+
+main();

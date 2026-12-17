@@ -709,21 +709,21 @@ let () =
     (sf "  const o: { x: i32, y: i32 } = { x: n, y: 2 };\n  const q: { x: i32, y: i32 } = o;\n  q.x = q.x + 1;\n  o.y++;\n  o.x += 3;\n  return o.x + q.y;\n")
     "f {x, y} replaced";
   scalar "near miss: returned (Escapes: not Local)"
-    "function f(n: i32): { x: i32 } {\n  const o: { x: i32 } = { x: n };\n  return o;\n}\nconsole.log(f(3).x);\n" "";
+    ("function f(n: i32): { x: i32 } {\n  const o: { x: i32 } = { x: n };\n  return o;\n}\nconsole.log(f(3).x);\n" ^ written) "";
   scalar "near miss: passed to a call (Escapes: Passed_down)"
-    ("function g(p: { x: i32 }): i32 {\n  return p.x;\n}\n" ^ sf "  const o: { x: i32 } = { x: n };\n  return g(o);\n") "";
+    ("function g(p: { x: i32 }): i32 {\n  return p.x;\n}\n" ^ sf "  const o: { x: i32 } = { x: n };\n  return g(o);\n" ^ written) "";
   scalar "near miss: its identity asked (`===`)"
     (sf "  const o: { x: i32 } = { x: n };\n  const q: { x: i32 } = o;\n  return q === o ? o.x : 0;\n") "";
   scalar "near miss: tested for truth"
     (sf "  const o: { x: i32 } = { x: n };\n  if (o) return o.x;\n  return 0;\n") "";
   scalar "near miss: stored as an array's item"
-    (sf "  const o: { x: i32 } = { x: n };\n  const a: { x: i32 }[] = [o];\n  return a[0].x;\n") "";
+    (sf "  const o: { x: i32 } = { x: n };\n  const a: { x: i32 }[] = [o];\n  return a[0].x;\n" ^ written) "";
   scalar "near miss: stored into another object's field (the outer one replaced)"
     (sf "  const o: { x: i32 } = { x: n };\n  const w: { in: { x: i32 }, k: i32 } = { in: o, k: 1 };\n  return w.in.x + w.k;\n" ^ written) "f {in, k} replaced";
   scalar "near miss: a binding with two literals as sources"
-    (sf "  let o: { x: i32 } = { x: n };\n  if (n > 1) o = { x: 2 };\n  return o.x;\n") "";
+    (sf "  let o: { x: i32 } = { x: n };\n  if (n > 1) o = { x: 2 };\n  return o.x;\n" ^ written) "";
   scalar "near miss: a binding given a conditional's object"
-    (sf "  const a: { x: i32 } = { x: n };\n  const c: { x: i32 } = n > 1 ? a : a;\n  return c.x;\n") "";
+    (sf "  const a: { x: i32 } = { x: n };\n  const c: { x: i32 } = n > 1 ? a : a;\n  return c.x;\n" ^ written) "";
   scalar "a field holding an array: the object replaced, the array kept"
     (sf "  const a: i32[] = [n];\n  const p: { arr: i32[], k: i32 } = { arr: a, k: n };\n  return p.arr[0] + p.k;\n") "f {arr, k} replaced";
   scalar "a string field's `+=` in a loop, and a held array pushed: both replaced"
@@ -733,7 +733,7 @@ let () =
   scalar "in a loop, its group one binding: replaced"
     (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    t = t + p.x;\n  }\n  return t;\n" ^ written) "f {x} replaced";
   scalar "near miss: in a loop, its group two bindings (made again while a copy may hold the last)"
-    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    const q: { x: i32 } = p;\n    t = t + q.x;\n  }\n  return t;\n") "";
+    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    const q: { x: i32 } = p;\n    t = t + q.x;\n  }\n  return t;\n" ^ written) "";
   scalar "near miss: the same two bindings outside a loop: replaced"
     (sf "  const p: { x: i32 } = { x: n };\n  const q: { x: i32 } = p;\n  return q.x;\n" ^ written) "f {x} replaced";
   (* Closures don't compile yet (Lower_refusals and Escapes refuse them),
@@ -792,6 +792,36 @@ let () =
   values_unrefused "near miss: an argument of a builtin (console.log, which the lowering refuses for an object)"
     (v1 ^ main_of "  const a: V = { x: 1, y: 2 };\n  console.log(a);\n")
     "{x, y} -> reference: a use the allow-list doesn't name";
+  values "near miss: a field written by `+=`"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  a.x += 3;\n  console.log(add(a, a).x);\n")
+    "{x, y} -> reference: a field written";
+  values "near miss: a field stepped (`++`)"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  a.y++;\n  console.log(add(a, a).x);\n")
+    "{x, y} -> reference: a field written";
+  values "near miss: a field written only in a function never called"
+    (v1 ^ adder ^ "function never(v: V): void {\n  v.x = 0;\n}\n" ^ main_of "  const a: V = { x: 1, y: 2 };\n  console.log(add(a, a).x);\n")
+    "{x, y} -> reference: a field written";
+  (* The lowering refuses a comparator that writes, so this reads the rule
+     before Lower_refusals. *)
+  values_unrefused "near miss: a field written in a sort's comparator"
+    (v1 ^ main_of "  const vs: V[] = [{ x: 2, y: 1 }, { x: 1, y: 2 }];\n  vs.sort((l, r) => {\n    l.y = 0;\n    return l.x - r.x;\n  });\n  console.log(vs[0].x);\n")
+    "{x, y} -> reference: a field written";
+  values "near miss: a Map's value"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const m: Map<string, V> = new Map();\n  m.set(\"a\", add(a, a));\n  console.log(a.x);\n")
+    "{x, y} -> reference: a use the allow-list doesn't name";
+  values "near miss: walked out of a Map, never set into one"
+    (v1 ^ adder ^ main_of "  const m: Map<string, V> = new Map();\n  let t: number = 0;\n  for (const v of m.values()) {\n    t = t + v.x;\n  }\n  console.log(add({ x: t, y: 1 }, { x: 1, y: 1 }).x);\n")
+    "{x, y} -> reference: a walk of a Map or a Set, or a pattern, names one";
+  values "a call whose record answer is dropped, a whole statement: still a value"
+    (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  add(a, a);\n  console.log(add(a, a).x);\n") "{x, y} -> value";
+  values "two record types of one name set: a number field beside a written record's (every fields list read)"
+    (v1 ^ "type A = { p: number, q: number };\ntype B = { p: V, q: number };\nfunction bump(v: V): void {\n  v.x = 1;\n}\n"
+     ^ main_of "  const a: A = { p: 1, q: 2 };\n  const b: B = { p: { x: 1, y: 2 }, q: 3 };\n  bump(b.p);\n  console.log(a.p + b.q);\n")
+    "{p, q} -> reference: its field p is a reference record\n{x, y} -> reference: a field written";
+  values "near miss: one name set's second type holds a string"
+    ("type A = { p: number, q: number };\ntype C = { p: string, q: number };\n"
+     ^ main_of "  const a: A = { p: 1, q: 2 };\n  const c: C = { p: \"c\", q: 3 };\n  console.log(a.p + c.q);\n")
+    "{p, q} -> reference: its field p is no scalar";
   values "rocco: Vector, Rotation and Pose are values"
     (read_text "../benchmark_kava_programs/rocco.kava")
     "{axes, locals, points, spins} -> reference: its field locals is no scalar\n{numbers, seed} -> reference: its field numbers is no scalar\n{position, rotation} -> value\n{w, x, y, z} -> value\n{x, y, z} -> value";

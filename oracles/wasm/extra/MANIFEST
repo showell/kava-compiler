@@ -144,6 +144,9 @@ trap-unroll-zero-item.kava
 typed-answer-arithmetic.kava
 unroll-items.kava
 value-records-boxed-copy.kava
+value-records-map-walk.kava
+value-records-nested-free.kava
+value-records-same-names.kava
 value-records.kava
 widen-binary-items.kava
 widen-binary.kava

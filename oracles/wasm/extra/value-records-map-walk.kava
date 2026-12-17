@@ -1,0 +1,47 @@
+// value-records-map-walk.kava: records walked out of a Map, by its
+// values and by its entries: a walk of a Map naming a record makes its set
+// a reference (Value_records), so the names are objects, as the walk
+// writes them; a record never set into a Map stays a value beside it. A
+// call whose record answer is dropped is a whole statement. Each line
+// node's over the strip. Z is set into no Map, only walked out of one.
+type V = { x: number, y: number };
+type U = { a: number, b: number };
+type Z = { c: number, d: number };
+
+function made(i: number): V {
+  return { x: i, y: i * 3 };
+}
+
+function spare(i: number): U {
+  return { a: i, b: i + 1 };
+}
+
+function z(i: number): Z {
+  return { c: i, d: -i };
+}
+
+function main(): void {
+  const m: Map<string, V> = new Map();
+  for (let i: number = 0; i < 4; i++) {
+    m.set("k" + i, made(i));
+  }
+  let t: number = 0;
+  for (const v of m.values()) {
+    t = t + v.x + v.y;
+  }
+  for (const [k, v] of m.entries()) {
+    t = t + v.y + toNumber(k.length);
+  }
+  // Z is never set into a Map: its walk alone makes it a reference.
+  const zs: Map<string, Z> = new Map();
+  for (const w of zs.values()) {
+    t = t + w.c;
+  }
+  const zz: Z = z(2);
+  t = t + zz.c + zz.d;
+  spare(9);
+  const u: U = spare(t);
+  console.log(t, u.a, u.b);
+}
+
+main();
