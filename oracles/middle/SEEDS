@@ -743,7 +743,6 @@ kava/tests/refused/holes-h11_chain_in_return_untyped.kava	13fc2eb6e5129bdf383930
 kava/tests/refused/holes-h12_chain_literal.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/holes-p03_length_write.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/holes-p04_new_array.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
-kava/tests/refused/holes-p05_new_array_fill.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/holes-p06_array_from_length.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/holes-p07_array_call.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 kava/tests/refused/holes-p08_delete.kava	13fc2eb6e5129bdf383930293d0ee8503452a124

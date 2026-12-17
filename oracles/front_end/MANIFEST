@@ -2,9 +2,9 @@ kava-oracles 1
 commit	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 branch	master
 kava	0a68d8e64cb962cb
-inputs	1390
-files	2780
-digest	adc630b907b3438b441594160ce70f08
+inputs	1389
+files	2778
+digest	5723e60023e06c9e9fb1d5f55f5ece4d
 refused	56
 one-text	1064
 watched	js/roc/Lexer.roc
@@ -703,7 +703,6 @@ one-text	kava/tests/refused/holes-h11_chain_in_return_untyped.kava
 one-text	kava/tests/refused/holes-h12_chain_literal.kava
 one-text	kava/tests/refused/holes-p03_length_write.kava
 one-text	kava/tests/refused/holes-p04_new_array.kava
-one-text	kava/tests/refused/holes-p05_new_array_fill.kava
 one-text	kava/tests/refused/holes-p06_array_from_length.kava
 one-text	kava/tests/refused/holes-p07_array_call.kava
 one-text	kava/tests/refused/holes-p08_delete.kava
