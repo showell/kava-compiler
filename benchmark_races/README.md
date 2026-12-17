@@ -44,13 +44,17 @@ first (this checkout's `commands/kava_to_wasm.exe`, Roc's, or a variant by
 hand); the scripts time them.
 
     shale benchmark_races/time_wasm_modules.shale modules=build:x/roc.wasm,build:x/kava.wasm given=2500   # modules against each other, --no-liftoff
-    shale benchmark_races/time_wasm_modules.shale modules=build:x/kava.wasm given=2500 flag_sets=--no-liftoff|   # one module under node's flag sets
+    shale benchmark_races/time_wasm_modules.shale --args-stdin <<'EOF'     # one module under node's flag sets: a value with a | goes on stdin
+    modules=build:x/kava.wasm
+    given=2500
+    flag_sets=--no-liftoff|
+    EOF
     shale benchmark_races/probe_cpu_costs.shale                       # the prod box's CPU costs; box=here for this box's
 
 | script | what it gives |
 |---|---|
 | `time_wasm_modules.shale` | each module's median and spread under each flag set, and the verdicts: each module against the first under each set, each set against the first for each module; every run must print the same |
-| `probe_cpu_costs.shale` (`probe_cpu_costs.wat`, `probe_cpu_costs.mjs`) | nanoseconds a pass of four wasm loops: plain, branchy, an i32 divide and an i64 divide by a divisor the wasm doesn't carry as a constant, so two boxes' race times can be read against each other |
+| `probe_cpu_costs.shale` (`probe_cpu_costs.wat`, `probe_cpu_costs.mjs`) | nanoseconds a pass of four wasm loops: plain, branchy, an i32 divide and an i64 divide by a divisor the wasm doesn't carry as a constant, so two boxes' race times can be read against each other; needs binaryen's `wasm-as` on this box, even for `box=prod` |
 
 The two questions "these modules against each other" and "one module under
 these flag sets" are one script because a Shale library can't call another

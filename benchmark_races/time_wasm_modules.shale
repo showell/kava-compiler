@@ -7,8 +7,11 @@
 -- these flag sets (one module). From the repository's root:
 --
 --   shale benchmark_races/time_wasm_modules.shale modules=build:x/roc.wasm,build:x/kava.wasm given=2500
---   shale benchmark_races/time_wasm_modules.shale modules=build:x/kava.wasm given=140000 flag_sets=--no-liftoff|
---   shale benchmark_races/time_wasm_modules.shale --args-stdin    # a value with a space or | goes on stdin, one NAME=VALUE a line
+--   shale benchmark_races/time_wasm_modules.shale --args-stdin <<'EOF'   # one module under two flag sets: a value with a space or | goes on stdin, one NAME=VALUE a line
+--   modules=build:x/kava.wasm
+--   given=140000
+--   flag_sets=--no-liftoff|
+--   EOF
 --   shale benchmark_races/time_wasm_modules.shale modules=build:x/a.wasm,build:x/b.wasm given=1000 box=here   # the self-check: this box, no prod box
 --
 -- `modules` is a comma-separated list of Shale paths to .wasm files, each
@@ -17,19 +20,25 @@
 -- flag sets, split at |, each set's flags split at spaces and labelled by
 -- them, an empty set node's defaults (labelled defaults), --no-liftoff by
 -- default; `rounds` the timed rounds, 5 by default. Two runs or more:
--- two modules, two sets, or both (every module under every set).
+-- two modules, two sets, or both (every module under every set). The
+-- labels, the flags and `given`'s words reach the prod box's shell
+-- unquoted, so each must be a safe word (labels [A-Za-z0-9_.-], flags and
+-- given [A-Za-z0-9_.=,:+-]), else the run stops before it starts.
 --
 -- The timing is the races', from their homes: the modules shipped to this
 -- checkout's folder on the prod box (prod_box.shale's prod_shipped, named
 -- study-<label>.wasm there), each run under the prod box's timing lock
 -- (prod_ran); a warm-up round, discarded, then the rounds, the runs taking
 -- turns (race_timing.shale's race_order); every run must print what the
--- first printed, else it stops. It prints each run's time, the output's
--- sha256, each run's median and spread (spread_of), and the verdicts
--- (verdict_text): each module against the first module under each set,
--- and each set against the first set for each module. box=here runs the
--- rounds on this box instead, pinned but unguarded (race_timing.shale's
--- pinned_run): a check of the study, not a verdict.
+-- first printed, else it stops. It prints each run's time, the first 16
+-- hex digits of the output's sha256, each run's median and spread
+-- (spread_of), and the verdicts (verdict_text), worded as
+-- race_timing.shale's print_column_verdicts: `<set>: verdict on the prod
+-- box, medians of N: <module> is ... than <first module>` for each set, and
+-- `<module>: verdict ...: <set> is ... than <first set>` for each module.
+-- box=here runs the rounds on this box instead, pinned but unguarded
+-- (race_timing.shale's pinned_run): a check of the study, so it prints the
+-- medians and no verdict.
 --
 -- One script, not one per question: a Shale library can't call another
 -- library's functions, so the rounds that use race_timing.shale and
@@ -109,36 +118,52 @@ function study_timed(runs, module_labels, set_labels, given, rounds, box)
       print(r.label .. where .. ": round " .. step.i .. ": " .. secs(t.ms) .. t.line)
     end
   end
-  print("all printed the same, sha256 " .. sub(sha256(want), 1, 16) .. ": " .. sub(trim(want), 1, 200))
+  print("all printed the same, sha256 (its first 16 hex digits) " .. sub(sha256(want), 1, 16) .. ": " .. sub(trim(want), 1, 200))
   if box == "prod" then
     print("prod box after: " .. prod_uptime())
   else
     print("box after: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
-    print("here: unguarded rounds on this box, whose rounds differ by about 15%: a check of the study, not a verdict")
   end
   for l in labels do print(l .. ": median " .. spread_text(spread_of(times[l]))) end
-  local said = "verdict" .. where .. ", medians of " .. rounds .. ": "
+  if box ~= "prod" then
+    print("here: unguarded rounds on this box, whose rounds differ by about 15%: a check of the study, not a verdict")
+    return nil
+  end
+  local said = ": verdict" .. where .. ", medians of " .. rounds .. ": "
   for set in set_labels do
     for i = 2, #module_labels do
       local a = module_labels[i] .. " " .. set
       local b = module_labels[1] .. " " .. set
-      print(said .. verdict_text(a, spread_of(times[a]), b, spread_of(times[b])))
+      print(set .. said .. verdict_text(module_labels[i], spread_of(times[a]), module_labels[1], spread_of(times[b])))
     end
   end
   for m in module_labels do
     for i = 2, #set_labels do
       local a = m .. " " .. set_labels[i]
       local b = m .. " " .. set_labels[1]
-      print(said .. verdict_text(a, spread_of(times[a]), b, spread_of(times[b])))
+      print(m .. said .. verdict_text(set_labels[i], spread_of(times[a]), set_labels[1], spread_of(times[b])))
     end
   end
   return nil
 end
 
+const LABEL_CHARS = "A-Za-z0-9_.-"
+const ARG_CHARS = "A-Za-z0-9_.=,:+-"
+
+-- Stops unless `word` (what `what` names) is made only of the class
+-- `chars` (a regex class's body), since it reaches the prod box's shell
+-- unquoted. Gives `word`.
+function safe_word(word, chars, what)
+  if re_find(word, "^[" .. chars .. "]+$") == nil then fail(WHO_STUDY .. ": " .. what .. " " .. json_write(word) .. " is not made of [" .. chars .. "] only: it reaches the prod box's shell unquoted") end
+  return word
+end
+
 -- A study's `given` argument, the program's arguments, split at spaces.
 function study_given(text)
   if trim(text) == "" then fail(WHO_STUDY .. ": given= (the program's arguments) is required") end
-  return words(text)
+  local out = words(text)
+  for w in out do safe_word(w, ARG_CHARS, "given's word") end
+  return out
 end
 
 function main()
@@ -154,7 +179,7 @@ function main()
   for p in paths do
     if not ends_with(p, ".wasm") then fail(WHO_STUDY .. ": " .. p .. " is not a .wasm file") end
     if not exists(p) then fail(WHO_STUDY .. ": no " .. p) end
-    local label = sub(basename(p), 1, -6)
+    local label = safe_word(sub(basename(p), 1, -6), LABEL_CHARS, "the module label")
     if has_key(by_label, label) then fail(WHO_STUDY .. ": two modules are named " .. label .. ".wasm") end
     by_label[label] = p
     push(module_labels, label)
@@ -164,6 +189,7 @@ function main()
   local runs = {}
   for set in sets do
     local flags = words(set)
+    for f in flags do safe_word(f, ARG_CHARS, "the node flag") end
     local set_label = join(flags, " ")
     if set_label == "" then set_label = "defaults" end
     push(set_labels, set_label)
@@ -171,7 +197,7 @@ function main()
       push(runs, {label = label .. " " .. set_label, module = by_label[label], name = "study-" .. label .. ".wasm", flags = flags})
     end
   end
-  if #runs < 2 then fail(WHO_STUDY .. ": one run: give two modules or more (modules=a.wasm,b.wasm), two flag sets or more (flag_sets=--no-liftoff|), or both") end
+  if #runs < 2 then fail(WHO_STUDY .. ": one run: give two modules or more (modules=a.wasm,b.wasm), two flag sets or more (flag_sets=--no-liftoff| on stdin, after --args-stdin), or both") end
   print("study: modules " .. join(sizes, ", ") .. " bytes; flag sets " .. join(set_labels, " | ") .. "; given `" .. join(given, " ") .. "`; " .. rounds .. " rounds")
   return study_timed(runs, module_labels, set_labels, given, rounds, box)
 end

@@ -10,14 +10,16 @@
 --   shale benchmark_races/probe_cpu_costs.shale box=here     # on this box, pinned: the self-check, no prod box
 --   shale benchmark_races/probe_cpu_costs.shale iterations=1000000
 --
--- The module is built from the .wat by binaryen's wasm-as into this
--- checkout's race folder (wasm_race_contestants.shale's race_dir), then run
+-- It needs binaryen's wasm-as on this box, even for box=prod: the module
+-- is built here, from the .wat by wasm-as, into this checkout's race folder (wasm_race_contestants.shale's race_dir), then run
 -- by node under `flags` (--no-liftoff by default, split at spaces) as
 -- `node probe_cpu_costs.mjs probe_cpu_costs.wasm <iterations>`: on the
 -- prod box shipped to this checkout's folder there and run under its
 -- timing lock (prod_box.shale's prod_shipped and prod_timed_command); here
 -- pinned to core 1 under the box's timing lock (race_timing.shale's
 -- pinned_run, unguarded). It prints the probes' lines and the run's time.
+-- `iterations` is the passes a probe, below 2^32 (each loop counts in an
+-- i32, compared unsigned).
 
 use("./race_timing.shale")
 
@@ -27,9 +29,17 @@ use("./prod_box.shale")
 
 const WHO_PROBE = "benchmark_races/probe_cpu_costs.shale"
 const PROBES = {"plain", "branchy", "div32", "div64"}
+const MAX_ITERATIONS = 4294967295
 
--- The probes' module, built from the .wat. Its path.
+-- wasm-as's version line (attempt catches its stop when it is missing).
+function wasm_as_version()
+  return trim(must(run({"wasm-as", "--version"}, {timeout_ms = 10000, tail = 2})).out)
+end
+
+-- The probes' module, built from the .wat by wasm-as. Its path.
 function probe_module()
+  local found = attempt(wasm_as_version)
+  if not found.ok then fail(WHO_PROBE .. ": binaryen's wasm-as is required on this box, even for box=prod (it builds the probes' module from probe_cpu_costs.wat), and it was not found: " .. found.error) end
   local out = race_dir() .. "/probe_cpu_costs.wasm"
   if exists(out) then remove(out) end
   must(run({"wasm-as", real(benchmark_races_dir() .. "/probe_cpu_costs.wat"), "-o", real(dirname(out)) .. "/" .. basename(out)}, {timeout_ms = 60000, tail = 20, nice = 19}))
@@ -51,7 +61,7 @@ function main()
   local box = arg("box", "prod")
   if box ~= "prod" and box ~= "here" then fail(WHO_PROBE .. ": box=" .. box .. " is not prod (the default) or here") end
   local iterations = arg("iterations", 50000000)
-  if iterations < 1 then fail(WHO_PROBE .. ": iterations=" .. iterations .. " is not 1 or more") end
+  if iterations < 1 or iterations > MAX_ITERATIONS then fail(WHO_PROBE .. ": iterations=" .. iterations .. " is not from 1 to " .. MAX_ITERATIONS .. " (2^32 - 1: each probe's loop counts in an i32, compared unsigned)") end
   local flags = words(arg("flags", "--no-liftoff"))
   local module = probe_module()
   local mjs = benchmark_races_dir() .. "/probe_cpu_costs.mjs"

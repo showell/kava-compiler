@@ -27,7 +27,7 @@ function prod_dir()
 end
 
 function prod_options(timeout)
-  return {timeout_ms = timeout, whole = 4000000, secret_args = {PROD = PROD_SECRET}, want = "ssh: a race's timed rounds on the prod box", unconfined = "ssh reads its key, outside the mounts"}
+  return {timeout_ms = timeout, whole = 4000000, secret_args = {PROD = PROD_SECRET}, want = "ssh: timed runs on the prod box (a race's rounds, a study's)", unconfined = "ssh reads its key, outside the mounts"}
 end
 
 -- `command` run by the prod box's shell; run's answer.
