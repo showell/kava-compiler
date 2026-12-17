@@ -33,12 +33,13 @@ type held_word = Own | Lent | In_out | Unheld
    it on its line. *)
 val held_word : Reader_state.t -> held_word
 
+(* Why `lent` stands outside a call's argument, its kind first: given a
+   name by a declaration (ITEM_LOANS.md's R5a: kava can't name a loan yet,
+   `not built yet:`), or returned, stored, written in a literal or used as
+   an operand (R5b: `wrong:`). *)
+val loan_outside_call_fault : Reader_state.t -> string
+
 (* After `lent e`, from its keyword's token, `e` its tokens from [first] to
    here: strip mode deletes `lent`; a checked build passes a view of `e`
    that throws at any write, its fault naming [place]. *)
-(* Why `lent` stands outside a call's argument: named by a declaration
-   (ITEM_LOANS.md's R5a, not built yet), or returned, stored, written in a
-   literal or used as an operand (R5b, wrong). *)
-val loan_outside_call_fault : Reader_state.t -> string
-
 val lent_marked : Reader_state.t -> keyword:Tokens.index -> first:Tokens.index -> place:string -> unit

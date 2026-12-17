@@ -29,9 +29,12 @@ let rec overlaps (a : step list) (b : step list) : bool =
   | Field x :: a_rest, Field y :: b_rest -> x = y && overlaps a_rest b_rest
   | _ -> false
 
-let reaches (root_binding, frozen_steps) (code : Ast.expression) extra : bool =
+let reaches ?(item_roots = fun _ -> []) (root_binding, frozen_steps) (code : Ast.expression) extra : bool =
   match path code with
-  | Some (binding, steps) -> Binding.compare binding root_binding = 0 && overlaps frozen_steps (Long_lists.append steps extra)
+  | Some (binding, steps) ->
+    (Binding.compare binding root_binding = 0 && overlaps frozen_steps (Long_lists.append steps extra))
+    (* An item of the root (a loop's or a callback's) may be any part of it. *)
+    || List.exists (fun container -> Binding.compare container root_binding = 0) (item_roots binding)
   | None -> false
 
 type change = { at : Lexer.source_position; done_at : int; what : string }
@@ -46,6 +49,7 @@ let called_method (callee : Ast.expression) : (Ast.expression * string * Lexer.s
 
 type judged = {
   argument_hold : Lexer.source_position -> Kava_types.hold;
+  item_roots : Binding.t -> Binding.t list;
   program_method_changes : string -> bool;
   may_change_bare : callee:Ast.expression -> number:int -> bool;
 }
@@ -53,6 +57,7 @@ type judged = {
 let flow_judged (flow : Ownership_paths.flow) : judged =
   {
     argument_hold = Ownership_names.argument_hold flow.walk;
+    item_roots = (fun _ -> []);
     program_method_changes = Ownership_classes.is_changing_method (Ownership_paths.classes flow.walk);
     may_change_bare =
       (fun ~callee ~number ->
@@ -68,14 +73,17 @@ let flow_judged (flow : Ownership_paths.flow) : judged =
         | _ -> false);
   }
 
+let through_items (judged : judged) (flow : Ownership_paths.flow) : judged =
+  { judged with item_roots = (fun binding -> match Ownership_handlings.item_chain binding flow with _ :: containers -> Long_lists.map fst containers | [] -> []) }
+
 let changes ~(frozen : Binding.t * step list) ~(judged : judged) (statements : Ast.statement list) =
   let argument_hold = judged.argument_hold in
   let found = ref [] in
   let add at done_at what = found := { at; done_at; what } :: !found in
   let stored (target : Ast.target) at (span : Ast.span) what =
     match target with
-    | To_member (receiver, key) -> if reaches frozen receiver [ Field key ] then add at span.end_offset what
-    | To_index { receiver; _ } -> if reaches frozen receiver [ Item ] then add at span.end_offset what
+    | To_member (receiver, key) -> if reaches ~item_roots:judged.item_roots frozen receiver [ Field key ] then add at span.end_offset what
+    | To_index { receiver; _ } -> if reaches ~item_roots:judged.item_roots frozen receiver [ Item ] then add at span.end_offset what
     | To_name _ -> ()
   in
   Tree_nodes.iter
@@ -86,13 +94,13 @@ let changes ~(frozen : Binding.t * step list) ~(judged : judged) (statements : A
       | An_expression (Call { callee; arguments; span; _ }) | An_expression (Optional_call { callee; arguments; span; _ }) ->
         (match called_method callee with
          | Some (receiver, key, position)
-           when (Ownership_holds.is_changing_method key || judged.program_method_changes key) && reaches frozen receiver [] ->
+           when (Ownership_holds.is_changing_method key || judged.program_method_changes key) && reaches ~item_roots:judged.item_roots frozen receiver [] ->
            add position span.end_offset ("`" ^ key ^ "`")
          | _ -> ());
         List.iteri
           (fun number (argument : Ast.element) ->
             match argument with
-            | Single (Name (name, slot, at)) when reaches frozen (Name (name, slot, at)) [] -> (
+            | Single (Name (name, slot, at)) when reaches ~item_roots:judged.item_roots frozen (Name (name, slot, at)) [] -> (
               match argument_hold at with
               | In_out -> add at span.end_offset ("`inout " ^ name ^ "`")
               | Owned -> add at span.end_offset ("`own " ^ name ^ "`")

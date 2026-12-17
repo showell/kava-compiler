@@ -130,7 +130,13 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                        else Printf.sprintf "`%s`'s parameter `%s` changes what it is lent, and an item can't be lent for change yet: pass `inout %s` and the index" called name root_name))
                | Some { hold = Shared; callee = called; name } ->
                  Ownership_names.refuse place (fact (Printf.sprintf "`%s`'s parameter `%s` isn't `lent`, so it may keep `%s`: declare it `lent %s`" called name text name))
-               | None -> ());
+               | None ->
+                 Ownership_names.refuse place
+                   (wrong (Printf.sprintf "%s goes to `%s` where it takes no parameter (an extra argument, or a rest one): pass it to a `lent` parameter" lent_text (callee_name ()))));
+              (* A spread before the loan moves it to a parameter no one can name. *)
+              if List.exists (fun (element : Ast.element) -> match element with Spread _ -> true | Single _ -> false) (List.filteri (fun other _ -> other < number) arguments) then
+                Ownership_names.refuse place
+                  (wrong (Printf.sprintf "%s comes after a spread argument, so the parameter it goes to isn't known: pass the loan before the spread, or the spread's items one by one" lent_text));
               (* Check 4, the freeze: nothing else in the call changes the root (R4). *)
               (match variable with
                | Some root ->
@@ -139,8 +145,16 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                    :: List.filteri (fun other _ -> other <> number) (Long_lists.map (fun element -> Ast.Expression (element_code element)) arguments)
                  in
                  let keys = Ast.Expression tree in
-                 let changes = Ownership_freeze.changes ~frozen:(root, []) ~judged:(Ownership_freeze.flow_judged flow) (keys :: others) in
-                 let names_root (code : Ast.expression) : bool = match code with Name (_, slot, _) -> ( match Ownership_names.variable slot with Some binding -> Binding.compare binding root = 0 | None -> false) | _ -> false in
+                 let changes = Ownership_freeze.changes ~frozen:(root, []) ~judged:(Ownership_freeze.through_items (Ownership_freeze.flow_judged flow) flow) (keys :: others) in
+                 (* The root, or an item of it (A2's root counting). *)
+                 let names_root (code : Ast.expression) : bool =
+                   match code with
+                   | Name (_, slot, _) -> (
+                     match Ownership_names.variable slot with
+                     | Some binding -> List.exists (fun (each, _) -> Binding.compare each root = 0) (Ownership_handlings.item_chain binding flow)
+                     | None -> false)
+                   | _ -> false
+                 in
                  let reassigned = ref None and captured = ref None in
                  Tree_nodes.iter
                    (fun node ->

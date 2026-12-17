@@ -2324,6 +2324,48 @@ let () =
     "found 12:26 wrong: `lent grid[0][0]` lends `grid` to this call, and `inout grid` would change it during the call: make the change in a statement of its own, before or after the call";
   ()
 
+(* ---- B review: the root changed through its items, loans with no parameter, named loans, a constructor ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let pair name refused fixed expected =
+    same_text name (outcome refused) expected;
+    same_text ("near miss: " ^ name) (outcome fixed) "accepted"
+  in
+  pair "B's freeze: the root changed through its loop item"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nfor (const r of xs) console.log(h(lent xs[0], r.tags.push(1)));\n"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nown const ys: V[] = [{ x: 1, tags: [] }];\nfor (const r of ys) console.log(h(lent xs[0], r.tags.push(1)));\n"
+    "found 9:53 wrong: `lent xs[0]` lends `xs` to this call, and `push` would change it during the call: make the change in a statement of its own, before or after the call";
+  pair "B: a loan inside a callback reaches a root that isn't the callback's"
+    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.forEach((r) => console.log(h(lent xs[0], r.push(1))));\n"
+    "function h(lent a, n) {\n  return a.length + n;\n}\nown const xs = [[1], [2]];\nxs.forEach((r) => console.log(r.length));\nconsole.log(h(lent xs[0], 1));\n"
+    "found 5:38 fact left out: `lent xs[0]` reaches into `xs`, which isn't this function's: pass it to this function as a `lent` or `inout` parameter";
+  pair "B: a loan where the callee takes no parameter"
+    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1], [2]];\nconsole.log(one(lent xs[0], lent xs[1]));\n"
+    "function two(lent a, lent b) {\n  return a.length + b.length;\n}\nown const xs = [[1], [2]];\nconsole.log(two(lent xs[0], lent xs[1]));\n"
+    "found 5:34 wrong: `lent xs[1]` goes to `one` where it takes no parameter (an extra argument, or a rest one): pass it to a `lent` parameter";
+  pair "B: a loan after a spread argument"
+    "function f(a, lent b) {\n  return b.length;\n}\nown const xs = [[1], [2]];\nconst rs = [0];\nconsole.log(f(...rs, lent xs[0]));\n"
+    "function f(lent b, a) {\n  return b.length;\n}\nown const xs = [[1], [2]];\nconsole.log(f(lent xs[0], 0));\n"
+    "found 6:27 wrong: `lent xs[0]` comes after a spread argument, so the parameter it goes to isn't known: pass the loan before the spread, or the spread's items one by one";
+  pair "R5a: a typed declaration names a loan"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconst w: V = lent xs[0];\nconsole.log(w.x);\n"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nconsole.log(one(lent xs[0]));\n"
+    "reader 9:14 not built yet: a loan can't be given a name yet: pass `lent xs[k]` straight to a function's `lent` parameter, and write a helper with `lent` parameters where it is read twice";
+  pair "R5a: a later declarator names a loan"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nlet a: number = 0, w = lent xs[0];\nconsole.log(a, w.x);\n"
+    "type V = { x: number, tags: number[] };\nfunction h(lent a: V, n: i64): number {\n  return a.x;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nlet a: number = one(lent xs[0]);\nconsole.log(a);\n"
+    "reader 9:24 not built yet: a loan can't be given a name yet: pass `lent xs[k]` straight to a function's `lent` parameter, and write a helper with `lent` parameters where it is read twice";
+  pair "a loan to new C(...) is refused"
+    "class C {\n  constructor(a) {\n    console.log(a.length);\n  }\n}\nown const xs = [[1]];\nnew C(lent xs[0]);\n"
+    "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nconsole.log(one(lent xs[0]));\n"
+    "found 7:12 fact left out: `C`'s parameter `a` isn't `lent`, so it may keep `xs[0]`: declare it `lent a`";
+  ()
+
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)
 
 let () =

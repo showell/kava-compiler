@@ -29,16 +29,24 @@ let held_opener_fault word (opener : Lexer.token_kind) =
   | _ -> if word = "inout" then "`inout` " ^ does else "`" ^ word ^ "` " ^ does ^ "; " ^ bare
 
 let loan_outside_call_fault st =
-  let back n =
-    if (S.at st :> int) < n then None
-    else begin
-      let index = ref (S.at st) in
-      for _ = 1 to n do index := Tokens.previous !index done;
-      Some (S.token_at st !index).kind
-    end
-  in
+  (* A named loan: `lent` right after `=`, and back from there, past a
+     type (`: V`) and earlier declarators (`let a = 0, w = ...`), the
+     statement's `const`, `let` or `var`, before any `;`, brace or
+     parenthesis. *)
   let is_named_loan : bool =
-    match (back 1, back 2, back 3) with Some (Punct "="), Some (Name _), Some (Name ("const" | "let" | "var")) -> true | _ -> false
+    (S.at st :> int) > 0
+    && (S.previous_token st).kind = Punct "="
+    &&
+    let rec back (index : Tokens.index) steps =
+      if steps > 256 || (index :> int) = 0 then false
+      else
+        let index = Tokens.previous index in
+        match (S.token_at st index).kind with
+        | Name ("const" | "let" | "var") -> true
+        | Punct (";" | "{" | "}" | "(" | ")" | "=>") | Name "return" -> false
+        | _ -> back index (steps + 1)
+    in
+    back (Tokens.previous (S.at st)) 0
   in
   if is_named_loan then
     Refusal_kinds.said Unbuilt "a loan can't be given a name yet: pass `lent xs[k]` straight to a function's `lent` parameter, and write a helper with `lent` parameters where it is read twice"

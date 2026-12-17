@@ -28,12 +28,19 @@ val called_method : Ast.expression -> (Ast.expression * string * Lexer.source_po
    change what it is given (one with no type and no ownership word). *)
 type judged = {
   argument_hold : Lexer.source_position -> Kava_types.hold;
+  item_roots : Binding.t -> Binding.t list;  (* the containers a variable is a loop's or a callback's item of; none for A4 *)
   program_method_changes : string -> bool;
   may_change_bare : callee:Ast.expression -> number:int -> bool;
 }
 
 (* What the flow knows to judge a change by. *)
 val flow_judged : Ownership_paths.flow -> judged
+
+(* [judged], counting a change through an item of the root (a loop's or a
+   callback's, Ownership_handlings.item_chain, A2's root counting) as a
+   change of the root: B's freeze. A4 doesn't, since a loop changes its own
+   item in place. *)
+val through_items : judged -> Ownership_paths.flow -> judged
 
 (* Every change in [statements], functions written there included, in
    written order, of the path [frozen] names (its root and steps): a change
