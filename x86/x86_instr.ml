@@ -18,6 +18,9 @@ type condition = O | No | B | Ae | E | Ne | Be | A | S | Ns | P | Np | L | Ge | 
 (* The ALU operations of the 01/03, 81/83 and accumulator forms. *)
 type alu = Add | Or | And | Sub | Xor | Cmp
 
+(* The shifts of the C1, D1 and D3 forms. *)
+type shift = Shl | Shr | Sar
+
 type t =
   | Mov_r32_imm of Register.t * int32  (* mov r32, imm32: B8+r, zero-extended into the 64 bits *)
   | Mov_r64_simm of Register.t * int32  (* mov r64, simm32: REX.W C7 /0, sign-extended *)
@@ -29,6 +32,26 @@ type t =
   | Alu_rr of alu * Register.t * Register.t  (* dst op= src (64 bits): REX.W 01/09/21/29/31/39 /r *)
   | Alu_ri of alu * Register.t * int32  (* dst op= simm (64 bits): 83 /n ib when it fits a byte, else the accumulator's short form for rax, else 81 /n id *)
   | Imul_rr of Register.t * Register.t  (* dst *= src (64 bits): REX.W 0F AF /r *)
+  | Imul_rri of Register.t * Register.t * int32  (* dst = src * simm (64 bits): REX.W 6B /r ib when it fits a byte, else 69 /r id *)
+  | Alu32_rr of alu * Register.t * Register.t  (* the 32-bit Alu_rr (no REX.W); the upper half zeroed, OF and CF the 32-bit result's *)
+  | Alu32_ri of alu * Register.t * int32  (* the 32-bit Alu_ri *)
+  | Imul32_rr of Register.t * Register.t  (* the 32-bit Imul_rr *)
+  | Imul32_rri of Register.t * Register.t * int32  (* the 32-bit Imul_rri *)
+  | Test_rr of Register.t * Register.t  (* flags of a and b (64 bits): REX.W 85 /r *)
+  | Neg of Register.t  (* 64 bits: REX.W F7 /3 *)
+  | Neg32 of Register.t  (* F7 /3 *)
+  | Not32 of Register.t  (* F7 /2 *)
+  | Shift_cl of shift * Register.t  (* by cl (64 bits): REX.W D3 /n *)
+  | Shift32_cl of shift * Register.t  (* D3 /n *)
+  | Shift_ri of shift * Register.t * int  (* by an immediate, 1 to 63 (64 bits): REX.W D1 /n for 1, else C1 /n ib *)
+  | Shift32_ri of shift * Register.t * int  (* 1 to 31: D1 /n or C1 /n ib *)
+  | Cqo  (* rdx:rax from rax's sign: REX.W 99 *)
+  | Idiv of Register.t  (* rdx:rax / r, quotient in rax, remainder in rdx (64 bits): REX.W F7 /7 *)
+  | Movsxd of Register.t * Register.t  (* dst = src's low 32 bits sign-extended: REX.W 63 /r *)
+  | Mov32_rr of Register.t * Register.t  (* dst = src's low 32 bits zero-extended: 89 /r *)
+  | Setcc of condition * Register.t  (* the low byte of r = 1 when the condition holds, else 0: 0F 90+cc /0; a REX prefix for spl, bpl, sil and dil, which without one are ah, ch, dh and bh *)
+  | Movzx_r32_r8 of Register.t * Register.t  (* dst (32 bits, so 64) = src's low byte: 0F B6 /r; a REX prefix as Setcc's *)
+  | Cmov of condition * Register.t * Register.t  (* dst = src when the condition holds (64 bits): REX.W 0F 40+cc /r *)
   | Push of Register.t
   | Pop of Register.t
   | Call of string  (* E8 rel32 *)
@@ -40,6 +63,9 @@ type t =
 let condition_number = function
   | O -> 0 | No -> 1 | B -> 2 | Ae -> 3 | E -> 4 | Ne -> 5 | Be -> 6 | A -> 7
   | S -> 8 | Ns -> 9 | P -> 10 | Np -> 11 | L -> 12 | Ge -> 13 | Le -> 14 | G -> 15
+
+(* The /n of the C1, D1 and D3 forms. *)
+let shift_number = function Shl -> 4 | Shr -> 5 | Sar -> 7
 
 (* The /n of the 81 and 83 forms; the 01-style opcode is 8n + 1. *)
 let alu_number = function Add -> 0 | Or -> 1 | And -> 4 | Sub -> 5 | Xor -> 6 | Cmp -> 7

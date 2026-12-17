@@ -21,6 +21,15 @@ let name64 = function
   | Rax -> "rax" | Rcx -> "rcx" | Rdx -> "rdx" | Rbx -> "rbx" | Rsp -> "rsp" | Rbp -> "rbp" | Rsi -> "rsi" | Rdi -> "rdi"
   | R8 -> "r8" | R9 -> "r9" | R10 -> "r10" | R11 -> "r11" | R12 -> "r12" | R13 -> "r13" | R14 -> "r14" | R15 -> "r15"
 
+(* The low byte's name (with a REX prefix for spl to dil). *)
+let name8 = function
+  | Rax -> "al" | Rcx -> "cl" | Rdx -> "dl" | Rbx -> "bl" | Rsp -> "spl" | Rbp -> "bpl" | Rsi -> "sil" | Rdi -> "dil"
+  | R8 -> "r8b" | R9 -> "r9b" | R10 -> "r10b" | R11 -> "r11b" | R12 -> "r12b" | R13 -> "r13b" | R14 -> "r14b" | R15 -> "r15b"
+
+(* Whether its low byte needs a REX prefix even with no REX bit set: spl,
+   bpl, sil and dil, which without one encode ah, ch, dh and bh. *)
+let byte_needs_rex r : bool = let n = number r in n >= 4 && n <= 7
+
 let name32 = function
   | Rax -> "eax" | Rcx -> "ecx" | Rdx -> "edx" | Rbx -> "ebx" | Rsp -> "esp" | Rbp -> "ebp" | Rsi -> "esi" | Rdi -> "edi"
   | R8 -> "r8d" | R9 -> "r9d" | R10 -> "r10d" | R11 -> "r11d" | R12 -> "r12d" | R13 -> "r13d" | R14 -> "r14d" | R15 -> "r15d"

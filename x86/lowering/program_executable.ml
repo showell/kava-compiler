@@ -95,13 +95,13 @@ let executable text =
     Assembly.
       [
         Function "_start";
-        Instruction (Lea (Register.Rsi, Rip_label "printed"));
+        Instruction (Lea (Register.Rsi, Rip_label "rt.printed"));
         Instruction (Movabs (Register.Rdx, Int64.of_int (String.length text)));
-        Instruction (Call "write_all");
+        Instruction (Call "rt.write_all");
       ]
   in
-  let program = Long_lists.concat_map Fun.id [ start; Runtime.exited 0l; Runtime.write_all; Assembly.[ Align 8; Label "printed"; Data text ] ] in
-  Elf.executable (Assembly.assembled program)
+  let program = Long_lists.concat_map Fun.id [ start; Runtime.exited 0l; Runtime.write_all; Assembly.[ Align 8; Label "rt.printed"; Data text ] ] in
+  Elf.executable (Elf.assembled program)
 
 let compiled ~file text : outcome =
   match Kava_program.read ~file text with

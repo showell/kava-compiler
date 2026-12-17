@@ -197,7 +197,15 @@ const WASM_RUNS = "WASM RUNS: 331 of 335 run and match; 4 refused not compiled y
 -- `.wasm-run` oracle compiled to executables, run and held to it
 -- (scripts/x86_programs_compare.shale). X1 compiles console.log of string
 -- literals: one program of 303.
-const X86_ENCODINGS = "X86 ENCODINGS: 1780 of 1780 assembled by as to our bytes; 1801 of 1801 disassembled by objdump to their text"
+-- x86 lane X2 step 2: 1780 + 1387 = 3167 assembled, 1801 + 1390 = 3191
+-- disassembled: r12 as an index and base + index + disp32 (+720: 120 more
+-- memory operands, 3 forms, 2 registers), the one-register forms over all
+-- 16 (+368: neg, neg32, not32, idiv, setcc, three movzx, 3 shifts x 5),
+-- the register pairs (+114: movsxd, mov32, test, imul32, cmove, 7
+-- immediates x 2 imuls, 6 pairs), the 32-bit ALU (+144), setcc and cmov
+-- per condition (+32), int32's edges (+8), cqo (+1); backward also the 3
+-- forward labels.
+const X86_ENCODINGS = "X86 ENCODINGS: 3167 of 3167 assembled by as to our bytes; 3191 of 3191 disassembled by objdump to their text"
 -- 303 + 3 = 306: the unions lane's three unions-*.kava plants, each refused.
 -- 306 + 14 + 4 + 1 + 2 = 327: the string-counts lane's fourteen plants, the
 -- re-review's four, fc-combine.kava and the third re-review's two

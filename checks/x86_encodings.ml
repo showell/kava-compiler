@@ -30,6 +30,9 @@ let hex64 (n : int64) = Printf.sprintf "0x%Lx" n
 (* An immediate as objdump writes it for a 64-bit operation: sign-extended to 64 bits. *)
 let immediate64 (n : int32) = hex64 (Int64.of_int32 n)
 
+(* An immediate as objdump writes it for a 32-bit operation: its 32 bits, unsigned. *)
+let immediate32 (n : int32) = Printf.sprintf "0x%lx" n
+
 let r64 = Register.name64
 let r32 = Register.name32
 
@@ -59,8 +62,8 @@ let memories =
     Long_lists.concat_map
       (fun b ->
         Long_lists.concat_map
-          (fun i -> Long_lists.concat_map (fun s -> Long_lists.map (fun d -> { base = Some b; index = Some (i, s); displacement = d }) [ 0l; 16l ]) [ 1; 2; 4; 8 ])
-          Register.[ Rcx; R9; Rbp ])
+          (fun i -> Long_lists.concat_map (fun s -> Long_lists.map (fun d -> { base = Some b; index = Some (i, s); displacement = d }) [ 0l; 16l; 0x12345l ]) [ 1; 2; 4; 8 ])
+          Register.[ Rcx; R9; Rbp; R12 ])
       Register.[ Rax; Rbp; Rsp; R12; R13 ]
   in
   let baseless = Long_lists.map (fun (i, d) -> { base = None; index = Some (i, 8); displacement = d }) Register.[ (R10, 16l); (Rcx, 0l); (R13, -8l) ] in
@@ -118,18 +121,101 @@ let cases : case list =
       alus
   in
   let multiplies = Long_lists.map (fun (d, s) -> both (Imul_rr (d, s)) (Printf.sprintf "imul %s, %s" (r64 d) (r64 s)) (Printf.sprintf "imul %s,%s" (r64 d) (r64 s))) pairs in
-  let plain = [ both Ret "ret" "ret"; both Syscall "syscall" "syscall" ] in
-  (* Reaching the label "here", the block's first byte: backward only. *)
+  let plain = [ both Ret "ret" "ret"; both Syscall "syscall" "syscall"; both Cqo "cqo" "cqo" ] in
+  (* X2's forms: each one-register form over all 16 registers; setcc and
+     movzx's byte register over all 16 (spl to dil need a REX prefix, or
+     they are ah to bh). *)
+  let shifts = [ (Shl, "shl"); (Shr, "shr"); (Sar, "sar") ] in
+  let one_register =
+    Long_lists.concat_map
+      (fun r ->
+        let q = r64 r and d = r32 r in
+        Long_lists.concat_map Fun.id
+          [
+            [ both (Neg r) ("neg " ^ q) ("neg " ^ q); both (Neg32 r) ("neg " ^ d) ("neg " ^ d); both (Not32 r) ("not " ^ d) ("not " ^ d);
+              both (Idiv r) ("idiv " ^ q) ("idiv " ^ q);
+              both (Setcc (E, r)) ("sete " ^ Register.name8 r) ("sete " ^ Register.name8 r);
+              both (Movzx_r32_r8 (Register.Rax, r)) ("movzx eax, " ^ Register.name8 r) ("movzx eax," ^ Register.name8 r);
+              both (Movzx_r32_r8 (r, Register.Rcx)) ("movzx " ^ d ^ ", cl") ("movzx " ^ d ^ ",cl");
+              both (Movzx_r32_r8 (r, r)) (Printf.sprintf "movzx %s, %s" d (Register.name8 r)) (Printf.sprintf "movzx %s,%s" d (Register.name8 r)) ];
+            Long_lists.concat_map
+              (fun (s, name) ->
+                [ both (Shift_cl (s, r)) (Printf.sprintf "%s %s, cl" name q) (Printf.sprintf "%s %s,cl" name q);
+                  both (Shift32_cl (s, r)) (Printf.sprintf "%s %s, cl" name d) (Printf.sprintf "%s %s,cl" name d);
+                  both (Shift_ri (s, r, 1)) (Printf.sprintf "%s %s, 1" name q) (Printf.sprintf "%s %s,1" name q);
+                  both (Shift_ri (s, r, 63)) (Printf.sprintf "%s %s, 63" name q) (Printf.sprintf "%s %s,0x3f" name q);
+                  both (Shift32_ri (s, r, 5)) (Printf.sprintf "%s %s, 5" name d) (Printf.sprintf "%s %s,0x5" name d) ])
+              shifts;
+          ])
+      registers
+  in
+  let two_register =
+    Long_lists.concat_map
+      (fun (dst, src) ->
+        let qd = r64 dst and qs = r64 src and dd = r32 dst and ds = r32 src in
+        Long_lists.append
+          [
+            both (Movsxd (dst, src)) (Printf.sprintf "movsxd %s, %s" qd ds) (Printf.sprintf "movsxd %s,%s" qd ds);
+            both (Mov32_rr (dst, src)) (Printf.sprintf "mov %s, %s" dd ds) (Printf.sprintf "mov %s,%s" dd ds);
+            both (Test_rr (dst, src)) (Printf.sprintf "test %s, %s" qd qs) (Printf.sprintf "test %s,%s" qd qs);
+            both (Imul32_rr (dst, src)) (Printf.sprintf "imul %s, %s" dd ds) (Printf.sprintf "imul %s,%s" dd ds);
+            both (Cmov (E, dst, src)) (Printf.sprintf "cmove %s, %s" qd qs) (Printf.sprintf "cmove %s,%s" qd qs);
+          ]
+          (Long_lists.concat_map
+             (fun n ->
+               [ both (Imul_rri (dst, src, n)) (Printf.sprintf "imul %s, %s, %ld" qd qs n) (Printf.sprintf "imul %s,%s,%s" qd qs (immediate64 n));
+                 both (Imul32_rri (dst, src, n)) (Printf.sprintf "imul %s, %s, %ld" dd ds n) (Printf.sprintf "imul %s,%s,%s" dd ds (immediate32 n)) ])
+             [ 3l; -1l; 127l; 128l; -128l; -129l; 10000000l ]))
+      pairs
+  in
+  let alu32_cases =
+    Long_lists.concat_map
+      (fun (op, name) ->
+        Long_lists.append
+          (Long_lists.map (fun (d, s) -> both (Alu32_rr (op, d, s)) (Printf.sprintf "%s %s, %s" name (r32 d) (r32 s)) (Printf.sprintf "%s %s,%s" name (r32 d) (r32 s))) pairs)
+          (Long_lists.concat_map
+             (fun r ->
+               Long_lists.map
+                 (fun n -> both (Alu32_ri (op, r, n)) (Printf.sprintf "%s %s, %ld" name (r32 r) n) (Printf.sprintf "%s %s,%s" name (r32 r) (immediate32 n)))
+                 [ 1l; -1l; 128l; -129l; 2147483647l; -2147483648l ])
+             Register.[ Rax; Rcx; R11 ]))
+      alus
+  in
+  let per_condition =
+    Long_lists.concat_map
+      (fun (c, jname) ->
+        let name = String.sub jname 1 (String.length jname - 1) in
+        [ both (Setcc (c, Register.Rsi)) ("set" ^ name ^ " sil") ("set" ^ name ^ " sil");
+          both (Cmov (c, Register.R9, Register.Rdx)) ("cmov" ^ name ^ " r9, rdx") ("cmov" ^ name ^ " r9,rdx") ])
+      conditions
+  in
+  (* The review's edges: immediates at int32's edges and 0xffffffff. *)
+  let edges =
+    [
+      both (Alu_ri (Add, Register.Rcx, 2147483647l)) "add rcx, 2147483647" "add rcx,0x7fffffff";
+      both (Alu_ri (Sub, Register.Rcx, -2147483648l)) "sub rcx, -2147483648" "sub rcx,0xffffffff80000000";
+      both (Alu_ri (Cmp, Register.Rax, -2147483648l)) "cmp rax, -2147483648" "cmp rax,0xffffffff80000000";
+      both (Mov_r64_simm (Register.R12, 2147483647l)) "mov r12, 2147483647" "mov r12,0x7fffffff";
+      both (Mov_r64_simm (Register.R12, -2147483648l)) "mov r12, -2147483648" "mov r12,0xffffffff80000000";
+      both (Mov_r32_imm (Register.R13, -1l)) "mov r13d, 0xffffffff" "mov r13d,0xffffffff";
+      both (Mov_r32_imm (Register.Rax, -2147483648l)) "mov eax, 0x80000000" "mov eax,0x80000000";
+      both (Movabs (Register.Rbx, Int64.max_int)) "movabs rbx, 0x7fffffffffffffff" "movabs rbx,0x7fffffffffffffff";
+    ]
+  in
+  (* Reaching the label check.there, the block's last byte: backward
+     only, THERE its offset. *)
+  let forward = [ case (Jmp "check.there") "jmp THERE"; case (Jcc (Ne, "check.there")) "jne THERE"; case (Call "check.there") "call THERE" ] in
+  (* Reaching the label "check.here", the block's first byte: backward only. *)
   let labelled =
     Long_lists.concat_map Fun.id
       [
-        [ case (Call "here") "call 0x0"; case (Jmp "here") "jmp 0x0" ];
-        Long_lists.map (fun (c, name) -> case (Jcc (c, "here")) (name ^ " 0x0")) conditions;
-        [ case (Lea (Register.Rsi, Rip_label "here")) "lea rsi,[rip+REL]"; case (Load (Register.R9, Rip_label "here")) "mov r9,QWORD PTR [rip+REL]";
-          case (Store (Rip_label "here", Register.Rax)) "mov QWORD PTR [rip+REL],rax" ];
+        [ case (Call "check.here") "call 0x0"; case (Jmp "check.here") "jmp 0x0" ];
+        Long_lists.map (fun (c, name) -> case (Jcc (c, "check.here")) (name ^ " 0x0")) conditions;
+        [ case (Lea (Register.Rsi, Rip_label "check.here")) "lea rsi,[rip+REL]"; case (Load (Register.R9, Rip_label "check.here")) "mov r9,QWORD PTR [rip+REL]";
+          case (Store (Rip_label "check.here", Register.Rax)) "mov QWORD PTR [rip+REL],rax" ];
       ]
   in
-  Long_lists.concat_map Fun.id [ per_register; moves; memory_cases; alu_cases; multiplies; plain; labelled ]
+  Long_lists.concat_map Fun.id [ per_register; moves; memory_cases; alu_cases; multiplies; plain; one_register; two_register; alu32_cases; per_condition; edges; labelled; forward ]
 
 (* Where [needle] first starts in [s], or None. *)
 let substring_at s needle =
@@ -166,7 +252,10 @@ let () =
               Buffer.add_string forward (to_hex (Encode.instruction c.instruction).bytes ^ "\n")
           | None -> ())
         cases;
-      let block = Assembly.assembled (Assembly.Label "here" :: Long_lists.map (fun c -> Assembly.Instruction c.instruction) cases) in
+      let block =
+        Assembly.assembled
+          (Long_lists.concat_map Fun.id [ [ Assembly.Label "check.here" ]; Long_lists.map (fun c -> Assembly.Instruction c.instruction) cases; [ Assembly.Label "check.there" ] ])
+      in
       Out_channel.with_open_bin (Filename.concat folder "cases.s") (fun o -> Buffer.output_buffer o s);
       Out_channel.with_open_bin (Filename.concat folder "forward.txt") (fun o -> Buffer.output_buffer o forward);
       Out_channel.with_open_bin (Filename.concat folder "cases.bin") (fun o -> output_string o block.bytes)
@@ -195,6 +284,7 @@ let () =
         Printf.printf "DIFFER objdump found %d instructions in our block, %d cases\n" (List.length ours_listing) (List.length cases)
       end;
       let offset = ref 0 in
+      let block_size = List.fold_left (fun n c -> n + String.length (Encode.instruction c.instruction).bytes) 0 cases in
       List.iteri
         (fun i c ->
           let size = String.length (Encode.instruction c.instruction).bytes in
@@ -208,13 +298,29 @@ let () =
                 (* objdump writes a rip displacement as its 64 bits, a negative one as two's complement. *)
                 let shown = Printf.sprintf "+0x%Lx]" (Int64.of_int rel) in
                 String.sub c.objdump_text 0 at ^ shown ^ String.sub c.objdump_text (at + String.length marker) (String.length c.objdump_text - at - String.length marker)
-            | None -> c.objdump_text
+            | None -> (
+                (* A forward case's THERE is the block's end, check.there. *)
+                match substring_at c.objdump_text "THERE" with
+                | Some at -> String.sub c.objdump_text 0 at ^ hex block_size
+                | None -> c.objdump_text)
           in
           match List.nth_opt ours_listing i with
           | Some (_, text) when text = expected -> incr backward_matched
           | Some (bytes, text) -> incr failures; Printf.printf "DIFFER objdump of %s: %s, expected %s\n" bytes text expected
           | None -> ())
         cases;
+      (* The refused forms: Encode refuses each (rsp is no index). *)
+      List.iter
+        (fun (what, i) ->
+          match Encode.instruction i with
+          | _ -> incr failures; Printf.printf "DIFFER %s: encoded, but it must be refused\n" what
+          | exception Invalid_argument _ -> ())
+        [
+          ("rsp as an index", Load (Register.Rax, Memory { base = Some Register.Rbx; index = Some (Register.Rsp, 1); displacement = 0l }));
+          ("rsp as an index with no base", Lea (Register.Rax, Memory { base = None; index = Some (Register.Rsp, 8); displacement = 0l }));
+          ("a shift by 64", Shift_ri (Shl, Register.Rax, 64));
+          ("a 32-bit shift by 32", Shift32_ri (Sar, Register.Rax, 32));
+        ];
       Printf.printf "X86 ENCODINGS: %d of %d assembled by as to our bytes; %d of %d disassembled by objdump to their text\n" !forward_matched
         (List.length forward_cases) !backward_matched (List.length cases);
       if !failures > 0 then exit 1

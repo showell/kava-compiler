@@ -34,9 +34,10 @@ let scale_bits = function
 type rm = Direct of Register.t | Indirect of address
 
 (* Writes a ModRM form: the REX prefix when one is needed ([w], or any
-   extended register), [opcode], ModRM with [reg] (a register's number, or
-   an opcode's /n), then SIB and the displacement. *)
-let modrm_form b fixups ~w ~(opcode : int list) ~(reg : int) (operand : rm) =
+   extended register, or [byte_rex]: a byte register that needs one),
+   [opcode], ModRM with [reg] (a register's number, or an opcode's /n), then
+   SIB and the displacement. *)
+let modrm_form ?(byte_rex = false) b fixups ~w ~(opcode : int list) ~(reg : int) (operand : rm) =
   let r = reg >= 8 in
   let x, base_extended =
     match operand with
@@ -46,7 +47,7 @@ let modrm_form b fixups ~w ~(opcode : int list) ~(reg : int) (operand : rm) =
         ( (match m.index with Some (i, _) -> Register.is_extended i | None -> false),
           match m.base with Some d -> Register.is_extended d | None -> false )
   in
-  if w || r || x || base_extended then Buffer.add_char b (Char.chr (rex ~w ~r ~x ~b:base_extended));
+  if w || r || x || base_extended || byte_rex then Buffer.add_char b (Char.chr (rex ~w ~r ~x ~b:base_extended));
   List.iter (fun byte -> Buffer.add_char b (Char.chr byte)) opcode;
   let modrm mode rm = Buffer.add_char b (Char.chr ((mode lsl 6) lor ((reg land 7) lsl 3) lor rm)) in
   match operand with
@@ -88,6 +89,43 @@ let rel32 b fixups ~(opcode : int list) label =
   fixups := { at = Buffer.length b; label } :: !fixups;
   add_int32 b 0l
 
+(* An ALU operation with an immediate, 64 bits when [w] (Alu_ri, Alu32_ri):
+   83 /n ib when it fits a byte, else rax's accumulator form, else 81 /n id. *)
+let alu_immediate b fixups ~w op r n =
+  if fits_int8 n then begin
+    modrm_form b fixups ~w ~opcode:[ 0x83 ] ~reg:(alu_number op) (Direct r);
+    Buffer.add_char b (Char.chr (Int32.to_int n land 0xFF))
+  end
+  else if r = Register.Rax then begin
+    if w then Buffer.add_char b (Char.chr (rex ~w:true ~r:false ~x:false ~b:false));
+    Buffer.add_char b (Char.chr ((alu_number op * 8) + 5));
+    add_int32 b n
+  end
+  else begin
+    modrm_form b fixups ~w ~opcode:[ 0x81 ] ~reg:(alu_number op) (Direct r);
+    add_int32 b n
+  end
+
+(* imul dst, src, n: 6B /r ib when n fits a byte, else 69 /r id. *)
+let multiply_immediate b fixups ~w dst src n =
+  if fits_int8 n then begin
+    modrm_form b fixups ~w ~opcode:[ 0x6B ] ~reg:(Register.number dst) (Direct src);
+    Buffer.add_char b (Char.chr (Int32.to_int n land 0xFF))
+  end
+  else begin
+    modrm_form b fixups ~w ~opcode:[ 0x69 ] ~reg:(Register.number dst) (Direct src);
+    add_int32 b n
+  end
+
+(* A shift by an immediate: D1 /n for 1 (as GNU as writes it), else C1 /n ib. *)
+let shift_immediate b fixups ~w ~bits s r n =
+  if n < 1 || n >= bits then invalid_arg (Printf.sprintf "Encode: a shift by %d (1 to %d)" n (bits - 1));
+  if n = 1 then modrm_form b fixups ~w ~opcode:[ 0xD1 ] ~reg:(shift_number s) (Direct r)
+  else begin
+    modrm_form b fixups ~w ~opcode:[ 0xC1 ] ~reg:(shift_number s) (Direct r);
+    Buffer.add_char b (Char.chr n)
+  end
+
 let instruction (i : X86_instr.t) : encoded =
   let b = Buffer.create 16 and fixups = ref [] in
   (match i with
@@ -99,21 +137,29 @@ let instruction (i : X86_instr.t) : encoded =
    | Store (a, r) -> modrm_form b fixups ~w:true ~opcode:[ 0x89 ] ~reg:(Register.number r) (Indirect a)
    | Lea (r, a) -> modrm_form b fixups ~w:true ~opcode:[ 0x8D ] ~reg:(Register.number r) (Indirect a)
    | Alu_rr (op, dst, src) -> modrm_form b fixups ~w:true ~opcode:[ (alu_number op * 8) + 1 ] ~reg:(Register.number src) (Direct dst)
-   | Alu_ri (op, r, n) ->
-       if fits_int8 n then begin
-         modrm_form b fixups ~w:true ~opcode:[ 0x83 ] ~reg:(alu_number op) (Direct r);
-         Buffer.add_char b (Char.chr (Int32.to_int n land 0xFF))
-       end
-       else if r = Register.Rax then begin
-         Buffer.add_char b (Char.chr (rex ~w:true ~r:false ~x:false ~b:false));
-         Buffer.add_char b (Char.chr ((alu_number op * 8) + 5));
-         add_int32 b n
-       end
-       else begin
-         modrm_form b fixups ~w:true ~opcode:[ 0x81 ] ~reg:(alu_number op) (Direct r);
-         add_int32 b n
-       end
+   | Alu_ri (op, r, n) -> alu_immediate b fixups ~w:true op r n
    | Imul_rr (dst, src) -> modrm_form b fixups ~w:true ~opcode:[ 0x0F; 0xAF ] ~reg:(Register.number dst) (Direct src)
+   | Imul_rri (dst, src, n) -> multiply_immediate b fixups ~w:true dst src n
+   | Alu32_rr (op, dst, src) -> modrm_form b fixups ~w:false ~opcode:[ (alu_number op * 8) + 1 ] ~reg:(Register.number src) (Direct dst)
+   | Alu32_ri (op, r, n) -> alu_immediate b fixups ~w:false op r n
+   | Imul32_rr (dst, src) -> modrm_form b fixups ~w:false ~opcode:[ 0x0F; 0xAF ] ~reg:(Register.number dst) (Direct src)
+   | Imul32_rri (dst, src, n) -> multiply_immediate b fixups ~w:false dst src n
+   | Test_rr (a, c) -> modrm_form b fixups ~w:true ~opcode:[ 0x85 ] ~reg:(Register.number c) (Direct a)
+   | Neg r -> modrm_form b fixups ~w:true ~opcode:[ 0xF7 ] ~reg:3 (Direct r)
+   | Neg32 r -> modrm_form b fixups ~w:false ~opcode:[ 0xF7 ] ~reg:3 (Direct r)
+   | Not32 r -> modrm_form b fixups ~w:false ~opcode:[ 0xF7 ] ~reg:2 (Direct r)
+   | Shift_cl (s, r) -> modrm_form b fixups ~w:true ~opcode:[ 0xD3 ] ~reg:(shift_number s) (Direct r)
+   | Shift32_cl (s, r) -> modrm_form b fixups ~w:false ~opcode:[ 0xD3 ] ~reg:(shift_number s) (Direct r)
+   | Shift_ri (s, r, n) -> shift_immediate b fixups ~w:true ~bits:64 s r n
+   | Shift32_ri (s, r, n) -> shift_immediate b fixups ~w:false ~bits:32 s r n
+   | Cqo -> Buffer.add_string b "\x48\x99"
+   | Idiv r -> modrm_form b fixups ~w:true ~opcode:[ 0xF7 ] ~reg:7 (Direct r)
+   | Movsxd (dst, src) -> modrm_form b fixups ~w:true ~opcode:[ 0x63 ] ~reg:(Register.number dst) (Direct src)
+   | Mov32_rr (dst, src) -> modrm_form b fixups ~w:false ~opcode:[ 0x89 ] ~reg:(Register.number src) (Direct dst)
+   | Setcc (c, r) -> modrm_form ~byte_rex:(Register.byte_needs_rex r) b fixups ~w:false ~opcode:[ 0x0F; 0x90 + condition_number c ] ~reg:0 (Direct r)
+   | Movzx_r32_r8 (dst, src) ->
+       modrm_form ~byte_rex:(Register.byte_needs_rex src) b fixups ~w:false ~opcode:[ 0x0F; 0xB6 ] ~reg:(Register.number dst) (Direct src)
+   | Cmov (c, dst, src) -> modrm_form b fixups ~w:true ~opcode:[ 0x0F; 0x40 + condition_number c ] ~reg:(Register.number dst) (Direct src)
    | Push r -> plus_register b ~w:false 0x50 r
    | Pop r -> plus_register b ~w:false 0x58 r
    | Call label -> rel32 b fixups ~opcode:[ 0xE8 ] label
