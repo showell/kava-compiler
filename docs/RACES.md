@@ -135,6 +135,9 @@ kava-this df4cb631 (Outlining, wasm/lowering/outlining.ml) against kava-base f9e
   5% slower by its median, too close for its spreads to call. Its first run (0.67 s against 0.81 s, 21% slower
   by the median) had one slow round of 1.02 s, a 40.7% spread; the row is its rerun (9c3385ed's code, the
   same module). Instructions: 3.1% and 1.7% more.
+- **Kept, nested search included (Steve's decision, 2026-12-17):** the nested search (outlining again inside the
+  functions it added) stays, accepting the --no-liftoff cost on few-outer-round shapes (outlined_few_rounds 8%
+  slower) for the defaults gain (50% faster).
 
 ### The three races against Roc, middle size, on the prod box, both flag sets (2026-12-17)
 

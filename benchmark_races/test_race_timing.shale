@@ -180,6 +180,8 @@ function the_words(t)
   check(t, compared_text(19900, 10000) == "99% slower", "just under 2x is a percent: " .. compared_text(19900, 10000))
   check(t, compared_text(22700, 10000) == "2.27x slower", "2x and over is a multiple: " .. compared_text(22700, 10000))
   check(t, compared_text(5000, 5000) == "the same time", "equal medians: " .. compared_text(5000, 5000))
+  local same = spread_of({1000, 1000})
+  check(t, verdict_text("kava-a", same, "kava-b", same) == "kava-a takes the same time as kava-b (1.00 s against 1.00 s), inside the spread: gap 0.0%, spread 0.0%; the runs don't tell them apart", "equal medians' verdict reads as a sentence: " .. verdict_text("kava-a", same, "kava-b", same))
   return nil
 end
 

@@ -299,8 +299,9 @@ end
 -- How `a_ms` compares with `b_ms`, in the races' wording: faster as the
 -- share of b's time saved ("11% faster": 7.91 s against 8.86 s), slower as
 -- the share added under 2x ("2% slower") and as a multiple from 2x on
--- ("2.27x slower"); "the same time" when the medians are equal. Percents
--- round to the whole.
+-- ("2.27x slower"); "the same time" when the medians are equal (which
+-- verdict_text words as "takes the same time as"). Percents round to the
+-- whole.
 function compared_text(a_ms, b_ms)
   if a_ms == b_ms then return "the same time" end
   if a_ms < b_ms then return ((b_ms - a_ms) * 100 + b_ms // 2) // b_ms .. "% faster" end
@@ -310,9 +311,12 @@ end
 
 -- The verdict of `a` against `b` (each a spread_of), named: `kava-wasm is
 -- 11% faster than roc-wasm (7.91 s against 8.86 s)`, and when the gap is
--- inside the wider spread, that said.
+-- inside the wider spread, that said. Equal medians: `kava-wasm takes the
+-- same time as roc-wasm (...)`.
 function verdict_text(name_a, a, name_b, b)
-  local text = name_a .. " is " .. compared_text(a.median, b.median) .. " than " .. name_b .. " (" .. secs(a.median) .. " against " .. secs(b.median) .. ")"
+  local relation = " is " .. compared_text(a.median, b.median) .. " than "
+  if a.median == b.median then relation = " takes the same time as " end
+  local text = name_a .. relation .. name_b .. " (" .. secs(a.median) .. " against " .. secs(b.median) .. ")"
   if inside_spread(a, b) then
     local wider = a.spread_pm
     if b.spread_pm > wider then wider = b.spread_pm end
