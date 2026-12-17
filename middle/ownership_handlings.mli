@@ -19,7 +19,7 @@ val names_variable : Ast.expression -> Binding.t -> bool
 
 (* The parameter of a declared callee: the callee's name, the parameter's,
    and its hold. *)
-type parameter = { callee : string; name : string; hold : Kava_types.hold }
+type parameter = { callee : string; name : string; hold : Kava_types.hold; is_unchanging : bool }
 
 (* The callee's parameter numbered [number], when the program declares the
    callee. *)

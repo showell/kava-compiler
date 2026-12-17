@@ -39,7 +39,11 @@ let names_met (code : Ast.expression) (met : Binding.t -> bool) : bool =
 
 let names_variable (code : Ast.expression) binding : bool = names_met code (fun named -> Binding.compare named binding = 0)
 
-type parameter = { callee : string; name : string; hold : Kava_types.hold }
+(* A callee's parameter: its function's name, its own name, its hold, and
+   whether its type is one no call can change in place
+   (Ownership_facts.is_unchanging), whose `inout` typing refuses at the
+   parameter itself. *)
+type parameter = { callee : string; name : string; hold : Kava_types.hold; is_unchanging : bool }
 
 let parameter ~(callee : Ast.expression) ~number (flow : Ownership_paths.flow) =
   match callee with
@@ -47,7 +51,9 @@ let parameter ~(callee : Ast.expression) ~number (flow : Ownership_paths.flow) =
     match Option.bind (Ownership_names.variable slot) (Ownership_paths.callee flow.walk) with
     | Some found -> (
       match List.nth_opt found.holds number with
-      | Some (held : Ownership_facts.parameter_hold) -> Some { callee = found.name; name = held.name; hold = held.hold }
+      | Some (held : Ownership_facts.parameter_hold) ->
+        let is_unchanging : bool = Ownership_facts.is_unchanging (Option.join (List.nth_opt found.shapes number)) in
+        Some { callee = found.name; name = held.name; hold = held.hold; is_unchanging }
       | None -> None)
     | None -> None)
   | _ -> None
@@ -58,7 +64,10 @@ let argument_handling ~(tree : Ast.expression) ~(hold : Kava_types.hold) ~parame
   let written = match tree with Name (name, _, _) -> name | _ -> "the argument" in
   match (hold, parameter) with
   | In_out, Some held when held.hold <> In_out -> Error (Printf.sprintf "`%s`'s parameter `%s` is not `inout`" held.callee held.name)
-  | _, Some held when held.hold = In_out && hold <> In_out ->
+  (* An `inout` parameter of a string or a scalar is refused at the
+     parameter (Typing_hold_words), so its call is no place to ask for
+     `inout`: that refusal speaks. *)
+  | _, Some held when held.hold = In_out && hold <> In_out && not held.is_unchanging ->
     let lends = Printf.sprintf "`%s` lends its parameter `%s` for change" held.callee held.name in
     if is_name tree then Error (Printf.sprintf "%s: write `inout %s`" lends written)
     else

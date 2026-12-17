@@ -2120,6 +2120,12 @@ let () =
     "type R = { n: number };\nfunction shouted(inout s: string, inout r: R): void {\n  r.n = r.n + 1;\n}\n"
     "type R = { n: number };\nfunction shouted(s: string, inout r: R): string {\n  r.n = r.n + 1;\n  return s + \"!\";\n}\nown let r: R = { n: 1 };\nlet t: string = \"a\";\nt = shouted(t, inout r);\nconsole.log(t, r.n);\n"
     "typing 2:24 wrong: a string can't be changed in place, and a new value wouldn't reach the caller: drop `inout` and return the new string: `shouted(s: string): string`";
+  (* F9: a typed `inout` string parameter called without `inout`: the
+     parameter's refusal speaks first, not a fix asking for `inout`. *)
+  pair "D3: `inout` on a typed string parameter called bare; its fix applied is accepted"
+    "function g(inout v: string): void {\n  console.log(v);\n}\nlet s: string = \"a\";\ng(s);\n"
+    "function g(v: string): string {\n  return v + \"!\";\n}\nlet s: string = \"a\";\ns = g(s);\nconsole.log(s);\n"
+    "typing 1:18 wrong: a string can't be changed in place, and a new value wouldn't reach the caller: drop `inout` and return the new string: `g(v: string): string`";
   pair "D4: `inout` on a string `let`; an array `let` keeps it"
     "let s: string = \"a\";\ng(inout s);\nconsole.log(s);\nfunction g(inout v) {\n  console.log(v);\n}\n"
     "own let s: string[] = [\"a\"];\ng(inout s);\nconsole.log(s.length);\nfunction g(inout v: string[]): void {\n  v.push(\"b\");\n}\n"
