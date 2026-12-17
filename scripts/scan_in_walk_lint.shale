@@ -20,33 +20,44 @@
 -- character literals blanked (ocaml_comments.shale, as the stack-safe lint
 -- reads them). A scan is List.<name> for the names in SCANS (length, nth,
 -- mem, assoc, exists, find and their _opt, q and for_all kin); Long_lists
--- has none of them. Its list is its last argument (nth's, its first). A
--- walk over a list L is any of:
+-- has none of them. Its list is what is piped into it (xs |> List.length),
+-- what follows an @@, or else its last argument (nth's, its first). A walk
+-- over a list L is any of:
 --
--- - a List or Long_lists traversal (WALKS: map, iter, fold_left, filter,
---   concat_map, exists, ...) given a written function, (fun ...) or
---   (function ...), whose body is searched; L is its last argument (the
---   last two for the *2 forms), or, piped (x |> List.iter (fun ...)), the
---   name before the pipe; an L in parentheses ((List.rev xs)) stands for
---   its last name too;
+-- - a List, Long_lists, Seq or Array traversal (WALKS: map, iter,
+--   fold_left, filter, concat_map, exists, ...) given a written function,
+--   (fun ...) or (function ...), whose body is searched; L is its last
+--   argument (the last two for the *2 forms), what follows an @@, or what
+--   is piped into it (every name in the piped expression, back to its
+--   start: (List.rev xs) |> ..., List.to_seq xs |> Seq.iter ...); an L in
+--   parentheses ((List.rev xs)) stands for its last name too;
 -- - a let rec whose patterns take a list apart (| x :: rest ->): L is
---   each such tail (a list built by :: in an expression, an accumulator,
---   is not the walked list), and the body searched is the binding's, to the next top-level
---   let or and;
--- - a for or while loop, or a let rec, whose text holds List.nth of L: L
---   walked by index, the loop searched to its done.
+--   each such tail, each list a match there takes apart (match xs with),
+--   and each as-pattern's name ((x :: rest) as all); a list built by :: in
+--   an expression, an accumulator, is not the walked list;
+-- - a for or while loop, a let rec, or an init's function (List.init
+--   (List.length xs) (fun i -> ... List.nth xs i)), whose text holds
+--   List.nth of L: L walked by index.
 --
 -- "The same list" is by what the code does, not one spelling: two
 -- arguments are the same when they are equal after following the file's
 -- aliases, each let NAME = EXPR in whose EXPR is a single name or field
--- path (a name aliased several times stands for each).
+-- path, and each record taken apart, let { order; b = c; _ } = facts in
+-- (order stands for facts.order); a name aliased several times stands for
+-- each.
 --
 -- What it does not see, said plainly: a walk given a named function
 -- (List.iter check xs, where check scans xs); a scan inside a function the
--- walk's body calls; a list passed on under another name as an argument; a
--- scan of an array (Array.length is constant) or a Hashtbl (a table is the
--- fix). The class's usual shape, a scan written in the walk's own body, is
--- what it holds.
+-- walk's body calls; a list passed on under another name as an argument,
+-- or reached through an accessor function (order facts); a record taken
+-- apart in a function's parameters (fun { order; _ } -> ...) or a tuple
+-- taken apart (let (a, b) = ...); a walk or scan through a module alias
+-- (module L = List) or a local open (List.(...)), which the stack-safe
+-- lint refuses; a scan of an array (Array.length is constant) or a
+-- Hashtbl (a table is the fix). The post-merge review (12-17) tried eight
+-- spellings past the first reading: a piped scan, @@, List.init with nth,
+-- a let rec scanning its whole list, an as-pattern, a record taken apart,
+-- a bracketed expression piped in, and a Seq walk; each is a plant below.
 --
 -- allowed() lists the sites held, each by its file, the top-level binding
 -- (a line starting let or and) the scan is in, and the scanned list as
@@ -106,6 +117,31 @@ const SELF_CHECKS = {
    text = "let m xs =\n  for i = 0 to List.length xs - 1 do\n    g (List.nth xs i)\n  done\n"},
   {name = "near miss: a recursive walk consing an accumulator it scans", refused = false,
    text = "let rec each seen = function\n  | [] -> ()\n  | x :: rest -> if List.mem x seen then g x; each (x :: seen) rest\n"},
+  -- The post-merge review's spellings (12-17), each refused.
+  {name = "a piped scan inside the walk", refused = true,
+   text = "let m xs =\n  List.iter (fun x -> g (x + (xs |> List.length))) xs\n"},
+  {name = "near miss: a piped scan of another list", refused = false,
+   text = "let m xs ys =\n  List.iter (fun x -> g (x + (ys |> List.length))) xs\n"},
+  {name = "a walk applied by @@", refused = true,
+   text = "let m xs =\n  List.iter (fun x -> if List.mem x xs then g x) @@ xs\n"},
+  {name = "a walk by index through List.init", refused = true,
+   text = "let m xs =\n  List.init (List.length xs) (fun i -> g (List.nth xs i))\n"},
+  {name = "near miss: List.init reading an array", refused = false,
+   text = "let m xs a =\n  List.init (List.length xs) (fun i -> g a.(i))\n"},
+  {name = "a let rec scanning the whole list it matches", refused = true,
+   text = "let rec each xs =\n  match xs with\n  | [] -> ()\n  | x :: rest -> g (x + List.length xs); each rest\n"},
+  {name = "a let rec scanning its as-pattern", refused = true,
+   text = "let rec each = function\n  | [] -> ()\n  | (x :: rest) as all -> g (x + List.length all); each rest\n"},
+  {name = "an alias by a record taken apart", refused = true,
+   text = "let m facts =\n  let { order; _ } = facts in\n  List.iter (fun f -> if List.mem f order then g f) facts.order\n"},
+  {name = "near miss: another field taken apart", refused = false,
+   text = "let m facts =\n  let { others; _ } = facts in\n  List.iter (fun f -> if List.mem f others then g f) facts.order\n"},
+  {name = "a bracketed expression piped into the walk", refused = true,
+   text = "let m xs =\n  (List.rev xs) |> List.iter (fun x -> if List.mem x xs then g x)\n"},
+  {name = "a Seq walk", refused = true,
+   text = "let m xs =\n  List.to_seq xs |> Seq.iter (fun x -> if List.mem x xs then g x)\n"},
+  {name = "near miss: a Seq walk of another list", refused = false,
+   text = "let m xs ys =\n  List.to_seq ys |> Seq.iter (fun x -> if List.mem x xs then g x)\n"},
   {name = "near miss: a for loop over an array", refused = false,
    text = "let m xs a =\n  for i = 0 to Array.length a - 1 do\n    g a.(i) (List.length xs)\n  done\n"},
 }
@@ -184,6 +220,22 @@ function aliases_of(text)
       from = m.at + #m.text
     end
   end
+  -- A record taken apart: let { order; b = c; _ } = facts in, order
+  -- standing for facts.order and c for facts.b.
+  for hit in re_lines(text, "let *\\{[^}]*\\} *= *!?[A-Za-z_][A-Za-z0-9_'.]* *in([^A-Za-z0-9_']|$)") do
+    local m = re_find(hit.text, "let *\\{([^}]*)\\} *= *(!?[A-Za-z_][A-Za-z0-9_'.]*) *in")
+    if m ~= nil then
+      for field in split(m.groups[1], ";") do
+        local f = re_find(field, "^[ \t]*([a-z_][A-Za-z0-9_']*)(?:[ \t]*:[^=]*)?(?:[ \t]*=[ \t]*([a-z_][A-Za-z0-9_']*))?[ \t]*$")
+        if f ~= nil then
+          local name = f.groups[1]
+          if f.groups[2] ~= nil and f.groups[2] ~= "" then name = f.groups[2] end
+          if not has_key(found, name) then found[name] = {} end
+          push(found[name], m.groups[2] .. "." .. f.groups[1])
+        end
+      end
+    end
+  end
   return found
 end
 
@@ -207,6 +259,72 @@ function overlaps(a, b)
   return false
 end
 
+-- Every lower-case name or field path in [t] (keywords left out).
+function all_names(t)
+  local names = {}
+  local from = 1
+  while true do
+    local m = re_find(t, "(?:^|[^A-Za-z0-9_'.])(!?[a-z_][A-Za-z0-9_'.]*)", {from = from})
+    if m == nil then break end
+    local name = m.groups[1]
+    if not has_key(KEYWORDS, name) then push(names, name) end
+    from = m.at + #m.text
+  end
+  return names
+end
+
+-- The names in what is piped into the call at [at] (x |> List.iter ...,
+-- (List.rev xs) |> ..., List.to_seq xs |> Seq.iter ..., a chain of pipes
+-- included), or nil when no |> comes just before it: every lower-case name
+-- or field path in the piped expression, read back to its start (an
+-- unmatched bracket, ; , = -> | or a keyword such as in or then).
+function piped_names(text, at)
+  local from = at - 400
+  if from < 1 then from = 1 end
+  local window = sub(text, from, at - 1)
+  local pipe = re_find(window, "\\|>[ \t\r\n]*$")
+  if pipe == nil then return nil end
+  local i = pipe.at - 1
+  local depth = 0
+  local start = 1
+  while i >= 1 do
+    local c = sub(window, i, i)
+    if c == ")" or c == "]" then depth = depth + 1
+    elseif c == "(" or c == "[" then
+      if depth == 0 then start = i + 1 break end
+      depth = depth - 1
+    elseif depth == 0 then
+      local stop = false
+      if c == ";" or c == "," or c == "=" then stop = true end
+      if c == ">" and sub(window, i - 1, i - 1) == "-" then stop = true end
+      if c == "|" and sub(window, i + 1, i + 1) ~= ">" then stop = true end
+      if re_find(c, "[a-z]") ~= nil and re_find(sub(window, i - 1, i - 1), "[A-Za-z0-9_'.]") == nil then
+        local w = re_find(sub(window, i, i + 8), "^[a-z_]+")
+        if w ~= nil and (w.text == "in" or w.text == "then" or w.text == "else" or w.text == "do" or w.text == "begin" or w.text == "let" or w.text == "with" or w.text == "when" or w.text == "match" or w.text == "fun") then
+          start = i + #w.text
+          break
+        end
+      end
+      if stop then start = i + 1 break end
+    end
+    i = i - 1
+  end
+  local names = {}
+  for m in all_names(sub(window, start, pipe.at - 1)) do push(names, m) end
+  return names
+end
+
+-- The names in what follows an @@ at [at] (spaces skipped), or nil.
+function applied_names(text, at, limit)
+  local p = next_match_at(text, "[^ \t\r\n]", at)
+  if p == nil or p > limit or sub(text, p, p + 1) ~= "@@" then return nil end
+  local names = {}
+  for a in arguments_at(text, p + 2, limit) do
+    for n in all_names(a.text) do push(names, n) end
+  end
+  return names
+end
+
 -- The scans in text[from..limit]: each {at, names}, names the set its list
 -- stands for.
 function scans_in(text, from, limit, aliases)
@@ -219,10 +337,20 @@ function scans_in(text, from, limit, aliases)
       if m ~= nil then
         local name = m.groups[1]
         local args = arguments_at(text, at + 5 + #name, limit)
-        if #args > 0 then
+        -- The list: piped in (xs |> List.length), applied by @@, or the
+        -- last argument written (nth's, its first).
+        local spelled = piped_names(text, at)
+        if spelled == nil then
+          local after = at + 5 + #name
+          if #args > 0 then after = args[#args].last + 1 end
+          spelled = applied_names(text, after, limit)
+        end
+        if spelled == nil and #args > 0 then
           local list = args[#args]
           if name == "nth" or name == "nth_opt" then list = args[1] end
-          local spelled = list_names(list)
+          spelled = list_names(list)
+        end
+        if spelled ~= nil and #spelled > 0 then
           push(found, {at = at, list = spelled[1], names = closure(spelled, aliases)})
         end
       end
@@ -230,15 +358,6 @@ function scans_in(text, from, limit, aliases)
     at = next_match_at(text, "List\\.", at + 5)
   end
   return found
-end
-
--- The name piped into the walk at [at] (x |> List.iter ...), or nil.
-function piped_name(text, at)
-  local from = at - 60
-  if from < 1 then from = 1 end
-  local m = re_find(sub(text, from, at - 1), "(!?[A-Za-z_][A-Za-z0-9_'.]*)[ \t\r\n]*\\|>[ \t\r\n]*$")
-  if m == nil then return nil end
-  return m.groups[1]
 end
 
 -- The lists text[from..limit] walks by index: each L of a List.nth L
@@ -276,12 +395,25 @@ function refused_places(text)
   local places = {}
   local aliases = aliases_of(text)
   -- Walks by a traversal.
-  local at = next_match_at(text, "(?:List|Long_lists)\\.", 1)
+  local at = next_match_at(text, "(?:List|Long_lists|Seq|Array)\\.", 1)
   while at ~= nil do
     local before = sub(text, at - 1, at - 1)
     local dot = next_match_at(text, "\\.", at)
     if at == 1 or re_find(before, "[A-Za-z0-9_'.]") == nil then
       local m = re_find(sub(text, dot + 1, dot + 20), WALKS)
+      local init = re_find(sub(text, dot + 1, dot + 6), "^init[^A-Za-z0-9_']")
+      if init ~= nil then
+        -- List.init (List.length xs) (fun i -> ... List.nth xs i ...): a
+        -- walk by index of each list its function takes items of by nth.
+        for a in arguments_at(text, dot + 5, #text) do
+          if re_find(a.text, "^\\([ \t\r\n]*(?:fun|function)([^A-Za-z0-9_']|$)") ~= nil then
+            local by_index = index_walked(text, a.at, a.last, aliases)
+            for s in scans_in(text, a.at, a.last, aliases) do
+              if overlaps(s.names, by_index) then places["at" .. s.at] = s.list end
+            end
+          end
+        end
+      end
       if m ~= nil then
         local args = arguments_at(text, dot + 1 + #m.groups[1], #text)
         local body = nil
@@ -298,8 +430,9 @@ function refused_places(text)
               for n in list_names(args[#args - 1]) do push(lists, n) end
             end
           else
-            local p = piped_name(text, at)
-            if p ~= nil then push(lists, p) end
+            local p = applied_names(text, args[#args].last + 1, #text)
+            if p == nil then p = piped_names(text, at) end
+            if p ~= nil then for n in p do push(lists, n) end end
           end
           if #lists > 0 then
             local walked = closure(lists, aliases)
@@ -310,7 +443,7 @@ function refused_places(text)
         end
       end
     end
-    at = next_match_at(text, "(?:List|Long_lists)\\.", dot + 1)
+    at = next_match_at(text, "(?:List|Long_lists|Seq|Array)\\.", dot + 1)
   end
   -- Walks by recursion: each let rec, to the next top-level binding.
   at = next_match_at(text, "let rec ", 1)
@@ -320,9 +453,24 @@ function refused_places(text)
     local tails = {}
     local p = next_match_at(text, "::", at)
     while p ~= nil and p < stop do
-      local t = re_find(sub(text, p + 2, p + 80), "^[ \t\r\n]*([a-z_][A-Za-z0-9_']*)[ \t\r\n]*\\)?[ \t\r\n]*(?:,[^-=\n]*)?(?:->|when )")
+      local t = re_find(sub(text, p + 2, p + 80), "^[ \t\r\n]*([a-z_][A-Za-z0-9_']*)[ \t\r\n]*\\)?[ \t\r\n]*(?:as[ \t]+[a-z_][A-Za-z0-9_']*[ \t\r\n]*)?(?:,[^-=\n]*)?(?:->|when )")
       if t ~= nil and t.groups[1] ~= "_" then push(tails, t.groups[1]) end
       p = next_match_at(text, "::", p + 2)
+    end
+    -- A walk that takes its list apart walks the whole list too: each
+    -- scrutinee of a match there (match xs with), and each as-pattern's
+    -- name ((x :: rest) as all).
+    if #tails > 0 then
+      local q = re_find(text, "(?:^|[^A-Za-z0-9_'])match[ \t\r\n]+(!?[a-z_][A-Za-z0-9_'.]*)[ \t\r\n]+with(?:[^A-Za-z0-9_']|$)", {from = at})
+      while q ~= nil and q.at < stop do
+        push(tails, q.groups[1])
+        q = re_find(text, "(?:^|[^A-Za-z0-9_'])match[ \t\r\n]+(!?[a-z_][A-Za-z0-9_'.]*)[ \t\r\n]+with(?:[^A-Za-z0-9_']|$)", {from = q.at + #q.text})
+      end
+      local a = re_find(text, "::[^\n]*\\)[ \t]*as[ \t]+([a-z_][A-Za-z0-9_']*)", {from = at})
+      while a ~= nil and a.at < stop do
+        push(tails, a.groups[1])
+        a = re_find(text, "::[^\n]*\\)[ \t]*as[ \t]+([a-z_][A-Za-z0-9_']*)", {from = a.at + #a.text})
+      end
     end
     local walked = closure(tails, aliases)
     local by_index = index_walked(text, at, stop, aliases)
