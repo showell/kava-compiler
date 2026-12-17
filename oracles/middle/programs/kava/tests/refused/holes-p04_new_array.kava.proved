@@ -1,2 +1,2 @@
 kava-proved 1
-refused	typing	3	21	type: `new Array(3)` has no known type (it is an instance, whose types aren't proved yet), and `xs` is i64[]: annotate where `new Array(3)` comes from as `i64[]`
+refused	typing	3	21	type: `new Array(3)` has no known type (it has holes until it is filled), and `xs` is i64[]: make it filled, with its item type: `new Array<i64>(n).fill(v)`
