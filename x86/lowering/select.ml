@@ -161,14 +161,15 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
      and is placed (a `jmp` round the loop). *)
   let by_label = Hashtbl.create 64 in
   List.iter (fun (b : Ir.block) -> Hashtbl.replace by_label b.label b) graph.blocks;
+  (* The chain's labels visited, in a table, not a list scanned at each step. *)
   let rec target l visited =
-    if List.mem l visited then l
+    if Hashtbl.mem visited l then l
     else
       match Hashtbl.find_opt by_label l with
-      | Some { instructions = []; terminator = Jump next; _ } -> target next (l :: visited)
+      | Some { instructions = []; terminator = Jump next; _ } -> Hashtbl.replace visited l (); target next visited
       | _ -> l
   in
-  let target l = target l [] in
+  let target l = target l (Hashtbl.create 8) in
   let threaded (b : Ir.block) : Ir.block =
     match b.terminator with
     | Jump l -> { b with terminator = Jump (target l) }
