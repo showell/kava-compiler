@@ -38,7 +38,7 @@
 
 open Ast
 
-type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split | Array_sliced | Collection
+type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split | Array_sliced | Collection | Boxed
 
 type reason =
   | Returned
@@ -71,6 +71,7 @@ let form_text = function
   | Split -> "split"
   | Array_sliced -> "array slice"
   | Collection -> "Map or Set"
+  | Boxed -> "boxed value"
 
 let reason_text = function
   | Returned -> "returned"
@@ -113,7 +114,7 @@ end)
 
 let form_number = function
   | Array_literal -> 0 | Object_literal -> 1 | Text_joined -> 2 | Text_appended -> 3
-  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Collection -> 12
+  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10 | Array_sliced -> 11 | Collection -> 12 | Boxed -> 13
 
 type made = {
   made_form : form;
@@ -141,6 +142,7 @@ type use = Use_returned | Use_stored | Use_bound | Use_argument | Use_printed
 
 type state = {
   facts : Program_facts.t;
+  values : Value_records.t;
   parent : Ints.t;
   size : Ints.t;
   flags : Ints.t;
@@ -155,6 +157,7 @@ type state = {
   mutable made_count : int;
   positioned : (int * int, int) Hashtbl.t;  (* (form, offset): the site's number *)
   objects : int Physical.t;
+  boxes : int Physical.t;  (* a Boxed site's node: its number *)
   mutable near : Lexer.source_position option;
   lent : unit Program_facts.Binding_table.t;  (* `lent` and `inout` parameters *)
   owned : unit Program_facts.Binding_table.t;  (* `own` variables and parameters *)
@@ -343,6 +346,17 @@ let site st u form ~position (e : expression) ~keys =
    | None -> Physical.replace st.objects e number);
   n
 
+(* A Boxed site at [e] (Value_records.is_boxed): a fresh block, made from
+   slots, keyed by its node. *)
+let boxed_site st u (e : expression) =
+  let n = fresh st 0 in
+  let number = st.made_count in
+  let keys = match Value_records.record_kind st.values e with Some (Value_kind.Object_boxed fields) -> Record_layout.names_once fields | _ -> [] in
+  st.made <- { made_form = Boxed; made_unit = u; made_position = None; made_near = st.near; made_keys = keys; made_node = n } :: st.made;
+  st.made_count <- number + 1;
+  Physical.replace st.boxes e number;
+  n
+
 let stored st value container ~key = union st value (contents_class st container ~key)
 
 let elements_walked arguments ~each =
@@ -354,6 +368,13 @@ let elements_walked arguments ~each =
     arguments
 
 let rec value st u (e : expression) : int option =
+  if Value_records.is_boxed st.values e then begin
+    ignore (unboxed_value st u e);
+    Some (boxed_site st u e)
+  end
+  else unboxed_value st u e
+
+and unboxed_value st u (e : expression) : int option =
   match Map_forms.form ~kind_of:(Node_kinds.natural st.facts) e with
   | Some (Method c) -> collection_method st u e c
   | Some (Size _ | Iterator _ | Unwritten_method _) | None -> plain_value st u e
@@ -466,6 +487,14 @@ and plain_value st u (e : expression) : int option =
               Option.iter (fun v -> union st (contents_class st v ~key:"") (contents_class st n ~key:"")) (value st u operand))
         items;
       Some n
+  (* A literal kept as slots: no site, no heap value; its values walked. *)
+  | Object_lit parts when Value_records.is_flat_literal st.values e ->
+      List.iter
+        (function
+          | Field { value = item; _ } -> ignore (value st u item); plain st item Use_stored
+          | Object_spread (_, p) -> refused_form (Printf.sprintf "a spread (line %d)" p.line))
+        parts;
+      None
   | Object_lit parts ->
       let keys = List.rev (List.fold_left (fun keys part -> match part with Field { key; _ } -> key :: keys | Object_spread _ -> keys) [] parts) in
       let n = site st u Object_literal ~position:None e ~keys in
@@ -694,6 +723,7 @@ type t = {
   all : site array;
   at_place : (int * int, int) Hashtbl.t;
   at_object : int Physical.t;
+  at_boxed : int Physical.t;
   site_roots : int array;  (* each site's class *)
   members : (int, Binding.t) Hashtbl.t;  (* a class's bindings (find_all) *)
   parents : (int, int) Hashtbl.t;  (* a class's containers: the classes with a field holding it (find_all) *)
@@ -703,15 +733,15 @@ type t = {
   named_by_functions : unit Program_facts.Binding_table.t;
 }
 
-let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
+let of_program (read : Kava_program.read) (facts : Program_facts.t) ~(values : Value_records.t) : t =
   let functions = Array.of_list facts.function_order in
   let function_units = Program_facts.Binding_table.create 16 in
   Program_facts.Binding_table.iter (fun binding (order, _) -> Program_facts.Binding_table.replace function_units binding (order + 1)) facts.functions;
   let found = read.typed.ruled.owned.found in
   let st =
-    { facts; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
+    { facts; values; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
       bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; made = []; made_count = 0;
-      positioned = Hashtbl.create 256; objects = Physical.create 64; near = None; lent = Program_facts.Binding_table.create 8;
+      positioned = Hashtbl.create 256; objects = Physical.create 64; boxes = Physical.create 16; near = None; lent = Program_facts.Binding_table.create 8;
       owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = [] }
   in
   (* Every function's parameters and return class first: calls name them. *)
@@ -894,13 +924,16 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
   let site_roots = Array.map (fun m -> find st m.made_node) made in
   let called = Hashtbl.create 16 in
   Array.iter (fun (f : unit_facts) -> Hashtbl.replace called f.name (List.rev_map (fun c -> units.(c).name) f.callee_order)) units;
-  { all; at_place = st.positioned; at_object = st.objects; site_roots; members; parents; iterated; kept_parameters; called;
+  { all; at_place = st.positioned; at_object = st.objects; at_boxed = st.boxes; site_roots; members; parents; iterated; kept_parameters; called;
     named_by_functions = st.read_by_functions }
 
 (* ---- Queries. ---- *)
 
 let site_number t (e : expression) =
   let at form (p : Lexer.source_position) = Hashtbl.find_opt t.at_place (form_number form, p.offset) in
+  match if Physical.length t.at_boxed = 0 then None else Physical.find_opt t.at_boxed e with
+  | Some n -> Some n
+  | None ->
   match e with
   | Object_lit _ -> Physical.find_opt t.at_object e
   | Array_lit (_, p) -> at Array_literal p

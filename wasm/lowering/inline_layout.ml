@@ -1,0 +1,42 @@
+(* A value's slots: the one home of how a value kept out of the heap is
+   laid out as wasm values (docs: the record-values design's section 3,
+   shared with the tagged unions' design, whose union_layout is to be this
+   module widened). A value record (Value_records) is its fields in its
+   field set's entry order (Record_layout), a nested value record's slots
+   in its field's place, each a scalar's kind (an f64, an i64 or an i32
+   boolean): Pose, { position: Vector, rotation: Rotation }, is position's
+   x, y and z, then rotation's x, y, z and w. Asked only of a record whose
+   every field, at every depth, is a scalar or such a record; any other
+   shape is a bug of the caller's (Invalid_argument). *)
+
+type slot = { path : string list; kind : Value_kind.t }
+
+(* A record's slots, in order. *)
+let rec record_slots (records : Record_layout.t) (fields : (string * Kava_types.shape) list) : slot list =
+  List.concat_map
+    (fun name ->
+      match List.assoc_opt name fields with
+      | Some (Kava_types.Record inner) -> Long_lists.map (fun s -> { s with path = name :: s.path }) (record_slots records inner)
+      | Some (Kava_types.Number | Kava_types.Whole _ | Kava_types.Boolean as shape) -> (
+          match Value_kind.of_shape shape with
+          | Some kind -> [ { path = [ name ]; kind } ]
+          | None -> invalid_arg "Inline_layout: a scalar with no kind")
+      | Some _ | None -> invalid_arg ("Inline_layout: the field " ^ name ^ " is no scalar and no value record"))
+    (Record_layout.order records fields)
+
+(* The slots' kinds, in order. *)
+let kinds records fields = Long_lists.map (fun s -> s.kind) (record_slots records fields)
+
+(* How many slots a record takes. *)
+let width records fields = List.length (record_slots records fields)
+
+(* Where field [key]'s slots start among its record's, and how many: a
+   scalar's one, a nested value record's its width. *)
+let field_range records fields key =
+  let rec walk start = function
+    | [] -> invalid_arg ("Inline_layout: no field " ^ key)
+    | name :: rest ->
+        let n = match List.assoc_opt name fields with Some (Kava_types.Record inner) -> width records inner | _ -> 1 in
+        if name = key then (start, n) else walk (start + n) rest
+  in
+  walk 0 (Record_layout.order records fields)

@@ -46,10 +46,13 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
       let tokens = read.typed.ruled.owned.reader.tokens in
       (* The escape facts only where values are freed: a module with exports
          frees nothing (below). *)
+      (* The value records (Value_records): none in a module with exports,
+         whose boundary keeps every record an object. *)
+      let values = if exported then Value_records.none else Value_records.of_program read facts in
       let frees : Lower.frees option =
         if exported then None
         else
-          let escapes = Escapes.of_program read facts in
+          let escapes = Escapes.of_program read facts ~values in
           let scalars = Scalar_sites.of_program read facts escapes in
           Some { escapes; liveness = Liveness.of_program read facts escapes; passes = Pass_reset.proved_loops read facts escapes scalars; scalars }
       in
@@ -64,7 +67,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
           ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.liveness, f.passes, f.scalars)) frees)
           read.compilers_tree.statements
       in
-      let shared = Lower.shared_of_facts facts ~census ~frees ~inlining ~unrolled in
+      let shared = Lower.shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values in
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.map (Lower.top_function shared) facts.function_order in
       (* Each comparator's two sort routines (Sort_runtime), just past the
@@ -358,4 +361,4 @@ let analysed ~file ~exports text =
       let facts = Program_facts.of_read ~exports read in
       match Result.bind (Lower_refusals.check facts read.compilers_tree read.program_traps) (fun () -> Lower_exports.check facts) with
       | Error refusal -> Error refusal.what
-      | Ok () -> Ok (read, facts, Escapes.of_program read facts))
+      | Ok () -> Ok (read, facts, Escapes.of_program read facts ~values:(if Program_facts.is_exported facts then Value_records.none else Value_records.of_program read facts)))

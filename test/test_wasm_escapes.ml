@@ -252,7 +252,7 @@ let words text =
   let read, facts, _ = analysed text in
   Gc.full_major ();
   let before = Gc.allocated_bytes () in
-  let e = Escapes.of_program read facts in
+  let e = Escapes.of_program read facts ~values:(Value_records.of_program read facts) in
   ignore (Liveness.of_program read facts e);
   ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e));
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
@@ -298,7 +298,7 @@ let front_and_seconds side text =
   let read, facts, _ = analysed text in
   let front = Sys.time () -. start in
   (front, side_seconds side (fun () ->
-      let e = Escapes.of_program read facts in
+      let e = Escapes.of_program read facts ~values:(Value_records.of_program read facts) in
       ignore (Liveness.of_program read facts e);
       ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e))))
 
@@ -641,7 +641,9 @@ let () =
     (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [i];\n    if (i === 1) continue;\n    if (i === 5) break;\n    if (i === 7) return a[0];\n    t = t + a[0];\n  }\n")
     "proved";
   reset "a callee's returned value dropped in the pass" ~owner:"_start"
-    "function p(i: i32): { x: i32 } {\n  return { x: i };\n}\nlet t: i32 = 0;\nfor (let i: i32 = 0; i < 9; i++) {\n  const q: { x: i32 } = p(i);\n  t = t + q.x;\n}\nconsole.log(t);\n"
+    (* w writes a field, so { x } is no value record (Value_records), whose
+     calls would answer slots and allocate nothing. *)
+    "function p(i: i32): { x: i32 } {\n  return { x: i };\n}\nfunction w(o: { x: i32 }): void {\n  o.x = 0;\n}\nlet t: i32 = 0;\nfor (let i: i32 = 0; i < 9; i++) {\n  const q: { x: i32 } = p(i);\n  t = t + q.x;\n}\nconsole.log(t);\n"
     "proved";
   reset "near miss: a callee keeping its argument in a global" ~owner:"_start"
     "const kept: number[][] = [];\nfunction k(a: number[]): void {\n  kept.push(a);\n}\nfor (let i: i32 = 0; i < 9; i++) {\n  k([1]);\n}\nconsole.log(kept.length);\n"
@@ -657,6 +659,10 @@ let () =
         "true/true");
   (* Scalar_sites: a site that qualifies beside a near miss for each condition. *)
   let sf body = "function f(n: i32): i32 {\n" ^ body ^ "}\nconsole.log(f(3));\n" in
+  (* A function that writes { x }'s and { in, k }'s fields, never called: so
+     neither is a value record (Value_records), and a plant that keeps no
+     write of its own still tests Scalar_sites, not the slots. *)
+  let written = "function written(o: { x: i32 }, p: { in: { x: i32 }, k: i32 }): void {\n  o.x = 0;\n  p.k = 0;\n}\n" in
   scalar "read, set, stepped, `+=` and copied through a plain name: replaced"
     (sf "  const o: { x: i32, y: i32 } = { x: n, y: 2 };\n  const q: { x: i32, y: i32 } = o;\n  q.x = q.x + 1;\n  o.y++;\n  o.x += 3;\n  return o.x + q.y;\n")
     "f {x, y} replaced";
@@ -671,7 +677,7 @@ let () =
   scalar "near miss: stored as an array's item"
     (sf "  const o: { x: i32 } = { x: n };\n  const a: { x: i32 }[] = [o];\n  return a[0].x;\n") "";
   scalar "near miss: stored into another object's field (the outer one replaced)"
-    (sf "  const o: { x: i32 } = { x: n };\n  const w: { in: { x: i32 }, k: i32 } = { in: o, k: 1 };\n  return w.in.x + w.k;\n") "f {in, k} replaced";
+    (sf "  const o: { x: i32 } = { x: n };\n  const w: { in: { x: i32 }, k: i32 } = { in: o, k: 1 };\n  return w.in.x + w.k;\n" ^ written) "f {in, k} replaced";
   scalar "near miss: a binding with two literals as sources"
     (sf "  let o: { x: i32 } = { x: n };\n  if (n > 1) o = { x: 2 };\n  return o.x;\n") "";
   scalar "near miss: a binding given a conditional's object"
@@ -683,11 +689,11 @@ let () =
      ^ "function held(n: i32): i64 {\n  const xs: i32[] = [n];\n  const p: { arr: i32[], k: i32 } = { arr: xs, k: n };\n  p.arr.push(7);\n  return p.arr.length;\n}\nconsole.log(texts(3), held(5));\n")
     "texts {s, on} replaced\nheld {arr, k} replaced";
   scalar "in a loop, its group one binding: replaced"
-    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    t = t + p.x;\n  }\n  return t;\n") "f {x} replaced";
+    (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    t = t + p.x;\n  }\n  return t;\n" ^ written) "f {x} replaced";
   scalar "near miss: in a loop, its group two bindings (made again while a copy may hold the last)"
     (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    const q: { x: i32 } = p;\n    t = t + q.x;\n  }\n  return t;\n") "";
   scalar "near miss: the same two bindings outside a loop: replaced"
-    (sf "  const p: { x: i32 } = { x: n };\n  const q: { x: i32 } = p;\n  return q.x;\n") "f {x} replaced";
+    (sf "  const p: { x: i32 } = { x: n };\n  const q: { x: i32 } = p;\n  return q.x;\n" ^ written) "f {x} replaced";
   (* Closures don't compile yet (Lower_refusals and Escapes refuse them),
      so these build the arrow into an analysed tree by hand: Escapes' facts
      are the closure-free program's, and the arrow holds its own nodes. *)

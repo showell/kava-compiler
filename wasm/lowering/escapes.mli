@@ -10,7 +10,12 @@
    parameters' and return class's contents) and the globals'. kava's
    ownership facts are held against the walk as cross-checks (a `lent`
    name returned or stored, an owned name's handover met). It runs only
-   on a program Lower_refusals let through. *)
+   on a program Lower_refusals let through.
+
+   Value records (Value_records): a literal kept as slots is no site and
+   no heap value; an expression boxed where a place holds an object is a
+   site of its own, form Boxed, a fresh block nothing else names, so its
+   class joins nothing it was made from. *)
 
 (* The allocating nodes, the one allow-list (site_of in escapes.ml). *)
 type form =
@@ -27,6 +32,7 @@ type form =
   | Split  (* `s.split(sep)`: a new string[] (its pieces have no site) *)
   | Array_sliced  (* `xs.slice(a, b)`: a new array of xs's items, shared *)
   | Collection  (* `new Map()` or `new Set()`: its record; its entries and buckets hang off it *)
+  | Boxed  (* a value record's slots made an object where a place holds one (Value_records.is_boxed); its nested records' blocks hang off it *)
 
 (* Why a site's value may outlive its function, or be reached from where
    `_start`'s values live: the Roc's one "escape", split (the plan's Q7). *)
@@ -52,7 +58,7 @@ type t
 (* The one entry: every site's outcome and every function's summary. A
    derived fact that contradicts kava's proof is kava's fault
    (Invalid_argument). *)
-val of_program : Kava_program.read -> Program_facts.t -> t
+val of_program : Kava_program.read -> Program_facts.t -> values:Value_records.t -> t
 
 (* The site at [e], the node itself (an object literal) or its form and
    place (every other); None for a node that allocates nothing. *)

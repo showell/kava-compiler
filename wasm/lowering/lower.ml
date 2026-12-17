@@ -78,6 +78,7 @@ type shared = {
   released_sites : (string, int * Escapes.form) Hashtbl.t;  (* a function's sites whose value never leaves it (find_all) *)
   inlining : Inlining.t;  (* which calls are written as copies (Inlining's decision) *)
   unrolled : Unrolled_loops.t;  (* which for-ofs are written once per item (Unrolled_loops' decision) *)
+  values : Value_records.t;  (* which records are kept as slots (Value_records' decision) *)
 }
 
 (* The module's fixed indexes (Program_module's header): the imports
@@ -103,7 +104,7 @@ let sort_index (shared : shared) binding =
   | Some order -> shared.start_index + 1 + List.length shared.facts.function_order + (2 * order)
   | None -> invalid_arg "Lower: a sort of no lifted comparator"
 
-let shared_of_facts facts ~census ~frees ~inlining ~unrolled =
+let shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values =
   let start_index = Module_imports.start_index ~exported:(Program_facts.is_exported facts) in
   {
     facts;
@@ -126,6 +127,7 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled =
     frees;
     inlining;
     unrolled;
+    values;
     frees_called = Array.make Frees_runtime.count false;
     released_sites =
       (let by_owner = Hashtbl.create 16 in
@@ -181,7 +183,7 @@ type loop_labels = { exit_label : Code.Label.t; continue_label : Code.Label.t op
    slots released), or, inside an inlined copy (inlined_call), to the
    copy's end at the copy's result kind: a br out of its block, or nothing
    when it is the copy's last statement (Inlining's Falls_through). *)
-type return_to = Function_end | Copy_end of { exit : Code.Label.t option; kind : Value_kind.t option }
+type return_to = Function_end | Copy_end of { exit : Code.Label.t option; kind : Value_kind.t option; slots : (int * Value_kind.t) list option }
 
 type context = {
   shared : shared;
@@ -203,6 +205,8 @@ type context = {
   constants : (expression * Value_kind.t) B.t;  (* a copy's parameters read as their call's literal (Inlining's Constant) *)
   proved_items : int Program_facts.Node_table.t;  (* inside a fast copy (Loop_spans): each proved access (its node, physically), its array's items-address local *)
   mutable unrolled_copies : int;  (* how many unrolled for-ofs' copies (Unrolled_loops) enclose the code being lowered *)
+  flat : (int * Value_kind.t) list B.t;  (* a flat binding's slots: its locals, in Inline_layout's order (Value_records) *)
+  flat_result : Value_kind.t list option;  (* the slots' kinds of a function that answers a value record's slots *)
 }
 
 let add ctx instruction = Code.add ctx.code instruction
@@ -352,6 +356,7 @@ let is_global_binding ctx binding : bool =
 let is_stepped_trap (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false
 
 let place_of_binding ctx binding =
+  if Value_records.is_flat_binding ctx.shared.values binding then invalid_arg "Lower: a flat binding read as one value";
   match B.find_opt ctx.locals binding with
   | Some (index, kind) -> Local_place (index, kind)
   | None ->
@@ -675,7 +680,8 @@ let slot_released ctx slot (form : Escapes.form) =
   | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade -> frees_call ctx Frees_runtime.release_text_routine
   (* A split's record and items; its pieces are left (no site of their own). *)
   | Array_literal | Split | Array_sliced -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
-  | Object_literal -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
+  (* A boxed value's own record; its nested records' blocks are left. *)
+  | Object_literal | Boxed -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
   | Collection -> maps_call ctx Maps_runtime.release_routine
   | Grown -> invalid_arg "Lower: a push's growth released"
 
@@ -717,6 +723,119 @@ let scalar_field ctx receiver key =
   | Some (n, binding) -> site_field ctx n (binding_kind_known ctx binding) key
   | None -> invalid_arg "Lower: a field of no replaced object"
 
+(* Value records (Value_records decides; Inline_layout lays out): a flat
+   binding is its slots, locals of its fields' kinds made on first need; a
+   value is boxed (an object made from slots) where a place holds an object
+   and unboxed (its fields loaded into new locals) where an object meets a
+   flat place. Both are copies, exact for a value. *)
+
+type slots = (int * Value_kind.t) list
+
+let is_value ctx (kind : Value_kind.t) : bool = Value_records.is_value_kind ctx.shared.values (Some kind)
+
+(* New locals for a value of [kind]'s slots. *)
+let fresh_slots ctx kind : slots =
+  Long_lists.map (fun k -> (new_local ctx k, k)) (Inline_layout.kinds ctx.shared.facts.records (object_fields kind))
+
+(* A flat binding's slots, made on first need. *)
+let flat_slots ctx binding : slots =
+  match B.find_opt ctx.flat binding with
+  | Some s -> s
+  | None ->
+      let s = fresh_slots ctx (binding_kind_known ctx binding) in
+      B.replace ctx.flat binding s;
+      s
+
+(* [src]'s values into [dst]'s locals, slot by slot. *)
+let slots_copied ctx (src : slots) (dst : slots) =
+  if src != dst then begin
+    (* A source slot that is another slot of the destination (`pair = { a:
+       pair.b, b: pair.a }`) is read before any is written: all through new
+       locals. *)
+    let crosses = List.exists2 (fun (s, _) (d, _) -> s <> d && List.exists (fun (x, _) -> x = s) dst) src dst in
+    let src =
+      if not crosses then src
+      else Long_lists.map (fun (s, k) -> let t = new_local ctx k in local_get ctx s; local_set ctx t; (t, k)) src
+    in
+    List.iter2 (fun (s, _) (d, _) -> if s <> d then (local_get ctx s; local_set ctx d)) src dst
+  end
+
+(* Field [key]'s slots among a value of [kind]'s [slots]. *)
+let field_slots ctx kind key (slots : slots) : slots =
+  let start, n = Inline_layout.field_range ctx.shared.facts.records (object_fields kind) key in
+  List.filteri (fun i _ -> i >= start && i < start + n) slots
+
+(* The object of [kind] on the stack, its fields loaded into new locals, a
+   nested value record's fields in its place: its slots. *)
+let rec unboxed ctx kind : slots =
+  let o = new_local ctx kind in
+  local_set ctx o;
+  List.concat_map
+    (fun name ->
+      let field = field_kind kind name in
+      entries_address ctx o;
+      field_loaded ctx field ~offset:(field_offset ctx kind name);
+      if is_value ctx field then unboxed ctx field
+      else
+        let l = new_local ctx field in
+        local_set ctx l;
+        [ (l, field) ])
+    (Record_layout.order ctx.shared.facts.records (object_fields kind))
+
+(* A new object of [kind] (the runtime's new object, grown until its
+   entries hold the field set), each entry's key and each value (a key, its
+   field's kind and the local holding it) at its field's place
+   (Record_layout). Left on the stack. *)
+let object_built ctx kind (values : (string * Value_kind.t * int) list) =
+  let order = Record_layout.order ctx.shared.facts.records (object_fields kind) in
+  runtime_call ctx (Runtime.objects_offset + Runtime.new_object_routine);
+  let o = new_local ctx kind in
+  local_set ctx o;
+  let count = List.length order in
+  let room = ref Memory_layout.object_first_entries in
+  while !room < count do
+    local_get ctx o;
+    numeric ctx Numeric_op.I32_wrap_i64;
+    runtime_call ctx (Runtime.objects_offset + Runtime.grow_routine);
+    room := !room * 2
+  done;
+  local_get ctx o;
+  numeric ctx Numeric_op.I32_wrap_i64;
+  add ctx (Wasm_instr.I64_const (Int64.of_int count));
+  add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I64_store ~align:3 ~offset:0));
+  List.iteri
+    (fun i name ->
+      entries_address ctx o;
+      add ctx (Wasm_instr.I64_const (string_constant_bits ctx.shared name));
+      add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I64_store ~align:3 ~offset:(i * Memory_layout.entry_bytes))))
+    order;
+  List.iter
+    (fun (key, field, l) ->
+      entries_address ctx o;
+      local_get ctx l;
+      field_stored ctx field ~offset:(field_offset ctx kind key))
+    values;
+  local_get ctx o
+
+(* A value of [kind] boxed from its [slots]: a nested value record's
+   object made first, from its own. Left on the stack. *)
+let rec slots_boxed ctx kind (slots : slots) =
+  let values =
+    Long_lists.map
+      (fun name ->
+        let field = field_kind kind name in
+        let mine = field_slots ctx kind name slots in
+        if is_value ctx field then begin
+          slots_boxed ctx field mine;
+          let l = new_local ctx field in
+          local_set ctx l;
+          (name, field, l)
+        end
+        else (name, field, fst (List.hd mine)))
+      (Record_layout.order ctx.shared.facts.records (object_fields kind))
+  in
+  object_built ctx kind values
+
 (* The statement walk (below, after the expressions it calls), for an
    inlined copy's body, an expression's one way into it: set once, at this
    module's start, after statement is defined. *)
@@ -742,6 +861,12 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
 and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
   let facts = ctx.shared.facts in
   match e with
+  (* A value record boxed where its place holds an object (Value_records):
+     its slots, then an object made from them. *)
+  | _ when Value_records.is_boxed ctx.shared.values e ->
+      let kind = Option.get (Value_records.record_kind ctx.shared.values e) in
+      slots_boxed ctx kind (flat_lowered ctx ~kind e);
+      Some kind
   | Number (f, _) -> (
       match hint with
       | F64 -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64
@@ -767,6 +892,14 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       let place = place_of_binding ctx (slot_binding slot) in
       place_read ctx place;
       Some (place_kind place)
+  (* A field of a value record kept as slots: its slot. *)
+  | Member { receiver; key; _ } when Value_records.is_flat_form ctx.shared.values receiver ->
+      let kind = Option.get (Value_records.record_kind ctx.shared.values receiver) in
+      let field = field_kind kind key in
+      (match field_slots ctx kind key (slots ctx ~kind receiver) with
+       | [ (l, _) ] -> local_get ctx l
+       | _ -> invalid_arg "Lower: a value record's field read as one value");
+      Some field
   (* A replaced object's field: its local. *)
   | Member { receiver; key; _ } when is_scalar_receiver ctx receiver ->
       let l, field = scalar_field ctx receiver key in
@@ -901,6 +1034,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       let field = field_kind kind key in
       field_loaded ctx field ~offset:(field_offset ctx kind key);
       Some field
+  | Object_lit _ when Value_records.is_flat_literal ctx.shared.values e -> invalid_arg "Lower: a flat literal read as one value"
   | Object_lit parts ->
       let kind = match hint with Object_boxed _ -> hint | _ -> invalid_arg "Lower: an object with no typed place" in
       object_made ctx kind parts;
@@ -1277,24 +1411,94 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
       | None -> failwith "kava bug: a division with no trap proved")
   | Call { callee = Name (_, slot, _); arguments; _ } -> (
       let binding = slot_binding slot in
+      if Value_records.is_flat_result ctx.shared.values binding then invalid_arg "Lower: a call answering slots read as one value";
       match Inlining.plan ctx.shared.inlining ~in_start:ctx.is_start ~is_constant:(fun b -> B.mem ctx.constants b) binding arguments with
-      | Some plan -> inlined_call ctx plan arguments
+      | Some plan -> inlined_call ctx plan arguments ~into:None
       | None ->
-      let f =
-        match B.find_opt facts.functions binding with
-        | Some (_, f) -> f
-        | None -> invalid_arg "Lower: a call of no top-level function"
-      in
-      let kinds = Array.of_list (Program_facts.parameter_kinds f) in
-      List.iteri
-        (fun i argument ->
-          match argument with
-          | Single a when i < Array.length kinds && kinds.(i) <> None -> known ctx ~kind:(Option.get kinds.(i)) a
-          | _ -> invalid_arg "Lower: an argument with no parameter kind")
-        arguments;
+      arguments_pushed ctx binding arguments;
       add ctx (Wasm_instr.Call (Func_index.of_int (function_index ctx.shared binding)));
       Program_facts.result_kind facts binding)
   | _ -> invalid_arg "Lower: an expression Lower_refusals refuses"
+
+(* A call's arguments, in order, each at its parameter's kind; a flat
+   parameter's (Value_records) as its slots' values. *)
+and arguments_pushed ctx binding arguments =
+  let f =
+    match B.find_opt ctx.shared.facts.functions binding with
+    | Some (_, f) -> f
+    | None -> invalid_arg "Lower: a call of no top-level function"
+  in
+  let kinds = Array.of_list (Program_facts.parameter_kinds f) in
+  List.iteri
+    (fun i argument ->
+      match argument with
+      | Single a when i < Array.length kinds && kinds.(i) <> None ->
+          let kind = Option.get kinds.(i) in
+          if Value_records.is_flat_binding ctx.shared.values (Binding.nth f.definition.base i) then
+            List.iter (fun (l, _) -> local_get ctx l) (slots ctx ~kind a)
+          else known ctx ~kind a
+      | _ -> invalid_arg "Lower: an argument with no parameter kind")
+    arguments
+
+(* [e], of a value record's [kind], as slots (Value_records): a flat form
+   lowered as its slots; an object (an item read, a field of an object, a
+   top-level binding) unboxed. *)
+and slots ctx ~kind (e : expression) : slots =
+  if Value_records.is_flat_form ctx.shared.values e then flat_lowered ctx ~kind e
+  else begin
+    known ctx ~kind e;
+    unboxed ctx kind
+  end
+
+(* A flat form's slots: a literal's values in written order, each field's
+   at its entry (a key written twice takes its last value); a flat
+   binding's own locals; a call's answers; a field's slots among its
+   receiver's; a conditional's arm's, into new locals. *)
+and flat_lowered ctx ~kind (e : expression) : slots =
+  match e with
+  | Object_lit parts ->
+      let values =
+        Long_lists.map
+          (fun part ->
+            match part with
+            | Field { key; value = v } ->
+                let field = field_kind kind key in
+                if is_value ctx field then (key, slots ctx ~kind:field v)
+                else begin
+                  known ctx ~kind:field v;
+                  let l = new_local ctx field in
+                  local_set ctx l;
+                  (key, [ (l, field) ])
+                end
+            | Object_spread _ -> invalid_arg "Lower: a spread in an object")
+          parts
+      in
+      let latest = List.rev values in
+      List.concat_map (fun name -> List.assoc name latest) (Record_layout.order ctx.shared.facts.records (object_fields kind))
+  | Name (_, Local { binding; _ }, _) -> flat_slots ctx binding
+  | Call { callee = Name (_, slot, _); arguments; _ } -> (
+      let binding = slot_binding slot in
+      let into = fresh_slots ctx kind in
+      match Inlining.plan ctx.shared.inlining ~in_start:ctx.is_start ~is_constant:(fun b -> B.mem ctx.constants b) binding arguments with
+      | Some plan -> ignore (inlined_call ctx plan arguments ~into:(Some into)); into
+      | None ->
+          arguments_pushed ctx binding arguments;
+          add ctx (Wasm_instr.Call (Func_index.of_int (function_index ctx.shared binding)));
+          List.iter (fun (l, _) -> local_set ctx l) (List.rev into);
+          into)
+  | Member { receiver; key; _ } ->
+      let outer = Option.get (Value_records.record_kind ctx.shared.values receiver) in
+      field_slots ctx outer key (slots ctx ~kind:outer receiver)
+  | Conditional (test, yes, no) ->
+      tested ctx test;
+      let into = fresh_slots ctx kind in
+      let label = Code.if_ ctx.code Block_type.Empty in
+      slots_copied ctx (slots ctx ~kind yes) into;
+      Code.else_ ctx.code label;
+      slots_copied ctx (slots ctx ~kind no) into;
+      Code.end_ ctx.code label;
+      into
+  | _ -> invalid_arg "Lower: a flat form Value_records doesn't name"
 
 (* Math.round of the f64 on the stack, as JavaScript rounds: halves toward
    +Infinity. No wasm instruction rounds so (f64.nearest takes halves to
@@ -1463,35 +1667,7 @@ and object_made ctx kind parts =
         | Object_spread _ -> invalid_arg "Lower: a spread in an object")
       parts
   in
-  let order = Record_layout.order ctx.shared.facts.records (object_fields kind) in
-  runtime_call ctx (Runtime.objects_offset + Runtime.new_object_routine);
-  let o = new_local ctx kind in
-  local_set ctx o;
-  let count = List.length order in
-  let room = ref Memory_layout.object_first_entries in
-  while !room < count do
-    local_get ctx o;
-    numeric ctx Numeric_op.I32_wrap_i64;
-    runtime_call ctx (Runtime.objects_offset + Runtime.grow_routine);
-    room := !room * 2
-  done;
-  local_get ctx o;
-  numeric ctx Numeric_op.I32_wrap_i64;
-  add ctx (Wasm_instr.I64_const (Int64.of_int count));
-  add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I64_store ~align:3 ~offset:0));
-  List.iteri
-    (fun i name ->
-      entries_address ctx o;
-      add ctx (Wasm_instr.I64_const (string_constant_bits ctx.shared name));
-      add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I64_store ~align:3 ~offset:(i * Memory_layout.entry_bytes))))
-    order;
-  List.iter
-    (fun (key, field, l) ->
-      entries_address ctx o;
-      local_get ctx l;
-      field_stored ctx field ~offset:(field_offset ctx kind key))
-    values;
-  local_get ctx o
+  object_built ctx kind values
 
 (* `o.k op= v` or a step of `o.k`: the object, then the field read, then
    the right side (the design's 3.9), the operation (an integer's checked
@@ -1608,7 +1784,7 @@ and templated ctx parts expressions =
    (as finished ends a function); or straight through for Falls_through.
    Around the body, the caller's loops are hidden (a copy's break can't
    reach them) and the census copies (Lower_traps.copy_entered). *)
-and inlined_call ctx (plan : Inlining.plan) arguments =
+and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
   let f = plan.copy.callee in
   let d = f.definition in
   let kinds = Array.of_list (Program_facts.parameter_kinds f) in
@@ -1619,6 +1795,16 @@ and inlined_call ctx (plan : Inlining.plan) arguments =
       (fun i ((argument : element), (planned : Inlining.argument)) ->
         let parameter = Binding.nth d.base i in
         match parameter_kind i, argument with
+        (* A flat parameter (Value_records): the caller's slots themselves
+           when Aliased, else a copy of the argument's in new locals. *)
+        | Some kind, Single a when Value_records.is_flat_binding ctx.shared.values parameter -> (
+            match planned with
+            | Aliased b when Value_records.is_flat_binding ctx.shared.values b -> (parameter, kind, `Flat (flat_slots ctx b))
+            | Aliased _ | Fresh ->
+                let copy = fresh_slots ctx kind in
+                slots_copied ctx (slots ctx ~kind a) copy;
+                (parameter, kind, `Flat copy)
+            | Constant _ -> invalid_arg "Lower: a value record's parameter read as a constant")
         | Some kind, Single a -> (
             match planned with
             | Constant literal -> (parameter, kind, `Constant literal)
@@ -1635,6 +1821,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments =
   List.iter
     (fun (parameter, kind, bound_to) ->
       match bound_to with
+      | `Flat s -> B.remove ctx.constants parameter; B.replace ctx.flat parameter s
       | `Constant literal -> B.replace ctx.constants parameter (literal, kind)
       | `Local index -> B.remove ctx.constants parameter; B.replace ctx.locals parameter (index, kind)
       | `Fresh ->
@@ -1648,19 +1835,23 @@ and inlined_call ctx (plan : Inlining.plan) arguments =
   Lower_traps.copy_entered ctx.shared.census;
   (match plan.copy.exit with
    | Falls_through ->
-       ctx.return_to <- Copy_end { exit = None; kind = result };
+       ctx.return_to <- Copy_end { exit = None; kind = result; slots = into };
        List.iter (!copy_statement ctx) d.statements
    | Block ->
-       let block_type = match result with Some k -> Block_type.Value (Value_kind.value_type k) | None -> Block_type.Empty in
+       let block_type =
+         match result, into with
+         | _, Some _ | None, None -> Block_type.Empty
+         | Some k, None -> Block_type.Value (Value_kind.value_type k)
+       in
        let exit = Code.block ctx.code block_type in
-       ctx.return_to <- Copy_end { exit = Some exit; kind = result };
+       ctx.return_to <- Copy_end { exit = Some exit; kind = result; slots = into };
        List.iter (!copy_statement ctx) d.statements;
        if result <> None then add ctx Wasm_instr.Unreachable;
        Code.end_ ctx.code exit);
   Lower_traps.copy_left ctx.shared.census;
   ctx.loops <- loops;
   ctx.return_to <- return_to;
-  result
+  if into <> None then None else result
 
 (* The routine that prints a value of [kind], its offset from the block's
    first. *)
@@ -1805,6 +1996,8 @@ let statement_expression ctx (e : expression) =
       place_written ctx place
   | _ ->
   match e with
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = right; _ } when Value_records.is_flat_binding ctx.shared.values binding ->
+      slots_copied ctx (slots ctx ~kind:(binding_kind_known ctx binding) right) (flat_slots ctx binding)
   | Assign { target = To_name (_, slot, _); operator = Set; value = right; _ } when scalar_slot ctx slot <> None ->
       scalar_bound ctx (Option.get (scalar_slot ctx slot)) right
   | Assign { target = To_name (_, slot, _); operator; value = right; position; _ } -> (
@@ -1951,6 +2144,8 @@ and plain_statement ctx (s : statement) =
       List.iter
         (fun (d : declarator) ->
           match d.pattern, d.init with
+          | Leaf (To_name (_, Local { binding; _ }, _)), Some init when Value_records.is_flat_binding ctx.shared.values binding ->
+              slots_copied ctx (slots ctx ~kind:(binding_kind_known ctx binding) init) (flat_slots ctx binding)
           | Leaf (To_name (_, slot, _)), Some init when scalar_slot ctx slot <> None -> scalar_bound ctx (Option.get (scalar_slot ctx slot)) init
           | Leaf (To_name (_, slot, _)), Some init ->
               let place = place_of_binding ctx (slot_binding slot) in
@@ -1993,6 +2188,21 @@ and plain_statement ctx (s : statement) =
       match ctx.return_to with
       | Function_end -> floor_restored ctx; slots_released ctx; add ctx Wasm_instr.Return
       | Copy_end { exit; _ } -> Option.iter (Code.br ctx.code) exit)
+  (* A value record's slots answered (Value_records): pushed for the
+     function's results, or into an inlined copy's locals. *)
+  | Return e when (match ctx.return_to with Function_end -> ctx.flat_result <> None | Copy_end { slots; _ } -> slots <> None) -> (
+      let kind = match ctx.return_to with Function_end -> ctx.result | Copy_end { kind; _ } -> kind in
+      let kind = match kind with Some k -> k | None -> invalid_arg "Lower: slots returned from a void function" in
+      let answered = slots ctx ~kind e in
+      match ctx.return_to with
+      | Function_end ->
+          List.iter (fun (l, _) -> local_get ctx l) answered;
+          floor_restored ctx;
+          slots_released ctx;
+          add ctx Wasm_instr.Return
+      | Copy_end { exit; slots = into; _ } ->
+          slots_copied ctx answered (Option.get into);
+          Option.iter (Code.br ctx.code) exit)
   | Return e -> (
       let result = match ctx.return_to with Function_end -> ctx.result | Copy_end { kind; _ } -> kind in
       (match result with
@@ -2032,7 +2242,9 @@ and plain_statement ctx (s : statement) =
       local_set ctx a;
       i32_const ctx 0;
       local_set ctx place;
-      let target = place_of_binding ctx (slot_binding slot) in
+      let binding = slot_binding slot in
+      let is_flat : bool = Value_records.is_flat_binding ctx.shared.values binding in
+      let target = if is_flat then None else Some (place_of_binding ctx binding) in
       let mark = pass_marked ctx s in
       let exit_label = Code.block ctx.code Block_type.Empty in
       let top = Code.loop ctx.code Block_type.Empty in
@@ -2043,7 +2255,10 @@ and plain_statement ctx (s : statement) =
       Code.br_if ctx.code exit_label;
       item_address ctx ~array:a ~index:(Index_i32 place) layout;
       item_loaded ctx layout ~offset:0;
-      place_written ctx target;
+      (* A flat name (Value_records) takes the item's fields. *)
+      (match target with
+       | Some target -> place_written ctx target
+       | None -> slots_copied ctx (unboxed ctx (item_kind kind)) (flat_slots ctx binding));
       local_get ctx place; i32_const ctx 1; numeric ctx Numeric_op.I32_add; local_set ctx place;
       let continue_label = Code.block ctx.code Block_type.Empty in
       ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
@@ -2257,15 +2472,20 @@ let finished ctx ~parameters =
   if ctx.result <> None then add ctx Wasm_instr.Unreachable else slots_released ctx;
   {
     parameters;
-    results = (match ctx.result with Some k -> [ Value_kind.value_type k ] | None -> []);
+    results =
+      (match ctx.flat_result, ctx.result with
+       | Some kinds, _ -> Long_lists.map Value_kind.value_type kinds
+       | None, Some k -> [ Value_kind.value_type k ]
+       | None, None -> []);
     locals = List.rev ctx.local_types;
     body = Code.instructions ctx.code;
   }
 
-let context shared ~is_start ~result ~next_local =
+let context ?flat_result shared ~is_start ~result ~next_local =
   { shared; code = Code.create (); locals = B.create 16; next_local; local_types = []; loops = []; result; is_start;
     slots = Hashtbl.create 8; released = []; fields = Hashtbl.create 8; previous = Hashtbl.create 8; freeable_now = []; moved = []; marks = [];
-    return_to = Function_end; constants = B.create 4; proved_items = Program_facts.Node_table.create 4; unrolled_copies = 0 }
+    return_to = Function_end; constants = B.create 4; proved_items = Program_facts.Node_table.create 4; unrolled_copies = 0;
+    flat = B.create 4; flat_result }
 
 (* A function's slots, made before its body is lowered (a `return` met
    before a site, in a loop, still releases it): one i64 local for each
@@ -2288,17 +2508,43 @@ let top_function shared (f : Program_facts.top_function) =
   let definition = f.definition in
   let kinds = Array.of_list (Program_facts.parameter_kinds f) in
   let result = match f.signature with Some { result = Some shape; _ } -> Value_kind.of_shape shape | _ -> None in
-  let ctx = context shared ~is_start:false ~result ~next_local:(List.length definition.parameters.names) in
-  slots_made ctx ~owner:definition.name;
-  let parameters =
+  let values = shared.values in
+  let records = shared.facts.records in
+  (* Each parameter's kinds: a flat one's slots' (Value_records), in order. *)
+  let parameter_slots =
     Long_lists.mapi
       (fun i _ ->
         match if i < Array.length kinds then kinds.(i) else None with
         | Some kind ->
-            B.replace ctx.locals (Binding.nth definition.base i) (i, kind);
-            Value_kind.value_type kind
+            let binding = Binding.nth definition.base i in
+            if Value_records.is_flat_binding values binding then (binding, kind, Some (Inline_layout.kinds records (object_fields kind)))
+            else (binding, kind, None)
         | _ -> invalid_arg "Lower: a parameter with no kind")
       definition.parameters.names
+  in
+  let count = List.fold_left (fun n (_, _, s) -> n + match s with Some ks -> List.length ks | None -> 1) 0 parameter_slots in
+  let flat_result =
+    match result with
+    | Some (Object_boxed fields) when Value_records.answers_slots values f -> Some (Inline_layout.kinds records fields)
+    | _ -> None
+  in
+  let ctx = context ?flat_result shared ~is_start:false ~result ~next_local:count in
+  slots_made ctx ~owner:definition.name;
+  let next = ref 0 in
+  let parameters =
+    Long_lists.concat_map
+      (fun (binding, kind, flat) ->
+        match flat with
+        | Some ks ->
+            let s = Long_lists.map (fun k -> let i = !next in incr next; (i, k)) ks in
+            B.replace ctx.flat binding s;
+            Long_lists.map Value_kind.value_type ks
+        | None ->
+            let i = !next in
+            incr next;
+            B.replace ctx.locals binding (i, kind);
+            [ Value_kind.value_type kind ])
+      parameter_slots
   in
   List.iter (statement ctx) definition.statements;
   finished ctx ~parameters

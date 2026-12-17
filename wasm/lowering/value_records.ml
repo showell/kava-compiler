@@ -1,0 +1,390 @@
+(* Which record types are values: value_records.mli says what they are. *)
+
+open Ast
+module B = Program_facts.Binding_table
+module Nodes = Program_facts.Node_table
+
+let widest = 16
+
+(* Where an expression of a record type sits: the parent form that uses it,
+   the allow-list of value_records.mli's rule 3. *)
+(* A record's fields list, by its physical identity (typing hands a named
+   type's one value to its every use), as Record_layout keys its own. *)
+module Fields_memo = Hashtbl.Make (struct
+  type t = (string * Kava_types.shape) list
+  let equal = ( == )
+  let hash = Hashtbl.hash
+end)
+
+type place =
+  | Bound of Binding.t  (* a declaration's value, or an assignment's to a name *)
+  | Argument of Binding.t * int  (* an argument of a program function, by its number *)
+  | Returned of Binding.t  (* a `return`'s value, in that function *)
+  | Held of Value_kind.t option  (* a place that holds an object (an item, a field of a record, a push), its kind *)
+  | Field_of of expression * string  (* a field's value in that record literal *)
+  | Receiver  (* the receiver of a field read *)
+  | Arm_of of expression  (* an arm of that conditional *)
+  | Whole_statement  (* an assignment or a store that is a whole statement: its value unused *)
+
+type t = {
+  facts : Program_facts.t option;  (* None: [none] *)
+  places : place Nodes.t;
+  kinds : Value_kind.t option Nodes.t;
+  sets : (string, string list) Hashtbl.t;  (* each field set met: its names, sorted *)
+  references : (string, string) Hashtbl.t;  (* a reference set's key: why, its first place *)
+  flat_forms : bool Nodes.t;
+  boxed : unit Nodes.t;
+  flat_bindings : bool B.t;  (* is_flat_binding's answers, each found once *)
+  keys : string Fields_memo.t;  (* each fields list's set key, found once *)
+  noted : unit Fields_memo.t;  (* the fields lists rule 1 has read *)
+  function_bindings : (int, Binding.t) Hashtbl.t;  (* a top-level function's number: its binding *)
+  value_fields : bool Fields_memo.t;  (* is_value_kind's, by the fields list's identity *)
+}
+
+let empty facts =
+  { facts; places = Nodes.create 1; kinds = Nodes.create 1; sets = Hashtbl.create 1; references = Hashtbl.create 1;
+    flat_forms = Nodes.create 1; boxed = Nodes.create 1; flat_bindings = B.create 1; value_fields = Fields_memo.create 1;
+    keys = Fields_memo.create 1; noted = Fields_memo.create 1; function_bindings = Hashtbl.create 1 }
+
+let none = empty None
+
+(* A field set's key: Record_layout's, its names sorted, each once. *)
+let set_key t fields =
+  match Fields_memo.find_opt t.keys fields with
+  | Some k -> k
+  | None -> let k = Record_layout.key (Record_layout.names_once fields) in Fields_memo.replace t.keys fields k; k
+
+let node_position (e : expression) : Lexer.source_position option =
+  match e with
+  | Name (_, _, p) | Array_lit (_, p) -> Some p
+  | Unary { position; _ } | Binary { position; _ } | Assign { position; _ } | Update { position; _ } | Member { position; _ }
+  | Index { position; _ } | Call { position; _ } ->
+      Some position
+  | _ -> None
+
+type walk = {
+  w : t;
+  facts_w : Program_facts.t;
+  mutable near : Lexer.source_position option;
+  mutable met : expression list;  (* every expression of a record type, newest first *)
+}
+
+let place_text (p : Lexer.source_position option) = match p with Some p -> Printf.sprintf " (%d:%d)" p.line p.column | None -> ""
+
+(* [key]'s set made a reference set, its first reason kept. *)
+let referenced w key why =
+  if not (Hashtbl.mem w.w.references key) then Hashtbl.replace w.w.references key (why ^ place_text w.near)
+
+(* A record's fields met, and every record inside it: rule 1 read here. *)
+let rec noted w (fields : (string * Kava_types.shape) list) =
+  if not (Fields_memo.mem w.w.noted fields) then begin
+  Fields_memo.replace w.w.noted fields ();
+  let key = set_key w.w fields in
+  if not (Hashtbl.mem w.w.sets key) then begin
+    Hashtbl.replace w.w.sets key (List.sort_uniq compare (Record_layout.names_once fields));
+    List.iter
+      (fun (name, (shape : Kava_types.shape)) ->
+        match shape with
+        | Number | Whole _ | Boolean -> ()
+        | Record inner -> noted w inner
+        | Text | Array_of _ | Map_of _ | Set_of _ | Big | Instance _ -> referenced w key (Printf.sprintf "its field %s is no scalar" name))
+      fields
+  end
+  end
+
+let kind_noted w (kind : Value_kind.t option) = match kind with Some (Object_boxed fields) -> noted w fields | _ -> ()
+
+
+let placed w (e : expression) place = Nodes.replace w.w.places e place
+
+let parameter_kind facts f i =
+  match B.find_opt facts.Program_facts.functions f with
+  | Some (_, top) -> (match List.nth_opt (Program_facts.parameter_kinds top) i with Some k -> k | None -> None)
+  | None -> None
+
+(* [e]'s own kind, asked only of the forms that may be records (a name, a
+   field read of a record, an item read, a call of a program function, a
+   conditional, a store): Node_kinds answers each of them; a call of a
+   builtin or a method is never a record and keeps no shape to ask. *)
+let record_candidate facts (e : expression) : Value_kind.t option =
+  match e with
+  | Name (_, Local _, _) | Index _ | Conditional _ | Assign { target = To_index _ | To_member _; operator = Set; _ } -> Node_kinds.natural facts e
+  | Member { receiver; _ } -> (match Node_kinds.natural facts receiver with Some (Value_kind.Object_boxed _) -> Node_kinds.natural facts e | _ -> None)
+  | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem facts.Program_facts.functions binding -> Program_facts.result_kind facts binding
+  | _ -> None
+
+(* [e]'s kind: its own, or a literal's (or a conditional of literals') from
+   its place. *)
+let rec kind_of_walk (t : t) facts (e : expression) : Value_kind.t option =
+  match Nodes.find_opt t.kinds e with
+  | Some k -> k
+  | None ->
+      let own = record_candidate facts e in
+      let k =
+        match own with
+        | Some _ -> own
+        | None -> (
+            match e, Nodes.find_opt t.places e with
+            | (Object_lit _ | Conditional _), Some place -> (
+                match place with
+                | Bound b -> Program_facts.binding_kind facts b
+                | Argument (f, i) -> parameter_kind facts f i
+                | Returned f -> Program_facts.result_kind facts f
+                | Held k -> k
+                | Field_of (record, key) -> (
+                    match kind_of_walk t facts record with
+                    | Some (Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
+                    | _ -> None)
+                | Arm_of c -> kind_of_walk t facts c
+                | Receiver | Whole_statement -> None)
+            | _ -> None)
+      in
+      Nodes.replace t.kinds e k;
+      k
+
+let is_record kind : bool = match kind with Some (Value_kind.Object_boxed _) -> true | _ -> false
+
+let item_kind facts receiver =
+  match Node_kinds.natural facts receiver with Some (Value_kind.Array_boxed item) -> Value_kind.of_shape item | _ -> None
+
+(* The places a node gives its record-typed parts, and rule 2's writes. *)
+let expression_parts w (current : Binding.t option) (e : expression) =
+  let facts = w.facts_w in
+  let receiver_written receiver =
+    match Node_kinds.natural facts receiver with
+    | Some (Value_kind.Object_boxed fields) -> referenced w (set_key w.w fields) "a field written"
+    | _ -> ()
+  in
+  ignore current;
+  match e with
+  | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; _ } -> placed w value (Bound binding)
+  | Assign { target = To_index { receiver; _ }; operator = Set; value; _ } -> placed w value (Held (item_kind facts receiver))
+  | Assign { target = To_member (receiver, key); operator; value; _ } ->
+      receiver_written receiver;
+      if operator = Set then
+        placed w value
+          (Held (match Node_kinds.natural facts receiver with Some (Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape | _ -> None))
+  | Update { target = To_member (receiver, _); _ } -> receiver_written receiver
+  | Call { callee = Member { receiver; key = "push" | "unshift"; _ }; arguments = [ Single pushed ]; _ }
+    when (match Node_kinds.natural facts receiver with Some (Value_kind.Array_boxed _) -> true | _ -> false) ->
+      placed w pushed (Held (item_kind facts receiver))
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when B.mem facts.functions binding ->
+      List.iteri (fun i (a : element) -> match a with Single x -> placed w x (Argument (binding, i)) | Spread _ -> ()) arguments
+  | Object_lit parts -> List.iter (function Field { key; value } -> placed w value (Field_of (e, key)) | Object_spread _ -> ()) parts
+  | Array_lit (items, _) ->
+      let item = match Node_kinds.natural facts e with Some (Value_kind.Array_boxed item) -> Value_kind.of_shape item | _ -> None in
+      List.iter (function Single x -> placed w x (Held item) | Spread _ -> ()) items
+  | Member { receiver; _ } -> placed w receiver Receiver
+  | Conditional (_, yes, no) -> placed w yes (Arm_of e); placed w no (Arm_of e)
+  | _ -> ()
+
+let whole_statement w (e : expression) = match e with Assign _ -> placed w e Whole_statement | _ -> ()
+
+let statement_parts w (current : Binding.t option) (s : statement) =
+  let facts = w.facts_w in
+  match s with
+  | Declare (_, declarators) ->
+      List.iter
+        (fun (d : declarator) ->
+          match d.pattern, d.init with
+          | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> placed w init (Bound binding)
+          | _ -> ())
+        declarators
+  | Expression e -> whole_statement w e
+  | For { update = Some e; _ } -> whole_statement w e
+  | Return e -> Option.iter (fun f -> placed w e (Returned f)) current
+  | For_of { pattern = Leaf (To_name (_, Local { binding; _ }, _)); iterable; _ } -> (
+      let kind = Program_facts.binding_kind facts binding in
+      kind_noted w kind;
+      match kind, Node_kinds.natural facts iterable with
+      | Some (Object_boxed fields), Some (Array_boxed _) -> ignore fields
+      | Some (Object_boxed fields), _ -> referenced w (set_key w.w fields) "a walk of a Map or a Set names one"
+      | _ -> ())
+  | _ -> ()
+
+let visit w current (node : Tree_nodes.node) =
+  match node with
+  | Tree_nodes.A_statement s -> statement_parts w current s
+  | Tree_nodes.A_pattern _ -> ()
+  | Tree_nodes.An_expression e ->
+      (match node_position e with Some p -> w.near <- Some p | None -> ());
+      let kind = kind_of_walk w.w w.facts_w e in
+      if is_record kind then begin
+        kind_noted w kind;
+        w.met <- e :: w.met;
+        if not (Nodes.mem w.w.places e) then
+          match kind with
+          | Some (Object_boxed fields) -> referenced w (set_key w.w fields) "a use the allow-list doesn't name"
+          | _ -> ()
+      end
+      else (
+        match e with
+        | Object_lit parts when not (Nodes.mem w.w.places e) ->
+            (* A literal in a place that gives it no type: its set by its keys. *)
+            let names = List.filter_map (function Field { key; _ } -> Some key | Object_spread _ -> None) parts in
+            referenced w (Record_layout.key names) "a literal in a place the allow-list doesn't name"
+        | _ -> ());
+      expression_parts w current e
+
+let is_value_set t key : bool = Hashtbl.mem t.sets key && not (Hashtbl.mem t.references key)
+
+(* Asked only once the sets are final: the memo holds answers from then on
+   ([finished]). *)
+let is_value_kind t (kind : Value_kind.t option) : bool =
+  match t.facts, kind with
+  | Some _, Some (Object_boxed fields) -> (
+      match Fields_memo.find_opt t.value_fields fields with
+      | Some b -> b
+      | None -> let b = is_value_set t (set_key t fields) in Fields_memo.replace t.value_fields fields b; b)
+  | _ -> false
+
+let record_kind t e = match t.facts with Some facts -> kind_of_walk t facts e | None -> None
+
+let is_flat_binding t binding : bool =
+  match t.facts with
+  | None -> false
+  | Some facts -> (
+      match B.find_opt t.flat_bindings binding with
+      | Some b -> b
+      | None ->
+          let b =
+            (not (B.mem facts.top_level binding))
+            && (not (B.mem facts.comparator_parameters binding))
+            && is_value_kind t (Program_facts.binding_kind facts binding)
+          in
+          B.replace t.flat_bindings binding b;
+          b)
+
+let is_flat_result t f : bool =
+  match t.facts with
+  | None -> false
+  | Some facts -> (not (Program_facts.is_comparator facts f)) && is_value_kind t (Program_facts.result_kind facts f)
+
+let answers_slots t (top : Program_facts.top_function) =
+  match t.facts with
+  | None -> false
+  | Some facts -> (
+      ignore facts;
+      match Hashtbl.find_opt t.function_bindings top.definition.number with
+      | Some b -> is_flat_result t b
+      | None -> false)
+
+let flat_parameter t f i =
+  match t.facts with
+  | None -> false
+  | Some facts -> (
+      match B.find_opt facts.functions f with
+      | Some (_, top) when not (Program_facts.is_comparator facts f) -> i < List.length top.definition.parameters.names && is_flat_binding t (Binding.nth top.definition.base i)
+      | _ -> false)
+
+(* Whether the place [e] sits at keeps slots. *)
+let rec flat_place t (e : expression) =
+  match Nodes.find_opt t.places e with
+  | Some (Bound b) -> is_flat_binding t b
+  | Some (Argument (f, i)) -> flat_parameter t f i
+  | Some (Returned f) -> is_flat_result t f
+  | Some (Held _) | Some Whole_statement | None -> false
+  | Some (Field_of (record, _)) -> (match record with Object_lit _ -> is_value_kind t (record_kind t record) && flat_place t record | _ -> false)
+  | Some (Arm_of c) -> flat_place t c
+  | Some Receiver -> true
+
+let rec flat_form t (e : expression) =
+  match Nodes.find_opt t.flat_forms e with
+  | Some b -> b
+  | None ->
+      let b =
+        is_value_kind t (record_kind t e)
+        &&
+        match e with
+        | Object_lit _ | Conditional _ -> flat_place t e
+        | Name (_, Local { binding; _ }, _) -> is_flat_binding t binding
+        | Call { callee = Name (_, Local { binding; _ }, _); _ } -> is_flat_result t binding
+        | Member { receiver; _ } -> flat_form t receiver
+        | _ -> false
+      in
+      Nodes.replace t.flat_forms e b;
+      b
+
+let of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
+  let t = empty (Some facts) in
+  let w = { w = t; facts_w = facts; near = None; met = [] } in
+  (* Every function's parameters and result are met, used or not. *)
+  B.iter
+    (fun binding ((_, top) : int * Program_facts.top_function) ->
+      List.iter (kind_noted w) (Program_facts.parameter_kinds top);
+      kind_noted w (Program_facts.result_kind facts binding))
+    facts.functions;
+  B.iter (fun b ((_, f) : int * Program_facts.top_function) -> Hashtbl.replace t.function_bindings f.definition.number b) facts.functions;
+  List.iter
+    (fun (top : Program_facts.top_function) ->
+      let binding = Hashtbl.find_opt t.function_bindings top.definition.number in
+      w.near <- Some top.definition.position;
+      Tree_nodes.iter (visit w binding) top.definition.statements)
+    facts.function_order;
+  w.near <- None;
+  let start = List.filter (function Function_declaration _ -> false | _ -> true) read.compilers_tree.statements in
+  Tree_nodes.iter (visit w None) start;
+  (* Rule 1's width, then rule 4 to its fixed point. *)
+  let set_fields = Hashtbl.create 16 in
+  List.iter
+    (fun e -> match record_kind t e with Some (Value_kind.Object_boxed fields) -> Hashtbl.replace set_fields (set_key t fields) fields | _ -> ())
+    w.met;
+  B.iter
+    (fun binding ((_, top) : int * Program_facts.top_function) ->
+      List.iter (function Some (Value_kind.Object_boxed fields) -> Hashtbl.replace set_fields (set_key t fields) fields | _ -> ())
+        (Program_facts.result_kind facts binding :: Program_facts.parameter_kinds top))
+    facts.functions;
+  let rec inner_noted fields =
+    List.iter (fun (_, (shape : Kava_types.shape)) -> match shape with Record inner when not (Hashtbl.mem set_fields (set_key t inner)) -> Hashtbl.replace set_fields (set_key t inner) inner; inner_noted inner | _ -> ()) fields
+  in
+  Hashtbl.iter (fun _ fields -> inner_noted fields) (Hashtbl.copy set_fields);
+  let changed = ref true in
+  while !changed do
+    changed := false;
+    Hashtbl.iter
+      (fun key fields ->
+        if is_value_set t key then
+          List.iter
+            (fun (name, (shape : Kava_types.shape)) ->
+              match shape with
+              | Record inner when not (is_value_set t (set_key t inner)) ->
+                  w.near <- None;
+                  referenced w key (Printf.sprintf "its field %s is a reference record" name);
+                  changed := true
+              | _ -> ())
+            fields)
+      set_fields
+  done;
+  Hashtbl.iter
+    (fun key fields ->
+      if is_value_set t key then
+        let n = if List.length fields > widest then List.length fields else Inline_layout.width facts.records fields in
+        if n > widest then (w.near <- None; referenced w key (Printf.sprintf "%d slots, past %d" n widest)))
+    set_fields;
+  (* The boxes: a flat form at a place that holds an object. *)
+  List.iter
+    (fun e ->
+      if is_value_kind t (record_kind t e) && not (flat_place t e) then
+        match e with
+        | Object_lit _ | Conditional _ -> ()
+        | _ -> if flat_form t e then Nodes.replace t.boxed e ())
+    w.met;
+  t
+
+let is_flat_form t e : bool = match t.facts with None -> false | Some _ -> flat_form t e && (match e with Object_lit _ | Conditional _ -> true | _ -> flat_place t e)
+let is_boxed t e : bool = Nodes.mem t.boxed e
+let is_flat_literal t e : bool = match e with Object_lit _ -> is_flat_form t e | _ -> false
+
+let dump t =
+  let lines =
+    Hashtbl.fold
+      (fun key names lines ->
+        let verdict =
+          match Hashtbl.find_opt t.references key with
+          | Some why -> "reference: " ^ why
+          | None -> "value"
+        in
+        Printf.sprintf "{%s} -> %s" (String.concat ", " names) verdict :: lines)
+      t.sets []
+  in
+  String.concat "" (Long_lists.map (fun l -> l ^ "\n") (List.sort compare lines))

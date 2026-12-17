@@ -152,9 +152,10 @@ let () =
   let exported = "function greet(s: string): string { return s + \"!\"; }\nfunction total(): i64 { return greet(\"a\").length; }" in
   calls_held ~exports:[ "total" ] "the same, with exports, is a copy" exported ~caller:"total" ~callee:"greet" "0 calls";
   (* A replaced object (Scalar_sites) passed to a copy, beside an object
-     only read where it is made. *)
-  let scalar = "type P = { x: i64, y: i64 };\nfunction sum(p: P): i64 { return p.x + p.y; }\nfunction main(): void { const p: P = { x: 1, y: 2 }; console.log(sum(p)); }\nmain();" in
-  let read_here = "type P = { x: i64, y: i64 };\nfunction main(): void { const p: P = { x: 1, y: 2 }; console.log(p.x + p.y); }\nmain();" in
+     only read where it is made. `written` writes a field, so P is no value
+     record (Value_records), whose literals are slots and no site. *)
+  let scalar = "type P = { x: i64, y: i64 };\nfunction written(p: P): void { p.x = 0; }\nfunction sum(p: P): i64 { return p.x + p.y; }\nfunction main(): void { const p: P = { x: 1, y: 2 }; console.log(sum(p)); }\nmain();" in
+  let read_here = "type P = { x: i64, y: i64 };\nfunction written(p: P): void { p.x = 0; }\nfunction main(): void { const p: P = { x: 1, y: 2 }; console.log(p.x + p.y); }\nmain();" in
   check_text "an object read only where it is made is replaced" (replaced read_here ~owner:"main") "1 replaced";
   check_text "the same object passed to a copy is not" (replaced scalar ~owner:"main") "0 replaced";
   calls_held "and its callee is a copy" scalar ~caller:"main" ~callee:"sum" "0 calls";
