@@ -2,9 +2,9 @@
    roc-js-interpreter's wasm/roc/Objects.roc and held byte for byte by
    runtime.txt, with one departure: every block they ask is a power of two,
    so a freed one is taken again (the seed's 112-byte object was filed under
-   64's and never taken again), and new takes the count of entries to make
-   room for, as the lowering knows each object's keys; the record keeps no
-   table. An object is js-x86's: a block whose header holds
+   64's and never taken again), and new takes the bytes to ask for every
+   key's entry (asked_for_entries), as the lowering knows each object's
+   keys; the record keeps no table. An object is js-x86's: a block whose header holds
    the kind code 4 (Object) and the bytes asked, then the record
    (Memory_layout's object_record_bytes), then room for its entries.
    A value that is one is NaN-boxed with the tag 0xFFFC and the record's

@@ -297,7 +297,9 @@ the MANIFEST's commit; checked by `scripts/wasm_oracles_gate.shale`.
   `unreachable`; and Arrays' new and Objects' new and grow ask blocks that
   are each a power of two, as every other caller of allocate does, so a
   block's free files it under the class allocate takes it from (the seed's
-  112-byte object was filed under 64's and never taken again).
+  112-byte object was filed under 64's and never taken again); Objects'
+  new takes the bytes for every key's entry, and an object's record keeps
+  no table (Memory_layout.object_record_bytes).
   checks/compare_wasm_runtime.exe writes the port's version of the file
   (runtime.ocaml.txt) for such a change.
 - `wasm/census.txt`: the trap census, one line per compiled program (its
