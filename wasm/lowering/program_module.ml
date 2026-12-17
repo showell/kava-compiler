@@ -43,7 +43,6 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
   with
   | Error refusal -> Error refusal
   | Ok () ->
-      let tokens = read.typed.ruled.owned.reader.tokens in
       (* The escape facts only where values are freed: a module with exports
          frees nothing (below). *)
       (* The value records (Value_records): none in a module with exports,
@@ -63,11 +62,9 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
         Wasm_inlining.decided facts read.compilers_tree ~values ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.passes, f.scalars)) frees)
           ~owner_functions:(match frees with Some f -> Owned_frees.owner_functions f.owned | None -> [])
       in
-      (* The program's one call graph, Inlining's. *)
-      let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) read.compilers_tree.statements in
-      let ranges = Range_facts.of_program facts ~arrays read.compilers_tree.statements in
-      let products = Small_products.of_statements ranges read.compilers_tree.statements in
-      let census = Trap_census.census_of_traps ~messages:(Trap_texts.messages ~file tokens) ~products ~ranges read.program_traps in
+      (* The checks' facts (Proved_checks, every backend's one entry), over
+         the program's one call graph, Inlining's. *)
+      let { Proved_checks.arrays; ranges; products = _; census } = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
       let unrolled =
         Unrolled_loops.of_program ~arrays ~inlining
           ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.liveness, f.passes, f.scalars)) frees)

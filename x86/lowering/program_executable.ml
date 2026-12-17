@@ -1,6 +1,7 @@
 (* A read kava program to a static x86-64 executable (the x86 design's X1
-   and X2): the one entry. The lowering's facts made as wasm's are
-   (Program_facts, the census with its ranges and products), then the
+   and X2): the one entry. The lowering's facts (Program_facts, and
+   Proved_checks, every backend's one entry for the census and the ranges
+   and products under it), then the
    program's top-level statements walked into the IR (Walk, the allow-list
    of what is compiled, every other form refused by name: "not compiled
    yet"), selected (Select), allocated (Allocate) and placed after
@@ -49,14 +50,7 @@ let compiled ~file text : outcome =
   | Ok read -> (
       let read = Comparators.lifted read in
       let facts = Program_facts.of_read ~exports:[] read in
-      let statements = read.compilers_tree.statements in
-      let calls = Call_graph.of_program facts read.compilers_tree in
-      let arrays = Constant_arrays.of_program facts calls statements in
-      let ranges = Range_facts.of_program facts ~arrays statements in
-      let products = Small_products.of_statements ranges statements in
-      let census =
-        Trap_census.census_of_traps ~messages:(Trap_texts.messages ~file read.typed.ruled.owned.reader.tokens) ~products ~ranges read.program_traps
-      in
-      match Walk.program ~facts ~census statements with
+      let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts read.compilers_tree) facts read in
+      match Walk.program ~facts ~census:checks.census read.compilers_tree.statements with
       | graph -> Compiled (executable graph)
       | exception Refusals.Refused refusal -> Lowering_refused refusal)
