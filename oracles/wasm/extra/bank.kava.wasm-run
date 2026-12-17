@@ -1,0 +1,4 @@
+checksum after 100000 transfers 401234543, as expected
+audits 10, unbalanced 0
+made 100000 transfers, final checksum 401234543
+[exit 0]

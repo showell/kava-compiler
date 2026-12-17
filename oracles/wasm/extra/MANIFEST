@@ -8,6 +8,7 @@ array-loops-nested.kava
 array-methods.kava
 array-store-order.kava
 array-strings-nested.kava
+bank.kava
 bitwise-edges.kava
 case-fraction-on-i32.kava
 case-i32-on-fraction.kava
