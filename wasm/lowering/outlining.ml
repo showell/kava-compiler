@@ -249,35 +249,47 @@ let running_once ~start_index (functions : func array) =
   let sites = Array.make n [] in
   Array.iteri
     (fun caller (f : func) ->
-      (* The open blocks, innermost first: whether each is a loop. *)
+      (* The open blocks, innermost first: whether each is a loop; and how
+         many of them are loops, kept as they open and close, not counted
+         by a scan of them at each call. *)
       let open_blocks = ref [] in
+      let loops_open = ref 0 in
       Array.iter
         (fun (instruction : Wasm_instr.t) ->
           match instruction with
           | Call callee ->
               let u = (callee :> int) - start_index in
-              if u >= 0 && u < n then sites.(u) <- (caller, List.mem true !open_blocks) :: sites.(u)
-          | Loop _ -> open_blocks := true :: !open_blocks
+              if u >= 0 && u < n then sites.(u) <- (caller, !loops_open > 0) :: sites.(u)
+          | Loop _ -> open_blocks := true :: !open_blocks; incr loops_open
           | Block _ | If _ -> open_blocks := false :: !open_blocks
-          | End -> (match !open_blocks with _ :: rest -> open_blocks := rest | [] -> ())
+          | End -> (
+              match !open_blocks with
+              | is_loop :: rest -> open_blocks := rest; if is_loop then decr loops_open
+              | [] -> ())
           | _ -> ())
         f.lowered.body)
     functions;
   let memo = Array.make n None in
-  let rec once u visiting : bool =
+  (* The functions on the chain of callers being followed, marked as it
+     goes, not a list scanned at each step: a chain that comes back to one
+     never reaches `_start`, so it runs once nowhere. *)
+  let on_chain = Array.make n false in
+  let rec once u : bool =
     match memo.(u) with
     | Some answer -> answer
     | None ->
+        on_chain.(u) <- true;
         let answer =
           u = 0
           || (match sites.(u) with
-              | [ (caller, in_loop) ] -> (not in_loop) && (not (List.mem caller visiting)) && once caller (u :: visiting)
+              | [ (caller, in_loop) ] -> (not in_loop) && (not on_chain.(caller)) && once caller
               | _ -> false)
         in
+        on_chain.(u) <- false;
         memo.(u) <- Some answer;
         answer
   in
-  Array.init n (fun u -> once u [ u ])
+  Array.init n once
 
 (* The program's functions (`_start` first, its index [start_index]),
    each with its name, rewritten, and the added functions from index
