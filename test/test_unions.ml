@@ -183,6 +183,23 @@ let () =
     (fit_type ^ "class C {\n  prev: Fit = { tag: \"Prefix\", len: 4 };\n}\nconsole.log(new C().prev.tag);\n")
     "typing 3:3 type: not built yet: `C`'s field `prev` is a `Fit`, and a class's field of a union type isn't built: keep the union outside the class, in a local or in a record of its own"
 
+(* ---- inout on a union, and a string literal type outside a tag (the review's finding 7) ---- *)
+
+let () =
+  refused "inout on a union"
+    (fit_type ^ "function f(inout k: Fit): i64 {\n  return k.tag === \"NoRoom\" ? 0 : 1;\n}\nlet k: Fit = { tag: \"Prefix\", len: 1 };\nconsole.log(f(inout k));\n")
+    "typing 2:18 wrong: `inout` on `k`, a Fit, can't reach the caller, since a call can't change a union: drop `inout` and return the new value, `f(k: Fit): Fit`";
+  accepted "near miss: the new union returned and given to the name"
+    (fit_type ^ "function f(k: Fit): Fit {\n  return { tag: \"NoRoom\" };\n}\nlet k: Fit = { tag: \"Prefix\", len: 1 };\nk = f(k);\nconsole.log(k.tag);\n");
+  refused "a string literal type as a parameter's type"
+    "function f(mode: \"fast\"): i64 {\n  return 1;\n}\nconsole.log(f(\"fast\"));\n"
+    "reader 1:18 wrong: a string literal is a type only as a union variant's `tag`, written first, in a type alias: `type Fit = { tag: \"NoRoom\" } | { tag: \"Prefix\", len: i64 };`";
+  refused "a string literal type as a record's field other than a variant's tag"
+    "type R = { mode: \"fast\", n: i64 };\nconsole.log(1);\n"
+    "reader 1:18 wrong: a string literal is a type only as a union variant's `tag`, written first, in a type alias: `type Fit = { tag: \"NoRoom\" } | { tag: \"Prefix\", len: i64 };`";
+  accepted "near miss: the field a string"
+    "type R = { mode: string, n: i64 };\nconsole.log(1);\n"
+
 let () =
   Printf.printf "UNIONS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

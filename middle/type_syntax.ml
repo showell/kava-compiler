@@ -60,6 +60,7 @@ and primary_at tokens at =
     if is_punct tokens inner.next ")" then Ok { shape = inner.shape; next = Tokens.next inner.next }
     else refused inner.next "expected `)` to close a type"
   | Lexer.Punct "{" -> record_at tokens (Tokens.next at)
+  | Lexer.Text _ -> refused at literal_type_refusal
   | _ -> refused at "expected a type"
 
 (* A Map's key type or a Set's item type: a string or an integer, written
