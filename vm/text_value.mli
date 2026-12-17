@@ -104,3 +104,11 @@ val unit_of_byte : t -> int -> int
 
 (* Whether the text holds a character past U+FFFF (two units). O(the text). *)
 val has_pairs : t -> bool
+
+(* Whether an int is a signed 32-bit int (-2^31 to 2^31 - 1), as each
+   start in the UTF-16 index is kept: a text past 2^31 bytes has no index.
+   Every int is one under js_of_ocaml (32 bits) and wasm_of_ocaml (31); it
+   is found by a round trip through Int32, not by a constant 2^31 - 1,
+   which wasm_of_ocaml's int would truncate to -1 (so every start would be
+   refused; scripts/browser_targets.shale fails on such a constant). *)
+val int32_holds : int -> bool

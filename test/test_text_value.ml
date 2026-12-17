@@ -244,6 +244,15 @@ let () =
   check "every holder reads as its model at the end"
     (Array.for_all2 (fun t m -> T.to_string t = m && T.equal t (T.of_string m)) holders models)
 
+(* A start in the UTF-16 index is a signed 32-bit int: both sides of each
+   end, natively (63 bits), where an int can pass it. *)
+let () =
+  check "int32_holds 0 and 2^31 - 1" (T.int32_holds 0 && T.int32_holds 2_147_483_647);
+  check "near miss: not int32_holds 2^31" (not (T.int32_holds 2_147_483_648));
+  check "not int32_holds 2^32 - 1" (not (T.int32_holds 4_294_967_295));
+  check "int32_holds -1 and -2^31" (T.int32_holds (-1) && T.int32_holds (-2_147_483_648));
+  check "near miss: not int32_holds -2^31 - 1" (not (T.int32_holds (-2_147_483_649)))
+
 let () =
   Printf.printf "text_value: %d of %d checks pass\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

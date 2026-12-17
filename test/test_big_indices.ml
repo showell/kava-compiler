@@ -45,6 +45,11 @@ let () =
     "undefined undefined undefined undefined 2\n";
   check "a string's character past the end" {|const s = "abc"; console.log(s[2147483647], s[4294967294], s["3000000000"], s[1]);|}
     "undefined undefined undefined b\n";
+  (* A text past ASCII reads through its UTF-16 index, whose starts are
+     32-bit ints on every target (Text_value.int32_holds). *)
+  check "a non-ASCII string's units, and past the end"
+    {|const s = "aé😀b"; console.log(s[1], s.charCodeAt(2), s.charCodeAt(3), s.length, s[4], s[2147483647]);|}
+    "é 55357 56832 5 b undefined\n";
   (* `in` the VM refuses whatever the index, natively and in the browser. *)
   check_refused "`in` at 2^32 - 2" {|const a = [1, 2, 3]; console.log(4294967294 in a);|} "unsupported: `in`";
   (* Writes: past the end is a hole, refused on every target. *)

@@ -25,7 +25,8 @@
 -- `vm-numbers 1` oracles (checks/compare_numbers.ml) and the VM, run by
 -- its drivers, to the `.out`, `.counts` (both schedules) and `.log`
 -- oracles end to end (checks/compare_vm.ml), and runs the linear-time
--- tripwires. Every line is hand-written OCaml since the middle's step 5
+-- tripwires, and builds and runs the compares for the browser's two
+-- targets (scripts/browser_targets.shale). Every line is hand-written OCaml since the middle's step 5
 -- deleted the transpiler and generated/. Any failing stops the run. The oracles are
 -- kava-compiler's own (oracles/README.md): the gates read no other
 -- repository; scripts/seed_status.shale says, on demand, how a layer's seed
@@ -680,6 +681,20 @@ function main()
   wasm_runtime()
   wasm_programs()
   wasm_no_crashes()
+  -- The browser targets (scripts/browser_targets.shale): the compares and
+  -- two unit tests built for js_of_ocaml (32-bit int) and wasm_of_ocaml
+  -- (31), failing on any integer constant past either int, a unit test
+  -- failing on either, or the numbers compare differing from its expected
+  -- lists. A fresh build with dune's cache off, so every warning is seen:
+  -- about 30 s.
+  local browser = run({"shale", "scripts/browser_targets.shale"}, {timeout_ms = 600000, tail = 40})
+  if browser.ended ~= "exit" or browser.code ~= 0 then
+    print(browser.out)
+    fail(WHO .. ": 3 browser targets failed")
+  end
+  local browser_said = {}
+  for h in re_lines(browser.out, "^ok   ") do push(browser_said, "ok   3 " .. sub(h.text, 6)) end
+  print(join(browser_said, "\n") .. " (" .. browser.ms .. " ms in all)")
   -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
   -- checks/linear_time/): each probe at N and 4N, held by the words the
   -- OCaml runtime allocates (linear 4, quadratic 16; fails past 5), and a

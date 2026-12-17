@@ -679,6 +679,18 @@ lowering took an operator typing keeps no shape for as JavaScript's own
 run). Its line: `NO CRASHES: n of n programs kava accepts compile or are
 refused by name`.
 
+Then **the browser targets** (`scripts/browser_targets.shale`, about 30 s):
+the three oracle compares and two unit tests (test/test_js_word.ml,
+test/test_big_indices.ml) built afresh, dune's cache off, for
+js_of_ocaml (a 32-bit int) and wasm_of_ocaml (31 bits). It fails on any
+warning that an integer constant passes either int, on either unit test
+failing on either target, and on the numbers compare differing from its
+expected lists (browser/numbers_differ.js.txt and .wasm.txt). Joined the
+gates on 12-17, after it had failed unseen for two days: Text_value's
+guard `byte_index > 0x7FFF_FFFF` was `> -1` under wasm_of_ocaml, so every
+non-ASCII text's UTF-16 index was refused there (now
+Text_value.int32_holds, a round trip through Int32).
+
 Then **the programs compare** (`scripts/programs_compare.shale`, which
 runs `checks/compare_programs.exe` and then node): the old repository's
 real programs, whole, end to end, so nothing that works today regresses

@@ -216,8 +216,10 @@ let characters (t : t) : t Roc.Rlist.t =
   in
   Roc.Rlist.of_list (from 0 [])
 (* A start pushed onto the index, its bytes grown by doubling. *)
+let int32_holds (n : int) : bool = Int32.to_int (Int32.of_int n) = n
+
 let pushed_start (index : unit_index) (byte_index : int) : unit =
-  if byte_index > 0x7FFF_FFFF then invalid_arg "Text_value: a text past 2^31 bytes has no 4-byte unit index";
+  if not (int32_holds byte_index) then invalid_arg "Text_value: a text past 2^31 bytes has no 4-byte unit index";
   if 4 * (index.units + 1) > Bytes.length index.starts then begin
     let grown = Bytes.create (max 64 (2 * Bytes.length index.starts)) in
     Bytes.blit index.starts 0 grown 0 (4 * index.units);
