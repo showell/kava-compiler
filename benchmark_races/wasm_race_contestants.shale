@@ -26,8 +26,10 @@ end
 -- app, and the arguments at each size: small, a check under a second or a
 -- few; middle, a few seconds a run at kava-wasm's speed (nibble 4.0 s, fib
 -- 6.7 s, squares 3.1 s, unpinned, 2026-12-16; city 2.8 s at 1,000 rounds
--- under --no-liftoff, its memory grown to 512 MB, 2026-12-17), a quick
--- timed race; full, the verdict's. city's full size, 15,000 days, waits on
+-- under --no-liftoff, its memory grown to 512 MB, 2026-12-17; bank 5.8 s
+-- at 10,000,000 transfers, unpinned, 2026-12-17, so its middle is
+-- 5,000,000), a quick timed race; full, the verdict's (bank's,
+-- 110,000,000, roc-js-interpreter's TRANSFERS). city's full size, 15,000 days, waits on
 -- kava-wasm's frees: a day's values are not handed back
 -- (benchmark_races/city/README.md), so its memory grows with the rounds
 -- (256 MB at 300, 512 MB at 1,000) and 15,000 would near wasm32's 4 GiB.
@@ -38,6 +40,7 @@ function races()
     nibble = {kava = benchmark_kava_programs_dir() .. "/nibble_machine.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, middle = {"2500"}, small = {"300"}},
     fib = {kava = benchmark_kava_programs_dir() .. "/fibonacci_bignum.kava", corpus = oracles_middle_programs() .. "/benchmark_kava_programs/fibonacci_bignum.kava", roc = "fibonacci_bignum_wasm.roc", full = {"740000"}, middle = {"140000"}, small = {"100000"}},
     city = {kava = benchmark_kava_programs_dir() .. "/city.kava", corpus = oracles_wasm() .. "/extra/city.kava", roc = "city_wasm.roc", full = {"15000", "10"}, middle = {"1000", "10"}, small = {"30", "10"}},
+    bank = {kava = benchmark_kava_programs_dir() .. "/bank.kava", corpus = oracles_wasm() .. "/extra/bank.kava", roc = "bank_race_wasm.roc", full = {"110000000"}, middle = {"5000000"}, small = {"1000000"}},
     squares = {kava = benchmark_kava_programs_dir() .. "/squares_race.kava", corpus = oracles_wasm_programs() .. "/races/squares_race.kava", roc = "squares_race_wasm.roc", full = {"400", "200", "40", "20261203"}, middle = {"100", "200", "40", "20261203"}, small = {"20", "200", "40", "20261203"}},
   }
 end
@@ -81,6 +84,12 @@ const CITY_HASHES = {
   ["1000"] = "9f801780bbc1d0eb56206dee5ecb124a8567c8a8067ab90192e71583a2b573e1",
   ["15000"] = "e5fc8876a2465c5c5e11b8886a5fbeab240ba3d63fbc400e8bfa8aa4e9c2a786",
 }
+
+-- The bank race's oracle: verify.js's three lines (roc-js-interpreter's
+-- benchmark_races/bank/verify.js, a second ledger in plain arrays, run by
+-- node, 2026-12-17), by N; the first two follow from N, so only the final
+-- checksum is stored.
+const BANK_FINAL_CHECKSUMS = {["110000000"] = "923440382", ["5000000"] = "481140383", ["1000000"] = "479268539"}
 
 -- The folder this checkout's race modules are written to.
 function race_dir()
@@ -195,6 +204,9 @@ function oracle(race, given)
   elseif race == "city" then
     if given[2] ~= "10" or not has_key(CITY_HASHES, given[1]) then fail(WHO .. ": no city oracle for " .. join(given, " ") .. " (CITY_HASHES holds SIZE 10 at 30, 1000 and 15000 rounds)") end
     return {hash = CITY_HASHES[given[1]]}
+  elseif race == "bank" then
+    if not has_key(BANK_FINAL_CHECKSUMS, given[1]) then fail(WHO .. ": no bank checksum for " .. given[1] .. " transfers (BANK_FINAL_CHECKSUMS)") end
+    return {text = "checksum after 100000 transfers 401234543, as expected\naudits " .. (parse_int(given[1]) // 10000) .. ", unbalanced 0\nmade " .. given[1] .. " transfers, final checksum " .. BANK_FINAL_CHECKSUMS[given[1]] .. "\n"}
   end
   if not has_key(SQUARES_TOTALS, given[1]) then fail(WHO .. ": no squares total for " .. given[1] .. " maps") end
   return {text = given[1] .. " maps of 200 by 200 at 40% trees: " .. SQUARES_TOTALS[given[1]] .. " squares\n"}
