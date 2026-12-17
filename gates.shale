@@ -54,9 +54,11 @@ const COVERAGE = arg("coverage", false)
 -- exactly, and any program that differs fails the driver itself. About 1 s.
 -- READER and READER_STRIPS moved with the middle oracles' refresh at
 -- roc-js-interpreter b7b17a31: 20 programs added, one taken away
--- (1579 to 1598), every one compared and 0 differ.
+-- (1579 to 1598), every one compared and 0 differ. Item loans' A1 moved two
+-- canvas files judged alone (campfire/kava_scene, raster_wasm) from typing to
+-- the ownership rules' earlier refusal.
 const READER = "reader: 1602 of 1602 match (1545 read, 57 refused); 0 differ"
-const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 the reader's refusals, 337 refused at typing, 12 at arity, 168 at the earlier steps); 37 match once the conversions the type rules prove are erased; 208 refused by a later layer, not compared (182 at cost, 26 at the contracts); 82 differ only on lines calling another later layer's strip edits; 0 differ"
+const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 the reader's refusals, 335 refused at typing, 12 at arity, 170 at the earlier steps); 37 match once the conversions the type rules prove are erased; 208 refused by a later layer, not compared (182 at cost, 26 at the contracts); 82 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's compare of the middle's unit U3, the ownership rules
 -- (checks/compare_found.ml): its summary line against the `kava-found 1`
 -- oracles, held exactly, as READER_STRIPS is: a program moving between
@@ -65,10 +67,12 @@ const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 th
 -- About 1.5 s. U4-3 ported the last four steps (defaults, math, searches,
 -- builtins): their 53 refusals (39, 9, 2, 3) moved from later layer to match,
 -- so every step is the port's and none is a later layer's.
-const FOUND = "found: 1602 of 1602 match (1391 Founds, 211 refusals); 0 refused by a later layer; 0 differ"
+const FOUND = "found: 1602 of 1602 match (1389 Founds, 213 refusals); 0 refused by a later layer; 0 differ"
 -- W8 lane M: U3's handovers and holds, counted by kind over the corpus, each
 -- handover at an owned hold and each oracle move at a handover's place.
-const HANDOVERS = "handovers: 76 in 1391 programs (19 returned, 0 thrown, 17 bound, 0 unpacked, 14 stored, 23 own arguments, 0 printed, 3 captured); holds 174 (105 owned, 29 owned const, 25 inout, 15 lent); 76 owned spends, each a handover's; 0 differ"
+-- Item loans' A1 moved it: two canvas files judged alone are refused now, and
+-- its oracle edits hold bank-take's two accounts and own-used-after's array.
+const HANDOVERS = "handovers: 77 in 1389 programs (18 returned, 0 thrown, 17 bound, 0 unpacked, 16 stored, 23 own arguments, 0 printed, 3 captured); holds 171 (104 owned, 29 owned const, 23 inout, 15 lent); 77 owned spends, each a handover's; 0 differ"
 -- Gate 3's compare of U4's rules after found_of (checks/compare_proved.ml):
 -- every program against its `kava-proved 1` oracle, up to the contracts,
 -- which are a later layer's. Since U5-2, every read program's lines are
