@@ -1,0 +1,28 @@
+// An inlined callee's loop inside a caller's walk of an owner (the
+// owned-frees focused review's finding): Lower's inlined_call hides the
+// caller's walks with its loops, so upTo's break releases none of them.
+// main walks ys, gives ys a new value inside the walk (the walk keeps the
+// old one), and calls upTo, which Inlining copies in and which breaks out
+// of its own loop; 20,000 rounds, run under the poisoned free.
+type R = { n: number, parts: number[] };
+function upTo(lent parts: number[]): number {
+  let s: number = 0;
+  for (const p of parts) {
+    if (p > 2) break;
+    s = s + p;
+  }
+  return s;
+}
+function main(): void {
+  let t: number = 0;
+  for (let round: i64 = 0; round < 20000; round++) {
+    own let ys: R[] = [{ n: 1, parts: [1, 2, 3] }, { n: 2, parts: [2, 5] }];
+    for (const y of ys) {
+      if (y.n === 1) ys = [{ n: 3, parts: [1] }];
+      t = t + upTo(lent y.parts);
+    }
+    t = t + toNumber(ys.length);
+  }
+  console.log(t);
+}
+main();

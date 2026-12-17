@@ -2390,8 +2390,12 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
           local_set ctx l;
           B.replace ctx.locals parameter (l, kind))
     (List.rev bound);
-  let loops = ctx.loops and return_to = ctx.return_to in
+  (* The caller's loops and walks are hidden from the copy: a break, a
+     continue or a return inside it leaves none of them, so releases none
+     of their walks (the focused review's finding). *)
+  let loops = ctx.loops and walks = ctx.walks and return_to = ctx.return_to in
   ctx.loops <- [];
+  ctx.walks <- [];
   Lower_traps.copy_entered ctx.shared.census;
   (match plan.copy.exit with
    | Falls_through ->
@@ -2410,6 +2414,7 @@ and inlined_call ctx (plan : Inlining.plan) arguments ~(into : slots option) =
        Code.end_ ctx.code exit);
   Lower_traps.copy_left ctx.shared.census;
   ctx.loops <- loops;
+  ctx.walks <- walks;
   ctx.return_to <- return_to;
   if into <> None then None else result
 
