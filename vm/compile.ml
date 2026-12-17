@@ -831,16 +831,12 @@ end)
 let made = (function_made (state) (definition)) in
 (compiled ((made : function_made_result).state) ((Emitted_ops.of_list [ Do ((made).op) ])))
 end)
-| Ast.New (callee, arguments, site) -> (begin
-(if (List.exists is_spread arguments) then (begin
-(refusal (("spread in `new`'s arguments" ^ ((Value_rules.line_note (site))))))
+(* `new Array(n)` is read only as `.fill`'s receiver (call_compiled), as
+   kava reads it: alone, its items are holes, which the VM doesn't make. *)
+| Ast.New ((Ast.Name ("Array", slot, _)), _, site) when ((match slot with Ast.Local _ -> false | _ -> true)) -> (begin
+(refusal (("unsupported: `new Array(n)` but filled, `new Array(n).fill(v)`: its items are holes until filled" ^ ((Value_rules.line_note (site))))))
 end)
-else (begin
-let made = (expression_compiled (state) (callee)) in
-let given = (singles ((made : compiled).state) (arguments)) in
-(compiled ((given : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((made : compiled).ops) ((given : compiled).ops))) (Do ((Bytecode.Construct { count = (List.length (arguments)); callee = callee; at = site }))))))
-end))
-end)
+| Ast.New (callee, arguments, site) -> ((new_compiled (state) (callee) (arguments) (site)))
 | Ast.Instance (classes, methods) -> (begin
 let table = (expression_compiled (state) (methods)) in
 (compiled ((table : compiled).state) ((Emitted_ops.append ((table : compiled).ops) (Do (Bytecode.New_instance ((Rlist.of_list classes)))))))
@@ -925,6 +921,16 @@ end))
 (* port-suspect 4 long-function: 72 lines (Roc line 1629) *)
 
 (* port-suspect 2 record-as-named-arguments: 2 callers, not all literals; reads every field; suggested: call_compiled state ~callee ~arguments ~at (Roc line 1629) *)
+and new_compiled (state : state) (callee : Ast.expression) (arguments : Ast.element list) (site : Lexer.source_position) : compiled =
+(if (List.exists is_spread arguments) then (begin
+(refusal (("spread in `new`'s arguments" ^ ((Value_rules.line_note (site))))))
+end)
+else (begin
+let made = (expression_compiled (state) (callee)) in
+let given = (singles ((made : compiled).state) (arguments)) in
+(compiled ((given : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((made : compiled).ops) ((given : compiled).ops))) (Do ((Bytecode.Construct { count = (List.length (arguments)); callee = callee; at = site }))))))
+end))
+
 and call_compiled (state : state) (({ callee = callee; arguments = arguments; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1629) *)
 at; _ } : call_compiled_argument) : call_compiled_argument) : compiled =
@@ -932,7 +938,9 @@ begin
 let spreads = (List.exists is_spread arguments) in
 (match callee with
 | Ast.Member { receiver = object_; key = name; _ } -> (begin
-let holder = (expression_compiled (state) (object_)) in
+let holder = (match object_ with
+| Ast.New (made, made_arguments, made_at) when ((name = "fill")) -> ((new_compiled (state) (made) (made_arguments) (made_at)))
+| _ -> ((expression_compiled (state) (object_)))) in
 let given = (if spreads then (begin
 (elements_array ((holder : compiled).state) (arguments))
 end)
