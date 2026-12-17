@@ -85,11 +85,11 @@
 
 ; The x86 programs' compare (scripts/x86_programs_compare.shale): each
 ; `.wasm-run` oracle's program compiled by x86/lowering, for the script to
-; run and hold.
+; run and hold, its trap census held to wasm's build of it.
 (executable
  (name compare_x86_programs)
  (modules compare_x86_programs)
- (libraries x86_lowering)
+ (libraries x86_lowering wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The x86 encoder's check (scripts/x86_encodings.shale): its cases, and

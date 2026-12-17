@@ -74,7 +74,7 @@ let kept census trap = recorded census trap Kept
 (* The census's counts: the program's traps, and how many were checked and
    kept. A trap with neither is a gap the compare shows (recorded below
    traps), never hidden. *)
-type counts = { traps : int; checked : int; kept : int; elided : int }
+type counts = { traps : int; checked : int; kept : int; elided : int; trap_outcomes : (Trap.t * outcome option) list  (* each trap's, in the census's order *) }
 
 let counted census =
   Hashtbl.iter
@@ -90,7 +90,8 @@ let counted census =
       | Some Kept -> { counts with traps = counts.traps + 1; kept = counts.kept + 1 }
       | Some Elided -> { counts with traps = counts.traps + 1; elided = counts.elided + 1 }
       | None -> { counts with traps = counts.traps + 1 })
-    { traps = 0; checked = 0; kept = 0; elided = 0 } census.order
+    { traps = 0; checked = 0; kept = 0; elided = 0; trap_outcomes = Long_lists.map (fun (trap : Trap.t) -> (trap, Hashtbl.find_opt census.outcomes (key trap))) census.order }
+    census.order
 
 let trap_integer_type (trap : Trap.t) =
   match trap.operation with

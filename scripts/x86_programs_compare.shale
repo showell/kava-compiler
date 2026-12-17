@@ -16,7 +16,10 @@
 -- stdout the 64 KiB buffer never flushed; Shale's run names no signal's
 -- number). It prints
 -- `X86 RUNS: r of T run and match; k refused not compiled yet; d differ`
--- and fails on any difference.
+-- and fails on any difference. The compiling half also holds each
+-- compiled program's trap census to wasm's build of it and counts its
+-- stubs' branches (`X86 CENSUS: ...`, compare_x86_programs.ml's header),
+-- and the script fails on any census difference.
 
 const WHO = "scripts/x86_programs_compare.shale"
 const RUN_WANT = "x86-programs: the compare runs the executables kava_to_x86's lowering wrote"
@@ -33,6 +36,7 @@ function main()
   local total = parse_int(header[2])
   local refused = parse_int(header[4])
   local differ = parse_int(header[6])
+  local census_differ = parse_int(header[8])
   local matched = 0
   for i = 2, #manifest do
     local row = manifest[i]
@@ -54,6 +58,7 @@ function main()
   end
   print("X86 RUNS: " .. matched .. " of " .. total .. " run and match; " .. refused .. " refused not compiled yet; " .. differ .. " differ")
   if differ > 0 then fail(WHO .. ": " .. differ .. " differ (above)") end
+  if census_differ > 0 then fail(WHO .. ": " .. census_differ .. " programs' trap censuses differ from wasm's or miss a stub's branch (CENSUS DIFFERS, above)") end
 end
 
 main()

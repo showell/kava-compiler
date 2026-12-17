@@ -297,7 +297,7 @@ let () =
       let module_lines = Buffer.create 4096 in
       let counted_rows = Buffer.create 4096 in
       let lacked_seen = ref [] in
-      let total = ref { Lowering_facts.Trap_census.traps = 0; checked = 0; kept = 0; elided = 0 } in
+      let total = ref { Lowering_facts.Trap_census.traps = 0; checked = 0; kept = 0; elided = 0; trap_outcomes = [] } in
       let expected_traps = ref 0 in
       let middle_programs = Filename.concat (Filename.dirname oracles) "middle/programs" in
       let programs_prefix = Filename.concat oracles "programs/" in
@@ -349,7 +349,7 @@ let () =
               Buffer.add_string census_lines
                 (Printf.sprintf "%s\t%d traps: %d checked, %d kept, %d elided\n" source census.traps census.checked census.kept census.elided);
               Buffer.add_string module_lines (Printf.sprintf "%s\t%d bytes, md5 %s\n" source (String.length bytes) (Digest.to_hex (Digest.string bytes)));
-              total := { traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept; elided = !total.elided + census.elided };
+              total := { !total with traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept; elided = !total.elided + census.elided };
               (* The traps the census should hold: for a corpus program, the
                  middle oracle's `.proved` count less its expects' (an
                  oracle independent of this run; one missing is a

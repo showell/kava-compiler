@@ -46,7 +46,15 @@ type machine_block = { label : string; depth : int; code : machine list; success
 (* A part's selection: its blocks in order, its stubs' items (cold, after
    the blocks), its texts (read-only data), its register count, and the
    words its calls' stack arguments take at the bottom of its frame. *)
-type selected = { blocks : machine_block list; stubs : Assembly.item list; texts : Assembly.item list; registers : int; outgoing : int }
+type selected = {
+  blocks : machine_block list;
+  stubs : Assembly.item list;
+  texts : Assembly.item list;
+  registers : int;
+  outgoing : int;
+  stub_traps : (string * Trap.t) list;  (* each stub's label and the trap whose check branches to it *)
+  unplaced_traps : Trap.t list;  (* the traps a check of names in a block the entry doesn't reach (not placed) *)
+}
 
 let instruction ?(uses = []) ?(defs = []) ?(clobbers = []) ?move ?fixed_source ?moves_into ?(is_call = false) emit =
   { uses; defs; clobbers; move; fixed_source; moves_into; is_call; emit }
@@ -202,6 +210,12 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
     end
   done;
   let placed = List.filter (fun (b : Ir.block) -> Hashtbl.mem reached b.label) graph.blocks in
+  let unplaced_traps =
+    Long_lists.concat_map
+      (fun (b : Ir.block) ->
+        if Hashtbl.mem reached b.label then [] else List.filter_map (function Ir.Trap_if (_, (stub : Ir.stub)) -> Some stub.trap | _ -> None) b.instructions)
+      graph.blocks
+  in
   let rec select_blocks acc = function
     | [] -> List.rev acc
     | (b : Ir.block) :: rest ->
@@ -440,4 +454,5 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           ])
       graph.stubs
   in
-  { blocks; stubs; texts = List.rev !texts; registers = !next; outgoing = !outgoing }
+  let stub_traps = Long_lists.map (fun (s : Ir.stub) -> (stub_label s, s.trap)) graph.stubs in
+  { blocks; stubs; texts = List.rev !texts; registers = !next; outgoing = !outgoing; stub_traps; unplaced_traps }

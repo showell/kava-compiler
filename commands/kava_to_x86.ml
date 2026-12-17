@@ -21,7 +21,7 @@ let () =
       match X86_lowering.Program_executable.compiled ~file:(Filename.basename source) text with
       | exception Failure why -> prerr_endline why; exit 3
       | exception Invalid_argument why -> prerr_endline ("kava bug: the x86 lowering met what its refusals let through: " ^ why); exit 3
-      | Compiled bytes -> (
+      | Compiled { bytes; _ } -> (
           match written output bytes with
           | () -> ()
           | exception Sys_error why -> prerr_endline ("kava_to_x86: writing " ^ output ^ ": " ^ why); exit 3)

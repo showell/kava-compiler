@@ -12,9 +12,12 @@
    calls add a parameter and a call's result). No constructor turns an
    integer into a boolean; [integer_of_boolean] widens the other way.
 
-   Traps: [trap_branch] is the one place a check's outcome is recorded
-   Checked (the design's F5), with the check's branch to its stub made in
-   the same call, so a check can't be recorded without its branch. *)
+   Traps: [trap_branch] (and [checked_product] and [checked_quotient],
+   which make their checks' branches the same way) is the one place a
+   check's outcome is recorded Checked (the design's F5), with the check's
+   branch to its stub made in the same call, so a check can't be recorded
+   without its branch; each stub names its trap, so the stub count
+   (Program_executable) holds every Checked trap to a branch. *)
 
 type integer
 type boolean
@@ -44,8 +47,9 @@ type check =
   | Product_outside of { product : integer; left : integer; right : source }  (* product = left * right (i64): the machine's overflow or the range *)
   | Zero of integer  (* a divisor of 0 *)
 
-(* A trap's stub: its key in the census and the message it prints. *)
-type stub = { stub : int; message : string }
+(* A trap's stub: its number in its graph, the message it prints, and the
+   trap whose check branches to it (the stub count's key). *)
+type stub = { stub : int; message : string; trap : Trap.t }
 
 (* A register of either class, where a call, a parameter or a .bss word
    takes both: a kava function's parameters and result, a top-level

@@ -519,13 +519,19 @@ end
 
 -- Gate 3's x86 checks: each script's line held exactly.
 function x86_checks(misses)
-  for check in {{script = "scripts/x86_encodings.shale", name = "X86_ENCODINGS", line = X86_ENCODINGS}, {script = "scripts/x86_programs_compare.shale", name = "X86_RUNS", line = X86_RUNS}} do
+  local x86_scripts = {
+    {script = "scripts/x86_encodings.shale", lines = {{name = "X86_ENCODINGS", line = X86_ENCODINGS}}},
+    {script = "scripts/x86_programs_compare.shale", lines = {{name = "X86_RUNS", line = X86_RUNS}, {name = "X86_CENSUS", line = X86_CENSUS}}},
+  }
+  for check in x86_scripts do
     local r = run({"shale", check.script}, {timeout_ms = 300000, tail = 80})
     if r.ended ~= "exit" or r.code ~= 0 then
       print(r.out)
       fail(WHO .. ": 3 x86: " .. check.script .. " failed (above)")
     end
-    if held_in(misses, check.name, r.out, check.line) then print("ok   3 " .. check.line .. " (" .. r.ms .. " ms)") end
+    for line in check.lines do
+      if held_in(misses, line.name, r.out, line.line) then print("ok   3 " .. line.line .. " (" .. r.ms .. " ms)") end
+    end
   end
 end
 

@@ -9,7 +9,14 @@
 
 type refusal = Refusals.refusal = { what : string; position : Lexer.source_position option }
 
-type outcome = Compiled of string | Kava_refused of string | Lowering_refused of refusal
+(* A compiled program: its executable's bytes; its trap census's counts,
+   each trap's outcome among them; and the stub count (the X2 design's
+   F5): each branch to a stub in the placed code, by its trap, and the
+   traps a check of stands in code the entry doesn't reach (Select places
+   none of it). *)
+type executable = { bytes : string; census : Trap_census.counts; stub_branches : Trap.t list; unplaced_traps : Trap.t list }
+
+type outcome = Compiled of executable | Kava_refused of string | Lowering_refused of refusal
 
 let supported =
   "X2 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, \
@@ -26,7 +33,13 @@ let refusal_text (r : refusal) =
    address, rbp, the pushes and the frame are 0 mod 16: rsp 16-aligned at
    every call), its blocks, then the epilogue every `return` reaches, the
    mirror, and its stubs; and its texts. *)
-let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item list =
+(* Each branch to one of [selected]'s stubs in [items], by its trap. *)
+let stub_branches (selected : Select.selected) (items : Assembly.item list) : Trap.t list =
+  List.filter_map
+    (function Assembly.Instruction (X86_instr.Jcc (_, label)) -> List.assoc_opt label selected.stub_traps | _ -> None)
+    items
+
+let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item list * Select.selected * Trap.t list =
   let open X86_instr in
   let selected = Select.selected ~part:name graph in
   let allocation = Allocate.allocated selected in
@@ -49,7 +62,7 @@ let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item l
         selected.stubs;
       ]
   in
-  (code, selected.texts)
+  (code, selected.texts, selected, stub_branches selected allocation.items)
 
 (* The executable of [program]: the entry (Elf.entry) makes its frame (rbp, the spill
    slots and stack arguments, rsp 16-aligned; it never returns, so it
@@ -57,7 +70,7 @@ let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item l
    = 2^54 - 2), then runs the top-level statements, its stubs after it;
    then each function, the runtime, the texts and the zeroed words (the
    runtime's and the top-level bindings' the functions name). *)
-let executable (program : Walk.program) =
+let executable (program : Walk.program) ~(census : Trap_census.census) : executable =
   let open X86_instr in
   let selected = Select.selected ~part:Elf.entry program.entry in
   let allocation = Allocate.allocated selected in
@@ -73,28 +86,52 @@ let executable (program : Walk.program) =
       ]
   in
   let functions = Long_lists.map (fun (name, graph) -> function_code name graph) program.functions in
+  let code (c, _, _, _) = c and texts (_, t, _, _) = t in
   let words = Long_lists.map (fun word -> Assembly.Bss (word, 8)) program.words in
   let items =
     Long_lists.concat_map Fun.id
       (Long_lists.concat_map Fun.id
          [
            [ entry; allocation.items; selected.stubs ];
-           Long_lists.map fst functions;
+           Long_lists.map code functions;
            [ Runtime.routines; Runtime.texts; [ Assembly.Align 8 ]; selected.texts ];
-           Long_lists.map snd functions;
+           Long_lists.map texts functions;
            [ Runtime.zeroed; words ];
          ])
   in
-  Elf.executable (Elf.assembled items)
+  {
+    bytes = Elf.executable (Elf.assembled items);
+    census = Trap_census.counted census;
+    stub_branches = Long_lists.concat_map Fun.id (stub_branches selected allocation.items :: Long_lists.map (fun (_, _, _, b) -> b) functions);
+    unplaced_traps = Long_lists.concat_map (fun (s : Select.selected) -> s.unplaced_traps) (selected :: Long_lists.map (fun (_, _, s, _) -> s) functions);
+  }
+
+(* x86's inliner limits: wasm's numbers to start (the X2 design), tuned
+   in X5 by measurement. *)
+let inlining_limits : Inlining.limits = { bound = 77; largest_hot = 160; growth = 2; largest_plan = 1600 }
+
+(* x86's memory facts for the inliner: it frees nothing, lays out no flat
+   record, and its entry keeps every top-level binding no function names
+   as its own (a register: Walk). *)
+let inlining_memory (facts : Program_facts.t) : Inlining.memory =
+  {
+    flat_receivers = (fun _ -> false);
+    flat_literals = (fun _ -> false);
+    owning_functions = [];
+    proved_loops = (fun _ -> false);
+    start_locals = (fun binding -> not (Program_facts.Binding_table.mem facts.named_by_functions binding));
+    replaced_bindings = (fun _ -> false);
+  }
 
 (* The executable of a program kava has read (the growth probes count
    this part alone). *)
 let of_read ~file (read : Kava_program.read) : outcome =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports:[] read in
-  let checks = Proved_checks.of_program ~file ~calls:(Call_graph.of_program facts read.compilers_tree) facts read in
-  match Walk.program ~facts ~census:checks.census read.compilers_tree.statements with
-  | program -> Compiled (executable program)
+  let inlining = Inlining.decided facts read.compilers_tree ~limits:inlining_limits ~memory:(inlining_memory facts) in
+  let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
+  match Walk.program ~facts ~census:checks.census ~inlining read.compilers_tree.statements with
+  | program -> Compiled (executable program ~census:checks.census)
   | exception Refusals.Refused refusal -> Lowering_refused refusal
 
 let compiled ~file text : outcome =

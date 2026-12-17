@@ -46,6 +46,9 @@ type part = Entry | Function_body of { result : Ir.register_class option }
 type context = {
   ir : Ir.t;
   part : part;
+  inlining : Inlining.t;
+  mutable context : Inlining.context;  (* the inliner's context of the body walked now (a copy's own inside it) *)
+  mutable copy_exit : (Ir.label * Ir.register option) option;  (* inside an inlined copy: where its `return` goes, and its result's register *)
   functions : (int, callee) Hashtbl.t;  (* by its binding's Binding.to_int *)
   globals : (int, global) Hashtbl.t;  (* by Binding.to_int *)
   facts : Program_facts.t;
@@ -195,10 +198,12 @@ let integer_operation ?into ctx (operator : binary_operator) a b position ~is_wa
           | _ -> refuse "an integer operator other than + - * % and the bitwise ones" (Some position)))
 
 let read ctx binding position : value =
-  match Option.bind (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding) Constant_bindings.number with
-  | Some (Value_kind.Integer, v) -> Known (Int64.of_float v)
-  | Some _ -> refuse "a number (f64)" (Some position)
-  | None -> (
+  let constant = Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding in
+  match constant, Option.bind constant Constant_bindings.number with
+  | Some { literal = Boolean b; kind = Value_kind.Boolean }, _ -> Bool (Ir.boolean_constant ctx.ir b)
+  | _, Some (Value_kind.Integer, v) -> Known (Int64.of_float v)
+  | _, Some _ -> refuse "a number (f64)" (Some position)
+  | _, None -> (
       match Hashtbl.find_opt ctx.locals (Binding.to_int binding), Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
       | Some (Integer_local r), _ -> Int r
       | Some (Boolean_local r), _ -> Bool r
@@ -276,8 +281,12 @@ let rec expression ctx (e : expression) : value =
       (match before with Some b -> b | None -> after)
   | Assign { position; _ } -> refuse "an assignment other than to a local binding (=, +=, -=, *=, %= and the bitwise ones)" (Some position)
   | Update { position; _ } -> refuse "a step of anything but a local binding" (Some position)
-  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Hashtbl.mem ctx.functions (Binding.to_int binding) ->
-      called ctx (Hashtbl.find ctx.functions (Binding.to_int binding)) arguments
+  | Call { callee = Name (_, Local { binding; _ }, _); arguments; _ } when Hashtbl.mem ctx.functions (Binding.to_int binding) -> (
+      let f = Hashtbl.find ctx.functions (Binding.to_int binding) in
+      let read_literal b = Option.map (fun (c : Constant_bindings.constant) -> c.literal) (Constant_bindings.constant ctx.facts.constant_bindings ctx.carried b) in
+      match Inlining.plan ctx.inlining ~context:ctx.context ~in_start:(ctx.part = Entry) ~read_literal ~call:e binding arguments with
+      | Some plan -> inlined ctx f plan arguments
+      | None -> called ctx f arguments)
   | Call { callee = Name ((("divTrunc" | "divFloor") as name), (Global _ | Undeclared), at); arguments = [ Single a; Single b ]; _ } ->
       integer_only ctx e (fun () -> divided ctx ~floored:(name = "divFloor") a b at)
   | Call { callee = Name ("wrapI32", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } -> (
@@ -309,6 +318,74 @@ and called ctx (f : callee) arguments : value =
   in
   let arguments = Long_lists.map (fun (c, v) -> as_register ctx c v) (Long_lists.combine f.parameters (values [] (writes_later arguments) arguments)) in
   match Ir.call ctx.ir f.label arguments ~result:f.result with Some r -> of_register r | None -> Nothing
+
+(* A copy of [f]'s body where it is called (Inlining's plan, the one home
+   of which calls are copied, wasm's too): each argument by its plan, in
+   order (Fresh: its value in a new register; Aliased: the caller's own
+   local, which the body never writes; Constant: a literal every read of
+   the parameter is), the body walked in the copy's context with its
+   traps met again (Trap_census.copy_entered: each copy's outcome must be
+   the function's own), each `return` a jump to the copy's exit with its
+   value in the result's register. *)
+and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
+  let definition = plan.copy.callee.definition in
+  (* Every argument's value first, in order (a Fresh one copied, so a later
+     argument's writes leave it), and only then the parameters bound: an
+     argument may itself be a copy of the same function, which binds the
+     same parameters. *)
+  let rec evaluated acc = function
+    | [] -> List.rev acc
+    | ((argument : element), (p : Inlining.argument)) :: rest -> (
+        match argument, p with
+        | Spread (_, position), _ -> refuse "a call with a spread argument" (Some position)
+        | Single e, Fresh ->
+            let v = expression ctx e in
+            let later = List.exists (fun ((a : element), _) -> match a with Single x -> writes x | Spread _ -> true) rest in
+            evaluated ((argument, p, Some (if later then copied ctx v else v)) :: acc) rest
+        | Single _, (Aliased _ | Constant _) -> evaluated ((argument, p, None) :: acc) rest)
+  in
+  let values = evaluated [] (Long_lists.combine arguments plan.arguments) in
+  let carried_before = ref [] in
+  let bind i ((argument : element), (p : Inlining.argument), (value : value option)) =
+    let binding = Binding.nth definition.base i and c = List.nth f.parameters i in
+    let register_local (r : Ir.register) = match r with Integer_register r -> Integer_local r | Boolean_register r -> Boolean_local r in
+    let fresh (v : value) =
+      let r : Ir.register = match c with Integer_class -> Integer_register (Ir.integer_variable ctx.ir) | Boolean_class -> Boolean_register (Ir.boolean_variable ctx.ir) in
+      (match r, v with
+       | Integer_register r, Known n -> ignore (Ir.constant ~into:r ctx.ir n)
+       | Integer_register r, _ -> Ir.move ctx.ir r (as_integer ctx v)
+       | Boolean_register r, _ -> Ir.boolean_move ctx.ir r (as_boolean v));
+      Hashtbl.replace ctx.locals (Binding.to_int binding) (register_local r)
+    in
+    match argument, p, value with
+    | Spread (_, position), _, _ -> refuse "a call with a spread argument" (Some position)
+    | Single _, Aliased caller, _ -> (
+        match Hashtbl.find_opt ctx.locals (Binding.to_int caller) with
+        | Some local -> Hashtbl.replace ctx.locals (Binding.to_int binding) local
+        | None -> kava_bug "an aliased argument that is no local")
+    | Single _, Constant literal, _ ->
+        let kind = match c with Integer_class -> Value_kind.Integer | Boolean_class -> Value_kind.Boolean in
+        carried_before := (binding, Constant_bindings.carried_now ctx.carried binding) :: !carried_before;
+        Constant_bindings.carry ctx.carried binding { literal; kind }
+    | Single _, Fresh, Some v -> fresh v
+    | Single _, Fresh, None -> kava_bug "a Fresh argument with no value"
+  in
+  List.iteri bind values;
+  let result : Ir.register option =
+    Option.map (fun (c : Ir.register_class) : Ir.register -> match c with Integer_class -> Integer_register (Ir.integer_variable ctx.ir) | Boolean_class -> Boolean_register (Ir.boolean_variable ctx.ir)) f.result
+  in
+  let exit_label = Ir.new_label ctx.ir in
+  let outer_context = ctx.context and outer_exit = ctx.copy_exit in
+  ctx.context <- plan.context;
+  ctx.copy_exit <- Some (exit_label, result);
+  Trap_census.copy_entered ctx.census;
+  List.iter (statement ctx) definition.statements;
+  Trap_census.copy_left ctx.census;
+  ctx.context <- outer_context;
+  ctx.copy_exit <- outer_exit;
+  place ctx exit_label;
+  List.iter (fun (binding, before) -> match before with Some c -> Constant_bindings.carry ctx.carried binding c | None -> Constant_bindings.dropped ctx.carried binding) !carried_before;
+  match result with Some r -> of_register r | None -> Nothing
 
 (* divTrunc(a, b) or divFloor(a, b) of integers, the trap kava proved at
    the name: the tests Trap_census.division_tests names (the divisor's zero
@@ -458,7 +535,7 @@ and conditional ctx e test yes no : value =
 (* console.log: every argument evaluated, in order, before any is
    written; one space between, then a line break. Adjacent texts are
    joined when compiling. *)
-let printed ctx (arguments : element list) position =
+and printed ctx (arguments : element list) position =
   let rec values acc laters arguments =
     match (arguments, laters) with
     | [], _ -> List.rev acc
@@ -490,7 +567,7 @@ let printed ctx (arguments : element list) position =
   Buffer.add_char pending '\n';
   flush ()
 
-let declared ctx (d : declarator) =
+and declared ctx (d : declarator) =
   match d.pattern, d.init with
   | Leaf (To_name (_, Local { binding; _ }, _)), Some init -> (
       match Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding with
@@ -513,17 +590,17 @@ let declared ctx (d : declarator) =
 
 (* [e] for its effect alone, its value unread: a step in its prefix form,
    so no copy of the value before is kept. *)
-let effect ctx (e : expression) =
+and effect ctx (e : expression) =
   match e with
   | Update u -> ignore (expression ctx (Update { u with fixity = Prefix }))
   | _ -> ignore (expression ctx e)
 
-let labelled ctx label =
+and labelled ctx label =
   match List.find_opt (fun l -> List.mem label l.labels) ctx.loops with
   | Some l -> l
   | None -> refuse "a labelled `break` out of a statement other than a loop" ctx.place
 
-let rec statement ctx (s : statement) =
+and statement ctx (s : statement) =
   (match snd (statement_form s) with Some p -> ctx.place <- Some p | None -> ());
   match s with
   | Expression (Call { callee; arguments; position; _ }) when is_console_log callee -> printed ctx arguments position
@@ -565,7 +642,20 @@ let rec statement ctx (s : statement) =
   | Empty -> ()
   | Function_declaration { slot = Local { binding; _ }; _ } when ctx.part = Entry && Hashtbl.mem ctx.functions (Binding.to_int binding) -> ()
   | Return e -> (
-      match ctx.part with
+      match ctx.copy_exit, ctx.part with
+      | Some (exit, result), _ ->
+          (match result, e with
+           | Some r, _ -> (
+               let v = expression ctx e in
+               match r, v with
+               | Integer_register r, Known n -> ignore (Ir.constant ~into:r ctx.ir n)
+               | Integer_register r, _ -> Ir.move ctx.ir r (as_integer ctx v)
+               | Boolean_register r, _ -> Ir.boolean_move ctx.ir r (as_boolean v))
+           | None, Undefined -> ()
+           | None, e -> effect ctx e);
+          ended ctx (Jump exit)
+      | None, part ->
+      match part with
       | Function_body { result = None } -> (match e with Undefined -> () | e -> effect ctx e); ended ctx (Return None)
       | Function_body { result = Some c } -> ended ctx (Return (Some (as_register ctx c (expression ctx e))))
       | Entry -> let form, place = statement_form s in refuse form place)
@@ -674,7 +764,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   in
   { label = definition.name; parameters; result }
 
-let program ~(facts : Program_facts.t) ~(census : Trap_census.census) (statements : statement list) : program =
+let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) (statements : statement list) : program =
   let carried = Constant_bindings.carried_table () in
   let functions = Hashtbl.create 16 and globals = Hashtbl.create 16 in
   let declared =
@@ -702,12 +792,27 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) (statement
           | None -> None)
       (List.sort (fun a b -> compare (Binding.to_int a) (Binding.to_int b)) named)
   in
-  let context part =
-    { ir = Ir.create (); part; functions; globals; facts; census; carried; locals = Hashtbl.create 32; loops = []; depth = 0; place = None }
+  let context part ~standalone =
+    {
+      ir = Ir.create ();
+      part;
+      inlining;
+      context = Inlining.standalone_context inlining standalone;
+      copy_exit = None;
+      functions;
+      globals;
+      facts;
+      census;
+      carried;
+      locals = Hashtbl.create 32;
+      loops = [];
+      depth = 0;
+      place = None;
+    }
   in
   let function_graph (binding, (definition : declared_function)) =
     let f = Hashtbl.find functions (Binding.to_int binding) in
-    let ctx = context (Function_body { result = f.result }) in
+    let ctx = context (Function_body { result = f.result }) ~standalone:(Some binding) in
     Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
     List.iteri
       (fun i c ->
@@ -719,7 +824,7 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) (statement
     (f.label, Ir.finished ctx.ir)
   in
   let functions_graphs = Long_lists.map function_graph declared in
-  let ctx = context Entry in
+  let ctx = context Entry ~standalone:None in
   Ir.place ctx.ir (Ir.new_label ctx.ir) ~depth:0;
   List.iter (statement ctx) statements;
   Ir.terminate ctx.ir Exit;

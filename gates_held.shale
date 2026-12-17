@@ -243,6 +243,12 @@ const X86_ENCODINGS = "X86 ENCODINGS: 3295 of 3295 assembled by as to our bytes;
 -- x86 lane X2 step 4b (divTrunc, divFloor, wrapI32 and Math's integer
 -- methods): 51 + 20 = 71 run and match, 291 - 20 = 271 refused.
 const X86_RUNS = "X86 RUNS: 71 of 342 run and match; 271 refused not compiled yet; 0 differ"
+-- The census equality test (the X2 design's section 4, F5), the compiling
+-- half of scripts/x86_programs_compare.shale: each program x86 compiles
+-- has every trap's outcome equal to wasm's build of it, and each Checked
+-- trap a branch to its stub in the placed code. x86 lane X2 step 5: 71 of
+-- 71, the programs X86 RUNS compiles.
+const X86_CENSUS = "X86 CENSUS: 71 of 71 programs' traps equal to wasm's, each Checked with its branch"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):

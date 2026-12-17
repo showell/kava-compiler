@@ -28,7 +28,7 @@ let ran text =
   match X86_lowering.Program_executable.compiled ~file:"plant.kava" text with
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
-  | Compiled bytes ->
+  | Compiled { bytes; _ } ->
       let exe = Filename.temp_file "x86-plant" "" in
       Sys.remove exe;
       Out_channel.with_open_gen [ Open_wronly; Open_creat; Open_excl; Open_binary ] 0o755 exe (fun o -> output_string o bytes);
@@ -205,6 +205,14 @@ let () =
         function three(a: i64, b: i64, c: i64): i64 { return a * 1000000 + b * 1000 + c; }\ng = 1;\nconsole.log(three(g++, ++g, g), g);\n\
         function inner(): i64 { g += inc(); return g; }\ng = 2;\nconsole.log(inner(), g);")
     "12\n264\n264\n1003003 3\n14 14\n[exit 0]";
+  check "inlined copies (Inlining's plan): a copy in another copy's arguments binds its parameters only after every argument"
+    (ran "function f(a: i64, b: i64): i64 { return a * 1000 + b; }\nconsole.log(f(f(f(1, 2), f(3, 4)), f(f(5, 6), f(7, 8))));") "1010017008\n[exit 0]";
+  check "a trap in an inlined copy: its function's message and place"
+    (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 40; i++) { v = step(v); }\nconsole.log(v);")
+    "kava: i64 overflow: `*` (plant.kava, line 2, column 12)\n[exit 1]";
+  check "near miss: the loop short of the range" (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 30; i++) { v = step(v); }\nconsole.log(v);") "205891132094649\n[exit 0]";
+  check "a boolean top-level constant, read as its literal (and so a Constant argument of a copy)"
+    (ran "const on: boolean = true;\nfunction pick(b: boolean, x: i64): i64 { return b ? x : 0; }\nconsole.log(on, pick(on, 5), pick(false, 5));") "true 5 0\n[exit 0]";
   check "a function named _start compiles: the entry's symbol holds a `.` (Elf.entry), so no kava name meets it"
     (ran "function _start(n: i64): i64 { return n + 1; }\nconsole.log(_start(41));") "42\n[exit 0]";
   (* Program_facts.named_by_functions, the one home both backends read

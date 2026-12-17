@@ -21,7 +21,7 @@ type check =
   | Product_outside of { product : integer; left : integer; right : source }
   | Zero of integer
 
-type stub = { stub : int; message : string }
+type stub = { stub : int; message : string; trap : Trap.t }
 
 type register_class = Integer_class | Boolean_class
 
@@ -128,22 +128,22 @@ let boolean_or t a b = let d = fresh t in add t (Boolean_or (d, a, b)); d
 let boolean_equal t a b = let d = fresh t in add t (Boolean_equal (d, a, b)); d
 let boolean_select t test ~yes ~no = let d = fresh t in add t (Boolean_select { destination = d; test; yes; no }); d
 
-let stub_made t message =
-  let stub = { stub = List.length t.stubs; message } in
+let stub_made t trap message =
+  let stub = { stub = List.length t.stubs; message; trap } in
   t.stubs <- stub :: t.stubs;
   stub
 
 let trap_branch t census trap ~message check =
   Trap_census.recorded census trap Trap_census.Checked;
-  add t (Trap_if (check, stub_made t message))
+  add t (Trap_if (check, stub_made t trap message))
 
 let quotient ?into t ~floored a b = let d = destination t into in add t (Quotient { destination = d; dividend = a; divisor = b; floored }); d
 
 let checked_quotient ?into t census trap ~floored ~(zero : string option) ~(overflow : string option) a b =
   Trap_census.recorded census trap Trap_census.Checked;
-  Option.iter (fun message -> add t (Trap_if (Zero b, stub_made t message))) zero;
+  Option.iter (fun message -> add t (Trap_if (Zero b, stub_made t trap message))) zero;
   let d = quotient ?into t ~floored a b in
-  Option.iter (fun message -> add t (Trap_if (Outside (d, Kava_integers.I32), stub_made t message))) overflow;
+  Option.iter (fun message -> add t (Trap_if (Outside (d, Kava_integers.I32), stub_made t trap message))) overflow;
   d
 
 let absolute t a = let d = fresh t in add t (Absolute (d, a)); d
