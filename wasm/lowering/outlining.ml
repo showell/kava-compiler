@@ -215,8 +215,8 @@ let rewritten (f : func) found ~next ~named =
         | other -> other
       in
       let region = Array.init (j - i + 1) (fun n -> renumbered body.(i + n)) in
-      let gets = Array.of_list (List.map (fun x -> Wasm_instr.Local_get (Local_index.of_int (Hashtbl.find number x))) c.results) in
-      let typed = List.map (local_type f.lowered) in
+      let gets = Array.of_list (Long_lists.map (fun x -> Wasm_instr.Local_get (Local_index.of_int (Hashtbl.find number x))) c.results) in
+      let typed = Long_lists.map (local_type f.lowered) in
       let lowered : Lower.lowered =
         { parameters = typed c.parameters; results = typed c.results; locals = typed c.own; body = Array.append region gets }
       in
@@ -274,7 +274,7 @@ let running_once ~start_index (functions : func array) =
    [first_added], each named `<function>_outlined_<n>`, a name no code in
    [taken] (every other code's name) has. *)
 let outlined ~start_index ~first_added ~taken (program : (Lower.lowered * string) list) : t =
-  let functions = Array.of_list (List.map (fun (lowered, name) -> { lowered; name; root = name }) program) in
+  let functions = Array.of_list (Long_lists.map (fun (lowered, name) -> { lowered; name; root = name }) program) in
   let once = running_once ~start_index functions in
   let used = Hashtbl.create 64 in
   List.iter (fun name -> Hashtbl.replace used name ()) taken;
@@ -295,7 +295,7 @@ let outlined ~start_index ~first_added ~taken (program : (Lower.lowered * string
       List.fold_left
         (fun (found, met) (l, e) ->
           let more, lines = regions f ends elses ~first:(l + 1) ~last:(e - 1) in
-          (found @ more, met @ lines))
+          (Long_lists.append found more, Long_lists.append met lines))
         ([], []) (outermost_loops f.lowered.body ends)
     in
     lines := List.rev_append met !lines;
@@ -305,14 +305,14 @@ let outlined ~start_index ~first_added ~taken (program : (Lower.lowered * string
       next := !next + List.length found;
       let f', made, moved = rewritten f found ~next:first ~named in
       lines := List.rev_append moved !lines;
-      let slots = List.map (fun g -> let r = ref g in added := r :: !added; r) made in
+      let slots = Long_lists.map (fun g -> let r = ref g in added := r :: !added; r) made in
       List.iter (fun r -> if level < deepest then r := searched !r (level + 1)) slots;
       f'
     end
   in
   let rewritten_functions = Array.to_list (Array.mapi (fun u f -> if once.(u) then searched f 1 else f) functions) in
   {
-    functions = List.map (fun f -> (f.lowered, f.name)) rewritten_functions;
-    added = List.map (fun r -> (!r.lowered, !r.name)) (List.rev !added);
+    functions = Long_lists.map (fun f -> (f.lowered, f.name)) rewritten_functions;
+    added = Long_lists.map (fun r -> (!r.lowered, !r.name)) (List.rev !added);
     lines = List.rev !lines;
   }
