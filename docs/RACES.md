@@ -183,6 +183,35 @@ kava-compiler dfd49b6f; Roc 0.1.0_RC1, the Roc sources as the 12-15 verdicts'; n
   the start): spreads under 1%, where this box's runs of the same modules
   differ by about 15%.
 
+### Division guard re-decided by the divisor's kind: squares back, nibble kept (2026-12-17)
+
+A0 (64401544, the guard's removal, decided on nibble and the focused
+division race alone) made **squares 47% slower** on the prod box (42d62b6e
+1.25 s to 64401544 1.84 s with --no-liftoff, 1.14 s to 1.82 s with node's
+defaults, 0.8% fewer instructions). Squares divides by its `width`, a
+variable, where the guard's i32 path is cheaper than an i64 idiv; nibble's
+hot divisions are by literals and, since the unroll, by each copy's
+constant item, which V8 strength-reduces, so the guard there only costs.
+The rule is now the divisor's kind (Narrow_division.planned): an i64
+division whose divisor the wasm carries as a constant in its lowering
+context (a whole literal, an unrolled copy's item, an inlined copy's
+constant parameter) is plain i64; any other divisor takes W10's run-time
+guard. A first try that guarded every non-literal divisor (d23f0843) won
+squares back but made nibble 24% slower (0.58 s to 0.72 s): its unrolled
+item is a name in the tree.
+
+| race (division-guard 08e21658 against master 5c9bf3cc) | --no-liftoff | node's defaults |
+|---|---|---|
+| squares, middle | 1.79 s to 1.12 s, 37% faster | 1.76 s to 1.20 s, 32% faster |
+| nibble, middle | 0.57 s to 0.58 s, inside the spread | 0.55 s to 0.56 s, inside the spread |
+| fib, middle | 0.85 s to 0.86 s, inside the spread | 0.87 s to 0.83 s, inside the spread |
+| focused division, full | 1.32 s to 1.38 s, inside the spread | 2.14 s to 2.07 s, inside the spread |
+
+- **Box:** run_focused_race.shale box=prod, medians of 3, every run
+  printed its oracle's lines (the focused race: the base's). Squares runs
+  0.3% more instructions with the guard, nibble the same, the focused
+  division race 21.7% more (its divisors are variables).
+
 ### nibble lane (A0, A1, B) against master, nibble middle size: 64% faster (2026-12-17)
 
 | flags | kava-base (master 42d62b6e) | kava-this (nibble lane 246334da) | verdict |
@@ -217,8 +246,11 @@ kava-compiler dfd49b6f; Roc 0.1.0_RC1, the Roc sources as the 12-15 verdicts'; n
 - **Verdict:** on the prod box (run_focused_race.shale box=prod, medians of
   3, --no-liftoff), plain i64 division makes nibble 14% faster than the
   guard (31.4% fewer instructions), and the focused division race 4%
-  faster, inside the spread. So the guard goes, switch and all: an i64
-  division divides as i64s (Narrow_division). It supersedes the W10
+  faster, inside the spread. So the guard went, switch and all: an i64
+  division divided as i64s (Narrow_division). **Corrected the same day:**
+  this decision was taken without squares, which it made 47% slower; the
+  guard is back for divisors that aren't constants in the wasm (the entry
+  "Division guard re-decided by the divisor's kind", above). It supersedes the W10
   entries below, whose "the guard stays" was this box's verdict before the
   races moved to the prod box.
 - **The lane's own run of the removal** (nibble lane d8c384c8 against master
