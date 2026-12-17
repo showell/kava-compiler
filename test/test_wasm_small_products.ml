@@ -44,9 +44,12 @@ let () =
   check "a top-level constant after a statement that runs code: elided (a read before its set sees 0)"
     (elided (plant ~before:"console.log(0);\nconst BASE: i64 = 10000000;\n" "let c: i64 = 1; return c * BASE + xs.length;"))
     "1 elided";
-  check "near miss: a top-level let a function writes from an item: checked"
-    (elided (plant ~before:"let scale: i64 = 3;\n" "scale = xs[0]; let c: i64 = 1; return c * scale;"))
+  check "near miss: a top-level let a function writes from an item, times 2: checked"
+    (elided (plant ~before:"let scale: i64 = 3;\n" "scale = xs[0]; let c: i64 = 2; return c * scale;"))
     "0 elided";
+  check "a 0 or 1 times that item: elided (Range_facts gives the item its type's range, which 0..1 times can't leave)"
+    (elided (plant ~before:"let scale: i64 = 3;\n" "scale = xs[0]; let c: i64 = 1; return c * scale;"))
+    "1 elided";
   check "a local squared just inside 2^53: elided"
     (elided (plant "let k: i64 = 94906265; return k * k + xs.length;"))
     "1 elided";

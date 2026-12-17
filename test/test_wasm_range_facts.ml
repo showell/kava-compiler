@@ -94,6 +94,44 @@ let () =
     (proved (plant "let i: i64 = 0;\nconst bump = (): void => { i = n; };\nwhile (i < n) { bump(); i = i + 1; }")) "0 proved";
   check "a function inside with its own i: the loop's still proved"
     (proved (plant "let i: i64 = 0;\nfunction inner(): i64 { let i: i64 = 3; i += 1; return i; }\nwhile (i < n) { t = t + inner(); i = i + 1; }")) "1 proved";
+  check "a remainder by a literal, plus a small literal: proved"
+    (proved (plant "t = (n % 7) + 100;")) "1 proved";
+  check "near miss: a remainder by a literal, plus an unbounded value"
+    (proved (plant "t = (n % 7) + m;")) "0 proved";
+  check "any remainder, plus 1: proved (its size is below the divisor's)"
+    (proved (plant "t = (n % m) + 1;")) "1 proved";
+  check "near miss: a remainder of either sign, plus 2"
+    (proved (plant "t = (n % m) + 2;")) "0 proved";
+  check "near miss: a divisor of only 0 gives no fact"
+    (proved (plant "t = (n % 0) + 1;")) "0 proved";
+  check "a remainder of a count, plus 1, and the count's step: proved"
+    (proved (plant "let i: i64 = 0;\nwhile (i < n) { const left: i64 = i % n; t = left + 1; i = i + 1; }")) "2 proved";
+  check "near miss: a remainder of a count, plus 2 (the step alone proved)"
+    (proved (plant "let i: i64 = 0;\nwhile (i < n) { const left: i64 = i % n; t = left + 2; i = i + 1; }")) "1 proved";
+  check "squares' scan: left + 1, right++, right - left and i's step proved"
+    (proved (plant "let i: i64 = 0;\nwhile (i < n) {\nconst left: i64 = i % n;\nfor (let right: i64 = left + 1; right < n; right++) { t = right - left; }\ni = i + 1; }")) "4 proved";
+  check "near miss: left of either sign (right - left could pass 2^53)"
+    (proved (plant "let i: i64 = 0;\nwhile (i < n) {\nconst left: i64 = m % n;\nfor (let right: i64 = left + 1; right < n; right++) { t = right - left; }\ni = i + 1; }")) "3 proved";
+  check "a length less 1: proved"
+    (proved (plant "t = xs.length - 1;")) "1 proved";
+  check "near miss: a length plus 1"
+    (proved (plant "t = xs.length + 1;")) "0 proved";
+  check "a local from 0 only stepped up, less 1: proved"
+    (proved (plant "let c: i64 = 0;\nc++;\nt = c - 1;")) "1 proved";
+  check "near miss: the local also written from a parameter"
+    (proved (plant "let c: i64 = 0;\nc = n;\nc++;\nt = c - 1;")) "0 proved";
+  check "near miss: the local also written by a compound of a value"
+    (proved (plant "let c: i64 = 0;\nc += n;\nt = c - 1;")) "0 proved";
+  check "near miss: two locals written from each other (a cycle has the type's range)"
+    (proved (plant "let a: i64 = 0; let b: i64 = 0;\na = b; b = a;\nt = a + n;")) "0 proved";
+  check "a conditional of two literals, plus 100: proved"
+    (proved (plant "const s: i64 = n > 0 ? 5 : -5;\nt = s + 100;")) "1 proved";
+  check "a negated remainder, plus 1: proved"
+    (proved (plant "const s: i64 = -(n % 10);\nt = s + 1;")) "1 proved";
+  check "near miss: an i32 sum of i32 remainders by a large literal"
+    (proved (plant "const a: i32 = k % 2000000000;\nconst b: i32 = a + a;\nt = toI64(b);")) "0 proved";
+  check "an i32 sum of i32 remainders by a small literal: proved"
+    (proved (plant "const a: i32 = k % 1000;\nconst b: i32 = a + a;\nt = toI64(b);")) "1 proved";
   check "a compiled plant: the step elided, the sum checked"
     (census (plant "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; }")) "3 traps, 2 checked, 0 kept, 1 elided";
   Printf.printf "WASM RANGE FACTS: %d of %d cases\n" (!checks - !failures) !checks;

@@ -39,11 +39,7 @@ let product_range (a : Range_facts.range) (b : Range_facts.range) : Range_facts.
 
 (* The products of a program whose operands are bounded: one walk. *)
 let of_statements (ranges : Range_facts.t) (statements : statement list) : t =
-  let operand (e : expression) =
-    match e with
-    | Name (_, Local { binding; _ }, _) -> Range_facts.local_range ranges binding
-    | _ -> Range_facts.literal_range e
-  in
+  let operand (e : expression) = Some (Range_facts.range_of ranges e) in
   let products = Hashtbl.create 16 in
   Tree_nodes.iter
     (function
