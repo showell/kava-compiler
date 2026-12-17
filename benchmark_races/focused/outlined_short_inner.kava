@@ -1,0 +1,22 @@
+// outlined_short_inner.kava: a focused race (benchmark_races/README.md, "Focused races")
+// timing Outlining's cost where it costs most (wasm/lowering/outlining.ml): main runs
+// once, so each pass of its outer loop moves into a function of its own, and
+// here a pass is an inner loop of 2 passes over a tiny body, so the call and
+// its locals' moves are a large share of each pass. Under --no-liftoff the
+// move is all cost; under node's defaults it buys TurboFan's code.
+//
+// ROUNDS is the full size's; a run gives its own as its argument,
+// `outlined_short_inner ROUNDS`, so no compiler knows it before the run.
+
+const ROUNDS: i32 = 50000000;
+const rounds: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : ROUNDS;
+
+function main(rounds: i64): void {
+  let sum: i64 = 0;
+  for (let r: i64 = 0; r < rounds; r++) {
+    for (let i: i64 = 0; i < 2; i++) sum = (sum + r * 3 + i) % 1000000007;
+  }
+  console.log("outlined_short_inner checksum: " + sum + " after " + rounds + " rounds");
+}
+
+main(rounds);

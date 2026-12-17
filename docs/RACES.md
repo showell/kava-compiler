@@ -94,6 +94,23 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### Outlining, kava against kava, on the prod box, both flag sets (2026-12-17)
+
+kava-this df4cb631 (Outlining, wasm/lowering/outlining.ml) against kava-base f9ec2f6d (the commit before); `run_focused_race.shale race=<race> base=<a checkout of f9ec2f6d>`, a warm-up and 3 rounds each, medians. Every run printed the same as the base's (nibble: its oracle).
+
+| race | size | no-liftoff base / this | verdict | defaults base / this | verdict |
+|---|---|---|---|---|---|
+| nibble | 2,500 rounds | 1.65 s / 1.59 s | 4% faster, inside the spread (9.7%) | 4.28 s / 1.54 s | 64% faster |
+| outlined_short_inner | 50,000,000 rounds | 0.67 s / 0.81 s | 21% slower, inside the spread (40.7%) | 1.27 s / 0.80 s | 37% faster |
+| outlined_few_rounds | 3 rounds of 20,000,000 | 1.56 s / 1.69 s | 8% slower | 3.23 s / 1.61 s | 50% faster |
+
+- **nibble under the defaults now runs as fast as under --no-liftoff:** main runs once, so its round moved into
+  main_outlined_1 (5 in, 3 out), and f's copy inside it into main_outlined_2. Instructions executed: 0.9% more
+  (the calls and their locals' moves).
+- **The cost, where the races were built to show it:** a call per outer pass. Under --no-liftoff it is all
+  cost: outlined_few_rounds 8% slower (its middle loop's pass, 4 inner passes, is a call), outlined_short_inner's
+  gap inside a 40.7% spread (one slow round of 1.02 s). Instructions: 3.1% and 1.7% more.
+
 ### The three races against Roc, middle size, on the prod box, both flag sets (2026-12-17)
 
 kava-compiler 9bbeebd5 (if-conversion and range facts landed; raced from the tier-up lane's checkout at f9ec2f6d, which is 9bbeebd5 plus the race script's second flag set and no compiler change); Roc 0.1.0_RC1, the same Roc sources; node v22.23.2; `run_wasm_race.shale race=<race> size=middle` on the prod box, one after another, a warm-up and 3 rounds each, the four runs taking turns in each round. Every run matched its oracle.

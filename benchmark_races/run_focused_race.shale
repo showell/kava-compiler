@@ -55,6 +55,8 @@ function focused()
   return {
     division = {small = {"1000000"}, full = {"25000000"}},
     array_stores = {small = {"10000"}, full = {"100000"}},
+    outlined_short_inner = {small = {"1000000"}, full = {"50000000"}},
+    outlined_few_rounds = {small = {"500000"}, full = {"20000000"}},
   }
 end
 

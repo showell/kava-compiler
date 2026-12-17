@@ -1,0 +1,25 @@
+// outlined_few_rounds.kava: a focused race (benchmark_races/README.md, "Focused races")
+// timing Outlining where its outer loop runs few passes (wasm/lowering/outlining.ml):
+// main runs once, its outer loop 3 passes around a long middle loop around
+// a short inner one. The round moves into a function called 3 times, which
+// would run its first, long pass in Liftoff; searched again, its middle
+// loop's pass moves too, called once per middle pass, so it runs TurboFan's
+// code from its second call.
+//
+// SIZE is the full size's (the middle loop's passes); a run gives its own as
+// its argument, `outlined_few_rounds SIZE`, so no compiler knows it before the run.
+
+const SIZE: i32 = 20000000;
+const size: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : SIZE;
+
+function main(size: i64): void {
+  let sum: i64 = 0;
+  for (let round: i64 = 0; round < 3; round++) {
+    for (let m: i64 = 0; m < size; m++) {
+      for (let i: i64 = 0; i < 4; i++) sum = (sum + m * 7 + i * round) % 1000000007;
+    }
+  }
+  console.log("outlined_few_rounds checksum: " + sum + " after 3 rounds of " + size);
+}
+
+main(size);
