@@ -90,7 +90,15 @@ let of_loop (facts : Program_facts.t) (s : statement) : t option =
         let proved = List.filter_map (fun (access, a, _) -> if inside a then Some (access, a) else None) !accesses in
         if not limit_steady || not (is_integer facts i) || proved = [] then None
         else
-          let arrays = List.rev (List.fold_left (fun found (_, a) -> if List.exists (same a) found then found else a :: found) [] (List.rev proved)) in
+          (* Each array once, the last access to it first met from the end,
+             as before: the arrays met in a table, not a scan of those
+             found at each access. *)
+          let met = Program_facts.Binding_table.create 8 in
+          let arrays =
+            List.filter_map
+              (fun (_, a) -> if Program_facts.Binding_table.mem met a then None else (Program_facts.Binding_table.replace met a (); Some a))
+              (List.rev proved)
+          in
           Some { index = i; limit; arrays; accesses = List.rev proved }
       with Kept -> None)
   | Some _ | None -> None
