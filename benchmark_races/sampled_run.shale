@@ -1,0 +1,25 @@
+-- benchmark_races/sampled_run.shale: the timed program of
+-- benchmark_races/race_timing.shale's `pinned_run`, never run by hand. It
+-- runs as a `shale` on core 1 inside the timing (`run`'s `timing = true`
+-- started it, once the timing lock was held and core 1 had gone quiet), so
+-- the box's samples it reads bracket the contestant's run alone, not the
+-- lock's wait. A `shale` started on core 1 alone stays there, and so do
+-- the programs it runs (Shale's docs/SHALE-AGENTS.md, "Every run uses every
+-- CPU").
+--
+-- `spec` names a JSON file pinned_run wrote: `{argv, timeout_ms, whole,
+-- want, answer, out}`. It samples the box (race_timing.shale's
+-- `box_sample`), runs `argv` at nice 0, samples it again, and writes the
+-- contestant's output to `out` and to `answer` `{ended, code, ms, cpu_ms,
+-- before, after}`, the run's answer and the two samples. A contestant that
+-- fails is the caller's to judge; this script stops only when it can't
+-- read its spec or write its answer.
+
+use("./race_timing.shale")
+
+local spec = json_read(read(arg("spec", "")))
+local before = box_sample()
+local r = run(spec.argv, {timeout_ms = spec.timeout_ms, whole = spec.whole, want = spec.want, nice = 0})
+local after = box_sample()
+replace(spec.out, r.out)
+replace(spec.answer, json_write({ended = r.ended, code = get(r, "code", -1), ms = r.ms, cpu_ms = r.cpu_ms, before = before, after = after}))

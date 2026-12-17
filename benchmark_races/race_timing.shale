@@ -6,12 +6,16 @@
 -- wasm races use (docs/RACES.md, "The method"):
 --   - **a pinned run** (`pinned_run`): a contestant on core 1 under the
 --     box's timing lock, at nice 0, timed from outside, start to exit, its CPU time and peak
---     memory beside, the box's health read before and after it;
+--     memory beside, the box's health read just before and just after it,
+--     once the lock's wait for a quiet core 1 is over
+--     (benchmark_races/sampled_run.shale);
 --   - **the box's health**: steal, other processes' share of core 1 and the
 --     load, each held to a bound; a run past one is tried again at most
 --     twice, then the timing stops;
 --   - **the order**: a warm-up round, discarded, then the rounds, the
---     contestants taking turns within each (A B A B), never A A B B;
+--     contestants taking turns within each (A B A B), never A A B B, and
+--     each round starting one further along (A B, then B A), so no
+--     contestant always runs first;
 --   - **the spread and the verdict**: each contestant's median, min, max
 --     and spread; the verdict on the medians, in words ("11% faster",
 --     "2.27x slower"), and a gap no wider than the wider spread said so.
@@ -21,7 +25,10 @@
 -- `run`'s `cpus = {1}` keeps the contestant on core 1, but nothing keeps
 -- the box's other processes off it, and the hypervisor may take core 1's
 -- time for another guest (steal). So each pinned run reads /proc/stat and
--- /proc/loadavg just before and just after itself:
+-- /proc/loadavg just before and just after itself, inside the timing, once
+-- the lock is held and core 1 has gone quiet (the lock's wait, up to a
+-- minute while a build still runs there, is not the run's; read from
+-- outside the timing, its ticks were counted as others'):
 --   - **steal**: core 1's steal ticks over all its ticks in the run;
 --   - **others on core 1**: core 1's busy ticks (user, nice, system, irq,
 --     softirq) less the contestant's own CPU time, over all its ticks. The
@@ -39,6 +46,13 @@ const HEALTH_LOAD_CENTI = 300
 const HEALTH_RETRIES = 2
 const HEALTH_RETRY_WAIT_MS = 10000
 const WANT_PINNED = "race: /usr/bin/time reads a timed contestant's peak memory"
+-- The timed program: a `shale` on core 1 that samples the box, runs the
+-- contestant, and samples it again. Its own start is outside the samples
+-- and outside the run's times, which are the contestant's run's.
+const SAMPLED_RUN = "benchmark_races/sampled_run.shale"
+-- The sampled run's time past its contestant's bound: its own start and
+-- the four reads of /proc.
+const SAMPLED_RUN_SLACK_MS = 30000
 
 -- A /proc file's text (Shale's `read` reaches no absolute path, so dd
 -- reads it).
@@ -151,8 +165,10 @@ end
 -- A contestant's run, pinned to core 1 at nice 0 by Shale's `timing =
 -- true` (the box's timing lock: while it is held every other `shale` runs
 -- on core 0, and the run waits first for core 1 to go quiet; Shale's
--- docs/SHALE-AGENTS.md, "Every run uses every CPU"): `{ended, code, out, ms,
--- cpu_ms, rss_kb, health, retries}`. `ms` is the wall time from outside,
+-- docs/SHALE-AGENTS.md, "Every run uses every CPU"), the timed program
+-- SAMPLED_RUN, which reads the box's samples around the contestant's run
+-- and writes them, its run's answer and its output beside `time_file`:
+-- `{ended, code, out, ms, cpu_ms, rss_kb, health, retries}`. `ms` is the wall time from outside,
 -- start to exit; `cpu_ms` the whole run's user and system time (every
 -- thread's: V8's compiler and collector threads share the one core);
 -- `rss_kb` /usr/bin/time's `%M`, written to `time_file` (a build-mount
@@ -162,14 +178,21 @@ end
 function pinned_run(argv, time_file, opts)
   local full = {"/usr/bin/time", "-f", "%M", "-o", real(dirname(time_file)) .. "/" .. basename(time_file)}
   for a in argv do push(full, a) end
+  local dir = dirname(time_file)
+  local spec_file = dir .. "/pinned.spec.json"
+  local answer_file = dir .. "/pinned.answer.json"
+  local out_file = dir .. "/pinned.out"
+  replace(spec_file, json_write({argv = full, timeout_ms = opts.timeout_ms, whole = opts.whole, want = WANT_PINNED .. "; " .. opts.want, answer = answer_file, out = out_file}))
   local retries = 0
   local r = nil
   local health = nil
   while true do
-    if exists(time_file) then remove(time_file) end
-    local before = box_sample()
-    r = run(full, {timeout_ms = opts.timeout_ms, whole = opts.whole, want = WANT_PINNED .. "; " .. opts.want, nice = 0, timing = true})
-    health = box_health(before, box_sample(), r.cpu_ms)
+    for f in {time_file, answer_file, out_file} do if exists(f) then remove(f) end end
+    local s = run({"shale", SAMPLED_RUN, "spec=" .. spec_file}, {timeout_ms = opts.timeout_ms + SAMPLED_RUN_SLACK_MS, tail = 40, nice = 0, timing = true})
+    if s.ended ~= "exit" or s.code ~= 0 or not exists(answer_file) then fail("benchmark_races/race_timing.shale: " .. SAMPLED_RUN .. " for " .. opts.label .. " ended " .. s.ended .. " " .. get(s, "code", -1) .. ": " .. s.out) end
+    local a = json_read(read(answer_file))
+    r = {ended = a.ended, code = a.code, out = read(out_file), ms = a.ms, cpu_ms = a.cpu_ms}
+    health = box_health(a.before, a.after, r.cpu_ms)
     if not opts.guard then break end
     local v = guard_verdict(opts.label, health, retries, r.ms, r.cpu_ms)
     print(v.line)
@@ -185,7 +208,7 @@ function pinned_run(argv, time_file, opts)
     if m ~= nil then rss = tonumber(m.group) end
   end
   if r.ended == "exit" and r.code == 0 and rss < 0 then fail("benchmark_races/race_timing.shale: /usr/bin/time wrote no peak memory for " .. opts.label) end
-  return {ended = r.ended, code = get(r, "code", -1), out = r.out, ms = r.ms, cpu_ms = r.cpu_ms, rss_kb = rss, health = health, retries = retries}
+  return {ended = r.ended, code = r.code, out = r.out, ms = r.ms, cpu_ms = r.cpu_ms, rss_kb = rss, health = health, retries = retries}
 end
 
 -- A run's CPU time and peak memory beside its wall time: `(cpu 30.80 s,
@@ -203,14 +226,16 @@ end
 
 -- ── The order ─────────────────────────────────────────────────────────────
 
--- A warm-up round of one run each, discarded, then `rounds` rounds, the
--- contestants in `names`' order within each: each step `{who, i, warm}`,
--- the warm-up's `i` 0.
+-- A warm-up round of one run each, discarded, in `names`' order, then
+-- `rounds` rounds, round `i` starting `i - 1` names along `names` and
+-- wrapping (A B C, then B C A, then C A B), so each contestant leads in
+-- turn and none always runs first or after the same one: each step `{who,
+-- i, warm}`, the warm-up's `i` 0. The one home of the races' order.
 function race_order(names, rounds)
   local out = {}
   for who in names do push(out, {who = who, i = 0, warm = true}) end
   for i = 1, rounds do
-    for who in names do push(out, {who = who, i = i, warm = false}) end
+    for k = 0, #names - 1 do push(out, {who = names[(i - 1 + k) % #names + 1], i = i, warm = false}) end
   end
   return out
 end

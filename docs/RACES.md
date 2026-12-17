@@ -41,12 +41,16 @@ benchmark_races/README.md, "Focused races".
   (Shale's `timing = true`: core 1, every other `shale` moved to core 0,
   core 1 quiet first), at nice 0, timed start to exit, with its CPU time
   and peak memory beside.
-- **The box's health, measured around every run:** the hypervisor's steal
+- **The box's health, measured around every run,** inside the timing once
+  core 1 has gone quiet, so the lock's wait is not counted as others' work
+  (`benchmark_races/sampled_run.shale`, since 12-17): the hypervisor's steal
   at most 3%, other processes' share of core 1 at most 5%, the load
   average at most 3.00. A run past a bound is tried again up to twice,
   then the timing stops.
 - **A warm-up round, discarded, then 3 rounds,** the four runs (two
-  contestants under two flag sets) taking turns within each round.
+  contestants under two flag sets) taking turns within each round, each
+  round starting one run further along (since 12-17), so no run always goes
+  first; on the prod box too.
 - **Each flag set's verdict is the median of its 3 wall times.** Every run's output
   must be the race's oracle exactly (nibble's lines from its count; fib's
   sha256 at the full size, else BigInt's; squares' stored totals). When the

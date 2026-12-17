@@ -11,7 +11,8 @@
 --     ticks of noise inside the grace, pass;
 --   - a refused run is tried again at most twice, the kept run saying how
 --     many were refused, a third refusal a stop;
---   - the order: a warm-up round, then the rounds, interleaved;
+--   - the order: a warm-up round, then the rounds, interleaved, each
+--     round starting one further along, for two names and for four;
 --   - the spread, the gap and the "inside the spread" mark, worked by hand;
 --   - the verdict's words: "11% faster", "2% slower", "2.27x slower".
 -- It runs no program and takes well under a second.
@@ -106,7 +107,30 @@ function the_order(t)
     if s.warm then mark = "w" end
     push(got, s.who .. s.i .. mark)
   end
-  check(t, join(got, " ") == "roc-wasm0w kava-wasm0w roc-wasm1 kava-wasm1 roc-wasm2 kava-wasm2 roc-wasm3 kava-wasm3", "a warm-up round, then the rounds interleaved: " .. join(got, " "))
+  check(t, join(got, " ") == "roc-wasm0w kava-wasm0w roc-wasm1 kava-wasm1 kava-wasm2 roc-wasm2 roc-wasm3 kava-wasm3", "a warm-up round, then the rounds interleaved, each starting one further along: " .. join(got, " "))
+  -- Four runs a round (two contestants under two flag sets): each leads
+  -- one round of four, and every round holds each run once.
+  local four = {}
+  local firsts = {}
+  local each_once = true
+  local rounds = {}
+  for s in race_order({"a", "b", "c", "d"}, 4) do
+    if not s.warm then
+      local key = "" .. s.i
+      if not has_key(rounds, key) then
+        rounds[key] = {}
+        push(firsts, s.who)
+      end
+      push(rounds[key], s.who)
+    end
+    push(four, s.who .. s.i)
+  end
+  for key in keys(rounds) do if join(sort(rounds[key]), "") ~= "abcd" then each_once = false end end
+  check(t, join(four, " ") == "a0 b0 c0 d0 a1 b1 c1 d1 b2 c2 d2 a2 c3 d3 a3 b3 d4 a4 b4 c4", "four runs, four rounds, rotating: " .. join(four, " "))
+  check(t, join(firsts, "") == "abcd" and each_once, "each of four leads one round, and every round holds each once: " .. join(firsts, ""))
+  local one = {}
+  for s in race_order({"a", "b"}, 1) do push(one, s.who .. s.i) end
+  check(t, join(one, " ") == "a0 b0 a1 b1", "near miss: one round starts where the warm-up does: " .. join(one, " "))
   check(t, warm_up_text("roc-wasm", 1234, 1200, 8704) == "warm-up, discarded: roc-wasm 1.23 s (cpu 1.20 s, peak 8.5 MiB)", "the warm-up's line says it was discarded")
   return nil
 end

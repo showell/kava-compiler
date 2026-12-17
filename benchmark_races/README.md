@@ -51,7 +51,7 @@ commit 13fc2eb6; each was last changed there at 10eacb3d (2026-12-08).
 | `benchmark_races/wasm_race_host.mjs` | the one host both contestants run under | written here, on `checks/wasi_host.mjs` |
 | `benchmark_races/wasm_race_contestants.shale` | the races, their oracles and the two contestants' builds, a library both scripts use | written here |
 | `benchmark_races/profile_wasm_race.shale`, `summarize_wasm_cpu_profile.mjs` | each contestant profiled under node, its wasm functions by self time (no timing, no verdict) | ported from roc-js-interpreter `wasm/frame_profile.shale` and `wasm/profile_summary.mjs` |
-| `benchmark_races/race_timing.shale`, `test_race_timing.shale` | the timing rules and their test | ported from roc-js-interpreter `benchmark_races/pinned_runs_and_box_health.shale`, `timing_rules.shale`, `test_timing_rules.shale` |
+| `benchmark_races/race_timing.shale`, `test_race_timing.shale`, `sampled_run.shale` | the timing rules and their test; the timed program that samples the box around a contestant's run | ported from roc-js-interpreter `benchmark_races/pinned_runs_and_box_health.shale`, `timing_rules.shale`, `test_timing_rules.shale` |
 
 The kava copies are held to their corpus originals byte for byte by
 `benchmark_races/run_wasm_race.shale`, which stops on any difference, so an edit to either
