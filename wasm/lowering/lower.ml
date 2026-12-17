@@ -1406,7 +1406,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
      known answer, `===` false and `!==` true (Lower_refusals refuses an
      order compared so). *)
   | Binary { operator; left; right; _ } when Node_kinds.is_comparison operator ->
-      (match Node_kinds.compared facts left right with
+      (match Node_kinds.compared facts ~operator left right with
        | Compared kind ->
            compared_side ctx ~kind ~other:right left;
            compared_side ctx ~kind ~other:left right;

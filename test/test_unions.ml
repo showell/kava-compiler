@@ -127,6 +127,18 @@ let () =
   refused "own on a union" (fit_type ^ "own const k: Fit = { tag: \"NoRoom\" };\nconsole.log(k.tag);\n")
     "typing 2:11 wrong: `own` on `k`, a Fit, does nothing, since a union is copied: drop it, `const k`"
 
+(* ---- A tag ordered (the review's finding 1) ---- *)
+
+let () =
+  refused "a tag ordered against a literal no variant has"
+    (fit_type ^ "function f(k: Fit): boolean {\n  return k.tag < \"Zebra\";\n}\nconsole.log(f({ tag: \"NoRoom\" }));\n")
+    "typing 3:10 type: wrong: `k.tag < \"Zebra\"` orders a union's tag, which names a variant and has no order of its own: compare a tag with `===` or `!==`, not `<`";
+  refused "a tag ordered, the literal first, against a tag"
+    (fit_type ^ "function f(k: Fit): boolean {\n  return \"Prefix\" >= k.tag;\n}\nconsole.log(f({ tag: \"NoRoom\" }));\n")
+    "typing 3:19 type: wrong: `\"Prefix\" >= k.tag` orders a union's tag, which names a variant and has no order of its own: compare a tag with `===` or `!==`, not `>=`";
+  accepted "near miss: the tag compared with ==="
+    (fit_type ^ "function f(k: Fit): boolean {\n  return k.tag === \"Prefix\";\n}\nconsole.log(f({ tag: \"NoRoom\" }));\n")
+
 let () =
   Printf.printf "UNIONS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -295,7 +295,7 @@ let step_range t (loop : Stepped_loops.t) =
   let facts = t.facts in
   let integer_test =
     match loop.test with
-    | Binary { left; right; _ } -> Node_kinds.compared facts left right = Node_kinds.Compared Value_kind.Integer
+    | Binary { operator; left; right; _ } -> Node_kinds.compared facts ~operator left right = Node_kinds.Compared Value_kind.Integer
     | _ -> false
   in
   let own = is_own_local t loop.index in

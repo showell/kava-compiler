@@ -272,11 +272,13 @@ let compared_kinds (a : Value_kind.t option) (b : Value_kind.t option) =
   | Some (Value_kind.Integer | Value_kind.Number), Some (Value_kind.Integer | Value_kind.Number) -> Compared Value_kind.Number
   | Some _, Some _ -> Never_equal
 
-(* A union's tag compared with a written tag is two integers: the tag read's
+(* A union's tag compared (=== or !==; typing refuses an order) with a written tag is two integers: the tag read's
    number and the written tag's (Lower's compared_side). *)
-let union_tag_compared facts left right : bool =
+let union_tag_compared facts ~(operator : binary_operator) left right : bool =
+  (operator = Strict_equal || operator = Strict_not_equal)
+  &&
   match (left, right) with
   | Text _, other | other, Text _ -> tag_read_union facts other <> None
   | _ -> false
 
-let compared facts left right = if union_tag_compared facts left right then Compared Value_kind.Integer else compared_kinds (arm_kind facts left) (arm_kind facts right)
+let compared facts ~operator left right = if union_tag_compared facts ~operator left right then Compared Value_kind.Integer else compared_kinds (arm_kind facts left) (arm_kind facts right)

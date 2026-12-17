@@ -178,13 +178,13 @@ and plain_expression facts own ~at (e : expression) =
           let tag_side side = match side with Member { receiver; key = "tag"; _ } when Node_kinds.tag_read_union facts side <> None -> Some receiver | _ -> None in
           let walked side =
             match tag_side side with
-            | Some receiver when Node_kinds.union_tag_compared facts left right -> object_read facts own ~at receiver (Some position)
+            | Some receiver when Node_kinds.union_tag_compared facts ~operator left right -> object_read facts own ~at receiver (Some position)
             | _ -> expression facts own ~at side
           in
           walked left;
           walked right;
           if Node_kinds.is_comparison operator && operator <> Strict_equal && operator <> Strict_not_equal
-             && Node_kinds.compared facts left right = Node_kinds.Never_equal then
+             && Node_kinds.compared facts ~operator left right = Node_kinds.Never_equal then
             refuse "an order compared between values of kinds that are never equal" (Some position);
           let is_boxed side : bool =
             match Node_kinds.natural facts side with

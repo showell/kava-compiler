@@ -110,6 +110,9 @@ let () =
     "a union's tag used as a string (compare it with a written tag, `u.tag === \"A\"`)";
   check_text "a tag in a template" (outcome (fit ^ k ^ "console.log(`${k.tag}`);\n"))
     "a union's tag used as a string (compare it with a written tag, `u.tag === \"A\"`)";
+  check_text "a tag ordered is kava's refusal, never the lowering's crash"
+    (outcome (fit ^ k ^ "console.log(k.tag < \"Zebra\");\n"))
+    "kava refused: type: wrong: `k.tag < \"Zebra\"` orders a union's tag, which names a variant and has no order of its own: compare a tag with `===` or `!==`, not `<` (line 3, column 13)";
   check_text "near miss: a tag compared either way round" (outcome (fit ^ k ^ "console.log(\"Prefix\" !== k.tag);\n")) "compiled";
   check_text "one field name, two types across the variants"
     (outcome "type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: number };\nfunction f(t: T): number {\n  return t.tag === \"A\" ? toNumber(t.n) : t.n;\n}\nconsole.log(f({ tag: \"B\", n: 1.5 }));\n")

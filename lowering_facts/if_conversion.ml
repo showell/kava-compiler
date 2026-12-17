@@ -95,7 +95,7 @@ let rec is_light facts census ~(budget : budget) ~constant_kind (e : expression)
   | Binary { operator; left; right; position; _ } ->
       light left && light right && every_check_elided census position (Some operator)
       && (if Node_kinds.is_comparison operator then
-            (match Node_kinds.compared facts left right with Compared kind -> is_scalar (Some kind) | Never_equal -> false)
+            (match Node_kinds.compared facts ~operator left right with Compared kind -> is_scalar (Some kind) | Never_equal -> false)
           else
             match operator with
             | Add | Subtract | Multiply -> (match Node_kinds.natural facts e with Some (Integer | Number) | None -> true | Some _ -> false)

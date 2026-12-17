@@ -953,13 +953,15 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
     | Some left_code, Some right_code when State.is_typed_code state -> Typeof_answers.missed ~operator left_code right_code
     | _ -> None
   in
+  let tag_read operand = match operand_code operand with Some (Member { key = "tag"; position; _ }) -> Hashtbl.find_opt state.tag_reads position.offset | _ -> None in
   let union_compare : string option =
     match (operator, left_known, right_known) with
     | (Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal), Declared (Union _), _
     | (Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal), _, Declared (Union _) ->
       Some (Typing_texts.union_compared_refusal ~text:(text ()))
+    | (Less | Less_or_equal | Greater | Greater_or_equal), _, _ when tag_read left <> None || tag_read right <> None ->
+      Some (Typing_texts.union_tag_ordered_refusal ~text:(text ()) ~operator)
     | (Strict_equal | Strict_not_equal), _, _ -> (
-      let tag_read operand = match operand_code operand with Some (Member { key = "tag"; position; _ }) -> Hashtbl.find_opt state.tag_reads position.offset | _ -> None in
       let written operand = match operand_code operand with Some (Text tag) -> Some tag | _ -> None in
       let pair =
         match (tag_read left, written right, tag_read right, written left) with

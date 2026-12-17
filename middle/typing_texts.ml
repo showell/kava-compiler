@@ -693,3 +693,8 @@ let union_field_extra_refusal ~tag ~key (union : Kava_types.union) =
 
 let union_taken_apart_refusal (union : Kava_types.union) =
   Refusal_kinds.said Unbuilt (Printf.sprintf "a pattern taking a `%s` apart isn't built: read its fields by name, after a test of its tag" union.name)
+
+let union_tag_ordered_refusal ~text ~operator =
+  Refusal_kinds.said Wrong
+    (Printf.sprintf "`%s` orders a union's tag, which names a variant and has no order of its own: compare a tag with `===` or `!==`, not `%s`" text
+       (Expression_text.operator_spelling operator))
