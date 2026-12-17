@@ -1,0 +1,17 @@
+// Scalar replacement beside the string counts (the code review's finding 3):
+// a record whose string field is only ever given constants is replaced (its
+// fields are locals, the constants never counted); one given a new string
+// is kept an object, its field counted. Both run under the poisoned free.
+type Q = { name: string, n: i64 };
+function main(): void {
+  let total: i64 = 0;
+  for (let i: i64 = 0; i < 20000; i++) {
+    const q: Q = { name: "q", n: i };
+    if (i % 2 === 0) q.name = "even";
+    total = total + q.name.length + q.n;
+    const r: Q = { name: "r" + i, n: 1 };
+    total = total + r.name.length + r.n;
+  }
+  console.log(total);
+}
+main();

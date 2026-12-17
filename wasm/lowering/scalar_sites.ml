@@ -37,6 +37,7 @@ type walk = {
   mutable order : Binding.t list;  (* every object binding met, newest first *)
   literals : literal Physical.t;
   mutable literal_order : expression list;  (* newest first *)
+  field_values : (string * expression) list B.t;  (* each named object's field stores: the key and the value given *)
 }
 
 let is_object (facts : Program_facts.t) binding : bool =
@@ -102,7 +103,17 @@ let rec expression w (e : expression) =
   | Name (_, Local { binding; _ }, _) -> if is_object w.facts binding then refuse w binding
   | Object_lit _ -> literal_met w e ~is_bound:false; List.iter (expression w) (children e)
   | Member { receiver; key; _ } -> received w receiver key
-  | Assign { target = To_member (receiver, key); value; _ } -> received w receiver key; expression w value
+  | Assign { target = To_member (receiver, key); value; operator; _ } ->
+      (* A value given to a field of a named object (Set), or changed in
+         place (`b.k += x`, never a constant), kept for the string fields'
+         rule below. *)
+      (match receiver with
+       | Name (_, Local { binding; _ }, _) ->
+           let given = match operator with Set -> value | Combine _ | Logically _ -> e in
+           B.replace w.field_values binding ((key, given) :: Option.value ~default:[] (B.find_opt w.field_values binding))
+       | _ -> ());
+      received w receiver key;
+      expression w value
   | Update { target = To_member (receiver, key); _ } -> received w receiver key
   | Assign { target = To_name (_, Local { binding; _ }, _); value; _ } ->
       (* An assignment used as a value: its object is a value here. *)
@@ -192,7 +203,7 @@ let rec names_any group (e : expression) : bool =
 let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) : t =
   let w =
     { facts; owner = "_start"; depth = 0; nested = 0; sources = B.create 32; refused = B.create 32; keys_used = B.create 32; seen = B.create 32;
-      order = []; literals = Physical.create 32; literal_order = [] }
+      order = []; literals = Physical.create 32; literal_order = []; field_values = B.create 32 }
   in
   List.iter
     (fun (f : Program_facts.top_function) ->
@@ -233,16 +244,30 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
       let is_other : bool = List.exists (function From_other -> true | From_site _ | From_name _ -> false) sources in
       (* An owner's literal is never replaced (Owned_frees): its release walks
          the record's fields, which a replaced literal keeps in locals. *)
-      (* In a module that counts strings (String_counts), a record with a
-         string field is never replaced: its fields would be locals that
-         hold strings no scope drops. *)
-      let has_text_field b : bool =
-        counted
-        && (match Program_facts.binding_kind facts b with
-            | Some (Value_kind.Object fields) -> List.exists (fun (_, shape) -> shape = Kava_types.Text) fields
-            | _ -> false)
+      (* In a module that counts strings (String_counts), a record whose
+         string field is given anything but a constant is never replaced:
+         its field would be a local holding a counted string no scope drops.
+         A constant needs no count (the code review's finding 3). *)
+      let is_constant (v : expression) : bool = match v with Text _ | Template (_, [], _) -> true | _ -> false in
+      let text_keys b =
+        match Program_facts.binding_kind facts b with
+        | Some (Value_kind.Object fields) -> List.filter_map (fun (k, shape) -> if shape = Kava_types.Text then Some k else None) fields
+        | _ -> []
       in
-      let is_refused : bool = List.exists (fun b -> B.mem w.refused b || is_owner b || has_text_field b) group_list in
+      let has_counted_text_field b : bool =
+        counted
+        &&
+        let keys = text_keys b in
+        keys <> []
+        && (List.exists
+              (fun s ->
+                match s with
+                | Object_lit parts -> List.exists (function Field { key; value } -> List.mem key keys && not (is_constant value) | Object_spread _ -> true) parts
+                | _ -> true)
+              sites
+           || List.exists (fun (k, v) -> List.mem k keys && not (is_constant v)) (Option.value ~default:[] (B.find_opt w.field_values b)))
+      in
+      let is_refused : bool = List.exists (fun b -> B.mem w.refused b || is_owner b || has_counted_text_field b) group_list in
       match sites with
       | [ s ] when not (is_other || is_refused) -> (
           let l = Physical.find w.literals s in

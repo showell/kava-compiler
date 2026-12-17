@@ -121,6 +121,7 @@ strings-counted-append-holding.kava
 strings-counted-churn.kava
 strings-counted-conditional.kava
 strings-counted-risky-use.kava
+strings-counted-scalar-fields.kava
 strings-counted-share-then-drop.kava
 strings-counted-split-item.kava
 strings-counted-temporaries.kava

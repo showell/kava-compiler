@@ -241,6 +241,7 @@ oracles/wasm/extra/strings-counted-append-holding.kava	2 traps: 1 checked, 0 kep
 oracles/wasm/extra/strings-counted-churn.kava	9 traps: 7 checked, 0 kept, 2 elided
 oracles/wasm/extra/strings-counted-conditional.kava	5 traps: 2 checked, 0 kept, 3 elided
 oracles/wasm/extra/strings-counted-risky-use.kava	2 traps: 1 checked, 0 kept, 1 elided
+oracles/wasm/extra/strings-counted-scalar-fields.kava	6 traps: 4 checked, 0 kept, 2 elided
 oracles/wasm/extra/strings-counted-share-then-drop.kava	14 traps: 13 checked, 0 kept, 1 elided
 oracles/wasm/extra/strings-counted-split-item.kava	3 traps: 2 checked, 0 kept, 1 elided
 oracles/wasm/extra/strings-counted-temporaries.kava	10 traps: 9 checked, 0 kept, 1 elided
