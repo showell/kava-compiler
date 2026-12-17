@@ -96,6 +96,23 @@ let br_table code labels default =
   let depths = Array.map (branch_depth code "br_table") labels in
   push code (Wasm_instr.Br_table (depths, branch_depth code "br_table" default))
 
+(* Spans (code.mli). A rewind may not drop a block's opening or closing:
+   the open blocks' records would no longer match the code. *)
+let length code = code.count
+
+let span code ~start ~stop =
+  if start < 0 || stop < start || stop > code.count then invalid_arg "Code.span: not a span of the code";
+  Array.sub code.instructions start (stop - start)
+
+let rewind code start =
+  if start < 0 || start > code.count then invalid_arg "Code.rewind: not a place in the code";
+  for i = start to code.count - 1 do
+    match code.instructions.(i) with
+    | Block _ | Loop _ | If _ | Else | End -> invalid_arg "Code.rewind: the span opens or closes a block"
+    | _ -> ()
+  done;
+  code.count <- start
+
 let instructions code =
   if code.depth > 0 then invalid_arg (Printf.sprintf "Code.instructions: %d blocks are still open" code.depth);
   Array.sub code.instructions 0 code.count

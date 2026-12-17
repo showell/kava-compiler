@@ -1,0 +1,24 @@
+// Conditionals If_conversion lowers without a branch
+// (wasm/lowering/if_conversion.ml), each on both of its paths: two
+// locals, an integer's 1 and 0 and 0 and 1, a number's NaN arm, a -0 arm,
+// an integer beside a number, a boolean's comparison, an inlined copy's
+// constant, a boolean item and a record's field.
+type Cell = { on: boolean, size: i64 };
+function pick(t: boolean, x: i64, y: i64): i64 { return t ? x : y; }
+function carry(s: i64): i64 { return s >= 10 ? 1 : 0; }
+function notcarry(s: i64): i64 { return s >= 10 ? 0 : 1; }
+function half(t: boolean, a: number): number { return t ? a * 0.5 : NaN; }
+function signed(t: boolean): number { return 1 / (t ? -0 : 1); }
+function less(t: boolean, x: i64, y: i64): boolean { return t ? x < y : false; }
+function scaled(k: i64, z: i64): i64 { return z > 3 ? k : z; }
+function both(t: boolean): void {
+  const a: i64 = 3;
+  console.log(pick(t, 3, 4), carry(t ? 12 : 7), notcarry(t ? 12 : 7), half(t, 5), signed(t), less(t, 1, 2), t ? a : 1.5);
+}
+both(true);
+both(false);
+console.log(scaled(5, 9), scaled(5, 2));
+const flags: boolean[] = [true, false];
+console.log(flags[0] ? 1 : 0, flags[1] ? 1 : 0);
+const cell: Cell = { on: true, size: 2 };
+console.log(cell.on ? cell.size : 0);

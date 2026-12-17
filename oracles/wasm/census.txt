@@ -142,6 +142,8 @@ oracles/wasm/extra/exports-arrays.kava	5 traps: 4 checked, 1 kept, 0 elided
 oracles/wasm/extra/exports-integers.kava	5 traps: 3 checked, 2 kept, 0 elided
 oracles/wasm/extra/exports-numbers.kava	1 traps: 0 checked, 1 kept, 0 elided
 oracles/wasm/extra/for-of-written.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/extra/if-conversion-arms.kava	2 traps: 2 checked, 0 kept, 0 elided
+oracles/wasm/extra/if-conversion-test-traps.kava	2 traps: 2 checked, 0 kept, 0 elided
 oracles/wasm/extra/inline-constant-kinds.kava	14 traps: 13 checked, 1 kept, 0 elided
 oracles/wasm/extra/inline-global-arguments.kava	3 traps: 3 checked, 0 kept, 0 elided
 oracles/wasm/extra/inline-labelled-loops.kava	19 traps: 19 checked, 0 kept, 0 elided

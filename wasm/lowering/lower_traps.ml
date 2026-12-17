@@ -55,6 +55,19 @@ let census_of_traps ~messages (traps : Trap.t list) =
 let found census (position : Lexer.source_position) ~is_wanted =
   List.find_opt (fun (trap : Trap.t) -> is_wanted trap.operation) (Hashtbl.find_all census.by_offset position.offset)
 
+(* Every trap kava proved at [position], whatever its operation. *)
+let traps_at census (position : Lexer.source_position) = Hashtbl.find_all census.by_offset position.offset
+
+(* Whether [trap]'s check is written where it is met, at the binary
+   [operator] (None: a negation, a step, a conversion, an item): false only
+   for a check that can't fire and is elided (Small_products' products).
+   The one home of that answer: Lower.binary_applied writes by it and
+   If_conversion reads it, so an elision added here reaches both. *)
+let is_written small_products (trap : Trap.t) (operator : Ast.binary_operator option) =
+  match trap.operation, operator with
+  | Integer_trap (Overflow, integer_type), Some Multiply -> not (Small_products.is_small small_products trap.position integer_type)
+  | _ -> true
+
 (* A trap's outcome, recorded where its check is written. Inside an
    inlined copy (copying above 0) the callee's traps are met again: each
    copy's outcome goes to [copied], never to the census, and counted

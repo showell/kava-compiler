@@ -171,6 +171,15 @@
  (libraries wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; If_conversion (wasm/lowering/if_conversion.ml): each converted shape
+; beside its near miss, by the instructions of a compiled plant. It prints
+; `WASM IF CONVERSION: N of N cases`.
+(test
+ (name test_wasm_if_conversion)
+ (modules test_wasm_if_conversion)
+ (libraries wasm_lowering wasm_backend)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and
 ; the counter's own rules. It prints `COUNTER: N of N cases`.
 (test

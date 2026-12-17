@@ -1,0 +1,8 @@
+// A conditional whose test traps: the item read's trap, at the test,
+// before either arm runs (If_conversion converts the arms, never the test).
+const xs: i64[] = [1, 2];
+let i: i64 = 0;
+while (i < 3) {
+  console.log(xs[i] > 1 ? 1 : 0);
+  i = i + 1;
+}

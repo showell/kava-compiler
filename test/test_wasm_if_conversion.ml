@@ -1,0 +1,91 @@
+(* If_conversion (wasm/lowering/if_conversion.ml): each converted shape
+   beside its near miss that must stay a branch, held by the instructions
+   of the plant's function f: its selects, its ifs and the test's own
+   widenings (a near miss's trap check adds its own if and i32.or). The runs (NaN, -0 and mixed arms, a guard whose right side
+   would trap, a test that traps) are oracles/wasm/extra's if-conversion
+   plants. Its line: `WASM IF CONVERSION: N of N cases`. *)
+
+open Wasm_backend
+open Wasm_lowering
+
+let failures = ref 0
+let checks = ref 0
+
+let check what got expected =
+  incr checks;
+  if got <> expected then begin
+    incr failures;
+    Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
+  end
+
+(* What f's body holds: its selects, its ifs, its i64.extend_i32_u, its
+   f64.convert_i32_u, its i32.eqz and its i32.and and i32.or. *)
+let shape text =
+  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~free_body:Listing text with
+  | Compiled c -> (
+      match List.find_opt (fun (code : Wasm_module.code) -> code.code_name = Some "f") c.wasm.codes with
+      | None -> "no f"
+      | Some code ->
+          let count p = Array.fold_left (fun n i -> if p i then n + 1 else n) 0 code.body in
+          let numeric op = count (fun (i : Wasm_instr.t) -> i = Numeric op) in
+          Printf.sprintf "select %d, if %d, extend %d, convert %d, eqz %d, and %d, or %d"
+            (count (fun (i : Wasm_instr.t) -> i = Select))
+            (count (fun (i : Wasm_instr.t) -> match i with If _ -> true | _ -> false))
+            (numeric Numeric_op.I64_extend_i32_u) (numeric Numeric_op.F64_convert_i32_u) (numeric Numeric_op.I32_eqz)
+            (numeric Numeric_op.I32_and) (numeric Numeric_op.I32_or))
+  | Kava_refused why -> "kava refused: " ^ why
+  | Lowering_refused r -> r.what
+
+(* f of [answer] holding [body], over a boolean, integers, numbers, an
+   array, a string and a boolean array, called once and printed. *)
+let plant ?(before = "") answer body =
+  before ^ "function g(): i64 { console.log(\"g\"); return 7; }\n"
+  ^ "function f(t: boolean, x: i64, y: i64, a: number, b: number, xs: i64[], s: string, bs: boolean[]): " ^ answer ^ " {\n" ^ body ^ "\n}\n"
+  ^ "function main(): void { console.log(f(xs0() > 1, 3, 4, 1.5, 2.5, [1, 9, 4], \"a\", [true, false])); }\n"
+  ^ "function xs0(): i64 { return 2; }\nmain();"
+
+let none = "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 0"
+
+let () =
+  check "two locals: a select"
+    (shape (plant "i64" "return t ? x : y;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: an arm calls: a branch"
+    (shape (plant "i64" "return t ? g() : y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: an arm reads an item (its bounds check): a branch"
+    (shape (plant "i64" "return t ? xs[5] : y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "an integer's 1 and 0: the test widened"
+    (shape (plant "i64" "return x >= y ? 1 : 0;")) "select 0, if 0, extend 1, convert 0, eqz 0, and 0, or 0";
+  check "an integer's 0 and 1: the test negated, widened"
+    (shape (plant "i64" "return x >= y ? 0 : 1;")) "select 0, if 0, extend 1, convert 0, eqz 1, and 0, or 0";
+  check "a number's 1 and 0: the test converted"
+    (shape (plant "number" "return a < b ? 1 : 0;")) "select 0, if 0, extend 0, convert 1, eqz 0, and 0, or 0";
+  check "a boolean's true and false: the test itself"
+    (shape (plant "boolean" "return x < y ? true : false;")) none;
+  check "near miss: 2 and 0 are no test's: a select"
+    (shape (plant "i64" "return x >= y ? 2 : 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: an integer sum (its overflow check): a branch"
+    (shape (plant "i64" "return t ? x + 1 : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 1";
+  check "near miss: an integer's negation (its check): a branch"
+    (shape (plant "i64" "return t ? -x : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 1";
+  check "near miss: a sum inside a product (the inner check): a branch"
+    (shape (plant "i64" "return t ? (x + y) * 2 : 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 1";
+  check "a product of numbers: a select"
+    (shape (plant "number" "return t ? a * 2.5 : b;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "a product Small_products bounds (its check elided): a select"
+    (shape (plant ~before:"const BASE: i64 = 10000000;\n" "i64" "let c: i64 = 0; c = t ? 1 : 0; return t ? c * BASE : y;"))
+    "select 1, if 0, extend 1, convert 0, eqz 0, and 0, or 0";
+  check "an integer beside a number: a select, the integer widened"
+    (shape (plant "i64" "console.log(t ? x : 0.5); return 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "a comparison and false: a select of booleans"
+    (shape (plant "boolean" "return t ? x < y : false;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: strings: a branch"
+    (shape (plant "string" "return t ? s : \"b\";")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: past the instruction budget: a branch"
+    (shape (plant "number" "return t ? a * b * a * b - a : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "an inlined copy's constant parameter as an arm: a select in f"
+    (shape (plant ~before:"function h(k: i64, z: i64): i64 { return z > 3 ? k : z; }\n" "i64" "return h(5, x);"))
+    "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+  check "near miss: a division (another lane's): a branch"
+    (shape (plant "number" "return t ? a / b : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+  Printf.printf "WASM IF CONVERSION: %d of %d cases\n" (!checks - !failures) !checks;
+  if !failures > 0 then exit 1

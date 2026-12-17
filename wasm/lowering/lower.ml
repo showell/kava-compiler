@@ -262,6 +262,10 @@ let kept_recorded ctx position =
   | Some trap -> Lower_traps.kept ctx.shared.census trap
   | None -> ()
 
+(* An inlined copy's parameter read as its call's literal (Inlining's
+   Constant): its kind; None for any other binding. *)
+let constant_kind ctx binding = Option.map snd (B.find_opt ctx.constants binding)
+
 let binding_kind_known ctx binding =
   match Program_facts.binding_kind ctx.shared.facts binding with
   | Some kind -> kind
@@ -380,8 +384,7 @@ let binary_applied ctx (kind : Value_kind.t) operator ~position ~is_wanted =
   if Node_kinds.is_bitwise operator then bitwise ctx operator
   else
   match (match kind with I64 -> trap_found ctx position ~is_wanted | _ -> None) with
-  | Some ({ operation = Integer_trap (Overflow, integer_type); _ } as trap)
-    when operator = Multiply && Small_products.is_small ctx.shared.facts.small_products position integer_type ->
+  | Some trap when not (Lower_traps.is_written ctx.shared.facts.small_products trap (Some operator)) ->
       Lower_traps.product_elided (emitter ctx) ctx.shared.census trap
   | Some trap -> Lower_traps.binary_checked (emitter ctx) ctx.shared.census trap operator
   | None ->
@@ -919,14 +922,43 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
        | Nullish -> invalid_arg "Lower: `??`");
       Code.end_ ctx.code label;
       Some Value_kind.Boolean_i32
+  (* If_conversion plans the form: the test's own 0 or 1, a select of
+     both arms, or the branch. *)
   | Conditional (test, yes, no) ->
       tested ctx test;
       let kind = kind_or ~hint (Node_kinds.natural facts e) in
-      let label = Code.if_ ctx.code (Block_type.Value (Value_kind.value_type kind)) in
-      known ctx ~kind yes;
-      Code.else_ ctx.code label;
-      known ctx ~kind no;
-      Code.end_ ctx.code label;
+      let branched ~yes ~no =
+        let label = Code.if_ ctx.code (Block_type.Value (Value_kind.value_type kind)) in
+        yes ();
+        Code.else_ ctx.code label;
+        no ();
+        Code.end_ ctx.code label
+      in
+      let lowered_arm arm () = known ctx ~kind arm in
+      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~kind e with
+       | Branch -> branched ~yes:(lowered_arm yes) ~no:(lowered_arm no)
+       | Integer_of_test { negated } -> (
+           if negated then numeric ctx Numeric_op.I32_eqz;
+           match kind with
+           | I64 -> numeric ctx Numeric_op.I64_extend_i32_u
+           | F64 -> numeric ctx Numeric_op.F64_convert_i32_u
+           | Boolean_i32 -> ()
+           | Text_boxed | Array_boxed _ | Object_boxed _ -> failwith "kava bug: If_conversion planned a boxed conditional")
+       | Selected -> (
+           let before = Code.length ctx.code in
+           let t = new_typed_local ctx Value_type.I32 in
+           local_set ctx t;
+           let start = Code.length ctx.code in
+           known ctx ~kind yes;
+           let middle = Code.length ctx.code in
+           known ctx ~kind no;
+           let stop = Code.length ctx.code in
+           match If_conversion.span_checked (Code.span ctx.code ~start ~stop) with
+           | Converted -> local_get ctx t; add ctx Wasm_instr.Select
+           | Too_costly ->
+               let yes_span = Code.span ctx.code ~start ~stop:middle and no_span = Code.span ctx.code ~start:middle ~stop in
+               Code.rewind ctx.code before;
+               branched ~yes:(fun () -> Array.iter (add ctx) yes_span) ~no:(fun () -> Array.iter (add ctx) no_span)));
       Some kind
   (* Math's methods at the kind typing proved their answer (the call's
      site): an integer's when every argument is one and the method keeps

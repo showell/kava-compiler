@@ -37,6 +37,15 @@ val br_if : t -> Label.t -> unit
 (* The label for each index, then the label for an index past them. *)
 val br_table : t -> Label.t array -> Label.t -> unit
 
+(* Spans, for a choice made after the code is written (If_conversion):
+   the count of instructions so far; the instructions from [start] to
+   [stop]; and a rewind to [start], invalid_arg when the dropped span opens
+   or closes a block. A span rewound is written again through add. These
+   cost the span's length. *)
+val length : t -> int
+val span : t -> start:int -> stop:int -> Wasm_instr.t array
+val rewind : t -> int -> unit
+
 (* The body so far, every block closed; the body's own end is the
    encoder's. *)
 val instructions : t -> Wasm_instr.t array

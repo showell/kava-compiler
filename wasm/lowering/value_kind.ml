@@ -9,6 +9,11 @@
    that rule; every other
    shape has no kind yet and is refused by Lower_refusals before lowering. *)
 
+(* A Boolean_i32 is always exactly 0 (false) or 1 (true): every producer
+   (a literal, a comparison, `!`, a boolean item or field as stored, the
+   runtime's equal and compare tests) writes one of the two. The one home of
+   that rule; truth passes a boolean through unchanged, and If_conversion's
+   i32.and, i32.or and widened test rely on it. *)
 type t = F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed of Kava_types.shape | Object_boxed of (string * Kava_types.shape) list
 
 (* A record's fields list, by its physical identity, held weakly: typing
