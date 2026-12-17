@@ -129,8 +129,10 @@ let most_instructions = 6
 
 (* The most hot instructions one guarded read runs on every path, its
    receiver and key included: measured against squares' two reads
-   (study-squares v_bl2safe), each of which writes exactly this many. *)
-let most_guarded_instructions = 22
+   (study-squares v_bl2safe), each of which writes exactly this many (a
+   local array and a local index: 2 + 2 for them, 7 for the guarded check,
+   6 for the item's address, 4 for the redirect and the load). *)
+let most_guarded_instructions = 21
 
 type span_verdict = Converted | Too_costly
 
@@ -145,37 +147,53 @@ let is_forbidden (instruction : Wasm_instr.t) : bool =
       true
   | _ -> false
 
+(* Of an item's address: anything is_forbidden refuses but a load (today
+   the items' address, read from the array's record). *)
+let is_forbidden_in_address (instruction : Wasm_instr.t) : bool =
+  match instruction with Load _ -> false | _ -> is_forbidden instruction
+
 (* The verdict on what Lower wrote for the light parts, from the code's
    position [at]; a forbidden instruction there is kava's bug (the header).
-   With [guarded], what Lower_traps.item_read_guarded wrote inside the
-   span: it must lie inside it and be exactly what the emitter wrote; it is
-   exempt from the scan, and its cold trap call from the count. *)
+   With [guarded], the positions Lower_traps.item_read_guarded reported:
+   they must be in order and inside the span (so the exemption covers only
+   what the emitter wrote, between the positions it took as it wrote). The
+   read's own instructions are exempt from the scan; the item's address in
+   it, Lower's, is scanned with only a load allowed; the cold trap call is
+   left out of the count. *)
 let span_checked ?(guarded : Lower_traps.guarded_read option) ~at (span : Wasm_instr.t array) =
   let length = Array.length span in
-  let scanned i = match guarded with Some g -> i + at < g.start || i + at >= g.stop | None -> true in
   (match guarded with
    | Some g ->
-       if not (at <= g.start && g.start <= g.cold_start && g.cold_start <= g.cold_stop && g.cold_stop <= g.stop && g.stop <= at + length
-               && Array.sub span (g.start - at) (g.stop - g.start) = g.written)
-       then failwith "kava bug: If_conversion: the guarded read's span is not what Lower_traps wrote"
+       if not (at <= g.start && g.start <= g.cold_start && g.cold_start <= g.cold_stop && g.cold_stop <= g.address_start
+               && g.address_start <= g.address_stop && g.address_stop <= g.stop && g.stop <= at + length)
+       then failwith "kava bug: If_conversion: the guarded read's positions are out of order or outside the span"
    | None -> ());
+  let forbidden i =
+    let p = i + at in
+    match guarded with
+    | Some g when p >= g.address_start && p < g.address_stop -> is_forbidden_in_address
+    | Some g when p >= g.start && p < g.stop -> fun _ -> false
+    | _ -> is_forbidden
+  in
   Array.iteri
     (fun i instruction ->
-      if scanned i && is_forbidden instruction then failwith "kava bug: If_conversion: a light part lowered to an instruction that can trap, call, touch memory or branch")
+      if forbidden i instruction then failwith "kava bug: If_conversion: a light part lowered to an instruction that can trap, call, touch memory or branch")
     span;
   match guarded with
   | None -> if length > most_instructions then Too_costly else Converted
   | Some g -> if length - (g.cold_stop - g.cold_start) > most_guarded_instructions then Too_costly else Converted
 
-(* What Lower writes for an `if` statement: Step_by_test for `if (c) x++`
+(* What Lower writes for an `if` statement: Test_added for `if (c) x++`
    or `if (c) x--` with no else, x an integer binding in a wasm local
    ([is_wasm_local]); Step_branch otherwise. c may be anything: it is
    evaluated once, fully, before x is read, as the branch form evaluates
    it, so the converted form matches the branch form even when c calls,
    traps or has side effects (and nothing c runs can write a wasm local of
-   this function). A number's step stays a branch (`x + 0` turns -0 into
+   this function). Even a c that could write x (a closure, if one is ever
+   accepted) is fine, since x is read after c in both forms. A number's
+   step stays a branch (`x + 0` turns -0 into
    0). *)
-type step_plan = Step_branch | Step_by_test
+type step_plan = Step_branch | Test_added
 
 let planned_step facts ~constant_kind ~is_wasm_local (s : statement) =
   match s with
@@ -183,5 +201,5 @@ let planned_step facts ~constant_kind ~is_wasm_local (s : statement) =
     when constant_kind binding = None
          && Program_facts.binding_kind facts binding = Some I64
          && is_wasm_local binding ->
-      Step_by_test
+      Test_added
   | _ -> Step_branch

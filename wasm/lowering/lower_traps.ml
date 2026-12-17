@@ -320,11 +320,13 @@ let item_checked e census (trap : Trap.t) ~array ~index =
    | _ -> failwith "lowering bug: an item check on a trap of no item read or store");
   trapped_when e message
 
-(* The positions in the code of what item_read_guarded wrote, and the
-   instructions themselves: the whole read from [start] to [stop], and in
-   it the cold trap call from [cold_start] (its if) to [cold_stop] (past its
-   end). If_conversion exempts exactly that span from its scan. *)
-type guarded_read = { start : int; stop : int; cold_start : int; cold_stop : int; written : Wasm_instr.t array }
+(* The positions in the code of what item_read_guarded wrote: the whole
+   read from [start] to [stop], and in it the cold trap call from
+   [cold_start] (its if) to [cold_stop] (past its end) and the item's
+   address, its caller's, from [address_start] to [address_stop].
+   If_conversion exempts the read's own instructions from its scan and
+   scans the address's. *)
+type guarded_read = { start : int; stop : int; cold_start : int; cold_stop : int; address_start : int; address_stop : int }
 
 (* A boolean item's read under the i32 guard in local [guard] (If_conversion's
    Guarded_read, `g && a[i]`): the item check of [trap], as item_checked
@@ -350,13 +352,15 @@ let item_read_guarded e census (trap : Trap.t) ~guard ~array ~index ~address ~lo
   let cold_start = Code.length e.code in
   trapped_when e message;
   let cold_stop = Code.length e.code in
+  let address_start = Code.length e.code in
   address ();
+  let address_stop = Code.length e.code in
   i32_const e 0;
   local_get e guard;
   add e Wasm_instr.Select;
   add e (Wasm_instr.Load load);
   let stop = Code.length e.code in
-  { start; stop; cold_start; cold_stop; written = Code.span e.code ~start ~stop }
+  { start; stop; cold_start; cold_stop; address_start; address_stop }
 
 (* Which kinds the lowering checks, the one allow-list Lower_refusals reads:
    any other trap refuses its program. *)

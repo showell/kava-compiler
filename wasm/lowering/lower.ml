@@ -277,16 +277,28 @@ let binding_kind_known ctx binding =
 
 type place = Local_place of int * Value_kind.t | Global_place of int * Value_kind.t
 
+(* Whether [binding] lives in a global (place_of_binding's Global_place),
+   asked without placing it: not a local yet, top-level, and not one the
+   start function owns. *)
+let is_global_binding ctx binding : bool =
+  (not (B.mem ctx.locals binding))
+  && B.mem ctx.shared.facts.top_level binding
+  &&
+  let is_start_own : bool =
+    match ctx.shared.frees with
+    | Some frees -> ctx.is_start && not (Escapes.is_named_by_a_function frees.escapes binding)
+    | None -> false
+  in
+  not is_start_own
+
+(* A step's own trap (`x++`, `x--`): the one test for it. *)
+let is_stepped_trap (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false
+
 let place_of_binding ctx binding =
   match B.find_opt ctx.locals binding with
   | Some (index, kind) -> Local_place (index, kind)
   | None ->
-      let is_start_own : bool =
-        match ctx.shared.frees with
-        | Some frees -> ctx.is_start && not (Escapes.is_named_by_a_function frees.escapes binding)
-        | None -> false
-      in
-      if B.mem ctx.shared.facts.top_level binding && not is_start_own then (
+      if is_global_binding ctx binding then (
         match B.find_opt ctx.shared.globals binding with
         | Some (index, kind) -> Global_place (index, kind)
         | None ->
@@ -1167,6 +1179,12 @@ and walked_dropped ctx e =
    comes through here: an operand, an argument, a declaration, an
    assignment, a returned value, an item and a field. Any other kind is
    kava's bug. *)
+and known ctx ~kind e =
+  match value ctx ~hint:kind e, kind with
+  | Some k, _ when Value_kind.equal k kind -> ()
+  | Some Value_kind.I64, Value_kind.F64 -> numeric ctx Numeric_op.F64_convert_i64_s
+  | _ -> failwith "kava bug: an operand's kind is not its operation's"
+
 (* `l && a[k]`'s right side, If_conversion's Guarded_read, with l's i32 on
    the stack: l kept in a local as the guard, a and k into locals, the read
    under the guard (Lower_traps.item_read_guarded: its check fires exactly
@@ -1201,12 +1219,6 @@ and guarded_read ctx right =
       | Converted -> numeric ctx Numeric_op.I32_and
       | Too_costly -> failwith "kava bug: If_conversion: a guarded read past its budget (its shape bounds it)")
   | _ -> failwith "kava bug: If_conversion planned a guarded read of no item"
-
-and known ctx ~kind e =
-  match value ctx ~hint:kind e, kind with
-  | Some k, _ when Value_kind.equal k kind -> ()
-  | Some Value_kind.I64, Value_kind.F64 -> numeric ctx Numeric_op.F64_convert_i64_s
-  | _ -> failwith "kava bug: an operand's kind is not its operation's"
 
 (* An array literal of [kind]: a new array of its count of items (the
    runtime's new, which sets the length), then each item's value, in
@@ -1607,9 +1619,8 @@ let statement_expression ctx (e : expression) =
       | Logically _ -> invalid_arg "Lower: a logical assignment")
   | Update { target = To_name (_, slot, _); step; position; _ } ->
       let place = place_of_binding ctx (slot_binding slot) in
-      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
       combined ctx place (match step with Increment -> Add | Decrement -> Subtract) (Number (1.0, Lexer.Integer))
-        ~site:None ~position ~is_wanted
+        ~site:None ~position ~is_wanted:is_stepped_trap
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       printed ctx arguments
   | _ -> (
@@ -1703,22 +1714,21 @@ let rec statement ctx (s : statement) =
           | _ -> invalid_arg "Lower: a declaration Lower_refusals refuses")
         declarators
   | Function_declaration _ -> ()
-  (* `if (c) x++` with x an integer local (If_conversion's Step_by_test):
+  (* `if (c) x++` with x an integer local (If_conversion's Test_added):
      c first, then x + c (x - c) with the step's own check, which can fire
      only when c is 1. *)
   | If (test, Expression (Update { target = To_name (_, slot, _); step; position; _ }), Empty)
     when If_conversion.planned_step ctx.shared.facts ~constant_kind:(constant_kind ctx)
-           ~is_wasm_local:(fun b -> match place_of_binding ctx b with Local_place _ -> true | Global_place _ -> false) s
-         = Step_by_test ->
+           ~is_wasm_local:(fun b -> not (is_global_binding ctx b)) s
+         = Test_added ->
       tested ctx test;
       numeric ctx Numeric_op.I64_extend_i32_u;
       let c = new_local ctx Value_kind.I64 in
       local_set ctx c;
       let place = place_of_binding ctx (slot_binding slot) in
-      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
       place_read ctx place;
       local_get ctx c;
-      binary_applied ctx Value_kind.I64 (match step with Increment -> Add | Decrement -> Subtract) ~position ~is_wanted;
+      binary_applied ctx Value_kind.I64 (match step with Increment -> Add | Decrement -> Subtract) ~position ~is_wanted:is_stepped_trap;
       place_written ctx place
   | If (test, yes, no) ->
       tested ctx test;
