@@ -10,8 +10,8 @@
 // `between` from each node's position's direction to its turned axis, and
 // moves every point to the world. The checksum is the sum of every
 // between's four components and every world point's three, times a
-// million, truncated. Every operation is + - * / and Math.sqrt, so it is
-// the Roc program's checksum bit for bit.
+// million, truncated. Every operation is + - * /, Math.sqrt or Math.abs, so
+// it is the Roc program's checksum bit for bit.
 // The sizes are the run's arguments, ROUNDS, NODES and POINTS, in
 // rocco.roc's order, so no compiler knows them before the run; with none,
 // the run is the full size.
@@ -246,7 +246,8 @@ function frame(inout locals: Pose[], inout worlds: Pose[], lent given: Scene, no
 }
 
 // A size from the run's arguments, read whole: `toI64` of a fraction or NaN
-// traps, as Roc's `U64.from_str` crashes. Below 1, Roc crashes with its
+// traps, as Roc's `U64.from_str` crashes (Number also takes `1e3`, `0x10`
+// and spaces, which U64.from_str refuses). Below 1, Roc crashes with its
 // usage line; typed KavaScript can't exit, so the run prints the line and
 // runs no frame (main, below).
 function sizeGiven(place: i64, full: i64): i64 {
