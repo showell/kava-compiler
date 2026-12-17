@@ -212,20 +212,39 @@ and statement_returns_only gives (code : Ast.statement) : bool =
 (* Whether a named function with no result type returns no value: each of
    its `return`s gives none (`return;`) or passes on a call of a function
    that returns none, its `: void` written or found here. A function met
-   again inside its own question returns what its other returns give. *)
+   again inside its own question returns what its other returns give. So
+   the answer is whether no `return` giving a value is reachable through
+   the calls passed on, and each function's is settled once
+   (state.valueless_settled, the x25 review's G1: asked again at each link,
+   a chain of N functions passing a call on cost N^2): a No at once (what
+   it reached stays reachable), a Yes once its question closed having met
+   no question opened before its own (an open one's answer was assumed). *)
 let valueless_asked (state : State.t) (asked : [ `Function of Binding.t | `Body of Ast.statement list ]) : bool =
-  (* The functions whose question is open, a table (the scan-in-walk lint):
-     each added while its returns are asked, removed after. *)
+  (* The functions whose question is open, a table (the scan-in-walk lint),
+     each by its depth: added while its returns are asked, removed after;
+     [earliest], the shallowest open question the walk has met since it was
+     last reset. *)
   let visiting = Hashtbl.create 8 in
+  let earliest = ref max_int in
   let rec valueless variable =
-    Hashtbl.mem visiting variable
-    || match Hashtbl.find_opt state.untyped_bodies variable with
-       | None -> false
-       | Some statements ->
-         Hashtbl.replace visiting variable ();
-         let answer = returns_only gives_none statements in
-         Hashtbl.remove visiting variable;
-         answer
+    match Hashtbl.find_opt state.valueless_settled variable with
+    | Some answer -> answer
+    | None -> (
+      match Hashtbl.find_opt visiting variable with
+      | Some depth -> earliest := min !earliest depth; true
+      | None -> (
+        match Hashtbl.find_opt state.untyped_bodies variable with
+        | None -> false
+        | Some statements ->
+          let depth = Hashtbl.length visiting in
+          let outer = !earliest in
+          earliest := max_int;
+          Hashtbl.replace visiting variable depth;
+          let answer = returns_only gives_none statements in
+          Hashtbl.remove visiting variable;
+          if (not answer) || !earliest >= depth then Hashtbl.replace state.valueless_settled variable answer;
+          earliest := min outer !earliest;
+          answer))
   and gives_none (value : Ast.expression) =
     match value with
     | Undefined -> true
@@ -242,7 +261,8 @@ let is_valueless state variable : bool = valueless_asked state (`Function variab
 
 (* Whether a body with no result type returns no value, as [is_valueless]
    asks of a named function's: the walk's answer for an unnamed one too
-   (a function's own call inside it is met as any other). *)
+   (a function's own call inside it is met as any other); each call it
+   passes on is answered once (state.valueless_settled). *)
 let is_body_valueless state statements : bool = valueless_asked state (`Body statements)
 
 let edits_span (span : Ast.span) : Edits.span = { start = span.start_offset; stop = span.end_offset }

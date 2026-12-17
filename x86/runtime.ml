@@ -195,10 +195,14 @@ let trap =
    call) costs every print a system call, and writing directly costs
    every print one; a handler costs two system calls at the start and
    nothing after, so the buffer stays (the races' speed) and the death
-   stays a plain SIGSEGV. The buffer is whole at every instruction: a
-   byte is stored before rt.out_length counts it, and rt.flush empties it
-   only after its write, where no push can fault; so the handler writes
-   each byte once.
+   stays a plain SIGSEGV. For a fault the program causes (a push past the
+   stack's end), the buffer is whole at the faulting instruction: a byte
+   is stored before rt.out_length counts it, and rt.flush empties it only
+   after its write, where no push can fault; so the handler writes each
+   byte once. A SIGSEGV sent from outside (kill) can land between a write
+   and its emptying and write text twice; no program can cause one (the x25
+   review's G3). A line cut by the overflow inside console.log is printed
+   as far as it got.
 
    rt.guard, the entry's first call: rt.signal_stack made the signal stack
    (sigaltstack), then rt.overflow installed for SIGSEGV (rt_sigaction):

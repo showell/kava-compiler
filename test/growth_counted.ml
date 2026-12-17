@@ -31,6 +31,13 @@ let claimed n =
 let expects ~typed n =
   (if typed then "const a: number = 1;\n" else "const a = 1;\n") ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n"
 
+(* typed's return chain: n functions with no result type, each passing on
+   the next one's call, the last one void (the x25 review's G1). *)
+let return_chain n =
+  "let n: i64 = 0;\n"
+  ^ String.concat "" (List.init (n - 1) (fun i -> Printf.sprintf "function f%d() { return f%d(); }\n" i (i + 1)))
+  ^ Printf.sprintf "function f%d() { n += 1; }\nf0();\nconsole.log(n);\n" (n - 1)
+
 (* The escape analyses' and Lower_refusals' programs (growth_shapes.ml),
    by name. *)
 let shapes =
@@ -39,7 +46,7 @@ let shapes =
       ("nested_contents", nested_contents); ("linked_chain", linked_chain); ("linked_ring", linked_ring); ("wide", wide);
       ("many_params", many_params); ("integer_chain", integer_chain); ("integer_body", integer_body) ]
 
-let probes = "the probes are resolved, claims, typed, escapes:<shape>, refusals:<shape>, wasm:<shape>, x86:<shape>, x86-uninlined:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
+let probes = "the probes are resolved, claims, typed, return_chain, escapes:<shape>, refusals:<shape>, wasm:<shape>, x86:<shape>, x86-uninlined:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
 
 let shape_of name n =
   match List.assoc_opt name shapes with Some make -> make n | None -> failwith ("growth_counted: no shape " ^ name ^ "; " ^ probes)
@@ -106,6 +113,9 @@ let prepared spec =
   | "typed" ->
     let text = expects ~typed:true n in
     (nothing, fun () -> match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error _ -> ())
+  | "return_chain" ->
+    let text = return_chain n in
+    (nothing, fun () -> match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error (refusal : Refusal.t) -> failwith ("growth_counted: kava refused the return chain: " ^ refusal.why))
   | other -> (
     match String.split_on_char ':' other with
     | [ "escapes"; shape ] ->

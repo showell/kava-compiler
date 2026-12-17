@@ -50,6 +50,12 @@ const PROBES = {
   -- one, adds 32 (read 54.8, 37.2 and 42.4 at N = 100, 250 and 500, against
   -- pristine 22.9, 5.3 and 10.4). Catches 11 instructions a pair of expects.
   {name = "typed", n = 150, k_bar_tenths = 150, holds = "read meets each expect once, and the type rules' walk finds each expect's span once (C3; Typing_walk.expect_held)"},
+  -- A chain of functions with no result type, each passing on the next
+  -- one's call (the x25 review's G1). Pristine 40.9 a pair of functions at
+  -- N = 100 (1.0 at 200); the re-walk, each function's void answer asked
+  -- down the chain again at each call and each definition (the settling
+  -- off), read 2095.0. Catches a re-walk a fifth as costly.
+  {name = "return_chain", n = 100, k_bar_tenths = 4000, holds = "each function's void answer is settled once (Typing_walk.is_valueless; state.valueless_settled)"},
   -- The escape analyses (Escapes, Liveness, Pass_reset) on
   -- test/growth_shapes.ml's programs, as test_wasm_escapes.ml holds their
   -- words. The plant for the five shapes of many functions: a hash of every

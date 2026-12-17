@@ -12,9 +12,10 @@
 -- arguments are differences), then runs each executable (no arguments),
 -- what it printed and `[exit <n>]` held to the oracle byte for byte. A run
 -- that ends by a signal or past its guard is a difference, named plainly
--- with no diff (a segfault is X2's deep recursion, Steve 12-17, whose
--- stdout the 64 KiB buffer never flushed; Shale's run names no signal's
--- number). It prints
+-- with no diff (a segfault is X2's deep recursion, Steve 12-17; what it
+-- printed before is flushed by Runtime.guard's handler, so a diff would
+-- be honest, but a signal is a difference whatever it printed; Shale's
+-- run names no signal's number). It prints
 -- `X86 RUNS: r of T run and match; k refused not compiled yet; d differ`
 -- and fails on any difference. The compiling half also holds each
 -- compiled program's trap census to wasm's build of it and counts its
