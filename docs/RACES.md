@@ -107,6 +107,18 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### City against Roc, middle size, on the prod box, both flag sets: provisional (2026-12-17)
+
+kava-compiler eed65f9a; Roc 0.1.0_RC1 (CityRace.roc and city_wasm.roc, byte-identical to roc-js-interpreter's); node v22.23.2; `run_wasm_race.shale race=city size=middle` (1,000 rounds, SIZE 10), a warm-up and 3 rounds, the four runs taking turns. Every run matched its oracle (node's sha256). Modules: roc-wasm 1,292,194 bytes, kava-wasm 74,496.
+
+| flags | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|
+| `--no-liftoff` | 4.22 s (7.8%) | 2.05 s (1.5%) | 51% faster |
+| defaults | 4.81 s (10.4%) | 2.04 s (2.5%) | 58% faster |
+
+- **Per day, start-up set aside:** the small size (30 rounds, one check round, `--no-liftoff`) took roc-wasm 1.31 s and kava-wasm 0.19 s on the same box minutes earlier, so the 970 extra days cost about 3.0 ms a day in roc-wasm and 1.9 ms in kava-wasm: kava about 36% faster a day. The middle verdict above still carries roc-wasm's compile of a 1.29 MB module.
+- **Provisional:** kava-wasm frees nothing across rounds (512 MB at this size; benchmark_races/city/README.md), so the full size (15,000 rounds) waits on the memory work, and the cost of freeing is not yet in kava's time. The README's audit lists every difference, removed or forced; one is not forced (Roc's extra Dict insert per street, which costs Roc) and is held for a decision.
+
 ### Division widths from ranges (A2), measured and not built (2026-12-17, night)
 
 The nibble lane's last planned step would have used range facts to divide in 32 bits (unsigned, no zero test) wherever the operands are proved to fit. Its ceiling was measured first, on the prod box, with a throwaway switch giving the best case (`run_focused_race box=prod` against master 5b807df3, medians of 3, never committed):
