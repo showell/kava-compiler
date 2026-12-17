@@ -36,7 +36,8 @@
 --   and each as-pattern's name ((x :: rest) as all); and each list it
 --   builds by :: in an expression, an accumulator or a path carried down
 --   (each (x :: seen) rest), which, scanned at each step, is the same
---   quadratic;
+--   quadratic; and likewise a fold's accumulator, its function's first
+--   parameter (fold_right's, its last), scanned in its body;
 -- - a for or while loop, a let rec, or an init's function (List.init
 --   (List.length xs) (fun i -> ... List.nth xs i)), whose text holds
 --   List.nth of L: L walked by index.
@@ -106,8 +107,14 @@ const SELF_CHECKS = {
    text = "let m facts =\n  let order = facts.comparator_order in\n  List.iter (fun f -> if List.mem f order then g f) facts.function_order\n"},
   {name = "a fold's scan of its list", refused = true,
    text = "let m xs =\n  List.fold_left (fun acc x -> acc + List.assoc x xs) 0 xs\n"},
-  {name = "near miss: a fold's scan of its accumulator", refused = false,
+  {name = "a fold's scan of its accumulator (the re-review's C)", refused = true,
    text = "let m xs =\n  List.fold_left (fun acc x -> if List.mem x acc then acc else x :: acc) [] xs\n"},
+  {name = "a fold's scan of its accumulator, a pattern", refused = true,
+   text = "let m xs =\n  List.fold_left (fun found (_, a) -> if List.exists (same a) found then found else a :: found) [] xs\n"},
+  {name = "a fold_right's scan of its accumulator", refused = true,
+   text = "let m xs =\n  List.fold_right (fun x acc -> if List.mem x acc then acc else x :: acc) xs []\n"},
+  {name = "near miss: a fold scanning another list", refused = false,
+   text = "let m xs ys =\n  List.fold_left (fun acc x -> if List.mem x ys then x :: acc else acc) [] xs\n"},
   {name = "a piped walk", refused = true,
    text = "let m xs =\n  xs |> List.iter (fun x -> print_int (List.length xs + x))\n"},
   {name = "a walk over the list reversed", refused = true,
@@ -445,6 +452,24 @@ function refused_places(text)
             local walked = closure(lists, aliases)
             for s in scans_in(text, body.at, body.last, aliases) do
               if overlaps(s.names, walked) then places["at" .. s.at] = s.list end
+            end
+          end
+          -- A fold's accumulator is a list built by the walk too, the same
+          -- list whether a fold or a let rec builds it: its first parameter
+          -- (fold_right's, its last), scanned in the body, is refused.
+          if starts_with(m.groups[1], "fold") then
+            local fun_at = next_match_at(text, "fun[ \t\r\n]", body.at)
+            local params = {}
+            if fun_at ~= nil and fun_at < body.last then params = arguments_at(text, fun_at + 3, body.last) end
+            if #params > 0 then
+              local acc = params[1]
+              if starts_with(m.groups[1], "fold_right") then acc = params[#params] end
+              local names = {}
+              for n in all_names(acc.text) do if n ~= "_" then push(names, n) end end
+              local built = closure(names, aliases)
+              for s in scans_in(text, acc.last + 1, body.last, aliases) do
+                if overlaps(s.names, built) then places["at" .. s.at] = s.list end
+              end
             end
           end
         end
