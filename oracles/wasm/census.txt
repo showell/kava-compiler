@@ -125,6 +125,7 @@ oracles/wasm/extra/argv-several.kava	4 traps: 3 checked, 0 kept, 1 elided
 oracles/wasm/extra/array-edges.kava	52 traps: 42 checked, 1 kept, 9 elided
 oracles/wasm/extra/array-empty-typed.kava	4 traps: 2 checked, 1 kept, 1 elided
 oracles/wasm/extra/array-loops-nested.kava	3 traps: 3 checked, 0 kept, 0 elided
+oracles/wasm/extra/array-methods.kava	5 traps: 4 checked, 0 kept, 1 elided
 oracles/wasm/extra/array-store-order.kava	10 traps: 9 checked, 0 kept, 1 elided
 oracles/wasm/extra/array-strings-nested.kava	16 traps: 12 checked, 0 kept, 4 elided
 oracles/wasm/extra/bitwise-edges.kava	1 traps: 1 checked, 0 kept, 0 elided

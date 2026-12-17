@@ -414,6 +414,10 @@ let () =
   plant "a string method's new text used only here is local" "function f(s: string): i64 { const t: string = s.trim(); return t.length; }\nconsole.log(f(\" a \"));" ~owner:"f" Remade "local";
   plant "near miss: a string method's new text returned" "function f(s: string): string { const t: string = s.toUpperCase(); return t; }\nconsole.log(f(\"a\"));" ~owner:"f" Remade "returned";
   plant "a split's array used only here is local" "function f(s: string): i64 { const t: string[] = s.split(\",\"); return t.length; }\nconsole.log(f(\"a,b\"));" ~owner:"f" Split "local";
+  plant "an array's slice used only here is local" "function f(xs: number[]): i64 { const t: number[] = xs.slice(0, 1); return t.length; }\nconsole.log(f([1, 2]));" ~owner:"f" Array_sliced "local";
+  plant "near miss: an array's slice returned" "function f(xs: number[]): number[] { const t: number[] = xs.slice(0, 1); return t; }\nconsole.log(f([1, 2]).length);" ~owner:"f" Array_sliced "returned";
+  plant "a spread literal used only here is local" "function f(xs: number[]): i64 { const t: number[] = [...xs, 1]; return t.length; }\nconsole.log(f([1, 2]));" ~owner:"f" Array_literal "local";
+  plant "near miss: a spread literal returned" "function f(xs: number[]): number[] { return [...xs, 1]; }\nconsole.log(f([1, 2]).length);" ~owner:"f" Array_literal "returned";
   plant "near miss: a split's array returned" "function f(s: string): string[] { const t: string[] = s.split(\",\"); return t; }\nconsole.log(f(\"a,b\").length);" ~owner:"f" Split "returned";
   (* A value read back out of a field is the value stored there. *)
   plant "`o.k = s; return o.k` returns s"

@@ -74,6 +74,7 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
         Lower.frees_first shared + Frees_runtime.count
         + (if shared.reads_called then Array.length String_reads.names else 0)
         + (if shared.methods_called then String_methods.count else 0)
+        + (if shared.array_methods_called then Array_methods.count else 0)
       in
       let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
       let counts = Lower_traps.counted census in
@@ -179,6 +180,20 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
                   ~new_array:(first + Runtime.arrays_offset + Runtime.new_array_routine)
                   ~value_push:(first + Runtime.arrays_offset + Runtime.value_push_routine)))
       in
+      (* Array_methods' group, after String_methods' (which a module calling
+         one gets too), only where a code calls one. *)
+      let array_method_codes =
+        if not shared.array_methods_called then []
+        else
+          Array.to_list
+            (Array.mapi
+               (fun index (routine : Runtime_routine.t) ->
+                 { code_type_index = type_index routine.signature; locals = routine.locals;
+                   body = Array.of_list routine.body; code_name = Some Array_methods.names.(index) })
+               (Array_methods.routines ~new_array:(first + Runtime.arrays_offset + Runtime.new_array_routine)
+                  ~reserve:(first + Runtime.arrays_offset + Runtime.reserve_routine)))
+      in
+      let method_codes = Long_lists.append method_codes array_method_codes in
       if first_wrapper <> shared.start_index + 1 + List.length functions + List.length runtime_codes + List.length arguments_codes + List.length frees_codes + List.length read_codes + List.length method_codes
       then failwith "lowering bug: the export wrappers' first index is not past every other code";
       let wrapper_codes =

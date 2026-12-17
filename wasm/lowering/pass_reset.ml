@@ -121,7 +121,7 @@ let rec expression w (e : expression) =
   | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
       elements arguments
-  | Call { callee = Member { receiver; key = "push" | "join" | "slice" | "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } ->
+  | Call { callee = Member { receiver; key = "push" | "unshift" | "lastIndexOf" | "join" | "slice" | "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } ->
       expression w receiver;
       elements arguments
   | Call { callee = Member { receiver; key; _ }; arguments; _ } when Option.is_some (String_methods.routine_of_key key) ->

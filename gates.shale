@@ -111,8 +111,10 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- (String(n) lowered); so POISONED, NO CRASHES and TRAPS. 252 became 258:
 -- the city-methods lane's six plants, string-methods.kava and its five
 -- stops (string-methods-stop-*.kava: case, repeat, repeat-fraction,
--- replace-all, split); so POISONED, NO CRASHES and TRAPS.
-const WASM_RUNS = "WASM RUNS: 254 of 258 run and match; 4 refused not compiled yet; 0 differ"
+-- replace-all, split); so POISONED, NO CRASHES and TRAPS. 258 became 259:
+-- its array-methods.kava (slice, spreads, unshift, lastIndexOf); so
+-- POISONED, NO CRASHES and TRAPS.
+const WASM_RUNS = "WASM RUNS: 255 of 259 run and match; 4 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -127,7 +129,7 @@ const WASM_COUNTED_HAND = "COUNTED HAND: a loop of n trips counted 14 + 19 n, wo
 -- naming each above), and every program and page run again under the
 -- poisoned free, which fills a freed block and never reuses it.
 const WASM_PAGES = "PAGES: 77 of 81 at or below Roc; 4 above (campfire_digest.kava, array-free.kava, owned-free.kava, string-utf16.kava)"
-const WASM_POISONED = "POISONED: 254 of 254 run and match under the poisoned free"
+const WASM_POISONED = "POISONED: 255 of 255 run and match under the poisoned free"
 -- 118 became 121: exports-integers.kava's three calls past an i64
 -- parameter's range (2^53, 2^60, -2^53), which the export wrapper now checks.
 const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the poisoned free equal to node over the strip"
@@ -138,13 +140,16 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- (division-literal-divisors, trap-i32-trunc-negated-literal, unroll-items,
 -- trap-unroll-zero-item). 1458 became 1459: the string-typing lane's plant
 -- string-of-number.kava. 1459 became 1465: the city-methods lane's six
--- string-methods plants.
-const WASM_NO_CRASHES = "NO CRASHES: 1465 of 1465 programs kava accepts compile or are refused by name"
+-- string-methods plants. 1465 became 1466: its array-methods.kava.
+const WASM_NO_CRASHES = "NO CRASHES: 1466 of 1466 programs kava accepts compile or are refused by name"
 const WASM_EXPORTS = "EXPORTS: 7 of 7 canvas modules' boundaries equal"
 const WASM_FRAMES = "FRAMES: 121 of 121 page calls equal to node over the strip"
 -- Every program the Roc refused, compiled and its outcome held to
 -- oracles/wasm/refusals.txt, so a crash there fails.
-const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refused not compiled yet, 6 refused by kava, 0 compiled"
+-- 34 not compiled yet became 33 and 0 compiled 1 (the city-methods lane):
+-- kava/tests/wasm/object-sat-push.kava's array slice compiles now, and
+-- prints what node prints (checked by hand: 29803).
+const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 33 refused not compiled yet, 6 refused by kava, 1 compiled"
 -- W4's trap census (oracles/wasm/census.txt): every trap of every compiled
 -- program checked, kept or elided (Small_products, Range_facts), none
 -- dropped, each program's count its .proved's. 12 elided became 228: the
@@ -166,7 +171,9 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 34 refu
 -- lane): the new plant oracles/wasm/extra/string-of-number.kava's 2 traps,
 -- 1 kept and 1 elided. 2128 became 2129 and 427 elided 428 (the
 -- city-methods lane): string-methods-stop-repeat.kava's `2 - 3`, elided.
-const WASM_TRAPS = "TRAPS: 2129 of 2129 recorded; 1559 checked, 142 kept; 0 moved, 428 elided"
+-- 2129 became 2134, 1559 checked 1563 and 428 elided 429: array-methods.kava's
+-- 5 traps (its items' reads and its loop's i++, elided).
+const WASM_TRAPS = "TRAPS: 2134 of 2134 recorded; 1563 checked, 142 kept; 0 moved, 429 elided"
 const WASM_RUNTIME_RUN = "validated 12 of 12 modules; ran 6636 of 6636 cases; swept 105094 of 105094 numbers; stepped 1360 of 1360 heap steps"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token

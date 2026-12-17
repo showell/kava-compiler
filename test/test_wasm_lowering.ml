@@ -74,7 +74,7 @@ let () =
   refused "console.log(\"10\" < 9);" "an order compared between values of kinds that are never equal";
   compiled "console.log(\"1\" === 1, 1 !== \"1\");";
   compiled "console.log(\"10\" < \"9\");";
-  refused "const xs: i32[] = [1, 2, 3];\nfor (const v of xs.slice(0, 2)) console.log(v);" "the method `slice` of an array (W6 lowers push, length and a string[]'s join)";
+  compiled "const xs: i32[] = [1, 2, 3];\nfor (const v of xs.slice(0, 2)) console.log(v);";
   refused "const x: number = 1;\nconsole.log(x ?? 2);" "the operator `??`";
   refused "const x: number = 1;\nconsole.log(x && 2);" "`&&` or `||` of values that are not booleans";
   compiled "const x: boolean = true;\nconsole.log(x && false);";
@@ -138,7 +138,10 @@ let () =
   compiled "const o: { a: number, b: string } = { b: \"x\", a: 1 };\no.a += 2;\no.b += \"y\";\nconsole.log(o.a, o.b);";
   refused "const xs: number[] = [1];\nconsole.log(xs);" "printing an array";
   compiled "const xs: number[] = [1];\nconsole.log(xs.length);";
-  refused "const xs: number[] = [1];\nconsole.log(xs.pop());" "the method `pop` of an array (W6 lowers push, length and a string[]'s join)";
+  refused "const xs: number[] = [1];\nconsole.log(xs.pop());" "the method `pop` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value)";
+  (* Near misses: lastIndexOf of an array that is not a boolean[], and a
+     spread of an array of another type. *)
+  refused "const xs: number[] = [1];\nconsole.log(xs.lastIndexOf(1));" "the method `lastIndexOf` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value)";
   compiled "const xs: number[] = [1];\nconsole.log(xs.push(2));";
   compiled "const xs: boolean[] = [true];\nconsole.log(`${xs[0]}`);";
   compiled "const xs: i64[] = [1];\nconst ys: i64[] = xs;\nconsole.log(xs === ys, xs !== ys);";

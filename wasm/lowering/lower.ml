@@ -68,6 +68,7 @@ type shared = {
   runtime_calls : (int, unit) Hashtbl.t;
   mutable reads_called : bool;  (* a String_reads routine is called *)
   mutable methods_called : bool;  (* a String_methods routine is called *)
+  mutable array_methods_called : bool;  (* an Array_methods routine is called *)
   mutable arguments_called : bool;  (* process.argv is read *)
   mutable number_text_at : int option;  (* Number(s) is called: its stop text's address *)
   census : Lower_traps.census;  (* each trap's outcome, as the checks are written *)
@@ -110,6 +111,7 @@ let shared_of_facts facts ~census ~frees ~inlining ~unrolled =
     runtime_calls = Hashtbl.create 8;
     reads_called = false;
     methods_called = false;
+    array_methods_called = false;
     arguments_called = false;
     number_text_at = None;
     frees;
@@ -241,6 +243,20 @@ let method_call ctx index =
   ctx.shared.methods_called <- true;
   Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
   add ctx (Wasm_instr.Call (Func_index.of_int (frees_first ctx.shared + Frees_runtime.count + Array.length String_reads.names + index)))
+
+(* An Array_methods routine (an array's slice, a spread's copy, unshift's
+   move, a boolean[]'s lastIndexOf): its group follows String_methods',
+   which a module calling one gets too (and String_reads'), so the index is
+   fixed. *)
+let array_method_call ctx index =
+  ctx.shared.reads_called <- true;
+  ctx.shared.methods_called <- true;
+  ctx.shared.array_methods_called <- true;
+  Hashtbl.replace ctx.shared.runtime_calls (ctx.shared.runtime_first + own_routine Runtime.trap_routine) ();
+  add ctx
+    (Wasm_instr.Call
+       (Func_index.of_int
+          (frees_first ctx.shared + Frees_runtime.count + Array.length String_reads.names + String_methods.count + index)))
 
 (* An Arguments routine (process.argv's array, Number of a string), in its
    group just past the block. *)
@@ -635,7 +651,7 @@ let slot_released ctx slot (form : Escapes.form) =
   match form with
   | Text_joined | Text_appended | Templated | Sliced | Joined | Stringified | Remade -> frees_call ctx Frees_runtime.release_text_routine
   (* A split's record and items; its pieces are left (no site of their own). *)
-  | Array_literal | Split -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
+  | Array_literal | Split | Array_sliced -> i32_const ctx Memory_layout.inline_room; frees_call ctx Frees_runtime.release_record_routine
   | Object_literal -> i32_const ctx Memory_layout.object_record_bytes; frees_call ctx Frees_runtime.release_record_routine
   | Grown -> invalid_arg "Lower: a push's growth released"
 
@@ -929,6 +945,41 @@ and lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
       item_value ctx kind pushed;
       array_call ctx (Item_layout.push_routine layout);
       numeric ctx Numeric_op.I64_trunc_sat_f64_s;
+      Some Value_kind.I64
+  (* An array's slice, unshift and a boolean[]'s lastIndexOf (Array_methods),
+     each by the receiver's layout (Item_layout). *)
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single start; Single stop ]; _ }
+    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+      let kind = array_kind facts receiver in
+      let layout = item_layout kind in
+      known ctx ~kind receiver;
+      known ctx ~kind:Value_kind.F64 start;
+      known ctx ~kind:Value_kind.F64 stop;
+      i32_const ctx (Item_layout.shift layout);
+      i32_const ctx (Item_layout.code layout);
+      array_method_call ctx Array_methods.slice_routine;
+      Some kind
+  | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; _ } ->
+      let kind = array_kind facts receiver in
+      let layout = item_layout kind in
+      known ctx ~kind receiver;
+      let a = new_local ctx kind in
+      local_set ctx a;
+      local_get ctx a;
+      item_value ctx kind pushed;
+      array_call ctx (Item_layout.push_routine layout);
+      let length = new_local ctx Value_kind.F64 in
+      local_set ctx length;
+      local_get ctx a;
+      i32_const ctx (Item_layout.shift layout);
+      array_method_call ctx Array_methods.rotated_routine;
+      local_get ctx length;
+      numeric ctx Numeric_op.I64_trunc_sat_f64_s;
+      Some Value_kind.I64
+  | Call { callee = Member { receiver; key = "lastIndexOf"; _ }; arguments = [ Single sought ]; _ } ->
+      known ctx ~kind:(array_kind facts receiver) receiver;
+      known ctx ~kind:Value_kind.Boolean_i32 sought;
+      array_method_call ctx Array_methods.byte_last_index_routine;
       Some Value_kind.I64
   (* A cut between a surrogate pair's halves stops the run with the
      runtime's cut text (slice's own stop, Memory_layout.cut_text): one
@@ -1287,6 +1338,8 @@ and guarded_read ctx right =
    count: nothing moves the items while they are written. Left on the
    stack. *)
 and array_made ctx kind items =
+  if List.exists (function Spread _ -> true | Single _ -> false) items then spread_made ctx kind items
+  else
   let layout = item_layout kind in
   let shift = Item_layout.shift layout in
   i32_const ctx (List.length items);
@@ -1303,6 +1356,33 @@ and array_made ctx kind items =
           item_value ctx kind v;
           add ctx (Wasm_instr.Store (Item_layout.store layout ~offset:(i lsl shift)))
       | Spread _ -> invalid_arg "Lower: a spread in an array")
+    items;
+  local_get ctx a
+
+(* An array literal with a spread: a new empty array of its layout, then
+   each item in written order, a single one pushed and a spread's items
+   appended (Array_methods' extended). Left on the stack. *)
+and spread_made ctx kind items =
+  let layout = item_layout kind in
+  let shift = Item_layout.shift layout in
+  i32_const ctx 0;
+  i32_const ctx shift;
+  i32_const ctx (Item_layout.code layout);
+  array_call ctx Runtime.new_array_routine;
+  let a = new_local ctx kind in
+  local_set ctx a;
+  List.iter
+    (fun item ->
+      local_get ctx a;
+      match item with
+      | Single v ->
+          item_value ctx kind v;
+          array_call ctx (Item_layout.push_routine layout);
+          add ctx Wasm_instr.Drop
+      | Spread (operand, _) ->
+          known ctx ~kind operand;
+          i32_const ctx shift;
+          array_method_call ctx Array_methods.extended_routine)
     items;
   local_get ctx a
 

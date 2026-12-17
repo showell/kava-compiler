@@ -38,7 +38,7 @@
 
 open Ast
 
-type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split
+type form = Array_literal | Object_literal | Text_joined | Text_appended | Templated | Sliced | Joined | Grown | Stringified | Remade | Split | Array_sliced
 
 type reason =
   | Returned
@@ -69,6 +69,7 @@ let form_text = function
   | Stringified -> "String(n)"
   | Remade -> "string method"
   | Split -> "split"
+  | Array_sliced -> "array slice"
 
 let reason_text = function
   | Returned -> "returned"
@@ -111,7 +112,7 @@ end)
 
 let form_number = function
   | Array_literal -> 0 | Object_literal -> 1 | Text_joined -> 2 | Text_appended -> 3
-  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10
+  | Templated -> 4 | Sliced -> 5 | Joined -> 6 | Grown -> 7 | Stringified -> 8 | Remade -> 9 | Split -> 10 | Array_sliced -> 11
 
 type made = {
   made_form : form;
@@ -418,9 +419,16 @@ let rec value st u (e : expression) : int option =
       match r with Some r when is_heap_value facts e -> Some (contents_class st r ~key:"") | _ -> None)
   | Array_lit (items, position) ->
       let n = site st u Array_literal ~position:(Some position) e ~keys:[] in
-      elements_walked items ~each:(fun _ item ->
-          Option.iter (fun v -> stored st v n ~key:"") (value st u item);
-          plain st item Use_stored);
+      (* A spread's items are its operand's, shared: the two contents
+         classes joined. *)
+      List.iter
+        (function
+          | Single item ->
+              Option.iter (fun v -> stored st v n ~key:"") (value st u item);
+              plain st item Use_stored
+          | Spread (operand, _) ->
+              Option.iter (fun v -> union st (contents_class st v ~key:"") (contents_class st n ~key:"")) (value st u operand))
+        items;
       Some n
   | Object_lit parts ->
       let keys = List.rev (List.fold_left (fun keys part -> match part with Field { key; _ } -> key :: keys | Object_spread _ -> keys) [] parts) in
@@ -465,6 +473,23 @@ let rec value st u (e : expression) : int option =
       plain st pushed Use_stored;
       union st r (site st u Grown ~position:(Some position) e ~keys:[]);
       None
+  | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; position; _ }
+    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+      st.near <- Some position;
+      let r = Option.get (value st u receiver) in
+      Option.iter (fun v -> stored st v r ~key:"") (value st u pushed);
+      plain st pushed Use_stored;
+      union st r (site st u Grown ~position:(Some position) e ~keys:[]);
+      None
+  (* An array's slice: a new array whose items are the receiver's, shared. *)
+  | Call { callee = Member { receiver; key = "slice"; _ }; arguments = [ Single a; Single b ]; position; _ }
+    when (match Node_kinds.natural facts receiver with Some (Array_boxed _) -> true | _ -> false) ->
+      let r = value st u receiver in
+      ignore (value st u a);
+      ignore (value st u b);
+      let n = site st u Array_sliced ~position:(Some position) e ~keys:[] in
+      Option.iter (fun r -> union st (contents_class st r ~key:"") (contents_class st n ~key:"")) r;
+      Some n
   | Call { callee = Member { receiver; key = "join"; _ }; arguments = [ Single separator ]; position; _ } ->
       ignore (value st u receiver);
       ignore (value st u separator);
@@ -501,7 +526,7 @@ let rec value st u (e : expression) : int option =
     when not (is_heap_value facts e) ->
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
       None
-  | Call { callee = Member { receiver; key = "charCodeAt" | "indexOf" | "includes"; _ }; arguments; _ } when not (is_heap_value facts e) ->
+  | Call { callee = Member { receiver; key = "charCodeAt" | "indexOf" | "includes" | "lastIndexOf"; _ }; arguments; _ } when not (is_heap_value facts e) ->
       ignore (value st u receiver);
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); direct st a Use_argument ~is_known:false ~is_top_target:false);
       None
@@ -814,9 +839,10 @@ let site_number t (e : expression) =
   | Binary { position; _ } -> at Text_joined position
   | Assign { position; _ } -> at Text_appended position
   | Call { position; _ } when (match Global_conversions.called e with Some (String_of _) -> true | _ -> false) -> at Stringified position
-  | Call { callee = Member { key = "push"; _ }; position; _ } -> at Grown position
+  | Call { callee = Member { key = "push" | "unshift"; _ }; position; _ } -> at Grown position
   | Call { callee = Member { key = "join"; _ }; position; _ } -> at Joined position
-  | Call { callee = Member { key = "slice"; _ }; position; _ } -> at Sliced position
+  | Call { callee = Member { key = "slice"; _ }; position; _ } -> (
+      match at Sliced position with Some n -> Some n | None -> at Array_sliced position)
   | Call { callee = Member { key = "split"; _ }; position; _ } -> at Split position
   | Call { callee = Member { key; _ }; position; _ } when String_methods.is_remade key -> at Remade position
   | _ -> None

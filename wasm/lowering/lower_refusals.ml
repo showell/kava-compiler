@@ -216,9 +216,18 @@ let rec expression facts own ~at (e : expression) =
            refuse "a method of an array written with no typed place" (Some member_at)
        | _ -> ());
       (match key, arguments with
-       | "push", [ Single _ ] -> ()
+       | ("push" | "unshift"), [ Single _ ] -> ()
        | "join", [ Single _ ] when item = Kava_types.Text -> ()
-       | _ -> refuse (Printf.sprintf "the method `%s` of an array (W6 lowers push, length and a string[]'s join)" key) (Some member_at));
+       | "slice", [ Single _; Single _ ] ->
+           numeric_arguments facts arguments ~what:"the array method `slice` of a value that is not a number or an integer" (Some member_at)
+       | "lastIndexOf", [ Single sought ] when item = Kava_types.Boolean ->
+           operand_wanted facts sought ~wanted:Value_kind.Boolean_i32 ~what:"a boolean[]'s `lastIndexOf` of a value that is not a boolean" (Some member_at)
+       | _ ->
+           refuse
+             (Printf.sprintf
+                "the method `%s` of an array (W6 lowers push, length and a string[]'s join; Array_methods slice of both ends, unshift and a boolean[]'s lastIndexOf of one value)"
+                key)
+             (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when Node_kinds.natural facts receiver = Some Value_kind.Text_boxed ->
@@ -277,7 +286,11 @@ let rec expression facts own ~at (e : expression) =
       List.iter
         (function
           | Single item -> expression facts own ~at:(Some position) item
-          | Spread (_, p) -> refuse "a spread in an array" (Some p))
+          | Spread (operand, p) ->
+              (* A spread of an array of the literal's own kind (Array_methods' extended). *)
+              expression facts own ~at:(Some p) operand;
+              if Node_kinds.natural facts operand <> Node_kinds.natural facts e then
+                refuse "a spread in an array of anything but an array of the literal's own type" (Some p))
         items
   | Index { receiver; key; position; _ } ->
       ignore (lowered_items facts receiver ~what:"an index read of anything but an array" (Some position));

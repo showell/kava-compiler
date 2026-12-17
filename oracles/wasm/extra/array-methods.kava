@@ -1,0 +1,47 @@
+// Array methods city uses, at their edges: slice (negative, past the end,
+// start after end), a spread literal of arrays, unshift's answer and order
+// through growth, and a boolean[]'s lastIndexOf, each against node.
+type Person = { name: string, age: i64 };
+function shown(xs: number[]): string {
+  let text: string = "";
+  for (const x of xs) text = text + (text === "" ? "" : ",") + x;
+  return text;
+}
+function wordsShown(xs: i64[]): string {
+  let text: string = "";
+  for (const x of xs) text = text + (text === "" ? "" : ",") + x;
+  return text;
+}
+function flagsShown(xs: boolean[]): string {
+  let text: string = "";
+  for (const x of xs) text = text + (text === "" ? "" : ",") + (x ? "true" : "false");
+  return text;
+}
+const xs: number[] = [1, 2, 3, 4, 5];
+console.log(shown(xs.slice(1, 3)), shown(xs.slice(-2, xs.length)), xs.slice(3, 1).length, shown(xs.slice(0, 99)), shown(xs.slice(-99, -3)));
+const words: string[] = ["a", "b", "c"];
+const copied: string[] = words.slice(0, words.length);
+copied.push("d");
+console.log(words.join(""), copied.join(""), words.slice(2, 2).length);
+const ns: i64[] = [10, 20, 30];
+console.log(wordsShown(ns.slice(1, 3)));
+const flags: boolean[] = [true, false, true, false];
+console.log(flagsShown(flags.slice(1, 3)), flags.lastIndexOf(true), flags.lastIndexOf(false), [false, false].lastIndexOf(true));
+const people: Person[] = [{ name: "ann", age: 30 }, { name: "bob", age: 40 }];
+const both: Person[] = [...people, ...people.slice(1, 2)];
+both[0].age = 31;
+console.log(both.length, both[0].age, people[0].age, both[2].name);
+function merged(left: number[], right: number[]): number[] {
+  return [...left, 0, ...right.slice(1, right.length)];
+}
+console.log(shown(merged([1, 2], [3, 4, 5])), merged([], []).length);
+const walk: string[] = [];
+let answers: string = "";
+for (let i: i64 = 0; i < 20; i++) answers = answers + walk.unshift(`w${i}`) + " ";
+console.log(answers, walk.join(""));
+const bits: boolean[] = [];
+bits.unshift(true);
+bits.unshift(false);
+console.log(flagsShown(bits), bits.lastIndexOf(true));
+const many: number[] = [...xs, ...xs, ...xs, ...xs, ...xs, ...xs];
+console.log(many.length, shown(many.slice(27, 30)));

@@ -5,6 +5,7 @@ argv-several.kava
 array-edges.kava
 array-empty-typed.kava
 array-loops-nested.kava
+array-methods.kava
 array-store-order.kava
 array-strings-nested.kava
 bitwise-edges.kava
