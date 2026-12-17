@@ -40,13 +40,14 @@
    - a value an export allocates during a frame and stores in a global (a
      top-level binding, or an array or object `_start` made) is lost at the
      page's next heap reset: its bytes are handed out again;
-   - W8's page_checked (below, from Escapes) finds what breaks it: a site
-     in a function an export reaches whose value may be kept where
-     `_start`'s values live (Into_global), a push's
-     growth of a `_start` array among them. The lowering doesn't call it
-     yet: it refuses corner_page's font path (a growth under a guard that
-     is false after `_start`), which waits on the owner's call. Until then
-     the page convention is the programmer's to keep. *)
+   - W8's page_checked (below, from Escapes' frames context) finds what
+     breaks it: a site in a function an export reaches whose value may be
+     kept where `_start`'s values live (Into_global), a push's growth of
+     a `_start` array among them. The lowering doesn't call it yet: it
+     refuses corner_page's font path (font_ready's growth, under a guard
+     that is false after `_start`), until corner builds its fonts in
+     `_start`. Until then the page convention is the programmer's to
+     keep. *)
 
 type refusal = Lower_refusals.refusal
 
@@ -201,25 +202,29 @@ let section ~start_index (boundary : boundary) : Wasm_module.export list =
          (Long_lists.map (fun (name, index) -> { Wasm_module.export_name = name; target = Function (Func_index.of_int index) }) boundary.named)
          [ { export_name = heap_name; target = Global (Global_index.of_int 0) } ])
 
-(* Not called yet (the header says why). When it is: Escapes is
-   context-insensitive, so a function `_start` calls to build a global
-   (campfire's vec3, queens' beat_event) has its return class joined with
-   that global, and every frame's call of it reads as "into a global":
-   on today's facts this check refuses campfire_page and queens_page
-   too, not only corner_page's real font path. The fix, when it lands:
-   two contexts, `_start` and the frames, by analysing the functions an
-   export reaches as a separate copy (their own parameter, return and
-   binding classes), joined to `_start`'s only through the top-level
-   bindings. At most double the analysis's work, still one unification.
+(* Not called yet (the header says why). It reads the frames' own escape
+   facts (Escapes.of_frames), never the whole program's: there a function
+   `_start` calls to build a global (campfire's vec3, queens' beat_event)
+   has its return class joined with that global, and every frame's call
+   of it would read as "into a global". The frames' walk leaves
+   `_start`'s statements out and reaches `_start`'s values only through
+   the top-level bindings, so this check builds it here and no caller
+   can hand it the wrong context. One more unification, for a module
+   with exports alone.
 
    The page's contract, checked (the header's last rule): in a module with
    exports, no site in a function an export reaches (its own or any it
    calls, `_start` aside) may be kept where `_start`'s values live, since
    the page's next heap reset hands its bytes out again. The first such
    site in written order is refused, with its form, its function and why. *)
-let page_checked (facts : Program_facts.t) (escapes : Escapes.t) : (unit, refusal) result =
+let page_checked (read : Kava_program.read) (facts : Program_facts.t) : (unit, refusal) result =
   if not (Program_facts.is_exported facts) then Ok ()
   else begin
+    (* A module with exports keeps every record an object (Program_module).
+       The whole program's call graph finds what the exports reach; the
+       frames' walk then reads those functions alone. *)
+    let values = Value_records.none in
+    let whole = Escapes.of_program read facts ~values in
     let reached = Hashtbl.create 16 in
     let rec visit = function
       | [] -> ()
@@ -227,10 +232,11 @@ let page_checked (facts : Program_facts.t) (escapes : Escapes.t) : (unit, refusa
           if Hashtbl.mem reached name then visit rest
           else begin
             Hashtbl.replace reached name ();
-            visit (List.rev_append (Escapes.callees escapes name) rest)
+            visit (List.rev_append (Escapes.callees whole name) rest)
           end
     in
     visit facts.exports;
+    let escapes = Escapes.of_frames read facts ~values ~reached:(Hashtbl.fold (fun name () names -> name :: names) reached []) in
     let is_kept_globally (reason : Escapes.reason) : bool =
       match reason with Into_global -> true | _ -> false
     in

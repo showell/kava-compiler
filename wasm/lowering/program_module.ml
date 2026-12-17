@@ -393,7 +393,7 @@ let compiled ~file ~exports ~free_body text =
    the export boundary's checks passed), for the review dump and the unit
    plants: the program read, its facts and its escape facts; or the text
    of what stopped it. Lower_exports.page_checked is not called by
-   module_of_read yet (it waits on the owner's call for corner_page). *)
+   module_of_read yet (it waits on corner's fonts built in `_start`). *)
 let analysed ~file ~exports text =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) -> Error ("kava refused: " ^ refusal.why)

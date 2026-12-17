@@ -282,7 +282,8 @@
 (test
  (name test_wasm_escapes)
  (modules test_wasm_escapes)
- (deps ../benchmark_kava_programs/rocco.kava)
+ (deps ../benchmark_kava_programs/rocco.kava ../oracles/wasm/programs/canvas/campfire_page.kava
+  ../oracles/wasm/programs/canvas/queens_page.kava ../oracles/wasm/programs/canvas/corner_page.kava)
  (libraries lowering_facts wasm_lowering growth_shapes)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 

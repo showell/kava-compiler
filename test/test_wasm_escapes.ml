@@ -228,8 +228,8 @@ let refusal_of text =
   | Lowering_refused refusal -> refusal.what
 
 let page text ~exports =
-  let _, facts, e = analysed ~exports text in
-  match Lower_exports.page_checked facts e with Ok () -> "kept" | Error r -> r.what
+  let read, facts, _ = analysed ~exports text in
+  match Lower_exports.page_checked read facts with Ok () -> "kept" | Error r -> r.what
 
 (* ---- Pass_reset: which loops' passes hand their heap back. ---- *)
 
@@ -426,7 +426,7 @@ let () =
   let outer_written = "function f(n: number): i64 {\n  let held: string = \"h\";\n  let t: i64 = 0;\n  for (let i: number = 0; i < n; i++) {\n    held = \"g\";\n    t = t + held.length;\n    for (let j: number = 0; j < 2; j++) {\n      const s: string = \"x\" + j;\n      t = t + s.length;\n    }\n  }\n  return t;\n}\nconsole.log(f(3));" in
   check_text "near miss: written before it is read on the next pass, it is not live" (live_names outer_written ~owner:"f" Text_joined) "";
   (* The page contract (Lower_exports.page_checked; not yet called by the
-     lowering, which waits on the owner's call for corner_page). *)
+     lowering, which waits on corner's fonts built in `_start`). *)
   check_text "a frame's push onto a `_start` array is refused"
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
@@ -434,6 +434,65 @@ let () =
     (page ~exports:[ "draw" ] "function draw(t: number): number { const xs: number[] = []; xs.push(t); return toNumber(xs.length); }\nconsole.log(draw(1));") "kept";
   check_text "near miss: `_start`'s own push is kept"
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nHELD.push(1);\nfunction draw(t: number): number { return HELD[0] + t; }\nconsole.log(draw(1));") "kept";
+  (* Two contexts: `_start` and the frames. A function `_start` calls to
+     build a global and a frame calls for its own value is read as the
+     frame calls it; the whole program's one unification joined its result
+     with the global (campfire's vec3, queens' beat_event). *)
+  let shared_maker frame_body =
+    Printf.sprintf "type V = { x: number };\nfunction vec(x: number): V { return { x: x }; }\nconst ORIGIN: V = vec(0);\nlet LAST: V = ORIGIN;\nfunction draw(t: number): number { %s }\nconsole.log(draw(1));" frame_body
+  in
+  check_text "a maker `_start` uses for a global, called by a frame for its own value, is kept"
+    (page ~exports:[ "draw" ] (shared_maker "const v: V = vec(t); return v.x + ORIGIN.x;")) "kept";
+  check_text "near miss: the frame storing the maker's value in a global is refused"
+    (page ~exports:[ "draw" ] (shared_maker "const v: V = vec(t); LAST = v; return v.x;"))
+    "a value made during a page's call and kept where `_start`'s values live (a object literal in `vec`: returned, into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: a frame growing an array `_start` filled through a shared helper is refused"
+    (page ~exports:[ "draw" ]
+       "const HELD: number[] = [];\nfunction keep(t: number): void { HELD.push(t); }\nkeep(1);\nfunction draw(t: number): number { keep(t); return HELD[0]; }\nconsole.log(draw(1));")
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `keep`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: the same helper called by `_start` alone is kept"
+    (page ~exports:[ "draw" ]
+       "const HELD: number[] = [];\nfunction keep(t: number): void { HELD.push(t); }\nkeep(1);\nfunction draw(t: number): number { return HELD[0] + t; }\nconsole.log(draw(1));")
+    "kept";
+  (* The frames' walk's stores: a value a frame stores into a block that
+     may be `_start`'s is kept there; a block the frame's call made itself
+     (a literal, or a function's answer that is always new) is not
+     `_start`'s, whatever class it shares; a top-level binding's own value
+     stored moves nothing a frame made. *)
+  check_text "a frame storing its own value into a field of a `_start` object is refused"
+    (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction draw(t: number): number { G.v = { x: t }; return G.v.x; }\nconsole.log(draw(1));")
+    "a value made during a page's call and kept where `_start`'s values live (a object literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "near miss: storing a top-level binding's own value there is kept"
+    (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nconst O: V = { x: 2 };\nfunction draw(t: number): number { G.v = O; return G.v.x + t; }\nconsole.log(draw(1));")
+    "kept";
+  check_text "a frame's own new object, one class with a global through a shared helper, written: kept"
+    (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction draw(t: number): number { const mine: H = { v: { x: 1 } }; const h: H = pick(G, mine, t); mine.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
+    "kept";
+  check_text "near miss: writing the helper's answer, which may be the global, is refused"
+    (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction draw(t: number): number { const mine: H = { v: { x: 1 } }; const h: H = pick(G, mine, t); h.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
+    "a value made during a page's call and kept where `_start`'s values live (a object literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "a frame pushing onto its own array, listed beside a global's: kept"
+    (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; mine.push([t]); return toNumber(all.length); }\nconsole.log(draw(1));")
+    "kept";
+  check_text "near miss: pushing onto each listed item, one of which is the global, is refused"
+    (page ~exports:[ "draw" ] "const G: number[][] = [[1]];\nfunction draw(t: number): number { const mine: number[][] = []; const all: number[][][] = [G, mine]; for (const it of all) { it.push([t]); } return toNumber(all.length); }\nconsole.log(draw(1));")
+    "a value made during a page's call and kept where `_start`'s values live (a array literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  check_text "an object a function always makes new, written by a frame: kept"
+    (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
+    "kept";
+  check_text "near miss: a maker that may answer the global, its answer written, is refused"
+    (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { if (t > 5) return G; return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
+    "a value made during a page's call and kept where `_start`'s values live (a object literal in `make`: returned, into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
+  (* The corpus's pages: campfire's and queens' frames keep the contract;
+     corner's font path (font_ready's growth of `_start`'s font arrays,
+     under a guard false after `_start`) is still refused, until corner
+     builds its fonts in `_start`. *)
+  let corpus_page name = page (read_text ("../oracles/wasm/programs/canvas/" ^ name ^ ".kava")) in
+  check_text "campfire_page keeps the page contract" (corpus_page "campfire_page" ~exports:[ "buffer"; "draw" ]) "kept";
+  check_text "queens_page keeps the page contract" (corpus_page "queens_page" ~exports:[ "state_numbers"; "plan_numbers" ]) "kept";
+  check_text "corner_page's lazy fonts break it"
+    (corpus_page "corner_page" ~exports:[ "buffer"; "draw" ])
+    "a value made during a page's call and kept where `_start`'s values live (a push growth in `font_keep`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   check_text "a frame storing a global's value into its own object is kept"
     (page ~exports:[ "draw" ]
        "type W = { xs: number[] };\nconst G: number[] = [1];\nfunction draw(t: number): number { const w: W = { xs: G }; return w.xs[0] + t; }\nconsole.log(draw(1));")

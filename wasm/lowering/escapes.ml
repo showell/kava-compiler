@@ -11,7 +11,8 @@
    is the callee's return class, which each `return` joins. Every
    top-level binding a function reads is a global class, and so is
    process.argv. There are no summaries, no links and no fixed point:
-   the walk is one pass, each union near-constant.
+   the walk is one pass, each union near-constant. A page's frames get a
+   walk of their own (of_frames; `context`, below, says why).
 
    Then, once at the end:
    - global and unknown marks flow down the fields (what a global holds
@@ -86,6 +87,7 @@ let refused_form what = invalid_arg ("Escapes: " ^ what ^ ", a form Lower_refusa
 let flag_top = 1  (* holds a global: a top-level binding a function reads, or process.argv *)
 let flag_unknown = 2  (* passed to a call off the allow-list *)
 let flag_under_global = 4  (* held, through fields, by a global *)
+let flag_global_read = 8  (* the frames' walk alone: may be a block `_start` made (a global's value a function reads and never assigns, or held by one) *)
 
 (* A growable array of ints. *)
 module Ints = struct
@@ -140,6 +142,11 @@ type unit_facts = {
 (* A use of a name that kava's ownership facts speak to. *)
 type use = Use_returned | Use_stored | Use_bound | Use_argument | Use_printed
 
+(* A store into an existing block (mutated, below): the container's
+   class and field, the receiver, and whether the value stored is a bare
+   top-level binding's. *)
+type mutation = { container : int; field : string; receiver : expression; is_global_stored : bool }
+
 type state = {
   facts : Program_facts.t;
   values : Value_records.t;
@@ -153,6 +160,7 @@ type state = {
   function_units : int Program_facts.Binding_table.t;  (* a top-level function's binding: its unit *)
   bindings : (int, int * Binding.t) Hashtbl.t;  (* a binding: its node, and the binding *)
   read_by_functions : unit Program_facts.Binding_table.t;  (* the top-level bindings a function names, of any kind *)
+  written_by_functions : unit Program_facts.Binding_table.t;  (* the top-level bindings a function assigns *)
   mutable made : made list;  (* newest first *)
   mutable made_count : int;
   positioned : (int * int, int) Hashtbl.t;  (* (form, offset): the site's number *)
@@ -164,6 +172,11 @@ type state = {
   handovers : (int * int, Ownership_facts.handover) Hashtbl.t;  (* (binding, its name's offset) *)
   met : (int * int, unit) Hashtbl.t;
   mutable iterations : (Lexer.source_position * int) list;  (* each for-of's place and its iterable's node *)
+  mutable mutations : mutation list;  (* each store into an existing block *)
+  local_inits : expression Program_facts.Binding_table.t;  (* a function's local: its declaration's value *)
+  reassigned : unit Program_facts.Binding_table.t;  (* every binding an assignment writes *)
+  mutable returns : (int * expression) list;  (* each function's returned values: its unit and the value *)
+  mutable growths : (int * expression) list;  (* each push's or unshift's growth site: its node and its receiver *)
 }
 
 (* ---- Union-find. ---- *)
@@ -323,6 +336,13 @@ let function_use_noted st u binding =
   if u > 0 && Program_facts.Binding_table.mem st.facts.top_level binding then
     Program_facts.Binding_table.replace st.read_by_functions binding ()
 
+(* A function's assignment to [binding]: a top-level one keeps the value
+   in its global (the frames' walk, below). *)
+let function_write_noted st u binding =
+  Program_facts.Binding_table.replace st.reassigned binding ();
+  if u > 0 && Program_facts.Binding_table.mem st.facts.top_level binding then
+    Program_facts.Binding_table.replace st.written_by_functions binding ()
+
 let binding_node st u binding =
   function_use_noted st u binding;
   if not (is_heap (Program_facts.binding_kind st.facts binding)) then None
@@ -359,6 +379,16 @@ let boxed_site st u (e : expression) =
 
 let stored st value container ~key = union st value (contents_class st container ~key)
 
+(* A store into a block that already exists (a field or an item written, a
+   push, a Map's or a Set's put), not a literal's own items: the frames'
+   walk keeps the value when the block may be `_start`'s (of_program). *)
+let mutated st value container ~key ~(receiver : expression) ~(stored_value : expression option) =
+  stored st value container ~key;
+  let is_global_stored : bool =
+    match stored_value with Some (Name (_, Local { binding; _ }, _)) -> Program_facts.Binding_table.mem st.facts.top_level binding | _ -> false
+  in
+  st.mutations <- { container; field = key; receiver; is_global_stored } :: st.mutations
+
 let elements_walked arguments ~each =
   List.iteri
     (fun number argument ->
@@ -389,7 +419,7 @@ and collection_method st u (e : expression) (c : Map_forms.call) =
   st.near <- Some c.position;
   let r = value st u c.receiver in
   let walked field x =
-    (match value st u x, r, field with Some v, Some r, Some field -> stored st v r ~key:field | _ -> ());
+    (match value st u x, r, field with Some v, Some r, Some field -> mutated st v r ~key:field ~receiver:c.receiver ~stored_value:(Some x) | _ -> ());
     direct st x Use_argument ~is_known:false ~is_top_target:false
   in
   let is_kept : bool = match c.operation with Put | Add -> true | Get | Has | Delete -> false in
@@ -428,16 +458,19 @@ and plain_value st u (e : expression) : int option =
       let b = value st u no in
       joined st a b
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value = right; position; _ } ->
+      function_write_noted st u binding;
       st.near <- Some position;
       let v = value st u right in
       direct st right Use_bound ~is_known:true ~is_top_target:(Program_facts.Binding_table.mem facts.top_level binding);
       joined st (binding_node st u binding) v
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine Add; value = right; position; _ }
     when Program_facts.binding_kind facts binding = Some Value_kind.Text ->
+      function_write_noted st u binding;
       st.near <- Some position;
       ignore (value st u right);
       joined st (binding_node st u binding) (Some (site st u Text_appended ~position:(Some position) e ~keys:[]))
   | Assign { target = To_name (_, Local { binding; _ }, _); value = right; _ } ->
+      function_write_noted st u binding;
       let v = value st u right in
       let x = binding_node st u binding in
       if is_heap_value facts right then joined st x v else x
@@ -446,9 +479,9 @@ and plain_value st u (e : expression) : int option =
       let r = value st u receiver in
       let v = value st u right in
       (match operator, r with
-       | Set, Some r -> Option.iter (fun v -> stored st v r ~key:field) v; plain st right Use_stored
+       | Set, Some r -> Option.iter (fun v -> mutated st v r ~key:field ~receiver ~stored_value:(Some right)) v; plain st right Use_stored
        | Combine Add, Some r when operation_kind facts Typing_facts.Binary_operation position = Some Value_kind.Text ->
-           stored st (site st u Text_appended ~position:(Some position) e ~keys:[]) r ~key:field
+           mutated st (site st u Text_appended ~position:(Some position) e ~keys:[]) r ~key:field ~receiver ~stored_value:None
        | _ -> ());
       v
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value = right; position; _ } ->
@@ -456,7 +489,7 @@ and plain_value st u (e : expression) : int option =
       let r = value st u receiver in
       ignore (value st u key);
       let v = value st u right in
-      (match r, v with Some r, Some v -> stored st v r ~key:"" | _ -> ());
+      (match r, v with Some r, Some v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some right) | _ -> ());
       plain st right Use_stored;
       v
   | Assign { position; _ } -> refused_form (Printf.sprintf "an assignment (line %d)" position.line)
@@ -534,17 +567,21 @@ and plain_value st u (e : expression) : int option =
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
-      Option.iter (fun v -> stored st v r ~key:"") (value st u pushed);
+      Option.iter (fun v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some pushed)) (value st u pushed);
       plain st pushed Use_stored;
-      union st r (site st u Grown ~position:(Some position) e ~keys:[]);
+      let grown = site st u Grown ~position:(Some position) e ~keys:[] in
+      st.growths <- (grown, receiver) :: st.growths;
+      union st r grown;
       None
   | Call { callee = Member { receiver; key = "unshift"; _ }; arguments = [ Single pushed ]; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       st.near <- Some position;
       let r = Option.get (value st u receiver) in
-      Option.iter (fun v -> stored st v r ~key:"") (value st u pushed);
+      Option.iter (fun v -> mutated st v r ~key:"" ~receiver ~stored_value:(Some pushed)) (value st u pushed);
       plain st pushed Use_stored;
-      union st r (site st u Grown ~position:(Some position) e ~keys:[]);
+      let grown = site st u Grown ~position:(Some position) e ~keys:[] in
+      st.growths <- (grown, receiver) :: st.growths;
+      union st r grown;
       None
   (* A sort statement (Comparators lifted its comparator): its items move
      inside the array; nothing is kept or answered. *)
@@ -655,6 +692,7 @@ and plain_statement st u (s : statement) =
           match d.pattern, d.init with
           | Leaf (To_name (_, Local { binding; _ }, position)), Some init ->
               st.near <- Some position;
+              if u > 0 then Program_facts.Binding_table.replace st.local_inits binding init;
               let v = value st u init in
               direct st init Use_bound ~is_known:true ~is_top_target:(u = 0 && Program_facts.Binding_table.mem st.facts.top_level binding);
               ignore (joined st (binding_node st u binding) v)
@@ -682,6 +720,7 @@ and plain_statement st u (s : statement) =
   | Block_statement { statements; _ } -> List.iter (statement st u) statements
   | Return Undefined -> ()
   | Return e ->
+      if u > 0 then st.returns <- (u, e) :: st.returns;
       (match value st u e with Some n -> union st n st.units.(u).return_node | None -> ());
       plain st e Use_returned
   | Break _ | Continue _ | Empty -> ()
@@ -704,7 +743,7 @@ let flowed_down st =
   while not (Queue.is_empty work) do
     let r = Queue.pop work in
     let f = st.flags.items.(r) in
-    let down = (if f land (flag_top lor flag_under_global) <> 0 then flag_under_global else 0) lor (f land flag_unknown) in
+    let down = (if f land (flag_top lor flag_under_global) <> 0 then flag_under_global else 0) lor (f land (flag_unknown lor flag_global_read)) in
     if down <> 0 then
       List.iter
         (fun (_, c) ->
@@ -733,16 +772,31 @@ type t = {
   named_by_functions : unit Program_facts.Binding_table.t;
 }
 
-let of_program (read : Kava_program.read) (facts : Program_facts.t) ~(values : Value_records.t) : t =
+(* Which code the walk reads: the whole program (every function and
+   `_start`), or a page's frames alone (every function, `_start`'s own
+   statements left out). A page calls `_start` once and its exports each
+   frame, after a heap reset, so the two are separate contexts: in the
+   whole program's one unification a function `_start` calls to build a
+   global (campfire's vec3, queens' beat_event) has its return class joined
+   with that global, and every frame's call of it would read as "into a
+   global". The frames' walk reaches `_start`'s values only through the
+   top-level bindings a function names, the one way a frame can: one a
+   function assigns is a global, as in the whole walk; one only read may
+   be `_start`'s block, so a value is kept by it only when a frame
+   stores the value into it, or grows it, and not when it merely shares
+   its class (below). *)
+type context = Whole_program | Frames_only of (string, unit) Hashtbl.t  (* the functions an export reaches *)
+
+let walked (context : context) (read : Kava_program.read) (facts : Program_facts.t) ~(values : Value_records.t) : t =
   let functions = Array.of_list facts.function_order in
   let function_units = Program_facts.Binding_table.create 16 in
   Program_facts.Binding_table.iter (fun binding (order, _) -> Program_facts.Binding_table.replace function_units binding (order + 1)) facts.functions;
   let found = read.typed.ruled.owned.found in
   let st =
     { facts; values; parent = Ints.create (); size = Ints.create (); flags = Ints.create (); fields = Array.make 64 []; field_index = Hashtbl.create 256; field_count = Ints.create (); units = [||]; function_units;
-      bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; made = []; made_count = 0;
+      bindings = Hashtbl.create 256; read_by_functions = Program_facts.Binding_table.create 16; written_by_functions = Program_facts.Binding_table.create 8; made = []; made_count = 0;
       positioned = Hashtbl.create 256; objects = Physical.create 64; boxes = Physical.create 16; near = None; lent = Program_facts.Binding_table.create 8;
-      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = [] }
+      owned = Program_facts.Binding_table.create 8; handovers = Hashtbl.create 16; met = Hashtbl.create 16; iterations = []; mutations = []; local_inits = Program_facts.Binding_table.create 64; reassigned = Program_facts.Binding_table.create 16; returns = []; growths = [] }
   in
   (* Every function's parameters and return class first: calls name them. *)
   st.units <-
@@ -761,14 +815,19 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~(values : V
       | Owned | Owned_const -> Program_facts.Binding_table.replace st.owned h.binding ())
     found.held;
   List.iter (fun (h : Ownership_facts.handover) -> Hashtbl.replace st.handovers (Binding.to_int h.binding, h.at.offset) h) found.handovers;
-  (* The walk: the functions, then `_start`. *)
+  (* The walk: the functions, then `_start`; the frames' walk, the
+     functions an export reaches alone (a function only `_start` reaches
+     is `_start`'s work). *)
+  let is_walked (f : Program_facts.top_function) : bool = match context with Whole_program -> true | Frames_only reached -> Hashtbl.mem reached f.definition.name in
   Array.iteri
     (fun i (f : Program_facts.top_function) ->
-      st.near <- Some f.definition.position;
-      List.iter (statement st (i + 1)) f.definition.statements)
+      if is_walked f then begin
+        st.near <- Some f.definition.position;
+        List.iter (statement st (i + 1)) f.definition.statements
+      end)
     functions;
   st.near <- None;
-  List.iter (statement st 0) read.compilers_tree.statements;
+  (match context with Whole_program -> List.iter (statement st 0) read.compilers_tree.statements | Frames_only _ -> ());
   (* A top-level function that reads an owned top-level binding is, to
      kava, a closure taking it: a Captured handover at the function's
      place (LANGUAGE.md 2.9, "a closure's capture"). This backend compiles
@@ -781,15 +840,20 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~(values : V
     (fun key (h : Ownership_facts.handover) ->
       match h.into with Captured when Hashtbl.mem function_places h.at.offset -> Hashtbl.replace st.met key () | _ -> ())
     st.handovers;
-  (* kava's handovers, each met by the walk at its place. *)
-  Hashtbl.iter
-    (fun key (h : Ownership_facts.handover) ->
-      if not (Hashtbl.mem st.met key) then
-        match h.into with
-        | Thrown | Unpacked | Captured -> refused_form (Printf.sprintf "the handover of `%s` (line %d)" h.name h.at.line)
-        | Own_argument _ | Returned | Stored | Bound _ | Printed ->
-            kava_fault (Printf.sprintf "the handover of `%s` at line %d, which the walk never met" h.name h.at.line))
-    st.handovers;
+  (* kava's handovers, each met by the walk at its place. The frames' walk
+     leaves `_start`'s unmet by design; the whole program's walk, which
+     every lowering runs, holds them. *)
+  (match context with
+   | Whole_program ->
+       Hashtbl.iter
+         (fun key (h : Ownership_facts.handover) ->
+           if not (Hashtbl.mem st.met key) then
+             match h.into with
+             | Thrown | Unpacked | Captured -> refused_form (Printf.sprintf "the handover of `%s` (line %d)" h.name h.at.line)
+             | Own_argument _ | Returned | Stored | Bound _ | Printed ->
+                 kava_fault (Printf.sprintf "the handover of `%s` at line %d, which the walk never met" h.name h.at.line))
+         st.handovers
+   | Frames_only _ -> ());
   (* An owned value handed to a call of no known function: kept, as far as
      this knows. *)
   Hashtbl.iter
@@ -798,11 +862,67 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~(values : V
       | Own_argument { callee = None; _ }, Some (n, _) -> mark st n flag_unknown
       | _ -> ())
     st.handovers;
-  (* The globals: every top-level binding a function reads. *)
+  (* The globals: every top-level binding a function reads. In the frames'
+     walk, one a function assigns is a global (the value assigned is kept
+     there); one the functions only read holds `_start`'s value, which a
+     fresh value may share a class with (a function returning either its
+     parameter or a new one) without being kept: its fields are a
+     global's, and a push growing it is kept (below). *)
   Program_facts.Binding_table.iter
-    (fun binding () -> match Hashtbl.find_opt st.bindings (Binding.to_int binding) with Some (n, _) -> mark st n flag_top | None -> ())
+    (fun binding () ->
+      let flag =
+        match context with
+        | Whole_program -> flag_top
+        | Frames_only _ -> if Program_facts.Binding_table.mem st.written_by_functions binding then flag_top else flag_global_read
+      in
+      match Hashtbl.find_opt st.bindings (Binding.to_int binding) with Some (n, _) -> mark st n flag | None -> ())
     st.read_by_functions;
   flowed_down st;
+  (* The frames' walk: a value a frame stores into a block that may be
+     `_start`'s is kept there, and so is all it holds. A class that only
+     shares a class with `_start`'s value (a function returning its
+     parameter or a new value) is not stored anywhere by that. *)
+  let growths_of_start_blocks = Hashtbl.create 8 in
+  (match context with
+   | Whole_program -> ()
+   | Frames_only _ ->
+       (* A block the call itself makes, whatever its class: a literal, a
+          new Map or Set, a call of a function whose every answer is one,
+          or a local declared as one and never assigned. The functions
+          found least fixed point first: a function joins once each of
+          its answers is new, so a recursive one is never assumed. *)
+       let new_answers = Hashtbl.create 16 in
+       let rec is_new_block (e : expression) : bool =
+         match e with
+         | Array_lit _ | Object_lit _ | New _ -> true
+         | Call { callee = Name (_, Local { binding; _ }, _); _ } -> (
+             match Program_facts.Binding_table.find_opt st.function_units binding with Some c -> Hashtbl.mem new_answers c | None -> false)
+         | Name (_, Local { binding; _ }, _) -> (
+             (not (Program_facts.Binding_table.mem st.reassigned binding))
+             && match Program_facts.Binding_table.find_opt st.local_inits binding with Some init -> is_new_block init | None -> false)
+         | _ -> false
+       in
+       let returns = Hashtbl.create 16 in
+       List.iter (fun (u, e) -> Hashtbl.add returns u e) st.returns;
+       let added = ref 1 in
+       while !added > 0 do
+         added := 0;
+         Array.iteri
+           (fun u _ ->
+             let answers = Hashtbl.find_all returns u in
+             if u > 0 && answers <> [] && (not (Hashtbl.mem new_answers u)) && List.for_all is_new_block answers then begin
+               Hashtbl.replace new_answers u ();
+               incr added
+             end)
+           st.units
+       done;
+       List.iter (fun (grown, receiver) -> if not (is_new_block receiver) then Hashtbl.replace growths_of_start_blocks grown ()) st.growths;
+       List.iter
+         (fun (m : mutation) ->
+           if st.flags.items.(find st m.container) land flag_global_read <> 0 && not (is_new_block m.receiver) && not m.is_global_stored then
+             mark st (contents_class st m.container ~key:m.field) flag_under_global)
+         st.mutations;
+       flowed_down st);
   (* Each function's boundary: the roles a class plays for a function (its
      return class, a parameter, an argument it passes), by (root, function),
      so a lookup costs the same however many functions share the class. A
@@ -898,7 +1018,13 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~(values : V
     let flags = st.flags.items.(r) in
     let above = roles_above r m.made_unit in
     let is_returned : bool = m.made_unit > 0 && List.mem (-1) above in
-    let is_global : bool = flags land (flag_top lor flag_under_global) <> 0 in
+    (* A push's growth writes its new block into the array itself, so
+       growing an array that may be `_start`'s keeps it there (the frames'
+       walk; an array the call itself made is not `_start`'s). *)
+    let is_global : bool =
+      flags land (flag_top lor flag_under_global) <> 0
+      || (m.made_form = Grown && flags land flag_global_read <> 0 && Hashtbl.mem growths_of_start_blocks m.made_node)
+    in
     let is_in_parameter : bool = List.exists (fun role -> role >= 0) above in
     let is_unknown : bool = flags land flag_unknown <> 0 in
     let reasons =
@@ -938,6 +1064,12 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) ~(values : V
   Array.iter (fun (f : unit_facts) -> Hashtbl.replace called f.name (List.rev_map (fun c -> units.(c).name) f.callee_order)) units;
   { all; at_place = st.positioned; at_object = st.objects; at_boxed = st.boxes; site_roots; members; parents; iterated; kept_parameters; called;
     named_by_functions = st.read_by_functions }
+
+let of_program read facts ~values = walked Whole_program read facts ~values
+let of_frames read facts ~values ~reached =
+  let names = Hashtbl.create 16 in
+  List.iter (fun name -> Hashtbl.replace names name ()) reached;
+  walked (Frames_only names) read facts ~values
 
 (* ---- Queries. ---- *)
 

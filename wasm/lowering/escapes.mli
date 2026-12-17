@@ -60,6 +60,13 @@ type t
    (Invalid_argument). *)
 val of_program : Kava_program.read -> Program_facts.t -> values:Value_records.t -> t
 
+(* A page's frames alone (escapes.ml's `context` says why): the
+   functions [reached] (those the exports reach, and theirs) walked,
+   `_start`'s statements and the functions only it reaches not, so a
+   function `_start` also calls is read as the frames call it. Its sites
+   are the reached functions' only; Lower_exports.page_checked's input. *)
+val of_frames : Kava_program.read -> Program_facts.t -> values:Value_records.t -> reached:string list -> t
+
 (* The site at [e], the node itself (an object literal) or its form and
    place (every other); None for a node that allocates nothing. *)
 val site_at : t -> Ast.expression -> site option
