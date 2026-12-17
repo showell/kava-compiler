@@ -283,7 +283,7 @@ let hash_text_instructions calls =
   let boxed = 0 and text = 1 and length = 2 and off = 3 and left = 4 in
   let s = 5 and ta = 6 and tb = 7 and t1 = 8 and t2 = 9 in
   let framed at = [ local_get text; local_get off; i32_const at; num I32_add; i32_const 8; own calls framed_read_routine ] in
-  let small at k = [ local_get text; local_get off; i32_const at; num I32_add ] @ k @ [ own calls small_read_routine ] in
+  let small at k = instructions [ [ local_get text; local_get off; i32_const at; num I32_add ]; k; [ own calls small_read_routine ] ] in
   let mix0 = mix0 calls ~ta ~tb ~s and mix1 = mix1 calls ~ta ~tb ~s in
   instructions [
     [ local_get boxed; num I32_wrap_i64; local_tee text; load32 String_layout.bytes_offset; i32_const frame_bytes; num I32_add;
@@ -593,7 +593,7 @@ let routines calls : Runtime_routine.t array =
   let shared =
     [| { Runtime_routine.signature = { parameters = []; results = [ I64 ] }; locals = i32s 2; body = new_instructions calls };
        { signature = { parameters = [ I32 ]; results = [] }; locals = i32s 3; body = release_instructions calls };
-       { signature = { parameters = [ I64 ]; results = [ I64 ] }; locals = Value_type.[ I32; I32; I32; I32 ] @ i64s 5;
+       { signature = { parameters = [ I64 ]; results = [ I64 ] }; locals = List.init 9 (fun i -> if i < 4 then Value_type.I32 else Value_type.I64);
          body = hash_text_instructions calls };
        { signature = { parameters = [ I64 ]; results = [ I64 ] }; locals = i64s 4; body = hash_whole_instructions calls };
        { signature = { parameters = [ I32; I32; I32 ]; results = [ I64 ] }; locals = Value_type.[ I64; I32; I32; I64 ];
@@ -605,7 +605,7 @@ let routines calls : Runtime_routine.t array =
     [| { Runtime_routine.signature = { parameters = [ I32; I64 ]; results = [ I32 ] }; locals = probe_local_types; body = find_instructions calls v };
        { signature = { parameters = [ I32; I64 ]; results = [ I32 ] }; locals = probe_local_types; body = slot_instructions calls v };
        { signature = { parameters = [ I32; I64 ]; results = [ I32 ] }; locals = probe_local_types; body = remove_instructions calls v };
-       { signature = { parameters = [ I32 ]; results = [] }; locals = Value_type.I64 :: probe_local_types @ i32s 7;
+       { signature = { parameters = [ I32 ]; results = [] }; locals = List.init 20 (fun i -> if i < 3 then Value_type.I64 else Value_type.I32);
          body = grow_instructions calls v } |]
   in
   Array.concat (shared :: Array.to_list (Array.map each variants))

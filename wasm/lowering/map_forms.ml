@@ -130,7 +130,7 @@ let pattern_bindings (pattern : pattern) : (Binding.t * string * Lexer.source_po
   let bound (t : target) = match t.slot with Local { binding; _ } -> [ (binding, t.name, t.at) ] | _ -> [] in
   match named pattern, entry_targets pattern with
   | Some t, _ -> bound t
-  | None, Some (k, v) -> bound k @ bound v
+  | None, Some (k, v) -> Long_lists.append (bound k) (bound v)
   | None, None -> []
 
 (* `m.size` or `s.size`. *)

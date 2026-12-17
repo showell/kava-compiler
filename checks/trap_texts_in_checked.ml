@@ -176,7 +176,8 @@ let trap_runs folder =
    builds' helpers print, `kava: <i32|i64> <overflow|remainder by
    zero|division by zero>: `<op>` (<file>, line <l>, column <c>)` or
    `kava: <toI32|toI64> of <value> traps: no <i32|i64> holds it (<place>)`
-   or `kava: item <read|stored> outside the array: `[]` (<place>)`, its
+   or `kava: item <read|stored> outside the array: `[]` (<place>)` or
+   `kava: <get|take> of a key the Map doesn't hold: `<get|take>` (<place>)`, its
    file the plant's, and its quoted operation (or conversion, or an item's
    `[`) the source's own text at that line and column. So a plant's expected trap
    line is held by the program's text, not by the words the lowering
@@ -247,7 +248,11 @@ let plant_line_fault ~file ~source line =
                   else if is_store_target source_lines l c <> (access = "stored") then
                     fault (if access = "stored" then "its `[` is no store's target" else "its `[` is a store's target, not a read")
                   else None
-              | _ -> fault "neither an integer's trap, a conversion's nor an item's")
+              | [ ("get" | "take") as method_name; "of"; "a"; "key"; "the"; "Map"; "doesn't"; "hold:"; quoted ] ->
+                  if quoted <> "`" ^ method_name ^ "`" then fault "a Map's trap quoting another method"
+                  else if not (at_place method_name) then fault "its Map's method isn't at its place"
+                  else None
+              | _ -> fault "neither an integer's trap, a conversion's, an item's nor a Map's")
 
 let plant_traps folder =
   let plants = ref 0 and held = ref 0 in
