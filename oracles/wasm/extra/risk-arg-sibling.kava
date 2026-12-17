@@ -1,0 +1,20 @@
+type R = { name: string };
+function rename(r: R): string {
+  r.name = "n" + r.name.length;
+  return "!";
+}
+function h(a: string, b: string): string {
+  return a + b;
+}
+function main(): void {
+  const r: R = { name: "a" + "b" };
+  let total: i64 = 0;
+  let last: string = "";
+  for (let i: i64 = 0; i < 2000; i++) {
+    const pad = "PPPPPPPPPPPPPPPP" + i;
+    const s = h(r.name, rename(r)); total = total + s.length; last = s;
+    total = total + pad.length - pad.length;
+  }
+  console.log(total, last, r.name);
+}
+main();

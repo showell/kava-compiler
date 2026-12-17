@@ -381,7 +381,10 @@ let action_at w (f : fn) (place : place) (v : value) =
   | Use, Heap_read when w.risky_now -> Share_drop_after
   | Use, _ -> Nothing
   | Argument _, Owned -> Drop_after
-  | Argument g, Heap_read when drops w g -> Share_drop_after
+  (* A heap read given to a callee that may drop it, or in a statement that
+     may drop it while it runs (a sibling argument's call): a unit for the
+     statement. *)
+  | Argument g, Heap_read when drops w g || w.risky_now -> Share_drop_after
   | Argument _, _ -> Nothing
   | Hold, Owned -> Held
   | Hold, Heap_read when drops w f.name -> Share_held
