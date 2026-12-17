@@ -2366,6 +2366,13 @@ let () =
   same_text "Q8: an own result stored in a plain parameter's field"
     (outcome (made ^ "function put(w: W): void {\n  w.p = made(1);\n}\n"))
     "found 8:9 fact left out: `made`'s result is `own`, and it is put in `w`, which no `own` name holds, so nothing would free it: hold it, take it as `inout w`";
+  (* F7: a class's field: its fix names what can be written. *)
+  same_text "Q8: an own result pushed into a class's field from its constructor"
+    (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push(made(1));\n  }\n}\nfunction main(): void {\n  const c = new C();\n  console.log(c.ps.length);\n}\nmain();\n"))
+    "found 10:18 fact left out: `made`'s result is `own`, and it is put in `this.ps`, which no `own` name holds, so nothing would free it: a class's field can't hold an `own` result: build the value here instead, a literal of its fields";
+  same_text "near miss: Q8: a class's field given a literal, as the fix says"
+    (outcome (made ^ "class C {\n  ps: P[] = [];\n  constructor() {\n    this.ps.push({ tags: [\"1\"] });\n  }\n}\nfunction main(): void {\n  const c = new C();\n  console.log(c.ps.length);\n}\nmain();\n"))
+    "accepted";
   same_text "near miss: Q8: a parameter lent for change holds it"
     (outcome (made ^ "function put(inout w: W): void {\n  w.p = made(1);\n}\n"))
     "accepted";

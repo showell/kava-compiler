@@ -300,13 +300,14 @@ let put_unheld ~(receiver : Ast.expression) (code : Ast.expression) ~(at : Lexer
     let place = Expression_text.spelling receiver in
     let fix =
       match receiver_root receiver with
+      | Some ("this", _) -> "a class's field can't hold an `own` result: build the value here instead, a literal of its fields"
       | Some (root, slot) -> (
         match Ownership_names.variable slot with
-        | Some binding when is_parameter flow.walk binding -> Printf.sprintf "take it as `inout %s`" root
-        | _ -> Printf.sprintf "declare `%s` with `own` (`own const %s = ...`)" root root)
-      | None -> "put it in a value an `own` name holds"
+        | Some binding when is_parameter flow.walk binding -> Printf.sprintf "hold it, take it as `inout %s`" root
+        | _ -> Printf.sprintf "hold it, declare `%s` with `own` (`own const %s = ...`)" root root)
+      | None -> "hold it, put it in a value an `own` name holds"
     in
     plain_bound_noted flow.walk
       (Option.value (Ownership_holds.first_place call) ~default:at)
-      (fact (Printf.sprintf "`%s`'s result is `own`, and it is put in `%s`, which no `own` name holds, so nothing would free it: hold it, %s" called place fix))
+      (fact (Printf.sprintf "`%s`'s result is `own`, and it is put in `%s`, which no `own` name holds, so nothing would free it: %s" called place fix))
   | None -> ()
