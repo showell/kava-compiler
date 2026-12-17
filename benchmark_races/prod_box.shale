@@ -5,13 +5,26 @@
 -- (`user@address`), passed by run's secret_args, so no host is named here;
 -- ssh reads its key outside the mounts, so each ssh and scp runs
 -- unconfined. Node there is the pinned ~/kava-races/node (the same version
--- as here). A race copies its modules and the two host files to PROD_DIR,
+-- as here). A race copies its modules and the two host files to prod_dir(),
 -- then runs each module there under benchmark_races/wasm_race_host.mjs,
 -- timed there by /usr/bin/time, so ssh's own time is not in a round. The
 -- caller checks what each run printed.
+--
+-- Two checkouts may time on the prod box at once (two lanes), so each
+-- checkout ships to its own folder there, PROD_RUNS/<the checkout's folder
+-- name>, and every timed run holds PROD_LOCK (flock) while it runs: a run
+-- waits for the other's to end, so no two timed runs overlap. A run that
+-- waits PROD_LOCK_WAIT_S for the lock stops loudly instead of running.
 
 const PROD_SECRET = "keys:prod-ssh"
-const PROD_DIR = "kava-races/run"
+const PROD_RUNS = "kava-races/run"
+const PROD_LOCK = "kava-races/timing.lock"
+const PROD_LOCK_WAIT_S = 900
+
+-- This checkout's folder on the prod box (from its home folder).
+function prod_dir()
+  return PROD_RUNS .. "/" .. basename(real("."))
+end
 
 function prod_options(timeout)
   return {timeout_ms = timeout, whole = 4000000, secret_args = {PROD = PROD_SECRET}, want = "ssh: a race's timed rounds on the prod box", unconfined = "ssh reads its key, outside the mounts"}
@@ -30,9 +43,10 @@ function prod_uptime()
 end
 
 -- Copies each module, `{local = <a Shale path>, name = <its name there>}`,
--- and the two host files to PROD_DIR.
+-- and the two host files to prod_dir().
 function prod_shipped(modules)
-  local r = prod_ssh("mkdir -p " .. PROD_DIR .. "/benchmark_races " .. PROD_DIR .. "/checks", 60000)
+  local dir = prod_dir()
+  local r = prod_ssh("mkdir -p " .. dir .. "/benchmark_races " .. dir .. "/checks", 60000)
   if r.code ~= 0 then fail("prod_box: the prod box could not be reached (ssh exit " .. r.code .. "): " .. sub(r.out, 1, 500)) end
   local files = {
     {real("benchmark_races/wasm_race_host.mjs"), "benchmark_races/wasm_race_host.mjs"},
@@ -40,7 +54,7 @@ function prod_shipped(modules)
   }
   for m in modules do push(files, {real(m["local"]), m.name}) end
   for f in files do
-    local s = run({"scp", "-q", "-O", "-o", "BatchMode=yes", "-o", "LogLevel=QUIET", f[1], "<secret PROD>:" .. PROD_DIR .. "/" .. f[2]}, prod_options(120000))
+    local s = run({"scp", "-q", "-O", "-o", "BatchMode=yes", "-o", "LogLevel=QUIET", f[1], "<secret PROD>:" .. dir .. "/" .. f[2]}, prod_options(120000))
     if s.code ~= 0 then fail("prod_box: copying " .. f[2] .. " to the prod box failed (scp exit " .. s.code .. ")") end
   end
 end
@@ -53,13 +67,19 @@ function ms_of_seconds(text)
   return ms
 end
 
--- One run of the module named `name` in PROD_DIR with the race's numbers
--- `given`, timed there. Gives {out, ms, code}: what it printed, its time,
--- and its exit code (stops when ssh itself fails or no time came back).
+-- One run of the module named `name` in prod_dir() with the race's numbers
+-- `given`, timed there while it holds PROD_LOCK. Gives {out, ms, code}:
+-- what it printed, its time, and its exit code (stops when ssh itself
+-- fails, the lock stayed busy, or no time came back).
 function prod_ran(name, given, timeout)
-  local command = "cd " .. PROD_DIR .. " && /usr/bin/time -f %e -o time.txt ../node/bin/node --no-liftoff benchmark_races/wasm_race_host.mjs " .. name .. " " .. join(given, " ") .. "; code=$?; echo; echo \"seconds $(cat time.txt) exit $code\""
-  local r = prod_ssh(command, timeout)
+  local command = "cd " .. prod_dir() .. " && rm -f time.txt && flock -w " .. PROD_LOCK_WAIT_S .. " -E 75 $HOME/" .. PROD_LOCK
+    .. " /usr/bin/time -f %e -o time.txt $HOME/kava-races/node/bin/node --no-liftoff benchmark_races/wasm_race_host.mjs " .. name .. " " .. join(given, " ")
+    .. "; code=$?; echo; if [ -e time.txt ]; then echo \"seconds $(cat time.txt) exit $code\"; else echo \"no time exit $code\"; fi"
+  local r = prod_ssh(command, timeout + PROD_LOCK_WAIT_S * 1000)
   if r.code ~= 0 then fail("prod_box: " .. name .. " on the prod box: ssh exit " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  local untimed = re_find(r.out, "(^|\n)no time exit ([0-9]+)\n$")
+  if untimed ~= nil and untimed.groups[2] == "75" then fail("prod_box: " .. name .. " did not run: the prod box's timing lock " .. PROD_LOCK .. " stayed busy for " .. PROD_LOCK_WAIT_S .. " s (another timed run held it): " .. sub(r.out, 1, 2000)) end
+  if untimed ~= nil then fail("prod_box: " .. name .. " did not start on the prod box (exit " .. untimed.groups[2] .. "): " .. sub(r.out, 1, 2000)) end
   local m = re_find(r.out, "\nseconds ([0-9.]+) exit ([0-9]+)\n$")
   if m == nil then fail("prod_box: " .. name .. " on the prod box gave no time: " .. sub(r.out, 1, 2000)) end
   return {out = sub(r.out, 1, m.at - 1), ms = ms_of_seconds(m.groups[1]), code = parse_int(m.groups[2])}
