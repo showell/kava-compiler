@@ -11,10 +11,18 @@ type refusal = Refusals.refusal = { what : string; position : Lexer.source_posit
 
 (* A compiled program: its executable's bytes; its trap census's counts,
    each trap's outcome among them; and the stub count (the X2 design's
-   F5): each branch to a stub in the placed code, by its trap, and the
-   traps a check of stands in code the entry doesn't reach (Select places
-   none of it). *)
-type executable = { bytes : string; census : Trap_census.counts; stub_branches : Trap.t list; unplaced_traps : Trap.t list }
+   F5): each branch to a stub in the placed code, by its trap; the traps a
+   check of stands in code the entry doesn't reach (Select places none of
+   it); and each check written (a stub, per copy and per function body:
+   the x23 review's F5) with how many branches reach it, placed or in
+   unreached code, at least 1 for every check. *)
+type executable = {
+  bytes : string;
+  census : Trap_census.counts;
+  stub_branches : Trap.t list;
+  unplaced_traps : Trap.t list;
+  check_writes : (Trap.t * int) list;
+}
 
 type outcome = Compiled of executable | Kava_refused of string | Lowering_refused of refusal
 
@@ -33,13 +41,22 @@ let refusal_text (r : refusal) =
    address, rbp, the pushes and the frame are 0 mod 16: rsp 16-aligned at
    every call), its blocks, then the epilogue every `return` reaches, the
    mirror, and its stubs; and its texts. *)
-(* Each branch to one of [selected]'s stubs in [items], by its trap. *)
-let stub_branches (selected : Select.selected) (items : Assembly.item list) : Trap.t list =
-  List.filter_map
-    (function Assembly.Instruction (X86_instr.Jcc (_, label)) -> List.assoc_opt label selected.stub_traps | _ -> None)
-    items
+(* Each branch to one of [selected]'s stubs in [items]. *)
+let stub_branches (selected : Select.selected) (items : Assembly.item list) : Ir.stub list =
+  let by_label = Hashtbl.create 16 in
+  List.iter (fun (label, stub) -> Hashtbl.replace by_label label stub) selected.stub_traps;
+  List.filter_map (function Assembly.Instruction (X86_instr.Jcc (_, label)) -> Hashtbl.find_opt by_label label | _ -> None) items
 
-let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item list * Select.selected * Trap.t list =
+(* Each of a part's checks (its stubs), with the branches that reach it:
+   placed, or in a block the entry doesn't reach. *)
+let check_writes (selected : Select.selected) (branches : Ir.stub list) : (Trap.t * int) list =
+  let reaching = Hashtbl.create 16 in
+  let met (s : Ir.stub) = Hashtbl.replace reaching s.stub (1 + Option.value ~default:0 (Hashtbl.find_opt reaching s.stub)) in
+  List.iter met branches;
+  List.iter met selected.unplaced_stubs;
+  Long_lists.map (fun (_, (s : Ir.stub)) -> (s.trap, Option.value ~default:0 (Hashtbl.find_opt reaching s.stub))) selected.stub_traps
+
+let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item list * Select.selected * Ir.stub list =
   let open X86_instr in
   let selected = Select.selected ~part:name graph in
   let allocation = Allocate.allocated selected in
@@ -87,6 +104,7 @@ let executable (program : Walk.program) ~(census : Trap_census.census) : executa
   in
   let functions = Long_lists.map (fun (name, graph) -> function_code name graph) program.functions in
   let code (c, _, _, _) = c and texts (_, t, _, _) = t in
+  let parts = ([], [], selected, stub_branches selected allocation.items) :: functions in
   let words = Long_lists.map (fun word -> Assembly.Bss (word, 8)) program.words in
   let items =
     Long_lists.concat_map Fun.id
@@ -102,8 +120,9 @@ let executable (program : Walk.program) ~(census : Trap_census.census) : executa
   {
     bytes = Elf.executable (Elf.assembled items);
     census = Trap_census.counted census;
-    stub_branches = Long_lists.concat_map Fun.id (stub_branches selected allocation.items :: Long_lists.map (fun (_, _, _, b) -> b) functions);
-    unplaced_traps = Long_lists.concat_map (fun (s : Select.selected) -> s.unplaced_traps) (selected :: Long_lists.map (fun (_, _, s, _) -> s) functions);
+    stub_branches = Long_lists.map (fun (s : Ir.stub) -> s.trap) (Long_lists.concat_map Fun.id (Long_lists.map (fun (_, _, _, b) -> b) parts));
+    unplaced_traps = Long_lists.concat_map (fun (_, _, (s : Select.selected), _) -> Long_lists.map (fun (u : Ir.stub) -> u.trap) s.unplaced_stubs) parts;
+    check_writes = Long_lists.concat_map (fun (_, _, s, b) -> check_writes s b) parts;
   }
 
 (* x86's inliner limits: wasm's numbers to start (the X2 design), tuned

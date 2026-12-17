@@ -135,15 +135,16 @@ let stub_made t trap message =
 
 let trap_branch t census trap ~message check =
   Trap_census.recorded census trap Trap_census.Checked;
-  add t (Trap_if (check, stub_made t trap message))
+  let stub = stub_made t trap message in
+  add t (Trap_if (check, stub))
 
 let quotient ?into t ~floored a b = let d = destination t into in add t (Quotient { destination = d; dividend = a; divisor = b; floored }); d
 
 let checked_quotient ?into t census trap ~floored ~(zero : string option) ~(overflow : string option) a b =
   Trap_census.recorded census trap Trap_census.Checked;
-  Option.iter (fun message -> add t (Trap_if (Zero b, stub_made t trap message))) zero;
+  Option.iter (fun message -> let stub = stub_made t trap message in add t (Trap_if (Zero b, stub))) zero;
   let d = quotient ?into t ~floored a b in
-  Option.iter (fun message -> add t (Trap_if (Outside (d, Kava_integers.I32), stub_made t trap message))) overflow;
+  Option.iter (fun message -> let stub = stub_made t trap message in add t (Trap_if (Outside (d, Kava_integers.I32), stub))) overflow;
   d
 
 let absolute t a = let d = fresh t in add t (Absolute (d, a)); d

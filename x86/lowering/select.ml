@@ -52,8 +52,8 @@ type selected = {
   texts : Assembly.item list;
   registers : int;
   outgoing : int;
-  stub_traps : (string * Trap.t) list;  (* each stub's label and the trap whose check branches to it *)
-  unplaced_traps : Trap.t list;  (* the traps a check of names in a block the entry doesn't reach (not placed) *)
+  stub_traps : (string * Ir.stub) list;  (* each stub's label and the stub (its trap: the check that branches to it) *)
+  unplaced_stubs : Ir.stub list;  (* the stubs a check in a block the entry doesn't reach (not placed) branches to *)
 }
 
 let instruction ?(uses = []) ?(defs = []) ?(clobbers = []) ?move ?fixed_source ?moves_into ?(is_call = false) emit =
@@ -210,10 +210,10 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
     end
   done;
   let placed = List.filter (fun (b : Ir.block) -> Hashtbl.mem reached b.label) graph.blocks in
-  let unplaced_traps =
+  let unplaced_stubs =
     Long_lists.concat_map
       (fun (b : Ir.block) ->
-        if Hashtbl.mem reached b.label then [] else List.filter_map (function Ir.Trap_if (_, (stub : Ir.stub)) -> Some stub.trap | _ -> None) b.instructions)
+        if Hashtbl.mem reached b.label then [] else List.filter_map (function Ir.Trap_if (_, (stub : Ir.stub)) -> Some stub | _ -> None) b.instructions)
       graph.blocks
   in
   let rec select_blocks acc = function
@@ -454,5 +454,5 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           ])
       graph.stubs
   in
-  let stub_traps = Long_lists.map (fun (s : Ir.stub) -> (stub_label s, s.trap)) graph.stubs in
-  { blocks; stubs; texts = List.rev !texts; registers = !next; outgoing = !outgoing; stub_traps; unplaced_traps }
+  let stub_traps = Long_lists.map (fun (s : Ir.stub) -> (stub_label s, s)) graph.stubs in
+  { blocks; stubs; texts = List.rev !texts; registers = !next; outgoing = !outgoing; stub_traps; unplaced_stubs }

@@ -48,7 +48,10 @@ type check =
   | Zero of integer  (* a divisor of 0 *)
 
 (* A trap's stub: its number in its graph, the message it prints, and the
-   trap whose check branches to it (the stub count's key). *)
+   trap whose check branches to it (the stub count's key). Each stub is
+   one check written, made before its branch, so the stub count holds
+   each to exactly one branch (the x23 review's F5): a copy's or a second
+   test's check that loses its branch leaves its stub with none. *)
 type stub = { stub : int; message : string; trap : Trap.t }
 
 (* A register of either class, where a call, a parameter or a .bss word

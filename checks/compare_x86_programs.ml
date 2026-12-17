@@ -16,7 +16,10 @@
    outcome (Checked, Kept, Elided, by its key) held equal to wasm's; and
    the stub count (F5): a Checked trap has a branch to its stub in the
    placed code, unless each check of it stands in code the entry doesn't
-   reach (Select places none of it), and a Kept or Elided one has none.
+   reach (Select places none of it), and a Kept or Elided one has none;
+   and each check where it is written (each stub, per inlined copy, per
+   function body, per test of one trap: the x23 review's F5) has a
+   branch to it, placed or in code the entry doesn't reach.
    It prints `X86 CENSUS: n of n programs' traps equal to wasm's, each
    Checked with its branch`. The manifest's first line is
    `total <T> refused <R> differ <D> census-differ <C>`. Usage:
@@ -79,6 +82,12 @@ let census_differences ~file text (x86 : X86_lowering.Program_executable.executa
       | None -> differ (Printf.sprintf "%s: no outcome" (named trap))
       | _ -> ())
     x86.census.trap_outcomes;
+  (* Each check where it is written (a stub: per inlined copy, per function
+     body, per test of one trap), with a branch to it (a product's check
+     writes two, the machine's overflow and the range). *)
+  List.iter
+    (fun ((trap : Middle.Trap.t), n) -> if n = 0 then differ (Printf.sprintf "%s: a check written with no branch to its stub" (named trap)))
+    x86.check_writes;
   List.rev !differences
 
 let () =
