@@ -28,7 +28,8 @@
 -- The timing is the races', from their homes: the modules shipped to this
 -- checkout's folder on the prod box (prod_box.shale's prod_shipped, named
 -- study-<label>.wasm there), each run under the prod box's timing lock
--- (prod_ran); a warm-up round, discarded, then the rounds, the runs taking
+-- (prod_ran), and deleted there after the rounds, or after a stop
+-- (prod_unshipped); a warm-up round, discarded, then the rounds, the runs taking
 -- turns (race_timing.shale's race_order); every run must print what the
 -- first printed, else it stops. It prints each run's time, the first 16
 -- hex digits of the output's sha256, each run's median and spread
@@ -79,18 +80,9 @@ end
 -- each module's verdict against the first module's under each flag set,
 -- and each flag set's against the first set's for each module. Prints as
 -- it goes. `runs` are flagged_runs': labelled "<module> <set>".
-function study_timed(runs, module_labels, set_labels, given, rounds, box)
+function study_rounds(runs, module_labels, set_labels, given, rounds, box)
   local where = " on the prod box"
   if box == "prod" then
-    local ship = {}
-    for r in runs do
-      local dup = false
-      for s in ship do
-        if s.name == r.name then dup = true end
-      end
-      if not dup then push(ship, {["local"] = r.module, name = r.name}) end
-    end
-    prod_shipped(ship)
     print("prod box before: " .. prod_uptime())
   else
     where = " here"
@@ -144,6 +136,25 @@ function study_timed(runs, module_labels, set_labels, given, rounds, box)
       print(m .. said .. verdict_text(set_labels[i], spread_of(times[a]), set_labels[1], spread_of(times[b])))
     end
   end
+  return nil
+end
+
+-- The study on `box` (study_rounds); on the prod box its modules are
+-- shipped first and deleted after, or after a stop.
+function study_timed(runs, module_labels, set_labels, given, rounds, box)
+  if box ~= "prod" then return study_rounds(runs, module_labels, set_labels, given, rounds, box) end
+  local ship = {}
+  local names = {}
+  for r in runs do
+    if not has_item(names, r.name) then
+      push(ship, {["local"] = r.module, name = r.name})
+      push(names, r.name)
+    end
+  end
+  prod_shipped(ship)
+  local timed = attempt(study_rounds, runs, module_labels, set_labels, given, rounds, box)
+  prod_unshipped(names)
+  if not timed.ok then fail(timed.error) end
   return nil
 end
 

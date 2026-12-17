@@ -239,3 +239,49 @@ function checked(out, want)
   if out == want.text then return "matched" end
   return "WRONG: printed " .. json_write(sub(out, 1, 200)) .. ", the oracle " .. json_write(sub(want.text, 1, 200))
 end
+
+-- ── Counted modules (run_focused_race.shale's, and run_wasm_race.shale's base=) ──
+
+-- Whether `checkout` can write counted modules (a base from before
+-- commands/kava_to_counted_wasm.ml can't).
+function counts_in(checkout)
+  local path = commands_dir() .. "/kava_to_counted_wasm.ml"
+  if checkout ~= "." then path = checkout .. "/" .. path end
+  return exists(path)
+end
+
+-- `checkout`'s compiler, built there, niced: always, so it is its commit's
+-- (dune builds incrementally, so a current one costs little). Called once
+-- per checkout, one after the other.
+function compiler_ready(checkout)
+  local targets = {"./" .. commands_dir() .. "/kava_to_wasm.exe"}
+  if counts_in(checkout) then push(targets, "./" .. commands_dir() .. "/kava_to_counted_wasm.exe") end
+  local argv = {"dune", "build", "--root", "."}
+  for t in targets do push(argv, t) end
+  must(run(argv, {timeout_ms = 600000, tail = 30, nice = 19, cwd = checkout}))
+end
+
+-- The instructions the program executes, compiled counted by `checkout`'s
+-- compiler (wasm/counter.ml, the COUNTED gate's rule) and run once under
+-- wasm_counted_host.mjs: exact, so one run says what the timing's noise can
+-- hide. Gives {count, out}, `out` what the program printed. `who` names
+-- the calling script in a stop.
+function counted_by(who, checkout, program, out, given, oracled)
+  if exists(out) then remove(out) end
+  must(run({"dune", "exec", "--root", ".", "--no-build", commands_dir() .. "/kava_to_counted_wasm.exe", "--", real(program), real(dirname(out)) .. "/" .. basename(out)},
+    {timeout_ms = 120000, tail = 30, nice = 19, cwd = checkout}))
+  local argv = {"node", "--no-liftoff", benchmark_races_dir() .. "/wasm_counted_host.mjs", real(out)}
+  for g in given do push(argv, g) end
+  local r = run(argv, {timeout_ms = TIMEOUT_MS, whole = 4000000, nice = 19, want = want_node()})
+  if r.ended ~= "exit" or r.code ~= 0 then fail(who .. ": the counted run of " .. checkout .. "'s module ended " .. r.ended .. " " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  local m = re_find(r.out, "counted ([0-9]+)\n$")
+  if m == nil then fail(who .. ": the counted run of " .. checkout .. "'s module printed no count: " .. sub(r.out, 1, 2000)) end
+  local count = parse_int(m.groups[1])
+  local printed = sub(r.out, 1, m.at - 1)
+  if oracled ~= nil then
+    local verdict = checked(printed, oracled)
+    if not starts_with(verdict, "matched") then fail(who .. ": the counted run of " .. checkout .. "'s module: " .. verdict) end
+  end
+  return {count = count, out = printed}
+end
+

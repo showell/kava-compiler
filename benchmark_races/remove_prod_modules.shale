@@ -1,0 +1,43 @@
+-- budget: steps=5000000
+-- benchmark_races/remove_prod_modules.shale: deletes the wasm modules left
+-- in the races' folders on the prod box (prod_box.shale's PROD_RUNS, one
+-- folder a checkout). Every script that ships modules there deletes them
+-- after its runs (prod_unshipped); this sweeps what was left before that
+-- rule (12-17: about 70 study modules), or by a run that lost its ssh
+-- before it could clean. From the repository's root:
+--
+--   shale benchmark_races/remove_prod_modules.shale
+--
+-- It deletes each `*.wasm` one folder below PROD_RUNS untouched for
+-- QUIET_MINUTES, holding the prod box's timing lock while it does, so no
+-- timed run is mid-run; a module younger than that may belong to a race
+-- between its rounds, and is left, counted. The host files stay. It prints
+-- each module deleted, then a count of those deleted and those left.
+
+use("./prod_box.shale")
+
+const WHO_CLEAN = "benchmark_races/remove_prod_modules.shale"
+const QUIET_MINUTES = 180
+
+function main()
+  local find = "find " .. PROD_RUNS .. " -mindepth 2 -maxdepth 2 -type f -name '*.wasm'"
+  local command = "cd && flock -w " .. PROD_LOCK_WAIT_S .. " -E 75 $HOME/" .. PROD_LOCK .. " " .. find .. " -mmin +" .. QUIET_MINUTES .. " -print -delete"
+    .. "; code=$?; echo \"deleted-exit $code\"; echo \"left $(" .. find .. " | wc -l)\""
+  local r = prod_ssh(command, 120000 + PROD_LOCK_WAIT_S * 1000)
+  if r.code ~= 0 then fail(WHO_CLEAN .. ": ssh exit " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  local done = re_find(r.out, "(^|\n)deleted-exit ([0-9]+)\nleft ([0-9]+)\n$")
+  if done == nil then fail(WHO_CLEAN .. ": the prod box said no count: " .. sub(r.out, 1, 2000)) end
+  if done.groups[2] == "75" then fail(WHO_CLEAN .. ": the timing lock " .. PROD_LOCK .. " stayed busy for " .. PROD_LOCK_WAIT_S .. " s; nothing deleted") end
+  if done.groups[2] ~= "0" then fail(WHO_CLEAN .. ": find exited " .. done.groups[2] .. ": " .. sub(r.out, 1, 2000)) end
+  local deleted = 0
+  for l in lines(sub(r.out, 1, done.at)) do
+    if ends_with(l, ".wasm") then
+      print("deleted " .. l)
+      deleted = deleted + 1
+    end
+  end
+  print(WHO_CLEAN .. ": deleted " .. deleted .. " modules untouched for " .. QUIET_MINUTES .. " minutes; " .. done.groups[3] .. " left (younger: a race may still need them)")
+  return nil
+end
+
+main()

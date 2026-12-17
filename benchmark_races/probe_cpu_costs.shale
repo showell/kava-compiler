@@ -15,7 +15,8 @@
 -- by node under `flags` (--no-liftoff by default, split at spaces) as
 -- `node probe_cpu_costs.mjs probe_cpu_costs.wasm <iterations>`: on the
 -- prod box shipped to this checkout's folder there and run under its
--- timing lock (prod_box.shale's prod_shipped and prod_timed_command); here
+-- timing lock (prod_box.shale's prod_shipped and prod_timed_command), and
+-- deleted there after (prod_unshipped); here
 -- pinned to core 1 under the box's timing lock (race_timing.shale's
 -- pinned_run, unguarded). It prints the probes' lines and the run's time.
 -- `iterations` is the passes a probe, below 2^32 (each loop counts in an
@@ -57,6 +58,19 @@ function probes_checked(out, where)
   return nil
 end
 
+-- The probes on the prod box, shipped there by main (and deleted after,
+-- or after a stop).
+function prod_probes(flags, iterations)
+  print("prod box before: " .. prod_uptime())
+  local r = prod_timed_command("probe_cpu_costs", "$HOME/kava-races/node/bin/node " .. join(flags, " ") .. " probe_cpu_costs.mjs probe_cpu_costs.wasm " .. iterations, TIMEOUT_MS)
+  if r.code ~= 0 then fail(WHO_PROBE .. ": the probes on the prod box exited " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
+  probes_checked(r.out, "on the prod box")
+  print(trim(r.out))
+  print("on the prod box, " .. secs(r.ms) .. " in all")
+  print("prod box after: " .. prod_uptime())
+  return nil
+end
+
 function main()
   local box = arg("box", "prod")
   if box ~= "prod" and box ~= "here" then fail(WHO_PROBE .. ": box=" .. box .. " is not prod (the default) or here") end
@@ -68,13 +82,9 @@ function main()
   print("cpu probes, " .. iterations .. " passes each, node flags `" .. join(flags, " ") .. "`, module " .. stat(module).size .. " bytes")
   if box == "prod" then
     prod_shipped({{["local"] = module, name = "probe_cpu_costs.wasm"}, {["local"] = mjs, name = "probe_cpu_costs.mjs"}})
-    print("prod box before: " .. prod_uptime())
-    local r = prod_timed_command("probe_cpu_costs", "$HOME/kava-races/node/bin/node " .. join(flags, " ") .. " probe_cpu_costs.mjs probe_cpu_costs.wasm " .. iterations, TIMEOUT_MS)
-    if r.code ~= 0 then fail(WHO_PROBE .. ": the probes on the prod box exited " .. r.code .. ": " .. sub(r.out, 1, 2000)) end
-    probes_checked(r.out, "on the prod box")
-    print(trim(r.out))
-    print("on the prod box, " .. secs(r.ms) .. " in all")
-    print("prod box after: " .. prod_uptime())
+    local probed = attempt(prod_probes, flags, iterations)
+    prod_unshipped({"probe_cpu_costs.wasm", "probe_cpu_costs.mjs"})
+    if not probed.ok then fail(probed.error) end
     return nil
   end
   local argv = {"node"}

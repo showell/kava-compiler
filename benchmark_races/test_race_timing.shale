@@ -5,7 +5,7 @@
 --
 --   shale benchmark_races/test_race_timing.shale
 --
--- Five cases:
+-- Six cases:
 --   - a planted run past each bound (steal, others on core 1, the load) is
 --     refused, naming the bound and its number; a quiet one, and a few
 --     ticks of noise inside the grace, pass;
@@ -14,7 +14,9 @@
 --   - the order: a warm-up round, then the rounds, interleaved, no run
 --     ever following itself, the lead moving for three runs or more;
 --   - the spread, the gap and the "inside the spread" mark, worked by hand;
---   - the verdict's words: "11% faster", "2% slower", "2.27x slower".
+--   - the verdict's words: "11% faster", "2% slower", "2.27x slower", the
+--     mins' words beside the medians';
+--   - the rounds: 9 when every warm-up run is under 2 s, else 3.
 -- It runs no program and takes well under a second.
 
 use("./race_timing.shale")
@@ -168,8 +170,24 @@ function the_spread(t)
   local d = spread_of({1000, 1030, 1060})
   local e = spread_of({1020, 1040, 1080})
   check(t, inside_spread(d, e), "a 1.0% gap inside a 5.8% spread is not")
-  check(t, verdict_text("kava-wasm", d, "roc-wasm", e) == "kava-wasm is 1% faster than roc-wasm (1.03 s against 1.04 s), inside the spread: gap 1.0%, spread 5.8%; the runs don't tell them apart", "and its verdict says so: " .. verdict_text("kava-wasm", d, "roc-wasm", e))
-  check(t, verdict_text("kava-wasm", b, "roc-wasm", c) == "kava-wasm is 33% faster than roc-wasm (1.01 s against 1.51 s)", "a result's verdict says only its words: " .. verdict_text("kava-wasm", b, "roc-wasm", c))
+  check(t, verdict_text("kava-wasm", d, "roc-wasm", e) == "kava-wasm is 1% faster than roc-wasm (medians 1.03 s against 1.04 s; mins 1.00 s against 1.02 s, 2% faster), inside the spread: gap 1.0%, spread 5.8%; the runs don't tell them apart", "and its verdict says so: " .. verdict_text("kava-wasm", d, "roc-wasm", e))
+  check(t, verdict_text("kava-wasm", b, "roc-wasm", c) == "kava-wasm is 33% faster than roc-wasm (medians 1.01 s against 1.51 s; mins 1.00 s against 1.50 s, 33% faster)", "a result's verdict says only its words: " .. verdict_text("kava-wasm", b, "roc-wasm", c))
+  -- The mins against the medians: the medians say faster, the mins slower.
+  local f = spread_of({900, 1300, 1310})
+  local g = spread_of({1000, 1050, 1400})
+  check(t, verdict_text("kava-wasm", f, "roc-wasm", g) == "kava-wasm is 24% slower than roc-wasm (medians 1.30 s against 1.05 s; mins 0.90 s against 1.00 s, 10% faster), inside the spread: gap 23.8%, spread 38.1%; the runs don't tell them apart", "the mins' words beside the medians', even when they disagree: " .. verdict_text("kava-wasm", f, "roc-wasm", g))
+  return nil
+end
+
+-- The rounds: nine when every warm-up run is under 2 s, three when any is
+-- at or over it; both sides of the boundary.
+function the_rounds(t)
+  check(t, rounds_for({1050, 1999}) == 9, "every warm-up run under 2 s: 9 rounds")
+  check(t, rounds_for({1050, 2000}) == 3, "a warm-up run of exactly 2.00 s: 3 rounds")
+  check(t, rounds_for({2400, 900, 1000, 1100}) == 3, "one warm-up run over 2 s among four: 3 rounds")
+  check(t, rounds_text(9, {1050, 1999}) == "rounds: 9, every warm-up run under 2.00 s", "the short rounds' line: " .. rounds_text(9, {1050, 1999}))
+  check(t, rounds_text(3, {1050, 2400}) == "rounds: 3, a warm-up run took 2.40 s", "the long rounds' line names the slowest: " .. rounds_text(3, {1050, 2400}))
+  check(t, not attempt(rounds_for, {}).ok, "no warm-up runs: a stop")
   return nil
 end
 
@@ -181,7 +199,7 @@ function the_words(t)
   check(t, compared_text(22700, 10000) == "2.27x slower", "2x and over is a multiple: " .. compared_text(22700, 10000))
   check(t, compared_text(5000, 5000) == "the same time", "equal medians: " .. compared_text(5000, 5000))
   local same = spread_of({1000, 1000})
-  check(t, verdict_text("kava-a", same, "kava-b", same) == "kava-a takes the same time as kava-b (1.00 s against 1.00 s), inside the spread: gap 0.0%, spread 0.0%; the runs don't tell them apart", "equal medians' verdict reads as a sentence: " .. verdict_text("kava-a", same, "kava-b", same))
+  check(t, verdict_text("kava-a", same, "kava-b", same) == "kava-a takes the same time as kava-b (medians 1.00 s against 1.00 s; mins 1.00 s against 1.00 s, the same time), inside the spread: gap 0.0%, spread 0.0%; the runs don't tell them apart", "equal medians' verdict reads as a sentence: " .. verdict_text("kava-a", same, "kava-b", same))
   return nil
 end
 
@@ -191,6 +209,7 @@ function main()
   the_retries(t)
   the_order(t)
   the_spread(t)
+  the_rounds(t)
   the_words(t)
   if t.failed > 0 then fail(WHO .. ": " .. t.failed .. " checks failed") end
   print("test_race_timing: every check passed")

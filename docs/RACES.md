@@ -33,10 +33,19 @@ benchmark_races/README.md, "Focused races".
   into functions called once, so the defaults' column is where that costs
   Roc, and where a kava loop left in a function called once costs us.)
 - **On the prod box by default** (benchmark_races/prod_box.shale): an idle
-  one-core machine whose rounds differ by about 1%, where this box's differ
-  by about 15%. `box=here` times on this box instead, as the next two
+  one-core machine, where this box's rounds differ by about 15%. Its rounds
+  differ by about 1% only in quiet stretches: it is a shared vCPU, and its
+  neighbours on the hypervisor contend in phases several rounds long that
+  neither the load nor steal shows. An A/A study of rocco there (12-17), one
+  module raced against a copy of itself, had rounds 1 to 7 at 1.05 to 1.15 s,
+  then rounds 8 to 11 slow for both copies at once, to 1.57 s, while the box
+  was idle at 0% steal. So a verdict reads the mins beside the medians, a
+  short race runs 9 rounds, and a small gap is settled by counts (below).
+  `box=here` times on this box instead, as the next two
   points describe; on the prod box each run is timed there by
-  `/usr/bin/time` and holds its timing lock, so two lanes' runs never overlap.
+  `/usr/bin/time` and holds its timing lock, so two lanes' runs never
+  overlap, and the modules a script ships there are deleted when its runs
+  end or stop.
 - **Timed on core 1, from outside.** Each run takes the box's timing lock
   (Shale's `timing = true`: core 1, every other `shale` moved to core 0,
   core 1 quiet first), at nice 0, timed start to exit, with its CPU time
@@ -47,13 +56,20 @@ benchmark_races/README.md, "Focused races".
   at most 3%, other processes' share of core 1 at most 5%, the load
   average at most 3.00. A run past a bound is tried again up to twice,
   then the timing stops.
-- **A warm-up round, discarded, then 3 rounds,** the four runs (two
-  contestants under two flag sets) taking turns within each round, each
-  round starting one run further along (since 12-17), and no run ever
-  following itself; on the prod box too. What's left (race_order): over
-  3 rounds the fourth run never leads a round, and each run follows the
-  same one in all rounds but at most one.
-- **Each flag set's verdict is the median of its 3 wall times.** Every run's output
+- **A warm-up round, discarded, then 3 rounds, or 9 when every warm-up run
+  took under 2 s** (race_timing.shale's `rounds_for`, since 12-17: a
+  phase of the neighbours' contention can cover 3 short rounds whole), the
+  four runs (two contestants under two flag sets) taking turns within each
+  round, each round starting one run further along (since 12-17), and no
+  run ever following itself; on the prod box too. What's left
+  (race_order): over 3 rounds the fourth run never leads a round, and each
+  run follows the same one in all rounds but at most one.
+- **Each flag set's verdict is the median of its wall times, its min
+  beside** (since 12-17): every column prints each side's median with its
+  min, max and spread, and the verdict words the mins' gap after the
+  medians' (`medians 1.03 s against 1.04 s; mins 1.00 s against 1.02 s, 2%
+  faster`). A min is the run the neighbours slowed least; where the mins
+  and the medians disagree, contention moved the medians. Every run's output
   must be the race's oracle exactly (nibble's lines from its count; fib's
   sha256 at the full size, else BigInt's; squares' stored totals; city's
   sha256 of node's whole output over its strip, at each of its sizes; bank's
@@ -65,6 +81,15 @@ benchmark_races/README.md, "Focused races".
   medians' difference over the days between them), and the full size,
   waiting on kava-wasm's frees, is the honest verdict
   (benchmark_races/city/README.md).
+- **A small gap is settled by counts, not times.** A gap inside the
+  spread is no verdict, and a gap of a few percent between two kava modules
+  is inside the neighbours' phases. For those, `base=` (run_wasm_race.shale's
+  and run_focused_race.shale's) compiles the race's program counted by both
+  checkouts (wasm/counter.ml, the COUNTED gate's count) and runs each once
+  under benchmark_races/wasm_counted_host.mjs: the instructions executed,
+  exact, the same on any box. A count says which module does less work; it
+  says nothing of V8's tiers, so a large gap is still the times' to judge
+  (see "Steer optimizations by timed races" below).
 - **The words:** faster as the share of the other's time saved ("11%
   faster"), slower as the share added under 2x ("2% slower"), and as a
   multiple from 2x ("2.27x slower").
@@ -101,7 +126,8 @@ and inlines the whole program into one or two functions, so the two sides
 compare by total and by shape, not function for function.
 
 **Steer optimizations by timed races and the profiler, not by wasm
-instruction counts.** Nibble's module at the first verdict ran about 0.62
+instruction counts**, except to settle a gap the timing can't tell
+("A small gap is settled by counts", above). Nibble's module at the first verdict ran about 0.62
 of the instruction count of the module before it, yet timed about the
 same: V8's optimizing tier erases much of what a count sees, and keeps
 costs a count weighs as one instruction (a call, a 64-bit divide).

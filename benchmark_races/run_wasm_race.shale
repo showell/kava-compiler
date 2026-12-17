@@ -4,13 +4,26 @@
 -- one host. docs/RACES.md has the method and every verdict. From the
 -- repository's root:
 --
---   shale benchmark_races/run_wasm_race.shale race=nibble               # the full size on the prod box: a warm-up, then 3 timed rounds, the verdicts
+--   shale benchmark_races/run_wasm_race.shale race=nibble               # the full size on the prod box: a warm-up, then the timed rounds, the verdicts
 --   shale benchmark_races/run_wasm_race.shale race=nibble size=middle   # the middle size: the same rounds, a few seconds a run
 --   shale benchmark_races/run_wasm_race.shale race=nibble size=small    # the small size, one round, a check that both build, run and match
 --   shale benchmark_races/run_wasm_race.shale race=nibble box=here      # the timed rounds on this box, whose rounds differ by about 15%
+--   shale benchmark_races/run_wasm_race.shale race=rocco base=repos:kava-compiler   # and the instructions both kava modules execute, exact
 --
--- The rounds run on the prod box (prod_box.shale), an idle machine whose
--- rounds differ by about 1%, unless box=here asks for this box.
+-- The rounds run on the prod box (prod_box.shale), an idle machine on a
+-- shared vCPU (its rounds differ by about 1% in quiet stretches, more in
+-- its neighbours' phases), unless box=here asks for this box; the modules
+-- shipped there are deleted after the rounds, or after a stop.
+--
+-- `base`, a kava-compiler checkout's mount path, adds an exact count before
+-- the timing: the race's kava compiled counted by the base's compiler and by
+-- this checkout's (wasm_race_contestants.shale's `counted_by`, the focused
+-- races' rule), each run once under wasm_counted_host.mjs, and the
+-- instructions each executed printed (`instructions executed: kava-base N,
+-- kava-this M`). A gap too small for the timing to tell is settled by
+-- these counts (docs/RACES.md, "The method"). The base must hold the race's
+-- kava program byte for byte, and both checkouts must write counted
+-- modules (commands/kava_to_counted_wasm.ml), else the run stops.
 --
 -- `race` is one of RACES' names: nibble, fib, squares, city, bank or rocco. Each race is
 --   - `kava-wasm`: benchmark_kava_programs/<race>.kava, compiled by
@@ -28,8 +41,9 @@
 --
 -- Each run is pinned to core 1 at nice 0 and timed from outside
 -- (benchmark_races/race_timing.shale's `pinned_run`); the builds before run
--- niced. A full-size race runs a warm-up round, discarded, then ROUNDS
--- rounds, the four runs (two contestants under two flag sets) taking turns,
+-- niced. A full-size race runs a warm-up round, discarded, then the
+-- rounds race_timing.shale's `rounds_for` gives (9 when every warm-up run
+-- is under 2 s, else 3), the four runs (two contestants under two flag sets) taking turns,
 -- each run's box health held to its bounds; it prints each run, the medians
 -- and spreads, the worst health, and each flag set's verdict. The middle size times the same way, a few seconds a run, a
 -- quick look before the full size's verdict. The small size runs one
@@ -42,7 +56,6 @@ use("./wasm_race_contestants.shale")
 use("./prod_box.shale")
 
 const WHO_RACE = "benchmark_races/run_wasm_race.shale"
-const ROUNDS = 3
 
 -- One run of `r` with the race's numbers, pinned: stops unless it exited 0 and matched.
 function raced(r, given, want, guard)
@@ -63,9 +76,9 @@ function prod_raced(r, name, given, want)
   return p
 end
 
--- The race's rounds on the prod box, and the verdicts.
-function prod_timed(race, runs, dir, given, small, want)
-  prod_shipped({{["local"] = dir .. "/roc-" .. race .. ".wasm", name = "roc.wasm"}, {["local"] = dir .. "/kava-" .. race .. ".wasm", name = "kava.wasm"}})
+-- The rounds of prod_timed, its modules shipped: a small size's one round
+-- (a check), or a warm-up and the timed rounds, and the verdicts.
+function prod_rounds(runs, given, small, want)
   local names = {["roc-wasm"] = "roc.wasm", ["kava-wasm"] = "kava.wasm"}
   print("prod box before: " .. prod_uptime())
   if small then
@@ -78,19 +91,55 @@ function prod_timed(race, runs, dir, given, small, want)
   end
   local times = {}
   for r in runs do times[r.label] = {} end
-  for step in race_order(run_labels(runs), ROUNDS) do
+  local warm = {}
+  for step in race_order(run_labels(runs), 0) do
     local r = run_labelled(runs, step.who)
     local p = prod_raced(r, names[r.side], given, want)
-    if step.warm then
-      print(r.label .. " on the prod box: warm-up " .. secs(p.ms))
-    else
+    push(warm, p.ms)
+    print(r.label .. " on the prod box: warm-up " .. secs(p.ms))
+  end
+  local rounds = rounds_for(warm)
+  print(rounds_text(rounds, warm))
+  for step in race_order(run_labels(runs), rounds) do
+    if not step.warm then
+      local r = run_labelled(runs, step.who)
+      local p = prod_raced(r, names[r.side], given, want)
       push(times[r.label], p.ms)
       print(r.label .. " on the prod box: round " .. step.i .. ": " .. secs(p.ms) .. ", " .. p.verdict)
     end
   end
   print("prod box after: " .. prod_uptime())
-  print_column_verdicts(times, "kava-wasm", "roc-wasm", flag_set_names(), " on the prod box", ROUNDS)
+  print_column_verdicts(times, "kava-wasm", "roc-wasm", flag_set_names(), " on the prod box", rounds)
   return nil
+end
+
+-- The race's rounds on the prod box, and the verdicts; the modules
+-- shipped there are deleted after, or after a stop.
+function prod_timed(race, runs, dir, given, small, want)
+  prod_shipped({{["local"] = dir .. "/roc-" .. race .. ".wasm", name = "roc.wasm"}, {["local"] = dir .. "/kava-" .. race .. ".wasm", name = "kava.wasm"}})
+  local timed = attempt(prod_rounds, runs, given, small, want)
+  prod_unshipped({"roc.wasm", "kava.wasm"})
+  if not timed.ok then fail(timed.error) end
+  return nil
+end
+
+
+-- The counts' line for `base=` (the header's rule): the race's kava
+-- compiled counted by the base's compiler and this checkout's, each run
+-- once, its output held to the oracle `want`.
+function base_counts(race, base, dir, given, want)
+  local program = races()[race].kava
+  if not exists(base .. "/" .. commands_dir() .. "/kava_to_wasm.ml") then fail(WHO_RACE .. ": base=" .. base .. " is not a kava-compiler checkout") end
+  if not exists(base .. "/" .. program) then fail(WHO_RACE .. ": the base " .. base .. " has no " .. program) end
+  if read(base .. "/" .. program) ~= read(program) then fail(WHO_RACE .. ": the base " .. base .. "'s " .. program .. " differs from this checkout's: its count would be of another program") end
+  for checkout in {base, "."} do
+    if not counts_in(checkout) then fail(WHO_RACE .. ": " .. checkout .. " has no " .. commands_dir() .. "/kava_to_counted_wasm.ml, so it writes no counted module") end
+  end
+  compiler_ready(base)
+  compiler_ready(".")
+  local cb = counted_by(WHO_RACE, base, program, dir .. "/base-" .. race .. ".counted.wasm", given, want)
+  local ct = counted_by(WHO_RACE, ".", program, dir .. "/this-" .. race .. ".counted.wasm", given, want)
+  return counts_text(cb.count, ct.count)
 end
 
 function main()
@@ -99,6 +148,7 @@ function main()
   local size = arg("size", "full")
   local box = arg("box", "prod")
   if box ~= "prod" and box ~= "here" then fail(WHO_RACE .. ": box=" .. box .. " is not prod (the default) or here") end
+  local base = arg("base", "")
   local given = race_given(race, size)
   local small = size == "small"
   local dir = race_dir()
@@ -111,6 +161,7 @@ function main()
   local node = trim(must(run({"node", "--version"}, {timeout_ms = 10000, whole = 100, want = want_node()})).out)
   print("race " .. race .. ", " .. size .. " size, given `" .. join(given, " ") .. "`; kava-compiler " .. commit .. "; Roc " .. ROC_PIN .. "; node " .. node .. ", flag sets " .. flag_sets_text()
     .. "; roc-wasm's module " .. stat(dir .. "/roc-" .. race .. ".wasm").size .. " bytes, kava-wasm's " .. stat(dir .. "/kava-" .. race .. ".wasm").size .. " bytes")
+  if base ~= "" then print(base_counts(race, base, dir, given, want)) end
   if box == "prod" then return prod_timed(race, runs, dir, given, small, want) end
   print("box before: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
   if small then
@@ -125,12 +176,18 @@ function main()
   local healths = {}
   local retried = 0
   for r in runs do times[r.label] = {} end
-  for step in race_order(run_labels(runs), ROUNDS) do
+  local warm = {}
+  for step in race_order(run_labels(runs), 0) do
     local r = run_labelled(runs, step.who)
-    if step.warm then
-      local w = raced(r, given, want, false)
-      print(warm_up_text(r.label, w.ms, w.cpu_ms, w.rss_kb))
-    else
+    local w = raced(r, given, want, false)
+    push(warm, w.ms)
+    print(warm_up_text(r.label, w.ms, w.cpu_ms, w.rss_kb))
+  end
+  local rounds = rounds_for(warm)
+  print(rounds_text(rounds, warm))
+  for step in race_order(run_labels(runs), rounds) do
+    if not step.warm then
+      local r = run_labelled(runs, step.who)
       local p = raced(r, given, want, true)
       push(times[r.label], p.ms)
       push(healths, p.health)
@@ -140,7 +197,7 @@ function main()
   end
   print("box over the timed runs: " .. worst_health_text(worst_health(healths)) .. "; " .. retried .. " refused tries")
   print("box after: " .. trim(must(run({"uptime"}, {timeout_ms = 10000, whole = 1000})).out))
-  print_column_verdicts(times, "kava-wasm", "roc-wasm", flag_set_names(), "", ROUNDS)
+  print_column_verdicts(times, "kava-wasm", "roc-wasm", flag_set_names(), "", rounds)
   return nil
 end
 

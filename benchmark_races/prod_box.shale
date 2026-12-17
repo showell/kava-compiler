@@ -1,7 +1,9 @@
 -- benchmark_races/prod_box.shale: the prod box as a place to time wasm runs
 -- (run_focused_race.shale's and run_wasm_race.shale's box=prod, their default): an idle
--- one-core machine whose rounds differ by about 1%, where this box's differ
--- by about 15%. Its ssh destination is the secret keys:prod-ssh
+-- one-core machine on a shared vCPU, whose rounds differ by about 1% in
+-- quiet stretches, but whose neighbours' contention comes in phases several
+-- rounds long that no health reading sees (docs/RACES.md, "The method");
+-- this box's rounds differ by about 15%. Its ssh destination is the secret keys:prod-ssh
 -- (`user@address`), passed by run's secret_args, so no host is named here;
 -- ssh reads its key outside the mounts, so each ssh and scp runs
 -- unconfined. Node there is the pinned ~/kava-races/node (the same version
@@ -15,6 +17,9 @@
 -- name>, and every timed run holds PROD_LOCK (flock) while it runs: a run
 -- waits for the other's to end, so no two timed runs overlap. A run that
 -- waits PROD_LOCK_WAIT_S for the lock stops loudly instead of running.
+-- Each script that ships deletes what it shipped once its runs are over,
+-- or stopped (`prod_unshipped`), so the folder holds only the host files
+-- between runs.
 
 const PROD_SECRET = "keys:prod-ssh"
 const PROD_RUNS = "kava-races/run"
@@ -57,6 +62,20 @@ function prod_shipped(modules)
     local s = run({"scp", "-q", "-O", "-o", "BatchMode=yes", "-o", "LogLevel=QUIET", f[1], "<secret PROD>:" .. dir .. "/" .. f[2]}, prod_options(120000))
     if s.code ~= 0 then fail("prod_box: copying " .. f[2] .. " to the prod box failed (scp exit " .. s.code .. ")") end
   end
+end
+
+-- Deletes the files a run shipped by `names` (each a plain file name in
+-- prod_dir(), as prod_shipped's `name`), once its runs are over or
+-- stopped, and says so. The host files stay: every run ships them again.
+function prod_unshipped(names)
+  local paths = {}
+  for n in names do
+    if re_find(n, "^[A-Za-z0-9_][A-Za-z0-9_.-]*$") == nil then fail("prod_box: " .. json_write(n) .. " is not a plain file name in " .. prod_dir() .. "; nothing deleted") end
+    push(paths, prod_dir() .. "/" .. n)
+  end
+  local r = prod_ssh("rm -f " .. join(paths, " "), 60000)
+  if r.code ~= 0 then fail("prod_box: deleting " .. join(names, ", ") .. " on the prod box failed (ssh exit " .. r.code .. "): " .. sub(r.out, 1, 500)) end
+  print("prod box: deleted the shipped " .. join(names, ", "))
 end
 
 -- "3.08" (seconds, /usr/bin/time's %e) as milliseconds, 3080.

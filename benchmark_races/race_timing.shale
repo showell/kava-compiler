@@ -16,9 +16,12 @@
 --     contestants taking turns within each (A B A B), never A A B B, no
 --     run ever following itself, and with three runs or more each round
 --     starting one further along (`race_order` states what's left);
+--   - **the rounds** (`rounds_for`): RACE_ROUNDS, or SHORT_RACE_ROUNDS
+--     when every warm-up run took under SHORT_RUN_MS;
 --   - **the spread and the verdict**: each contestant's median, min, max
 --     and spread; the verdict on the medians, in words ("11% faster",
---     "2.27x slower"), and a gap no wider than the wider spread said so.
+--     "2.27x slower"), the mins' words beside, and a gap no wider than the
+--     wider spread said so.
 
 -- ── The box's health over a timed run ─────────────────────────────────────
 --
@@ -252,6 +255,49 @@ function race_order(names, rounds)
   return out
 end
 
+-- ── The rounds ────────────────────────────────────────────────────────────
+
+-- How many timed rounds a race runs, from its warm-up runs' times (ms):
+-- RACE_ROUNDS, or SHORT_RACE_ROUNDS when every one took under SHORT_RUN_MS.
+-- The prod box is a shared vCPU, and its neighbours' contention comes in
+-- phases several rounds long that its health reading can't see: an A/A
+-- study of rocco there (12-17), one module against a copy of itself, had
+-- rounds 1 to 7 at 1.05 to 1.15 s and rounds 8 to 11 slow for both copies
+-- at once, to 1.57 s, at 0% steal on an idle box. Three short rounds can
+-- fall inside one phase; nine of them cost under a minute more.
+const RACE_ROUNDS = 3
+const SHORT_RACE_ROUNDS = 9
+const SHORT_RUN_MS = 2000
+function rounds_for(warm_ms)
+  if #warm_ms == 0 then fail("benchmark_races/race_timing.shale: rounds for no warm-up runs") end
+  for ms in warm_ms do
+    if ms >= SHORT_RUN_MS then return RACE_ROUNDS end
+  end
+  return SHORT_RACE_ROUNDS
+end
+
+-- The rounds' line: `rounds: 9, every warm-up run under 2.00 s` or
+-- `rounds: 3, a warm-up run took 2.40 s` (the slowest).
+function rounds_text(rounds, warm_ms)
+  local slowest = 0
+  for ms in warm_ms do
+    if ms > slowest then slowest = ms end
+  end
+  if slowest < SHORT_RUN_MS then return "rounds: " .. rounds .. ", every warm-up run under " .. secs(SHORT_RUN_MS) end
+  return "rounds: " .. rounds .. ", a warm-up run took " .. secs(slowest)
+end
+
+-- The counts' line of two kava modules (wasm_race_contestants.shale's
+-- counted_by): both counts and this one's against the base's, in tenths
+-- of a percent, since a count's small change is real. Where the timing's
+-- gap is inside the spread, this line settles it (docs/RACES.md).
+function counts_text(base_count, this_count)
+  local text = "instructions executed: kava-base " .. base_count .. ", kava-this " .. this_count
+  if this_count == base_count then return text .. ", the same" end
+  if this_count < base_count then return text .. ", " .. pm_text(((base_count - this_count) * 1000 + base_count // 2) // base_count) .. " fewer" end
+  return text .. ", " .. pm_text(((this_count - base_count) * 1000 + base_count // 2) // base_count) .. " more"
+end
+
 -- ── The spread and the verdict ────────────────────────────────────────────
 
 -- A contestant's runs (in ms): `{min, median, max, spread_pm}`, the spread
@@ -309,14 +355,17 @@ function compared_text(a_ms, b_ms)
   return centi_text((a_ms * 100 + b_ms // 2) // b_ms) .. "x slower"
 end
 
--- The verdict of `a` against `b` (each a spread_of), named: `kava-wasm is
--- 11% faster than roc-wasm (7.91 s against 8.86 s)`, and when the gap is
--- inside the wider spread, that said. Equal medians: `kava-wasm takes the
--- same time as roc-wasm (...)`.
+-- The verdict of `a` against `b` (each a spread_of), named, on the
+-- medians, the mins beside in the same words: `kava-wasm is 11% faster
+-- than roc-wasm (medians 7.91 s against 8.86 s; mins 7.80 s against 8.70 s,
+-- 10% faster)`, and when the medians' gap is inside the wider spread, that
+-- said. Equal medians: `kava-wasm takes the same time as roc-wasm (...)`.
+-- A min is a run the neighbours slowed least, so where the medians and
+-- the mins disagree, contention moved the medians.
 function verdict_text(name_a, a, name_b, b)
   local relation = " is " .. compared_text(a.median, b.median) .. " than "
   if a.median == b.median then relation = " takes the same time as " end
-  local text = name_a .. relation .. name_b .. " (" .. secs(a.median) .. " against " .. secs(b.median) .. ")"
+  local text = name_a .. relation .. name_b .. " (medians " .. secs(a.median) .. " against " .. secs(b.median) .. "; mins " .. secs(a.min) .. " against " .. secs(b.min) .. ", " .. compared_text(a.min, b.min) .. ")"
   if inside_spread(a, b) then
     local wider = a.spread_pm
     if b.spread_pm > wider then wider = b.spread_pm end

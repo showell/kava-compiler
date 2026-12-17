@@ -19,13 +19,16 @@ runs one, timed as the wasm races are. First, when the base has
 `commands/kava_to_counted_wasm.ml`, it prints the instructions each module
 executes (wasm/counter.ml's count, the COUNTED gate's, one run each under
 `wasm_counted_host.mjs`): exact, where times on this box differ by about 15%
-run to run, so a small step shows in the count before it shows in the time:
+run to run, so a small step shows in the count before it shows in the time.
+`run_wasm_race.shale` prints the same counts when given a `base=`.
+`remove_prod_modules.shale` sweeps modules left on the prod box (each
+script deletes what it ships):
 
-    shale benchmark_races/run_focused_race.shale race=division              # the full size: a warm-up, 3 rounds, the verdict
+    shale benchmark_races/run_focused_race.shale race=division              # the full size: a warm-up, 3 rounds (9 when a run is under 2 s), the verdict
     shale benchmark_races/run_focused_race.shale race=division size=small   # one round, a check
     shale benchmark_races/run_focused_race.shale race=nibble                # a big race, the middle size, against master
     shale benchmark_races/run_focused_race.shale race=division base=build:lanes/<lane>
-    shale benchmark_races/run_focused_race.shale race=fib box=here          # the timed rounds on this box, whose rounds differ by about 15% (the prod box, an idle machine whose rounds differ by about 1%, is the default)
+    shale benchmark_races/run_focused_race.shale race=fib box=here          # the timed rounds on this box, whose rounds differ by about 15% (the prod box, an idle shared vCPU whose rounds differ by about 1% in quiet stretches, is the default)
 
 | program | what it times |
 |---|---|
