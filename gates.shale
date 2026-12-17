@@ -8,8 +8,9 @@
 -- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
 -- ones they turn off, which its line lists), gate 2 runs dune test (the
 -- support library's, the compiler's, the middle's and the VM's tests) and
--- the name lint (scripts/name_lint.shale) and the stack-safe lint
--- (scripts/stack_safe_lint.shale), gate 3
+-- the name lint (scripts/name_lint.shale), the stack-safe lint
+-- (scripts/stack_safe_lint.shale) and the product-purity lint
+-- (scripts/product_purity_lint.shale), gate 3
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle within a time bound (the token and unresolved-tree oracles
 -- retired), checks every input's tokens and tree against its source, runs the
@@ -678,6 +679,17 @@ function main()
     fail(WHO .. ": 2 stack-safe lint failed")
   end
   print("ok   2 " .. sub(stack_line.text, 6))
+  -- The product-purity lint (scripts/product_purity_lint.shale): no code
+  -- under x86/ or lowering_facts/ starts a program (Sys.command, Unix.,
+  -- open_process), so binutils stays the checks' oracle, never the
+  -- product's; about 0.1 s.
+  local purity = run({"shale", "scripts/product_purity_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  local purity_line = re_find(purity.out, "ok   [^\n]*")
+  if purity.ended ~= "exit" or purity.code ~= 0 or purity_line == nil then
+    print(purity.out)
+    fail(WHO .. ": 2 product-purity lint failed")
+  end
+  print("ok   2 " .. sub(purity_line.text, 6))
   -- The stale-read lint (scripts/stale_read_lint.shale): a machine or store
   -- read after an operation consumed it, each reviewed hit named with its
   -- reason; the machine mutates in place since P3, so such a read sees the

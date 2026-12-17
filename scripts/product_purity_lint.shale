@@ -1,0 +1,48 @@
+-- product_purity_lint.shale: the product writes every byte itself, so no
+-- code under x86/ or lowering_facts/ starts a program (the x86 design's
+-- X1, "No toolchain in the product"; its X0/X1 review's finding 10). From
+-- the repository's root:
+--
+--   shale scripts/product_purity_lint.shale
+--
+-- It reads each .ml under those folders (subfolders included) with its
+-- comments blanked (scripts/ocaml_comments.shale, as the other lints read
+-- them) and refuses `Sys.command`, any `Unix.` and `open_process`: GNU as
+-- and objdump are the encoder's oracle in the checks (checks/), never in
+-- the product. A folder that is gone, or a run that reads no file, fails
+-- too. It prints `ok   product-purity lint: ...`, or each hit and fails.
+
+const WHO = "scripts/product_purity_lint.shale"
+use("./ocaml_comments.shale")
+const FOLDERS = {"x86", "lowering_facts"}
+const REFUSED = {"Sys.command", "Unix.", "open_process"}
+
+function main()
+  local found = {}
+  local files = 0
+  for folder in FOLDERS do
+    if not is_dir(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    local paths = sort(glob(folder .. "/**/*.ml"))
+    if #paths == 0 then fail(WHO .. ": no .ml file under " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    for path in paths do
+      files = files + 1
+      local number = 0
+      for l in lines(without_comments(read(path))) do
+        number = number + 1
+        for word in REFUSED do
+          if contains(l, word) then push(found, path .. ":" .. number .. ": " .. trim(l) .. " (" .. word .. ")") end
+        end
+      end
+      yield()
+    end
+  end
+  if files == 0 then fail(WHO .. ": read no file: run it from the repository's root") end
+  if #found > 0 then
+    for f in found do print(f) end
+    fail(WHO .. ": " .. #found .. " sites start a program from the product (binutils belongs in checks/)")
+  end
+  print("ok   product-purity lint: no Sys.command, Unix. or open_process in " .. files .. " files of " .. join(FOLDERS, "/ and ") .. "/")
+  return nil
+end
+
+main()
