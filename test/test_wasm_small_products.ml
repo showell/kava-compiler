@@ -1,6 +1,8 @@
 (* Small_products (wasm/lowering/small_products.ml): each kind of bounded
    operand beside its near miss, held by the trap census of a compiled plant:
-   a product the operands bound is Elided, one they don't is Checked. Its
+   a product the operands bound is Elided, one they don't is Checked (a
+   plant's loop step, i++ under i < xs.length, is Elided too: Range_facts,
+   one more in each count of a plant with that loop). Its
    line: `WASM SMALL PRODUCTS: N of N cases`. *)
 
 open Wasm_lowering
@@ -29,13 +31,13 @@ let plant ?(before = "") body =
 let () =
   check "a carry of a select of 0 and 1 times 10^7: elided"
     (elided (plant "let c: i64 = 0; let t: i64 = 0;\nfor (let i: i64 = 0; i < xs.length; i++) { c = xs[i] > 5 ? 1 : 0; t = t + c * 10000000; }\nreturn t;"))
-    "1 elided";
+    "2 elided";
   check "near miss: the carry written from an item: checked"
     (elided (plant "let c: i64 = 0; let t: i64 = 0;\nfor (let i: i64 = 0; i < xs.length; i++) { c = xs[i]; t = t + c * 10000000; }\nreturn t;"))
-    "0 elided";
+    "1 elided";
   check "near miss: the carry stepped by +=: checked"
     (elided (plant "let c: i64 = 0; let t: i64 = 0;\nfor (let i: i64 = 0; i < xs.length; i++) { c += 1; t = t + c * 10000000; }\nreturn t;"))
-    "0 elided";
+    "1 elided";
   check "a top-level constant before any code: elided"
     (elided (plant ~before:"const BASE: i64 = 10000000;\n" "let c: i64 = 1; return c * BASE + xs.length;"))
     "1 elided";

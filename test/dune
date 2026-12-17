@@ -180,6 +180,15 @@
  (libraries wasm_lowering wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; Range_facts (wasm/lowering/range_facts.ml): each fact beside its near
+; miss, by the traps it proves in a plant, and a compiled plant's census.
+; It prints `WASM RANGE FACTS: N of N cases`.
+(test
+ (name test_wasm_range_facts)
+ (modules test_wasm_range_facts)
+ (libraries wasm_lowering middle)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and
 ; the counter's own rules. It prints `COUNTER: N of N cases`.
 (test

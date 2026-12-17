@@ -51,6 +51,10 @@ object-grown.kava
 out-of-memory-string-loop.kava
 print-i64-edges.kava
 print-order.kava
+range-step-at-least.kava
+range-step-at-most.kava
+range-step-edges.kava
+range-step-past-two.kava
 short-circuit.kava
 string-joins.kava
 string-order-equal.kava

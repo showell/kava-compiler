@@ -88,8 +88,8 @@ let () =
   check "a break and a continue inside: still versioned"
     (verdicts (plant "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { if (a[i] === 2) continue; if (a[i] > 2) break; t = t + a[i]; }\nreturn t;"))
     "versioned: 1 arrays, 3 accesses";
-  check "a versioned loop's traps: each checked once, by the checked copy"
+  check "a versioned loop's traps: each written once, by the checked copy (the step i++ elided, Range_facts: i < a.length bounds it)"
     (census (plant "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
-    "6 traps, 6 checked, 0 kept, 0 elided";
+    "6 traps, 5 checked, 0 kept, 1 elided";
   Printf.printf "WASM LOOP SPANS: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

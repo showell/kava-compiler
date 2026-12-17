@@ -1,0 +1,5 @@
+// A step of 2 under i < E proves nothing (Range_facts takes unit steps
+// only): i passes 2^53 - 1 at its fourth step, which keeps its check.
+for (let i: i64 = 9007199254740986; i < 9007199254740991; i += 2) {
+  console.log(i);
+}

@@ -41,14 +41,15 @@ type census = {
   mutable copying : int;  (* how many inlined copies (Inlining) are being lowered around the walk now *)
   copied : (int * Trap.operation, outcome) Hashtbl.t;  (* each trap a copy met, with the outcome its copy wrote *)
   products : Small_products.t;  (* the products their operands bound *)
+  ranges : Range_facts.t;  (* the sums, compounds and steps proved inside their types *)
 }
 
 let key (trap : Trap.t) = (trap.position.offset, trap.operation)
 
-let census_of_traps ~messages ~products (traps : Trap.t list) =
+let census_of_traps ~messages ~products ~ranges (traps : Trap.t list) =
   let by_offset = Hashtbl.create 64 in
   List.iter (fun (trap : Trap.t) -> Hashtbl.add by_offset trap.position.offset trap) traps;
-  { by_offset; outcomes = Hashtbl.create 64; order = traps; messages; copying = 0; copied = Hashtbl.create 16; products }
+  { by_offset; outcomes = Hashtbl.create 64; order = traps; messages; copying = 0; copied = Hashtbl.create 16; products; ranges }
 
 (* The trap kava proved at [position] whose operation [is_wanted] says;
    None where there is none. Finding records nothing: an outcome is
@@ -208,12 +209,14 @@ let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
 (* Whether [trap]'s check is written where it is met, at the binary
    [operator] (None: a negation, a step, a conversion, an item): false only
    for a check that can't fire, which is left out and recorded Elided: a
-   product its operands bound inside its trap's type (Small_products).
-   The one home of that answer: Lower.binary_applied writes by it and
-   If_conversion reads it, so an elision added here reaches both. *)
+   product its operands bound inside its trap's type (Small_products); a
+   sum, a difference, a compound `+=` or `-=` or a step proved inside it
+   (Range_facts). The one home of that answer: Lower.binary_applied writes
+   by it and If_conversion reads it, so an elision added here reaches both. *)
 let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : bool =
   match trap.operation, operator with
   | Integer_trap (Overflow, integer_type), Some Multiply -> not (Small_products.is_small census.products trap.position integer_type)
+  | Integer_trap (Overflow, _), Some (Add | Subtract) | Integer_trap ((Compound _ | Stepped _), _), _ -> not (Range_facts.is_safe census.ranges trap)
   | _ -> true
 
 (* `a op b` of the two i64s on the stack, whose trap's check is not written (is_written): the plain
