@@ -108,6 +108,20 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### City and rocco against Roc, on the prod box, after the city residents change on both sides (2026-12-17)
+
+kava-compiler city-residents 59f1a443 (Q8, an `): own` result bound to a plain name, refused; city's residents changed the same way in both programs, the oldest kept as an index and sorting lent, disclosed as item 8 of benchmark_races/city/README.md; rocco's locals written `own const`). Every run matched its oracle. fib, nibble, squares and bank compile to the same bytes as on master 02f96dda, so they were not raced.
+
+| race | flags | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|---|
+| city, 1,000 days | `--no-liftoff` | 3.49 s (4.6%) | 2.19 s (12.3%) | 37% faster |
+| city, 1,000 days | defaults | 4.14 s (15.2%) | 2.10 s (10.0%) | 49% faster |
+| rocco, 60,000 rounds | `--no-liftoff` | 0.87 s (29.9%) | 1.25 s (12.8%) | 44% slower |
+| rocco, 60,000 rounds | defaults | 1.48 s (13.5%) | 1.21 s (24.0%) | 18% faster, inside the spread |
+
+- **City:** both programs changed, so this verdict does not compare with the earlier city entry's (51% and 58% faster); it is the race as it now stands. Still the middle size: the full size waits on kava-wasm's frees (string counts, then records and arrays no owner holds).
+- **Rocco did not slow down:** its kava module changed (34,806 to 34,299 bytes), so it was timed against master's module on the prod box, 9 rounds, `time_wasm_modules.shale`: 10% slower under `--no-liftoff` and 5% under the defaults, each inside spreads of 65% and 24%. The exact count settles it: at 3,000 rounds the branch executes 1,313,999,809 instructions against master's 1,307,996,809, 0.46% more. The 44% above, against a44ff4a6's 27%, is this box's noise at about one second a run, not the change; rocco's full-size verdict still needs repeated runs.
+
 ### Rocco against Roc, full size, on the prod box, after wrapped remainders and per-site inlining (2026-12-17)
 
 kava-compiler a44ff4a6 (since c5577427: `i % n` of a loop index kept as a wrapping counter; the inliner decides per call site, so `rotationRotate` is copied into the hot points loop; owned values freed). 60,000 rounds, 63 nodes, 1,000 points; load 0.00 before; every run matched.
