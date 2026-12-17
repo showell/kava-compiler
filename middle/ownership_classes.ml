@@ -34,18 +34,24 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
   let literal_methods = ref [] in
   let functions = functions_by_number resolved.tree ~literal_methods in
   let entries = Class_desugaring.Offset_map.fold (fun _ (entry : Class_desugaring.class_entry) all -> entry :: all) resolved.classes [] in
-  let entry_named name = List.find_opt (fun (entry : Class_desugaring.class_entry) -> entry.class_name = name) entries in
+  (* Each class by its name, the first in [entries] as find_opt reads them:
+     a table, not a scan of the classes at each step of a lineage. *)
+  let by_name = Hashtbl.create 16 in
+  List.iter (fun (entry : Class_desugaring.class_entry) -> if not (Hashtbl.mem by_name entry.class_name) then Hashtbl.replace by_name entry.class_name entry) entries;
+  let entry_named name = Hashtbl.find_opt by_name name in
   (* The class and its ancestors, nearest first; a parent the program
      doesn't declare ends the list, and the class is then never new. *)
+  (* The names seen up the chain, in a table, not a list scanned at each
+     step. *)
   let rec lineage name seen =
-    if List.mem name seen then None
+    if Hashtbl.mem seen name then None
     else
       match entry_named name with
       | None -> None
       | Some entry -> (
         match entry.parent_name with
         | None -> Some [ entry ]
-        | Some parent -> Option.map (fun above -> entry :: above) (lineage parent (name :: seen)))
+        | Some parent -> Hashtbl.replace seen name (); Option.map (fun above -> entry :: above) (lineage parent seen))
   in
   let class_fields name =
     List.filter_map
@@ -69,7 +75,7 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
     List.filter (fun (each : Class_desugaring.class_method) -> not each.is_static) entry.own_methods
   in
   let is_made_new name : bool =
-    match lineage name [] with
+    match lineage name (Hashtbl.create 8) with
     | None -> false
     | Some line ->
       let fields = List.concat_map (fun (entry : Class_desugaring.class_entry) -> class_fields entry.class_name) line in
