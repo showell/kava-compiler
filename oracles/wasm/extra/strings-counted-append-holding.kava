@@ -1,0 +1,22 @@
+// `s += x` on a Holding local (given a call's answer), 200,000 times: in
+// place while the local is its string's one holder (append, its count 0),
+// so linear; copied once the string is shared (pushed into an array), the
+// array's copy left as it was (the code review's finding 2). Run under the
+// poisoned free.
+function label(i: i64): string {
+  return "L" + i;
+}
+function build(n: i64): string {
+  let s: string = label(n);
+  const kept: string[] = [];
+  for (let i: i64 = 0; i < n; i++) {
+    s += "x";
+    s = s + "y";
+    if (i === 3) kept.push(s);
+  }
+  return `${s.length} ${kept[0]}`;
+}
+function main(): void {
+  console.log(build(200000));
+}
+main();

@@ -573,6 +573,9 @@ let piece_made ctx (kind : Value_kind.t) =
       let l = new_local ctx Value_kind.Text in local_set ctx l; Piece_text l
   | Array _ | Object _ | Map _ | Set _ -> invalid_arg "Lower: an array or an object joined to a string"
 
+(* A text piece's local, pushed. *)
+let local_get_piece ctx = function Piece_text l | Piece_number l -> local_get ctx l
+
 (* [left] ++ [right] ++ [after] (a constant), a string on the stack. *)
 let pieces_joined ctx left right ~after =
   match left, right with
@@ -2770,9 +2773,14 @@ let combined ?(counted = false) ctx place operator value_expression ~site ~posit
        joined string as its holder (one more when its site's slot holds it
        too) and drops its old one. *)
     place_read ctx place;
+    (* A global's old value takes a unit while the right side runs (a call
+       there may give the global a new one), dropped by counted_written. *)
+    let is_global = counted && (match place with Global_place _ -> true | Local_place _ -> false) in
+    if is_global then text_shared ctx;
     let a = piece_made ctx Value_kind.Text in
     let b = piece ctx value_expression in
     pieces_joined ctx a b ~after:"";
+    if is_global then begin local_get_piece ctx a; text_dropped ctx end;
     Option.iter (site_kept ctx) site;
     if counted then begin
       if (match site with Some e -> site_holds ctx e | None -> false) then text_shared ctx;
@@ -2876,7 +2884,28 @@ let owner_given ctx binding right =
   local_get ctx fresh;
   place_written ctx place
 
+(* `s += x` or `s = s + x` on a counted place (a Holding local, or a
+   global the statement can't drop under it): append(s, x, s), the place's
+   own value its site, so the block is written in place when its count says
+   the place is its one holder, and else copied and the old one dropped
+   (Roc's rule; String_counts keeps the site no slot). *)
+let counted_append ctx (e : expression) =
+  match appended_shape ctx.shared.facts e, e with
+  | Some (_, right), Assign { target = To_name (_, (Local { binding; _ } as slot), _); _ } ->
+      let place = place_of_binding ctx (slot_binding slot) in
+      if is_counted_place ctx binding place && not (is_global_binding ctx binding && String_counts.is_risky (counts ctx) e) then Some (place, right)
+      else None
+  | _ -> None
+
 let statement_expression ctx (e : expression) =
+  match counted_append ctx e with
+  | Some (place, right) ->
+      place_read ctx place;
+      known ctx ~kind:Value_kind.Text right;
+      place_read ctx place;
+      frees_call ctx Frees_runtime.append_routine;
+      place_written ctx place
+  | None ->
   match appended_site ctx e, e with
   | Some (n, right), Assign { target = To_name (_, slot, _); _ } ->
       (* s, then x, then append with the site's previous value, which it

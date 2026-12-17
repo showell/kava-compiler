@@ -143,6 +143,16 @@
  (libraries lowering_facts wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The string counts' invariants (wasm/lowering/string_counts.ml,
+; wasm/frees_runtime.ml): every string maker writes its count of bytes'
+; word whole, and a Holding local's or a global's `s += x` lowers to
+; append. It prints `WASM STRING COUNTS: N of N cases`.
+(test
+ (name test_wasm_string_counts)
+ (modules test_wasm_string_counts)
+ (libraries wasm_backend wasm_lowering)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; Map and Set in the wasm lowering (lowering_facts/map_forms.ml,
 ; wasm/maps_runtime.ml): each refusal beside its near miss, and the hash
 ; held to Roc's vectors. It prints `WASM MAPS: N of N cases`.

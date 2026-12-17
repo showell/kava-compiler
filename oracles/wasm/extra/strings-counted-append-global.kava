@@ -1,0 +1,17 @@
+// `s += x` on a global, 200,000 times: in place (append) while the global
+// is its string's one holder, so linear; and `g += f()`, where f gives
+// the global a new value while the right side runs, which takes a unit of
+// the old value first (the code review's finding 2). Run under the
+// poisoned free.
+let s: string = "";
+let g: string = "g";
+function grow(): void {
+  s += "x";
+}
+function reset(): string {
+  g = "r" + g.length;
+  return "!";
+}
+for (let i: i64 = 0; i < 200000; i++) grow();
+for (let i: i64 = 0; i < 3; i++) g += reset();
+console.log(s.length, g);

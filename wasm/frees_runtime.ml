@@ -146,7 +146,7 @@ let store_length = store Memory_access.I64_store ~align:3 ~offset:String_layout.
 (* append(s, x, site): locals 3 s's address, 4 x's, 5 s's bytes, 6 x's,
    7 the joined bytes, 8 the block made (all i32), 9 the joined units (an
    i64). *)
-let append_instructions ~allocate ~text_dropped =
+let append_instructions ~allocate ~text_dropped ~heap_start =
   let s = 0 and x = 1 and site = 2 and sa = 3 and xa = 4 and sb = 5 and xb = 6 in
   let joined = 7 and made = 8 and units = 9 in
   let size bytes = Strings_runtime.block_size_instructions [ local_get bytes ] in
@@ -155,9 +155,11 @@ let append_instructions ~allocate ~text_dropped =
     [ local_get s; num I32_wrap_i64; local_tee sa; load_word; local_tee sb;
       local_get x; num I32_wrap_i64; local_tee xa; load_word; local_tee xb; num I32_add; local_set joined ];
     [ local_get sa; load_units; local_get xa; load_units; num I64_add; local_set units ];
-    (* In place: s is the site's block, its one holder (its count 0), and
-       its power of two holds both. *)
-    [ local_get s; local_get site; num I64_eq; local_get sa; load_count; num I32_eqz; num I32_and ];
+    (* In place: s is the site's block, a heap block (never a constant, which
+       a counted place's own value may be), its one holder (its count 0),
+       and its power of two holds both. *)
+    [ local_get s; local_get site; num I64_eq; local_get sa; load_count; num I32_eqz; num I32_and;
+      local_get sa; i32_const heap_start; num I32_ge_u; num I32_and ];
     size joined;
     size sb;
     [ num I32_eq; num I32_and; if_ ];
@@ -221,7 +223,7 @@ let routines ~first ~allocate ~free ~lists_reset ~table ~heap ~heap_start ~(free
   [| { signature = { parameters = [ I32 ]; results = [] }; locals = [ I32 ]; body = text_dropped_instructions ~free ~heap_start ~free_body };
      { signature = { parameters = [ I32; I32 ]; results = [] }; locals = [ I32 ]; body = release_record_instructions ~free };
      { signature = { parameters = [ I64; I64; I64 ]; results = [ I64 ] };
-       locals = [ I32; I32; I32; I32; I32; I32; I64 ]; body = append_instructions ~allocate ~text_dropped };
+       locals = [ I32; I32; I32; I32; I32; I32; I64 ]; body = append_instructions ~allocate ~text_dropped ~heap_start };
      { signature = { parameters = []; results = [ I64 ] }; locals = [ I32 ]; body = pass_mark_instructions ~table ~heap };
      (match free_body with
       | Listing -> { signature = { parameters = [ I64 ]; results = [ I64 ] }; locals = [ I32; I32 ]; body = pass_end_listing_instructions ~heap ~lists_reset }

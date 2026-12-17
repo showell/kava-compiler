@@ -116,8 +116,11 @@ string-of-number.kava
 string-order-equal.kava
 string-slices.kava
 string-utf16-lengths.kava
+strings-counted-append-global.kava
+strings-counted-append-holding.kava
 strings-counted-churn.kava
 strings-counted-conditional.kava
+strings-counted-risky-use.kava
 strings-counted-share-then-drop.kava
 strings-counted-split-item.kava
 strings-counted-temporaries.kava
