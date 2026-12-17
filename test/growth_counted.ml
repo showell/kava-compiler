@@ -30,6 +30,26 @@ let claimed n =
 let expects ~typed n =
   (if typed then "const a: number = 1;\n" else "const a = 1;\n") ^ String.concat "" (List.init n (fun _ -> "expect a + 1 === 2;\n")) ^ "console.log(a);\n"
 
+(* The escape analyses' and Lower_refusals' programs (growth_shapes.ml),
+   by name. *)
+let shapes =
+  Growth_shapes.
+    [ ("loop_chain", loop_chain); ("call_chain", call_chain); ("ring", ring); ("nested", nested); ("appends", appends);
+      ("nested_contents", nested_contents); ("linked_chain", linked_chain); ("linked_ring", linked_ring); ("wide", wide);
+      ("many_params", many_params) ]
+
+let probes = "the probes are claims, read, typed, escapes:<shape> and refusals:<shape>, a shape one of " ^ String.concat ", " (List.map fst shapes)
+
+let shape_of name n =
+  match List.assoc_opt name shapes with Some make -> make n | None -> failwith ("growth_counted: no shape " ^ name ^ "; " ^ probes)
+
+(* Kava's read of [text] and the lowering's facts, as the escapes tests
+   take them. *)
+let analysed text =
+  match Wasm_lowering.Program_module.analysed ~file:"plant.kava" ~exports:[] text with
+  | Ok (read, facts, _) -> (read, facts)
+  | Error why -> failwith ("growth_counted: the program stopped: " ^ why)
+
 let () =
   match Sys.argv with
   | [| _; probe; size |] -> (
@@ -44,5 +64,20 @@ let () =
     | "typed" ->
       let text = expects ~typed:true n in
       measured (fun () -> match Kava_program.typed ~file:"t.kava" text with Ok _ -> () | Error _ -> ())
-    | other -> failwith ("growth_counted: no probe " ^ other ^ "; the probes are claims, read and typed"))
-  | _ -> failwith "growth_counted: give a probe (claims, read or typed) and a size"
+    | other -> (
+      match String.split_on_char ':' other with
+      | [ "escapes"; shape ] ->
+        let read, facts = analysed (shape_of shape n) in
+        let open Wasm_lowering in
+        measured (fun () ->
+            let e = Escapes.of_program read facts ~values:(Value_records.of_program read facts) in
+            ignore (Liveness.of_program read facts e);
+            ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e)))
+      | [ "refusals"; shape ] ->
+        let read, facts = analysed (shape_of shape n) in
+        let open Wasm_lowering in
+        let open Lowering_facts in
+        Program_facts.Node_table.reset facts.kinds;
+        measured (fun () -> ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
+      | _ -> failwith ("growth_counted: no probe " ^ other ^ "; " ^ probes)))
+  | _ -> failwith ("growth_counted: give a probe and a size; " ^ probes)

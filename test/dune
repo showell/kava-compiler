@@ -283,7 +283,7 @@
  (name test_wasm_escapes)
  (modules test_wasm_escapes)
  (deps ../benchmark_kava_programs/rocco.kava)
- (libraries lowering_facts wasm_lowering)
+ (libraries lowering_facts wasm_lowering growth_shapes)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; One compiler workload at a size (growth_counted.ml), counted under
@@ -292,5 +292,12 @@
 (executable
  (name growth_counted)
  (modules growth_counted)
- (libraries roc compiler middle)
+ (libraries roc compiler middle lowering_facts wasm_lowering growth_shapes)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The growth checks' programs by size (growth_shapes.ml), shared by
+; test_wasm_escapes (their words) and growth_counted (their instructions).
+(library
+ (name growth_shapes)
+ (modules growth_shapes)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

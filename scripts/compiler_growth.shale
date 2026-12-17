@@ -26,6 +26,23 @@ const PROBES = {
   {name = "claims", n = 1000, bar_tenths = 80, holds = "a claim's roots are found by a table (Rules_on_reader.claims_measured)"},
   {name = "read", n = 1000, bar_tenths = 80, holds = "Kava_program.read meets each expect once (C3 once matched each statement against every expect's span)"},
   {name = "typed", n = 1000, bar_tenths = 60, holds = "the type rules' walk finds each expect's span once (Typing_walk.expect_held)"},
+  -- The escape analyses (Escapes, Liveness, Pass_reset) on
+  -- test/growth_shapes.ml's programs, as test_wasm_escapes.ml holds their
+  -- words.
+  {name = "escapes:loop_chain", n = 320, bar_tenths = 80, holds = "a loop in each function of a call chain"},
+  {name = "escapes:call_chain", n = 320, bar_tenths = 80, holds = "a call chain"},
+  {name = "escapes:ring", n = 320, bar_tenths = 80, holds = "a recursive ring"},
+  {name = "escapes:nested", n = 48, bar_tenths = 80, holds = "nested loops"},
+  {name = "escapes:appends", n = 800, bar_tenths = 80, holds = "`s +=` sites"},
+  {name = "escapes:nested_contents", n = 48, bar_tenths = 80, holds = "nested contents"},
+  {name = "escapes:linked_chain", n = 320, bar_tenths = 80, holds = "linked parameters down a call chain"},
+  {name = "escapes:linked_ring", n = 320, bar_tenths = 80, holds = "linked parameters round a ring"},
+  {name = "escapes:wide", n = 40, bar_tenths = 80, holds = "a wide record shared by many functions"},
+  -- Lower_refusals' check, from an empty memo: each object's kind read once
+  -- per fields list (Value_kind.of_shape), each node's kind found once
+  -- (Node_kinds' memo; asked again at each `+` it cost 3^n).
+  {name = "refusals:wide", n = 40, bar_tenths = 80, holds = "a wide record shared by many functions, checked for refusals"},
+  {name = "refusals:many_params", n = 8, bar_tenths = 80, holds = "a callee of many string[] parameters, summed back, checked for refusals"},
 }
 
 -- [n] tenths as `a.b`.

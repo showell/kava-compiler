@@ -660,7 +660,8 @@ function gate_three(misses)
   -- The compiler's growth checks whose hazard is a scan that allocates
   -- nothing (scripts/compiler_growth.shale, test/growth_counted.ml): each
   -- workload at N and 4N, held by the instructions it executes, counted by
-  -- callgrind, so load on the box cannot move a verdict. About 25 s.
+  -- callgrind, so load on the box cannot move a verdict. About 3.5 min,
+  -- callgrind's cost (the inputs are built under it, uncounted).
   local growth = run({"shale", "scripts/compiler_growth.shale"}, {timeout_ms = 600000, tail = 30})
   if growth.ended ~= "exit" or growth.code ~= 0 then
     print(growth.out)

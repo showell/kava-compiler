@@ -300,64 +300,14 @@ let words text =
   ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e));
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
-(* The least CPU time of [runs] runs of [reps] calls of [f], a call's
-   share: load on the box only adds time to a run, so the least run is the
-   one closest to the work's own cost, where a median moves with a burst of
-   load (the wide record's ratio read 28.3 once under load, past its bound
-   of 28). The small side, 8x, is seven runs of ten, so a run is long
-   enough to time; the large side, 64x, is five runs of one call where a
-   call takes 30 ms or more (the chains and rings), and of as many calls
-   as reach 30 ms where it is shorter (nested loops, about 7 ms a call,
-   read 28.35 once at five runs of one under dune test's load). A
-   quadratic still reads about 64 there. *)
-let least_seconds ~runs ~reps f =
-  let once () =
-    let start = Sys.time () in
-    for _ = 1 to reps do f () done;
-    Sys.time () -. start
-  in
-  List.fold_left Float.min infinity (List.init runs (fun _ -> once ())) /. float_of_int reps
-
-(* How many calls of [f] a run takes to last [seconds], one call timed. *)
-let calls_lasting seconds f =
-  let start = Sys.time () in
-  f ();
-  max 1 (int_of_float (Float.ceil (seconds /. Float.max 1e-6 (Sys.time () -. start))))
-
-type side = Runs_of of int * int | Runs_lasting of int * float
-
-let small_side = Runs_of (7, 10)
-let large_side = Runs_lasting (5, 0.03)
-
-let side_seconds side f =
-  match side with
-  | Runs_of (runs, reps) -> least_seconds ~runs ~reps f
-  | Runs_lasting (runs, seconds) -> least_seconds ~runs ~reps:(calls_lasting seconds f) f
-
-(* The front end and typing's CPU time on [text], one run, and the two
-   analyses' (least_seconds), as a pair: one read of the text serves both. *)
-let front_and_seconds side text =
-  let start = Sys.time () in
-  let read, facts, _ = analysed text in
-  let front = Sys.time () -. start in
-  (front, side_seconds side (fun () ->
-      let e = Escapes.of_program read facts ~values:(Value_records.of_program read facts) in
-      ignore (Liveness.of_program read facts e);
-      ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e))))
-
+(* Growth: words, here; the analyses' and Lower_refusals' instructions,
+   whose hazards include scans that allocate nothing, are held by
+   scripts/compiler_growth.shale (test/growth_counted.ml's `escapes:` and
+   `refusals:` probes), counted, so load on the box cannot move them. *)
 let grows name make n =
   let small = words (make n) and large = words (make (8 * n)) in
   let ratio = large /. small in
-  (* Time from 8x to 64x: at 1x the runs are too short to measure. *)
-  let front_large, large_seconds = front_and_seconds large_side (make (64 * n)) in
-  let front_small, small_seconds = front_and_seconds small_side (make (8 * n)) in
-  let time_ratio = large_seconds /. Float.max 1e-6 small_seconds in
-  (* The front end and typing at the same sizes, a yardstick for the box's
-     own growth in time (caches), printed, not held. *)
-  let yardstick = front_large /. Float.max 1e-6 front_small in
-  Printf.printf "%s: words at 8x / at 1x: %.2f; time at 64x / at 8x: %.2f (the front end's: %.2f)\n" name ratio time_ratio yardstick;
-  check (Printf.sprintf "%s grows linearly (words at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0);
-  check (Printf.sprintf "%s grows linearly in time (at 64x / at 8x: %.2f; linear 8, quadratic 64, bound 28: caches cost the box up to 2.5 times linear here)" name time_ratio) (time_ratio < 28.0)
+  check (Printf.sprintf "%s grows linearly (words at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0)
 
 (* The lowering's words after kava's read (Program_facts, its refusals and
    the module), at 1x and 8x: a record's layout read once per fields list
@@ -371,82 +321,12 @@ let lowering_words text =
   ignore (Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~free_body:Listing read);
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
-(* Lower_refusals' check allocates nothing a node, so its growth is held
-   by time: each object's kind was read field by field at every use of it
-   (Value_kind.of_shape, is_lowered_kind), now once per fields list. *)
-let refusals_seconds side text =
-  let read, facts, _ = analysed text in
-  side_seconds side (fun () ->
-      (* Each run from an empty memo, as one compile runs it. *)
-      Program_facts.Node_table.reset facts.kinds;
-      ignore (Lower_refusals.check facts read.compilers_tree read.program_traps))
-
-(* Words from n to 8n, at an n past the runtime block's fixed words; time
-   from 8 t to 64 t, at a t whose runs are long enough to measure. *)
-let lowering_grows name make ~n ~t =
+(* Words from n to 8n, at an n past the runtime block's fixed words. *)
+let lowering_grows name make ~n =
   let ratio = lowering_words (make (8 * n)) /. lowering_words (make n) in
-  let time_ratio = refusals_seconds large_side (make (64 * t)) /. Float.max 1e-6 (refusals_seconds small_side (make (8 * t))) in
-  Printf.printf "%s, lowered: words at 8x / at 1x: %.2f; refusals' time at 64x / at 8x: %.2f\n" name ratio time_ratio;
-  check (Printf.sprintf "%s is lowered in linear words (at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0);
-  check (Printf.sprintf "%s is checked for refusals in linear time (at 64x / at 8x: %.2f; linear 8, quadratic 64, bound 28)" name time_ratio) (time_ratio < 28.0)
+  check (Printf.sprintf "%s is lowered in linear words (at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0)
 
-let repeat n f = String.concat "" (List.init n f)
-
-let call_chain n =
-  repeat n (fun i -> Printf.sprintf "function f%d(s: string): string { return f%d(s + \"x\"); }\n" i (i + 1))
-  ^ Printf.sprintf "function f%d(s: string): string { return s; }\nconsole.log(f0(\"a\"));\n" n
-
-let loop_chain n =
-  repeat n (fun i ->
-      Printf.sprintf "function f%d(k: i32): number {\n  let t: number = 0;\n  for (let i: i32 = 0; i < k; i++) {\n    const a: number[] = [1];\n    t = t + a[0] + f%d(k - 1);\n  }\n  return t;\n}\n" i (i + 1))
-  ^ Printf.sprintf "function f%d(k: i32): number { return 1; }\nconsole.log(f0(2));\n" n
-
-let ring n =
-  repeat n (fun i -> Printf.sprintf "function f%d(s: string, k: number): string { if (k <= 0) return s + \"!\"; return f%d(s + \"x\", k - 1); }\n" i ((i + 1) mod n))
-  ^ "console.log(f0(\"a\", 5));\n"
-
-let nested n =
-  "function f(): number {\n  let t: number = 0;\n"
-  ^ repeat n (fun i -> Printf.sprintf "for (let i%d: number = 0; i%d < 2; i%d++) {\nconst a%d: number[] = [i%d];\nt = t + a%d[0];\n" i i i i i i)
-  ^ repeat n (fun _ -> "}\n") ^ "  return t;\n}\nconsole.log(f());\n"
-
-let nested_contents n =
-  let shape = "number" ^ String.concat "" (List.init n (fun _ -> "[]")) in
-  let literal = String.make n '[' ^ "1" ^ String.make n ']' in
-  Printf.sprintf "function g(x: %s): %s { return x; }\nfunction f(): i64 { const a: %s = %s; return g(a).length; }\nconsole.log(f());\n" shape shape shape literal
-
-let linked_chain n =
-  repeat n (fun i -> Printf.sprintf "function f%d(a: string[], b: string[]): void { f%d(a, b); }\n" i (i + 1))
-  ^ Printf.sprintf "function f%d(a: string[], b: string[]): void { b.push(a[0]); }\nconst G: string[] = [];\nfunction g(t: string): void { f0([t + \"!\"], G); }\ng(\"a\");\nconsole.log(G.length);\n" n
-
-let linked_ring n =
-  repeat n (fun i -> Printf.sprintf "function f%d(a: string[], b: string[], k: number): void { if (k <= 0) { b.push(a[0]); return; } f%d(b, a, k - 1); }\n" i ((i + 1) mod n))
-  ^ "function g(t: string): i64 { const out: string[] = []; f0([t + \"!\"], out, 5); return out.length; }\nconsole.log(g(\"a\"));\n"
-
-(* The third review's wide shared record: n fields, read by h, passed by
-   n functions g0.. to h. *)
-let wide n =
-  let fields = String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: string" i)) in
-  let reads = String.concat "" (List.init n (fun i -> Printf.sprintf "  t = t + toNumber(r.f%d.length);\n" i)) in
-  Printf.sprintf "type R = { %s };\nfunction h(r: R): number {\n  let t: number = 0;\n%s  return t;\n}\n%sconst o: R = { %s };\nlet u: number = 0;\n%sconsole.log(u);\n"
-    fields reads
-    (repeat n (fun i -> Printf.sprintf "function g%d(r: R): number { return h(r); }\n" i))
-    (String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: \"a\"" i)))
-    (repeat n (fun i -> Printf.sprintf "u = u + g%d(o);\n" i))
-
-(* A callee of n `string[]` parameters, each pushed onto once, its
-   caller's lengths summed back in one chain of n `+`s: Node_kinds asked
-   each `+`'s left operand three times, 3^n in all (14 took 6 s). *)
-let many_params n =
-  let each f = List.init n f in
-  Printf.sprintf "function h(i: i32, %s): void {\n%s}\nfunction f(n: i32): i32 {\n  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n%s    h(i, %s);\n    t = t + %s;\n  }\n  return t;\n}\nconsole.log(f(5));\n"
-    (String.concat ", " (each (Printf.sprintf "a%d: string[]")))
-    (String.concat "" (each (fun j -> Printf.sprintf "  a%d.push(\"x\" + i);\n" j)))
-    (String.concat "" (each (fun j -> Printf.sprintf "    const a%d: string[] = [];\n" j)))
-    (String.concat ", " (each (Printf.sprintf "a%d")))
-    (String.concat " + " (each (Printf.sprintf "toI32(a%d.length)")))
-
-let appends n ="function f(): string {\n  let s: string = \"\";\n" ^ repeat n (fun i -> Printf.sprintf "  s += \"%d\";\n" i) ^ "  return s;\n}\nconsole.log(f());\n"
+open Growth_shapes
 
 let () =
   (* Local, and its near miss, returned. *)
@@ -904,9 +784,9 @@ let () =
   grows "linked parameters down a call chain" linked_chain 40;
   grows "linked parameters round a ring" linked_ring 40;
   grows "a wide record shared by many functions" wide 5;
-  lowering_grows "a wide record shared by many functions" wide ~n:40 ~t:5;
+  lowering_grows "a wide record shared by many functions" wide ~n:40;
   (* Each node's kind found once (Node_kinds' memo): asked again at each
      `+` of the chain it cost 3^n, and walked again n^2 / 2. *)
-  lowering_grows "a callee of many string[] parameters, summed back" many_params ~n:8 ~t:1;
+  lowering_grows "a callee of many string[] parameters, summed back" many_params ~n:8;
   Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
