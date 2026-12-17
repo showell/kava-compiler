@@ -12,7 +12,11 @@
    A Boolean is always exactly 0 (false) or 1 (true) wherever a backend
    holds it as a word: every producer (a literal, a comparison, `!`, a
    boolean item or field as stored, the runtime's equal and compare tests)
-   writes one of the two, an obligation on every backend. Truth passes a
+   writes one of the two, an obligation on every backend. A boolean coming
+   in from outside is a producer too: wasm's export boundary refuses a
+   boolean parameter (Lower_exports), and a backend that takes one must
+   hold it to 0 or 1 there. No test holds the rule yet; on x86 it is X2's
+   second (docs/X86.md). Truth passes a
    boolean through unchanged, and If_conversion's `and`, `or` and widened
    test rely on it. *)
 
