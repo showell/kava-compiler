@@ -1,7 +1,12 @@
-(* The wasm backend's inliner (W9): which calls of top-level functions the
-   lowering writes as a copy of the callee's body instead of a call, decided
-   per call site. One algorithm over prepared inputs, one entry (decided);
-   Lower's inlined_call is the rewrite, and its Call arms ask plan.
+(* The inliner (the wasm design's W9; moved to lowering_facts/ by the x86
+   design's X0): which calls of top-level functions a lowering writes as a
+   copy of the callee's body instead of a call, decided per call site. One
+   algorithm over prepared inputs, one entry (decided); wasm's
+   Lower.inlined_call is the rewrite, and its Call arms ask plan. Two
+   inputs are the backend's own: its [limits] (the sizes below), and its
+   [memory], what its memory facts answer (wasm's Wasm_inlining builds
+   both from its Escapes, Pass_reset, Scalar_sites and Value_records; a
+   backend that frees nothing answers no to every question).
 
    The prepared inputs, each made once:
    - the call graph and its SCCs, callee first (Call_graph);
@@ -34,7 +39,7 @@
    and holds no proved loop (verdict_text names why not). Then, a callee's
    size being its plan's in the copy's context (own_size plus its copies):
    - a cold site (depth 0, Cold plan): copied when the callee's Cold size is
-     at most [bound], the small tier (77, fitted to nibble's step and f);
+     at most [bound], the small tier;
    - a hot site whose callee's Hot size is at most [bound]: copied;
    - a hot site whose callee's Hot size is at most [largest_hot]: copied
      while the function's growth budget lasts, else called (budget);
@@ -62,12 +67,8 @@
    the copy's exit, Falls_through when its one `return` is its last
    top-level statement or it is void with none, else Block.
 
-   The numbers: [largest_hot] 160 nodes is V8's own limit for a wasm
-   callee, --wasm-inlining-max-size=500 wire bytes, at the 3.0-3.2 bytes a
-   node measured by V8's --trace-wasm-inlining on rocco; the 2x growth is
-   V8's --wasm-inlining-factor=3 (a graph may grow to 3x); [largest_plan]
-   1,600 nodes is V8's --wasm-inlining-budget=5000 at the same ratio. The
-   floor of the budget, [largest_hot], is ours (V8's is about 16 nodes).
+   The numbers are each backend's (wasm's are Wasm_inlining.limits, with
+   their reasons); the 2x growth of the budget is the rule's own.
 
    Every function is still lowered as itself too, so indexes, exports and
    the facts keyed by function stay as they are; dropping a function no
@@ -77,17 +78,28 @@ open Ast
 module B = Program_facts.Binding_table
 module Nodes = Program_facts.Node_table
 
-(* The small tier: a callee this size or less is copied at any site, as
-   every inlined callee was before sites were decided; 77 takes in the
-   nibble race's step (49) and f with step copied in (77). *)
-let bound = 77
+(* A backend's sizes, in nodes (the header's [bound], [largest_hot] and
+   [largest_plan]): the small tier, a callee this size or less copied at
+   any site; the largest callee copied at a hot site; and the largest a Hot
+   plan may grow to by its copies past the small tier. *)
+type limits = { bound : int; largest_hot : int; largest_plan : int }
 
-(* The largest callee copied at a hot site (the header's numbers). *)
-let largest_hot = 160
-
-(* The largest a Hot plan may grow to by its copies past the small tier
-   (the header's numbers). *)
-let largest_plan = 1600
+(* What a backend's memory facts answer the inliner: which field reads
+   ([flat_receivers], by a read's receiver) and record literals
+   ([flat_literals]) cost no node of their own; which functions own an
+   allocation site or an owner (refused, Owns_a_site: their frees have no
+   place in a copy); which loops hand their passes' heap back
+   ([proved_loops]: refused, Holds_a_proved_loop); which top-level
+   bindings `_start` keeps as its own locals ([start_locals]); and which
+   bindings scalar replacement replaces ([replaced_bindings]). *)
+type memory = {
+  flat_receivers : expression -> bool;
+  flat_literals : expression -> bool;
+  owning_functions : string list;
+  proved_loops : statement -> bool;
+  start_locals : Binding.t -> bool;
+  replaced_bindings : Binding.t -> bool;
+}
 
 type verdict = Inlinable | Recursive | Owns_a_site | Holds_a_proved_loop
 
@@ -120,7 +132,7 @@ type site = { call : expression; callee : int; depth : int; position : Lexer.sou
 
 type t = {
   facts : Program_facts.t;
-  frees : (Escapes.t * Pass_reset.t * Scalar_sites.t) option;
+  memory : memory;
   graph : Call_graph.t;
   verdicts : verdict array;  (* by unit; `_start`'s is Recursive's never-asked stand-in *)
   copies : copy option array;  (* by unit: Some for each inlinable function *)
@@ -134,25 +146,25 @@ type t = {
 let context_index = function Cold -> 0 | Hot -> 1
 
 (* A body's own size: its statements and expressions, each one, but for
-   what value records (Value_records) make free: a field read of a flat
+   what value records (the backend's memory facts) make free: a field read of a flat
    form is the receiver's one local read (the receiver is counted, the read
    is not), and a flat record literal is its fields' values (they are
    counted, the literal is not). So a record's code is measured as the
    same code over scalars is. *)
-let own_size values statements =
+let own_size (memory : memory) statements =
   let n = ref 0 in
   Tree_nodes.iter
     (function
-      | Tree_nodes.An_expression (Member { receiver; _ }) when Value_records.is_flat_form values receiver -> ()
-      | Tree_nodes.An_expression (Object_lit _ as e) when Value_records.is_flat_literal values e -> ()
+      | Tree_nodes.An_expression (Member { receiver; _ }) when memory.flat_receivers receiver -> ()
+      | Tree_nodes.An_expression (Object_lit _ as e) when memory.flat_literals e -> ()
       | Tree_nodes.An_expression _ | Tree_nodes.A_statement _ -> incr n
       | Tree_nodes.A_pattern _ -> ())
     statements;
   !n
 
-let holds_a_proved_loop passes statements : bool =
+let holds_a_proved_loop (memory : memory) statements : bool =
   let found = ref false in
-  Tree_nodes.iter (function Tree_nodes.A_statement s when Pass_reset.is_proved passes s -> found := true | _ -> ()) statements;
+  Tree_nodes.iter (function Tree_nodes.A_statement s when memory.proved_loops s -> found := true | _ -> ()) statements;
   !found
 
 (* The bindings [statements] assign or step. *)
@@ -209,16 +221,14 @@ let body_sites (facts : Program_facts.t) (graph : Call_graph.t) (statements : st
     statements;
   List.rev !found
 
-let decided (facts : Program_facts.t) (program : program) ~(values : Value_records.t) ~(frees : (Escapes.t * Pass_reset.t * Scalar_sites.t) option) ~(owner_functions : string list) : t =
+let decided (facts : Program_facts.t) (program : program) ~(limits : limits) ~(memory : memory) : t =
+  let { bound; largest_hot; largest_plan } = limits in
   let graph = Call_graph.of_program facts program in
   let count = Array.length graph.names in
   let functions = Array.of_list facts.function_order in
   let body u = if u = Call_graph.start_unit then program.statements else functions.(u - 1).definition.statements in
   let owners = Hashtbl.create 16 in
-  Option.iter (fun (escapes, _, _) -> List.iter (fun (s : Escapes.site) -> Hashtbl.replace owners s.owner ()) (Escapes.sites escapes)) frees;
-  (* A function with an owner (Owned_frees) is refused as one owning a site:
-     its owners' releases at its scopes' ends have no place in a copy. *)
-  List.iter (fun name -> Hashtbl.replace owners name ()) owner_functions;
+  List.iter (fun name -> Hashtbl.replace owners name ()) memory.owning_functions;
   let verdicts = Array.make count Recursive and copies = Array.make count None in
   let sites = Array.init count (fun u -> body_sites facts graph (body u)) in
   let cold = Nodes.create 64 and hot = Nodes.create 64 in
@@ -234,7 +244,7 @@ let decided (facts : Program_facts.t) (program : program) ~(values : Value_recor
         verdicts.(u) <-
           (if graph.recursive_by_unit.(u) then Recursive
            else if Hashtbl.mem owners d.name then Owns_a_site
-           else if (match frees with Some (_, passes, _) -> holds_a_proved_loop passes d.statements | None -> false) then Holds_a_proved_loop
+           else if holds_a_proved_loop memory d.statements then Holds_a_proved_loop
            else Inlinable);
         if verdicts.(u) = Inlinable then begin
           let written_set = written_bindings d.statements in
@@ -243,7 +253,7 @@ let decided (facts : Program_facts.t) (program : program) ~(values : Value_recor
         end
       end;
       (* The two plans: each site's decision, small tier first. *)
-      let own = own_size values (body u) in
+      let own = own_size memory (body u) in
       let small context (s : site) =
         if verdicts.(s.callee) <> Inlinable || s.callee = Call_graph.start_unit then Some (Called (Barred verdicts.(s.callee)))
         else if plan_size s.callee context <= bound then Some (Copied context)
@@ -310,7 +320,7 @@ let decided (facts : Program_facts.t) (program : program) ~(values : Value_recor
       if u <> Call_graph.start_unit && (graph.recursive_by_unit.(u) || called_hot.(u)) then standalone.(u) <- Hot;
       List.iter (fun c -> called_hot.(c) <- true) hot_calls.(context_index standalone.(u)).(u))
     (List.rev (Array.to_list graph.callee_first));
-  { facts; frees; graph; verdicts; copies; sites; cold; hot; sizes; standalone }
+  { facts; memory; graph; verdicts; copies; sites; cold; hot; sizes; standalone }
 
 let reason_text = function Barred v -> verdict_text v | Over_budget -> "budget" | Over_cap -> "plan cap" | Too_big -> "size"
 
@@ -365,15 +375,14 @@ let copied_at t ~context (call : expression) =
 
 type plan = { copy : copy; context : context; arguments : argument list }
 
-(* Whether [binding] is a wasm local where [in_start] says the code is
-   lowered (Lower.place_of_binding's rule): one not top-level, or, in
-   `_start` of a module that frees, a top-level binding no function names. *)
-let is_wasm_local t ~in_start binding : bool =
-  (not (B.mem t.facts.top_level binding))
-  || (in_start && match t.frees with Some (escapes, _, _) -> not (Escapes.is_named_by_a_function escapes binding) | None -> false)
+(* Whether [binding] is a local of the target's where [in_start] says the
+   code is lowered (wasm's Lower.place_of_binding's rule): one not
+   top-level, or, in `_start`, a top-level binding `_start` keeps as its
+   own (memory.start_locals). *)
+let is_target_local t ~in_start binding : bool =
+  (not (B.mem t.facts.top_level binding)) || (in_start && t.memory.start_locals binding)
 
-let is_replaced t binding : bool =
-  match t.frees with Some (_, _, scalars) -> Scalar_sites.site_of_binding scalars binding <> None | None -> false
+let is_replaced t binding : bool = t.memory.replaced_bindings binding
 
 (* The call [call] of [binding] with [arguments], in a body lowered in
    [context], in `_start` when [in_start], where [is_constant] says which
@@ -388,7 +397,7 @@ let plan t ~context ~in_start ~(is_constant : Binding.t -> bool) ~(call : expres
         i < Array.length kinds
         && kinds.(i) <> None
         && (match Program_facts.binding_kind t.facts b, kinds.(i) with Some k, Some kind -> Value_kind.equal k kind | _ -> false)
-        && is_wasm_local t ~in_start b
+        && is_target_local t ~in_start b
         && (not (is_replaced t b))
         && not (is_constant b)
       in

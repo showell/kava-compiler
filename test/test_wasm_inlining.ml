@@ -20,11 +20,11 @@ let check_text what got expected =
 (* Inlining's decision over an analysed plant, made as Program_module makes
    it: no frees, values or owners in a module with exports. *)
 let decided_as_compiled ?(owners = true) (read : Middle.Kava_program.read) facts escapes =
-  if Program_facts.is_exported facts then Inlining.decided facts read.compilers_tree ~values:Value_records.none ~frees:None ~owner_functions:[]
+  if Program_facts.is_exported facts then Wasm_inlining.decided facts read.compilers_tree ~values:Value_records.none ~frees:None ~owner_functions:[]
   else
     let owned = Owned_frees.of_program read facts escapes in
     let scalars = Scalar_sites.of_program ~is_owner:(Owned_frees.is_owner owned) read facts escapes in
-    Inlining.decided facts read.compilers_tree ~values:(Value_records.of_program read facts)
+    Wasm_inlining.decided facts read.compilers_tree ~values:(Value_records.of_program read facts)
       ~frees:(Some (escapes, Pass_reset.proved_loops read facts escapes scalars, scalars))
       ~owner_functions:(if owners then Owned_frees.owner_functions owned else [])
 
