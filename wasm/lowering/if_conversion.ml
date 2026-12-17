@@ -38,8 +38,8 @@ let is_scalar (kind : Value_kind.t option) : bool =
 (* Whether every trap kava proved at [position] has its check elided at
    the node's [operator] (true where there is none), so the node writes no
    check. *)
-let every_check_elided (facts : Program_facts.t) census (position : Lexer.source_position) operator : bool =
-  List.for_all (fun trap -> not (Lower_traps.is_written facts.small_products trap operator)) (Lower_traps.traps_at census position)
+let every_check_elided census (position : Lexer.source_position) operator : bool =
+  List.for_all (fun trap -> not (Lower_traps.is_written census trap operator)) (Lower_traps.traps_at census position)
 
 (* Whether [e] is light (the header). [constant_kind] is an inlined copy's
    parameter's kind when Lower reads it as its call's literal. *)
@@ -57,9 +57,9 @@ let rec is_light facts census ~constant_kind (e : expression) : bool =
   | Unary { operator = Not; operand; _ } ->
       light operand && (match operand with Boolean _ -> true | _ -> (match Node_kinds.natural facts operand with Some (Boolean_i32 | I64) -> true | _ -> false))
   | Unary { operator = Plus; operand; _ } -> light operand
-  | Unary { operator = Negate; operand; position; _ } -> light operand && every_check_elided facts census position None
+  | Unary { operator = Negate; operand; position; _ } -> light operand && every_check_elided census position None
   | Binary { operator; left; right; position; _ } ->
-      light left && light right && every_check_elided facts census position (Some operator)
+      light left && light right && every_check_elided census position (Some operator)
       && (if Node_kinds.is_comparison operator then
             (match Node_kinds.compared facts left right with Compared kind -> is_scalar (Some kind) | Never_equal -> false)
           else

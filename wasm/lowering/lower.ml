@@ -384,8 +384,8 @@ let binary_applied ctx (kind : Value_kind.t) operator ~position ~is_wanted =
   if Node_kinds.is_bitwise operator then bitwise ctx operator
   else
   match (match kind with I64 -> trap_found ctx position ~is_wanted | _ -> None) with
-  | Some trap when not (Lower_traps.is_written ctx.shared.facts.small_products trap (Some operator)) ->
-      Lower_traps.product_elided (emitter ctx) ctx.shared.census trap
+  | Some trap when not (Lower_traps.is_written ctx.shared.census trap (Some operator)) ->
+      Lower_traps.elided (emitter ctx) ctx.shared.census trap operator
   | Some trap -> Lower_traps.binary_checked (emitter ctx) ctx.shared.census trap operator
   | None ->
   match arithmetic kind operator with

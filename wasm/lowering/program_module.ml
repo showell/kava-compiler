@@ -41,7 +41,8 @@ let module_of_read ~file ~exports ~free_body (read : Kava_program.read) : (Wasm_
   | Error refusal -> Error refusal
   | Ok () ->
       let tokens = read.typed.ruled.owned.reader.tokens in
-      let census = Lower_traps.census_of_traps ~messages:(Trap_texts.messages ~file tokens) read.program_traps in
+      let products = Small_products.of_statements (Range_facts.of_program read.compilers_tree.statements) read.compilers_tree.statements in
+      let census = Lower_traps.census_of_traps ~messages:(Trap_texts.messages ~file tokens) ~products read.program_traps in
       (* The escape facts only where values are freed: a module with exports
          frees nothing (below). *)
       let frees : Lower.frees option =

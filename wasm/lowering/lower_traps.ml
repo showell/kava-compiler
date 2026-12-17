@@ -8,7 +8,8 @@
    operation, after its operands. Kept: a conversion that keeps its value
    (toNumber, an integer widened or to its own type), which lowers to
    nothing, since its operand is already a wasm value of its proved kind.
-   Elided: a check that can't fire, left out (Small_products' products).
+   Elided: a check that can't fire, left out: is_written, below, the one
+   question every writer of a check asks.
    The design's Moved has no writer yet. A trap met twice, or
    left with no outcome, is the lowering's bug (a Failure); a copy of an
    inlined function meets its traps again, and each copy's outcome must be
@@ -39,14 +40,15 @@ type census = {
   messages : Trap.t -> Trap_texts.messages;
   mutable copying : int;  (* how many inlined copies (Inlining) are being lowered around the walk now *)
   copied : (int * Trap.operation, outcome) Hashtbl.t;  (* each trap a copy met, with the outcome its copy wrote *)
+  products : Small_products.t;  (* the products their operands bound *)
 }
 
 let key (trap : Trap.t) = (trap.position.offset, trap.operation)
 
-let census_of_traps ~messages (traps : Trap.t list) =
+let census_of_traps ~messages ~products (traps : Trap.t list) =
   let by_offset = Hashtbl.create 64 in
   List.iter (fun (trap : Trap.t) -> Hashtbl.add by_offset trap.position.offset trap) traps;
-  { by_offset; outcomes = Hashtbl.create 64; order = traps; messages; copying = 0; copied = Hashtbl.create 16 }
+  { by_offset; outcomes = Hashtbl.create 64; order = traps; messages; copying = 0; copied = Hashtbl.create 16; products }
 
 (* The trap kava proved at [position] whose operation [is_wanted] says;
    None where there is none. Finding records nothing: an outcome is
@@ -57,16 +59,6 @@ let found census (position : Lexer.source_position) ~is_wanted =
 
 (* Every trap kava proved at [position], whatever its operation. *)
 let traps_at census (position : Lexer.source_position) = Hashtbl.find_all census.by_offset position.offset
-
-(* Whether [trap]'s check is written where it is met, at the binary
-   [operator] (None: a negation, a step, a conversion, an item): false only
-   for a check that can't fire and is elided (Small_products' products).
-   The one home of that answer: Lower.binary_applied writes by it and
-   If_conversion reads it, so an elision added here reaches both. *)
-let is_written small_products (trap : Trap.t) (operator : Ast.binary_operator option) : bool =
-  match trap.operation, operator with
-  | Integer_trap (Overflow, integer_type), Some Multiply -> not (Small_products.is_small small_products trap.position integer_type)
-  | _ -> true
 
 (* A trap's outcome, recorded where its check is written. Inside an
    inlined copy (copying above 0) the callee's traps are met again: each
@@ -213,12 +205,27 @@ let binary_checked e census (trap : Trap.t) (operator : Ast.binary_operator) =
       Narrow_division.divided (division_writer e) Narrow_division.Remainder integer_type ~zero
   | _ -> failwith "lowering bug: a checked operator with no check"
 
-(* `a * b` of the two i64s on the stack, whose operands bound the product
-   inside its trap's type (Small_products decides): a plain i64.mul, its
-   trap recorded Elided, since no check could fire. *)
-let product_elided e census trap =
+(* Whether [trap]'s check is written where it is met, at the binary
+   [operator] (None: a negation, a step, a conversion, an item): false only
+   for a check that can't fire, which is left out and recorded Elided: a
+   product its operands bound inside its trap's type (Small_products).
+   The one home of that answer: Lower.binary_applied writes by it and
+   If_conversion reads it, so an elision added here reaches both. *)
+let is_written census (trap : Trap.t) (operator : Ast.binary_operator option) : bool =
+  match trap.operation, operator with
+  | Integer_trap (Overflow, integer_type), Some Multiply -> not (Small_products.is_small census.products trap.position integer_type)
+  | _ -> true
+
+(* `a op b` of the two i64s on the stack, whose trap's check is not written (is_written): the plain
+   instruction, its trap recorded Elided, since no check could fire. *)
+let elided e census trap (operator : Ast.binary_operator) =
   recorded census trap Elided;
-  numeric e Numeric_op.I64_mul
+  numeric e
+    (match operator with
+     | Add -> Numeric_op.I64_add
+     | Subtract -> Numeric_op.I64_sub
+     | Multiply -> Numeric_op.I64_mul
+     | _ -> failwith "lowering bug: an elided check of an operator with no plain instruction")
 
 (* `-x` of the i64 on the stack, checked. *)
 let negated_checked e census trap =
