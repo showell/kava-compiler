@@ -60,9 +60,6 @@ let arguments_of_key = function
    takes too_long_text too. *)
 let is_bounded key : bool = key = "repeat" || key = "replaceAll"
 
-(* The keys whose answer is a new string (split's is a new string[]). *)
-let is_remade key : bool = routine_of_key key <> None && key <> "split"
-
 (* The stop each method can make, at a call on [line]: the VM's own text
    and line note (vm/string_rules.ml, Value_rules.line_note), so a module
    stops exactly where and as the VM does; None for a method that never

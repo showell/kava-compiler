@@ -266,5 +266,14 @@ let () =
   compiled "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const d: number = a - b;\n  return d;\n});\nconsole.log(xs.length);";
   refused "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const m: Map<string, i32> = new Map();\n  m.set(\"k\", 1);\n  return a - b;\n});\nconsole.log(xs.length);"
     "a sort's comparator that calls `new` (it allocates) (a comparator, and each function it calls, reads its two items, its own locals and top-level numbers, integers, booleans and strings, and writes only its own locals)";
+  (* Text_methods.is_remade, kava's fact, against the keys wasm's
+     String_methods routes: each routed key but split makes a new string,
+     and no other key does. *)
+  List.iter
+    (fun key ->
+      check_value ("Text_methods.is_remade " ^ key)
+        (string_of_bool (Text_methods.is_remade key))
+        (string_of_bool (Wasm_backend.String_methods.routine_of_key key <> None && key <> "split")))
+    [ "trim"; "toUpperCase"; "toLowerCase"; "repeat"; "padEnd"; "replaceAll"; "split"; "slice"; "indexOf"; "charCodeAt"; "padStart"; "at" ];
   Printf.printf "WASM LOWERING: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

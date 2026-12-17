@@ -151,7 +151,7 @@
  (name test_wasm_inlining)
  (modules test_wasm_inlining)
  (deps ../benchmark_kava_programs/nibble_machine.kava ../oracles/wasm/extra/trap-inline-hot-cold-copies.kava)
- (libraries wasm_lowering wasm_backend middle)
+ (libraries lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Narrow_division (wasm/lowering/narrow_division.ml): each division's
@@ -168,7 +168,7 @@
 (test
  (name test_wasm_loop_spans)
  (modules test_wasm_loop_spans)
- (libraries wasm_lowering middle)
+ (libraries lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Small_products (wasm/lowering/small_products.ml): each kind of bounded
@@ -207,7 +207,7 @@
  (name test_wasm_wrapped_remainders)
  (modules test_wasm_wrapped_remainders)
  (deps ../oracles/wasm/extra/wrapped-remainders.kava ../oracles/wasm/extra/wrapped-remainders-exits.kava)
- (libraries wasm_lowering wasm_backend middle)
+ (libraries lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Range_facts (wasm/lowering/range_facts.ml): each fact beside its near
@@ -216,7 +216,7 @@
 (test
  (name test_wasm_range_facts)
  (modules test_wasm_range_facts)
- (libraries wasm_lowering middle)
+ (libraries lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Unrolled_loops and Constant_arrays (wasm/lowering/unrolled_loops.ml,

@@ -1,8 +1,8 @@
-(* What the lowering reads of a program, gathered once before it: typing's
+(* What a lowering reads of a program, gathered once before it: typing's
    tables, each binding's declaring position, the program's top-level
-   bindings (each a wasm global), and its top-level function declarations
-   in written order (each a wasm function, by its binding); and the names
-   the module exports (Lower_exports), none for a WASI command. *)
+   bindings, and its top-level function declarations in written order (each
+   a function of the target's, by its binding); and the names the program
+   exports to a page (wasm's Lower_exports), none for a command. *)
 
 open Ast
 

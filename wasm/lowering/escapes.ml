@@ -947,7 +947,7 @@ let site_number t (e : expression) =
   | Call { callee = Member { key = "slice"; _ }; position; _ } -> (
       match at Sliced position with Some n -> Some n | None -> at Array_sliced position)
   | Call { callee = Member { key = "split"; _ }; position; _ } -> at Split position
-  | Call { callee = Member { key; _ }; position; _ } when String_methods.is_remade key -> at Remade position
+  | Call { callee = Member { key; _ }; position; _ } when Text_methods.is_remade key -> at Remade position
   | New (_, _, position) -> at Collection position
   | _ -> None
 

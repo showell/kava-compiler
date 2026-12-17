@@ -172,7 +172,7 @@ and computed_kind (facts : Program_facts.t) (e : expression) : Value_kind.t opti
         | Member { key = "indexOf"; _ } when is_text -> Some Value_kind.Integer
         | Member { key = "includes"; _ } when is_text -> Some Value_kind.Boolean
         | Member { key = "split"; _ } when is_text -> Some (Value_kind.Array Kava_types.Text)
-        | Member { key; _ } when is_text && String_methods.is_remade key -> Some Value_kind.Text
+        | Member { key; _ } when is_text && Text_methods.is_remade key -> Some Value_kind.Text
         | Member { key = "push"; _ } when is_array -> Some Value_kind.Integer
         | Member { key = "join"; _ } when is_array -> Some Value_kind.Text
         | Member { key = "slice"; _ } when is_array -> receiver_kind

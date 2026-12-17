@@ -8,6 +8,7 @@
 
 open Middle
 open Wasm_lowering
+open Lowering_facts
 
 let failures = ref 0
 let checks = ref 0
