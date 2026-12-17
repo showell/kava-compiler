@@ -40,7 +40,7 @@ checked against the Roc.
 
 **Removed: the kava program moved to the Roc's shape.**
 
-1. **Both accounts looked up on every transfer.** The probe looked the payer and payee up only when their names differed; BankRace's `transfers` (and bank_race.js) look both up first, then compare the names. bank.kava now does the same: two Map lookups a transfer, as Roc's two `Dict.get`s.
+1. **Both accounts looked up on every transfer.** The probe looked the payer and payee up only when their names differed; bank_race.roc's `transfers` (and bank_race.js) look both up first, then compare the names. bank.kava now does the same: two Map lookups a transfer, as Roc's two `Dict.get`s.
 2. **The run's shape.** `transfers(from, to)` twice, to `min(count, CHECK_AT)` then from CHECK_AT to N, the ledger's `total`, `audits` and `unbalanced` counted as the Roc's `Ledger`, the checksum after the first part and the three lines printed at the end, as `main!` does. The probe printed one line of its own.
 3. **The generator.** `next(inout random)` changes the seed and the caller reads `random.seed`, as Roc's `$random = $random.next()` then `$random.seed`; the probe's `next` answered the seed.
 
@@ -56,8 +56,8 @@ module runs.
 **Different, forced: disclosed.** None is the program's algorithm.
 
 1. **The account is a record, not a class** (decided 2026-12-17). bank_race.js, the original, has a class `Account` with methods and a plain object as its dictionary; kava's wasm doesn't compile classes yet, so the kava account is a record and `deposit` and `withdraw` are functions taking it `inout`, the shape of the Roc's nominal record with its methods. The dictionary is a `Map<string, Account>`, as Roc's is a `Dict(Str, Account)` (decided 2026-12-07).
-2. **Changed in place, or put back.** kava's `withdraw` and `deposit` change the account the Map holds; Roc's answer a new account (`withdraw` as a `[Withdrew, Declined]` tag, kava's as a boolean, as bank_race.js's), and `transfers` puts each changed account back with `Dict.insert`: two more hashed inserts for a transfer that moves money, one for a decline. Roc's values can't be changed where they sit, so this is Roc's own idiom (roc-js-interpreter's README discloses it). A cost to Roc.
-3. **Integers.** kava's are i64, every overflow checked (`seed * 48271` too, unless the range facts bound the field; the product is below 2^47 either way); Roc's are U64, its overflow checked too. On wasm32 Roc checks a U64 multiply through `__multi3`, a 128-bit multiply helper (the squares race's disclosure), on every draw and every fold. A cost to Roc.
+2. **Changed in place, or put back: not forced, kept from the original.** kava's `withdraw` and `deposit` change the account the Map holds. bank_race.roc's answer a new account (`withdraw` as a `[Withdrew, Declined]` tag, kava's as a boolean, as bank_race.js's), and `transfers` puts each changed account back with `Dict.insert`. Roc's Dict has `update` in the pinned 0.1.0_RC1 (checked with `roc check`), so the extra hashed lookups are not forced: they are bank_race.roc's own, kept so the Roc contestant stays the original. Hashed lookups a transfer: Roc 4 when money moves (two `get`s, two `insert`s) and 3 on a decline, kava 2 either way. Also kept from the original: `account_named` copies the account record out of the Dict on every lookup, a reference count taken on its name `Str`; kava's `get` hands back the record the Map holds. Both are costs to Roc.
+3. **Integers: the original's type, kept.** kava's are i64, every overflow checked (`seed * 48271` too, unless the range facts bound the field; the product is below 2^47 either way). bank_race.roc's are U64, the original's type, kept; Roc checks their overflow too, and on wasm32 its U64 multiply's check goes through `__multi3`, a 128-bit multiply helper, on every draw and every fold. Whether I64 would be cheaper for Roc here is untested.
 4. **The dictionaries.** kava's wasm Map follows Roc's Dict (the same index, probe, growth and wyhash, wasm/maps_runtime.ml), keyed here by the same 500 strings, so a lookup hashes the same bytes on both sides. A missing name traps in kava's `get` and crashes Roc's `account_named`; the race never misses.
 5. **A count below 100,000.** Roc crashes with its usage line; typed kava can't exit, so it prints the line and makes no transfers, and the race's check fails it. The race never gives one.
 6. **Output.** kava prints each line with `console.log`; Roc answers one byte list at the end, which the host writes. Three lines, so neither costs.
@@ -68,7 +68,7 @@ module runs.
 Verdicts come from the prod box only (docs/RACES.md). Before the prod runs,
 `run_wasm_race.shale race=bank box=here` timed the middle and full sizes
 on this box (kava-compiler 4e1c3a5e before its rebase; Roc 0.1.0_RC1; node
-v22.23.2; load 1.4 to 2.3 with the city lane beside it, steal at most
+v22.23.2; load 1.4 to 2.3 with other work beside it, steal at most
 1.9%, others on core 1 at most 2.9%), a warm-up and 3 rounds each, every
 run matching verify.js's lines. Medians of 3:
 

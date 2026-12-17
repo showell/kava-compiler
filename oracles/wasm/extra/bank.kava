@@ -1,7 +1,7 @@
 // arguments: 100000
 // bank.kava: the bank race's kava contestant (benchmark_races/bank/README.md),
 // a port of roc-js-interpreter's benchmark_roc_programs/bank_race.roc, raced
-// against benchmark_roc_programs/BankRace.roc. A bank ledger makes N
+// against benchmark_roc_programs/bank_race_wasm.roc. A bank ledger makes N
 // transfers: 500 accounts in a Map keyed by name ("acct-217"), a Park-Miller
 // generator (seed * 48271 mod 2^31 - 1) drawing each transfer's payer, payee
 // and amount, both accounts looked up by name, and the money moved or a
@@ -14,7 +14,7 @@
 // run is the full size.
 //
 // An account is a record and its changes are functions taking it `inout`,
-// the shape of BankRace.roc's nominal record (bank_race.js, the original,
+// the shape of bank_race.roc's nominal record (bank_race.js, the original,
 // has a class).
 
 const TRANSFERS: i64 = 110000000;
@@ -132,7 +132,7 @@ else {
   const ledger: Ledger = { total: audit(accounts), audits: 0, unbalanced: 0 };
   const random: Random = { seed: FIRST_SEED };
   // The first CHECK_AT transfers, to the count's minimum with CHECK_AT, as
-  // BankRace.roc's (there, so Roc can't make them while compiling).
+  // bank_race.roc's (there, so Roc can't make them while compiling).
   transfers(accounts, names, inout ledger, inout random, 0, count < CHECK_AT ? count : CHECK_AT);
   const early = checksum(accounts, names);
   transfers(accounts, names, inout ledger, inout random, CHECK_AT, count);
