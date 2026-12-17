@@ -1,0 +1,14 @@
+// A top-level function that reads an owned top-level binding takes it, to
+// kava, as a closure would (LANGUAGE.md 2.9: a capture spends it outside);
+// the backends read the binding's global in place. One binding of each
+// form, each read by one function: an array, a string, a record and a Map.
+type P = { x: i64, y: i64 };
+own const g: i64[] = [1, 2];
+own let s = "abc";
+own const p: P = { x: 3, y: 4 };
+own const m: Map<string, i64> = new Map();
+function count(): i64 { return g.length; }
+function size(): i64 { return s.length; }
+function sum(): i64 { return p.x + p.y; }
+function grown(): i64 { m.set("a", 1); return m.size; }
+console.log(count(), size(), sum(), grown());

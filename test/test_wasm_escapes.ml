@@ -528,6 +528,14 @@ let () =
     (refusal_of "own let s: number[] = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n") "a destructuring";
   check_text "a captured owned value is refused before escapes runs"
     (refusal_of "own let s: number[] = [1];\nconst g = (): i64 => s.length;\nconsole.log(g());\n") "a function value (closures come later)";
+  (* q223: a top-level function reading an owned top-level binding is, to
+     kava, a capture (Captured, at the function's place); the lowering reads
+     the global in place, so the handover is met at the function. The
+     class's plant is oracles/wasm/extra/owned-global-read-by-function.kava. *)
+  check_text "an owned top-level array read by a top-level function compiles (its Captured handover met at the function)"
+    (refusal_of "own const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
+  check_text "near miss: a plain top-level array read by a top-level function compiles, with no handover"
+    (refusal_of "const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
   (* Liveness: after a loop's site, what the back edge still reads. *)
   let carried = "function f(n: number): number {\n  let prev: number[] = [0];\n  let cur: number[] = [0];\n  for (let i: number = 0; i < n; i++) {\n    prev = cur;\n    cur = [i];\n  }\n  return prev[0] + cur[0];\n}\nconsole.log(f(3));" in
   check_text "after `cur = [i]` in its loop, prev is live (read past the loop) and cur is not (written)" (live_names ~nth:2 carried ~owner:"f" Array_literal) "prev";

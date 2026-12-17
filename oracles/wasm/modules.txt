@@ -209,6 +209,7 @@ oracles/wasm/extra/outlining-return.kava	14422 bytes, md5 fca0595bf68b6bb21ef8eb
 oracles/wasm/extra/outlining-runs-once.kava	20537 bytes, md5 c8699d39d5e46f853e8bf2d145edfb79
 oracles/wasm/extra/outlining-trap.kava	18229 bytes, md5 81a8aa54a6a9404d774e2dc56574ae28
 oracles/wasm/extra/outlining-written-some-paths.kava	13858 bytes, md5 fcc12e2646390083948b7f3da5322810
+oracles/wasm/extra/owned-global-read-by-function.kava	22119 bytes, md5 193b9f430453fab45fa1274e4b2b3cf4
 oracles/wasm/extra/owned-handed-over.kava	19294 bytes, md5 a75a9d815879a31953c47a28c9425e2a
 oracles/wasm/extra/owned-nf-bind.kava	18810 bytes, md5 e2ca39ee99bb955c25a65c1359b0d9ed
 oracles/wasm/extra/owned-reassigned.kava	22432 bytes, md5 5a458f00454bd4e9772b4ba0f851bf64

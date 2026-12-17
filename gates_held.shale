@@ -187,7 +187,11 @@ const WASM_RUNTIME = "RUNTIME: 318 of 318 bodies and 36 of 36 stubs byte-identic
 -- rule's accepted forms), bitwise-literals.kava and bitwise-literals-judged.kava
 -- (a literal bitwise operand's ToInt32, Node_kinds.literal); so POISONED, NO
 -- CRASHES, TRAPS and X86 RUNS.
-const WASM_RUNS = "WASM RUNS: 330 of 334 run and match; 4 refused not compiled yet; 0 differ"
+-- 330 + 1 = 331, 334 + 1 = 335: the middle-tidy lane's
+-- owned-global-read-by-function.kava (q223: a top-level function reading an
+-- owned top-level binding, kava's Captured handover, crashed Escapes); so
+-- POISONED, NO CRASHES, TRAPS and X86 RUNS.
+const WASM_RUNS = "WASM RUNS: 331 of 335 run and match; 4 refused not compiled yet; 0 differ"
 -- Gate 3's x86 lines (the x86 design's X1): the encoder held to GNU as and
 -- objdump both ways (scripts/x86_encodings.shale), and the programs with a
 -- `.wasm-run` oracle compiled to executables, run and held to it
@@ -201,7 +205,9 @@ const X86_ENCODINGS = "X86 ENCODINGS: 1780 of 1780 assembled by as to our bytes;
 -- 327 + 3 = 330: the fire checks' three plants (WASM_RUNS names them), each
 -- refused not compiled yet.
 -- x86 lane X2.0: 330 + 4 = 334 programs (WASM_RUNS' four plants), each refused.
-const X86_RUNS = "X86 RUNS: 1 of 334 run and match; 333 refused not compiled yet; 0 differ"
+-- 334 + 1 = 335 (333 + 1 = 334 refused): the middle-tidy lane's
+-- owned-global-read-by-function.kava (WASM_RUNS), refused.
+const X86_RUNS = "X86 RUNS: 1 of 335 run and match; 334 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
@@ -243,7 +249,8 @@ const WASM_PAGES = "PAGES: 79 of 81 at or below Roc; 2 above (array-free.kava, o
 -- c-for-update.kava and c-global-update.kava. 323 + 3 = 326: the fire
 -- checks' three plants.
 -- x86 lane X2.0: 326 + 4 = 330: WASM_RUNS' four plants.
-const WASM_POISONED = "POISONED: 330 of 330 run and match under the poisoned free"
+-- 330 + 1 = 331: the middle-tidy lane's plant (WASM_RUNS).
+const WASM_POISONED = "POISONED: 331 of 331 run and match under the poisoned free"
 -- Our own plants' pages after their runs (.wasm-pages): map-memory-drop.kava
 -- (Maps made and dropped 4,000 times, freed: 2 pages) and map-churn.kava
 -- (tombstones never reclaimed in the city-maps lane: 128 pages, a held number);
@@ -306,7 +313,9 @@ const WASM_POISONED_FRAMES = "POISONED FRAMES: 121 of 121 page calls under the p
 -- refuses two programs kava accepted (oracles/middle/programs/x86/tests/
 -- coercion.kava and x86/tests/refused/assigned-unready.kava: case "y" writes
 -- case "x"'s `let`, which throws in node; PROVED_RULES).
-const WASM_NO_CRASHES = "NO CRASHES: 1539 of 1539 programs kava accepts compile or are refused by name"
+-- 1539 + 1 = 1540: the middle-tidy lane's plant (WASM_RUNS), which crashed
+-- the lowering before (q223).
+const WASM_NO_CRASHES = "NO CRASHES: 1540 of 1540 programs kava accepts compile or are refused by name"
 -- The string counts' class check (scripts/string_drop_class.shale): a string
 -- read, then dropped by something evaluated before the read is used, in
 -- every position the language reads a string in, each program compiled
@@ -424,7 +433,9 @@ const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refu
 -- checked (Trap_census.is_written: its range is symmetric), so the 11 Negated
 -- i64 traps of oracles/wasm/census.txt's seven programs are elided:
 -- 2187 + 13 - 11 = 2189 checked, 640 + 11 = 651 elided.
-const WASM_TRAPS = "TRAPS: 3041 of 3041 recorded; 2189 checked, 201 kept; 0 moved, 651 elided"
+-- 3041 + 1 = 3042 recorded (2189 + 1 = 2190 checked): the middle-tidy lane's
+-- owned-global-read-by-function.kava's one. Kept unchanged.
+const WASM_TRAPS = "TRAPS: 3042 of 3042 recorded; 2190 checked, 201 kept; 0 moved, 651 elided"
 -- 12 modules became 13 and 6636 cases 6690: the Maps group's module and its
 -- 54 hashes held to Roc's hash.zig (compare_wasm_runtime.ml's map_hash_cases).
 -- 1360 became 1386 heap steps: Arrays' new and Objects' new and grow hold
