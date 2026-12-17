@@ -857,18 +857,6 @@ let walked (context : context) (read : Kava_program.read) (facts : Program_facts
     functions;
   st.near <- None;
   (match context with Whole_program -> List.iter (statement st 0) read.compilers_tree.statements | Frames_only _ -> ());
-  (* A top-level function that reads an owned top-level binding is, to
-     kava, a closure taking it: a Captured handover at the function's
-     place (LANGUAGE.md 2.9, "a closure's capture"). This backend compiles
-     such a function reading the binding's global in place (the globals,
-     below), so the handover is met at its function. A closure written
-     anywhere else is refused before this runs (Lower_refusals). *)
-  let function_places = Hashtbl.create 16 in
-  Array.iter (fun (f : Program_facts.top_function) -> Hashtbl.replace function_places f.definition.position.offset ()) functions;
-  Hashtbl.iter
-    (fun key (h : Ownership_facts.handover) ->
-      match h.into with Captured when Hashtbl.mem function_places h.at.offset -> Hashtbl.replace st.met key () | _ -> ())
-    st.handovers;
   (* kava's handovers, each met by the walk at its place. The frames' walk
      leaves `_start`'s unmet by design; the whole program's walk, which
      every lowering runs, holds them. *)

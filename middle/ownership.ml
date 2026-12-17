@@ -86,6 +86,32 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
       | _ -> ())
     resolved.tree.statements
 
+(* Global loans (Steve, 2026-12-17): the first handover, in written order,
+   of a top-level variable a top-level function reads. The loan lasts the
+   program's whole run, so the variable is handed over or returned nowhere,
+   before the function's declaration or after it. *)
+let global_loan_handed walk : Refusal.t option =
+  let outside =
+    List.filter_map
+      (fun (h : Ownership_facts.handover) ->
+        match (h.into, Ownership_paths.global_lender walk h.binding) with
+        | Captured, _ | _, None -> None
+        | into, Some function_name -> Some (h.at, h.name, function_name, into = Returned))
+      (Ownership_paths.found walk).handovers
+  in
+  let handed = Long_lists.append (Ownership_paths.handed_in_top_functions walk) outside in
+  match List.sort (fun ((a : Lexer.source_position), _, _, _) ((b : Lexer.source_position), _, _, _) -> compare a.offset b.offset) handed with
+  | [] -> None
+  | (at, name, function_name, is_returned) :: _ ->
+    let handed_how = if is_returned then "returned" else "handed over" in
+    Some
+      { Refusal.rule = Ownership;
+        why =
+          Printf.sprintf
+            "`%s` is read by the top-level function `%s`, a loan for the program's whole run, so it can't be %s: lend it (`lent %s`), or build a new value from it"
+            name function_name handed_how name;
+        position = at }
+
 let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
   let facts = Ownership_facts.facts reader in
   let classes =
@@ -102,8 +128,14 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
       match statement with
       | Declare (_, declarators) ->
         List.iter
-          (fun (declarator : Ast.declarator) -> match declarator.pattern with Leaf (To_name (_, _, at)) -> Ownership_paths.add_made_once walk at | _ -> ())
+          (fun (declarator : Ast.declarator) ->
+            match declarator.pattern with
+            | Leaf (To_name (_, slot, at)) ->
+              Ownership_paths.add_made_once walk at;
+              if Ownership_facts.owned_at facts at.offset <> None then Option.iter (Ownership_paths.add_top_variable walk) (Ownership_names.variable slot)
+            | _ -> ())
           declarators
+      | Function_declaration { definition; _ } -> Ownership_paths.add_top_function walk definition.position
       | _ -> ())
     resolved.tree.statements;
   try
@@ -114,6 +146,9 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
          function: kava's bug, not the program's (C4). *)
       invalid_arg (Printf.sprintf "Ownership.found: the parameters' holds at byte %d match no function, a fault of kava's own" offset)
     | None -> (
+      match global_loan_handed walk with
+      | Some refusal -> Error refusal
+      | None ->
       match Ownership_paths.plain_bound walk with
       | Some (at, why) -> Error { Refusal.rule = Ownership; why; position = at }
       | None -> Ok (Ownership_paths.found walk, Ownership_paths.owned_spends walk))

@@ -2208,6 +2208,65 @@ let () =
     "found 6:13 fact left out: `made`'s result is `own`, and the plain name `p` doesn't hold it, so nothing would free it: hold it, `own const p = ...`";
   ()
 
+(* ---- Global loans (Steve, 2026-12-17): a top-level function's read of a top-level owned variable is a loan for the program's whole run; a handover of it is refused in every order of the lines, and reads, changes and a new value stay ---- *)
+
+let () =
+  let outcome text =
+    match Kava_program.typed ~file:"t.kava" text with
+    | Ok _ -> "accepted"
+    | Error (refusal : Refusal.t) -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  in
+  let contains text part =
+    let n = String.length part in
+    let rec from i = i + n <= String.length text && (String.sub text i n = part || from (i + 1)) in
+    from 0
+  in
+  let keep = "function keep(own xs: i64[]): i64 {\n  return xs.length;\n}\nfunction count(lent xs: i64[]): i64 {\n  return xs.length;\n}\n" in
+  let declared = "own let g: i64[] = [1, 2];\n" in
+  let reader = "function a(): i64 {\n  g.push(9);\n  return g.length;\n}\n" in
+  (* The handovers outside the function, each with its lent twin. *)
+  let handovers =
+    [ ("bound", "own let h = g;\nconsole.log(h.length);\n", "const n: i64 = count(lent g);\nconsole.log(n);\n");
+      ("an own argument", "console.log(keep(own g));\n", "console.log(count(lent g));\n") ]
+  in
+  (* Every order of the declaration, the function and the handover the
+     language allows (a use before its declaration is refused apart). *)
+  let orders = [ ("declared, read, handed", [ 0; 1; 2 ]); ("declared, handed, read", [ 0; 2; 1 ]); ("read, declared, handed", [ 1; 0; 2 ]) ] in
+  List.iter
+    (fun (how, handed, lent) ->
+      List.iter
+        (fun (order_name, order) ->
+          let program part = keep ^ String.concat "" (List.map (fun i -> List.nth [ declared; reader; part ] i) order) ^ "console.log(a());\n" in
+          let got = outcome (program handed) in
+          check
+            (Printf.sprintf "global loans class: %s, %s, is refused (%s)" how order_name got)
+            (String.starts_with ~prefix:"found " got && contains got "`g` is read by the top-level function `a`, a loan for the program's whole run, so it can't be handed over");
+          same_text (Printf.sprintf "global loans class near miss: %s, %s, lent" how order_name) (outcome (program lent)) "accepted")
+        orders)
+    handovers;
+  (* Returned in a top-level function, declared before the variable and after. *)
+  let returner = "function b(): own i64[] {\n  return g;\n}\n" in
+  List.iter
+    (fun (order_name, text) ->
+      let got = outcome text in
+      check
+        (Printf.sprintf "global loans class: returned, %s, is refused (%s)" order_name got)
+        (String.starts_with ~prefix:"found " got && contains got "`g` is read by the top-level function `b`, a loan for the program's whole run, so it can't be returned"))
+    [ ("the function first", returner ^ declared ^ "console.log(b().length);\n"); ("the variable first", declared ^ returner ^ "console.log(b().length);\n") ];
+  same_text "global loans: the repro (p03b), the function above the variable"
+    (outcome "function a(): i64 { g.push(9); return g.length; }\nown let g: i64[] = [1, 2];\nown let h = g;\nconsole.log(a(), h.length);\n")
+    "found 3:13 `g` is read by the top-level function `a`, a loan for the program's whole run, so it can't be handed over: lend it (`lent g`), or build a new value from it";
+  same_text "near miss: global loans: two functions read one owned variable, and the top level reads it after them"
+    (outcome (declared ^ reader ^ "function b(): i64 {\n  return g.length;\n}\nconsole.log(a(), b(), g.length);\n"))
+    "accepted";
+  same_text "near miss: global loans: the top level gives the variable a new value"
+    (outcome (declared ^ reader ^ "g = [5, 6, 7];\nconsole.log(a(), g.length);\n"))
+    "accepted";
+  same_text "near miss: global loans: a plain top-level variable read by a function is shared freely"
+    (outcome "let g: i64[] = [1, 2];\nfunction a(): i64 {\n  const h = g;\n  return h.length;\n}\nconst k = g;\nconsole.log(a(), k.length);\n")
+    "accepted";
+  ()
+
 (* ---- Q8 extended (Steve, 2026-12-17): an `): own T` result put anywhere no owner holds it is refused, at every place a value can be put, each beside its held near miss ---- *)
 
 let () =

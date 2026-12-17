@@ -145,6 +145,18 @@ type gathered = {
      in written order, refused once the walk finds nothing else. *)
   made_once : (int, unit) Hashtbl.t;
   mutable plain_bound : (Lexer.source_position * string) option;
+  (* Global loans (Steve, 2026-12-17): the program's top-level function
+     declarations, by their definitions' offsets; its top-level owned
+     variables (`own let`, `own const`), by id; and each such variable a top-level function reads,
+     by id, with the first function's name. *)
+  top_functions : (int, unit) Hashtbl.t;
+  top_variables : (int, unit) Hashtbl.t;
+  global_loans : (int, string) Hashtbl.t;
+  (* The top-level function whose body the walk is in, and each top-level
+     variable handed over or returned in one, newest first: (place, name,
+     function, whether returned). *)
+  mutable open_top_function : string option;
+  mutable handed_in_top_functions : (Lexer.source_position * string * string * bool) list;
 }
 
 type walk = { gathered : gathered; function_scope : owner; open_scopes : Int_set.t; result : Ownership_facts.result option }
@@ -161,7 +173,9 @@ let started facts ~classes ~binding_count =
     { facts; classes; loop_items = Hashtbl.create 16; parameters = Hashtbl.create 16; declared_shapes = Hashtbl.create 16; untyped_maps = Hashtbl.create 16; declared_typed = Hashtbl.create 16; loans = Hashtbl.create 16; bare_items = Hashtbl.create 16; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender ();
       held = appender (); held_seen = Hashtbl.create 16; handovers = appender (); handover_seen = Hashtbl.create 16; spent = appender ();
       callees = Hashtbl.create 16; matched = Hashtbl.create 16; captured_frames = [ captured_frame () ];
-      scope_bases = Array.make binding_count None; made_once = Hashtbl.create 16; plain_bound = None }
+      scope_bases = Array.make binding_count None; made_once = Hashtbl.create 16; plain_bound = None;
+      top_functions = Hashtbl.create 16; top_variables = Hashtbl.create 16; global_loans = Hashtbl.create 16;
+      open_top_function = None; handed_in_top_functions = [] }
   in
   { gathered; function_scope = Top_level; open_scopes = Int_set.empty; result = None }
 
@@ -202,6 +216,27 @@ let plain_bound_noted walk (at : Lexer.source_position) why =
   | _ -> walk.gathered.plain_bound <- Some (at, why)
 
 let plain_bound walk = walk.gathered.plain_bound
+
+let add_top_function walk (at : Lexer.source_position) = Hashtbl.replace walk.gathered.top_functions at.offset ()
+let add_top_variable walk binding = Hashtbl.replace walk.gathered.top_variables (Binding.to_int binding) ()
+
+let global_loan walk (at : Lexer.source_position) ~function_name binding : bool =
+  let id = Binding.to_int binding in
+  let is_loan : bool = Hashtbl.mem walk.gathered.top_functions at.offset && Hashtbl.mem walk.gathered.top_variables id in
+  if is_loan && not (Hashtbl.mem walk.gathered.global_loans id) then Hashtbl.add walk.gathered.global_loans id function_name;
+  is_loan
+
+let global_lender walk binding = Hashtbl.find_opt walk.gathered.global_loans (Binding.to_int binding)
+
+let is_top_function walk (at : Lexer.source_position) : bool = Hashtbl.mem walk.gathered.top_functions at.offset
+let is_top_variable walk binding : bool = Hashtbl.mem walk.gathered.top_variables (Binding.to_int binding)
+let open_top_function walk = walk.gathered.open_top_function
+let top_function_opened walk function_name = walk.gathered.open_top_function <- function_name
+
+let handed_in_top_function walk (at : Lexer.source_position) ~name ~function_name ~is_returned =
+  walk.gathered.handed_in_top_functions <- (at, name, function_name, is_returned) :: walk.gathered.handed_in_top_functions
+
+let handed_in_top_functions walk = List.rev walk.gathered.handed_in_top_functions
 
 let tracked path binding = found_tracked (Binding.to_int binding) path
 let with_tracked path (tracked : tracked) = with_id (Binding.to_int tracked.binding) tracked path
