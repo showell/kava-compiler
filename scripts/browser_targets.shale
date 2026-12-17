@@ -33,9 +33,8 @@
 -- fresh build folder with dune's cache off, so every module is compiled
 -- again and every warning is seen.
 --
--- It prints where the compares are: run each with node from the
--- repository's root, as gates.shale runs the native ones (the `.bc.js` for
--- js_of_ocaml, the `.bc.wasm.js` for wasm_of_ocaml).
+-- It builds into a fresh folder and removes it when it ends, passing or
+-- failing, so it leaves no build behind (gates.shale runs it every time).
 
 const COMPARES = {"compare_numbers", "compare_vm", "compare_resolved_trees"}
 const TESTS = {"test_js_word", "test_big_indices"}
@@ -49,66 +48,78 @@ function node(program, args)
   return run(argv, {timeout_ms = RUN_BOUND_MS, whole = 4000000, want = "check: browser targets"})
 end
 
-local build_dir = fresh_dir("scratch:", "browser-targets")
-local built = real(build_dir) .. "/default/compares/"
-local argv = {real("opam:bin") .. "/dune", "build", "--root", ".", "--cache=disabled", "--build-dir", real(build_dir)}
-for name in COMPARES do for k in KINDS do push(argv, "compares/" .. name .. k.suffix) end end
-for name in TESTS do for k in KINDS do push(argv, "compares/" .. name .. k.suffix) end end
-local r = run(argv, {
-  cwd = browser_dir(),
-  timeout_ms = BUILD_BOUND_MS,
-  tail = 400,
-  re = "integer-overflow|^Error|^File ",
-  env = {PATH = real("opam:bin") .. ":/usr/bin:/bin", OPAM_SWITCH_PREFIX = real("opam:.")},
-  want = "build: browser targets",
-})
-local overflows = re_lines(r.out, "integer-overflow")
-if #overflows > 0 then
-  for o in overflows do print(o.text) end
-  fail("browser targets: " .. #overflows .. " integer constants pass a 31- or 32-bit int (above); hold the number as a float, an Int32 or an Int64")
-end
-if r.ended ~= "exit" or r.code ~= 0 then
-  print(r.out)
-  fail("browser targets: the js_of_ocaml and wasm_of_ocaml build failed (above)")
-end
-print("ok   browser targets: built, no integer overflow (" .. r.ms .. " ms)")
+-- The build and the checks, in the fresh folder `build_dir`; any stop
+-- here is caught below, so the folder is removed on failure too.
+function built_and_checked(build_dir)
+  local built = real(build_dir) .. "/default/compares/"
+  local argv = {real("opam:bin") .. "/dune", "build", "--root", ".", "--cache=disabled", "--build-dir", real(build_dir)}
+  for name in COMPARES do for k in KINDS do push(argv, "compares/" .. name .. k.suffix) end end
+  for name in TESTS do for k in KINDS do push(argv, "compares/" .. name .. k.suffix) end end
+  local r = run(argv, {
+    cwd = browser_dir(),
+    timeout_ms = BUILD_BOUND_MS,
+    tail = 400,
+    re = "integer-overflow|^Error|^File ",
+    env = {PATH = real("opam:bin") .. ":/usr/bin:/bin", OPAM_SWITCH_PREFIX = real("opam:.")},
+    want = "build: browser targets",
+  })
+  local overflows = re_lines(r.out, "integer-overflow")
+  if #overflows > 0 then
+    for o in overflows do print(o.text) end
+    fail("browser targets: " .. #overflows .. " integer constants pass a 31- or 32-bit int (above); hold the number as a float, an Int32 or an Int64")
+  end
+  if r.ended ~= "exit" or r.code ~= 0 then
+    print(r.out)
+    fail("browser targets: the js_of_ocaml and wasm_of_ocaml build failed (above)")
+  end
+  print("ok   browser targets: built, no integer overflow (" .. r.ms .. " ms)")
 
-for name in TESTS do
-  for k in KINDS do
-    local t = node(built .. name .. k.suffix, {})
-    if t.code ~= 0 then
-      print(t.out)
-      fail("browser targets: " .. name .. " failed under " .. k.name .. " (above)")
+  for name in TESTS do
+    for k in KINDS do
+      local t = node(built .. name .. k.suffix, {})
+      if t.code ~= 0 then
+        print(t.out)
+        fail("browser targets: " .. name .. " failed under " .. k.name .. " (above)")
+      end
+      print("ok   " .. name .. " (" .. k.name .. "): " .. trim(t.out))
     end
-    print("ok   " .. name .. " (" .. k.name .. "): " .. trim(t.out))
   end
+
+  local total = 0
+  for l in lines(read(oracles_vm_numbers_manifest())) do
+    local parts = split(l, "\t")
+    if parts[1] == "lines" then total = total + parse_int(parts[3]) end
+  end
+  for k in KINDS do
+    local expected = {}
+    for l in lines(read(browser_dir() .. "/numbers_differ." .. k.name .. ".txt")) do if l ~= "" then push(expected, l) end end
+    local n = node(built .. "compare_numbers" .. k.suffix, {oracles_vm_numbers()})
+    local got = {}
+    for h in re_lines(n.out, "^    oracle: ") do push(got, sub(h.text, 13)) end
+    local summary = re_find(n.out, "numbers: (\\d+) of (\\d+) match")
+    if summary == nil then
+      print(n.out)
+      fail("browser targets: the numbers compare (" .. k.name .. ") printed no summary (above)")
+    end
+    local wanted_matching = total - #expected
+    local same = parse_int(summary.groups[2]) == total and parse_int(summary.groups[1]) == wanted_matching
+      and join(sort(got), "\n") == join(sort(expected), "\n")
+    if not same then
+      print(n.out)
+      fail("browser targets: numbers (" .. k.name .. ") " .. summary.text .. ", where " .. wanted_matching .. " of " .. total
+        .. " should, differing on exactly " .. browser_dir() .. "/numbers_differ." .. k.name .. ".txt's " .. #expected .. " lines (above)")
+    end
+    print("ok   numbers (" .. k.name .. "): " .. summary.text .. "; the " .. #expected .. " others are " .. browser_dir() .. "/numbers_differ." .. k.name .. ".txt's")
+  end
+
+  return nil
 end
 
-local total = 0
-for l in lines(read(oracles_vm_numbers_manifest())) do
-  local parts = split(l, "\t")
-  if parts[1] == "lines" then total = total + parse_int(parts[3]) end
-end
-for k in KINDS do
-  local expected = {}
-  for l in lines(read(browser_dir() .. "/numbers_differ." .. k.name .. ".txt")) do if l ~= "" then push(expected, l) end end
-  local n = node(built .. "compare_numbers" .. k.suffix, {oracles_vm_numbers()})
-  local got = {}
-  for h in re_lines(n.out, "^    oracle: ") do push(got, sub(h.text, 13)) end
-  local summary = re_find(n.out, "numbers: (\\d+) of (\\d+) match")
-  if summary == nil then
-    print(n.out)
-    fail("browser targets: the numbers compare (" .. k.name .. ") printed no summary (above)")
-  end
-  local wanted_matching = total - #expected
-  local same = parse_int(summary.groups[2]) == total and parse_int(summary.groups[1]) == wanted_matching
-    and join(sort(got), "\n") == join(sort(expected), "\n")
-  if not same then
-    print(n.out)
-    fail("browser targets: numbers (" .. k.name .. ") " .. summary.text .. ", where " .. wanted_matching .. " of " .. total
-      .. " should, differing on exactly " .. browser_dir() .. "/numbers_differ." .. k.name .. ".txt's " .. #expected .. " lines (above)")
-  end
-  print("ok   numbers (" .. k.name .. "): " .. summary.text .. "; the " .. #expected .. " others are " .. browser_dir() .. "/numbers_differ." .. k.name .. ".txt's")
-end
-
-for name in COMPARES do for k in KINDS do print("     " .. built .. name .. k.suffix) end end
+-- A fresh folder each run, since a build into a reused one would compile
+-- only what changed and miss the warnings of the rest; removed when the
+-- run ends, passing or failing, so the gates' many runs a night leave
+-- nothing behind (a run killed outright still leaves its folder).
+local build_dir = fresh_dir("scratch:", "browser-targets")
+local outcome = attempt(built_and_checked, build_dir)
+remove_tree(build_dir)
+if not outcome.ok then fail(outcome.error) end
