@@ -1,0 +1,426 @@
+-- scan_in_walk_lint.shale: a list's scan inside a walk over that same
+-- list, refused in the compiler's hand-owned OCaml. From the repository's
+-- root:
+--
+--   shale scripts/scan_in_walk_lint.shale
+--
+-- budget: steps=150000000
+--
+-- The class (q241, Steve 12-17): a List.length, nth, mem, assoc, exists or
+-- find of a list, made at each step of a walk over the same list, is
+-- quadratic in that list, and allocates nothing, so no words check sees
+-- it; the counted growth probes (scripts/compiler_growth.shale) see it
+-- only past about 100 instructions a pair, and such a scan costs a few.
+-- The flakes re-review planted one in Program_module.module_of_read (a
+-- List.length of the functions at each function) and it passed every
+-- check. This lint refuses the class in every .ml under front_end/,
+-- middle/, lowering_facts/, wasm/ and x86/ (subfolders included).
+--
+-- What it reads, exactly: each file with its comments, strings and
+-- character literals blanked (ocaml_comments.shale, as the stack-safe lint
+-- reads them). A scan is List.<name> for the names in SCANS (length, nth,
+-- mem, assoc, exists, find and their _opt, q and for_all kin); Long_lists
+-- has none of them. Its list is its last argument (nth's, its first). A
+-- walk over a list L is any of:
+--
+-- - a List or Long_lists traversal (WALKS: map, iter, fold_left, filter,
+--   concat_map, exists, ...) given a written function, (fun ...) or
+--   (function ...), whose body is searched; L is its last argument (the
+--   last two for the *2 forms), or, piped (x |> List.iter (fun ...)), the
+--   name before the pipe; an L in parentheses ((List.rev xs)) stands for
+--   its last name too;
+-- - a let rec whose patterns take a list apart (| x :: rest ->): L is
+--   each such tail (a list built by :: in an expression, an accumulator,
+--   is not the walked list), and the body searched is the binding's, to the next top-level
+--   let or and;
+-- - a for or while loop, or a let rec, whose text holds List.nth of L: L
+--   walked by index, the loop searched to its done.
+--
+-- "The same list" is by what the code does, not one spelling: two
+-- arguments are the same when they are equal after following the file's
+-- aliases, each let NAME = EXPR in whose EXPR is a single name or field
+-- path (a name aliased several times stands for each).
+--
+-- What it does not see, said plainly: a walk given a named function
+-- (List.iter check xs, where check scans xs); a scan inside a function the
+-- walk's body calls; a list passed on under another name as an argument; a
+-- scan of an array (Array.length is constant) or a Hashtbl (a table is the
+-- fix). The class's usual shape, a scan written in the walk's own body, is
+-- what it holds.
+--
+-- allowed() lists the sites held, each by its file and the top-level
+-- binding (a line starting let or and) the scan is in, with its reason: a
+-- list short by construction, never as long as the input. A scan anywhere
+-- else fails the run, and so does an allowed entry that no hit uses any
+-- more, a folder that is gone, or a run that reads no file. Before the
+-- folders, SELF_CHECKS runs the reading on its plants, each refused one
+-- beside its accepted near miss, so a reading that went blind fails too.
+-- It prints `ok   scan-in-walk lint: ...`, or each hit and fails.
+
+const WHO = "scripts/scan_in_walk_lint.shale"
+use("./ocaml_comments.shale")
+const FOLDERS = {"front_end", "middle", "lowering_facts", "wasm", "x86"}
+-- The scans: List.<name>, as a pattern for the text after the dot.
+const SCANS = "^(length|nth|nth_opt|mem|memq|assoc|assoc_opt|assq|assq_opt|mem_assoc|mem_assq|exists|for_all|find|find_opt|find_map|find_all|find_index|find_mapi)([^A-Za-z0-9_']|$)"
+-- The walks: List.<name> or Long_lists.<name>.
+const WALKS = "^(map|mapi|map2|rev_map|iter|iteri|iter2|fold_left|fold_left2|fold_left_map|fold_right|filter|filteri|filter_map|concat_map|partition|partition_map|exists|exists2|for_all|for_all2|find|find_opt|find_map|find_all|flatten_map|to_seq)([^A-Za-z0-9_']|$)"
+-- Words that end an application's arguments.
+const KEYWORDS = {["in"] = true, ["then"] = true, ["else"] = true, ["with"] = true, ["do"] = true, ["done"] = true, ["to"] = true, ["downto"] = true, ["begin"] = true, ["end"] = true, ["let"] = true, ["match"] = true, ["fun"] = true, ["function"] = true, ["if"] = true, ["when"] = true, ["and"] = true, ["or"] = true, ["mod"] = true, ["land"] = true, ["lor"] = true, ["lxor"] = true, ["lsl"] = true, ["lsr"] = true, ["asr"] = true, ["of"] = true, ["try"] = true, ["as"] = true, ["rec"] = true, ["open"] = true, ["struct"] = true, ["sig"] = true, ["val"] = true, ["type"] = true, ["module"] = true, ["while"] = true, ["for"] = true}
+
+-- "<file> <binding>" -> why the list is short. Exact, never patterns.
+function allowed()
+  return {
+    ["wasm/lowering/lower.ml loop_depth"] = "the loops open at a place (their nesting, short); and its length is taken once, where the walk stops",
+    ["x86/lowering/select.ml selected"] = "argument_registers: the six System V argument registers, a constant list",
+  }
+end
+
+-- Each plant read as a file: its text, and whether the reading refuses it.
+const SELF_CHECKS = {
+  {name = "the flakes re-review's plant: a List.length of the functions at each function", refused = true,
+   text = "let m facts shared =\n  let functions = Long_lists.map (fun f -> ignore (List.length facts.function_order); Lower.top_function shared f) facts.function_order in\n  functions\n"},
+  {name = "near miss: the same call on a different list", refused = false,
+   text = "let m facts shared =\n  let functions = Long_lists.map (fun f -> ignore (List.length facts.comparator_order); Lower.top_function shared f) facts.function_order in\n  functions\n"},
+  {name = "an alias of the walked list", refused = true,
+   text = "let m facts =\n  let order = facts.function_order in\n  List.iter (fun f -> if List.mem f order then g f) facts.function_order\n"},
+  {name = "near miss: an alias of another list", refused = false,
+   text = "let m facts =\n  let order = facts.comparator_order in\n  List.iter (fun f -> if List.mem f order then g f) facts.function_order\n"},
+  {name = "a fold's scan of its list", refused = true,
+   text = "let m xs =\n  List.fold_left (fun acc x -> acc + List.assoc x xs) 0 xs\n"},
+  {name = "near miss: a fold's scan of its accumulator", refused = false,
+   text = "let m xs =\n  List.fold_left (fun acc x -> if List.mem x acc then acc else x :: acc) [] xs\n"},
+  {name = "a piped walk", refused = true,
+   text = "let m xs =\n  xs |> List.iter (fun x -> print_int (List.length xs + x))\n"},
+  {name = "a walk over the list reversed", refused = true,
+   text = "let m xs =\n  List.map (fun x -> List.nth xs x) (List.rev xs)\n"},
+  {name = "a recursive walk scanning its tail", refused = true,
+   text = "let rec each = function\n  | [] -> ()\n  | x :: rest -> if List.mem x rest then g x; each rest\n"},
+  {name = "near miss: a recursive walk scanning another list", refused = false,
+   text = "let rec each seen = function\n  | [] -> ()\n  | x :: rest -> if List.mem x seen then g x; each seen rest\n"},
+  {name = "a for loop walking a list by index", refused = true,
+   text = "let m xs =\n  for i = 0 to List.length xs - 1 do\n    g (List.nth xs i)\n  done\n"},
+  {name = "near miss: a recursive walk consing an accumulator it scans", refused = false,
+   text = "let rec each seen = function\n  | [] -> ()\n  | x :: rest -> if List.mem x seen then g x; each (x :: seen) rest\n"},
+  {name = "near miss: a for loop over an array", refused = false,
+   text = "let m xs a =\n  for i = 0 to Array.length a - 1 do\n    g a.(i) (List.length xs)\n  done\n"},
+}
+
+-- The end of the bracketed group opening at [at] ("(" or "["), or nil.
+function group_close(text, at)
+  local depth = 0
+  local i = at
+  while i ~= nil do
+    local c = sub(text, i, i)
+    if c == "(" or c == "[" then depth = depth + 1 else depth = depth - 1 end
+    if depth == 0 then return i end
+    i = next_match_at(text, "[][()]", i + 1)
+  end
+  return nil
+end
+
+-- The arguments of an application whose name ends before [from], up to
+-- [limit]: a list of {text, at, last}; each a name or field path (!r and
+-- labels too), a literal, or a bracketed group.
+function arguments_at(text, from, limit)
+  local found = {}
+  local i = from
+  while true do
+    i = next_match_at(text, "[^ \t\r\n]", i)
+    if i == nil or i > limit then return found end
+    local c = sub(text, i, i)
+    local last = nil
+    if c == "(" or c == "[" then
+      last = group_close(text, i)
+      if last == nil or last > limit then return found end
+    else
+      local m = re_find(sub(text, i, i + 120), "^(?:[~?][a-z_][A-Za-z0-9_']*:?|!?[A-Za-z_][A-Za-z0-9_'.]*|[0-9][0-9A-Za-z_.]*|\"\"|' ')")
+      if m == nil then return found end
+      local word = m.text
+      if has_key(KEYWORDS, word) then return found end
+      last = i + #word - 1
+      if ends_with(word, ":") then
+        local inner = arguments_at(text, last + 1, limit)
+        if #inner == 0 then return found end
+        last = inner[1].last
+      end
+    end
+    push(found, {text = sub(text, i, last), at = i, last = last})
+    i = last + 1
+  end
+end
+
+-- What a list argument stands for: itself, without spaces; in brackets,
+-- its last argument too, one level ((List.rev xs) stands for xs).
+function list_names(argument)
+  local names = {}
+  local t = re_replace(argument.text, "[ \t\r\n]+", " ")
+  push(names, t)
+  local c = sub(t, 1, 1)
+  if c == "(" then
+    local inner = arguments_at(t, 2, #t - 1)
+    -- The first is the function applied; its last argument is the list.
+    if #inner >= 2 then push(names, inner[#inner].text) end
+    if #inner == 1 then push(names, inner[1].text) end
+  end
+  return names
+end
+
+-- The file's aliases: name -> list of what it stands for.
+function aliases_of(text)
+  local found = {}
+  for hit in re_lines(text, "let [a-z_][A-Za-z0-9_']* *= *!?[A-Za-z_][A-Za-z0-9_'.]* *in([^A-Za-z0-9_']|$)") do
+    local from = 1
+    while true do
+      local m = re_find(hit.text, "let ([a-z_][A-Za-z0-9_']*) *= *(!?[A-Za-z_][A-Za-z0-9_'.]*) *in([^A-Za-z0-9_']|$)", {from = from})
+      if m == nil then break end
+      local name = m.groups[1]
+      if not has_key(found, name) then found[name] = {} end
+      push(found[name], m.groups[2])
+      from = m.at + #m.text
+    end
+  end
+  return found
+end
+
+-- Everything [names] stand for, through the aliases, as a set.
+function closure(names, aliases)
+  local seen = {}
+  local todo = {}
+  for n in names do push(todo, n) end
+  while #todo > 0 do
+    local n = pop(todo)
+    if not has_key(seen, n) then
+      seen[n] = true
+      if has_key(aliases, n) then for m in aliases[n] do push(todo, m) end end
+    end
+  end
+  return seen
+end
+
+function overlaps(a, b)
+  for k in keys(a) do if has_key(b, k) then return true end end
+  return false
+end
+
+-- The scans in text[from..limit]: each {at, names}, names the set its list
+-- stands for.
+function scans_in(text, from, limit, aliases)
+  local found = {}
+  local at = next_match_at(text, "List\\.", from)
+  while at ~= nil and at <= limit do
+    local before = sub(text, at - 1, at - 1)
+    if at == 1 or re_find(before, "[A-Za-z0-9_'.]") == nil then
+      local m = re_find(sub(text, at + 5, at + 25), SCANS)
+      if m ~= nil then
+        local name = m.groups[1]
+        local args = arguments_at(text, at + 5 + #name, limit)
+        if #args > 0 then
+          local list = args[#args]
+          if name == "nth" or name == "nth_opt" then list = args[1] end
+          push(found, {at = at, names = closure(list_names(list), aliases)})
+        end
+      end
+    end
+    at = next_match_at(text, "List\\.", at + 5)
+  end
+  return found
+end
+
+-- The name piped into the walk at [at] (x |> List.iter ...), or nil.
+function piped_name(text, at)
+  local from = at - 60
+  if from < 1 then from = 1 end
+  local m = re_find(sub(text, from, at - 1), "(!?[A-Za-z_][A-Za-z0-9_'.]*)[ \t\r\n]*\\|>[ \t\r\n]*$")
+  if m == nil then return nil end
+  return m.groups[1]
+end
+
+-- The lists text[from..limit] walks by index: each L of a List.nth L
+-- there, as a set.
+function index_walked(text, from, limit, aliases)
+  local names = {}
+  local at = next_match_at(text, "List\\.(?:nth|nth_opt)[^A-Za-z0-9_']", from)
+  while at ~= nil and at <= limit do
+    local name_end = next_match_at(text, "[^A-Za-z0-9_'.]", at)
+    local args = arguments_at(text, name_end, limit)
+    if #args > 0 then for n in list_names(args[1]) do push(names, n) end end
+    at = next_match_at(text, "List\\.(?:nth|nth_opt)[^A-Za-z0-9_']", name_end)
+  end
+  return closure(names, aliases)
+end
+
+-- The done closing the do at [open] (its "do" just past [open]'s first
+-- character when that is not a letter), or nil.
+function matching_done(text, open)
+  local depth = 0
+  local at = open
+  while at ~= nil do
+    local m = re_find(text, "(?:^|[^A-Za-z0-9_'])(do|done)(?:[^A-Za-z0-9_']|$)", {from = at})
+    if m == nil then return nil end
+    if m.groups[1] == "do" then depth = depth + 1 else depth = depth - 1 end
+    if depth == 0 then return m.at + #m.text - 1 end
+    at = m.at + #m.text - 1
+  end
+  return nil
+end
+
+-- The places of the refused scans in [text] (comments and strings
+-- blanked), a set of "at<position>".
+function refused_places(text)
+  local places = {}
+  local aliases = aliases_of(text)
+  -- Walks by a traversal.
+  local at = next_match_at(text, "(?:List|Long_lists)\\.", 1)
+  while at ~= nil do
+    local before = sub(text, at - 1, at - 1)
+    local dot = next_match_at(text, "\\.", at)
+    if at == 1 or re_find(before, "[A-Za-z0-9_'.]") == nil then
+      local m = re_find(sub(text, dot + 1, dot + 20), WALKS)
+      if m ~= nil then
+        local args = arguments_at(text, dot + 1 + #m.groups[1], #text)
+        local body = nil
+        local index = 0
+        for a in args do
+          index = index + 1
+          if body == nil and re_find(a.text, "^\\([ \t\r\n]*(?:fun|function)([^A-Za-z0-9_']|$)") ~= nil then body = {at = a.at, last = a.last, index = index} end
+        end
+        if body ~= nil then
+          local lists = {}
+          if #args > body.index then
+            for n in list_names(args[#args]) do push(lists, n) end
+            if ends_with(m.groups[1], "2") and #args > body.index + 1 then
+              for n in list_names(args[#args - 1]) do push(lists, n) end
+            end
+          else
+            local p = piped_name(text, at)
+            if p ~= nil then push(lists, p) end
+          end
+          if #lists > 0 then
+            local walked = closure(lists, aliases)
+            for s in scans_in(text, body.at, body.last, aliases) do
+              if overlaps(s.names, walked) then places["at" .. s.at] = true end
+            end
+          end
+        end
+      end
+    end
+    at = next_match_at(text, "(?:List|Long_lists)\\.", dot + 1)
+  end
+  -- Walks by recursion: each let rec, to the next top-level binding.
+  at = next_match_at(text, "let rec ", 1)
+  while at ~= nil do
+    local stop = next_match_at(text, "\n(?:let|and)[ \n]", at + 8)
+    if stop == nil then stop = #text end
+    local tails = {}
+    local p = next_match_at(text, "::", at)
+    while p ~= nil and p < stop do
+      local t = re_find(sub(text, p + 2, p + 80), "^[ \t\r\n]*([a-z_][A-Za-z0-9_']*)[ \t\r\n]*\\)?[ \t\r\n]*(?:,[^-=\n]*)?(?:->|when )")
+      if t ~= nil and t.groups[1] ~= "_" then push(tails, t.groups[1]) end
+      p = next_match_at(text, "::", p + 2)
+    end
+    local walked = closure(tails, aliases)
+    local by_index = index_walked(text, at, stop, aliases)
+    for s in scans_in(text, at, stop, aliases) do
+      if overlaps(s.names, walked) or overlaps(s.names, by_index) then places["at" .. s.at] = true end
+    end
+    at = next_match_at(text, "let rec ", stop)
+  end
+  -- Walks by index: each for or while loop, its header and body.
+  at = next_match_at(text, "(?:^|[^A-Za-z0-9_'])(?:for|while)[ \t\r\n]", 1)
+  while at ~= nil do
+    local open = next_match_at(text, "(?:^|[^A-Za-z0-9_'])do[ \t\r\n]", at)
+    if open == nil then break end
+    local close = matching_done(text, open)
+    if close == nil then break end
+    local by_index = index_walked(text, at, close, aliases)
+    for s in scans_in(text, open, close, aliases) do
+      if overlaps(s.names, by_index) then places["at" .. s.at] = true end
+    end
+    at = next_match_at(text, "(?:^|[^A-Za-z0-9_'])(?:for|while)[ \t\r\n]", at + 4)
+  end
+  return places
+end
+
+-- The top-level binding each line is in: line number -> name.
+function bindings_by_line(text)
+  local by_line = {}
+  local current = ""
+  local number = 0
+  for l in lines(text) do
+    number = number + 1
+    local m = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)")
+    if m ~= nil then current = m.groups[1] end
+    by_line[number] = current
+  end
+  return by_line
+end
+
+-- The line of each place, from sorted places.
+function lines_of(text, places)
+  local found = {}
+  local line = 1
+  local nl = next_match_at(text, "\n", 1)
+  for p in places do
+    while nl ~= nil and nl < p do
+      line = line + 1
+      nl = next_match_at(text, "\n", nl + 1)
+    end
+    push(found, line)
+  end
+  return found
+end
+
+function self_checks()
+  local wrong = {}
+  for c in SELF_CHECKS do
+    local refused = #keys(refused_places(c.text)) > 0
+    if refused ~= c.refused then push(wrong, c.name) end
+  end
+  if #wrong > 0 then fail(WHO .. ": the reading fails its own plants: " .. join(wrong, "; ")) end
+  return #SELF_CHECKS
+end
+
+function main()
+  local checks = self_checks()
+  local allow = allowed()
+  local found = {}
+  local used = {}
+  local files = 0
+  for folder in FOLDERS do
+    if not is_dir(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    local paths = sort(glob(folder .. "/**/*.ml"))
+    if #paths == 0 then fail(WHO .. ": no .ml file under " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    for path in paths do
+      files = files + 1
+      local source = read(path)
+      local text = without_strings(without_comments(source))
+      local places = {}
+      for k in keys(refused_places(text)) do push(places, parse_int(sub(k, 3))) end
+      places = sort(places)
+      if #places > 0 then
+        local by_line = bindings_by_line(text)
+        local source_lines = lines(source)
+        for line in lines_of(text, places) do
+          local key = path .. " " .. by_line[line]
+          if has_key(allow, key) then used[key] = true
+          else push(found, path .. ":" .. line .. " (in " .. by_line[line] .. "): " .. trim(source_lines[line])) end
+        end
+      end
+      yield()
+    end
+  end
+  if files == 0 then fail(WHO .. ": read no file under " .. join(FOLDERS, "/ and ") .. "/: run it from the repository's root") end
+  for k in sort(keys(allow)) do
+    if not has_key(used, k) then push(found, k .. ": allowed, but no refused scan is in that binding (gone or renamed: drop the entry)") end
+  end
+  if #found > 0 then
+    for f in found do print(f) end
+    fail(WHO .. ": " .. #found .. " scans of a list inside a walk over it (a table or a length taken once; or hold a short list in allowed() with its file, binding and reason)")
+  end
+  local held = "none allowed"
+  if #keys(allow) > 0 then held = #keys(allow) .. " allowed (" .. join(sort(keys(allow)), ", ") .. ")" end
+  print("ok   scan-in-walk lint: no List.length, nth, mem, assoc, exists or find of a list inside a walk over it in " .. files .. " files of " .. join(FOLDERS, "/ and ") .. "/ (" .. checks .. " plants read right); " .. held)
+  return nil
+end
+
+main()

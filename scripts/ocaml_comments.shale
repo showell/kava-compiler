@@ -1,7 +1,8 @@
 -- scripts/ocaml_comments.shale: a library (use("./ocaml_comments.shale")),
 -- not a script to run: OCaml text read as OCaml's lexer reads its comments,
 -- strings, quoted strings ({|...|}, {id|...|id}) and character literals. scripts/fault_texts.shale,
--- scripts/name_lint.shale and scripts/stack_safe_lint.shale share it, so
+-- scripts/name_lint.shale, scripts/stack_safe_lint.shale and
+-- scripts/scan_in_walk_lint.shale share it, so
 -- each gate skips the same comments.
 
 -- The searches here are re_find from a place, never find: find(s, t, from)
@@ -136,5 +137,46 @@ function without_comments(text)
     end
   end
   if depth == 0 then push(kept, sub(text, start)) end
+  return join(kept, "")
+end
+
+-- [text] (comments already blanked) with each string, quoted string and
+-- character literal blanked to `""` or `' '`, its newlines kept.
+function without_strings(text)
+  local kept = {}
+  local n = #text
+  local i = 1
+  local start = 1
+  while i <= n do
+    -- Jump to the next `"`, `'` or `{`; code between is kept as it is.
+    local jump = next_match_at(text, "[\"'{]", i)
+    if jump == nil then jump = n + 1 end
+    i = jump
+    if i <= n then
+      local c = sub(text, i, i)
+      local close = nil
+      local blank = ""
+      if c == "\"" then
+        close = string_close(text, i)
+        blank = "\"\""
+      elseif c == "'" then
+        close = char_literal_close(text, i)
+        blank = "' '"
+      else
+        close = quoted_string_close(text, i)
+        blank = "\"\""
+      end
+      if close == nil then
+        i = i + 1
+      else
+        push(kept, sub(text, start, i - 1))
+        push(kept, blank)
+        for k = 1, newline_count(text, i, close) do push(kept, "\n") end
+        i = close + 1
+        start = i
+      end
+    end
+  end
+  push(kept, sub(text, start))
   return join(kept, "")
 end

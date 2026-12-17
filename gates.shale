@@ -9,7 +9,8 @@
 -- ones they turn off, which its line lists), gate 2 runs dune test (the
 -- support library's, the compiler's, the middle's and the VM's tests) and
 -- the name lint (scripts/name_lint.shale), the stack-safe lint
--- (scripts/stack_safe_lint.shale) and the product-purity lint
+-- (scripts/stack_safe_lint.shale), the scan-in-walk lint
+-- (scripts/scan_in_walk_lint.shale) and the product-purity lint
 -- (scripts/product_purity_lint.shale), gate 3
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle (the token and unresolved-tree oracles
@@ -700,6 +701,17 @@ function main()
     fail(WHO .. ": 2 stack-safe lint failed")
   end
   print("ok   2 " .. sub(stack_line.text, 6))
+  -- The scan-in-walk lint (scripts/scan_in_walk_lint.shale): no
+  -- List.length, nth, mem, assoc, exists or find of a list inside a walk
+  -- over that list (quadratic, and allocating nothing, so no words check
+  -- sees it), each short list allowed by name; about 1 s.
+  local scans = run({"shale", "scripts/scan_in_walk_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  local scans_line = re_find(scans.out, "ok   [^\n]*")
+  if scans.ended ~= "exit" or scans.code ~= 0 or scans_line == nil then
+    print(scans.out)
+    fail(WHO .. ": 2 scan-in-walk lint failed")
+  end
+  print("ok   2 " .. sub(scans_line.text, 6))
   -- The product-purity lint (scripts/product_purity_lint.shale): code
   -- under x86/ and lowering_facts/ links only an allow-list of libraries
   -- and names no Sys, so binutils stays the checks' oracle, never the

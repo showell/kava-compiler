@@ -34,8 +34,8 @@
 -- prints `ok   stack-safe lint: ...`, or each hit and fails.
 
 const WHO = "scripts/stack_safe_lint.shale"
--- without_comments, char_literal_close and quoted_string_close, shared
--- with name_lint.shale and fault_texts.shale.
+-- without_comments and without_strings, shared with name_lint.shale,
+-- fault_texts.shale and scan_in_walk_lint.shale.
 use("./ocaml_comments.shale")
 const FOLDERS = {"front_end", "middle", "lowering_facts", "vm", "checks", "commands", "wasm", "x86"}
 -- The names after `List.` that are refused, as a pattern for the text
@@ -46,47 +46,6 @@ const REFUSED_NAME = "^(map|mapi|map2|concat|flatten|append|fold_right|fold_righ
 function allowed()
   return {
   }
-end
-
--- [text] (comments already blanked) with each string, quoted string and
--- character literal blanked to `""` or `' '`, its newlines kept.
-function without_strings(text)
-  local kept = {}
-  local n = #text
-  local i = 1
-  local start = 1
-  while i <= n do
-    -- Jump to the next `"`, `'` or `{`; code between is kept as it is.
-    local jump = next_match_at(text, "[\"'{]", i)
-    if jump == nil then jump = n + 1 end
-    i = jump
-    if i <= n then
-      local c = sub(text, i, i)
-      local close = nil
-      local blank = ""
-      if c == "\"" then
-        close = string_close(text, i)
-        blank = "\"\""
-      elseif c == "'" then
-        close = char_literal_close(text, i)
-        blank = "' '"
-      else
-        close = quoted_string_close(text, i)
-        blank = "\"\""
-      end
-      if close == nil then
-        i = i + 1
-      else
-        push(kept, sub(text, start, i - 1))
-        push(kept, blank)
-        for k = 1, newline_count(text, i, close) do push(kept, "\n") end
-        i = close + 1
-        start = i
-      end
-    end
-  end
-  push(kept, sub(text, start))
-  return join(kept, "")
 end
 
 -- The refused sites in [text] (comments and strings blanked), each

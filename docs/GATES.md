@@ -540,7 +540,11 @@ counted at their stubs. The bars on whole backends are wide (pristine k
 of hundreds, lumpy linear work: a collection's timing, a table resized),
 so they catch a quadratic of about 100 instructions a pair; the flakes
 re-review's List.length of the functions at each function (about 7 a
-pair) passes them, as the table above shows.
+pair) passes them, as the table above shows. That class is held instead
+by gate 2's scan-in-walk lint (`scripts/scan_in_walk_lint.shale`, whose
+header says what it reads and what it can't see): no List.length, nth,
+mem, assoc, exists or find of a list inside a walk over that same list,
+each short list allowed by name with its reason.
 
 **Every words check has a counted twin, or is owed one.** A words check
 (test/) sees allocation; its twin, counted, sees a scan that allocates
