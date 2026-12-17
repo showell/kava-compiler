@@ -2318,6 +2318,10 @@ let () =
     "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nconsole.log(one(lent xs?.[0]));\n"
     "function one(lent a) {\n  return a.length;\n}\nown const xs = [[1]];\nconsole.log(one(lent xs[0]));\n"
     "found 5:22 wrong: `lent xs?.[0]` reads its array with `?.`: write `lent xs[k]`, since a typed array is never `undefined`";
+  pair "a loan inside another call's argument, and an item of an item, compose"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, b: number): number {\n  return a.x + b;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nfunction h(lent a: V, inout g: V[][]): void {\n  g.push([]);\n}\nown const grid: V[][] = [[{ x: 1, tags: [] }]];\nh(lent grid[0][0], inout grid);\n"
+    "type V = { x: number, tags: number[] };\nfunction f(lent a: V, b: number): number {\n  return a.x + b;\n}\nfunction one(lent a: V): number {\n  return a.x;\n}\nown const xs: V[] = [{ x: 1, tags: [] }, { x: 2, tags: [] }];\nown const grid: V[][] = [[{ x: 1, tags: [] }]];\nconsole.log(f(lent xs[0], one(lent xs[1])), one(lent grid[0][0]));\n"
+    "found 12:26 wrong: `lent grid[0][0]` lends `grid` to this call, and `inout grid` would change it during the call: make the change in a statement of its own, before or after the call";
   ()
 
 (* ---- Kava_program.read: the compilers' tree (C3) and the traps' split ---- *)
