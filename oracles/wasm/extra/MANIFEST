@@ -80,6 +80,8 @@ owned-nf-bind.kava
 owned-reassigned.kava
 owned-result-bound.kava
 owned-result-plain.kava
+owned-walk-drops.kava
+owned-walk-exits.kava
 owned-walked-reassigned.kava
 pose_tree.kava
 print-i64-edges.kava

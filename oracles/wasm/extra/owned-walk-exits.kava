@@ -1,0 +1,62 @@
+// Ways out of a loop walking an owner (the owned-frees code review's
+// finding 1), each run under the poisoned free, which traps a second free:
+// a return inside the walk after the owner was given a new value (its
+// scope releases the new value, the walk the old); a return inside two
+// walks of the same value, given a new value in the inner one (the outer
+// walk alone releases the old); the owner returned from inside its walk
+// (handed to the caller, never freed here); and a labelled break out of an
+// outer loop from an inner walk over an owner its body declares, given a
+// new value inside (kava refuses a labelled continue).
+type R = { n: number, parts: number[] };
+function row(n: number): own R {
+  own const r: R = { n, parts: [n, 1] };
+  return r;
+}
+function first(limit: number): number {
+  own let xs: R[] = [row(1), row(2), row(3)];
+  for (const x of xs) {
+    if (x.n === limit) return x.n + x.parts[0];
+    if (x.n === 2) xs = [row(7), row(8)];
+  }
+  return -1;
+}
+function nested(limit: number): number {
+  own let xs: R[] = [row(1), row(2), row(3)];
+  for (const a of xs) {
+    for (const b of xs) {
+      if (b.n === 2) xs = [row(9)];
+      if (a.n === limit) return a.n + b.parts[0];
+    }
+  }
+  return toNumber(xs.length);
+}
+function whole(limit: number): own R[] {
+  own const xs: R[] = [row(1), row(2), row(3)];
+  for (const x of xs) {
+    if (x.n === limit) return xs;
+  }
+  return xs;
+}
+function main(): void {
+  let t: number = 0;
+  for (let i: i64 = 0; i < 20000; i++) {
+    t = t + first(toNumber(i % 4));
+    t = t + nested(toNumber(i % 4));
+    own const got: R[] = whole(toNumber(i % 3));
+    for (const g of got) t = t + g.parts[1];
+  }
+  let c: number = 0;
+  for (let round: i64 = 0; round < 20000; round++) {
+    outer: for (let i: i64 = 0; i < 3; i++) {
+      own let ys: R[] = [row(toNumber(i)), row(2), row(3)];
+      for (const y of ys) {
+        if (y.n === 2) ys = [row(5)];
+        if (y.n === 2 && i === 1) break outer;
+        c = c + y.parts[0];
+      }
+      c = c + toNumber(ys.length);
+    }
+  }
+  console.log(t, c);
+}
+main();

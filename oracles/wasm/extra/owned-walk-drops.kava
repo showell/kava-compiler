@@ -1,0 +1,35 @@
+// Parts dropped while a loop walks their owner (the owned-frees code
+// review's finding 2): kava refuses dropping the part a loop walks, or what
+// holds it (Ownership_freeze.walked_dropped); a field beside the walked
+// one, an item of the walked array, and a Map's value set over while its
+// values are walked are freed at the drop while the loop walks on, run
+// under the poisoned free.
+type R = { n: number, parts: number[] };
+type S = { players: R[], spare: R[] };
+function main(): void {
+  let t: number = 0;
+  for (let round: i64 = 0; round < 20000; round++) {
+    own const s: S = { players: [{ n: 1, parts: [1] }, { n: 2, parts: [2] }, { n: 3, parts: [3] }], spare: [{ n: 4, parts: [4] }] };
+    for (const p of s.players) {
+      t = t + p.n;
+      s.spare = [{ n: p.n, parts: [p.n, 1] }];
+    }
+    own const xs: number[][] = [[1, 2], [3], [4, 5]];
+    for (const v of xs) {
+      t = t + toNumber(v.length);
+      xs[1] = [9, 9, 9];
+    }
+    own const m: Map<string, number[]> = new Map();
+    m.set("a", [1, 2, 3]);
+    m.set("b", [4]);
+    for (const v of m.values()) {
+      t = t + toNumber(v.length);
+      m.set("b", [5, 6]);
+    }
+    for (const p of s.spare) t = t + p.parts[0];
+    for (const row of xs) for (const v of row) t = t + v;
+    for (const v of m.get("b")) t = t + v;
+  }
+  console.log(t);
+}
+main();
