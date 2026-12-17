@@ -201,7 +201,8 @@ const WASM_RUNS = "WASM RUNS: 302 of 306 run and match; 4 refused not compiled y
 -- (scripts/x86_programs_compare.shale). X1 compiles console.log of string
 -- literals: one program of 303.
 const X86_ENCODINGS = "X86 ENCODINGS: 1780 of 1780 assembled by as to our bytes; 1801 of 1801 disassembled by objdump to their text"
-const X86_RUNS = "X86 RUNS: 1 of 303 run and match; 302 refused not compiled yet; 0 differ"
+-- 303 + 3 = 306: the unions lane's three unions-*.kava plants, each refused.
+const X86_RUNS = "X86 RUNS: 1 of 306 run and match; 305 refused not compiled yet; 0 differ"
 -- W6b's canvas pages: each module's export boundary, and every call a page
 -- makes, frame by frame, equal to node running the same program's strip.
 -- W7's instruction counts (wasm/counter.ml, Counter.roc's rule ported):
