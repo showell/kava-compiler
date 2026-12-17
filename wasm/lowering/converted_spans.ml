@@ -12,7 +12,10 @@
 
 (* wasm's budget for If_conversion's light parts: a number's truth takes
    a local and five instructions (Lower.truth), always past
-   [most_instructions], so only a boolean's `!` and an integer's are light. *)
+   [most_instructions], so only a boolean's `!` and an integer's are light.
+   It is refused here, before writing, not by span_checked after: the
+   local Lower.truth takes is not given back when the span is rewound, so
+   leaving it to the measure would leave a dead local in the module. *)
 let budget : If_conversion.budget =
   { light_truths = (function Value_kind.Boolean | Integer -> true | Number | Text | Array _ | Object _ | Map _ | Set _ -> false) }
 

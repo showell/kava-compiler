@@ -20,21 +20,33 @@
    before; each part is still lowered once, in source order, so the trap
    census and its order don't change.
 
-   The budget is the backend's, at two points: [light_truths] here, and the
-   backend's own measure of what it wrote for the light parts, which may
-   still write the branch form (wasm's Converted_spans: its instruction
-   counts, and its budget value).
+   The budget is the backend's, at two points. Required: [light_truths],
+   asked here, before anything is written. Optional: the backend's own
+   measure of what it wrote for the light parts, which may still choose the
+   branch form (wasm's Converted_spans: its instruction counts). A cost
+   that allocates must be refused at the first point, never left to the
+   second: wasm's truth of a number (Lower.truth) takes a new local, and
+   rewinding the written code doesn't give the local back, so every `!n`
+   left to the measure would leave a dead local and change the module.
 
    One right side of `&&` is no light part but is guarded: `g && a[k]`, a
    a boolean[] local and k an integer local or literal (squares' inner
    test). Its read runs on every path, the item check and-ed with the guard
    g, so it fires exactly when the branch form's would; the value is masked
-   by g. BACKENDS' OBLIGATION: when g is false the read's address is
-   redirected to an address the backend guarantees is readable (wasm: 0,
-   which its linear memory holds; x86: a mapped word of its own, never 0,
-   which is unmapped there). The tree's shape bounds its cost, so the plan
-   is made from the tree alone (a second lowering of the read would meet
-   its trap twice).
+   by g. BACKENDS' OBLIGATION: when g is false the item's address is
+   redirected to an address the backend guarantees is readable for the
+   item's load width and aligned as its load needs (wasm: 0, which its
+   linear memory holds, read as a byte; x86: a mapped word of its own,
+   never 0, which is unmapped there). The guard covers the item's address
+   only: the length read of the check and the load of the items' pointer
+   run on every path, so they rely on the receiver holding a live array
+   whenever g is false, which holds because the receiver is a typed
+   boolean[] local, and a typed local holds a value (LANGUAGE.md); a
+   receiver that could still be 0 before its first write would break it.
+   The tree's shape bounds its cost on wasm (Converted_spans'
+   most_guarded_instructions), so the plan is made from the tree alone (a
+   second lowering of the read would meet its trap twice); no budget field
+   lets a backend decline it yet (docs/X86.md, owed before X3).
 
    [planned_step] is the statements' entry: `if (c) x++` (or x--), x an
    integer in a local of the target's, written as x + c (x - c) with the
