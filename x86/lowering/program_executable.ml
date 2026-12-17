@@ -142,16 +142,24 @@ let inlining_memory (facts : Program_facts.t) : Inlining.memory =
     replaced_bindings = (fun _ -> false);
   }
 
-(* The executable of a program kava has read (the growth probes count
-   this part alone). *)
-let of_read ~file (read : Kava_program.read) : outcome =
+(* The inliner off: no callee small or hot enough to copy. The growth
+   probe x86-uninlined measures the rest of the backend with it, below
+   the depth the inliner fills by design (scripts/compiler_growth.shale). *)
+let inliner_off : Inlining.limits = { bound = 0; largest_hot = 0; growth = 0; largest_plan = 0 }
+
+(* The executable of a program kava has read, by [limits] (the growth
+   probes count this part alone). *)
+let limited ~limits ~file (read : Kava_program.read) : outcome =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports:[] read in
-  let inlining = Inlining.decided facts read.compilers_tree ~limits:inlining_limits ~memory:(inlining_memory facts) in
+  let inlining = Inlining.decided facts read.compilers_tree ~limits ~memory:(inlining_memory facts) in
   let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
   match Walk.program ~facts ~census:checks.census ~inlining read.compilers_tree.statements with
   | program -> Compiled (executable program ~census:checks.census)
   | exception Refusals.Refused refusal -> Lowering_refused refusal
+
+(* The executable of a program kava has read: x86's own inliner limits. *)
+let of_read ~file read = limited ~limits:inlining_limits ~file read
 
 let compiled ~file text : outcome =
   match Kava_program.read ~file text with

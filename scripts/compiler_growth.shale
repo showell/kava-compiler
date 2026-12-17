@@ -96,9 +96,15 @@ const PROBES = {
   -- Pristine 65.4 a pair of statements (3.6 to 5 in other orders); a
   -- scan of the body at each instruction in Encode read 565.4. Catches 85.
   {name = "wasm:appends", n = 100, k_bar_tenths = 1500, holds = "the wasm backend on a long body: module_of_read and Encode"},
-  -- Pristine 419.6 a pair of functions; a hash of every function's name
-  -- at each function in Program_executable read 596.6. Catches 100.
-  {name = "x86:integer_chain", n = 40, k_bar_tenths = 5200, holds = "the x86 backend on many functions: Program_executable.of_read"},
+  -- With the inliner off (x86-uninlined): with it on, each function's
+  -- copies of the chain grow by design until the inliner's depth budget
+  -- is full (k 1175 at N = 40, -291 at 160, -11.3 at 320), and past it a
+  -- run costs 1.5 million instructions a function, over this script's CPU
+  -- budget at N = 320 (x24). Without it k is GC's noise at small N (1125
+  -- at 40, -57 at 80, 153 at 160), steady at 320: pristine -5.2 a pair of
+  -- functions; a hash of every function's name at each function in
+  -- Program_executable read 182.9. Catches 105.
+  {name = "x86-uninlined:integer_chain", n = 320, k_bar_tenths = 1000, holds = "the x86 backend on many functions, the inliner off: Program_executable.limited"},
   -- Pristine 339.0 a pair of statements (32 to 126 at N = 100 in other
   -- orders); a List.length of the assembly's items at each item read
   -- 6639. Catches 111.

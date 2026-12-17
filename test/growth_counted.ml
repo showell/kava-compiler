@@ -39,7 +39,7 @@ let shapes =
       ("nested_contents", nested_contents); ("linked_chain", linked_chain); ("linked_ring", linked_ring); ("wide", wide);
       ("many_params", many_params); ("integer_chain", integer_chain); ("integer_body", integer_body) ]
 
-let probes = "the probes are resolved, claims, typed, escapes:<shape>, refusals:<shape>, wasm:<shape>, x86:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
+let probes = "the probes are resolved, claims, typed, escapes:<shape>, refusals:<shape>, wasm:<shape>, x86:<shape>, x86-uninlined:<shape> and js:<path>, a shape one of " ^ String.concat ", " (List.map fst shapes)
 
 let shape_of name n =
   match List.assoc_opt name shapes with Some make -> make n | None -> failwith ("growth_counted: no shape " ^ name ^ "; " ^ probes)
@@ -133,14 +133,17 @@ let prepared spec =
           match Wasm_lowering.Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~free_body:Wasm_backend.Strings_runtime.Listing read with
           | Ok (m, _, _) -> ignore (Wasm_backend.Encode.module_bytes m : string)
           | Error refusal -> failwith ("growth_counted: the wasm lowering refused: " ^ refusal.what) )
-    | [ "x86"; shape ] ->
+    | [ (("x86" | "x86-uninlined") as backend); shape ] ->
       (* The x86 backend whole, from kava's read to the executable's bytes:
-         Program_executable.of_read (the facts, Walk, Select, Allocate,
-         the assembly and the ELF). *)
+         Program_executable.limited (the facts, the inliner's plan, Walk,
+         Select, Allocate, the assembly and the ELF), by x86's inliner
+         limits, or with the inliner off (x86-uninlined: the backend below
+         the depth the inliner fills by design). *)
       let read = read_of (shape_of shape n) in
+      let limits = if backend = "x86" then X86_lowering.Program_executable.inlining_limits else X86_lowering.Program_executable.inliner_off in
       ( nothing,
         fun () ->
-          match X86_lowering.Program_executable.of_read ~file:"plant.kava" read with
+          match X86_lowering.Program_executable.limited ~limits ~file:"plant.kava" read with
           | Compiled _ -> ()
           | Kava_refused why -> failwith ("growth_counted: kava refused: " ^ why)
           | Lowering_refused refusal -> failwith ("growth_counted: the x86 lowering refused: " ^ refusal.what) )
