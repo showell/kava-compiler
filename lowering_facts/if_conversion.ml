@@ -1,32 +1,40 @@
-(* If-conversion's rule (moved to lowering_facts/ by the x86 design's X0;
-   wasm's Converted_spans checks what wasm wrote): the one home of the
-   decision that a conditional (`t ? a : b`) or a logical (`l && r`,
-   `l || r`) is lowered without a branch. A data-dependent branch
-   mispredicts; a select (x86's cmov) or plain bits don't. The races'
-   studies (fib's carry, nibble's step) measured the gain on wasm; they
-   also found that converting heavier code loses, so only light parts
+(* If-conversion's rule (moved to lowering_facts/ by the x86 design's X0):
+   which conditionals (`t ? a : b`) and logicals (`l && r`, `l || r`)
+   are SAFE to lower without a branch, the one home of that answer; each
+   backend's budget decides whether converting PAYS. A data-dependent
+   branch mispredicts; a select (x86's cmov) or plain bits don't. The
+   races' studies (fib's carry, nibble's step) measured the gain on wasm;
+   they also found that converting heavier code loses, so only light parts
    convert.
 
    [planned] reads the tree and says what a lowering writes. The parts it
    converts (a conditional's arms, a logical's right side) are light: made
    only of literals, scalar locals and an inlined copy's scalar constants,
-   combined by `!` of a boolean or an integer, unary `-` and `+`,
-   `+ - *` and the comparisons of numbers, integers and booleans, where no
-   trap's check is written (Trap_census.is_written, which the range of a
-   small product, say, makes false). So running a light part on a path the
-   branch would have skipped prints nothing, stores nothing, calls nothing
-   and can't trap. The test, or a logical's left side, runs once, first,
-   as before; each part is still lowered once, in source order, so the
-   trap census and its order don't change. A backend checks what it wrote
-   for the light parts against this rule (wasm's Converted_spans).
+   combined by `!` of a kind the backend's budget calls cheap
+   (budget.light_truths), unary `-` and `+`, `+ - *` and the comparisons
+   of numbers, integers and booleans, where no trap's check is written
+   (Trap_census.is_written, which the range of a small product, say, makes
+   false). So running a light part on a path the branch would have skipped
+   prints nothing, stores nothing, calls nothing and can't trap: that much
+   is neutral. The test, or a logical's left side, runs once, first, as
+   before; each part is still lowered once, in source order, so the trap
+   census and its order don't change.
+
+   The budget is the backend's, at two points: [light_truths] here, and the
+   backend's own measure of what it wrote for the light parts, which may
+   still write the branch form (wasm's Converted_spans: its instruction
+   counts, and its budget value).
 
    One right side of `&&` is no light part but is guarded: `g && a[k]`, a
    a boolean[] local and k an integer local or literal (squares' inner
    test). Its read runs on every path, the item check and-ed with the guard
-   g, so it fires exactly when the branch form's would, and the address
-   redirected to 0 when g is false; the value is masked by g. The tree's
-   shape bounds its cost, so the plan is made from the tree alone (a second
-   lowering of the read would meet its trap twice).
+   g, so it fires exactly when the branch form's would; the value is masked
+   by g. BACKENDS' OBLIGATION: when g is false the read's address is
+   redirected to an address the backend guarantees is readable (wasm: 0,
+   which its linear memory holds; x86: a mapped word of its own, never 0,
+   which is unmapped there). The tree's shape bounds its cost, so the plan
+   is made from the tree alone (a second lowering of the read would meet
+   its trap twice).
 
    [planned_step] is the statements' entry: `if (c) x++` (or x--), x an
    integer in a local of the target's, written as x + c (x - c) with the
@@ -35,11 +43,15 @@
 open Ast
 
 type plan =
-  | Branch  (* today's form: an if *)
-  | Integer_of_test of { negated : bool }  (* `t ? 1 : 0`: the test's i32 itself, its eqz when negated, widened to the kind *)
-  | Selected  (* both arms, then the test, then select *)
-  | Combined  (* `l && r` or `l || r`: both sides, then i32.and or i32.or *)
-  | Guarded_read  (* `l && a[k]`: the guard l kept, a's item read under it (the header), then i32.and *)
+  | Branch  (* a branch: the test, then the chosen part alone *)
+  | Integer_of_test of { negated : bool }  (* `t ? 1 : 0`: the test's own 0 or 1 (its complement when negated), as the kind *)
+  | Selected  (* both arms, then the test, then a select of one *)
+  | Combined  (* `l && r` or `l || r`: both sides, then their bitwise and or or (a boolean is 0 or 1) *)
+  | Guarded_read  (* `l && a[k]`: the guard l kept, a's item read under it (the header), then their and *)
+
+(* A backend's budget for the light parts (the header): [light_truths], the
+   kinds whose `!` is cheap enough to run on every path. *)
+type budget = { light_truths : Value_kind.t -> bool }
 
 let is_scalar (kind : Value_kind.t option) : bool =
   match kind with Some (Integer | Number | Boolean) -> true | Some (Text | Array _ | Object _ | Map _ | Set _) | None -> false
@@ -52,8 +64,8 @@ let every_check_elided census (position : Lexer.source_position) operator : bool
 
 (* Whether [e] is light (the header). [constant_kind] is an inlined copy's
    parameter's kind when Lower reads it as its call's literal. *)
-let rec is_light facts census ~constant_kind (e : expression) : bool =
-  let light = is_light facts census ~constant_kind in
+let rec is_light facts census ~(budget : budget) ~constant_kind (e : expression) : bool =
+  let light = is_light facts census ~budget ~constant_kind in
   match e with
   | Number _ | Boolean _ -> true
   | Name (("NaN" | "Infinity"), Global _, _) -> true
@@ -61,10 +73,11 @@ let rec is_light facts census ~constant_kind (e : expression) : bool =
       match constant_kind binding with
       | Some kind -> is_scalar (Some kind)
       | None -> is_scalar (Program_facts.binding_kind facts binding))
-  (* A number's truth takes a local and five instructions (Lower.truth),
-     always past the budget, so only a boolean's and an integer's. *)
   | Unary { operator = Not; operand; _ } ->
-      light operand && (match operand with Boolean _ -> true | _ -> (match Node_kinds.natural facts operand with Some (Boolean | Integer) -> true | _ -> false))
+      light operand
+      && (match operand with
+          | Boolean _ -> budget.light_truths Value_kind.Boolean
+          | _ -> (match Node_kinds.natural facts operand with Some kind -> budget.light_truths kind | None -> false))
   | Unary { operator = Plus; operand; _ } -> light operand
   | Unary { operator = Negate; operand; position; _ } -> light operand && every_check_elided census position None
   | Binary { operator; left; right; position; _ } ->
@@ -104,14 +117,14 @@ let is_guardable_read facts ~constant_kind ~is_proved_read (e : expression) : bo
 
 (* What Lower writes for [e] of [kind], its value's kind there (a
    logical's is a boolean's). *)
-let planned (facts : Program_facts.t) census ~constant_kind ~is_proved_read ~(kind : Value_kind.t) (e : expression) =
+let planned (facts : Program_facts.t) census ~(budget : budget) ~constant_kind ~is_proved_read ~(kind : Value_kind.t) (e : expression) =
   match e with
-  | Logical ((And | Or), _, right) when is_light facts census ~constant_kind right -> Combined
+  | Logical ((And | Or), _, right) when is_light facts census ~budget ~constant_kind right -> Combined
   | Logical (And, _, right) when is_guardable_read facts ~constant_kind ~is_proved_read right -> Guarded_read
   | Conditional (_, yes, no) when is_scalar (Some kind) ->
       if is_literal kind 1 yes && is_literal kind 0 no then Integer_of_test { negated = false }
       else if is_literal kind 0 yes && is_literal kind 1 no then Integer_of_test { negated = true }
-      else if is_light facts census ~constant_kind yes && is_light facts census ~constant_kind no then Selected
+      else if is_light facts census ~budget ~constant_kind yes && is_light facts census ~budget ~constant_kind no then Selected
       else Branch
   | _ -> Branch
 

@@ -1669,7 +1669,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
          | Nullish -> invalid_arg "Lower: `??`");
         Code.end_ ctx.code label
       in
-      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind:Value_kind.Boolean e with
+      (match If_conversion.planned facts ctx.shared.census ~budget:Converted_spans.budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind:Value_kind.Boolean e with
        | Guarded_read -> guarded_read ctx right
        | Combined -> (
            let start = Code.length ctx.code in
@@ -1696,7 +1696,7 @@ and plain_lowered ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t opt
         Code.end_ ctx.code label
       in
       let lowered_arm arm () = known ctx ~kind arm in
-      (match If_conversion.planned facts ctx.shared.census ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind e with
+      (match If_conversion.planned facts ctx.shared.census ~budget:Converted_spans.budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(is_proved_read ctx) ~kind e with
        | Branch | Combined | Guarded_read -> branched ~yes:(lowered_arm yes) ~no:(lowered_arm no)
        | Integer_of_test { negated } -> (
            if negated then numeric ctx Numeric_op.I32_eqz;

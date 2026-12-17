@@ -1,5 +1,6 @@
-(* What wasm wrote for if-conversion's light parts (lowering_facts'
-   If_conversion decides which parts are light): [span_checked] reads the
+(* wasm's budget for if-conversion (lowering_facts' If_conversion decides
+   which parts are safe to convert; this module, whether they pay on wasm):
+   [budget], the kinds whose truth is light, and [span_checked], which reads the
    span Lower wrote for them. Any instruction that could trap, call, touch
    memory or branch there is kava's bug, stopped loudly (the tree's rule
    and the lowering disagree); past [most_instructions] the parts are too
@@ -8,6 +9,12 @@
    Lower_traps.item_read_guarded; span_checked exempts exactly the
    emitter's span from its scan, and counts its hot instructions, not its
    cold trap call, against [most_guarded_instructions]. *)
+
+(* wasm's budget for If_conversion's light parts: a number's truth takes
+   a local and five instructions (Lower.truth), always past
+   [most_instructions], so only a boolean's `!` and an integer's are light. *)
+let budget : If_conversion.budget =
+  { light_truths = (function Value_kind.Boolean | Integer -> true | Number | Text | Array _ | Object _ | Map _ | Set _ -> false) }
 
 (* The most instructions the light parts of one converted expression may
    run on every path: measured against fib's carry (two literals, 2) and
