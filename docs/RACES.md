@@ -108,6 +108,19 @@ costs a count weighs as one instruction (a call, a 64-bit divide).
 
 ## Verdicts
 
+### Rocco against Roc, middle size, on the prod box, both flag sets: provisional (2026-12-17)
+
+kava-compiler 51f354c4 (item loans part B landed: the frame reads poses by `lent worlds[k]`); Roc 0.1.0_RC1 (rocco_wasm.roc: rocco.roc's definitions with only `main!` made `race_bytes`); node v22.23.2; `run_wasm_race.shale race=rocco size=middle` (300 rounds, 63 nodes, 1000 points), a warm-up and 3 rounds. Every run matched its oracle. Modules: roc-wasm 22,490 bytes, kava-wasm 28,980.
+
+| flags | roc-wasm median (spread) | kava-wasm median (spread) | verdict |
+|---|---|---|---|
+| `--no-liftoff` | 0.13 s (30.8%) | 0.51 s (49.0%) | 3.92x slower |
+| defaults | 0.08 s (0.0%) | 0.40 s (17.5%) | 5.00x slower |
+
+- **Why, measured:** kava-wasm allocates every vector, rotation and pose record a routine returns (over 8,000 a round) and frees none; roc-wasm allocates nothing in a frame and uses SIMD (70 `f64x2` instructions) where kava-wasm has none (benchmark_races/rocco/README.md). Past start-up the gap is larger than the middle size shows: about 16 µs a round for roc-wasm against 0.9 ms for kava-wasm, on this box.
+- **The fix in flight:** value records (records whose identity no program can observe kept off the heap). Hand-written probes of rocco took 3,000 rounds from 2.68 s to 0.32 s (records off the heap in the frame) and 0.20 s (nothing on the heap), against roc-wasm's 0.16 s, on this box.
+- **Sizes:** the middle is 300 rounds and the full size (60,000) waits: kava-wasm grows about 1 MiB a round (355 MiB at 300, out of memory at 4,500), and the prod box also serves a live site.
+
 ### Bank against Roc, middle and full size, on the prod box, both flag sets (2026-12-17)
 
 kava-compiler dbe45119; Roc 0.1.0_RC1 (bank_race_wasm.roc: roc-js-interpreter's bank_race.roc with only its platform wrapper changed); node v22.23.2; `run_wasm_race.shale race=bank [size=middle]`, one after another, a warm-up and 3 rounds each, the four runs taking turns. Every run matched its oracle (verify.js's checksum at each size). Modules: roc-wasm 103,678 bytes, kava-wasm 30,870. Peak memory flat on both sides (kava-wasm about 52 MB, roc-wasm about 72 MB at full size, measured on this box).
