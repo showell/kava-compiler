@@ -58,8 +58,12 @@ const COVERAGE = arg("coverage", false)
 -- canvas files judged alone (campfire/kava_scene, raster_wasm) from typing to
 -- the ownership rules' earlier refusal: 337 - 2 = 335 at typing, 168 + 2 =
 -- 170 at the earlier steps.
-const READER = "reader: 1602 of 1602 match (1545 read, 57 refused); 0 differ"
-const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 the reader's refusals, 335 refused at typing, 12 at arity, 170 at the earlier steps); 37 match once the conversions the type rules prove are erased; 208 refused by a later layer, not compared (182 at cost, 26 at the contracts); 82 differ only on lines calling another later layer's strip edits; 0 differ"
+-- city-residents (12-17) added refused/own-result-plain.kava, which the
+-- reader reads (1545 + 1 = 1546 read; 1602 + 1 = 1603).
+const READER = "reader: 1603 of 1603 match (1546 read, 57 refused); 0 differ"
+-- city-residents (12-17): refused/own-result-plain.kava is refused at an
+-- earlier step (ownership, Q8): 170 + 1 = 171, 1275 + 1 = 1276 of 1603.
+const READER_STRIPS = "reader strips: 1276 of 1603 match (701 strip texts, 57 the reader's refusals, 335 refused at typing, 12 at arity, 171 at the earlier steps); 37 match once the conversions the type rules prove are erased; 208 refused by a later layer, not compared (182 at cost, 26 at the contracts); 82 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's compare of the middle's unit U3, the ownership rules
 -- (checks/compare_found.ml): its summary line against the `kava-found 1`
 -- oracles, held exactly, as READER_STRIPS is: a program moving between
@@ -70,7 +74,10 @@ const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 th
 -- so every step is the port's and none is a later layer's.
 -- Item loans' A1: 1391 - 2 = 1389 Founds, 211 + 2 = 213 refusals (the two
 -- canvas files judged alone; corner's kava_scene was refused here already).
-const FOUND = "found: 1602 of 1602 match (1389 Founds, 213 refusals); 0 refused by a later layer; 0 differ"
+-- city-residents (12-17): refused/own-result-plain.kava, refused at the
+-- found step (Q8), adds one refusal to FOUND, PROVED_RULES, STRIP,
+-- TRAP_TEXTS, READER and READER_STRIPS.
+const FOUND = "found: 1603 of 1603 match (1389 Founds, 214 refusals); 0 refused by a later layer; 0 differ"
 -- W8 lane M: U3's handovers and holds, counted by kind over the corpus, each
 -- handover at an owned hold and each oracle move at a handover's place.
 -- Item loans' A1 moved it from 76 handovers in 1391 programs: two canvas
@@ -85,11 +92,11 @@ const HANDOVERS = "handovers: 77 in 1389 programs (18 returned, 0 thrown, 17 bou
 -- which are a later layer's. Since U5-2, every read program's lines are
 -- compared whole: its tables, signatures and traps (checks/proved_lines.ml).
 -- Held exactly; about 1.2 s.
-const PROVED_RULES = "proved rules: 1576 of 1602 match (1000 reads, 576 refusals); 26 refused by a later layer (contracts); 0 differ"
+const PROVED_RULES = "proved rules: 1577 of 1603 match (1000 reads, 577 refusals); 26 refused by a later layer (contracts); 0 differ"
 -- U8-b's trap texts: each trap's quoted operation and place present in its
 -- program's checked build, and each trapping wasm run printing one of its
 -- traps' messages (checks/trap_texts_in_checked.ml).
-const TRAP_TEXTS = "trap texts: 2815 of 2815 traps' strings in 820 programs' checked builds (105 traps print nothing); 574 programs the port refuses alike; 208 programs a later layer; 0 differ"
+const TRAP_TEXTS = "trap texts: 2815 of 2815 traps' strings in 820 programs' checked builds (105 traps print nothing); 575 programs the port refuses alike; 208 programs a later layer; 0 differ"
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
 -- (12-17: 44 plants: oracles/wasm/extra's seven if-conversion trap plants and
 -- its three range-step ones, range-step-past-two, -at-most and -at-least,
@@ -637,7 +644,7 @@ end
 -- (U9-1: the typed, search, take and expect edits on the reader's cuts),
 -- every program's text against its `.strip` oracle byte for byte. Held
 -- exactly.
-const STRIP = "strip: 820 of 820 strip texts match; 574 of 782 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 0 differ"
+const STRIP = "strip: 820 of 820 strip texts match; 575 of 783 refusals match; 208 refusals a later layer, not compared (182 cost (U6), 26 contracts (U7)); 0 differ"
 function strips()
   local r = run({"dune", "exec", "--root", ".", "--no-build", checks_dir() .. "/compare_strips.exe", "--", oracles_middle_programs()}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "strip: [^\n]*")
