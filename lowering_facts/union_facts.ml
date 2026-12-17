@@ -3,17 +3,16 @@
    unions") is laid out, numbered and compared, written for no target.
 
    A union is lowered as a record of scalars, its UNION RECORD
-   (record_fields): the field `tag`, an i64, its variant's number, its
+   (record_fields): the field `tag`, an integer, its variant's number, its
    index among the union's tags in byte order (Kava_types.tags; tag_number);
    then one field for each payload field name the variants write, in tag
    order, each name's first type (a union whose variants give one name two
    types has a slot_conflict, which a lowering refuses). A variant's value
    leaves the other variants' fields 0 (literal_parts). The record is laid
-   out as any record of scalars is (Record_layout's order, Inline_layout's
-   slots), so a union lives as value records do: its slots in locals,
-   parameters, results and inline arrays, an object only where a record
-   must be one. Value_kind reads every shape through lowered, so no kind
-   is a union. Each union's record is one fields list, by the union's
+   out as any record of scalars is (Record_layout's order), and a target
+   keeps it as it keeps any such record, so a union holds no heap of its
+   own. Value_kind reads every shape through lowered, so no kind is a
+   union. Each union's record is one fields list, by the union's
    physical identity (typing hands an alias's one value to every use), and
    the list leads back to its union (record_union).
 
@@ -86,7 +85,16 @@ let literal_parts fields (parts : Ast.object_part list) : Ast.object_part list =
   match (record_union fields, parts) with
   | Some union, Field { key = "tag"; value = Text tag } :: rest ->
       let written = List.filter_map (fun (part : Ast.object_part) -> match part with Field { key; _ } -> Some key | Object_spread _ -> None) rest in
-      let zero (shape : Kava_types.shape) : Ast.expression = match shape with Boolean -> Boolean false | Number -> Number (0.0, Decimal) | _ -> Number (0.0, Integer) in
+      (* A payload field is a scalar (Type_aliases holds it), so its zero is
+         one of three; any other shape here is a bug of the reader's. *)
+      let zero (shape : Kava_types.shape) : Ast.expression =
+        match shape with
+        | Boolean -> Boolean false
+        | Number -> Number (0.0, Decimal)
+        | Whole _ -> Number (0.0, Integer)
+        | Text | Big | Array_of _ | Record _ | Instance _ | Map_of _ | Set_of _ | Union _ ->
+          invalid_arg ("Union_facts: the payload field of no scalar type " ^ Kava_types.spelling shape)
+      in
       let missing =
         List.filter_map (fun (name, shape) -> if name = "tag" || List.mem name written then None else Some (Ast.Field { key = name; value = zero shape })) fields
       in
