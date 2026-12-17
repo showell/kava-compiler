@@ -50,8 +50,10 @@ module Statements = Hashtbl.Make (struct
 end)
 
 (* A jump's target: a loop's or a switch's labels, what is live after it
-   and (a loop's) at its continue, and its depth among the targets. *)
-type target = { labels : int list; is_loop : bool; exit : Bits.t; continue_at : Bits.t; depth : int }
+   and (a loop's) at its continue, its depth among the targets, and whether
+   it or a target around it is a loop (kept as each is pushed, so a
+   statement asks its innermost target, not a scan of them all). *)
+type target = { labels : int list; is_loop : bool; within_loop : bool; exit : Bits.t; continue_at : Bits.t; depth : int }
 
 type walk = {
   facts : Program_facts.t;
@@ -144,11 +146,13 @@ let jump_target targets ~is_continue (label : label option) =
    the list (a nest of loops would count it again at each level). *)
 let next_depth targets = match targets with t :: _ -> t.depth + 1 | [] -> 0
 
+let within_loop targets = match targets with t :: _ -> t.within_loop | [] -> false
+
 let rec stmt w ~recording targets (s : statement) live =
   (match s with
    | (Expression _ | Declare _) when recording ->
        Statements.replace w.after s (live_holders w live);
-       if List.exists (fun t -> t.is_loop) targets then Statements.replace w.looped s ()
+       if within_loop targets then Statements.replace w.looped s ()
    | _ -> ());
   match s with
   | Expression e -> expr w ~recording e live
@@ -176,7 +180,7 @@ let rec stmt w ~recording targets (s : statement) live =
       t.continue_at
   | Labelled (_, inner) -> stmt w ~recording targets inner live
   | Switch { discriminant; cases; _ } ->
-      let frame = { labels = []; is_loop = false; exit = live; continue_at = live; depth = next_depth targets } in
+      let frame = { labels = []; is_loop = false; within_loop = within_loop targets; exit = live; continue_at = live; depth = next_depth targets } in
       let targets = frame :: targets in
       let entries, _ =
         List.fold_left
@@ -203,19 +207,19 @@ and head_given w ~recording targets (s : statement) ~head ~exit =
   let depth = next_depth targets in
   match s with
   | While { test; body; order = Test_first; labels } ->
-      let frame = { labels; is_loop = true; exit; continue_at = head; depth } in
+      let frame = { labels; is_loop = true; within_loop = true; exit; continue_at = head; depth } in
       expr w ~recording test (Bits.union exit (stmt w ~recording (frame :: targets) body head))
   | While { test; body; order = Test_after; labels } ->
       let at_test = expr w ~recording test (Bits.union exit head) in
-      let frame = { labels; is_loop = true; exit; continue_at = at_test; depth } in
+      let frame = { labels; is_loop = true; within_loop = true; exit; continue_at = at_test; depth } in
       stmt w ~recording (frame :: targets) body at_test
   | For { labels; test; update; body; _ } ->
       let at_update = match update with Some u -> expr w ~recording u head | None -> head in
-      let frame = { labels; is_loop = true; exit; continue_at = at_update; depth } in
+      let frame = { labels; is_loop = true; within_loop = true; exit; continue_at = at_update; depth } in
       let body_live = stmt w ~recording (frame :: targets) body at_update in
       (match test with Some t -> expr w ~recording t (Bits.union exit body_live) | None -> body_live)
   | For_of { labels; pattern; body; position; _ } ->
-      let frame = { labels; is_loop = true; exit; continue_at = head; depth } in
+      let frame = { labels; is_loop = true; within_loop = true; exit; continue_at = head; depth } in
       let enclosing = w.iterating in
       w.iterating <- position :: enclosing;
       let body_live = stmt w ~recording (frame :: targets) body head in
