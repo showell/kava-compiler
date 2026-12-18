@@ -545,12 +545,19 @@ let () =
       let refusals_text = Buffer.contents refusal_lines in
       Out_channel.with_open_bin (Filename.concat output "refusals.txt") (fun c -> output_string c refusals_text);
       let held_refusals = Filename.concat oracles "refusals.txt" in
-      if (if Sys.file_exists held_refusals then In_channel.with_open_bin held_refusals In_channel.input_all else "") <> refusals_text then begin
+      let held_text = if Sys.file_exists held_refusals then In_channel.with_open_bin held_refusals In_channel.input_all else "" in
+      if held_text <> refusals_text then begin
         incr census_differ;
         Printf.printf "DIFFER oracles/wasm/refusals.txt: this run's (%s) is not the held one\n" (Filename.concat output "refusals.txt")
       end;
-      Printf.printf "REFUSALS: %d programs the Roc refuses, each held: %d refused not compiled yet, %d refused by kava, %d compiled\n"
-        (!lowering_refused + !kava_refused_too + !compiled_too) !lowering_refused !kava_refused_too !compiled_too;
+      (* Each program's outcome is a fact: its line, held. The kinds' sizes
+         print for people and hold nothing. *)
+      let nonblank t = List.filter (fun l -> l <> "") (String.split_on_char '\n' t) in
+      let held_lines = nonblank held_text in
+      let now_lines = nonblank refusals_text in
+      let as_held = List.length (List.filter (fun l -> List.mem l held_lines) now_lines) in
+      Printf.printf "REFUSALS: %d of %d programs the Roc refuses have their held outcome (%d refused not compiled yet, %d refused by kava, %d compiled)\n"
+        as_held (List.length now_lines) !lowering_refused !kava_refused_too !compiled_too;
       Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, %d elided\n" (!total.checked + !total.kept + !total.elided)
         !expected_traps !total.checked !total.kept !total.elided;
       (* Each canvas module compiled with its exports: its export section

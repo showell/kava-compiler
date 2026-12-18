@@ -23,8 +23,15 @@
 -- expected output is node's over its strip (kava_strip), and
 -- checks/compare_wasm_programs.exe compiles it plain and poisoned, and
 -- checks/wasm_programs.mjs runs both and holds each to node's. Prints
--- `WALK OWNER CLASS: a of a accepted programs run and match, plain and
--- poisoned; r of n pairs refused by kava`, and fails on any difference.
+-- `WALK OWNER CLASS: p of p pairs follow the rule; a of a accepted programs
+-- run and match, plain and poisoned; r refused`, and fails on any
+-- difference, and on any pair whose outcome breaks the rule below.
+--
+-- The rule (each pair a fact, never a tally; Steve 12-18): kava refuses a
+-- pair exactly when its write stores into the walked part or pushes into
+-- it (A4's freeze and the walked-drop rule), or its form is one the loans
+-- can't follow (UNFOLLOWED). A change that teaches kava a form changes this
+-- rule in the same commit, saying why.
 
 const WHO = "scripts/walk_owner_class.shale"
 const WANT = "walk-owner-class: node runs the generated programs and their strips"
@@ -56,6 +63,16 @@ const FORMS = {
   {"call", "partsOf(a)", {"a = " .. NEW_R .. ";", "a.parts = [[toNumber(i), 9]];", "a.parts.push([toNumber(i), 9]);", "b = " .. NEW_R .. ";"}},
 }
 const WRITES = {"given", "part_store", "push", "other_given"}
+
+-- The forms whose walked owner the loans can't follow, and the writes the
+-- freeze refuses under every form.
+const UNFOLLOWED = {"array_from", "or_part", "slice", "concat", "spread", "call"}
+const FROZEN_WRITES = {"part_store", "push"}
+
+function holds(list, x)
+  for y in list do if y == x then return true end end
+  return false
+end
 
 const PRELUDE = "type R = { n: number, parts: number[][] };\ntype H = { n: number, m: Map<i64, number[]> };\ntype G = { n: number, s: Set<i64> };\ntype T = { n: number, name: string };\nfunction partsOf(r: R): number[][] {\n  return r.parts;\n}\n"
 
@@ -103,6 +120,7 @@ function main()
   local accepted = {}
   local refused = 0
   local pairs = 0
+  local broken = {}
   for form in FORMS do
     for k = 1, #WRITES do
       pairs = pairs + 1
@@ -110,7 +128,11 @@ function main()
       local text = program(form, k)
       create(plants .. "/" .. name, text)
       local strip = run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(plants .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000})
-      if strip.code == 1 and starts_with(strip.out, "refused: ") then
+      local is_refused = strip.code == 1 and starts_with(strip.out, "refused: ")
+      if is_refused ~= (holds(UNFOLLOWED, form[1]) or holds(FROZEN_WRITES, WRITES[k])) then
+        push(broken, form[1] .. " " .. WRITES[k] .. (is_refused and ": refused, the rule accepts it" or ": accepted, the rule refuses it"))
+      end
+      if is_refused then
         refused = refused + 1
         print("refused " .. form[1] .. " " .. WRITES[k] .. ": " .. trim(sub(strip.out, 10, 150)))
       else
@@ -139,7 +161,11 @@ function main()
     print(r.out)
     fail(WHO .. ": a generated program's run differs from node's (above)")
   end
-  print("WALK OWNER CLASS: " .. n .. " of " .. n .. " accepted programs run and match, plain and poisoned; " .. refused .. " of " .. pairs .. " pairs refused by kava")
+  if #broken > 0 then
+    for b in broken do print("against the rule: " .. b) end
+    fail(WHO .. ": " .. #broken .. " pair(s) break the rule (above)")
+  end
+  print("WALK OWNER CLASS: " .. pairs .. " of " .. pairs .. " pairs follow the rule; " .. n .. " of " .. n .. " accepted programs run and match, plain and poisoned; " .. refused .. " refused")
 end
 
 main()

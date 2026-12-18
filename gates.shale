@@ -477,14 +477,15 @@ function string_drop_class(misses)
 end
 
 -- Gate 3's class check for the owned walks (scripts/walk_owner_class.shale):
--- the script failing stops the run; its line, WALK_OWNER_CLASS, held.
+-- the script failing stops the run; each pair's outcome is its rule's.
 function walk_owner_class(misses)
   local r = run({"shale", "scripts/walk_owner_class.shale"}, {timeout_ms = 120000, tail = 60})
   if r.ended ~= "exit" or r.code ~= 0 then
     print(r.out)
     fail(WHO .. ": 3 walk owner class failed (above)")
   end
-  if held_in(misses, "WALK_OWNER_CLASS", r.out, WALK_OWNER_CLASS) then print("ok   3 " .. WALK_OWNER_CLASS .. " (" .. r.ms .. " ms)") end
+  local passed = all_pass_in(misses, "WALK_OWNER_CLASS", r.out, "WALK OWNER CLASS: ")
+  if passed then print("ok   3 " .. passed .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's class check for the global loans (scripts/global_loan_class.shale):
@@ -543,8 +544,7 @@ function wasm_programs(misses)
   end
   local t = re_find(r.out, "TRAPS: [^\n]*")
   local all = held(misses, "WASM_TRAPS", derived_wasm_traps(), t == nil and "missing" or t.text)
-  local f = re_find(r.out, "REFUSALS: [^\n]*")
-  if not held(misses, "WASM_REFUSALS", WASM_REFUSALS, f == nil and "missing" or f.text) then all = false end
+  if all_pass_in(misses, "WASM_REFUSALS", r.out, "REFUSALS: ") == nil then all = false end
   for line in {{name = "WASM_EXPORTS", label = "EXPORTS: "}, {name = "WASM_FRAMES", label = "FRAMES: "}, {name = "WASM_COUNTED_HAND", text = WASM_COUNTED_HAND}, {name = "WASM_POISONED", text = derived_wasm_poisoned()}, {name = "WASM_HELD_PAGES", label = "HELD PAGES: "}, {name = "WASM_POISONED_FRAMES", label = "POISONED FRAMES: "}} do
     if has_key(line, "label") then
       if all_pass_in(misses, line.name, r.out, line.label) == nil then all = false end

@@ -33,8 +33,8 @@ name its risk doesn't run.
   deliberate move, whose diff names every program moved. A fact about one
   named thing is held exactly (fib's hot loop, 25 instructions a limb): an
   improvement fails until its commit moves the number, which is the
-  signal. Still held as tallies, to go: WALK OWNER CLASS's pairs
-  and the wasm REFUSALS line (gates_held.shale).
+  signal. No line is held as a tally: the walk owner class holds each
+  pair to its rule, and the wasm REFUSALS line each program's outcome.
 - **Wall time is the budget.** The whole set targets under a minute.
   Anything slower runs only when what it guards has changed, by its own
   script, on purpose.
@@ -671,8 +671,9 @@ every program it moves (taken deliberately, in the commit that moves them). Ever
 Roc's refusal, in words that are not ours) is compiled too, so a crash
 there is a difference: its outcome (our "not compiled yet" text, kava's
 refusal, or `compiled`) is held byte for byte by `oracles/wasm/refusals.txt`.
-Its line: `REFUSALS: n programs the Roc refuses, each held: r refused not
-compiled yet, k refused by kava, c compiled`.
+Its line: `REFUSALS: n of n programs the Roc refuses have their held
+outcome (r refused not compiled yet, k refused by kava, c compiled)`; the
+kinds' sizes print and hold nothing.
 The export boundary (W6b) is held in the same run. Each canvas module is
 compiled with the exports its MANIFEST `canvas-module` row names, and its
 export section, one export a line, is held byte for byte to its
