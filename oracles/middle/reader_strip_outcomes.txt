@@ -64,6 +64,8 @@ oracles/middle/programs/found-extra/takes-array-and-map.kava	strip text but for 
 oracles/middle/programs/found-extra/try-move.kava	strip text
 oracles/middle/programs/found-extra/var-move-near-miss.kava	strip text
 oracles/middle/programs/found-extra/var-move.kava	refused at an earlier step
+oracles/middle/programs/js/tests/65-named-function-expressions.js	strip text
+oracles/middle/programs/js/tests/70-sort-order.js	strip text
 oracles/middle/programs/kava/lib/digest.kava	refused at typing
 oracles/middle/programs/kava/lib/ease.kava	strip text
 oracles/middle/programs/kava/lib/font.kava	strip text but for lines calling a later layer's edits
@@ -1449,7 +1451,6 @@ oracles/middle/programs/x86/tests/member-compound.kava	strip text
 oracles/middle/programs/x86/tests/method-lookup-nullish.kava	strip text
 oracles/middle/programs/x86/tests/method_near_misses.kava	strip text
 oracles/middle/programs/x86/tests/methods.kava	strip text
-oracles/middle/programs/x86/tests/named-function-expressions.kava	strip text
 oracles/middle/programs/x86/tests/negate-zero.kava	strip text
 oracles/middle/programs/x86/tests/number-arrays-missed.kava	strip text
 oracles/middle/programs/x86/tests/number-arrays.kava	strip text
@@ -1572,7 +1573,6 @@ oracles/middle/programs/x86/tests/select.kava	strip text
 oracles/middle/programs/x86/tests/shape-guards.kava	strip text
 oracles/middle/programs/x86/tests/shared-head-loops.kava	strip text
 oracles/middle/programs/x86/tests/sort-answers.kava	strip text
-oracles/middle/programs/x86/tests/sort-order.kava	strip text
 oracles/middle/programs/x86/tests/sort-runs.kava	strip text
 oracles/middle/programs/x86/tests/sort-sizes.kava	strip text
 oracles/middle/programs/x86/tests/sort-throws.kava	strip text

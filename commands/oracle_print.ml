@@ -50,7 +50,7 @@ type layer = { name : string; folders : string list; program_suffix : string; pr
 let front_end = { name = "front_end"; folders = [ "oracles/front_end/inputs/" ]; program_suffix = ".js"; printed = [ ".tree" ]; unprinted = [] }
 
 let middle =
-  { name = "middle"; folders = [ "oracles/middle/programs/" ]; program_suffix = ".kava";
+  { name = "middle"; folders = [ "oracles/middle/programs/" ]; program_suffix = "";
     printed = [ ".reader"; ".found"; ".proved"; ".strip.js"; ".strip.refusal"; ".ExpectsAsCode.js"; ".ExpectsCut.js"; ".ExpectsAsCode.js.tree"; ".ExpectsCut.js.tree" ];
     unprinted =
       [ (".checked.js", "the port has no checked mode yet (middle/kava_output.mli: strip mode only)");
@@ -77,7 +77,7 @@ let layer_kinds layer = Long_lists.append layer.printed (Long_lists.map fst laye
 let layers = [ front_end; middle; vm; wasm ]
 
 let accepted_paths =
-  "a program under oracles/ by its outputs' stem (its source is test_programs/'s), given from the repository's root: oracles/front_end/inputs/**.js (its .tree's stem), oracles/middle/programs/**.kava, an input under oracles/vm/programs/ (the stem of its .out or .log), or oracles/wasm/programs/**.kava or oracles/wasm/extra/**.kava"
+  "a program under oracles/ by its outputs' stem (its source is test_programs/'s), given from the repository's root: oracles/front_end/inputs/**.js (its .tree's stem), oracles/middle/programs/** (a .kava or .js program, its .proved there), an input under oracles/vm/programs/ (the stem of its .out or .log), or oracles/wasm/programs/**.kava or oracles/wasm/extra/**.kava"
 
 (* Whether [path] names a program by its outputs' stem (its source is the
    corpus's one copy, Corpus): an output every program of its layer has is
