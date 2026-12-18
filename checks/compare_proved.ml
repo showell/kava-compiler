@@ -33,11 +33,9 @@
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-let rec programs folder =
-  Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> List.concat_map (fun name ->
-         let path = Filename.concat folder name in
-         if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
+(* Each program by its outputs' stem: every program of the middle has a
+   `.proved`; its source is the corpus's (Corpus). *)
+let programs folder = Corpus.programs folder ~marker:".proved"
 
 (* The steps of the format the port doesn't run yet. *)
 let later_steps = [ "contracts" ]
@@ -143,7 +141,7 @@ let () =
     List.iter
       (fun path ->
         let oracle = oracle_outcome (path ^ ".proved") (Beyond_roc.as_held ~path (read (path ^ ".proved"))) in
-        match port_outcome ~file:(Filename.basename path) (read path) with
+        match port_outcome ~file:(Filename.basename path) (Corpus.read_source path) with
         | Error why -> differ path ("the run broke: " ^ why)
         | Ok got -> (
           match oracle with

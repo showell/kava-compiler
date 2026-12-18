@@ -20,11 +20,9 @@
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-let rec programs folder =
-  Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> Long_lists.concat_map (fun name ->
-         let path = Filename.concat folder name in
-         if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
+(* Each program by its outputs' stem: every program of the middle has a
+   `.proved`; its source is the corpus's (Corpus). *)
+let programs folder = Corpus.programs folder ~marker:".proved"
 
 let is_refusal oracle : bool = match String.split_on_char '\n' oracle with _ :: second :: _ -> String.length second >= 8 && String.sub second 0 8 = "refused\t" | _ -> false
 
@@ -37,7 +35,7 @@ let () =
       (fun path ->
         let oracle = read (path ^ ".reader") in
         let got =
-          try Ok (Oracle_texts.reader ~file:(Filename.basename path) (read path)) with
+          try Ok (Oracle_texts.reader ~file:(Filename.basename path) (Corpus.read_source path)) with
           | Invalid_argument why | Failure why -> Error ("the reader broke: " ^ why)
           | Assert_failure (file, line, _) -> Error (Printf.sprintf "the reader broke: an assertion at %s:%d" file line)
           | Middle.Kava_reader.Crashed why -> Error ("the reader crashed: " ^ why)
@@ -71,7 +69,7 @@ let () =
         let relative = String.sub path (String.length folder + 1) (String.length path - String.length folder - 1) in
         let as_code_at = Filename.concat front (relative ^ ".ExpectsAsCode.js") and cut_at = Filename.concat front (relative ^ ".ExpectsCut.js") in
         if Sys.file_exists as_code_at then
-          match Oracle_texts.blanked ~file:(Filename.basename path) (read path) with
+          match Oracle_texts.blanked ~file:(Filename.basename path) (Corpus.read_source path) with
           | exception e -> blanked_differs as_code_at ("the port broke: " ^ Printexc.to_string e)
           | Blanked_refused why -> blanked_differs as_code_at ("the port's reader refuses it: " ^ why)
           | Blanked_texts { as_code; cut } -> (

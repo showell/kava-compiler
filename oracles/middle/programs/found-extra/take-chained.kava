@@ -1,4 +1,0 @@
-// Two takes in one chain, `grid.take(0).take(0)`: the order says whether the outer call or its receiver is listed first.
-own const grid = [[[1]], [[2]]];
-const cell = grid.take(0).take(0);
-console.log(cell.length);

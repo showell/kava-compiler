@@ -48,11 +48,9 @@
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-let rec programs folder =
-  Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> List.concat_map (fun name ->
-         let path = Filename.concat folder name in
-         if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
+(* Each program by its outputs' stem: every program of the middle has a
+   `.proved`; its source is the corpus's (Corpus). *)
+let programs folder = Corpus.programs folder ~marker:".proved"
 
 (* The steps port_found_lines runs, each a step of the format; the others,
    U4's, the port doesn't run yet. *)
@@ -132,7 +130,7 @@ let () =
       (fun path ->
         let oracle = read (path ^ ".found") in
         let step = oracle_step oracle in
-        match port_found_lines ~path ~file:(Filename.basename path) (read path) with
+        match port_found_lines ~path ~file:(Filename.basename path) (Corpus.read_source path) with
         | Error why -> differing := (path, "the run broke: " ^ why) :: !differing
         | Ok got when (match step with Some s -> List.mem s later_steps | None -> false) -> (
           (* kava passed every step before the oracle's, so a port refusing

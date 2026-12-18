@@ -27,11 +27,9 @@
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-let rec programs folder =
-  Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> List.concat_map (fun name ->
-         let path = Filename.concat folder name in
-         if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
+(* Each program by its outputs' stem: every program of the middle has a
+   `.proved`; its source is the corpus's (Corpus). *)
+let programs folder = Corpus.programs folder ~marker:".proved"
 
 (* What the middle made of a program. *)
 type output =
@@ -70,7 +68,7 @@ let () =
     in
     List.iter
       (fun path ->
-        let got = middle_strip ~file:(Filename.basename path) (read path) in
+        let got = middle_strip ~file:(Filename.basename path) (Corpus.read_source path) in
         let js = path ^ ".strip.js" and refusal = path ^ ".strip.refusal" in
         let oracle_is_refusal = Sys.file_exists refusal in
         incr (if oracle_is_refusal then refusals else texts);

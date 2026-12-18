@@ -65,6 +65,12 @@ use("./proved_format.shale")
 
 const WHO = "scripts/middle_oracles_gate.shale"
 const PROGRAMS = oracles_middle_programs()
+-- The middle's programs, by their outputs' stem: each has a `.proved`.
+function program_stems(folder)
+  local out = {}
+  for p in glob(folder .. "/*.kava.proved") do push(out, sub(p, 1, #p - #".proved")) end
+  return sort(out)
+end
 const MANIFEST = oracles_middle_manifest()
 const REFUSED = "kava/tests/refused"
 const MODES = {"strip", "checked"}
@@ -158,11 +164,11 @@ function check_digest()
 end
 
 function check_refusals()
-  local programs = sort(glob(PROGRAMS .. "/" .. REFUSED .. "/*.kava"))
+  local programs = program_stems(PROGRAMS .. "/" .. REFUSED)
   if #programs == 0 then fail(WHO .. ": 3 middle refusals: " .. PROGRAMS .. "/" .. REFUSED .. " holds no program") end
   local wrong = {}
   for p in programs do
-    local first = lines(read(p))[1]
+    local first = lines(read(corpus_source(p)))[1]
     if first == nil or not starts_with(first, MARK) then
       push(wrong, p .. ": its first line states no refusal (`" .. MARK .. "<why>`)")
       continue
@@ -197,13 +203,12 @@ function check_counts()
   local proveds = {}
   for p in glob(PROGRAMS .. "/**/*") do
     if is_dir(p) then continue end
-    if ends_with(p, ".kava") then
-      programs[p] = true
-    elseif ends_with(p, ".kava.found") then
+    if ends_with(p, ".kava.found") then
       push(founds, p)
     elseif ends_with(p, ".kava.reader") then
       push(readers, p)
     elseif ends_with(p, ".kava.proved") then
+      programs[sub(p, 1, #p - #".proved")] = true
       push(proveds, p)
     else
       push(outputs, p)
@@ -435,18 +440,14 @@ function check_found_extras(steps)
   for p in found_extras_listed(EXTRAS, WHO .. ": 3 middle found extras") do
     local name = sub(basename(p), 1, -6)
     names[name] = true
-    local copy = copied .. "/" .. basename(p)
-    if not exists(copy) then
-      push(wrong, p .. ": no copy at " .. copy)
-    elseif read(copy) ~= read(p) then
-      push(wrong, p .. ": differs from its copy at " .. copy)
-    end
+    local outputs = copied .. "/" .. basename(p) .. ".found"
+    if not exists(outputs) then push(wrong, p .. ": no outputs at " .. outputs) end
   end
   for e in walk_all(copied) do
     if e.kind ~= "file" then push(wrong, e.path .. ": a subfolder, which the refresh never writes") end
   end
-  for c in sort(glob(copied .. "/*.kava")) do
-    if not has_key(names, sub(basename(c), 1, -6)) then push(wrong, c .. ": no program of " .. EXTRAS .. " is its source") end
+  for c in sort(glob(copied .. "/*.kava.found")) do
+    if not has_key(names, sub(basename(c), 1, -12)) then push(wrong, c .. ": no program of " .. EXTRAS .. " is its source") end
   end
   local n = #keys(names)
   counts_held(MANIFEST, {{"found-extras", n}}, "3 middle found extras")
@@ -494,7 +495,7 @@ function check_found_extras(steps)
     for w in take(wrong, 10) do print(w) end
     fail(WHO .. ": 3 middle found extras: " .. #wrong .. " wrong")
   end
-  print("ok   3 middle found extras: " .. n .. " programs of " .. EXTRAS .. " as copied, as " .. MANIFEST .. " says; " .. founds .. " Founds, each with an item; " .. refused .. " refused at U3's steps, each beside its near miss (" .. paired .. " pairs)")
+  print("ok   3 middle found extras: " .. n .. " programs of " .. EXTRAS .. ", each with its outputs, as " .. MANIFEST .. " says; " .. founds .. " Founds, each with an item; " .. refused .. " refused at U3's steps, each beside its near miss (" .. paired .. " pairs)")
   return nil
 end
 

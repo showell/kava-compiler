@@ -5,7 +5,8 @@
 #
 #   <source> <tier> <kind> <verdict> <expected> [<arguments>]
 #
-# - source: the program, a repository path: a `.kava` file, or a `.program`
+# - source: the program, a repository path (its one copy, test_programs/ or
+#   a benchmark's own folder): a `.kava` file, or a `.program`
 #   composition whose pieces are paths under oracles/programs-extra/inputs/
 #   (the old repository's paths, put together as its program_pieces did);
 # - tier: `fast`, compared by scripts/programs_compare.shale, which the
@@ -35,9 +36,9 @@
 #   race's size, so the whole compare stays fast.
 
 # The benchmark races' contestants and the squares compositions.
-oracles/middle/programs/benchmark_kava_programs/city.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/city.kava.out ["2", "10"]
-oracles/middle/programs/benchmark_kava_programs/fibonacci_bignum.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/fibonacci_bignum.kava.out ["1000"]
-oracles/middle/programs/benchmark_kava_programs/nibble_machine.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/nibble_machine.kava.out ["2"]
+benchmark_kava_programs/city.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/city.kava.out ["2", "10"]
+benchmark_kava_programs/fibonacci_bignum.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/fibonacci_bignum.kava.out ["1000"]
+benchmark_kava_programs/nibble_machine.kava fast console accepted oracles/programs-extra/expected/benchmark_kava_programs/nibble_machine.kava.out ["2"]
 # The first program on item loans (docs/ITEM_LOANS.md, B): the pose-tree frame.
 oracles/wasm/extra/pose_tree.kava fast console accepted oracles/programs-extra/expected/wasm/extra/pose_tree.kava.out
 oracles/programs-extra/inputs/benchmark_races/squares/race.program fast console accepted oracles/programs-extra/expected/benchmark_races/squares/race.program.out ["4", "20", "40", "7"]
@@ -46,7 +47,7 @@ oracles/programs-extra/inputs/benchmark_races/squares/examples.program fast cons
 # The canvas scenes' compositions: their digests, pages and reports.
 oracles/programs-extra/inputs/canvas/campfire/digest.program slow console accepted oracles/programs-extra/expected/canvas/campfire/digest.program.out
 oracles/programs-extra/inputs/canvas/campfire/page.program fast console accepted:load-only oracles/programs-extra/expected/canvas/campfire/page.program.out
-oracles/middle/programs/canvas/campfire/raster.kava fast console accepted:load-only oracles/programs-extra/expected/canvas/campfire/raster.kava.out
+test_programs/canvas/campfire/raster.kava fast console accepted:load-only oracles/programs-extra/expected/canvas/campfire/raster.kava.out
 oracles/programs-extra/inputs/canvas/campfire/raster_report.program slow console accepted oracles/programs-extra/expected/canvas/campfire/raster_report.program.out
 oracles/programs-extra/inputs/canvas/campfire/raster_wasm.program fast console accepted oracles/programs-extra/expected/canvas/campfire/raster_wasm.program.out
 oracles/programs-extra/inputs/canvas/corner/digest.program slow console accepted oracles/programs-extra/expected/canvas/corner/digest.program.out
@@ -56,29 +57,29 @@ oracles/programs-extra/inputs/canvas/font/demo.program fast console accepted:loa
 oracles/programs-extra/inputs/canvas/font/digest.program fast console accepted oracles/programs-extra/expected/canvas/font/digest.program.out
 oracles/programs-extra/inputs/canvas/queens/digest.program fast console accepted oracles/programs-extra/expected/canvas/queens/digest.program.out
 oracles/programs-extra/inputs/canvas/queens/page.program fast console accepted oracles/programs-extra/expected/canvas/queens/page.program.out
-oracles/middle/programs/kava/lib/scene.kava fast console accepted:load-only oracles/programs-extra/expected/kava/lib/scene.kava.out
+test_programs/kava/lib/scene.kava fast console accepted:load-only oracles/programs-extra/expected/kava/lib/scene.kava.out
 
 # The playground's programs.
-oracles/middle/programs/playground_kava_programs/all_features_city_day.kava fast console refused:typing oracles/middle/programs/playground_kava_programs/all_features_city_day.kava.strip.refusal
-oracles/middle/programs/playground_kava_programs/arrow_keys_coin_game.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/arrow_keys_coin_game.kava.log
-oracles/middle/programs/playground_kava_programs/bank_morning_with_classes.kava fast console refused:defaults oracles/middle/programs/playground_kava_programs/bank_morning_with_classes.kava.strip.refusal
-oracles/middle/programs/playground_kava_programs/bouncing_ball.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/bouncing_ball.kava.log
-oracles/middle/programs/playground_kava_programs/click_to_place_dots.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/click_to_place_dots.kava.log
-oracles/middle/programs/playground_kava_programs/closures.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/closures.kava.out
-oracles/middle/programs/playground_kava_programs/countdown_on_timers.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/countdown_on_timers.kava.log
-oracles/middle/programs/playground_kava_programs/fib.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/fib.kava.out
+test_programs/playground_kava_programs/all_features_city_day.kava fast console refused:typing oracles/middle/programs/playground_kava_programs/all_features_city_day.kava.strip.refusal
+test_programs/playground_kava_programs/arrow_keys_coin_game.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/arrow_keys_coin_game.kava.log
+test_programs/playground_kava_programs/bank_morning_with_classes.kava fast console refused:defaults oracles/middle/programs/playground_kava_programs/bank_morning_with_classes.kava.strip.refusal
+test_programs/playground_kava_programs/bouncing_ball.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/bouncing_ball.kava.log
+test_programs/playground_kava_programs/click_to_place_dots.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/click_to_place_dots.kava.log
+test_programs/playground_kava_programs/closures.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/closures.kava.out
+test_programs/playground_kava_programs/countdown_on_timers.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/countdown_on_timers.kava.log
+test_programs/playground_kava_programs/fib.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/fib.kava.out
 oracles/programs-extra/inputs/playground_kava_programs/fractal_tree.program fast canvas accepted oracles/programs-extra/expected/playground_kava_programs/fractal_tree.program.log
-oracles/middle/programs/playground_kava_programs/garbage_collection.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/garbage_collection.kava.out
-oracles/middle/programs/playground_kava_programs/garbage_collection_heard.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/garbage_collection_heard.kava.log
-oracles/middle/programs/playground_kava_programs/maps_patterns_and_errors.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/maps_patterns_and_errors.kava.out
-oracles/middle/programs/playground_kava_programs/quicksort.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/quicksort.kava.out
-oracles/middle/programs/playground_kava_programs/shopping_cart_ownership.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/shopping_cart_ownership.kava.out
-oracles/middle/programs/playground_kava_programs/starfield.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/starfield.kava.log
+test_programs/playground_kava_programs/garbage_collection.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/garbage_collection.kava.out
+test_programs/playground_kava_programs/garbage_collection_heard.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/garbage_collection_heard.kava.log
+test_programs/playground_kava_programs/maps_patterns_and_errors.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/maps_patterns_and_errors.kava.out
+test_programs/playground_kava_programs/quicksort.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/quicksort.kava.out
+test_programs/playground_kava_programs/shopping_cart_ownership.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/shopping_cart_ownership.kava.out
+test_programs/playground_kava_programs/starfield.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/starfield.kava.log
 oracles/programs-extra/inputs/playground_kava_programs/ticking_clock.program fast canvas accepted oracles/programs-extra/expected/playground_kava_programs/ticking_clock.program.log
-oracles/middle/programs/playground_kava_programs/timers.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/timers.kava.out
-oracles/middle/programs/playground_kava_programs/turtle_spiral.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/turtle_spiral.kava.log
-oracles/middle/programs/playground_kava_programs/types_contracts_and_cost_claims.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/types_contracts_and_cost_claims.kava.out
-oracles/middle/programs/playground_kava_programs/word_count.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/word_count.kava.out
+test_programs/playground_kava_programs/timers.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/timers.kava.out
+test_programs/playground_kava_programs/turtle_spiral.kava fast canvas accepted oracles/vm/programs/playground_kava_programs/turtle_spiral.kava.log
+test_programs/playground_kava_programs/types_contracts_and_cost_claims.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/types_contracts_and_cost_claims.kava.out
+test_programs/playground_kava_programs/word_count.kava fast console accepted oracles/programs-extra/expected/playground_kava_programs/word_count.kava.out
 
 # The x86 kernels.
 oracles/programs-extra/inputs/x86/kernels/append_read.kava fast console accepted oracles/programs-extra/expected/x86/kernels/append_read.kava.out

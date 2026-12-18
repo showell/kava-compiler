@@ -1,7 +1,0 @@
-// A take at the top level, then one in a function declared after it: the order says when the walk reaches a function's body.
-own const xs = [[1], [2], [3]];
-const a = xs.take(0);
-function pop(inout q) {
-  return q.take(0);
-}
-console.log(a.length, pop(inout xs).length);

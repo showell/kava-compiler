@@ -17,7 +17,7 @@ playground-kava	2
 playground-console	9
 playground-canvas	7
 middle-commit	13fc2eb6e5129bdf383930293d0ee8503452a124
-middle-digest	ded3f526bbe6b49974b7bc8357819e58
+middle-digest	3cb1a10e73211c69c0517d8d67a10b14
 strips-watched	kava/roc
 places-dump	2fffcc41cf3e71c3
 places-printer	oracles/roc/PlacesDump.roc	3b6bae520c83090b22f43cf24b157ec9f6cc6dc8

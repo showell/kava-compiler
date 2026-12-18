@@ -77,12 +77,18 @@ let layer_kinds layer = Long_lists.append layer.printed (Long_lists.map fst laye
 let layers = [ front_end; middle; vm; wasm ]
 
 let accepted_paths =
-  "a program under oracles/, given from the repository's root: oracles/front_end/inputs/**.js, oracles/middle/programs/**.kava, an input under oracles/vm/programs/ (its .out or .log beside it), or oracles/wasm/programs/**.kava or oracles/wasm/extra/**.kava"
+  "a program under oracles/, given from the repository's root: oracles/front_end/inputs/**.js, oracles/middle/programs/**.kava (its outputs' stem; its source is test_programs/'s), an input under oracles/vm/programs/ (its .out or .log beside it), or oracles/wasm/programs/**.kava or oracles/wasm/extra/**.kava"
+
+(* Whether [path] names a program: a middle program by its outputs' stem
+   (its source is the corpus's one copy, Corpus), any other by its file. *)
+let is_program_stem path : bool =
+  if String.starts_with ~prefix:"oracles/middle/programs/" path then Sys.file_exists (path ^ ".proved")
+  else Sys.file_exists path && not (Sys.is_directory path)
 
 let program_layer path =
   let parts = String.split_on_char '/' path in
   if Filename.is_relative path = false || List.mem ".." parts || List.mem "." parts || List.mem "" parts then None
-  else if not (Sys.file_exists path) || Sys.is_directory path then None
+  else if not (is_program_stem path) then None
   else
     (* A path that is one of its layer's oracle files is no program; the
        VM's `<name>.kava.strip.js` inputs end in a middle kind and are. *)
@@ -114,7 +120,7 @@ let has_front_end_texts path : bool = Sys.file_exists (target ".ExpectsAsCode.js
    bytes, or None when it writes none. *)
 let rec printed layer kind path =
   let file = Filename.basename path in
-  let text = read path in
+  let text = if layer.name = "middle" then Corpus.read_source path else read path in
   match (layer.name, kind) with
   | "front_end", ".tree" -> Some (Oracle_texts.tree text)
   | "middle", ".reader" -> Some (Oracle_texts.reader ~file text)

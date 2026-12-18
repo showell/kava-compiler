@@ -1,6 +1,0 @@
-// push-shared's near miss: `queue.push(own first)` hands the array in, and a take moves it out.
-own const queue = [];
-own let first = ["x"];
-queue.push(own first);
-const back = queue.take(0);
-console.log(back.length);

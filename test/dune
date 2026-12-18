@@ -12,7 +12,7 @@
 (test
  (name test_middle)
  (modules test_middle)
- (deps (glob_files_rec ../oracles/middle/programs/*.kava) ../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js)
+ (deps (glob_files_rec ../test_programs/*.kava) ../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js)
  (libraries roc compiler middle tree_invariants strip_refusals vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
@@ -22,8 +22,8 @@
 (test
  (name test_typing)
  (modules test_typing)
- (deps (glob_files_rec ../oracles/middle/programs/*.kava) (glob_files_rec ../oracles/middle/programs/*.strip.refusal))
- (libraries compiler middle)
+ (deps (glob_files_rec ../test_programs/*.kava) (glob_files_rec ../oracles/middle/programs/*.strip.refusal) (glob_files_rec ../oracles/middle/programs/*.proved))
+ (libraries corpus compiler middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Tagged unions (test_unions.ml): each rule beside its near miss, the

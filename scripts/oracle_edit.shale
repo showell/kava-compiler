@@ -177,7 +177,9 @@ end
 function main()
   local confirmed = arg("files", -1)
   local changed = changed_paths()
-  for c in changed do print("changed " .. c) end
+  -- The first 40 listed, then how many more: git status names them all.
+  for c in take(changed, 40) do print("changed " .. c) end
+  if #changed > 40 then print("changed ... and " .. (#changed - 40) .. " more (git status -- " .. oracles_root() .. ")") end
   if confirmed >= 0 and confirmed ~= #changed then fail(WHO .. ": files=" .. confirmed .. ", but " .. #changed .. " paths under " .. oracles_root() .. "/ changed (above): read the list, then give their count") end
   if confirmed < 0 and #changed > FEW then fail(WHO .. ": " .. #changed .. " paths under " .. oracles_root() .. "/ changed (above), more than " .. FEW .. ": if every one is deliberate, run it again with files=" .. #changed) end
   must(run({"dune", "build", "--root", ".", oracle_digest_exe()}, {timeout_ms = 300000, tail = 20}))

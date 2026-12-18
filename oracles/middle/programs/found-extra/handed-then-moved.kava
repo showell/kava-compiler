@@ -1,9 +1,0 @@
-// `keep(own s)` hands `s` over (no move); given a new value, it is then moved by `const u = s`.
-function keep(own t) {
-  return t.length;
-}
-own let s = "a";
-console.log(keep(own s));
-s = "b";
-const u = s;
-console.log(u);

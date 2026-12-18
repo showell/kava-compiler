@@ -1,8 +1,0 @@
-// expect-takes' near miss: an `expect` that reads a Map in place, then a take outside it, and an owned string read by an `expect` and appended.
-own const m = new Map([["a", [1]]]);
-own let s = "x";
-expect m.get("a").length === 1;
-expect s.length === 1;
-s += "y";
-const row = m.take("a");
-console.log(row.length, s);

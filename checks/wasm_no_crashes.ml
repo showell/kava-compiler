@@ -1,6 +1,7 @@
 (* The no-crashes sweep (scripts/wasm_no_crashes.shale): every `.kava`
-   under the folder given (oracles/: middle and wasm, typed and untyped,
-   with or without an oracle) compiled by Program_module as
+   under the folders given (test_programs/, the corpus; oracles/, its
+   plants; benchmark_kava_programs/: typed and untyped, with or without an
+   oracle) compiled by Program_module as
    commands/kava_to_wasm compiles it, with no exports. Each program kava
    accepts must compile or be refused by name ("not compiled yet: ...");
    the lowering stopping on kava's bug (a Failure or an Invalid_argument,
@@ -36,9 +37,9 @@ let cause text =
   Buffer.contents out
 
 let () =
-  match Sys.argv with
-  | [| _; folder |] ->
-      let files = List.rev (kava_files [] folder) in
+  match Array.to_list Sys.argv with
+  | _ :: (_ :: _ as folders) ->
+      let files = List.concat_map (fun folder -> List.rev (kava_files [] folder)) folders in
       let compiled = ref 0 and refused = ref 0 and kava_refused = ref 0 in
       let crashes = ref [] in
       List.iter

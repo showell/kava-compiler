@@ -375,13 +375,6 @@ let () =
 
 (* ---- Class_checks: the corpus's refusals, each beside a near miss ---- *)
 
-let rec kava_files folder =
-  Array.fold_left
-    (fun found name ->
-      let path = Filename.concat folder name in
-      if Sys.is_directory path then List.rev_append (kava_files path) found else if Filename.check_suffix name ".kava" then path :: found else found)
-    [] (Sys.readdir folder)
-
 let read_file path = In_channel.with_open_bin path In_channel.input_all
 
 (* Whether [text] holds [word]. *)
@@ -465,7 +458,7 @@ let () =
   let compared = ref 0 and differing = ref [] in
   List.iter
     (fun path ->
-      match Kava_program.owned ~file:path (read_file path) with
+      match Kava_program.owned ~file:path (Corpus.read_source path) with
       | Error _ -> ()
       | Ok owned -> (
         match Class_checks.checked_classes owned.reader owned.tree with
@@ -482,7 +475,7 @@ let () =
           let printed = Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column in
           let roc = match read_file (path ^ ".strip.refusal") with text -> String.trim text | exception Sys_error _ -> "(accepted)" in
           if roc <> printed then differing := (path ^ ": " ^ printed ^ " / Roc: " ^ roc) :: !differing))
-    (kava_files "../oracles/middle/programs");
+    (Corpus.programs "../oracles/middle/programs" ~marker:".proved");
   Printf.printf "class checks: %d corpus refusals compared to the Roc's\n" !compared;
   check
     (Printf.sprintf "every corpus refusal of the class checks is the Roc's (%d compared; first differing: %s)" !compared

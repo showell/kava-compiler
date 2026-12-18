@@ -46,11 +46,9 @@
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-let rec programs folder =
-  Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> List.concat_map (fun name ->
-         let path = Filename.concat folder name in
-         if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
+(* Each program by its outputs' stem: every program of the middle has a
+   `.proved`; its source is the corpus's (Corpus). *)
+let programs folder = Corpus.programs folder ~marker:".proved"
 
 (* What the reader made of a program. *)
 type output =
@@ -173,7 +171,7 @@ let () =
     let differs path line expected actual = differing := (path, Printf.sprintf "line %d:\n    oracle: %s\n    port:   %s" line expected actual) :: !differing in
     List.iter
       (fun path ->
-        let got = reader_strip ~file:(Filename.basename path) (read path) in
+        let got = reader_strip ~file:(Filename.basename path) (Corpus.read_source path) in
         let js = path ^ ".strip.js" and refusal = path ^ ".strip.refusal" in
         let oracle_is_refusal = Sys.file_exists refusal in
         let oracle = if oracle_is_refusal then Beyond_roc.as_held ~path (read refusal) else if Sys.file_exists js then read js else "(no strip oracle)\n" in
@@ -195,7 +193,7 @@ let () =
               Printf.printf "reader strips: %s.proved is no `kava-proved 1` oracle: neither a refusal nor a `judged` line after its header\n" path;
               exit 2
           in
-          match middle_refusal ~file:(Filename.basename path) (read path) with
+          match middle_refusal ~file:(Filename.basename path) (Corpus.read_source path) with
           | Error why -> differing := (path, "the middle broke: " ^ why) :: !differing
           | Ok middle -> (
             match Strip_refusals.verdict ~strip:oracle ~proved ~middle with

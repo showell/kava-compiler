@@ -17,7 +17,7 @@ function checks_linear_time() return "checks/linear_time" end
 function oracle_digest_exe() return "checks/oracle_digest.exe" end
 function commands_dir() return "commands" end
 function oracles_root() return "oracles" end
-function oracles_found_extra() return "oracles/found-extra" end
+function oracles_found_extra() return "test_programs/found-extra" end
 function oracles_front_end() return "oracles/front_end" end
 function oracles_front_end_declared() return "oracles/front_end/DECLARED" end
 function oracles_front_end_manifest() return "oracles/front_end/MANIFEST" end
@@ -28,6 +28,23 @@ function oracles_middle() return "oracles/middle" end
 function oracles_middle_manifest() return "oracles/middle/MANIFEST" end
 function oracles_middle_seeds() return "oracles/middle/SEEDS" end
 function oracles_middle_programs() return "oracles/middle/programs" end
+-- A program's one source (checks/corpus.ml's rule, in Shale), by its
+-- outputs' stem under a layer whose sources have moved to the corpus:
+-- test_programs/<key>, or <key> at the repository's root (a benchmark the
+-- races run). A layer still holding its sources gives the stem itself, until
+-- the one-copy move reaches it (corpus_moved_layers).
+function corpus_moved_layers() return {"oracles/middle/programs/"} end
+function corpus_source(stem)
+  for folder in corpus_moved_layers() do
+    if starts_with(stem, folder) then
+      local key = sub(stem, #folder + 1)
+      local tested = "test_programs/" .. key
+      if exists(tested) then return tested end
+      return key
+    end
+  end
+  return stem
+end
 function oracles_programs_extra_list() return "oracles/programs-extra/PROGRAMS" end
 function oracles_programs_extra_inputs() return "oracles/programs-extra/inputs" end
 function oracles_roc() return "oracles/roc" end

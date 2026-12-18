@@ -115,7 +115,7 @@ let checked_builds folder =
     (fun path ->
       let file = Filename.basename path in
       let checked = path ^ ".checked.js" in
-      match (try Ok (Middle.Kava_program.read ~file (read path)) with e -> Error (Printexc.to_string e)) with
+      match (try Ok (Middle.Kava_program.read ~file (Corpus.read_source path)) with e -> Error (Printexc.to_string e)) with
       | Error why -> differ path ("the read broke: " ^ why)
       (* No checked output: a program edited since its seed, whose checked
          build was the Roc's and left with it (the port writes none yet). *)
@@ -141,7 +141,7 @@ let checked_builds folder =
               if List.mem want found then incr held else differ path ("a trap's strings are not in its .checked.js: " ^ passed_text want))
           wanted;
         List.iter (fun got -> if not (List.mem got wanted) then differ path ("its .checked.js passes strings no trap gives: " ^ passed_text got)) found)
-    (programs folder);
+    (Corpus.programs folder ~marker:".proved");
   Printf.sprintf "trap texts: %d of %d traps' strings in %d programs' checked builds (%d traps print nothing); %d programs the port refuses alike; %d programs a later layer; %d refused beyond the Roc (Beyond_roc); %d with no checked build" !held !with_texts
     !checked_programs !no_text !refused_alike !later_layer !beyond !no_checked_build
 

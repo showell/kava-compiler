@@ -147,7 +147,7 @@ let rec kava_files folder =
 let read_file path = In_channel.with_open_bin path In_channel.input_all
 
 let () =
-  let programs = kava_files "../oracles/middle/programs" in
+  let programs = kava_files "../test_programs" in
   let tokens_seen = ref 0 and wrong = ref [] in
   List.iter
     (fun path ->

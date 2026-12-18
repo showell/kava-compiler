@@ -9,6 +9,13 @@
  (libraries roc)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The corpus (corpus.ml): where each program's one source is, and which
+; programs a layer's folder of outputs holds.
+(library
+ (name corpus)
+ (modules corpus)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The tree invariants' rules (tree_invariants.ml), a library so the unit
 ; tests (test/test_middle.ml) can plant a fault each rule must catch.
 (library
@@ -45,7 +52,7 @@
 (executables
  (names compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found compare_proved compare_strips)
  (modules compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found handover_census compare_proved compare_strips)
- (libraries compiler vm roc oracle_compare vm_commands middle tree_invariants strip_refusals oracle_texts)
+ (libraries corpus compiler vm roc oracle_compare vm_commands middle tree_invariants strip_refusals oracle_texts)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The programs compare (scripts/programs_compare.shale): the real programs
@@ -115,5 +122,5 @@
 (executable
  (name trap_texts_in_checked)
  (modules trap_texts_in_checked)
- (libraries compiler middle strip_refusals wasm_backend)
+ (libraries corpus compiler middle strip_refusals wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

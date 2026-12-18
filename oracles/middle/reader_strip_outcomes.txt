@@ -1,9 +1,9 @@
 oracles/middle/programs/benchmark_kava_programs/city.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/benchmark_kava_programs/fibonacci_bignum.kava	strip text once the proved conversions are erased
 oracles/middle/programs/benchmark_kava_programs/nibble_machine.kava	strip text but for lines calling a later layer's edits
-oracles/middle/programs/benchmark_kava_programs/squares_race.kava	refused at typing
-oracles/middle/programs/benchmark_kava_programs/squares_solution.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/benchmark_races/squares/examples.kava	refused at typing
+oracles/middle/programs/benchmark_races/squares/squares_race.kava	refused at typing
+oracles/middle/programs/benchmark_races/squares/squares_solution.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/canvas/campfire/campfire.kava	the reader's refusal
 oracles/middle/programs/canvas/campfire/digest_main.kava	refused at typing
 oracles/middle/programs/canvas/campfire/kava_scene.kava	refused at an earlier step

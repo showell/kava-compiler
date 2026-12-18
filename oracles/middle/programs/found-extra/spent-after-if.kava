@@ -1,7 +1,0 @@
-// Refused at `found`: `s` is moved in one arm of an `if` and used after it (spent-after-if-near-miss is its near miss).
-own let s = "a";
-let t = "";
-if (t === "") {
-  t = s;
-}
-console.log(s, t);

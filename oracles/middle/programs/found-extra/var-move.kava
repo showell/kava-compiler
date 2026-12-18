@@ -1,5 +1,0 @@
-// Refused at `tree`: `var t = s` is not in the JavaScript subset once `own` is blanked (var-move-near-miss is its near miss).
-own let s = "a";
-s += "b";
-var t = s;
-console.log(t);

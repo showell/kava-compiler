@@ -160,20 +160,21 @@ let with_arguments ~name arguments text =
 
 (* The canvas oracle a program's source names, as a path whose `.log` is
    js-canvas's log and whose base name, less its extension, goldens.txt's
-   line is under. A `.kava` source's is the VM oracles' input of the same
-   path, `oracles/vm/programs/<path>`. A `.program` composition's is its
+   line is under. A `.kava` source's (test_programs/<key>, the corpus's
+   one copy) is the VM oracles' input of the same key,
+   `oracles/vm/programs/<key>`. A `.program` composition's is its
    expected file less `.log` (oracles/programs-extra/expected/), since the
    VM oracles hold no compositions; that file's name must be the source's
    with `.log` added, so goldens.txt's line is the source's name. *)
 let canvas_oracle_path source ~expected =
-  let middle = "oracles/middle/programs/" in
-  if String.starts_with ~prefix:middle source then
-    "oracles/vm/programs/" ^ String.sub source (String.length middle) (String.length source - String.length middle)
+  let tested = "test_programs/" in
+  if String.starts_with ~prefix:tested source then
+    "oracles/vm/programs/" ^ String.sub source (String.length tested) (String.length source - String.length tested)
   else if Filename.check_suffix source ".program" then (
     let named = Filename.basename source ^ ".log" in
     if Filename.basename expected <> named then failwith (Printf.sprintf "a canvas composition's expected file is named %s, for %s, not %s" named source (Filename.basename expected));
     Filename.chop_suffix expected ".log")
-  else failwith ("a canvas program's source is under oracles/middle/programs, or is a `.program`, not " ^ source)
+  else failwith ("a canvas program's source is under test_programs/, or is a `.program`, not " ^ source)
 
 (* What a run printed, then `[exit <code>]`. *)
 let printed_with_exit run =
