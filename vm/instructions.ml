@@ -751,6 +751,12 @@ else (begin
 end))
 end
 
+(* `new Array(n)` as `.fill`'s receiver (Compile): the length on top
+   replaced by its array (Builtin_rules.array_of_length). *)
+let array_of_length (machine : Machine.machine) (at : Lexer.source_position) : Machine.machine =
+let made = (Builtin_rules.array_of_length ((Machine.rules_view machine)) ((Machine.value_at (machine) (1))) (at)) in
+(Machine.with_rule_answer (machine) (made) ((U64.minus ((Machine.top machine)) (1))))
+
 let constructed (machine : Machine.machine) ~count:(count) ~callee:(callee) ~at:(
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 890) *)
 at) : Machine.machine =

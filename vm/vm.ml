@@ -497,6 +497,7 @@ at; _ } -> ((spread_method_called_effect (host) (program) (machine) ~name:(name)
 | Bytecode.Construct { count = count; callee = callee; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 412) *)
 at; _ } -> ((Instructions.constructed (machine) ~count:(count) ~callee:(callee) ~at:(at)))
+| Bytecode.Array_of_length (at) -> ((Instructions.array_of_length (machine) (at)))
 | Bytecode.Iter_start { source = source; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 413) *)
 at; _ } -> ((Instructions.iteration_started (machine) (source) (at)))

@@ -42,6 +42,15 @@ else ((Value_rules.text_of ((machine : Value_rules.machine).store) (Builtin_argu
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site))))))))
 end
 
+(* `new Array(n)` filled at once (Compile reads it only as `.fill`'s
+   receiver): n items, each filled before any is read, so JavaScript's holes
+   never show; a length no array has is node's RangeError. *)
+let array_of_length (machine : Value_rules.machine) (length : Heap.value) (site : Lexer.source_position) : Value_rules.got =
+(match length with
+| Heap.Number (n) when ((Float.is_integer (n)) && ((n >= 0.0)) && ((n <= 4294967295.0))) -> ((Value_rules.alloc (machine) (Heap.array_of ((Rlist.of_list ((List.init ((int_of_float (n))) ((fun _ -> Heap.Undefined)))))))))
+| Heap.Number _ -> ((Value_rules.error_got (machine) (Heap.Range_error) ("Invalid array length") (site)))
+| _ -> ((Value_rules.fault_got (machine) (("unsupported: `new Array(x)` of anything but a length" ^ ((Value_rules.line_note (site))))))))
+
 let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : Ast.expression) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
 (if (not ((Value_rules.is_running (machine)))) then (begin
 ({ machine = machine; value = Heap.Undefined } : Value_rules.got)
@@ -60,18 +69,6 @@ let made = (match maker with
 | Collected (collection) -> ((Collection_rules.collection_made (machine) (collection) (arguments) (site)))
 | Program -> ((Value_rules.fault_got (machine) (("unsupported: `new` on a function of the program (constructors and prototypes)" ^ ((Value_rules.line_note (site)))))))
 | Nothing -> ((match (Value_rules.builtin_constructor ((machine : Value_rules.machine).store) (maker)) with
-(* `new Array(n)`, which Compile reads only as `.fill`'s receiver, so its
-   items, holes in JavaScript, are filled before any is read: n items, or
-   node's RangeError for a length no array has. *)
-| Some ("Array") when ((Builtin_arguments.count (arguments)) = 1) && (Option.is_some (Builtin_arguments.number_at (arguments) (0))) -> (begin
-let length = (Option.get (Builtin_arguments.number_at (arguments) (0))) in
-(if ((Float.is_integer (length)) && ((length >= 0.0)) && ((length <= 4294967295.0))) then (begin
-((Value_rules.alloc (machine) (Heap.array_of ((Rlist.of_list ((List.init ((int_of_float (length))) ((fun _ -> Heap.Undefined)))))))))
-end)
-else (begin
-((Value_rules.error_got (machine) (Heap.Range_error) ("Invalid array length") (site)))
-end))
-end)
 | Some (name) -> ((Value_rules.fault_got (machine) (("unsupported: `new` of the builtin `" ^ (name) ^ "`" ^ ((Value_rules.line_note (site)))))))
 | None -> ((Value_rules.error_got (machine) (Heap.Type_error) ((((Value_rules.source_text (callee))) ^ " is not a constructor")) (site))))))
 end))

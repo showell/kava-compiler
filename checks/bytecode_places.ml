@@ -63,6 +63,7 @@ let instruction_place (op : Bytecode.op) : (string * Lexer.source_position) opti
   | Call_indexed site -> Some ("CallIndexed", site.at)
   | Call_method_spread { at; _ } -> Some ("CallMethodSpread", at)
   | Construct { at; _ } -> Some ("Construct", at)
+  | Array_of_length at -> Some ("ArrayOfLength", at)
   | Iter_start { at; _ } -> Some ("IterStart", at)
   | Destructure_items { at; _ } -> Some ("DestructureItems", at)
   | Check_destructurable { at; _ } -> Some ("CheckDestructurable", at)
