@@ -123,10 +123,12 @@ oracles/wasm/programs/kava/tests/wasm/integer-under-conversion.kava
 oracles/wasm/programs/kava/tests/wasm/loop-invariant.kava
 oracles/wasm/programs/kava/tests/wasm/nested-loops.kava
 oracles/wasm/programs/kava/tests/wasm/number-sweep.kava
+oracles/wasm/programs/kava/tests/wasm/number-text.kava
 oracles/wasm/programs/kava/tests/wasm/pattern-item-read.kava
 oracles/wasm/programs/kava/tests/wasm/quotient-edges.kava
 oracles/wasm/programs/kava/tests/wasm/quotient-remainder.kava
 oracles/wasm/programs/kava/tests/wasm/string-calls.kava
+oracles/wasm/programs/kava/tests/wasm/string-concat.kava
 oracles/wasm/programs/kava/tests/wasm/string-grow.kava
 oracles/wasm/programs/kava/tests/wasm/string-length.kava
 oracles/wasm/programs/kava/tests/wasm/string-printing.kava

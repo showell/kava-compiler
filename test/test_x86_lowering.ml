@@ -183,6 +183,26 @@ let () =
     (ran "const vs: number[] = [5.5, -5.5, 0, -0, 1, -1, 2.5, 1e300, -1e300, 5e-324, Infinity, -Infinity, NaN, 0.1, 3];\nfor (const a of vs) { let line: string = \"\"; for (const b of vs) { const r: number = a % b; line = line + \" \" + r + (r === 0 ? (1 / r > 0 ? \"+\" : \"-\") : \"\"); } console.log(line); }\nlet m: number = 17.25;\nm %= 5;\nconsole.log(m);\n")
     " 0+ 0+ NaN NaN 0.5 0.5 0.5 5.5 5.5 0+ 5.5 5.5 NaN 0.0999999999999997 2.5\n 0- 0- NaN NaN -0.5 -0.5 -0.5 -5.5 -5.5 0- -5.5 -5.5 NaN -0.0999999999999997 -2.5\n 0+ 0+ NaN NaN 0+ 0+ 0+ 0+ 0+ 0+ 0+ 0+ NaN 0+ 0+\n 0- 0- NaN NaN 0- 0- 0- 0- 0- 0- 0- 0- NaN 0- 0-\n 1 1 NaN NaN 0+ 0+ 1 1 1 0+ 1 1 NaN 0.09999999999999995 1\n -1 -1 NaN NaN 0- 0- -1 -1 -1 0- -1 -1 NaN -0.09999999999999995 -1\n 2.5 2.5 NaN NaN 0.5 0.5 0+ 2.5 2.5 0+ 2.5 2.5 NaN 0.09999999999999987 2.5\n 1.5 1.5 NaN NaN 0+ 0+ 0+ 0+ 0+ 0+ 1e+300 1e+300 NaN 0.00011215964963492975 0+\n -1.5 -1.5 NaN NaN 0- 0- 0- 0- 0- 0- -1e+300 -1e+300 NaN -0.00011215964963492975 0-\n 5e-324 5e-324 NaN NaN 5e-324 5e-324 5e-324 5e-324 5e-324 0+ 5e-324 5e-324 NaN 5e-324 5e-324\n NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN\n NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN\n NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN NaN\n 0.1 0.1 NaN NaN 0.1 0.1 0.1 0.1 0.1 0+ 0.1 0.1 NaN 0+ 0.1\n 3 3 NaN NaN 0+ 0+ 0.5 3 3 0+ 3 3 NaN 0.09999999999999984 0+\n2.25\n[exit 0]"
 
+
+(* console.log's format directives (the step 8 review): node formats by a
+   first string when more arguments follow; x86 refuses a directive by
+   name, and writes every other `%` as it is (the x86 tests' two
+   programs; their expected text is node's). The review's gaps too: an
+   untyped number literal as a string's piece, String's argument and a
+   truth. *)
+let () =
+  check "a % that is no directive is written as it is"
+    (ran "// A `%` console.log doesn't read as a format directive: alone (node\n// formats only when more arguments follow), at the string's end, or before\n// a letter node doesn't read. A directive with arguments after it stops by\n// name (x86/tests/refused/console-format.kava).\nconsole.log(\"%s %d 100%\");\nconsole.log(\"100%\", 3);\nconsole.log(\"50% off\", \"today\");\nconsole.log(\"%x %y %\", 1);\nconsole.log(5, \"%s\", 6);\nconst p: string = \"%\";\nconsole.log(p + \"z\", p);\n")
+    "%s %d 100%\n100% 3\n50% off today\n%x %y % 1\n5 %s 6\n%z %\n[exit 0]";
+  check "refused: a format directive in a literal first, an argument after it"
+    (String.concat "|"
+       [ refused_with "console.log(\"x%sy\", 3);" "console.log format directives (`%`)";
+         refused_with "console.log(\"before\", \"%s\");\nconsole.log(\"x\" + \"%d\", 2.5);" "console.log format directives (`%`)" ])
+    "not compiled yet: console.log format directives (`%`);|not compiled yet: console.log format directives (`%`);";
+  check "an untyped number literal as a piece, String's argument and a truth"
+    (ran "console.log(\"a\" + 1.5, String(-0), \"\" + 2 / 4);\nif (-0) console.log(\"yes\"); else console.log(\"no\");")
+    "a1.5 0 0.5\nno\n[exit 0]"
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran

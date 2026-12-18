@@ -852,7 +852,8 @@ and piece ctx (operand : expression) (v : value) : Ir.reference =
   | Some Value_kind.Integer -> Ir.integer_text ctx.ir (as_integer ctx v)
   | Some Value_kind.Boolean -> Ir.boolean_text ctx.ir (as_boolean v)
   | Some Value_kind.Number -> number_text ctx (as_double ctx v)
-  | _ -> refuse "a piece of a string other than a string, an integer or a boolean" (expression_place operand)
+  | None when is_number ctx.facts operand -> number_text ctx (as_double ctx v)
+  | _ -> refuse "a piece of a string other than a string, an integer, a boolean or a number" (expression_place operand)
 
 (* A number's text, JavaScript's String(n) (Number_text's routine). *)
 and number_text ctx (d : Ir.double) : Ir.reference =
@@ -875,6 +876,7 @@ and tested ctx (e : expression) : Ir.boolean =
   | Some Value_kind.Integer -> Ir.compare ctx.ir Unequal (as_integer ctx (expression ctx e)) (Immediate 0l)
   | Some Value_kind.Text -> Ir.compare ctx.ir Unequal (Ir.text_length ctx.ir (as_reference (expression ctx e))) (Immediate 0l)
   | Some Value_kind.Number -> Ir.double_truth ctx.ir (as_double ctx (expression ctx e))
+  | None when is_number ctx.facts e -> Ir.double_truth ctx.ir (as_double ctx (expression ctx e))
   | _ -> refuse "the truth of something other than an integer, a boolean, a string or a number" (expression_place e)
 
 and compared ctx operator left right position : value =
@@ -984,7 +986,43 @@ and conditional ctx e test yes no : value =
 (* console.log: every argument evaluated, in order, before any is
    written; one space between, then a line break. Adjacent texts are
    joined when compiling. *)
+(* The text of [e] when it is known compiling: a string literal, a
+   top-level constant of one, or a `+` of such. *)
+and known_text ctx (e : expression) : string option =
+  match e with
+  | Text s -> Some s
+  | Name (_, Local { binding; _ }, _) -> (
+      match Constant_bindings.constant ctx.facts.constant_bindings ctx.carried binding with
+      | Some { literal = Text s; _ } -> Some s
+      | _ -> None)
+  | Binary { operator = Add; left; right; _ } when Node_kinds.natural ctx.facts e = Some Value_kind.Text -> (
+      match known_text ctx left, known_text ctx right with Some a, Some b -> Some (a ^ b) | _ -> None)
+  | _ -> None
+
+(* node's console.log formats by its first argument when that is a string
+   and more arguments follow (util.format): a `%` before one of s d i f j o
+   O c or % is a directive, which x86 doesn't write, so a first string whose
+   text is known compiling and holds one is refused by name. A `%` before
+   any other letter, at the end, or with nothing after the string is
+   written as it is (x86/tests/console-percent.kava). A first string made
+   at run time is written as it is, as wasm writes it (queued for Steve:
+   kava's rule for one that holds a directive). *)
+and format_refused ctx (arguments : element list) position =
+  match arguments with
+  | Single first :: _ :: _ when Node_kinds.natural ctx.facts first = Some Value_kind.Text || (match first with Text _ -> true | _ -> false) -> (
+      let directive s =
+        let n = String.length s in
+        let rec at k = k + 1 < n && ((s.[k] = '%' && String.contains "sdifjoOc%" s.[k + 1]) || at (k + 1)) in
+        at 0
+      in
+      match known_text ctx first with
+      | Some s when not (directive s) -> ()
+      | Some _ -> refuse "console.log format directives (`%`)" (Some position)
+      | None -> ())
+  | _ -> ()
+
 and printed ctx (arguments : element list) position =
+  format_refused ctx arguments position;
   let rec values acc laters arguments =
     match (arguments, laters) with
     | [], _ -> List.rev acc
