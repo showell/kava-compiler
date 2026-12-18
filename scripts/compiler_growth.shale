@@ -18,11 +18,11 @@
 -- C3 scan (expect_span_at searching the spans one by one) added 32 to
 -- typed's k at N = 100, 250 and 500 alike. So each probe's bar is its
 -- pristine k (measured at its N, in its comment) plus the cheapest
--- quadratic it must catch, named in its comment, and plants prove the
+-- quadratic it must catch, named in its comment, and pins prove the
 -- bars bite at these N.
 --
 -- Dropped as a duplicate (q214): `read`, since typed runs Kava_program.read
--- inside it (read is about 85% of typed's count; the lexer plant moved
+-- inside it (read is about 85% of typed's count; the lexer pin moved
 -- typed's k from 8 to 303). About 56 s of CPU (36 s before the backends'
 -- probes, q241; 53 s before the planner's and x86:integer_body at 100,
 -- q246).
@@ -31,7 +31,7 @@
 -- compacted heap (q246; counted_stubs.c and growth_counted.ml say why).
 -- The pristine values below were read with it counted, unless a comment
 -- says q246; each reads within a few instructions of its own or under it
--- now (nested rose from 12.5 to 22.2), and a plant's quadratic is the
+-- now (nested rose from 12.5 to 22.2), and a pin's quadratic is the
 -- work's own, so the bars stand.
 
 use("./counted_growth.shale")
@@ -72,18 +72,18 @@ const PROBES = {
   {name = "return_chain", n = 100, k_bar_tenths = 4000, holds = "each function's void answer is settled once (Typing_walk.is_valueless; state.valueless_settled)"},
   -- The escape analyses (Escapes, Liveness, Pass_reset) on
   -- test/growth_shapes.ml's programs, as test_wasm_escapes.ml holds their
-  -- words. The plant for the five shapes of many functions: a hash of every
+  -- words. The pin for the five shapes of many functions: a hash of every
   -- function's name at each function, about 130 to 240 a pair.
   -- Pristine 67; planted 239. Catches 73 a pair of functions.
   {name = "escapes:loop_chain", n = 60, k_bar_tenths = 1400, holds = "a loop in each function of a call chain"},
   -- Past the step in its cost a function between 160 and 400 functions
   -- (k read 296 at 80, -58 at 160, -40 at 200: a step inside the sizes
-  -- reads as a negative k). Pristine -10 to 3 at 280; the plant added about
+  -- reads as a negative k). Pristine -10 to 3 at 280; the pin added about
   -- 170. Catches 57.
   {name = "escapes:call_chain", n = 280, k_bar_tenths = 600, holds = "a call chain"},
   -- Past its step (k -253 at 80, -135 at 120). Pristine -55 to 41 at 160,
   -- with the order of the probes before it (a collection's timing; counts
-  -- in one order are the same on every run); the plant added 172 (read
+  -- in one order are the same on every run); the pin added 172 (read
   -- 120 from -52). Catches 145 in any order seen, 49 in the best.
   {name = "escapes:ring", n = 160, k_bar_tenths = 900, holds = "a recursive ring"},
   -- Pristine 12.5 a pair of loop levels (22.2 with the collector out,

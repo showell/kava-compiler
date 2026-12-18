@@ -6,9 +6,9 @@ open Lowering_facts
 exception Stopped of string
 
 let analysed ?(exports = []) ?(keep = []) text =
-  match Program_module.analysed ~file:"plant.kava" ~exports ~keep text with
+  match Program_module.analysed ~file:"pin.kava" ~exports ~keep text with
   | Ok r -> r
-  | Error why -> raise (Stopped ("a plant stopped: " ^ why ^ "\n" ^ text))
+  | Error why -> raise (Stopped ("a pin stopped: " ^ why ^ "\n" ^ text))
 
 let guarded what f =
   match f () with
@@ -27,7 +27,7 @@ let outcomes ?exports text ~owner form =
   String.concat "; "
     (List.filter_map (fun (s : Escapes.site) -> if s.owner = owner && s.form = form then Some (outcome_text s.outcome) else None) (Escapes.sites e))
 
-let plant what text ~owner form expected = guarded what (fun () -> same what (outcomes text ~owner form) expected)
+let pin what text ~owner form expected = guarded what (fun () -> same what (outcomes text ~owner form) expected)
 
 let without_places text =
   let b = Buffer.create (String.length text) in
@@ -57,7 +57,7 @@ let values what text expected = guarded what (fun () -> same what (values_dump t
 
 let values_unrefused what text expected =
   guarded what (fun () ->
-      match Middle.Kava_program.read ~file:"plant.kava" text with
+      match Middle.Kava_program.read ~file:"pin.kava" text with
       | Error (refusal : Middle.Refusal.t) -> raise (Stopped ("kava refused: " ^ refusal.why))
       | Ok read ->
           let read = Comparators.lifted read in
@@ -188,19 +188,19 @@ let freeable ?(nth = 0) text ~owner form =
   match List.nth_opt (List.rev !answers) nth with Some true -> "freeable" | Some false -> "kept" | None -> "no site"
 
 let refusal_of text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
 let page_lead_in text ~exports =
-  match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"pin.kava" ~exports ~keep:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> List.hd (String.split_on_char ':' (Lower_refusals.text refusal))
 
 let lowered_page ?(keep = []) text ~exports =
-  match Program_module.compiled ~file:"plant.kava" ~exports ~keep ~free_body:Listing text with
+  match Program_module.compiled ~file:"pin.kava" ~exports ~keep ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
@@ -283,7 +283,7 @@ let lowering_words text =
   let read, _, _ = analysed text in
   Gc.full_major ();
   let before = Gc.allocated_bytes () in
-  ignore (Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing read);
+  ignore (Program_module.module_of_read ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing read);
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
 let lowering_grows name make ~n =
@@ -293,44 +293,44 @@ let lowering_grows name make ~n =
 open Growth_shapes
 
 let () =
-  plant "an array used only here is local" "function f(): number { const a: number[] = [1, 2]; return a[0]; }\nconsole.log(f());" ~owner:"f" Array_literal "local";
-  plant "near miss: returned" "function f(): number[] { const a: number[] = [1, 2]; return a; }\nconsole.log(f().length);" ~owner:"f" Array_literal "returned";
-  plant "String(n)'s text used only here is local" "function f(n: number): i64 { const t: string = String(n); return t.length; }\nconsole.log(f(1));" ~owner:"f" Stringified "local";
-  plant "near miss: String(n)'s text returned" "function f(n: number): string { const t: string = String(n); return t; }\nconsole.log(f(1));" ~owner:"f" Stringified "returned";
-  plant "a string method's new text used only here is local" "function f(s: string): i64 { const t: string = s.trim(); return t.length; }\nconsole.log(f(\" a \"));" ~owner:"f" Remade "local";
-  plant "near miss: a string method's new text returned" "function f(s: string): string { const t: string = s.toUpperCase(); return t; }\nconsole.log(f(\"a\"));" ~owner:"f" Remade "returned";
-  plant "a split's array used only here is local" "function f(s: string): i64 { const t: string[] = s.split(\",\"); return t.length; }\nconsole.log(f(\"a,b\"));" ~owner:"f" Split "local";
-  plant "an array's slice used only here is local" "function f(xs: number[]): i64 { const t: number[] = xs.slice(0, 1); return t.length; }\nconsole.log(f([1, 2]));" ~owner:"f" Array_sliced "local";
-  plant "near miss: an array's slice returned" "function f(xs: number[]): number[] { const t: number[] = xs.slice(0, 1); return t; }\nconsole.log(f([1, 2]).length);" ~owner:"f" Array_sliced "returned";
-  plant "a spread literal used only here is local" "function f(xs: number[]): i64 { const t: number[] = [...xs, 1]; return t.length; }\nconsole.log(f([1, 2]));" ~owner:"f" Array_literal "local";
-  plant "near miss: a spread literal returned" "function f(xs: number[]): number[] { return [...xs, 1]; }\nconsole.log(f([1, 2]).length);" ~owner:"f" Array_literal "returned";
-  plant "near miss: a split's array returned" "function f(s: string): string[] { const t: string[] = s.split(\",\"); return t; }\nconsole.log(f(\"a,b\").length);" ~owner:"f" Split "returned";
-  plant "`o.k = s; return o.k` returns s"
+  pin "an array used only here is local" "function f(): number { const a: number[] = [1, 2]; return a[0]; }\nconsole.log(f());" ~owner:"f" Array_literal "local";
+  pin "near miss: returned" "function f(): number[] { const a: number[] = [1, 2]; return a; }\nconsole.log(f().length);" ~owner:"f" Array_literal "returned";
+  pin "String(n)'s text used only here is local" "function f(n: number): i64 { const t: string = String(n); return t.length; }\nconsole.log(f(1));" ~owner:"f" Stringified "local";
+  pin "near miss: String(n)'s text returned" "function f(n: number): string { const t: string = String(n); return t; }\nconsole.log(f(1));" ~owner:"f" Stringified "returned";
+  pin "a string method's new text used only here is local" "function f(s: string): i64 { const t: string = s.trim(); return t.length; }\nconsole.log(f(\" a \"));" ~owner:"f" Remade "local";
+  pin "near miss: a string method's new text returned" "function f(s: string): string { const t: string = s.toUpperCase(); return t; }\nconsole.log(f(\"a\"));" ~owner:"f" Remade "returned";
+  pin "a split's array used only here is local" "function f(s: string): i64 { const t: string[] = s.split(\",\"); return t.length; }\nconsole.log(f(\"a,b\"));" ~owner:"f" Split "local";
+  pin "an array's slice used only here is local" "function f(xs: number[]): i64 { const t: number[] = xs.slice(0, 1); return t.length; }\nconsole.log(f([1, 2]));" ~owner:"f" Array_sliced "local";
+  pin "near miss: an array's slice returned" "function f(xs: number[]): number[] { const t: number[] = xs.slice(0, 1); return t; }\nconsole.log(f([1, 2]).length);" ~owner:"f" Array_sliced "returned";
+  pin "a spread literal used only here is local" "function f(xs: number[]): i64 { const t: number[] = [...xs, 1]; return t.length; }\nconsole.log(f([1, 2]));" ~owner:"f" Array_literal "local";
+  pin "near miss: a spread literal returned" "function f(xs: number[]): number[] { return [...xs, 1]; }\nconsole.log(f([1, 2]).length);" ~owner:"f" Array_literal "returned";
+  pin "near miss: a split's array returned" "function f(s: string): string[] { const t: string[] = s.split(\",\"); return t; }\nconsole.log(f(\"a,b\").length);" ~owner:"f" Split "returned";
+  pin "`o.k = s; return o.k` returns s"
     "type B = { s: string };\nfunction f(t: string): string { const o: B = { s: \"\" }; const s: string = t + \"!\"; o.s = s; return o.s; }\nconsole.log(f(\"a\"));"
     ~owner:"f" Text_joined "returned";
-  plant "near miss: stored and never read back out, it is local"
+  pin "near miss: stored and never read back out, it is local"
     "type B = { s: string };\nfunction f(t: string): i64 { const o: B = { s: \"\" }; const s: string = t + \"!\"; o.s = s; return o.s.length; }\nconsole.log(f(\"a\"));"
     ~owner:"f" Text_joined "local";
   let pushed = "function f(xs: string[], t: string): void { xs.push(t + \"!\"); }\nconst ys: string[] = [];\nf(ys, \"a\");\nconsole.log(ys.length);" in
-  plant "pushed onto a parameter's array: into the heap" pushed ~owner:"f" Text_joined "into the heap";
-  plant "its growth is the caller's block: into the heap" pushed ~owner:"f" Grown "into the heap";
+  pin "pushed onto a parameter's array: into the heap" pushed ~owner:"f" Text_joined "into the heap";
+  pin "its growth is the caller's block: into the heap" pushed ~owner:"f" Grown "into the heap";
   check "near miss: the parameter pushed onto is not kept" (not (kept pushed "f" 0));
   check "the parameter pushed is kept"
     (kept "function f(xs: string[], t: string): void { xs.push(t); }\nconst ys: string[] = [];\nf(ys, \"a\");\nconsole.log(ys.length);" "f" 1);
-  plant "near miss: pushed onto a local array, local"
+  pin "near miss: pushed onto a local array, local"
     "function f(t: string): i64 { const ys: string[] = []; ys.push(t + \"!\"); return ys.length; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "local";
-  plant "written to a top-level binding: into a global"
+  pin "written to a top-level binding: into a global"
     "let g: string = \"\";\nfunction f(t: string): void { g = t + \"!\"; }\nf(\"a\");\nconsole.log(g);" ~owner:"f" Text_joined "into a global";
-  plant "near miss: a local binding" "function f(t: string): i64 { const h: string = t + \"!\"; return h.length; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "local";
-  plant "pushed onto a top-level array: into a global"
+  pin "near miss: a local binding" "function f(t: string): i64 { const h: string = t + \"!\"; return h.length; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "local";
+  pin "pushed onto a top-level array: into a global"
     "const G: string[] = [];\nfunction f(t: string): void { G.push(t + \"!\"); }\nf(\"a\");\nconsole.log(G.length);" ~owner:"f" Text_joined "into a global";
-  plant "a top-level binding no function reads is `_start`'s own: local"
+  pin "a top-level binding no function reads is `_start`'s own: local"
     "let s: string = \"a\";\ns = s + \"b\";\nconsole.log(s);" ~owner:"_start" Text_joined "local";
-  plant "passed to a parameter its callee keeps nothing of"
+  pin "passed to a parameter its callee keeps nothing of"
     "function n(s: string): i64 { return s.length; }\nfunction f(t: string): i64 { return n(t + \"!\"); }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "passed down";
-  plant "near miss: the callee returns it"
+  pin "near miss: the callee returns it"
     "function k(s: string): string { return s; }\nfunction f(t: string): i64 { return k(t + \"!\").length; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "passed down";
-  plant "passed to a callee that pushes it onto a global's array: the link puts it in the global"
+  pin "passed to a callee that pushes it onto a global's array: the link puts it in the global"
     "const G: string[] = [];\nfunction keep(xs: string[], s: string): void { xs.push(s); }\nfunction f(t: string): void { keep(G, t + \"!\"); }\nf(\"a\");\nconsole.log(G.length);"
     ~owner:"f" Text_joined "into a global";
   let ring_text keep =
@@ -338,11 +338,11 @@ let () =
       "function a(s: string, n: number): %s { if (n <= 0) return %s; return b(s, n - 1); }\nfunction b(s: string, n: number): %s { return a(s, n); }\nfunction f(t: string): i64 { return %s; }\nconsole.log(f(\"x\"));"
       (if keep then "string" else "i64") (if keep then "s" else "s.length") (if keep then "string" else "i64") (if keep then "a(t + \"y\", 3).length" else "a(t + \"y\", 3)")
   in
-  plant "a recursive pair that returns its parameter hands it back to f, which drops it" (ring_text true) ~owner:"f" Text_joined "passed down";
+  pin "a recursive pair that returns its parameter hands it back to f, which drops it" (ring_text true) ~owner:"f" Text_joined "passed down";
   check "both of the pair keep it" (kept (ring_text true) "a" 0 && kept (ring_text true) "b" 0);
-  plant "near miss: a recursive pair that only reads it" (ring_text false) ~owner:"f" Text_joined "passed down";
-  plant "printed: local" "function f(t: string): void { console.log(t + \"!\"); }\nf(\"a\");" ~owner:"f" Text_joined "local";
-  plant "a conditional's arms share a fate"
+  pin "near miss: a recursive pair that only reads it" (ring_text false) ~owner:"f" Text_joined "passed down";
+  pin "printed: local" "function f(t: string): void { console.log(t + \"!\"); }\nf(\"a\");" ~owner:"f" Text_joined "local";
+  pin "a conditional's arms share a fate"
     "function f(b: boolean): number[] { const x: number[] = [1]; const y: number[] = [2]; return b ? x : y; }\nconsole.log(f(true).length);" ~owner:"f" Array_literal "returned; returned";
   same "kava refuses `t = p` for a lent p, so the flow-insensitive alarm has no route through it today"
     (refusal_of "function k(lent p: string): string { let t: string = p; t = t + \"x\"; return t; }\nconst v: string = \"a\";\nconsole.log(k(lent v));")
@@ -350,8 +350,8 @@ let () =
   let lent = "function k(lent p: string): string { let t: string = p + \"x\"; return t; }\nfunction f(u: string): i64 { const v: string = u + \"!\"; return k(lent v).length; }\nconsole.log(f(\"a\"));" in
   same "the lent case compiles through escapes" (refusal_of lent) "compiled";
   check "a lent parameter is not kept, by kava's proof" (not (kept lent "k" 0));
-  plant "an argument to a lent parameter is passed down" lent ~owner:"f" Text_joined "passed down";
-  plant "an owned value returned: its handover"
+  pin "an argument to a lent parameter is passed down" lent ~owner:"f" Text_joined "passed down";
+  pin "an owned value returned: its handover"
     "function f(t: string): string { own let s: string = t + \"!\"; return s; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "returned";
   same "a thrown owned value is refused before escapes runs" (refusal_of "own let s: number[] = [1];\nthrow s;\n")
     "kava refused: type: `throw` is refused in typed KavaScript, since a typed program catches nothing: return a value that says what went wrong, or let a trap stop the program (line 2, column 1)";
@@ -495,58 +495,58 @@ let () =
   let callee_contents callee use =
     Printf.sprintf "%s\nfunction f(t: string): i64 { const s: string = t + \"!\"; return %s; }\nconsole.log(f(\"a\"));" callee use
   in
-  plant "(a) a callee returning its parameter's item keeps it"
+  pin "(a) a callee returning its parameter's item keeps it"
     (callee_contents "function first(xs: string[]): string { return xs[0]; }" "first([s]).length") ~owner:"f" Text_joined "passed down";
-  plant "(a) f returning what first returns returns s"
+  pin "(a) f returning what first returns returns s"
     "function first(xs: string[]): string { return xs[0]; }\nfunction f(t: string): string { const s: string = t + \"!\"; return first([s]); }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "returned";
-  plant "(a) near miss: a callee reading its parameter's item keeps nothing"
+  pin "(a) near miss: a callee reading its parameter's item keeps nothing"
     (callee_contents "function first(xs: string[]): i64 { return xs[0].length; }" "first([s])") ~owner:"f" Text_joined "passed down";
-  plant "(b) a callee pushing its parameter's item into another parameter: the caller's out holds it"
+  pin "(b) a callee pushing its parameter's item into another parameter: the caller's out holds it"
     "function mv(a: string[], b: string[]): void { b.push(a[0]); }\nfunction f(out: string[], t: string): void { const s: string = t + \"!\"; mv([s], out); }\nconst G: string[] = [];\nf(G, \"a\");\nconsole.log(G[0]);"
     ~owner:"f" Text_joined "into the heap";
-  plant "(b) near miss: pushing a new string made of it keeps nothing"
+  pin "(b) near miss: pushing a new string made of it keeps nothing"
     "function mv(a: string[], b: string[]): void { b.push(a[0] + \"?\"); }\nfunction f(out: string[], t: string): void { const s: string = t + \"!\"; mv([s], out); }\nconst G: string[] = [];\nf(G, \"a\");\nconsole.log(G[0]);"
     ~owner:"f" Text_joined "passed down";
-  plant "(c) a callee wrapping its parameter's item in a returned object keeps it"
+  pin "(c) a callee wrapping its parameter's item in a returned object keeps it"
     ("type B = { k: string };\n" ^ callee_contents "function wrap(xs: string[]): B { return { k: xs[0] }; }" "wrap([s]).k.length") ~owner:"f" Text_joined "passed down";
-  plant "(c) near miss: wrapping a constant keeps nothing"
+  pin "(c) near miss: wrapping a constant keeps nothing"
     ("type B = { k: string };\n" ^ callee_contents "function wrap(xs: string[]): B { return { k: \"c\" }; }" "wrap([s]).k.length") ~owner:"f" Text_joined "passed down";
-  plant "(d) a callee writing its parameter's item to a global keeps it there"
+  pin "(d) a callee writing its parameter's item to a global keeps it there"
     ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0]; return 0; }" "save([s])") ~owner:"f" Text_joined "into a global";
-  plant "(d) near miss: writing a new string keeps nothing of it"
+  pin "(d) near miss: writing a new string keeps nothing of it"
     ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0] + \"?\"; return 0; }" "save([s])") ~owner:"f" Text_joined "passed down";
   same "kava refuses writing an inout parameter, so escapes' mark for it is only a guard"
     (refusal_of "function reset(inout xs: number[]): void { xs = [7, 8]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());")
     "kava refused: `xs` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place (line 1, column 44)";
-  plant "near miss: a value only read into an inout parameter's item is local"
+  pin "near miss: a value only read into an inout parameter's item is local"
     "function reset(inout xs: number[]): void { const ys: number[] = [7, 8]; xs[0] = ys[0]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());" ~owner:"reset" Array_literal "local";
   let via to_global =
     Printf.sprintf
       "type B = { k: string };\nconst G: B[] = [];\nfunction put(c: B[], o: B): void { c.push(o); }\nfunction f(t: string): i64 { const o: B = { k: t + \"!\" }; const l: B[] = []; put(l, o); for (const x of l) { %s } return l.length; }\nf(\"a\");\nconsole.log(G.length);"
       (if to_global then "G.push(x);" else "console.log(x.k);")
   in
-  plant "a value a callee links into another argument reaches a global through it" (via true) ~owner:"f" Object_literal "into a global";
-  plant "near miss: the other argument's items never reach a global" (via false) ~owner:"f" Object_literal "passed down";
-  plant "the linked value's own contents reach the global too" (via true) ~owner:"f" Text_joined "into a global";
+  pin "a value a callee links into another argument reaches a global through it" (via true) ~owner:"f" Object_literal "into a global";
+  pin "near miss: the other argument's items never reach a global" (via false) ~owner:"f" Object_literal "passed down";
+  pin "the linked value's own contents reach the global too" (via true) ~owner:"f" Text_joined "into a global";
   let deep forwarded = Printf.sprintf "type B = { k: string };\nconst G: string[] = [];\nfunction keep(xs: B[]): void { for (const b of xs) { G.push(b.k); } }\nfunction g(xs: B[]): void { keep(xs); }\nfunction h(): void { const t: string = \"a\" + G.length; const o: B = { k: t }; const xs: B[] = [o]; %s(xs); }\nh();\nconsole.log(G[0]);" (if forwarded then "g" else "keep") in
-  plant "q/a: a field of an item, through a forwarder, into a global" (deep true) ~owner:"h" Text_joined "into a global";
-  plant "q/b: the same, called directly" (deep false) ~owner:"h" Text_joined "into a global";
-  plant "q/c: an item through a forwarder into a global"
+  pin "q/a: a field of an item, through a forwarder, into a global" (deep true) ~owner:"h" Text_joined "into a global";
+  pin "q/b: the same, called directly" (deep false) ~owner:"h" Text_joined "into a global";
+  pin "q/c: an item through a forwarder into a global"
     "const G: string[] = [];\nfunction keep(xs: string[]): void { for (const x of xs) { G.push(x); } }\nfunction g(xs: string[]): void { keep(xs); }\nfunction h(): void { const t: string = \"a\" + G.length; const xs: string[] = [t]; g(xs); }\nh();\nconsole.log(G[0]);"
     ~owner:"h" Text_joined "into a global";
   let alias first second = Printf.sprintf "type P = { x: string, y: string };\nconst G: string[] = [];\nfunction m(o: P): void { o.%s = o.%s; G.push(o.%s); }\nfunction h(): void { const s: string = \"a\" + G.length; const o: P = { %s: \"\", %s: s }; m(o); }\nh();\nconsole.log(G[0]);" first second first first second in
-  plant "q/d: a parameter aliasing two of its fields, x = y" (alias "x" "y") ~owner:"h" Text_joined "into a global";
-  plant "q/e: the same, y = x" (alias "y" "x") ~owner:"h" Text_joined "into a global";
+  pin "q/d: a parameter aliasing two of its fields, x = y" (alias "x" "y") ~owner:"h" Text_joined "into a global";
+  pin "q/e: the same, y = x" (alias "y" "x") ~owner:"h" Text_joined "into a global";
   same "q/f: the aliased field's reader holds the value"
     (holder_names "type P = { x: string, y: string };\nfunction m(o: P): void { o.x = o.y; }\nfunction f(n: number): number {\n  let u: string = \"\";\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    const o: P = { x: \"\", y: s };\n    m(o);\n    if (i % 2 === 0) { u = o.x; }\n  }\n  return toNumber(u.length);\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
     "o s u";
-  plant "q/g: appended after it went through a forwarder into a global"
+  pin "q/g: appended after it went through a forwarder into a global"
     "const G: string[] = [];\nfunction keep(xs: string[]): void { for (const x of xs) { G.push(x); } }\nfunction g(xs: string[]): void { keep(xs); }\nfunction h(n: number): number { let s: string = \"a\" + n; const xs: string[] = [s]; g(xs); s += \"b\"; return toNumber(s.length); }\nconsole.log(h(1));\nconsole.log(G[0]);"
     ~owner:"h" Text_appended "into a global";
   same "r/h: a recursive rotation's push reaches the caller's array: z holds s"
     (holder_names "function rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); }\n}\nfunction f(n: number): number {\n  const z: string[] = [];\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    rot([], [], z, s, 2);\n  }\n  for (const q of z) { t = t + toNumber(q.length); }\n  return t;\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
     "(for-of) a b c q s z";
-  plant "r/i: a rotation that pushes into a global"
+  pin "r/i: a rotation that pushes into a global"
     "const G: string[][] = [];\nfunction rot(a: string[], b: string[], c: string[], s: string, n: number): void {\n  if (n > 0) { rot(b, c, a, s, n - 1); } else { a.push(s); G.push(c); }\n}\nfunction f(n: number): i64 {\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"a\" + i;\n    const x: string[] = [];\n    rot(x, [], [], s, 1);\n  }\n  return G.length;\n}\nconsole.log(f(3));"
     ~owner:"f" Text_joined "into a global";
   same "r/j: a for-of over a field the body rewrites: its hidden iterable is live"
@@ -561,7 +561,7 @@ let () =
   same "r/m: an inner loop's site, hold read after it"
     (live_names "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    let hold: string[] = [];\n    for (let j: number = 0; j < n; j++) {\n      const s: string = \"a\" + j;\n      if (j === 0) { hold = [s]; }\n    }\n    for (const h of hold) { t = t + toNumber(h.length); }\n  }\n  return t;\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
     "hold";
-  plant "s/d: a conditional's arm returned" "function f(n: number): string { const s: string = \"a\" + n; const t: string = n > 0 ? s : \"z\"; return t; }\nconsole.log(f(1));" ~owner:"f" Text_joined "returned";
+  pin "s/d: a conditional's arm returned" "function f(n: number): string { const s: string = \"a\" + n; const t: string = n > 0 ? s : \"z\"; return t; }\nconsole.log(f(1));" ~owner:"f" Text_joined "returned";
   same "s/a: `s || \"z\"` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nconsole.log(f(1));") "`&&` or `||` of values that are not booleans";
   same "s/b: String(s) of a string is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nconsole.log(f(1));")
     "`String` of a value that is not a number or an integer";
@@ -683,7 +683,7 @@ let () =
             (decided [ declared; printed; Expression (arrow [ Return field ]) ]) "";
           same "near miss: the literal inside an arrow is never replaced"
             (decided [ Expression (arrow [ declared; printed ]) ]) ""
-      | _ -> raise (Stopped "the plant's tree is not a declaration then a print"));
+      | _ -> raise (Stopped "the pin's tree is not a declaration then a print"));
   scalar "top-level code's own binding: replaced" "const o: { x: i32 } = { x: 1 };\nconsole.log(o.x);\n" "_start {x} replaced";
   scalar "near miss: a top-level binding a function reads (Escapes: into a global)"
     "const o: { x: i32 } = { x: 1 };\nfunction f(): i32 {\n  return o.x;\n}\nconsole.log(f());\n" "";
@@ -747,11 +747,11 @@ let () =
   values "rocco: Vector, Rotation and Pose are values"
     (read_text "../benchmark_kava_programs/rocco.kava")
     "{axes, locals, points, spins} -> reference: its field locals is no scalar\n{numbers, seed} -> reference: its field numbers is no scalar\n{position, rotation} -> value\n{w, x, y, z} -> value\n{x, y, z} -> value";
-  plant "a call's answer in a reference record's field: boxed, a site of its own" ~owner:"main"
+  pin "a call's answer in a reference record's field: boxed, a site of its own" ~owner:"main"
     (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const t: { v: V, s: string } = { v: add(a, a), s: \"t\" };\n  console.log(t.v.x, t.s);\n") Boxed "local";
-  plant "near miss: a call's answer pushed onto an inline array: its slots stored, no box" ~owner:"main"
+  pin "near miss: a call's answer pushed onto an inline array: its slots stored, no box" ~owner:"main"
     (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [];\n  vs.push(add(a, a));\n  console.log(vs[0].x);\n") Boxed "";
-  plant "an array whose set's arrays hold objects (an unshift): the answer pushed boxed" ~owner:"main"
+  pin "an array whose set's arrays hold objects (an unshift): the answer pushed boxed" ~owner:"main"
     (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [];\n  vs.push(add(a, a));\n  vs.unshift(a);\n  console.log(vs[0].x);\n") Boxed "local; local";
   values "rule 6: an unshift makes the set's arrays hold objects"
     (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const vs: V[] = [a];\n  vs.unshift(add(a, a));\n  console.log(vs[0].x);\n")
@@ -772,24 +772,24 @@ let () =
   values "rule 6 near miss: push, slice, length, items read and stored, a for-of: inline"
     (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  vs.push({ x: 3, y: 4 });\n  vs[2] = vs[0];\n  const ws: V[] = vs.slice(0, 2);\n  let t: number = 0;\n  for (const v of ws) {\n    t = t + v.x;\n  }\n  console.log(t, vs.length);\n")
     "{x, y} -> value";
-  plant "near miss: an item moved into another array: no box" ~owner:"main"
+  pin "near miss: an item moved into another array: no box" ~owner:"main"
     (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const ws: V[] = [];\n  ws.push(vs[0]);\n  console.log(ws[0].x);\n") Boxed "";
   let owned text = guarded text (fun () -> ()) ; let read, facts, e = analysed text in Owned_frees.dump (Owned_frees.of_program read facts e) e in
-  let owned_plant what text expected = guarded what (fun () -> same what (owned text) expected) in
+  let owned_pin what text expected = guarded what (fun () -> same what (owned text) expected) in
   let rows = "type R = { n: i32, s: string };\n" in
-  owned_plant "an owned array of records: its literal and its records held, its string not"
+  owned_pin "an owned array of records: its literal and its records held, its string not"
     (rows ^ "function main(): void {\n  own const rs: R[] = [];\n  for (let i: i32 = 0; i < 3; i++) rs.push({ n: i, s: `r${i}` });\n  console.log(rs.length);\n}\nmain();\n")
     "owner main own const rs\nowner-held main array literal\nowner-held main object literal\n";
-  owned_plant "near miss: a Plain array: no owner, nothing held"
+  owned_pin "near miss: a Plain array: no owner, nothing held"
     (rows ^ "function main(): void {\n  const rs: R[] = [];\n  for (let i: i32 = 0; i < 3; i++) rs.push({ n: i, s: `r${i}` });\n  console.log(rs.length);\n}\nmain();\n")
     "";
-  owned_plant "an own parameter and an own result: handed over, held"
+  owned_pin "an own parameter and an own result: handed over, held"
     (rows ^ "function made(i: i32): own R[] {\n  own const rs: R[] = [{ n: i, s: \"a\" }];\n  return rs;\n}\nfunction used(own rs: R[]): i64 {\n  return rs.length;\n}\nfunction main(): void {\n  own const got = made(1);\n  console.log(used(own got));\n}\nmain();\n")
     "owner made own const rs\nowner used own rs\nowner main own const got\nhandover rs 4:10 -> returned\nhandover got 11:24 -> an own argument\nowner-held made array literal\nowner-held made object literal\n";
-  owned_plant "near miss: a Plain temporary lent to the owned array's helper stays Escapes'"
+  owned_pin "near miss: a Plain temporary lent to the owned array's helper stays Escapes'"
     "function sum(lent xs: i32[]): i64 {\n  return xs.length;\n}\nfunction main(): void {\n  own const os: i32[] = [1, 2];\n  const ps: i32[] = [3];\n  console.log(sum(lent os) + sum(lent ps));\n}\nmain();\n"
     "owner main own const os\nowner-held main array literal\n";
-  owned_plant "an owned Map's value and an owned record's field, stored after"
+  owned_pin "an owned Map's value and an owned record's field, stored after"
     (rows ^ "function main(): void {\n  own const m: Map<string, R[]> = new Map();\n  m.set(\"a\", [{ n: 1, s: \"x\" }]);\n  own let r: R = { n: 0, s: \"y\" };\n  r = { n: 2, s: \"z\" };\n  console.log(m.size, r.n);\n}\nmain();\n")
     "owner main own const m\nowner main own r\nowner-held main Map or Set\nowner-held main array literal\nowner-held main object literal\nowner-held main object literal\nowner-held main object literal\n";
   grows "a loop in each function of a call chain" loop_chain 40;

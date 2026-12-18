@@ -73,7 +73,7 @@
 -- Hashtbl (a table is the fix). The post-merge review (12-17) tried eight
 -- spellings past the first reading: a piped scan, @@, List.init with nth,
 -- a let rec scanning its whole list, an as-pattern, a record taken apart,
--- a bracketed expression piped in, and a Seq walk; each is a plant below.
+-- a bracketed expression piped in, and a Seq walk; each is a pin below.
 --
 -- allowed() lists the sites held, each by its file, the top-level binding
 -- (a line starting let or and) the scan is in, and the scanned list as
@@ -83,7 +83,7 @@
 -- all 278 lines of select.ml's selected). A scan anywhere
 -- else fails the run, and so does an allowed entry that no hit uses any
 -- more, a folder that is gone, or a run that reads no file. Before the
--- folders, SELF_CHECKS runs the reading on its plants, each refused one
+-- folders, SELF_CHECKS runs the reading on its pins, each refused one
 -- beside its accepted near miss, so a reading that went blind fails too.
 -- It prints `ok   scan-in-walk lint: ...`, or each hit and fails.
 
@@ -110,9 +110,9 @@ function allowed()
   }
 end
 
--- Each plant read as a file: its text, and whether the reading refuses it.
+-- Each pin read as a file: its text, and whether the reading refuses it.
 const SELF_CHECKS = {
-  {name = "the flakes re-review's plant: a List.length of the functions at each function", refused = true,
+  {name = "the flakes re-review's pin: a List.length of the functions at each function", refused = true,
    text = "let m facts shared =\n  let functions = Long_lists.map (fun f -> ignore (List.length facts.function_order); Lower.top_function shared f) facts.function_order in\n  functions\n"},
   {name = "near miss: the same call on a different list", refused = false,
    text = "let m facts shared =\n  let functions = Long_lists.map (fun f -> ignore (List.length facts.comparator_order); Lower.top_function shared f) facts.function_order in\n  functions\n"},
@@ -678,12 +678,12 @@ function self_checks()
     if refused ~= c.refused then push(wrong, c.name) end
   end
   -- An entry exempts its own list's scans in its binding, and nothing
-  -- else there (the post-merge review's plant beside the allowed site).
-  local allow = {["lab.ml selected short"] = "a plant's"}
+  -- else there (the post-merge review's pin beside the allowed site).
+  local allow = {["lab.ml selected short"] = "a pin's"}
   local lab = "let selected bs =\n  List.iter (fun b -> ignore (b + List.length bs)) bs;\n  for i = 0 to 5 do g (List.nth short i) done\n"
   local hits = unallowed("lab.ml", lab, allow, {})
   if #hits ~= 1 or not contains(hits[1], "of bs)") then push(wrong, "an allowed entry exempting more than its list: " .. join(hits, "; ")) end
-  if #wrong > 0 then fail(WHO .. ": the reading fails its own plants: " .. join(wrong, "; ")) end
+  if #wrong > 0 then fail(WHO .. ": the reading fails its own pins: " .. join(wrong, "; ")) end
   return #SELF_CHECKS + 1
 end
 
@@ -713,7 +713,7 @@ function main()
   end
   local held = "none allowed"
   if #keys(allow) > 0 then held = #keys(allow) .. " allowed (" .. join(sort(keys(allow)), ", ") .. ")" end
-  print("ok   scan-in-walk lint: no List.length, nth, mem, assoc, exists or find of a list inside a walk over it in " .. files .. " files of " .. join(FOLDERS, "/ and ") .. "/ (" .. checks .. " plants read right); " .. held)
+  print("ok   scan-in-walk lint: no List.length, nth, mem, assoc, exists or find of a list inside a walk over it in " .. files .. " files of " .. join(FOLDERS, "/ and ") .. "/ (" .. checks .. " pins read right); " .. held)
   return nil
 end
 

@@ -33,7 +33,7 @@
  (libraries harness compiler middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The typing walk's plants (test_typing_walk.ml): each beside its near
+; The typing walk's pins (test_typing_walk.ml): each beside its near
 ; miss, the Roc's refusal texts, and the walk's growth held by words.
 (test
  (name test_typing_walk)
@@ -133,7 +133,7 @@
  (libraries harness roc compiler vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The wasm lowering's refusals (wasm/lowering/): a plant for each "not
+; The wasm lowering's refusals (wasm/lowering/): a pin for each "not
 ; compiled yet" text beside a near miss. It prints `WASM LOWERING: N of N cases`.
 (test
  (name test_wasm_lowering)
@@ -188,7 +188,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Small_products (lowering_facts/small_products.ml): each kind of bounded
-; operand beside its near miss, by the census of a compiled plant. It
+; operand beside its near miss, by the census of a compiled pin. It
 ; prints `LOWERING FACTS SMALL PRODUCTS: N of N cases`.
 (test
  (name test_lowering_facts_small_products)
@@ -196,7 +196,7 @@
  (libraries harness wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The x86 lowering (x86/lowering/): plants compiled, run and held to what
+; The x86 lowering (x86/lowering/): pins compiled, run and held to what
 ; JavaScript prints, each refusal beside its near miss. It prints
 ; `X86 LOWERING: N of N cases`.
 (test
@@ -206,7 +206,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; If_conversion (lowering_facts/if_conversion.ml): each converted shape
-; beside its near miss, by the instructions of a compiled plant. It prints
+; beside its near miss, by the instructions of a compiled pin. It prints
 ; `LOWERING FACTS IF CONVERSION: N of N cases`.
 (test
  (name test_lowering_facts_if_conversion)
@@ -215,7 +215,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Outlining (wasm/lowering/outlining.ml): each rule beside its near miss,
-; on hand-made bodies and compiled plants. It prints `WASM OUTLINING: N of N cases`.
+; on hand-made bodies and compiled pins. It prints `WASM OUTLINING: N of N cases`.
 (test
  (name test_wasm_outlining)
  (modules test_wasm_outlining)
@@ -226,7 +226,7 @@
 
 ; Wrapped_remainders (wasm/lowering/wrapped_remainders.ml): which loop
 ; index remainders are kept as counters, each rule beside its near miss,
-; and what a compiled plant writes. It prints
+; and what a compiled pin writes. It prints
 ; `WASM WRAPPED REMAINDERS: N of N cases`.
 (test
  (name test_wasm_wrapped_remainders)
@@ -236,7 +236,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Range_facts (lowering_facts/range_facts.ml): each fact beside its near
-; miss, by the traps it proves in a plant, and a compiled plant's census.
+; miss, by the traps it proves in a pin, and a compiled pin's census.
 ; It prints `LOWERING FACTS RANGE FACTS: N of N cases`.
 (test
  (name test_lowering_facts_range_facts)
@@ -246,7 +246,7 @@
 
 ; Unrolled_loops and Constant_arrays (wasm/lowering/unrolled_loops.ml,
 ; lowering_facts/constant_arrays.ml): each for-of's decision beside its near miss, and an
-; unrolled plant's census. It prints `WASM UNROLLED LOOPS: N of N cases`.
+; unrolled pin's census. It prints `WASM UNROLLED LOOPS: N of N cases`.
 (test
  (name test_wasm_unrolled_loops)
  (modules test_wasm_unrolled_loops)
@@ -273,7 +273,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The memory facts' escapes and liveness (lowering_facts/escapes.ml,
-; liveness.ml): each rule's plant beside a near miss, kava's ownership
+; liveness.ml): each rule's pin beside a near miss, kava's ownership
 ; facts read, the refusals before the analysis, the page contract's
 ; check, and the analyses' growth held by words. It prints
 ; `WASM ESCAPES: N of N cases`.

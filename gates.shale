@@ -202,11 +202,11 @@ function trap_texts(misses)
     print(r.out)
     fail(WHO .. ": 3 trap texts failed (above)")
   end
-  local p = re_find(r.out, "plant traps: [^\n]*")
-  local plants = all_pass(misses, "PLANT_TRAPS", p == nil and "missing" or p.text)
+  local p = re_find(r.out, "pin traps: [^\n]*")
+  local pins = all_pass(misses, "PIN_TRAPS", p == nil and "missing" or p.text)
   local texts = all_pass(misses, "TRAP_TEXTS", t.text)
   local runs = all_pass(misses, "TRAP_RUNS", u.text)
-  if plants and texts and runs then print("ok   3 " .. t.text .. "; " .. u.text .. "; " .. p.text .. " (" .. r.ms .. " ms)") end
+  if pins and texts and runs then print("ok   3 " .. t.text .. "; " .. u.text .. "; " .. p.text .. " (" .. r.ms .. " ms)") end
 end
 
 -- Gate 3's compare of U3: the hand ownership rules' `kava-found 1`
@@ -739,7 +739,7 @@ function main()
     fail(WHO .. ": 2 one copy failed")
   end
   print("ok   2 one copy: holds")
-  -- The race timing rules held to planted numbers
+  -- The race timing rules held to pinned numbers
   -- (benchmark_races/test_race_timing.shale): no program runs; well under
   -- a second.
   local timing = run({"shale", "benchmark_races/test_race_timing.shale"}, {timeout_ms = 60000, tail = 40})

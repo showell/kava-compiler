@@ -81,7 +81,7 @@ function main()
   must(run({dune_exe(), "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
   local corpus = scratch_wasm_corpus("global-loan-class")
   local root = corpus.root
-  local plants = corpus.plants
+  local pins = corpus.pins
   local accepted = {}
   local refused = 0
   local pairs = 0
@@ -92,7 +92,7 @@ function main()
       for change in CHANGES do
         pairs = pairs + 1
         local name = "global-loan-" .. loan[1] .. "-" .. change[1] .. "-" .. order .. ".kava"
-        local strip = strip_of(plants, name, program(loan, change[2], is_swap_first, loan[1] .. " across " .. change[1] .. ", " .. order))
+        local strip = strip_of(pins, name, program(loan, change[2], is_swap_first, loan[1] .. " across " .. change[1] .. ", " .. order))
         if strip.code == 1 and contains(strip.out, LOAN_TEXT) then
           refused = refused + 1
         else
@@ -102,12 +102,12 @@ function main()
       for near in NEAR do
         local name = "global-loan-" .. loan[1] .. "-" .. near[1] .. "-" .. order .. ".kava"
         local text = program(loan, near[2], is_swap_first, loan[1] .. " across " .. near[1] .. ", " .. order .. " (a near miss)")
-        local strip = strip_of(plants, name, text)
+        local strip = strip_of(pins, name, text)
         if strip.code ~= 0 then
           push(wrong, name .. " (a near miss) is refused: " .. trim(sub(strip.out, 1, 200)))
         else
-          create(plants .. "/" .. name .. ".js", strip.out)
-          local r = must(run({"node", real(plants .. "/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
+          create(pins .. "/" .. name .. ".js", strip.out)
+          local r = must(run({"node", real(pins .. "/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
           create(corpus.runs .. "/" .. name .. ".wasm-run", r.out .. "[exit 0]\n")
           push(accepted, name)
         end

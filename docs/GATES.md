@@ -22,6 +22,8 @@ rules and the shape.
   hand, to see the test fail, and the commit message records it. No plant
   is kept as a standing gate. A test of both sides of a boundary, or a
   byte-for-byte compare that names the first differing line, needs none.
+  A standing test's own program or fault (a unit test's input, a lint's
+  self-check) is a pin, never a plant.
 - **No held counts** of lint findings.
 - **Wall time is the budget.** Anything slower than the set runs by its own
   script, on purpose, when what it guards has changed.
@@ -34,7 +36,7 @@ rules and the shape.
    lowering_facts/ and their own encoder; lowering_facts/ names only the
    front end and the middle (docs/ARCHITECTURE.md).
 2. **Tests**: `dune test` (the support library, the compiler, the middle,
-   the VM, the backends' plants), then the lints: names, stack safety,
+   the VM, the backends' pins), then the lints: names, stack safety,
    scans in walks, product purity, and no comments in OCaml.
 3. **Oracle compares**: every layer held to its oracles (oracles/README.md),
    byte for byte: the front end's trees, tokens and tree invariants, the cut

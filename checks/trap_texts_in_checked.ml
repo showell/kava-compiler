@@ -149,7 +149,7 @@ let is_store_target (source_lines : string array) l c : bool =
       let rest = String.trim (String.sub row (j + 1) (n - j - 1)) in
       String.length rest >= 1 && rest.[0] = '=' && not (String.length rest >= 2 && rest.[1] = '=')
 
-let plant_line_fault ~file ~source line =
+let pin_line_fault ~file ~source line =
   let fault why = Some (why ^ ": " ^ line) in
   let prefix = "kava: " in
   if is_stop line then None
@@ -202,8 +202,8 @@ let plant_line_fault ~file ~source line =
                   if not (at_place "Array") then fault "its `Array` isn't at its place" else None
               | _ -> fault "neither an integer's trap, a conversion's, an item's, a Map's nor an array's length")
 
-let plant_traps folder =
-  let plants = ref 0 and held = ref 0 in
+let pin_traps folder =
+  let pins = ref 0 and held = ref 0 in
   if Sys.file_exists folder then
     List.iter
       (fun path ->
@@ -211,21 +211,21 @@ let plant_traps folder =
         if Sys.file_exists run then
           let printed = List.filter (fun line -> String.starts_with ~prefix:"kava: " line && not (is_stop line)) (String.split_on_char '\n' (read run)) in
           if printed <> [] then begin
-            incr plants;
-            let faults = List.filter_map (plant_line_fault ~file:(Filename.basename path) ~source:(Corpus.read_source path)) printed in
+            incr pins;
+            let faults = List.filter_map (pin_line_fault ~file:(Filename.basename path) ~source:(Corpus.read_source path)) printed in
             if faults = [] then incr held else differ path (String.concat " / " faults)
           end)
       (Corpus.programs folder ~marker:".wasm-run");
-  Printf.sprintf "plant traps: %d of %d plants that trap print a line in kava's trap form, its operation the source's at its place" !held !plants
+  Printf.sprintf "pin traps: %d of %d pins that trap print a line in kava's trap form, its operation the source's at its place" !held !pins
 
 let () =
   match Sys.argv with
   | [| _; checked_folder; runs_folder |] ->
     let texts = checked_builds checked_folder in
     let runs = trap_runs runs_folder in
-    let plants = plant_traps runs_folder in
+    let pins = pin_traps runs_folder in
     let differing = List.rev !differing in
-    Printf.printf "%s; %d differ\n%s\n%s\n" texts (List.length differing) runs plants;
+    Printf.printf "%s; %d differ\n%s\n%s\n" texts (List.length differing) runs pins;
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->

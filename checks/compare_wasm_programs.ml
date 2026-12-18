@@ -190,7 +190,7 @@ let () =
                  let name = Filename.chop_suffix (Filename.basename source) ".kava" in
                  if calls = "" then begin
                    incr pages_differ;
-                   Printf.printf "DIFFER %s: a plant with exports has no `// export-calls-json:` line\n" source
+                   Printf.printf "DIFFER %s: a pin with exports has no `// export-calls-json:` line\n" source
                  end
                  else
                    match page_written ~output ~pages ~name ~calls ~exports ~keep source compiled with

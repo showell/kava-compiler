@@ -28,12 +28,12 @@ let shape_of name n =
   match List.assoc_opt name shapes with Some make -> make n | None -> failwith ("growth_counted: no shape " ^ name ^ "; " ^ probes)
 
 let analysed text =
-  match Wasm_lowering.Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+  match Wasm_lowering.Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
   | Ok (read, facts, _) -> (read, facts)
   | Error why -> failwith ("growth_counted: the program stopped: " ^ why)
 
 let read_of text =
-  match Kava_program.read ~file:"plant.kava" text with
+  match Kava_program.read ~file:"pin.kava" text with
   | Ok read -> read
   | Error (refusal : Refusal.t) -> failwith ("growth_counted: kava refused the program: " ^ refusal.why)
 
@@ -110,7 +110,7 @@ let prepared spec =
       let read = read_of (shape_of shape n) in
       ( nothing,
         fun () ->
-          match Wasm_lowering.Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Wasm_backend.Strings_runtime.Listing read with
+          match Wasm_lowering.Program_module.module_of_read ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Wasm_backend.Strings_runtime.Listing read with
           | Ok (m, _, _) -> ignore (Wasm_backend.Encode.module_bytes m : string)
           | Error refusal -> failwith ("growth_counted: the wasm lowering refused: " ^ refusal.what) )
     | [ (("x86" | "x86-uninlined") as backend); shape ] ->
@@ -118,7 +118,7 @@ let prepared spec =
       let limits = if backend = "x86" then X86_lowering.Program_executable.inlining_limits else X86_lowering.Program_executable.inliner_off in
       ( nothing,
         fun () ->
-          match X86_lowering.Program_executable.limited ~limits ~file:"plant.kava" read with
+          match X86_lowering.Program_executable.limited ~limits ~file:"pin.kava" read with
           | Compiled _ -> ()
           | Kava_refused why -> failwith ("growth_counted: kava refused: " ^ why)
           | Lowering_refused refusal -> failwith ("growth_counted: the x86 lowering refused: " ^ refusal.what) )

@@ -1,11 +1,11 @@
 open Harness
 
 let ran ?heap_cap ?poison ?(arguments = []) text =
-  match X86_lowering.Program_executable.compiled ?heap_cap ?poison ~file:"plant.kava" text with
+  match X86_lowering.Program_executable.compiled ?heap_cap ?poison ~file:"pin.kava" text with
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
   | Compiled { bytes; _ } ->
-      let exe = Filename.temp_file "x86-plant" "" in
+      let exe = Filename.temp_file "x86-pin" "" in
       Sys.remove exe;
       Out_channel.with_open_gen [ Open_wronly; Open_creat; Open_excl; Open_binary ] 0o755 exe (fun o -> output_string o bytes);
       let out = exe ^ ".out" in
@@ -45,18 +45,18 @@ let () =
   same "arrays: addInto, for-of, booleans, growth, join" (ran "function addInto(a: i64[], b: i64[]): void {\n  let carry: i64 = 0;\n  for (let i: i64 = 0; i < b.length; i++) {\n    const s: i64 = a[i] + b[i] + carry;\n    carry = s >= 10 ? 1 : 0;\n    a[i] = s - carry * 10;\n  }\n  if (carry > 0) a.push(carry);\n}\nfunction digits(a: i64[]): string {\n  const out: string[] = [];\n  for (const d of a) out.push(\"\" + d);\n  return out.join(\"\");\n}\nfunction main(): void {\n  let lo: i64[] = [9, 9];\n  let hi: i64[] = [1, 0];\n  addInto(lo, hi);\n  console.log(digits(lo), lo.length);\n  const flags: boolean[] = [true, false];\n  flags.push(true);\n  flags[3] = false;\n  let n: i64 = 0;\n  for (const f of flags) if (f) n++;\n  console.log(n, flags.length, flags[2], flags[3]);\n  const grow: i64[] = [];\n  for (let k: i64 = 0; k < 20; k++) grow.push(k * k);\n  let sum: i64 = 0;\n  for (const g of grow) sum += g;\n  console.log(sum, grow[19], grow.length);\n  const words: string[] = [\"a\", \"é\", \"😀\"];\n  words[1] = \"b\";\n  console.log(words.join(\"-\"), words.join(\"\"), words.length);\n}\nmain();\n") "001 3\n2 4 true false\n2470 361 20\na-b-😀 ab😀 3\n[exit 0]";
   same "an item read past the length traps"
     (ran "const xs: i64[] = [1, 2];\nconsole.log(xs[1]);\nconsole.log(xs[2]);")
-    "2\nkava: item read outside the array: `[]` (plant.kava, line 3, column 15)\n[exit 1]";
+    "2\nkava: item read outside the array: `[]` (pin.kava, line 3, column 15)\n[exit 1]";
   same "an item stored past the length traps; at the length it appends"
     (ran "const xs: i64[] = [1];\nxs[1] = 5;\nconsole.log(xs.length, xs[1]);\nxs[3] = 7;")
-    "2 5\nkava: item stored outside the array: `[]` (plant.kava, line 4, column 3)\n[exit 1]"
+    "2 5\nkava: item stored outside the array: `[]` (pin.kava, line 4, column 3)\n[exit 1]"
 
 let () =
   let number = "const N: i32 = 7;\nconst n: i64 = process.argv.length > 2 ? toI32(Number(process.argv[2])) | 0 : N;\nconsole.log(\"n\", n);\n" in
   let said arguments = ran ~arguments number in
   same "Number(s): digits, a sign, spaces, empty, none" (String.concat "|" (List.map said [ [ "42" ]; [ " -7 " ]; [ "" ]; [ "+3" ]; [ "-0" ]; [] ])) "n 42\n[exit 0]|n -7\n[exit 0]|n 0\n[exit 0]|n 3\n[exit 0]|n 0\n[exit 0]|n 7\n[exit 0]";
-  same "toI32 of a Number past i32 traps, its value printed" (said [ "3000000000" ]) "kava: toI32 of 3000000000 traps: no i32 holds it (plant.kava, line 2, column 42)\n[exit 1]";
+  same "toI32 of a Number past i32 traps, its value printed" (said [ "3000000000" ]) "kava: toI32 of 3000000000 traps: no i32 holds it (pin.kava, line 2, column 42)\n[exit 1]";
   same "Number of text outside the grammar stops with kava's text" (said [ "1e3" ]) (Stop_texts.number_of_text ^ "\n[exit 1]");
-  same "near miss: fifteen digits read, sixteen stop" (String.concat "|" (List.map said [ [ "123456789012345" ]; [ "1234567890123456" ] ])) ("kava: toI32 of 123456789012345 traps: no i32 holds it (plant.kava, line 2, column 42)\n[exit 1]|" ^ Stop_texts.number_of_text ^ "\n[exit 1]");
+  same "near miss: fifteen digits read, sixteen stop" (String.concat "|" (List.map said [ [ "123456789012345" ]; [ "1234567890123456" ] ])) ("kava: toI32 of 123456789012345 traps: no i32 holds it (pin.kava, line 2, column 42)\n[exit 1]|" ^ Stop_texts.number_of_text ^ "\n[exit 1]");
   same "a string's slice" (ran "function main(): void {\n  const s: string = \"hello world\";\n  const n: i64 = s.length;\n  console.log(s.slice(0, 5), s.slice(6, n), s.slice(-5, n), s.slice(3, 1) + \"|\", s.slice(-100, 100));\n  const u: string = \"aé😀b\";\n  const m: i64 = u.length;\n  console.log(u.slice(0, 2), u.slice(2, 4), u.slice(1, m), u.slice(4, 5), u.slice(m - 1, m));\n  const digits: string = \"354224848179261915075\";\n  const d: i64 = digits.length;\n  console.log(digits.slice(d - 12, d), digits.slice(0, 20));\n  console.log(u.slice(0, 3));\n}\nmain();\n")
     ("hello world world | hello world\naé 😀 é😀b b b\n179261915075 35422484817926191507\n" ^ Stop_texts.slice_inside_pair ^ "\n[exit 1]")
 ;
@@ -73,10 +73,10 @@ let () =
     "6 1 3 6 3\n10 4 10\n[exit 0]";
   same "a span past a's length: the checked copy traps at the item"
     (span "const c: i64[] = [5];\nconsole.log(f(c, b, 2, 0));\n")
-    "6 1 3 6 3\n10 4 10\nkava: item read outside the array: `[]` (plant.kava, line 4, column 14)\n[exit 1]";
+    "6 1 3 6 3\n10 4 10\nkava: item read outside the array: `[]` (pin.kava, line 4, column 14)\n[exit 1]";
   same "a span from below 0: the checked copy traps at the item"
     (span "console.log(f(a, b, 2, -1));\n")
-    "6 1 3 6 3\n10 4 10\nkava: item read outside the array: `[]` (plant.kava, line 4, column 14)\n[exit 1]"
+    "6 1 3 6 3\n10 4 10\nkava: item read outside the array: `[]` (pin.kava, line 4, column 14)\n[exit 1]"
 
 let () =
   same "numbers: arithmetic, comparisons, truth, items, NaN and -0"
@@ -94,13 +94,13 @@ let () =
   same "toI32 and toI64 of numbers no integer type holds: each trap writes the number's text"
     (String.concat "|" [ trapped "toI32" "1.5"; trapped "toI32" "NaN"; trapped "toI32" "-2147483649"; trapped "toI32" "Infinity"; trapped "toI64" "9007199254740992"; trapped "toI64" "-1e300"; trapped "toI32" "2147483647.5" ])
     (String.concat "|"
-       [ "kava: toI32 of 1.5 traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]";
-         "kava: toI32 of NaN traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]";
-         "kava: toI32 of -2147483649 traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]";
-         "kava: toI32 of Infinity traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]";
-         "kava: toI64 of 9007199254740992 traps: no i64 holds it (plant.kava, line 2, column 13)\n[exit 1]";
-         "kava: toI64 of -1e+300 traps: no i64 holds it (plant.kava, line 2, column 13)\n[exit 1]";
-         "kava: toI32 of 2147483647.5 traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]" ])
+       [ "kava: toI32 of 1.5 traps: no i32 holds it (pin.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI32 of NaN traps: no i32 holds it (pin.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI32 of -2147483649 traps: no i32 holds it (pin.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI32 of Infinity traps: no i32 holds it (pin.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI64 of 9007199254740992 traps: no i64 holds it (pin.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI64 of -1e+300 traps: no i64 holds it (pin.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI32 of 2147483647.5 traps: no i32 holds it (pin.kava, line 2, column 13)\n[exit 1]" ])
 
 let () =
   same "Math of numbers: the roundings, abs, min, max and sqrt at their edges"
@@ -216,7 +216,7 @@ let () =
     "0 -1 1 -1\n[exit 0]";
   same "a remainder by 0 traps with its message"
     (ran "let a: i64 = 5;\nlet b: i64 = 0;\nconsole.log(\"before\");\nconsole.log(a % b);")
-    "before\nkava: i64 remainder by zero: `%` (plant.kava, line 4, column 15)\n[exit 1]";
+    "before\nkava: i64 remainder by zero: `%` (pin.kava, line 4, column 15)\n[exit 1]";
   same "the bitwise operators on 32-bit words, a shift count's low 5 bits"
     (ran "let p: i32 = -8;\nlet k: i32 = 33;\nconsole.log(p >> 1, p >>> 28, p << 2, ~p, p & 5, p | 1, p ^ 3, p << k, p >>> 0);")
     "-4 15 -32 7 0 -7 -5 -16 4294967288\n[exit 0]";
@@ -227,14 +227,14 @@ let () =
     (ran "let x: i64 = 5;\nx -= ++x;\nlet y: i64 = 5;\ny += ++y;\nlet z: i32 = 12;\nz &= ++z;\nlet w: i64 = 3;\nw *= ++w;\nconsole.log(x, y, z, w);")
     "-1 11 12 12\n[exit 0]";
   same "for (;;) {}, a cycle of empty blocks: compiles (it runs forever)"
-    (match X86_lowering.Program_executable.compiled ~file:"plant.kava" "let i: i64 = 0;\nconsole.log(i);\nfor (;;) {}" with
+    (match X86_lowering.Program_executable.compiled ~file:"pin.kava" "let i: i64 = 0;\nconsole.log(i);\nfor (;;) {}" with
      | Compiled _ -> "compiled"
      | Kava_refused why -> "kava refused: " ^ why
      | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
      | exception Failure why -> why)
     "compiled";
   same "near miss: while (true) {}, its header a constant's branch: compiles"
-    (match X86_lowering.Program_executable.compiled ~file:"plant.kava" "let i: i64 = 0;\nconsole.log(i);\nwhile (true) {}" with
+    (match X86_lowering.Program_executable.compiled ~file:"pin.kava" "let i: i64 = 0;\nconsole.log(i);\nwhile (true) {}" with
      | Compiled _ -> "compiled"
      | Kava_refused why -> "kava refused: " ^ why
      | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
@@ -265,7 +265,7 @@ let () =
     "3 4\n[exit 0]";
   same "an i64 product past 2^53 traps (the machine's overflow or the range)"
     (ran "let a: i64 = 4294967296;\nlet b: i64 = 4294967296;\nconsole.log(a * 2);\nconsole.log(a * b);")
-    "8589934592\nkava: i64 overflow: `*` (plant.kava, line 4, column 15)\n[exit 1]";
+    "8589934592\nkava: i64 overflow: `*` (pin.kava, line 4, column 15)\n[exit 1]";
   same "a function with a string parameter prints it" (ran "function f(s: string): void { console.log(s); }\nf(\"a\");") "a\n[exit 0]";
   same "refused: a function with a number parameter"
     (refused_with "function f(x: Map<string, i64>): void { console.log(x.size); }\nf(new Map());" "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3)")
@@ -321,7 +321,7 @@ let () =
     "7 false\n10 true\n[exit 0]";
   same "a trap in a function: its message and place, stdout before it"
     (ran "function square(x: i64): i64 {\n  return x * x;\n}\nconsole.log(square(3));\nconsole.log(square(4294967296));")
-    "9\nkava: i64 overflow: `*` (plant.kava, line 2, column 12)\n[exit 1]";
+    "9\nkava: i64 overflow: `*` (pin.kava, line 2, column 12)\n[exit 1]";
   same "a number's text (X3 step 8): console.log's -0, String's and a piece's 0"
     (ran "let z: number = 1.5;\nconst m: number = -0;\nconsole.log(z, -z, 0.1 + 0.2, z * 1e21, m, String(m) + \"|\", \"n\" + m, 1 / m, z / 0 - z / 0);")
     "1.5 -1.5 0.30000000000000004 1.5e+21 -0 0| n0 -Infinity NaN\n[exit 0]";
@@ -333,15 +333,15 @@ let () =
     "-3 -3 -4 -4 -4 3 0\n[exit 0]";
   same "an i32's -2^31 / -1 traps with the quotient's overflow (no fault)"
     (ran "let a: i32 = -2147483648;\nlet b: i32 = -1;\nconsole.log(divTrunc(a, 2));\nconsole.log(divFloor(a, b));")
-    "-1073741824\nkava: i32 overflow: `divFloor` (plant.kava, line 4, column 13)\n[exit 1]";
+    "-1073741824\nkava: i32 overflow: `divFloor` (pin.kava, line 4, column 13)\n[exit 1]";
   same "a divisor of 0 traps with the division's message"
     (ran "let a: i64 = 7;\nlet b: i64 = 0;\nconsole.log(divTrunc(a, b));")
-    "kava: i64 division by zero: `divTrunc` (plant.kava, line 3, column 13)\n[exit 1]";
+    "kava: i64 division by zero: `divTrunc` (pin.kava, line 3, column 13)\n[exit 1]";
   same "Math's integer methods: min, max, abs, the roundings, imul"
     (ran "let a: i64 = -5;\nlet b: i32 = 65537;\nconsole.log(Math.min(3, a), Math.max(Math.max(3, a), 9), Math.abs(a), Math.abs(-a), Math.floor(a), Math.imul(b, b), Math.imul(b, 3));")
     "-5 9 5 5 -5 131073 196611\n[exit 0]";
   same "Math.abs of an i32's -2^31 traps (it leaves i32)"
-    (ran "let a: i32 = -2147483648;\nconsole.log(Math.abs(a));") "kava: i32 overflow: `Math.abs` (plant.kava, line 2, column 13)\n[exit 1]";
+    (ran "let a: i32 = -2147483648;\nconsole.log(Math.abs(a));") "kava: i32 overflow: `Math.abs` (pin.kava, line 2, column 13)\n[exit 1]";
   same "wrapI32 of an integer: its low word, sign-extended"
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nconsole.log(wrapI32(a), wrapI32(b));") "1 -2147483648\n[exit 0]";
   same "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(wrapI32(z));" "wrapI32 of a number (f64) (X3)")
@@ -355,7 +355,7 @@ let () =
     (refused_with "let a: i64 = 7;\nconsole.log(Math.sign(a));" "Math.sign") "not compiled yet: Math.sign";
   same "toI32 of an i64 narrows it, checked; past i32 its value printed"
     (ran "let a: i64 = 7;\nlet b: i64 = 3000000000;\nconsole.log(toI32(a));\nconsole.log(toI32(b));")
-    "7\nkava: toI32 of 3000000000 traps: no i32 holds it (plant.kava, line 4, column 13)\n[exit 1]";
+    "7\nkava: toI32 of 3000000000 traps: no i32 holds it (pin.kava, line 4, column 13)\n[exit 1]";
   same "a string binding prints" (ran "let s: string = \"a\";\nconsole.log(s);") "a\n[exit 0]";
   same "near miss: a string literal printed" (ran "let one: i64 = 1;\nconsole.log(\"a\", one, true);") "a 1 true\n[exit 0]";
   same "a function's string result prints" (ran "function s(): string { return \"a\"; }\nconsole.log(s());") "a\n[exit 0]";
@@ -369,7 +369,7 @@ let () =
   same "near miss: the void call as a statement of its own" (ran "function a(): void { console.log(\"a\"); }\na();") "a\n[exit 0]";
   same "a trap 50 frames deep: its message and place, the frames never unwound"
     (ran "function down(n: i64, x: i64): i64 {\n  if (n === 0) return x * x;\n  return down(n - 1, x) + 1;\n}\nconsole.log(down(3, 3));\nconsole.log(down(50, 4294967296));")
-    "12\nkava: i64 overflow: `*` (plant.kava, line 2, column 25)\n[exit 1]";
+    "12\nkava: i64 overflow: `*` (pin.kava, line 2, column 25)\n[exit 1]";
   same "calls inside a call's arguments, one among its stack arguments"
     (ran
        "function g(x: i64): i64 { return x * 3; }\nfunction h(y: i64): i64 { return y - 7; }\nfunction f(a: i64, b: i64): i64 { return a * 1000 + b; }\n\
@@ -386,7 +386,7 @@ let () =
     (ran "function f(a: i64, b: i64): i64 { return a * 1000 + b; }\nconsole.log(f(f(f(1, 2), f(3, 4)), f(f(5, 6), f(7, 8))));") "1010017008\n[exit 0]";
   same "a trap in an inlined copy: its function's message and place"
     (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 40; i++) { v = step(v); }\nconsole.log(v);")
-    "kava: i64 overflow: `*` (plant.kava, line 2, column 12)\n[exit 1]";
+    "kava: i64 overflow: `*` (pin.kava, line 2, column 12)\n[exit 1]";
   same "near miss: the loop short of the range" (ran "function step(x: i64): i64 {\n  return x * 3;\n}\nlet v: i64 = 1;\nfor (let i: i64 = 0; i < 30; i++) { v = step(v); }\nconsole.log(v);") "205891132094649\n[exit 0]";
   same "a boolean top-level constant, read as its literal (and so a Constant argument of a copy)"
     (ran "const on: boolean = true;\nfunction pick(b: boolean, x: i64): i64 { return b ? x : 0; }\nconsole.log(on, pick(on, 5), pick(false, 5));") "true 5 0\n[exit 0]";
@@ -398,7 +398,7 @@ let () =
   same "a function named _start compiles: the entry's symbol holds a `.` (Elf.entry), so no kava name meets it"
     (ran "function _start(n: i64): i64 { return n + 1; }\nconsole.log(_start(41));") "42\n[exit 0]";
   let named_by_a_function text =
-    match Middle.Kava_program.read ~file:"plant.kava" text with
+    match Middle.Kava_program.read ~file:"pin.kava" text with
     | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
     | Ok read ->
         let facts = Lowering_facts.Program_facts.of_read ~exports:[] ~keep:[] read in
@@ -421,7 +421,7 @@ let () =
     "r s w";
   same "near miss: no function names one" (named_by_a_function "let own: i64 = 4;\nfunction f(): void { console.log(1); }\nf();\nown++;\nconsole.log(own);") "";
   let results text =
-    match Middle.Kava_program.read ~file:"plant.kava" text with
+    match Middle.Kava_program.read ~file:"pin.kava" text with
     | Error (refusal : Middle.Refusal.t) -> "kava refused: " ^ refusal.why
     | Ok read ->
         let facts = Lowering_facts.Program_facts.of_read ~exports:[] ~keep:[] read in

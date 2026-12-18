@@ -18,7 +18,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The tree invariants' rules (tree_invariants.ml), a library so the unit
-; tests (test/test_middle.ml) can plant a fault each rule must catch.
+; tests (test/test_middle.ml) can pin a fault each rule must catch.
 (library
  (name tree_invariants)
  (modules tree_invariants)

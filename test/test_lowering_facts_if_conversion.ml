@@ -4,7 +4,7 @@ open Wasm_backend
 open Wasm_lowering
 
 let shape text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> (
       match List.find_opt (fun (code : Wasm_module.code) -> code.code_name = Some "f") c.wasm.codes with
       | None -> "no f"
@@ -19,14 +19,14 @@ let shape text =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
-let plant ?(before = "") answer body =
+let pin ?(before = "") answer body =
   before ^ "function g(): i64 { console.log(\"g\"); return 7; }\n"
   ^ "function f(t: boolean, x: i64, y: i64, a: number, b: number, xs: i64[], s: string, bs: boolean[]): " ^ answer ^ " {\n" ^ body ^ "\n}\n"
   ^ "function main(): void { console.log(f(xs0() > 1, 3, 4, 1.5, 2.5, [1, 9, 4], \"a\", [true, false])); }\n"
   ^ "function xs0(): i64 { return 2; }\nmain();"
 
 let planned_with ~light_truths text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+  match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, _) -> (
       let graph = Lowering_facts.Call_graph.of_program facts read.compilers_tree in
@@ -35,7 +35,7 @@ let planned_with ~light_truths text =
       let products = Lowering_facts.Small_products.of_statements ranges read.compilers_tree.statements in
       let census =
         Lowering_facts.Trap_census.census_of_traps
-          ~messages:(Middle.Trap_texts.messages ~file:"plant.kava" read.typed.ruled.owned.reader.tokens)
+          ~messages:(Middle.Trap_texts.messages ~file:"pin.kava" read.typed.ruled.owned.reader.tokens)
           ~products ~ranges read.program_traps
       in
       let found = ref None in
@@ -55,106 +55,106 @@ let planned_with ~light_truths text =
           | Combined -> "Combined"
           | Guarded_read -> "Guarded_read"))
 
-let logical_plant =
+let logical_pin =
   "function f(b: boolean, n: number): boolean { return b && !n; }\nfunction main(): void { console.log(f(true, 0.5)); }\nmain();"
 
 let none = "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 0"
 
 let () =
   same "two locals: a select"
-    (shape (plant "i64" "return t ? x : y;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "return t ? x : y;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: an arm calls: a branch"
-    (shape (plant "i64" "return t ? g() : y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "return t ? g() : y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: an arm reads an item (its bounds check): a branch"
-    (shape (plant "i64" "return t ? xs[5] : y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "return t ? xs[5] : y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "an integer's 1 and 0: the test widened"
-    (shape (plant "i64" "return x >= y ? 1 : 0;")) "select 0, if 0, extend 1, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "return x >= y ? 1 : 0;")) "select 0, if 0, extend 1, convert 0, eqz 0, and 0, or 0";
   same "an integer's 0 and 1: the test negated, widened"
-    (shape (plant "i64" "return x >= y ? 0 : 1;")) "select 0, if 0, extend 1, convert 0, eqz 1, and 0, or 0";
+    (shape (pin "i64" "return x >= y ? 0 : 1;")) "select 0, if 0, extend 1, convert 0, eqz 1, and 0, or 0";
   same "a number's 1 and 0: the test converted"
-    (shape (plant "number" "return a < b ? 1 : 0;")) "select 0, if 0, extend 0, convert 1, eqz 0, and 0, or 0";
+    (shape (pin "number" "return a < b ? 1 : 0;")) "select 0, if 0, extend 0, convert 1, eqz 0, and 0, or 0";
   same "a boolean's true and false: the test itself"
-    (shape (plant "boolean" "return x < y ? true : false;")) none;
+    (shape (pin "boolean" "return x < y ? true : false;")) none;
   same "near miss: 2 and 0 are no test's: a select"
-    (shape (plant "i64" "return x >= y ? 2 : 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "return x >= y ? 2 : 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: an integer sum (its overflow check): a branch"
-    (shape (plant "i64" "return t ? x + 1 : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "return t ? x + 1 : 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a sum Range_facts proves (its check elided, Trap_census.is_written): a select"
-    (shape (plant "i64" "const c: i64 = 5; return t ? c + 1 : y;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "const c: i64 = 5; return t ? c + 1 : y;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "an i64's negation (its check elided, Trap_census.is_written): a select"
-    (shape (plant "i64" "return t ? -x : 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "return t ? -x : 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: an i32's negation (its check): a branch"
-    (shape (plant ~before:"function h(k: i32, t: boolean): i32 { return t ? -k : 0; }\n" "i64" "return toI64(h(2, t));")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin ~before:"function h(k: i32, t: boolean): i32 { return t ? -k : 0; }\n" "i64" "return toI64(h(2, t));")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: a sum inside a product (the inner check): a branch"
-    (shape (plant "i64" "return t ? (x + y) * 2 : 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "return t ? (x + y) * 2 : 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a product of numbers: a select"
-    (shape (plant "number" "return t ? a * 2.5 : b;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "number" "return t ? a * 2.5 : b;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a product Small_products bounds (its check elided): a select"
-    (shape (plant ~before:"const BASE: i64 = 10000000;\n" "i64" "let c: i64 = 0; c = t ? 1 : 0; return t ? c * BASE : y;"))
+    (shape (pin ~before:"const BASE: i64 = 10000000;\n" "i64" "let c: i64 = 0; c = t ? 1 : 0; return t ? c * BASE : y;"))
     "select 1, if 0, extend 1, convert 0, eqz 0, and 0, or 0";
   same "an integer beside a number: a select, the integer widened"
-    (shape (plant "i64" "console.log(t ? x : 0.5); return 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "console.log(t ? x : 0.5); return 0;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a comparison and false: a select of booleans"
-    (shape (plant "boolean" "return t ? x < y : false;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "boolean" "return t ? x < y : false;")) "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: strings: a branch"
-    (shape (plant "string" "return t ? s : \"b\";")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "string" "return t ? s : \"b\";")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: past the instruction budget: a branch"
-    (shape (plant "number" "return t ? a * b * a * b - a : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "number" "return t ? a * b * a * b - a : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "an inlined copy's constant parameter as an arm: a select in f"
-    (shape (plant ~before:"function h(k: i64, z: i64): i64 { return z > 3 ? k : z; }\n" "i64" "return h(5, x);"))
+    (shape (pin ~before:"function h(k: i64, z: i64): i64 { return z > 3 ? k : z; }\n" "i64" "return h(5, x);"))
     "select 1, if 0, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: a division (another lane's): a branch"
-    (shape (plant "number" "return t ? a / b : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "number" "return t ? a / b : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "&& of a light right side: i32.and"
-    (shape (plant "boolean" "return t && x === 0;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 1, or 0";
+    (shape (pin "boolean" "return t && x === 0;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 1, or 0";
   same "|| of a light right side: i32.or"
-    (shape (plant "boolean" "return t || x < y;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 1";
+    (shape (pin "boolean" "return t || x < y;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 1";
   same "&& of a boolean item at a literal index: the guarded read"
-    (shape (plant "boolean" "return t && bs[1];")) "select 1, if 1, extend 0, convert 0, eqz 0, and 2, or 0";
+    (shape (pin "boolean" "return t && bs[1];")) "select 1, if 1, extend 0, convert 0, eqz 0, and 2, or 0";
   same "near miss: && whose right side calls: a branch"
-    (shape (plant "boolean" "return t && g() > 1;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "boolean" "return t && g() > 1;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: && whose right side compares strings (a runtime call): a branch"
-    (shape (plant "boolean" "return t && s === \"a\";")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "boolean" "return t && s === \"a\";")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: && whose right side's remainder could trap: a branch"
-    (shape (plant "boolean" "return y !== 0 && x % y === 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "boolean" "return y !== 0 && x % y === 0;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
   same "|| on a boolean item, its right side light: i32.or after the item's check"
-    (shape (plant "boolean" "return bs[0] || x < y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 1";
+    (shape (pin "boolean" "return bs[0] || x < y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 1";
   same "nested: a || b && c, its right side a logical: a branch outside, i32.and inside"
-    (shape (plant "boolean" "return t || x < y && y < 9;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 1, or 0";
+    (shape (pin "boolean" "return t || x < y && y < 9;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 1, or 0";
   same "! of an integer as an arm: a select"
-    (shape (plant "boolean" "return t ? !x : false;")) "select 1, if 0, extend 0, convert 0, eqz 1, and 0, or 0";
+    (shape (pin "boolean" "return t ? !x : false;")) "select 1, if 0, extend 0, convert 0, eqz 1, and 0, or 0";
   same "near miss: ! of a number (its truth past the budget): a branch"
-    (shape (plant "boolean" "return t && !a;")) "select 0, if 1, extend 0, convert 0, eqz 1, and 1, or 0";
+    (shape (pin "boolean" "return t && !a;")) "select 0, if 1, extend 0, convert 0, eqz 1, and 1, or 0";
   same "near miss: a bitwise arm (not light: it lowers past the budget): a branch"
-    (shape (plant "i32" "const p: i32 = 3; const q: i32 = 5; return t ? p & q : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 1, or 0";
+    (shape (pin "i32" "const p: i32 = 3; const q: i32 = 5; return t ? p & q : 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 1, or 0";
   same "near miss: a logical's right side past the budget: rewound into a branch"
-    (shape (plant "boolean" "return t && a * b * a * b - a > 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "boolean" "return t && a * b * a * b - a > 0;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a record's field || a light right side: i32.or"
-    (shape (plant ~before:"type Cell = { on: boolean, size: i64 };\n" "boolean" "const c: Cell = { on: t, size: x }; return c.on || x > 1;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 1";
+    (shape (pin ~before:"type Cell = { on: boolean, size: i64 };\n" "boolean" "const c: Cell = { on: t, size: x }; return c.on || x > 1;")) "select 0, if 0, extend 0, convert 0, eqz 0, and 0, or 1";
   same "&& of a boolean item at a local index: the guarded read (one if, its cold trap; the address a select)"
-    (shape (plant "boolean" "return t && bs[x];")) "select 1, if 1, extend 0, convert 0, eqz 0, and 2, or 0";
+    (shape (pin "boolean" "return t && bs[x];")) "select 1, if 1, extend 0, convert 0, eqz 0, and 2, or 0";
   same "near miss: || of a boolean item: a branch"
-    (shape (plant "boolean" "return t || bs[x];")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "boolean" "return t || bs[x];")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: && of an item at a computed index: a branch"
-    (shape (plant "boolean" "return t && bs[x + 1];")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "boolean" "return t && bs[x + 1];")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: && of an integer item: a branch"
-    (shape (plant "boolean" "return t && xs[x] > 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "boolean" "return t && xs[x] > 0;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "if (c) y++, y a parameter: y + c, the step's check"
-    (shape (plant "i64" "if (t) y++; return y;")) "select 0, if 1, extend 1, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "if (t) y++; return y;")) "select 0, if 1, extend 1, convert 0, eqz 0, and 0, or 0";
   same "near miss: if (c) y++ with an else: a branch"
-    (shape (plant "i64" "if (t) y++; else x++; return y;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "if (t) y++; else x++; return y;")) "select 0, if 3, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: if (c) { y++ } in a block: a branch"
-    (shape (plant "i64" "if (t) { y++; } return y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "if (t) { y++; } return y;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "if (c) y++, c a call: c first, then y + c"
-    (shape (plant "i64" "if (g() > 1) y++; return y;")) "select 0, if 1, extend 1, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "if (g() > 1) y++; return y;")) "select 0, if 1, extend 1, convert 0, eqz 0, and 0, or 0";
   same "if (c) y++, c reading an item (its check): y + c"
-    (shape (plant "i64" "if (bs[x]) y++; return y;")) "select 0, if 2, extend 1, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "if (bs[x]) y++; return y;")) "select 0, if 2, extend 1, convert 0, eqz 0, and 0, or 0";
   same "near miss: if (c) z++, z a number: a branch"
-    (shape (plant "i64" "let z: number = -0; if (t) z++; console.log(z); return y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin "i64" "let z: number = -0; if (t) z++; console.log(z); return y;")) "select 0, if 1, extend 0, convert 0, eqz 0, and 0, or 0";
   same "near miss: if (c) total++, total a top-level binding: a branch"
-    (shape (plant ~before:"let total: i64 = 0;\n" "i64" "if (t) total++; return total;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
+    (shape (pin ~before:"let total: i64 = 0;\n" "i64" "if (t) total++; return total;")) "select 0, if 2, extend 0, convert 0, eqz 0, and 0, or 0";
   same "a budget with every truth light (x86's kind of budget): b && !n Combined"
-    (planned_with ~light_truths:(fun _ -> true) logical_plant) "Combined";
+    (planned_with ~light_truths:(fun _ -> true) logical_pin) "Combined";
   same "near miss: wasm's budget, a number's truth not light: b && !n a Branch"
-    (planned_with ~light_truths:Converted_spans.budget.light_truths logical_plant) "Branch";
+    (planned_with ~light_truths:Converted_spans.budget.light_truths logical_pin) "Branch";
   finish "LOWERING FACTS IF CONVERSION"

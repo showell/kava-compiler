@@ -1263,42 +1263,42 @@ let () =
   same "a named function expression's typed parameter, read once at its offset"
     (found_of_outcome "const f = function g(own xs: number[]): number {\n  return xs.length;\n};\nown const a = [1];\nconsole.log(f(own a));\n") "found";
   (match Parser.unresolved_program "const f = function g() { return 1; };\n" with
-   | Error _ -> check "the F1 plant's program parses" false
+   | Error _ -> check "the F1 pin's program parses" false
    | Ok tree ->
      check "near miss: the tree as parsed holds no Desugared node at a C1 key"
        (match Tree_invariants.check_operation_keys tree with _ -> true | exception Tree_invariants.Broken _ -> false);
-     let planted_return (s : Ast.statement) : Ast.statement =
+     let pinned_return (s : Ast.statement) : Ast.statement =
        match s with
        | Return (Name (_, _, position) as callee) ->
          Return (Call { callee; arguments = []; position; span = { start_offset = position.offset; end_offset = position.offset + 8 } })
        | other -> other
      in
-     let planted (s : Ast.statement) : Ast.statement =
+     let pinned (s : Ast.statement) : Ast.statement =
        match s with
        | Declare (binding, [ ({ init = Some (Call ({ callee = Function wrapper; _ } as call)); _ } as declarator) ]) ->
-         let wrapper = { wrapper with statements = List.map planted_return wrapper.statements } in
+         let wrapper = { wrapper with statements = List.map pinned_return wrapper.statements } in
          Declare (binding, [ { declarator with init = Some (Call { call with callee = Function wrapper }) } ])
        | other -> other
      in
-     let tree = { tree with statements = List.map planted tree.statements } in
+     let tree = { tree with statements = List.map pinned tree.statements } in
      check "a Desugared call at the Written wrapper call's key breaks F1"
        (match Tree_invariants.check_operation_keys tree with _ -> false | exception Tree_invariants.Broken why -> String.starts_with ~prefix:"F1: a Desugared node at 1:11 is a call at a C1 key" why))
 
-let spans_outcome ?(plant = fun (tree : Ast.program) -> tree) text =
+let spans_outcome ?(pin = fun (tree : Ast.program) -> tree) text =
   match (Parser.unresolved_program text, Lexer.tokens text) with
-  | Ok tree, Ok tokens -> (match Tree_invariants.check_spans tokens (plant tree) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
+  | Ok tree, Ok tokens -> (match Tree_invariants.check_spans tokens (pin tree) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
   | _ -> "no parse"
 
-let binary_end_planted end_offset (tree : Ast.program) : Ast.program =
+let binary_end_pinned end_offset (tree : Ast.program) : Ast.program =
   match tree.statements with
   | Expression (Binary b) :: rest -> { tree with statements = Expression (Binary { b with span = { b.span with end_offset } }) :: rest }
-  | _ -> invalid_arg "binary_end_planted: no Binary first"
+  | _ -> invalid_arg "binary_end_pinned: no Binary first"
 
 let () =
   same "near miss: `a + 1`, as parsed, holds" (spans_outcome "a + 1;\n") "holds";
-  same "`a + 1` with its span ending at `+` breaks F6" (spans_outcome ~plant:(binary_end_planted 3) "a + 1;\n")
+  same "`a + 1` with its span ending at `+` breaks F6" (spans_outcome ~pin:(binary_end_pinned 3) "a + 1;\n")
     "F6: a Binary at 1:3 spans bytes 0 to 3, but its operands and tokens span 0 to 5";
-  same "`(1) + (2 && 3)` with its span ending at `+` breaks F6" (spans_outcome ~plant:(binary_end_planted 5) "(1) + (2 && 3);\n")
+  same "`(1) + (2 && 3)` with its span ending at `+` breaks F6" (spans_outcome ~pin:(binary_end_pinned 5) "(1) + (2 && 3);\n")
     "F6: a Binary at 1:5 spans bytes 0 to 5, but its operands and tokens span 0 to 14";
   same "near miss: `(1) + (2 && 3)`, as parsed, holds" (spans_outcome "(1) + (2 && 3);\n") "holds";
   same "literal and positionless operands at both ends hold"
@@ -1311,10 +1311,10 @@ let () =
   same "400 nested parentheses around a literal hold" (spans_outcome ("x = 0 + " ^ String.make 400 '(' ^ "1" ^ String.make 400 ')' ^ ";\n")) "holds"
 
 let () =
-  let bindings_outcome ?(plant = fun (tree : Ast.program) -> tree) text =
+  let bindings_outcome ?(pin = fun (tree : Ast.program) -> tree) text =
     match Parser.parsed_program text with
     | Ok parsed ->
-      (match Tree_invariants.check_bindings (Resolve.program { parsed with tree = plant parsed.tree } Ast.Core) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
+      (match Tree_invariants.check_bindings (Resolve.program { parsed with tree = pin parsed.tree } Ast.Core) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
     | Error _ -> "no parse"
   in
   let text = "try {\n  f();\n} catch (e) {\n  g(e);\n}\n" in
@@ -1324,7 +1324,7 @@ let () =
     | Try ({ handler = Some clause; _ } as tried) :: rest -> { tree with statements = Try { tried with handler = Some { clause with bound = Option.map (fun (bound, (declared : Ast.scope)) -> (bound, { declared with names = [] })) clause.bound } } :: rest }
     | _ -> invalid_arg "unscoped: no try first"
   in
-  same "a catch clause whose scope lacks its binding's names breaks F7" (bindings_outcome ~plant:unscoped text) "F7: a catch clause at 3:3 has a scope that is not its binding's names";
+  same "a catch clause whose scope lacks its binding's names breaks F7" (bindings_outcome ~pin:unscoped text) "F7: a catch clause at 3:3 has a scope that is not its binding's names";
   (match Parser.parsed_program "{\n  f();\n}\nswitch (x) {\n  case 1:\n    f();\n}\n" with
    | Ok parsed ->
      let resolved = Resolve.program parsed Ast.Core in
@@ -1449,11 +1449,11 @@ let () =
   check "a claim over 30 parameters is measured" (found_of_outcome (claimed 30) = "found");
   ()
 
-let class_table_outcome ?(plant = fun (table : Class_desugaring.class_table) -> table) text =
+let class_table_outcome ?(pin = fun (table : Class_desugaring.class_table) -> table) text =
   match Parser.parsed_program text with
   | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
   | Ok parsed -> (
-    let classes = plant parsed.classes in
+    let classes = pin parsed.classes in
     match Tree_invariants.check_classes parsed.tree classes with
     | exception Tree_invariants.Broken why -> why
     | _ ->
@@ -1522,26 +1522,26 @@ let () =
     "fault: unsupported: `extends` of anything but a class declared above";
   same "no class: an empty table, which holds" (class_table_outcome "const a = 1;\n") "";
   let renamed table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with class_name = "Z" }) table in
-  same "a planted entry with the wrong name breaks F8" (class_table_outcome ~plant:renamed "class A {}\n") "F8: the class at 1:1 (byte 0)'s entry is named `Z`, not its maker's name";
+  same "a pinned entry with the wrong name breaks F8" (class_table_outcome ~pin:renamed "class A {}\n") "F8: the class at 1:1 (byte 0)'s entry is named `Z`, not its maker's name";
   let dropped table = Class_desugaring.Offset_map.remove 0 table in
-  same "a class with no entry breaks F8" (class_table_outcome ~plant:dropped "class A {}\n") "F8: the class at 1:1 (byte 0) has no class table entry";
+  same "a class with no entry breaks F8" (class_table_outcome ~pin:dropped "class A {}\n") "F8: the class at 1:1 (byte 0) has no class table entry";
   let extra table = Class_desugaring.Offset_map.add 99 (Class_desugaring.Offset_map.find 0 table) table in
-  same "an entry with no class breaks F8" (class_table_outcome ~plant:extra "class A {}\n") "F8: the entry for `A` at byte 99 is no class in the tree";
+  same "an entry with no class breaks F8" (class_table_outcome ~pin:extra "class A {}\n") "F8: the entry for `A` at byte 99 is no class in the tree";
   let static_flipped table =
     Class_desugaring.Offset_map.map
       (fun (entry : Class_desugaring.class_entry) -> { entry with own_methods = List.map (fun (own : Class_desugaring.class_method) -> { own with is_static = not own.is_static }) entry.own_methods })
       table
   in
-  same "a method marked static that is not breaks F8" (class_table_outcome ~plant:static_flipped "class A {\n  f() {\n    return 1;\n  }\n}\n") "F8: the class at 1:1 (byte 0)'s static `f` (function 0) is none of the class's own statics in the tree";
+  same "a method marked static that is not breaks F8" (class_table_outcome ~pin:static_flipped "class A {\n  f() {\n    return 1;\n  }\n}\n") "F8: the class at 1:1 (byte 0)'s static `f` (function 0) is none of the class's own statics in the tree";
   let four = "class A {\n  a() {\n    return 1;\n  }\n  b() {\n    return 2;\n  }\n  static s() {\n    return 3;\n  }\n  static t() {\n    return 4;\n  }\n}\n" in
-  let methods_planted change table =
+  let methods_pinned change table =
     Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with own_methods = change entry.own_methods }) table
   in
   same "near miss: two methods and two statics, as parsed, hold" (class_table_outcome four) "0 A<- constructor 4 maker 5 [a 0, b 1, static s 2, static t 3] 5 declarators";
   let without_b = List.filter (fun (own : Class_desugaring.class_method) -> own.method_name <> "b") in
-  same "a dropped method breaks F8" (class_table_outcome ~plant:(methods_planted without_b) four) "F8: the class at 1:1 (byte 0)'s own method `b` (function 1) has no entry";
-  same "an emptied method list breaks F8" (class_table_outcome ~plant:(methods_planted (fun _ -> [])) four) "F8: the class at 1:1 (byte 0)'s own method `a` (function 0) has no entry";
-  same "a duplicated method breaks F8" (class_table_outcome ~plant:(methods_planted (fun owns -> Long_lists.append owns [ List.hd owns ])) four) "F8: the class at 1:1 (byte 0)'s method `a` (function 0) has two entries";
+  same "a dropped method breaks F8" (class_table_outcome ~pin:(methods_pinned without_b) four) "F8: the class at 1:1 (byte 0)'s own method `b` (function 1) has no entry";
+  same "an emptied method list breaks F8" (class_table_outcome ~pin:(methods_pinned (fun _ -> [])) four) "F8: the class at 1:1 (byte 0)'s own method `a` (function 0) has no entry";
+  same "a duplicated method breaks F8" (class_table_outcome ~pin:(methods_pinned (fun owns -> Long_lists.append owns [ List.hd owns ])) four) "F8: the class at 1:1 (byte 0)'s method `a` (function 0) has two entries";
   let numbers_swapped (owns : Class_desugaring.class_method list) =
     let number_of name = (List.find (fun (own : Class_desugaring.class_method) -> own.method_name = name) owns).method_number in
     List.map
@@ -1549,11 +1549,11 @@ let () =
         match own.method_name with "s" -> { own with method_number = number_of "t" } | "t" -> { own with method_number = number_of "s" } | _ -> own)
       owns
   in
-  same "statics with their numbers swapped break F8" (class_table_outcome ~plant:(methods_planted numbers_swapped) four) "F8: the class at 1:1 (byte 0)'s static `s` (function 3) is none of the class's own statics in the tree";
+  same "statics with their numbers swapped break F8" (class_table_outcome ~pin:(methods_pinned numbers_swapped) four) "F8: the class at 1:1 (byte 0)'s static `s` (function 3) is none of the class's own statics in the tree";
   let static_renamed = List.map (fun (own : Class_desugaring.class_method) -> if own.method_name = "s" then { own with method_name = "u" } else own) in
-  same "a renamed static breaks F8" (class_table_outcome ~plant:(methods_planted static_renamed) four) "F8: the class at 1:1 (byte 0)'s static `u` (function 2) is none of the class's own statics in the tree";
+  same "a renamed static breaks F8" (class_table_outcome ~pin:(methods_pinned static_renamed) four) "F8: the class at 1:1 (byte 0)'s static `u` (function 2) is none of the class's own statics in the tree";
   let orphaned table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with parent_name = None }) table in
-  same "a child planted with no parent breaks F8" (class_table_outcome ~plant:orphaned "class A {}\nclass B extends A {}\n") "F8: the class at 2:1 (byte 11)'s entry names a parent its instances' lineage does not";
+  same "a child pinned with no parent breaks F8" (class_table_outcome ~pin:orphaned "class A {}\nclass B extends A {}\n") "F8: the class at 2:1 (byte 11)'s entry names a parent its instances' lineage does not";
   same "a derived class's constructor's parameter's default names its class"
     (found_of_outcome "class A {}\nclass B extends A {\n  constructor(a = 1) {\n    super();\n    this.a = a;\n  }\n}\nconsole.log(new B(2).a);\n")
     "defaults 3:15 defaults: class `B`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
@@ -1641,8 +1641,8 @@ let () =
 
 let () =
   let text = "const a = 1;\n  expect a === 1;\nconsole.log(a);\n" in
-  match Kava_reader.read ~file:"plant.kava" text with
-  | Error (refusal : Refusal.t) -> same "the expect plant reads" refusal.why ""
+  match Kava_reader.read ~file:"pin.kava" text with
+  | Error (refusal : Refusal.t) -> same "the expect pin reads" refusal.why ""
   | Ok facts ->
     let erased_with edits = applied text (Expect_edits.erased facts edits) in
     same "an insertion at the expect's own start, inside its deletion's spaces, goes with it"
@@ -1652,7 +1652,7 @@ let () =
 
 let () =
   let stripped text =
-    match Kava_program.typed ~file:"plant.kava" text with
+    match Kava_program.typed ~file:"pin.kava" text with
     | Ok typed -> Kava_output.strip typed
     | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why
   in
@@ -2458,7 +2458,7 @@ let () =
   ()
 
 let () =
-  let read text = match Kava_program.read ~file:"plant.kava" text with Ok read -> read | Error (refusal : Refusal.t) -> failwith ("refused: " ^ refusal.why) in
+  let read text = match Kava_program.read ~file:"pin.kava" text with Ok read -> read | Error (refusal : Refusal.t) -> failwith ("refused: " ^ refusal.why) in
   let rules_tree (read : Kava_program.read) = read.typed.ruled.owned.tree.tree in
   let kept (read : Kava_program.read) = List.filter (fun statement -> List.memq statement read.compilers_tree.statements) (rules_tree read).statements in
   let squares = "function sq(n: i32): i32 { return n * n; }\nexpect sq(3) === 9;\nconsole.log(sq(4));\n" in
@@ -2498,7 +2498,7 @@ let () =
     | Expression (Call { arguments = [ Single (Unary { operand = Name ("x", slot, _); _ }) ]; _ }) :: _ -> slot_text slot
     | _ -> "no such statement"
   in
-  let outcome text = match Kava_program.read ~file:"plant.kava" text with Ok read -> logged_slot read | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in
+  let outcome text = match Kava_program.read ~file:"pin.kava" text with Ok read -> logged_slot read | Error (refusal : Refusal.t) -> "refused: " ^ refusal.why in
   same "a name bound only inside an expect is no binding outside it"
     (outcome "const xs = [1, 2];\nexpect xs.every((x) => x > 0);\nconsole.log(typeof x);\n") "undeclared";
   same "near miss: the name declared beside the expect is a local"

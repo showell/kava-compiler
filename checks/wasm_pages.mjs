@@ -14,7 +14,7 @@
 // later frames keep, a page's buffer once a size, and to just past that
 // otherwise) and calls the exports, an integer argument as a BigInt (an
 // `i64` parameter), a number as a double, an array as the boxed value an
-// earlier call answered (a plant's `// export-calls-json:` line writes
+// earlier call answered (a pin's `// export-calls-json:` line writes
 // the frames as JSON, a number JSON can't write as its text, "NaN"); an answer that is an array is read in place, its
 // record's length at +0 and its items' address at +16, each item a double.
 //
@@ -95,11 +95,11 @@ function keepHandedLater(frames, keep) {
   }
   return null;
 }
-// Its plants, read before any module: the review's lie (a later frame
+// Its pins, read before any module: the review's lie (a later frame
 // handing the keep export `grown` the page's buffer) refused, beside
 // exports-arrays' own calls, whose later frames call `made` handing it
 // nothing, kept.
-const KEEP_PLANTS = [
+const KEEP_PINS = [
   ["a later frame handing a keep export the page's array", [{ keep: true, calls: [["made", [3]], ["grown", [at(0, 0), 1]]] }, { calls: [["grown", [at(0, 0), 200]], ["churn", [60]], ["total", [at(0, 0)]]] }], "frame 1 grown"],
   ["near miss: exports-arrays' calls, a keep export handed nothing later", [{"keep": true, "calls": [["made", [3]], ["grown", [{"ref": [0, 0]}, 100]]]}, {"calls": [["total", [{"ref": [0, 0]}]]]}, {"calls": [["churn", [5]]]}, {"calls": [["churn", [9]]]}, {"calls": [["churn", [40]]]}, {"calls": [["churn", [40]]]}, {"calls": [["churn", [7]]]}, {"calls": [["made", [6]]]}, {"calls": [["total", [{"ref": [0, 0]}]]]}], null],
 ];
@@ -110,9 +110,9 @@ const folder = process.argv[2];
 const [header, ...rows] = readFileSync(join(folder, "pages.txt"), "utf8").split("\n");
 const [, exportsEqual, , exportsTotal, , differHeld] = header.split(" ");
 let differ = Number(differHeld);
-for (const [what, frames, expected] of KEEP_PLANTS) {
+for (const [what, frames, expected] of KEEP_PINS) {
   const got = keepHandedLater(frames, new Set(["made", "grown"]));
-  if (got !== expected) { differ++; console.log(`DIFFER the keep rule's plant, ${what}: read ${got}, not ${expected}`); }
+  if (got !== expected) { differ++; console.log(`DIFFER the keep rule's pin, ${what}: read ${got}, not ${expected}`); }
 }
 
 // `name func (i64 f64) -> (f64)` lines: each function's parameter and result types.
@@ -228,7 +228,7 @@ async function drive({ name, moduleFile, stripFile, integers, frames, types }, t
       const stripArgs = args.map((a) => a.ref ? stripAnswers[a.ref[0]][a.ref[1]] : value(a));
       let got;
       said = "";
-      // A call a plant expects to trap (its fourth item, the trap's text):
+      // A call a pin expects to trap (its fourth item, the trap's text):
       // the module exits 1 having printed it, and the strip isn't called
       // (node doesn't check kava's ranges).
       if (trap) {

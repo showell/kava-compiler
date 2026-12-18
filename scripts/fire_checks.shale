@@ -5,7 +5,7 @@
 --
 --   shale scripts/fire_checks.shale
 --
--- It builds commands/kava_to_wasm.exe, compiles each plant below into a
+-- It builds commands/kava_to_wasm.exe, compiles each pin below into a
 -- fresh scratch folder, reads each module's text by wasm-dis (binaryen;
 -- the module's name section names its functions) and holds each fact
 -- exactly, both sides of each boundary:
@@ -30,19 +30,19 @@
 -- or each fact that broke, by its optimization and side, and fails.
 
 const WHO = "scripts/fire_checks.shale"
-const PLANTS = "test_programs/wasm/tests"
+const PINS = "test_programs/wasm/tests"
 
--- The module's text of the plant [name] (no .kava), compiled into [folder].
+-- The module's text of the pin [name] (no .kava), compiled into [folder].
 function module_text(name, folder)
   local out = folder .. "/" .. name .. ".wasm"
-  must(run({dune_exe(), "exec", "--root", ".", "--no-build", "./commands/kava_to_wasm.exe", "--", PLANTS .. "/" .. name .. ".kava", real(out)}, {timeout_ms = 30000, tail = 20}))
+  must(run({dune_exe(), "exec", "--root", ".", "--no-build", "./commands/kava_to_wasm.exe", "--", PINS .. "/" .. name .. ".kava", real(out)}, {timeout_ms = 30000, tail = 20}))
   return must(run({"wasm-dis", real(out)}, {timeout_ms = 30000, whole = 16000000})).out
 end
 
 -- The text of the function [name] in a module's text: its ` (func $name`
 -- line to the next function's. It fails when the module has no such
 -- function, since then no fact about it can be read.
-function function_text(text, name, plant)
+function function_text(text, name, pin)
   local ls = lines(text)
   local body = {}
   local inside = false
@@ -53,7 +53,7 @@ function function_text(text, name, plant)
     end
     if inside then push(body, l) end
   end
-  if #body == 0 then fail(WHO .. ": " .. plant .. "'s module holds no function $" .. name .. " (renamed? the plant changed?)") end
+  if #body == 0 then fail(WHO .. ": " .. pin .. "'s module holds no function $" .. name .. " (renamed? the pin changed?)") end
   return join(body, "\n")
 end
 

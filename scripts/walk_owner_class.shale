@@ -116,7 +116,7 @@ function main()
   must(run({dune_exe(), "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
   local corpus = scratch_wasm_corpus("walk-owner-class")
   local root = corpus.root
-  local plants = corpus.plants
+  local pins = corpus.pins
   local accepted = {}
   local refused = 0
   local pairs = 0
@@ -126,8 +126,8 @@ function main()
       pairs = pairs + 1
       local name = "walk-class-" .. form[1] .. "-" .. WRITES[k] .. ".kava"
       local text = program(form, k)
-      create(plants .. "/" .. name, text)
-      local strip = run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(plants .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000})
+      create(pins .. "/" .. name, text)
+      local strip = run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(pins .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000})
       local is_refused = strip.code == 1 and starts_with(strip.out, "refused: ")
       if is_refused ~= (holds(UNFOLLOWED, form[1]) or holds(FROZEN_WRITES, WRITES[k])) then
         push(broken, form[1] .. " " .. WRITES[k] .. (is_refused and ": refused, the rule accepts it" or ": accepted, the rule refuses it"))
@@ -137,8 +137,8 @@ function main()
         print("refused " .. form[1] .. " " .. WRITES[k] .. ": " .. trim(sub(strip.out, 10, 150)))
       else
         must(strip)
-        create(plants .. "/" .. name .. ".js", strip.out)
-        local r = must(run({"node", real(plants .. "/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
+        create(pins .. "/" .. name .. ".js", strip.out)
+        local r = must(run({"node", real(pins .. "/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
         create(corpus.runs .. "/" .. name .. ".wasm-run", r.out .. "[exit 0]\n")
         push(accepted, name)
       end

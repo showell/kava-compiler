@@ -5,7 +5,7 @@ open Wasm_lowering
 open Lowering_facts
 
 let verdicts text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+  match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, _) ->
       let found = ref [] in
@@ -22,17 +22,17 @@ let verdicts text =
         read.compilers_tree.statements;
       String.concat "; " (List.sort compare !found)
 
-let plant body =
+let pin body =
   "function f(a: i64[], b: i64[]): i64 {\n" ^ body ^ "\n}\nfunction main(): void { console.log(f([1, 2, 3], [4, 5, 6, 7])); }\nmain();"
 
 let census text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
 let twin_reads text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+  match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, _) ->
       let first pick =
@@ -62,7 +62,7 @@ let twin_reads text =
            "read " ^ named a_read ^ ", twin " ^ named twin)
 
 let lowered_checks text ~twin =
-  match Kava_program.read ~file:"plant.kava" text with
+  match Kava_program.read ~file:"pin.kava" text with
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
   | Ok read ->
       let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
@@ -92,7 +92,7 @@ let lowered_checks text ~twin =
       let arrays = Constant_arrays.of_program facts (Inlining.call_graph inlining) statements in
       let ranges = Range_facts.of_program facts ~arrays statements in
       let products = Small_products.of_statements ranges statements in
-      let census = Trap_census.census_of_traps ~messages:(Trap_texts.messages ~file:"plant.kava" read.typed.ruled.owned.reader.tokens) ~products ~ranges read.program_traps in
+      let census = Trap_census.census_of_traps ~messages:(Trap_texts.messages ~file:"pin.kava" read.typed.ruled.owned.reader.tokens) ~products ~ranges read.program_traps in
       let unrolled = Unrolled_loops.of_program ~arrays ~inlining ~frees:None statements in
       let shared = Lower.shared_of_facts facts ~census ~frees:None ~inlining ~unrolled ~values:Value_records.none ~wrapped:Wrapped_remainders.none ~trapped_appends:[] in
       Trap_census.copy_entered census;
@@ -103,52 +103,52 @@ let lowered_checks text ~twin =
 
 let () =
   (let plain = "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i]; }\nreturn t + b[0];" in
-   match int_of_string_opt (lowered_checks (plant plain) ~twin:false), int_of_string_opt (lowered_checks (plant plain) ~twin:true) with
+   match int_of_string_opt (lowered_checks (pin plain) ~twin:false), int_of_string_opt (lowered_checks (pin plain) ~twin:true) with
    | Some without, Some with_twin ->
        same "identity through Lower: a twin b[0] at a[i]'s offset is checked in both copies (two more checks)" (string_of_int (with_twin - without)) "2"
-   | _ -> same "identity through Lower: lowered" (lowered_checks (plant plain) ~twin:true) "a count");
+   | _ -> same "identity through Lower: lowered" (lowered_checks (pin plain) ~twin:true) "a count");
   same "identity: a twin read at one offset over another array is kept apart"
-    (twin_reads (plant "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i] + b[0]; }\nreturn t;")) "read a, twin b";
+    (twin_reads (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i] + b[0]; }\nreturn t;")) "read a, twin b";
   same "fib's shape: a while, its step last, reads of a and b, a store into a"
-    (verdicts (plant "const n: i64 = a.length; let i: i64 = 0;\nwhile (i < n) { const s: i64 = a[i] + b[i]; a[i] = s; i = i + 1; }\nreturn a[0];"))
+    (verdicts (pin "const n: i64 = a.length; let i: i64 = 0;\nwhile (i < n) { const s: i64 = a[i] + b[i]; a[i] = s; i = i + 1; }\nreturn a[0];"))
     "versioned: 2 arrays, 3 accesses";
   same "near miss: a statement after the step (it could read past the span)"
-    (verdicts (plant "const n: i64 = a.length; let i: i64 = 0; let t: i64 = 0;\nwhile (i < n) { t = t + a[i]; i = i + 1; t = t + 1; }\nreturn t;"))
+    (verdicts (pin "const n: i64 = a.length; let i: i64 = 0; let t: i64 = 0;\nwhile (i < n) { t = t + a[i]; i = i + 1; t = t + 1; }\nreturn t;"))
     "kept";
   same "a for loop with i++, its limit an array's length"
-    (verdicts (plant "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
+    (verdicts (pin "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
     "versioned: 2 arrays, 3 accesses";
   same "near miss: a call in the body (it could push)"
-    (verdicts (plant "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + 1; console.log(i); }\nreturn a[0];"))
+    (verdicts (pin "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + 1; console.log(i); }\nreturn a[0];"))
     "kept";
   same "near miss: a push in the body"
-    (verdicts (plant "for (let i: i64 = 0; i < 2; i++) { b.push(a[i]); }\nreturn b[0];"))
+    (verdicts (pin "for (let i: i64 = 0; i < 2; i++) { b.push(a[i]); }\nreturn b[0];"))
     "kept";
   same "near miss: a store at another index (it could append)"
-    (verdicts (plant "for (let i: i64 = 0; i < 2; i++) { a[i + 1] = a[i]; }\nreturn a[0];"))
+    (verdicts (pin "for (let i: i64 = 0; i < 2; i++) { a[i + 1] = a[i]; }\nreturn a[0];"))
     "kept";
   same "a read at another index stays checked; a[i] is proved"
-    (verdicts (plant "let t: i64 = 0;\nfor (let i: i64 = 0; i < 2; i++) { t = t + a[i] + a[i + 1]; }\nreturn t;"))
+    (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < 2; i++) { t = t + a[i] + a[i + 1]; }\nreturn t;"))
     "versioned: 1 arrays, 1 accesses";
   same "near miss: the index stepped again in the body"
-    (verdicts (plant "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i]; i += 1; }\nreturn t;"))
+    (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { t = t + a[i]; i += 1; }\nreturn t;"))
     "kept";
   same "near miss: the limit written in the loop"
-    (verdicts (plant "let n: i64 = a.length; let t: i64 = 0;\nfor (let i: i64 = 0; i < n; i++) { t = t + a[i]; n = n - 1; }\nreturn t;"))
+    (verdicts (pin "let n: i64 = a.length; let t: i64 = 0;\nfor (let i: i64 = 0; i < n; i++) { t = t + a[i]; n = n - 1; }\nreturn t;"))
     "kept";
   same "near miss: the array a store names written in the loop"
-    (verdicts (plant "let c: i64[] = a;\nfor (let i: i64 = 0; i < 2; i++) { c[i] = 9; c = b; }\nreturn a[0];"))
+    (verdicts (pin "let c: i64[] = a;\nfor (let i: i64 = 0; i < 2; i++) { c[i] = 9; c = b; }\nreturn a[0];"))
     "kept";
   same "nested loops: the inner is versioned, the outer (it holds a loop) is kept"
-    (verdicts (plant "let t: i64 = 0;\nfor (let j: i64 = 0; j < 2; j++) { for (let i: i64 = 0; i < a.length; i++) { t = t + a[i]; } }\nreturn t;"))
+    (verdicts (pin "let t: i64 = 0;\nfor (let j: i64 = 0; j < 2; j++) { for (let i: i64 = 0; i < a.length; i++) { t = t + a[i]; } }\nreturn t;"))
     "kept; versioned: 1 arrays, 1 accesses";
   same "two bindings naming one array: both proved, each tested"
-    (verdicts (plant "const c: i64[] = a;\nfor (let i: i64 = 0; i < a.length; i++) { a[i] = c[i] + 1; }\nreturn a[0];"))
+    (verdicts (pin "const c: i64[] = a;\nfor (let i: i64 = 0; i < a.length; i++) { a[i] = c[i] + 1; }\nreturn a[0];"))
     "versioned: 2 arrays, 2 accesses";
   same "a break and a continue inside: still versioned"
-    (verdicts (plant "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { if (a[i] === 2) continue; if (a[i] > 2) break; t = t + a[i]; }\nreturn t;"))
+    (verdicts (pin "let t: i64 = 0;\nfor (let i: i64 = 0; i < a.length; i++) { if (a[i] === 2) continue; if (a[i] > 2) break; t = t + a[i]; }\nreturn t;"))
     "versioned: 1 arrays, 3 accesses";
   same "a versioned loop's traps: each written once, by the checked copy (the step i++ elided, Range_facts: i < a.length bounds it)"
-    (census (plant "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
+    (census (pin "for (let i: i64 = 0; i < a.length; i++) { a[i] = a[i] + b[i]; }\nreturn a[0];"))
     "6 traps, 5 checked, 0 kept, 1 elided";
   finish "LOWERING FACTS LOOP SPANS"

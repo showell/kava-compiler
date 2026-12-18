@@ -7,7 +7,7 @@
 // equal its `.wasm-run` oracle byte for byte. A wasm trap that is no
 // proc_exit is a difference.
 //
-// Held pages: a plant with a `.wasm-pages` beside its oracle (one number)
+// Held pages: a program with a `.wasm-pages` beside its oracle (one number)
 // has the memory's pages after its run held at or below it; one above is a
 // difference.
 //
@@ -42,8 +42,8 @@ for (const row of rows) {
     differ++;
     console.log(`DIFFER ${oracle}${crash ? ` (${crash})` : ""}\n--- got\n${got}--- expected\n${expected}`);
   }
-  // A plant of ours may hold its pages after the run (`.wasm-pages`, one
-  // number): at or below it, so a leak a plant exists to show fails here.
+  // A program may hold its pages after the run (`.wasm-pages`, one
+  // number): at or below it, so a leak the program exists to show fails here.
   const pagesBound = oracle.replace(/\.wasm-run$/, ".wasm-pages");
   if (existsSync(pagesBound)) {
     heldPagesRuns++;
@@ -64,5 +64,5 @@ for (const row of rows) {
 }
 console.log(`WASM RUNS: ${matched} of ${total} run and match; ${refused} refused not compiled yet; ${differ} differ`);
 console.log(`POISONED: ${poisonedMatched} of ${poisonedRuns} run and match under the poisoned free`);
-console.log(`HELD PAGES: ${heldPagesMatched} of ${heldPagesRuns} plants at or below their held pages`);
+console.log(`HELD PAGES: ${heldPagesMatched} of ${heldPagesRuns} programs at or below their held pages`);
 process.exit(differ === 0 ? 0 : 1);

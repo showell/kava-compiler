@@ -1,12 +1,12 @@
 -- gates_derived.shale: gate 3's lines that follow from the oracles, so a
--- new plant moves no held line. A library of functions, loaded by
+-- new pin moves no held line. A library of functions, loaded by
 -- gates.shale (`use("./gates_derived.shale")`) beside gates_held.shale.
 --
 -- A held count's job is to catch a silent change (a program that stopped
 -- running, a refusal that appeared, a trap that moved), not to restate how
 -- many programs there are. So each line here is built from what the
 -- oracles already hold, and what must not change silently is held per
--- program, where a new plant adds its own line:
+-- program, where a new pin adds its own line:
 --
 -- - the programs run: the `.wasm-run` files under oracles/wasm/programs
 --   (checks/one_copy.ml holds that every wasm test has its .wasm-run or

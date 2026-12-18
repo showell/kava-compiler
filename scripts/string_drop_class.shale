@@ -143,20 +143,20 @@ function main()
   must(run({dune_exe(), "build", "--root", ".", "./commands/kava_strip.exe", "./" .. checks_dir() .. "/compare_wasm_programs.exe"}, {timeout_ms = 600000, tail = 30}))
   local corpus = scratch_wasm_corpus("string-drop-class")
   local root = corpus.root
-  local plants = corpus.plants
+  local pins = corpus.pins
   local names = {}
   for kind in KINDS do
     local name = "drop-class-" .. kind.name .. ".kava"
-    create(plants .. "/" .. name, program(kind))
+    create(pins .. "/" .. name, program(kind))
     push(names, name)
   end
-  create(plants .. "/drop-class-append.kava", "// The string drop class (scripts/string_drop_class.shale), appends to a for-of's subject.\n" .. APPENDS)
+  create(pins .. "/drop-class-append.kava", "// The string drop class (scripts/string_drop_class.shale), appends to a for-of's subject.\n" .. APPENDS)
   push(names, "drop-class-append.kava")
   -- Each program's expected output: node over its strip.
   for name in names do
-    local strip = must(run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(plants .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000}))
-    create(plants .. "/" .. name .. ".js", strip.out)
-    local r = must(run({"node", real(plants .. "/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
+    local strip = must(run({dune_exe(), "exec", "--root", ".", "--no-build", "commands/kava_strip.exe", "--", real(pins .. "/" .. name)}, {timeout_ms = 60000, whole = 1000000}))
+    create(pins .. "/" .. name .. ".js", strip.out)
+    local r = must(run({"node", real(pins .. "/" .. name .. ".js")}, {timeout_ms = 60000, whole = 100000, want = WANT}))
     create(corpus.runs .. "/" .. name .. ".wasm-run", r.out .. "[exit 0]\n")
   end
   local out = fresh_dir("scratch:", "string-drop-class-out")

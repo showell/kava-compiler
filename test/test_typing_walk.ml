@@ -2,14 +2,14 @@ open Harness
 
 open Middle
 
-let typed text = Kava_program.typed ~file:"plant.kava" text
+let typed text = Kava_program.typed ~file:"pin.kava" text
 
 let outcome text =
   match typed text with
   | Error (refusal : Refusal.t) -> Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column
   | Ok _ -> "ok"
 
-let traps text = match typed text with Ok typed -> typed.proved.traps | Error refusal -> failwith ("a plant refused: " ^ refusal.why)
+let traps text = match typed text with Ok typed -> typed.proved.traps | Error refusal -> failwith ("a pin refused: " ^ refusal.why)
 
 let trap_at line column (operation : Trap.operation) (trap : Trap.t) = trap.position.line = line && trap.position.column = column && trap.operation = operation
 
@@ -111,7 +111,7 @@ let () =
 
 let typing_words text =
   let ok = function Ok v -> v | Error (refusal : Refusal.t) -> failwith ("a growth program refused: " ^ refusal.why) in
-  let ruled = ok (Kava_program.ruled ~file:"plant.kava" text) in
+  let ruled = ok (Kava_program.ruled ~file:"pin.kava" text) in
   let { Kava_program.reader; tree; bindings; _ } = ruled.owned in
   Gc.full_major ();
   let before = Gc.allocated_bytes () in

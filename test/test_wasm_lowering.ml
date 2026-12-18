@@ -4,7 +4,7 @@ open Wasm_lowering
 open Lowering_facts
 
 let outcome_exporting exports text =
-  match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"pin.kava" ~exports ~keep:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
@@ -67,7 +67,7 @@ let () =
   refused "let x: number = 1;\nconsole.log(x = 2);" "an assignment used as a value";
   compiled "console.log(indexOfFrom(\"a\", \"b\", 0));\nconsole.log(\"hello\".indexOf(\".\") + 1, \"ab\".length | 0, -\"ab\".length);";
   let constants text =
-    match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+    match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
     | Error why -> why
     | Ok (read, facts, _) ->
         String.concat ","
@@ -85,7 +85,7 @@ let () =
   same "near miss: a let, and a const of an operation, are no constants"
     (constants "let B: i64 = 5;\nconst C: i64 = 2 * 3;\nB = B + C;\nconsole.log(B, C);") "";
   let natural_kind text =
-    match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+    match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
     | Error why -> why
     | Ok (read, facts, _) -> (
         match List.rev read.compilers_tree.statements with
@@ -207,14 +207,14 @@ let () =
   exporting [ "v" ] argv "process.argv in a module with exports (a page passes no arguments)";
   exporting [] argv "compiled";
   let imports exports =
-    match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing "function v(x: number): void { }\nconsole.log(1);" with
+    match Program_module.compiled ~file:"pin.kava" ~exports ~keep:[] ~free_body:Listing "function v(x: number): void { }\nconsole.log(1);" with
     | Compiled { wasm; _ } -> String.concat "," (List.map (fun (i : Wasm_backend.Wasm_module.function_import) -> i.name) wasm.function_imports)
     | _ -> "not compiled"
   in
   same "imports with exports" (imports [ "v" ]) "fd_write,proc_exit";
   same "imports with none" (imports []) "fd_write,proc_exit,args_sizes_get,args_get";
   let globals exports text =
-    match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
+    match Program_module.compiled ~file:"pin.kava" ~exports ~keep:[] ~free_body:Listing text with
     | Compiled { wasm; _ } -> string_of_int (List.length wasm.globals)
     | _ -> "not compiled"
   in
@@ -249,7 +249,7 @@ let () =
   compiled "const xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const d: number = a - b;\n  return d;\n});\nconsole.log(xs.length);";
   same "a comparator's object literal is refused at its `{`"
     (match
-       Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing
+       Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing
          "type P = { n: number };\nconst xs: number[] = [2, 1];\nxs.sort((a, b) => {\n  const p: P = { n: a };\n  return p.n - b;\n});\nconsole.log(xs.length);"
      with
      | Lowering_refused { what; position = Some at; _ } -> Printf.sprintf "%s (line %d, column %d)" what at.line at.column

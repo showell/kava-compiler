@@ -93,7 +93,7 @@ benchmark_races/README.md, "Focused races".
   faster"), slower as the share added under 2x ("2% slower"), and as a
   multiple from 2x ("2.27x slower").
 
-The rules are benchmark_races/race_timing.shale's, held to planted numbers by
+The rules are benchmark_races/race_timing.shale's, held to pinned numbers by
 benchmark_races/test_race_timing.shale.
 
 ## The frame every verdict carries

@@ -41,7 +41,7 @@ let calls (m : Wasm_module.t) ~caller ~callee : bool =
   | _ -> false
 
 let appends name text ~caller =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> check (name ^ ": its s += x calls append") (calls c.wasm ~caller ~callee:"append")
   | Kava_refused why -> check (name ^ ": kava refused: " ^ why) false
   | Lowering_refused r -> check (name ^ ": refused: " ^ r.what) false

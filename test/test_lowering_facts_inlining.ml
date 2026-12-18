@@ -14,21 +14,21 @@ let decided_as_compiled ?(owners = true) (read : Middle.Kava_program.read) facts
       ~owner_functions:(if owners then Owned_frees.owner_functions owned else [])
 
 let verdicts ?(exports = []) text =
-  match Program_module.analysed ~file:"plant.kava" ~exports ~keep:[] text with
+  match Program_module.analysed ~file:"pin.kava" ~exports ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) -> String.concat "; " (Inlining.verdict_lines (decided_as_compiled read facts escapes))
 
 let verdict ?exports what text expected = same what (verdicts ?exports text) expected
 
 let plans ?owners text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+  match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) -> String.concat "; " (Inlining.plan_lines (decided_as_compiled ?owners read facts escapes))
 
 let plans_held what text expected = same what (plans text) expected
 
 let unrolled text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+  match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) ->
       let inlining = decided_as_compiled read facts escapes in
@@ -51,7 +51,7 @@ let summed ~terms ~negated =
   Printf.sprintf "function g(a: number): number { return %s; }\nconsole.log(g(1));" (if negated then "-(" ^ sum ^ ")" else sum)
 
 let compiled ?(exports = []) text =
-  match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"pin.kava" ~exports ~keep:[] ~free_body:Listing text with
   | Compiled c -> Ok c
   | Kava_refused why -> Error ("kava refused: " ^ why)
   | Lowering_refused r -> Error r.what
@@ -83,7 +83,7 @@ let census text =
   | Ok c -> Printf.sprintf "%d traps, %d checked, %d kept" c.census.traps c.census.checked c.census.kept
 
 let replaced text ~owner =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+  match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) ->
       let scalars = Scalar_sites.of_program read facts escapes in
@@ -92,7 +92,7 @@ let replaced text ~owner =
       Printf.sprintf "%d replaced" !n
 
 let planned text ~caller =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+  match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
   | Ok (read, facts, escapes) -> (
       let t = decided_as_compiled read facts escapes in
@@ -177,12 +177,12 @@ let () =
   plans_held "two plans that differ (g) around a loop site decided alike (s, in a for-of over a parameter Constant_arrays holds, so u owns no site); u copied Cold and Hot"
     "function g(a: i64): i64 { return a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a; }\nfunction s(a: i64): i64 { return a * 3; }\nfunction u(a: i64, items: i64[]): i64 { let t: i64 = g(a); for (const x of items) t = t + s(x); return t; }\nfunction main(): void { const items: i64[] = [1, 2]; console.log(u(1, items)); let s: i64 = 0; for (let i: i64 = 0; i < 2; i++) s = s + u(i, items); console.log(s); }\nmain();" "_start/Cold (lowered): main@5:5 call (owns an allocation site); g/Cold (lowered): ; g/Hot: ; s/Cold (lowered): ; s/Hot: ; u/Cold (lowered): s@3:92 copy Hot, g@3:55 call (size); u/Hot: s@3:92 copy Hot, g@3:55 copy Hot; main/Cold (lowered): u@4:138 copy Hot, u@4:67 copy Cold; main/Hot: u@4:138 copy Hot, u@4:67 call (budget)";
   same "that for-of, unrolled" (unrolled "function g(a: i64): i64 { return a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a; }\nfunction s(a: i64): i64 { return a * 3; }\nfunction u(a: i64, items: i64[]): i64 { let t: i64 = g(a); for (const x of items) t = t + s(x); return t; }\nfunction main(): void { const items: i64[] = [1, 2]; console.log(u(1, items)); let s: i64 = 0; for (let i: i64 = 0; i < 2; i++) s = s + u(i, items); console.log(s); }\nmain();") "unrolled";
-  plans_held "the plant whose m has a Cold copy (g called) and Hot copies (g copied)"
+  plans_held "the pin whose m has a Cold copy (g called) and Hot copies (g copied)"
     (read_file "../test_programs/wasm/tests/trap-inline-hot-cold-copies.kava")
     "_start/Cold (lowered): main@24:5 call (owns an allocation site); g/Cold (lowered): ; g/Hot: ; m/Cold: g@10:17 call (size); m/Hot (lowered): g@10:17 copy Hot; main/Cold (lowered): m@21:57 call (budget), m@18:46 copy Hot, m@16:16 copy Cold; main/Hot: m@21:57 call (budget), m@18:46 copy Hot, m@16:16 call (budget)";
   plans_held "an owner function (Owned_frees) of 78-160 nodes at a loop site: called, barred"
     "type R = { n: number, parts: number[] };\nfunction made(i: i64): own R[] { own const rs: R[] = []; rs.push({ n: toNumber(i), parts: [1, 2] }); return rs; }\nfunction h(i: i64): number { own const rs: R[] = made(i); let t: number = 0; for (const r of rs) t = t + r.n; return t + toNumber(i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i); }\nfunction main(): void { let t: number = 0; for (let i: i64 = 0; i < 3; i++) t = t + h(i); console.log(t); }\nmain();" "_start/Cold (lowered): main@5:5 call (holds a proved loop); made/Cold: ; made/Hot (lowered): ; h/Cold: made@3:54 call (owns an allocation site); h/Hot (lowered): made@3:54 call (owns an allocation site); main/Cold (lowered): h@4:86 call (owns an allocation site); main/Hot: h@4:86 call (owns an allocation site)";
-  same "near miss: the same plant with no owner functions given: h copied Hot (the bar is Owned_frees')"
+  same "near miss: the same pin with no owner functions given: h copied Hot (the bar is Owned_frees')"
     (plans ~owners:false "type R = { n: number, parts: number[] };\nfunction made(i: i64): own R[] { own const rs: R[] = []; rs.push({ n: toNumber(i), parts: [1, 2] }); return rs; }\nfunction h(i: i64): number { own const rs: R[] = made(i); let t: number = 0; for (const r of rs) t = t + r.n; return t + toNumber(i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i + i); }\nfunction main(): void { let t: number = 0; for (let i: i64 = 0; i < 3; i++) t = t + h(i); console.log(t); }\nmain();") "_start/Cold (lowered): main@5:5 call (holds a proved loop); made/Cold: ; made/Hot (lowered): ; h/Cold (lowered): made@3:54 call (owns an allocation site); h/Hot: made@3:54 call (owns an allocation site); main/Cold (lowered): h@4:86 copy Hot; main/Hot: h@4:86 copy Hot";
   plans_held "the 2x arm: a caller of ~150 nodes takes two 140-node copies, its third a call (budget)"
     "function g(a: i64): i64 { return a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a + a; }\nfunction main(): void { let t: i64 = 0; let z: i64 = 1; z = z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z + z; for (let i: i64 = 0; i < 3; i++) t = t + g(i); for (let i: i64 = 0; i < 3; i++) t = t + g(i); for (let i: i64 = 0; i < 3; i++) t = t + g(i); console.log(t + z); }\nmain();" "_start/Cold (lowered): main@3:5 call (size); g/Cold: ; g/Hot (lowered): ; main/Cold (lowered): g@2:496 call (budget), g@2:449 copy Hot, g@2:402 copy Hot; main/Hot: g@2:496 call (budget), g@2:449 copy Hot, g@2:402 copy Hot";

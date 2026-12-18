@@ -5,15 +5,15 @@ open Middle
 open Lowering_facts
 
 let outcome text =
-  match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
+  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
 let analysed text =
-  match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
+  match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
   | Ok r -> r
-  | Error why -> failwith ("a plant stopped: " ^ why)
+  | Error why -> failwith ("a pin stopped: " ^ why)
 
 let fit = "type Fit = { tag: \"NoRoom\" } | { tag: \"Prefix\", len: i64 };\n"
 let piece = "type Piece = { tag: \"Word\", start: i64, len: i64, width: number, last: boolean } | { tag: \"Break\", start: i64 };\n"
