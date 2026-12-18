@@ -759,14 +759,16 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
           | Single tree, _ -> (
             let place = Ownership_holds.first_place tree in
             let parameter = Ownership_handlings.parameter ~callee ~number flow in
-            (* Desugared code (a class's maker forwarding its parameters to
-               its constructor) writes no hold: it forwards the one its
-               callee's parameter asks. *)
+            (* A desugared name given whole (a class's maker forwarding its
+               parameters, and `this`, to its constructor) writes no hold: it
+               forwards the one its callee's parameter asks. Only a name
+               itself: a desugared receiver (`super.m`'s `this`) is no
+               forwarding. *)
             let hold : Kava_types.hold =
-              match (place, parameter) with
-              | Some { origin = Desugared; _ }, Some held -> held.hold
-              | Some at, _ -> argument_hold flow.walk at
-              | None, _ -> Shared
+              match (tree, parameter, place) with
+              | Name (_, _, { origin = Desugared; _ }), Some held, _ -> held.hold
+              | _, _, Some at -> argument_hold flow.walk at
+              | _, _, None -> Shared
             in
             (* A refusal names a callee the program declares, which has a place. *)
             let refused why =
