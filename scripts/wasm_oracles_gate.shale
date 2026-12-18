@@ -18,7 +18,8 @@
 --   `.wasm-run` and `.wasm-refusal`, but a canvas module, which has its
 --   `.wasm-exports` (never empty) and a `.wasm-run` when it is run, and an
 --   original of wasm/tests/*.kava, which is its port's arguments; every
---   run that exits 0 has its `.wasm-counted` and no other does; each file
+--   `.wasm-counted` (the Roc's count, where the Roc ran it) is beside a run
+--   that exits 0, never another; each file
 --   is in its format (`[exit <n>]` last; `counted <n>` and `pages <n>`;
 --   one export a line); nothing else is there; and the counts are the
 --   MANIFEST's;
@@ -179,10 +180,11 @@ function check_counts()
         c.runs = c.runs + 1
         local counted_at = p .. ".wasm-counted"
         if exit_of(run_at) == 0 then
-          if not has_key(files, counted_at) then fail(WHO .. ": 3 wasm counts: " .. p .. " ran to exit 0, but has no .wasm-counted") end
-          if re_find(read(counted_at), "^counted [0-9]+\\npages [0-9]+\\n$") == nil then fail(WHO .. ": 3 wasm format: " .. counted_at .. " is not `counted <n>` and `pages <n>`") end
-          owned[counted_at] = true
-          c.counted = c.counted + 1
+          if has_key(files, counted_at) then
+            if re_find(read(counted_at), "^counted [0-9]+\\npages [0-9]+\\n$") == nil then fail(WHO .. ": 3 wasm format: " .. counted_at .. " is not `counted <n>` and `pages <n>`") end
+            owned[counted_at] = true
+            c.counted = c.counted + 1
+          end
         elseif has_key(files, counted_at) then
           fail(WHO .. ": 3 wasm counts: " .. p .. " ran to exit " .. exit_of(run_at) .. ", but has a .wasm-counted")
         end

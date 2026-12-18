@@ -62,4 +62,6 @@ const WALK_OWNER_CLASS = "WALK OWNER CLASS: 24 of 24 accepted programs run and m
 -- prints what node prints (checked by hand: 29803).
 -- 33 became 32 and 1 compiled 2 (the city-maps lane): wasm/tests/refused/new-map.kava,
 -- a typed Map, compiles, and its program runs as node's in map-number-values.kava.
-const WASM_REFUSALS = "REFUSALS: 40 programs the Roc refuses, each held: 32 refused not compiled yet, 6 refused by kava, 2 compiled"
+-- 40 became 39 and 2 compiled 1 (Steve 12-18): object-sat-push's port is
+-- held to kava's run, the Roc's refusal and the plant copy gone.
+const WASM_REFUSALS = "REFUSALS: 39 programs the Roc refuses, each held: 32 refused not compiled yet, 6 refused by kava, 1 compiled"

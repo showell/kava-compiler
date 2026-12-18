@@ -48,6 +48,7 @@ oracles/wasm/programs/kava/tests/wasm/object-fields.kava	21592 bytes, md5 97133e
 oracles/wasm/programs/kava/tests/wasm/object-functions.kava	19979 bytes, md5 cbe79b8248dab65326c3ef791accc516
 oracles/wasm/programs/kava/tests/wasm/object-heap.kava	14133 bytes, md5 f809f9750303f7229b316786a05ca61f
 oracles/wasm/programs/kava/tests/wasm/object-literal.kava	18569 bytes, md5 318b6dd204ea613e1fad6080d54e11e4
+oracles/wasm/programs/kava/tests/wasm/object-sat-push.kava	28946 bytes, md5 81f110d959ae3ffb2090d52d983c77df
 oracles/wasm/programs/kava/tests/wasm/object-scalar-branch.kava	18623 bytes, md5 8616c526d0442eddfd6d1ba85e085e0d
 oracles/wasm/programs/kava/tests/wasm/object-scalar-identity.kava	18624 bytes, md5 8f057bdf09bb7c45b518c388b9279c53
 oracles/wasm/programs/kava/tests/wasm/object-scalar.kava	18299 bytes, md5 578d605166e2735feabe4a3b404df9e1
@@ -208,7 +209,6 @@ oracles/wasm/extra/number-stop-sign.kava	13790 bytes, md5 b5e983a3e3e95382125b41
 oracles/wasm/extra/object-field-order.kava	18137 bytes, md5 e2fb67f46127d66a980b4ba35d6da4f2
 oracles/wasm/extra/object-free-reused.kava	20351 bytes, md5 b296b660fbe379c90ad79cb437276ddf
 oracles/wasm/extra/object-grown.kava	22182 bytes, md5 6b1bd5e77a83831304ce57438092d8f9
-oracles/wasm/extra/object-sat-push.kava	28946 bytes, md5 81f110d959ae3ffb2090d52d983c77df
 oracles/wasm/extra/out-of-memory-string-loop.kava	17520 bytes, md5 7406fdd536f28dbd3d4cc04303e34000
 oracles/wasm/extra/outlining-branches.kava	14679 bytes, md5 3ce656d72df9eb987f6c18b570cfe132
 oracles/wasm/extra/outlining-return.kava	14422 bytes, md5 fca0595bf68b6bb21ef8eb5dd2d20527
