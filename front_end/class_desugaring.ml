@@ -219,6 +219,8 @@ let constructor_refusal ~(definition : Ast.function_definition) ~(made : class_c
    the parser reads can start with, so no own method meets it. *)
 let super_key parent method_name = "\195\190super " ^ parent ^ " " ^ method_name
 
+let super_method key = match String.split_on_char ' ' key with [ "\195\190super"; _; method_name ] -> Some method_name | _ -> None
+
 (* [position] marked as the desugaring's (docs/MIDDLE_TYPES.md, F1): every
    position this module builds goes through here, keeping its line and
    column (the class keyword's, or `super`'s) for messages. *)

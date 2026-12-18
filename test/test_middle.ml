@@ -843,7 +843,7 @@ let () =
   same_text "near miss: a desugared receiver (`super.m`'s `this`) forwards no hold: a bare one to `inout` is refused"
     (handovers_outcome
        "function poke(inout f) { f.q = 5; return 1; }\nclass P { constructor() { this.x = 1; } m() { return 1; } }\nclass D extends P { constructor() { super(); } k() { return poke(super.m); } }\nconst d = new D();\nconsole.log(d.k());\n")
-    "found: `poke` lends its parameter `f` for change, and `inout` lends only a variable: copy `this.\195\190super P m` to a local, write `inout` before the local, and store it back";
+    "found: `poke` lends its parameter `f` for change, and `inout` lends only a variable: copy `super.m` to a local, write `inout` before the local, and store it back";
   (* q256: a spread gives its items with no hold, so it can't give a held
      parameter (a derived class's default constructor forwards a spread). *)
   same_text "a spread into an `own` parameter is refused at the spread"

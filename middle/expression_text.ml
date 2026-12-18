@@ -82,7 +82,8 @@ let pieces (code : Ast.expression) : piece list =
       Inner value ]
   | Update { target; step; fixity = Prefix; _ } -> [ Written (match step with Increment -> "++" | Decrement -> "--"); Target target ]
   | Update { target; step; fixity = Postfix; _ } -> [ Target target; Written (match step with Increment -> "++" | Decrement -> "--") ]
-  | Member { receiver; key; _ } -> [ Inner receiver; Written ("." ^ key) ]
+  | Member { receiver; key; _ } -> (
+    match Class_desugaring.super_method key with Some method_name -> [ Written ("super." ^ method_name) ] | None -> [ Inner receiver; Written ("." ^ key) ])
   | Index { receiver; key; _ } -> [ Inner receiver; Written "["; Whole key; Written "]" ]
   | Call { callee; arguments; _ } -> [ Inner callee; Listed arguments ]
   | New (callee, arguments, _) -> [ Written "new "; Inner callee; Listed arguments ]

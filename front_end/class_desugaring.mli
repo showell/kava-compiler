@@ -96,6 +96,11 @@ type class_desugared = { parsed_class : parsed_class; entry : class_entry; decla
 (* The constructor's desugared name for a class's name. *)
 val constructor_name : string -> string
 
+(* The method a desugared `super.m`'s key names (the key a class's methods
+   table holds its parent's `m` under), or None for any other key: a
+   message spells it as written, `super.m`. *)
+val super_method : string -> string option
+
 (* The class whose constructor [name] is ([constructor_name]'s), or None. *)
 val constructed_class : string -> string option
 
