@@ -39,6 +39,7 @@ use("./reader_format.shale")
 use("./proved_format.shale")
 
 const WHO = "scripts/middle_oracles_gate.shale"
+const SOURCES = corpus_sources()
 const PROGRAMS = oracles_middle_programs()
 -- The middle's programs, by their outputs' stem: each has a `.proved`.
 function program_stems(folder)
@@ -66,7 +67,7 @@ function check_refusals()
   if #programs == 0 then fail(WHO .. ": 3 middle refusals: " .. PROGRAMS .. "/" .. REFUSED .. " holds no program") end
   local wrong = {}
   for p in programs do
-    local first = lines(read(corpus_source(p)))[1]
+    local first = lines(read(corpus_source(SOURCES, p)))[1]
     if first == nil or not starts_with(first, MARK) then
       push(wrong, p .. ": its first line states no refusal (`" .. MARK .. "<why>`)")
       continue

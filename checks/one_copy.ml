@@ -77,23 +77,13 @@ let one_copy programs =
 
 let outputs_only programs = List.iter (fun path -> if starts_with path "oracles/" then break "outputs only" path) programs
 
-(* The stem of an output's [path]: through the first .kava, .js or .program
-   of its file's name, or None. *)
-let stem path =
-  let base = Filename.basename path and dir = Filename.dirname path in
-  let cut ext = Option.map (fun i -> i + String.length ext) (Corpus.first_index base ext) in
-  let ends = List.filter_map cut [ ".kava"; ".js"; ".program" ] in
-  match List.sort compare ends with
-  | [] -> None
-  | e :: _ -> Some (Filename.concat dir (String.sub base 0 e))
-
 let outputs_resolve all =
   List.iter
     (fun (folder, _) ->
       List.iter
         (fun path ->
           if starts_with path folder && not (is_program path) then
-            match stem path with
+            match Corpus.stem path with
             | None -> break "outputs resolve" (path ^ " is no program's output")
             | Some s -> if not (Sys.file_exists (Corpus.source s)) then break "outputs resolve" (path ^ ": no program at " ^ Corpus.source s))
         all)

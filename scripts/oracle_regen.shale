@@ -40,6 +40,7 @@
 -- on demand: after a deliberate edit to a program's source.
 
 const WHO = "scripts/oracle_regen.shale"
+const SOURCES = corpus_sources()
 const PRINT = {dune_exe(), "exec", "--root", ".", "--no-build", commands_dir() .. "/oracle_print.exe", "--"}
 const MIDDLE = oracles_middle_programs() .. "/"
 
@@ -126,7 +127,7 @@ local allowed = {}
 local sources = {}
 for p in programs do
   push(allowed, p)
-  push(sources, read(corpus_source(p)))
+  push(sources, read(corpus_source(SOURCES, p)))
 end
 for h in by_hand do push(allowed, h) end
 for c in changed_paths() do

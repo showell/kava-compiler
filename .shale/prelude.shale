@@ -26,28 +26,23 @@ function oracles_front_end_declared() return "oracles/front_end/DECLARED" end
 function oracles_front_end_inputs() return "oracles/front_end/inputs" end
 function oracles_middle() return "oracles/middle" end
 function oracles_middle_programs() return "oracles/middle/programs" end
--- A program's one source (checks/corpus.ml's rule, in Shale), by its
--- outputs' stem under a layer whose sources have moved to the corpus:
--- test_programs/<key>, or <key> at the repository's root (a benchmark the
--- races run). A text kept in its layer's folder (the front end's texts of a
--- middle program) is the stem itself, and a VM input that is a middle
--- program's strip is the middle's output. A layer still holding its
--- sources gives the stem itself, until the one-copy move reaches it
--- (corpus_moved_layers).
-function corpus_moved_layers() return {{folder = "oracles/middle/programs/", prefix = ""}, {folder = "oracles/wasm/programs/", prefix = ""}, {folder = "oracles/wasm/extra/", prefix = "wasm/plants/"}, {folder = "oracles/vm/programs/", prefix = ""}, {folder = "oracles/front_end/inputs/", prefix = ""}} end
-function corpus_source(stem)
-  if exists(stem) and not is_dir(stem) then return stem end
-  for layer in corpus_moved_layers() do
-    if starts_with(stem, layer.folder) then
-      local rest = sub(stem, #layer.folder + 1)
-      local key = layer.prefix .. rest
-      if ends_with(key, ".kava.strip.js") then return oracles_middle_programs() .. "/" .. key end
-      local tested = "test_programs/" .. key
-      if exists(tested) then return tested end
-      return key
-    end
+-- Every program's one source, by its outputs' stem: a map from each stem
+-- in the oracle layers' folders to its source, printed by
+-- checks/corpus_sources.exe from checks/corpus.ml's rule, its one home.
+-- Built (dune build) first. Read it once a script; look a stem up with
+-- corpus_source.
+function corpus_sources()
+  local r = must(run({dune_exe(), "exec", "--root", ".", "--no-build", checks_dir() .. "/corpus_sources.exe"}, {timeout_ms = 120000, whole = 50000000}))
+  local found = {}
+  for l in lines(r.out) do
+    local t = split(l, "\t")
+    if #t == 2 then found[t[1]] = t[2] end
   end
-  return stem
+  return found
+end
+function corpus_source(sources, stem)
+  if not has_key(sources, stem) then fail("corpus_source: " .. stem .. " is no output's stem in the oracle layers' folders") end
+  return sources[stem]
 end
 -- A scratch wasm corpus for a script's generated programs, laid out as
 -- the repository's (checks/corpus.ml): the programs under

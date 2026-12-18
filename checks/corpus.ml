@@ -49,6 +49,16 @@ let source path =
     else if Sys.file_exists tested then tested
     else root ^ key
 
+(* The stem of an output's [path]: through the first .kava, .js or .program
+   of its file's name, or None. *)
+let stem path =
+  let base = Filename.basename path and dir = Filename.dirname path in
+  let cut ext = Option.map (fun i -> i + String.length ext) (first_index base ext) in
+  let ends = List.filter_map cut [ ".kava"; ".js"; ".program" ] in
+  match List.sort compare ends with
+  | [] -> None
+  | e :: _ -> Some (Filename.concat dir (String.sub base 0 e))
+
 let read_source path = In_channel.with_open_bin (source path) In_channel.input_all
 
 (* Every program of the layer under [folder]: one stem for each output named

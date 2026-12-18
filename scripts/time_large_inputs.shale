@@ -11,6 +11,7 @@
 --   shale scripts/time_large_inputs.shale largest=20 runs=5
 -- on demand: milestone 7's per-input timing, recorded, not raced.
 
+const SOURCES = corpus_sources()
 const LARGEST = arg("largest", 8)
 const RUNS = arg("runs", 3)
 const SOURCE = "repos:roc-js-interpreter"
@@ -46,14 +47,14 @@ function main()
   local tree = real(build_default() .. "/" .. commands_dir() .. "/tree.exe")
   local sized = {}
   for t in glob(oracles_front_end_inputs() .. "/**/*.tree") do
-    local p = corpus_source(sub(t, 1, #t - #".tree"))
+    local p = corpus_source(SOURCES, sub(t, 1, #t - #".tree"))
     push(sized, {size = #read(p), path = p})
   end
   local order = {}
   for x in sized do push(order, string_pad(x.size) .. "\t" .. x.path) end
   order = sort(order)
   local picks = last(order, LARGEST)
-  push(picks, "0\t" .. corpus_source(oracles_front_end_inputs() .. "/js/tests/01-hello.js"))
+  push(picks, "0\t" .. corpus_source(SOURCES, oracles_front_end_inputs() .. "/js/tests/01-hello.js"))
   for line in picks do
     local p = split(line, "\t")[2]
     local text = read(p)

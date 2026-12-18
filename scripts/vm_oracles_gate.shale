@@ -34,6 +34,7 @@
 --   program's `.log`);
 
 const WHO = "scripts/vm_oracles_gate.shale"
+const SOURCES = corpus_sources()
 const PROGRAMS = oracles_vm_programs()
 const MANIFEST = oracles_vm_manifest()
 const CONSOLE_OUTPUTS = {".out", ".counts", ".every.counts"}
@@ -91,7 +92,7 @@ function check_counts()
   local start_up = nil
   local start_up_file = nil
   for i in sort(console) do
-    if not exists(corpus_source(i)) then fail(WHO .. ": 3 vm counts: " .. i .. ".out is no program's (no " .. corpus_source(i) .. ")") end
+    if not exists(corpus_source(SOURCES, i)) then fail(WHO .. ": 3 vm counts: " .. i .. ".out is no program's (no " .. corpus_source(SOURCES, i) .. ")") end
     for o in CONSOLE_OUTPUTS do
       if not has_key(files, i .. o) then fail(WHO .. ": 3 vm counts: " .. i .. " has no " .. o) end
       owned[i .. o] = true
@@ -120,7 +121,7 @@ function check_counts()
     c.places = c.places + owned_places(files, owned, i, compiled, ".places")
   end
   for i in canvas do
-    if not exists(corpus_source(i)) then fail(WHO .. ": 3 vm counts: " .. i .. ".log is no program's (no " .. corpus_source(i) .. ")") end
+    if not exists(corpus_source(SOURCES, i)) then fail(WHO .. ": 3 vm counts: " .. i .. ".log is no program's (no " .. corpus_source(SOURCES, i) .. ")") end
     owned[i .. ".log"] = true
     exit_of(i .. ".log")
     -- Every canvas input compiles (the refresh stops on one that doesn't):
@@ -150,7 +151,7 @@ function check_refusals()
   local refused = {}
   for o in sort(glob(PROGRAMS .. "/js/tests/refused/*.js.out")) do push(refused, sub(o, 1, #o - #".out")) end
   for p in refused do
-    local why = stated(corpus_source(p), "// refused: ")
+    local why = stated(corpus_source(SOURCES, p), "// refused: ")
     if why == nil then
       push(wrong, p .. ": its first line states no refusal")
     elseif exit_of(p .. ".out") ~= "1" or last_said(p .. ".out") ~= "js: " .. why then
@@ -160,7 +161,7 @@ function check_refusals()
   local rails = {}
   for o in sort(glob(PROGRAMS .. "/js/tests/canvas_rails/*.js.log")) do push(rails, sub(o, 1, #o - #".log")) end
   for p in rails do
-    local why = stated(corpus_source(p), "// stops: ")
+    local why = stated(corpus_source(SOURCES, p), "// stops: ")
     if why == nil then
       push(wrong, p .. ": its first line states no stop")
     elseif exit_of(p .. ".log") ~= "1" or last_said(p .. ".log") ~= "js: " .. why then

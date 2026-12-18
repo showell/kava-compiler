@@ -15,6 +15,7 @@
 -- on demand: milestone 7's timing, recorded, not raced.
 
 const WHO = "scripts/time_parse.shale"
+const SOURCES = corpus_sources()
 const SOURCE = "repos:roc-js-interpreter"
 const RUNS = arg("runs", 3)
 const WANT = "timing: kava and the port, run on purpose"
@@ -40,7 +41,7 @@ end
 
 function inputs()
   local found = {}
-  for t in sort(glob(oracles_front_end_inputs() .. "/**/*.tree")) do push(found, corpus_source(sub(t, 1, #t - #".tree"))) end
+  for t in sort(glob(oracles_front_end_inputs() .. "/**/*.tree")) do push(found, corpus_source(SOURCES, sub(t, 1, #t - #".tree"))) end
   return found
 end
 

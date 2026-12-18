@@ -25,6 +25,7 @@
 --   (oracles/middle's strip, as it stands).
 
 const WHO = "scripts/wasm_oracles_gate.shale"
+const SOURCES = corpus_sources()
 const PROGRAMS = oracles_wasm_programs()
 const MANIFEST = oracles_wasm_manifest()
 const MIDDLE = oracles_middle()
@@ -117,7 +118,7 @@ function check_refusals()
   local refused = {}
   for o in sort(glob(PROGRAMS .. "/wasm/tests/refused/*.kava.wasm-refusal")) do push(refused, sub(o, 1, #o - #".wasm-refusal")) end
   for p in refused do
-    local why = stated(corpus_source(p), "// refused: ")
+    local why = stated(corpus_source(SOURCES, p), "// refused: ")
     local said = read_or(p .. ".wasm-refusal", "")
     if why == nil then
       push(wrong, p .. ": its first line states no refusal")
@@ -128,7 +129,7 @@ function check_refusals()
   local traps = {}
   for o in sort(glob(PROGRAMS .. "/wasm/tests/traps/*.kava.wasm-run")) do push(traps, sub(o, 1, #o - #".wasm-run")) end
   for p in traps do
-    local why = stated(corpus_source(p), "// trap: ")
+    local why = stated(corpus_source(SOURCES, p), "// trap: ")
     local said = read_or(p .. ".wasm-run", "")
     if why == nil then
       push(wrong, p .. ": its first line states no trap")
@@ -152,7 +153,7 @@ function check_races_and_canvas()
   for r in races do
     if #r ~= 5 then fail(WHO .. ": 3 wasm races: " .. MANIFEST .. "'s line `" .. join(r, "\t") .. "` is not `race-input <name> <input> <file> <arguments>`") end
     local at = PROGRAMS .. "/" .. r[3]
-    if not exists(corpus_source(at)) or not exists(at .. ".wasm-run") or not exists(at .. ".wasm-counted") or exit_of(at .. ".wasm-run") ~= 0 then fail(WHO .. ": 3 wasm races: " .. r[2] .. "'s input " .. at .. " has no run to exit 0 with its counts") end
+    if not exists(corpus_source(SOURCES, at)) or not exists(at .. ".wasm-run") or not exists(at .. ".wasm-counted") or exit_of(at .. ".wasm-run") ~= 0 then fail(WHO .. ": 3 wasm races: " .. r[2] .. "'s input " .. at .. " has no run to exit 0 with its counts") end
   end
   for m in canvas do
     if #m ~= 8 or (m[7] ~= "run" and m[7] ~= "boundary") then fail(WHO .. ": 3 wasm canvas: " .. MANIFEST .. "'s line `" .. join(m, "\t") .. "` is not `canvas-module <name> <input> <manifest> <file> <exports> run|boundary <keep>`") end
