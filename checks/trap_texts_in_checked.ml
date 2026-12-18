@@ -15,6 +15,8 @@
      `.checked.refusal` judged by Strip_refusals' rule as the strip compare
      judges a strip refusal, is a later layer (U6's cost check or U7's
      contracts) or the port's same refusal (refused alike); any other differs.
+     A program with neither was edited since its seed: its checked build
+     was the Roc's, and none is compared.
    - The trap runs. Each `.wasm-run` under the wasm oracles that prints a
      `kava: ` line prints one of its program's traps' messages
      (Trap_texts.messages), a conversion's as its text before the value and
@@ -108,13 +110,16 @@ let refused_verdict path (port : (Middle.Kava_program.read, Middle.Refusal.t) re
   Strip_refusals.verdict ~strip:(Beyond_roc.as_held ~path (read (path ^ ".checked.refusal"))) ~proved ~middle
 
 let checked_builds folder =
-  let held = ref 0 and with_texts = ref 0 and no_text = ref 0 and checked_programs = ref 0 and later_layer = ref 0 and refused_alike = ref 0 and beyond = ref 0 in
+  let held = ref 0 and with_texts = ref 0 and no_text = ref 0 and checked_programs = ref 0 and later_layer = ref 0 and refused_alike = ref 0 and beyond = ref 0 and no_checked_build = ref 0 in
   List.iter
     (fun path ->
       let file = Filename.basename path in
       let checked = path ^ ".checked.js" in
       match (try Ok (Middle.Kava_program.read ~file (read path)) with e -> Error (Printexc.to_string e)) with
       | Error why -> differ path ("the read broke: " ^ why)
+      (* No checked output: a program edited since its seed, whose checked
+         build was the Roc's and left with it (the port writes none yet). *)
+      | Ok _ when not (Sys.file_exists checked) && not (Sys.file_exists (path ^ ".checked.refusal")) -> incr no_checked_build
       | Ok port when not (Sys.file_exists checked) -> (
         match refused_verdict path port with
         | Later_cost | Later_contracts -> incr later_layer
@@ -137,8 +142,8 @@ let checked_builds folder =
           wanted;
         List.iter (fun got -> if not (List.mem got wanted) then differ path ("its .checked.js passes strings no trap gives: " ^ passed_text got)) found)
     (programs folder);
-  Printf.sprintf "trap texts: %d of %d traps' strings in %d programs' checked builds (%d traps print nothing); %d programs the port refuses alike; %d programs a later layer; %d refused beyond the Roc (Beyond_roc)" !held !with_texts
-    !checked_programs !no_text !refused_alike !later_layer !beyond
+  Printf.sprintf "trap texts: %d of %d traps' strings in %d programs' checked builds (%d traps print nothing); %d programs the port refuses alike; %d programs a later layer; %d refused beyond the Roc (Beyond_roc); %d with no checked build" !held !with_texts
+    !checked_programs !no_text !refused_alike !later_layer !beyond !no_checked_build
 
 (* Whether a printed line is one of [messages]. *)
 let is_message line (messages : Middle.Trap_texts.messages) : bool =
