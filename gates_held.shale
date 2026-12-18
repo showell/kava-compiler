@@ -45,7 +45,8 @@ const READER_STRIPS = "reader strips: 1275 of 1602 match (701 strip texts, 57 th
 -- city-residents (12-17): refused/own-result-plain.kava, refused at the
 -- found step (Q8), adds one refusal to FOUND, PROVED_RULES, STRIP,
 -- TRAP_TEXTS, READER and READER_STRIPS.
-const FOUND = "found: 1603 of 1603 match (1389 Founds, 214 refusals); 0 refused by a later layer; 0 differ"
+-- new-array-fill (12-17): holes-p05, a Found, taken away: 1389 - 1, 1603 - 1.
+const FOUND = "found: 1602 of 1602 match (1388 Founds, 214 refusals); 0 refused by a later layer; 0 differ"
 -- W8 lane M: U3's handovers and holds, counted by kind over the corpus, each
 -- handover at an owned hold and each oracle move at a handover's place.
 -- Item loans' A1 moved it from 76 handovers in 1391 programs: two canvas
@@ -54,7 +55,8 @@ const FOUND = "found: 1603 of 1603 match (1389 Founds, 214 refusals); 0 refused 
 -- own-used-after's array; in all 76 + 1 = 77 handovers (returned 19 - 1 =
 -- 18, stored 14 + 2 = 16) and 174 - 3 = 171 holds (owned 105 - 1 = 104,
 -- inout 25 - 2 = 23).
-const HANDOVERS = "handovers: 77 in 1389 programs (18 returned, 0 thrown, 17 bound, 0 unpacked, 16 stored, 23 own arguments, 0 printed, 3 captured); holds 171 (104 owned, 29 owned const, 23 inout, 15 lent); 77 owned spends, each a handover's; 0 differ"
+-- new-array-fill (12-17): holes-p05 taken away, no handover in it: 1389 - 1 programs.
+const HANDOVERS = "handovers: 77 in 1388 programs (18 returned, 0 thrown, 17 bound, 0 unpacked, 16 stored, 23 own arguments, 0 printed, 3 captured); holds 171 (104 owned, 29 owned const, 23 inout, 15 lent); 77 owned spends, each a handover's; 0 differ"
 -- Gate 3's compare of U4's rules after found_of (checks/compare_proved.ml):
 -- every program against its `kava-proved 1` oracle, up to the contracts,
 -- which are a later layer's. Since U5-2, every read program's lines are
@@ -69,7 +71,8 @@ const HANDOVERS = "handovers: 77 in 1389 programs (18 returned, 0 thrown, 17 bou
 -- argument, so x86/tests/kava/integer-count.kava and integer-count-nested.kava,
 -- which the Roc refuses later (at the bytecode), are refused beyond the Roc
 -- (checks/beyond_roc.ml): 1575 - 2 = 1573 match (998 - 2 = 996 reads), 2 + 2 = 4 refused beyond the Roc.
-const PROVED_RULES = "proved rules: 1573 of 1603 match (996 reads, 577 refusals); 26 refused by a later layer (contracts); 4 refused beyond the Roc (Beyond_roc); 0 differ"
+-- new-array-fill (12-17): holes-p05, a proved refusal, taken away: 577 - 1, 1603 - 1.
+const PROVED_RULES = "proved rules: 1572 of 1602 match (996 reads, 576 refusals); 26 refused by a later layer (contracts); 4 refused beyond the Roc (Beyond_roc); 0 differ"
 -- U8-b's trap texts: each trap's quoted operation and place present in its
 -- program's checked build, and each trapping wasm run printing one of its
 -- traps' messages (checks/trap_texts_in_checked.ml).
@@ -80,7 +83,8 @@ const PROVED_RULES = "proved rules: 1573 of 1603 match (996 reads, 577 refusals)
 -- which the Roc refuses later (at the bytecode), are refused beyond the Roc
 -- (checks/beyond_roc.ml): 818 - 2 = 816 programs' checked builds, their 2815 - 2812 = 3 traps no
 -- longer read; 2 + 2 = 4 refused beyond the Roc.
-const TRAP_TEXTS = "trap texts: 2812 of 2812 traps' strings in 816 programs' checked builds (105 traps print nothing); 575 programs the port refuses alike; 208 programs a later layer; 4 refused beyond the Roc (Beyond_roc); 0 differ"
+-- new-array-fill (12-17): holes-p05, refused alike, taken away: 575 - 1.
+const TRAP_TEXTS = "trap texts: 2812 of 2812 traps' strings in 816 programs' checked builds (105 traps print nothing); 574 programs the port refuses alike; 208 programs a later layer; 4 refused beyond the Roc (Beyond_roc); 0 differ"
 const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' messages"
 -- (12-17: 44 plants: oracles/wasm/extra's seven if-conversion trap plants and
 -- its three range-step ones, range-step-past-two, -at-most and -at-least,
@@ -95,7 +99,8 @@ const TRAP_RUNS = "trap runs: 37 of 37 runs that trap print one of their traps' 
 -- remainder kept as a counter (Wrapped_remainders).
 -- 52 became 53: trap-inline-hot-cold-copies.kava, a trap in a body lowered
 -- Hot (Inlining's site plans).
-const PLANT_TRAPS = "plant traps: 53 of 53 plants that trap print a line in kava's trap form, its operation the source's at its place"
+-- new-array-fill (12-17): array-fill-length-trap.kava, a plant that traps: 53 + 1.
+const PLANT_TRAPS = "plant traps: 54 of 54 plants that trap print a line in kava's trap form, its operation the source's at its place"
 -- U8's compilers' tree (C3): each program's top-level expects dropped,
 -- checked against the reparse with expects cut, and every function visited.
 -- x86 lane X2.0: 1026 - 2 = 1024: the case rule's two (PROVED_RULES) are no longer read.
