@@ -15,8 +15,8 @@
    writes one of the two, an obligation on every backend. A boolean coming
    in from outside is a producer too: wasm's export boundary refuses a
    boolean parameter (Lower_exports), and a backend that takes one must
-   hold it to 0 or 1 there. No test holds the rule yet; on x86 it is X2's
-   second (docs/X86.md). Truth passes a
+   hold it to 0 or 1 there. x86 holds it by its IR's boolean class (docs/X86.md);
+   test_x86_lowering prints every producer through `===`. Truth passes a
    boolean through unchanged, and If_conversion's `and`, `or` and widened
    test rely on it. *)
 

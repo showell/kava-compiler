@@ -5,7 +5,7 @@
    widenings (a near miss's trap check adds its own if and i32.or). Then
    [planned] itself under a budget other than wasm's (every truth light, as
    x86's will be), beside wasm's, so the neutral rule is held to its
-   parameter (docs/X86.md's owed test). The runs (NaN, -0 and mixed arms, a guard whose right side
+   parameter. The runs (NaN, -0 and mixed arms, a guard whose right side
    would trap, a test that traps) are oracles/wasm/extra's if-conversion
    plants. Its line: `LOWERING FACTS IF CONVERSION: N of N cases`. *)
 

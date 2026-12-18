@@ -8,36 +8,23 @@ docs/ARCHITECTURE.md says how the compiler is laid out.
 
 ## What is here
 
-- `front_end/`: the lexer, parser, class desugaring, scope layout and
-  name resolution, owned by hand.
-- `middle/`: kava's middle, written by hand.
-- `lowering_facts/`: the lowering's facts every backend reads (docs/X86.md).
-- `wasm/`: the wasm backend; `x86/`: the x86-64 backend (docs/X86.md).
-- `vm/`: the VM, owned by hand.
-- `commands/`: the programs a person runs (`tree`, `resolve_corpus`,
-  `js_vm`, `js_canvas`); `checks/`: the oracle compares and invariant
-  checks the gates run.
-- `roc_builtins/`: the support library `roc`. It gives each Roc builtin that the
-  front end and the VM call Roc's exact meaning. Each one is in its own module:
-  `Rlist` (List, a persistent vector), `Rstr` (Str), `U8`, `U64`,
-  `I64`, `F64`, `Rdict` (Dict), `Rset` (Set) and `Rbox` (Box). When Roc
-  crashes, the library raises `Roc.Crash.Crash`.
-- `test/`: a test for each builtin, edge cases included.
-- `oracles/`: what the Roc compiler's front end prints for the parser's
-  corpus (tokens, the tree before and after name resolution), which the
-  port is held to byte for byte; `oracles/README.md` says the layout.
-- `scripts/oracle_coverage.shale` reports which token and node kinds the
-  oracles reach.
-- `docs/ARCHITECTURE.md`: the layers and the rules between them: facts,
-  obligations stated once, encodings each layer's own.
-- `docs/GATES.md`: the gates.
-- `docs/X86.md`: the x86-64 backend: what it is, the facts it shares with
-  wasm and the obligations they put on every backend, and its steps.
-- `docs/LANGUAGE.md`: the reference for Kava as a language: what a program
-  may write, what the compiler proves, what each refusal asks for, and
-  whether each rule is built here, held by the oracles, or decided.
-- `docs/ITEM_LOANS.md`: the approved design for lending an array's item to
-  a call, `f(lent xs[i])`, and the ownership fixes it rests on; not built.
+- The compiler, layer by layer (docs/ARCHITECTURE.md): `front_end/`,
+  `middle/`, `lowering_facts/`, and the backends `wasm/` and `x86/`
+  (docs/X86.md); `stop_texts/` and `number_table/`, what the backends share.
+- `vm/`: the VM, which runs kava programs; `roc_builtins/`: the support
+  library `roc`, Roc's builtins with Roc's meanings, which the front end
+  and the VM call.
+- `commands/`: the programs a person runs (`kava_to_wasm`, `kava_to_x86`,
+  `kava_strip`, `js_vm`, `tree`, ...).
+- `checks/`, `scripts/`, `gates.shale`: the gates (docs/GATES.md);
+  `test/`: the unit tests.
+- `oracles/`: every layer's oracles (oracles/README.md); `test_programs/`:
+  the programs they hold.
+- `benchmark_races/` and the benchmark programs: the races (docs/RACES.md).
+- `docs/LANGUAGE.md`: Kava as a language: what a program may write, what
+  the compiler proves, what each refusal asks for.
+- `docs/ITEM_LOANS.md`: the approved design for lending an array's item,
+  `f(lent xs[i])`; not built.
 
 ## Building
 
