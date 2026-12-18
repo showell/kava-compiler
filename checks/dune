@@ -122,7 +122,7 @@
 (executable
  (name one_copy)
  (modules one_copy)
- (libraries corpus)
+ (libraries corpus unix)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The trap texts' check (checks/trap_texts_in_checked.ml): Trap_texts'

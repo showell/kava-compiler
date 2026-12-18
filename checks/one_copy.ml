@@ -35,7 +35,10 @@ let files_under dir =
         Array.fold_left
           (fun (found, dirs) name ->
             let path = if d = "." then name else Filename.concat d name in
-            if Sys.is_directory path then (found, if List.mem name skipped_dirs then dirs else path :: dirs)
+            (* A symbolic link is another name for a file already walked
+               (browser/checks is ../checks), never a copy: skipped. *)
+            if (Unix.lstat path).st_kind = Unix.S_LNK then (found, dirs)
+            else if Sys.is_directory path then (found, if List.mem name skipped_dirs then dirs else path :: dirs)
             else (path :: found, dirs))
           (found, rest) (Sys.readdir d)
       in
