@@ -2,7 +2,7 @@ let read path = In_channel.with_open_bin path In_channel.input_all
 
 let programs folder = Corpus.programs folder ~marker:".proved"
 
-let ported_steps = [ "tokens"; "reader"; "claims"; "ghosts"; "tree"; "expects"; "defaults"; "math"; "searches"; "builtins"; "found" ]
+let ported_steps = [ "tokens"; "reader"; "claims"; "ghosts"; "tree"; "expects"; "defaults"; "math"; "calls-only"; "builtins"; "found" ]
 
 type census = {
   mutable programs : int;

@@ -482,7 +482,7 @@ and plain_value st u (e : expression) : int option =
            | None -> ());
           plain st a Use_argument);
       if is_heap (Program_facts.result_kind facts binding) then Some st.units.(callee).return_node else None
-  | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; position; _ } ->
+  | Call { callee; arguments; position; _ } when Ast.is_console_log callee ->
       st.near <- Some position;
       elements_walked arguments ~each:(fun _ a -> ignore (value st u a); plain st a Use_printed);
       None

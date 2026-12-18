@@ -3,7 +3,7 @@ type owned = {
   tree : Resolve.resolved_program;
   bindings : Bindings_facts.t;
   kinds : Receiver_kinds.t;
-  searches : Lexer.source_position list;
+  own_calls : (string * Lexer.source_position) list;
   uses : Global_uses.t;
   found : Ownership_facts.found;
 }
@@ -17,14 +17,14 @@ let owned ~file text =
   let* () = Expects_read_only.expects_read_only reader tree.tree in
   let bindings = Bindings_walk.facts tree in
   let kinds = Receiver_kinds.table bindings in
-  let searches = Rules_on_bindings.search_calls bindings in
+  let own_calls = Rules_on_bindings.own_calls bindings in
   let* () = Rules_on_bindings.defaults_held bindings in
   let* () = Rules_on_bindings.math_held bindings in
-  let* () = Rules_on_bindings.searches_held bindings searches in
+  let* () = Rules_on_bindings.calls_held bindings own_calls in
   let* () = Rules_on_bindings.builtins_kept bindings kinds in
   let uses = Global_uses.of_program tree.tree in
   let* found = Ownership.found reader tree ~uses in
-  Ok { reader; tree; bindings; kinds; searches; uses; found }
+  Ok { reader; tree; bindings; kinds; own_calls; uses; found }
 
 type ruled = { owned : owned; is_judged : bool }
 

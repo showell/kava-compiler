@@ -90,6 +90,7 @@ let rows =
     row Global "isNaN" None (Some [ Number ]);
     row Global "isFinite" None (Some [ Number ]);
     row Global "indexOfFrom" None (Some [ Text; Text; Index ]);
+    row Global "print_line" None (Some [ Text ]);
     row m "atan2" None (Some [ Number; Number ]);
     row m "hypot" None (Some [ Number; Number ]);
     row m "pow" None (Some [ Number; Number ]);

@@ -103,7 +103,7 @@ let parameter_names (parameters : parameters) : string list = Long_lists.map (fu
 let global_names (library : library) : string list =
   let core =
     [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval";
-      "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set" ]
+      "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set"; "print_line" ]
   in
   let canvas =
     [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn";
@@ -112,4 +112,4 @@ let global_names (library : library) : string list =
   match library with Core -> core | Canvas -> Long_lists.append core canvas
 
 let is_console_log (callee : expression) : bool =
-  match callee with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
+  match callee with Member { receiver = Name ("console", Global _, _); key = "log"; _ } | Name ("print_line", Global _, _) -> true | _ -> false

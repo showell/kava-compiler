@@ -3,7 +3,7 @@ type owned = {
   tree : Resolve.resolved_program;
   bindings : Bindings_facts.t;
   kinds : Receiver_kinds.t;
-  searches : Lexer.source_position list;
+  own_calls : (string * Lexer.source_position) list;
   uses : Global_uses.t;
   found : Ownership_facts.found;
 }

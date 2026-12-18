@@ -36,16 +36,20 @@ let math_held (facts : Bindings_facts.t) =
       refused Math found.position
         (Printf.sprintf "math: %s, which are %s: `**` is the integer power, and a power of numbers is `math_pow` from kava/lib/math.kava" what listed))
 
-let search_calls (facts : Bindings_facts.t) =
-  List.filter_map (fun (site : builtin_call) -> match site.callee with Global_named "indexOfFrom" -> Some site.callee_position | _ -> None) facts.builtin_calls
+let own_calls (facts : Bindings_facts.t) =
+  List.filter_map
+    (fun (site : builtin_call) -> match site.callee with Global_named (("indexOfFrom" | "print_line") as name) -> Some (name, site.callee_position) | _ -> None)
+    facts.builtin_calls
 
-let searches_held (facts : Bindings_facts.t) calls =
+let calls_held (facts : Bindings_facts.t) calls =
   let called = Hashtbl.create 16 in
-  List.iter (fun (position : Lexer.source_position) -> Hashtbl.replace called position.offset ()) calls;
-  match List.find_opt (fun (position : Lexer.source_position) -> not (Hashtbl.mem called position.offset)) facts.search_names with
+  List.iter (fun (_, (position : Lexer.source_position)) -> Hashtbl.replace called position.offset ()) calls;
+  match List.find_opt (fun (_, (position : Lexer.source_position)) -> not (Hashtbl.mem called position.offset)) facts.called_only with
   | None -> Ok ()
-  | Some position ->
-    refused Searches position
+  | Some ("print_line", position) ->
+    refused Calls_only position "output: `print_line` is kava's own output, written only as a call, `print_line(s)`: call it where the line is printed"
+  | Some (_, position) ->
+    refused Calls_only position
       "search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made"
 
 let builtins_kept (facts : Bindings_facts.t) kinds =

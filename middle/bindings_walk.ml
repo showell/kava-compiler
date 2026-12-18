@@ -12,7 +12,7 @@ type state = {
   mutable math_uses : math_use list;
   mutable builtin_calls : builtin_call list;
   mutable member_writes : member_write list;
-  mutable search_names : position list;
+  mutable called_only : (string * position) list;
   mutable written_methods : Names.t;
   mutable reflective_uses : reflective_use list;
   mutable pattern_position : position;
@@ -84,7 +84,7 @@ let facts (resolved : Resolve.resolved_program) =
   let start : position = { line = 1; column = 1; offset = 0; origin = Written } in
   let st =
     { origins = Array.make count None; writes = Array.make count []; scopes = Array.make count None; names = Hashtbl.create 64; declared_functions = [];
-      defaults = []; math_uses = []; builtin_calls = []; member_writes = []; search_names = []; written_methods = Names.empty; reflective_uses = [];
+      defaults = []; math_uses = []; builtin_calls = []; member_writes = []; called_only = []; written_methods = Names.empty; reflective_uses = [];
       pattern_position = start }
   in
   let tasks = Stack.create () in
@@ -95,7 +95,7 @@ let facts (resolved : Resolve.resolved_program) =
   let globals_met name (slot : Ast.slot) position =
     match (name, slot) with
     | "Math", Global _ -> st.math_uses <- { position; reading = Other } :: st.math_uses
-    | "indexOfFrom", (Global _ | Undeclared) -> st.search_names <- position :: st.search_names
+    | ("indexOfFrom" | "print_line"), (Global _ | Undeclared) -> st.called_only <- (name, position) :: st.called_only
     | _ -> ()
   in
   let reflective position reached = st.reflective_uses <- { position; reached } :: st.reflective_uses in
@@ -353,6 +353,6 @@ let facts (resolved : Resolve.resolved_program) =
     match Stack.pop tasks with Expression e -> expression e | Statement s -> statement s | Action act -> act ()
   done;
   { variables = variables_copied st.origins (Array.map List.rev st.writes) st.scopes; defaults = List.rev st.defaults; math_uses = List.rev st.math_uses;
-    builtin_calls = List.rev st.builtin_calls; member_writes = List.rev st.member_writes; search_names = List.rev st.search_names;
+    builtin_calls = List.rev st.builtin_calls; member_writes = List.rev st.member_writes; called_only = List.rev st.called_only;
     written_methods = st.written_methods; reflective_uses = List.rev st.reflective_uses; names = names_copied st.names;
     declared_functions = List.rev st.declared_functions }

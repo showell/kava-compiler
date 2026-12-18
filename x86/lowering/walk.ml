@@ -1373,11 +1373,12 @@ let global_functions = [ "String"; "Number"; "toNumber"; "toI32"; "toI64"; "divT
 let unknown_builtins_refused (statements : statement list) =
   Tree_nodes.iter
     (function
+      | Tree_nodes.An_expression (Call { callee; _ }) when is_console_log callee -> ()
       | Tree_nodes.An_expression (Call { callee = Member { receiver = Name ("Math", (Global _ | Undeclared), _); key; position = at; _ }; _ })
         when not (List.mem key math_methods) ->
           refuse ("Math." ^ key) (Some at)
       | Tree_nodes.An_expression (Call { callee = Member { receiver = Name (owner, (Global _ | Undeclared), _); key; position = at; _ }; _ })
-        when owner <> "Math" && not (owner = "console" && key = "log") ->
+        when owner <> "Math" ->
           refuse (owner ^ "." ^ key) (Some at)
       | Tree_nodes.An_expression (Call { callee = Name (name, (Global _ | Undeclared), at); _ }) when not (List.mem name global_functions) ->
           refuse ("a call of " ^ name) (Some at)

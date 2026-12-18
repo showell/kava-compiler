@@ -95,8 +95,9 @@ and plain_expression w (e : expression) =
       elements arguments
   | Call { arguments; _ } when Option.is_some (Global_conversions.called e) -> elements arguments
   | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ }
-  | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
-  | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
+  | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ } ->
+      elements arguments
+  | Call { callee; arguments; _ } when Ast.is_console_log callee ->
       elements arguments
   | New _ when Map_forms.is_made e -> met w Off_list
   | Call { callee = Member { receiver = New (Name ("Array", Global _, _), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; _ } ->

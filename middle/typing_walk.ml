@@ -1583,6 +1583,9 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
   | "indexOfFrom" ->
     ignore (builtin_read state ~builtin:(Of_global conversion) ~arguments ~at ~receiver:Unspelled);
     Declared (Whole I64)
+  | "print_line" ->
+    ignore (builtin_read state ~builtin:(Of_global conversion) ~arguments ~at ~receiver:Unspelled);
+    unknown (Written code) Builtin_answer
   | "divTrunc" | "divFloor" -> (
     let rounding : Trap.integer_operation = if conversion = "divTrunc" then Divided else Floored in
     match arguments with

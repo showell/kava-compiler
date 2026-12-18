@@ -7,7 +7,7 @@ let strip (typed : Kava_program.typed) =
       (Long_lists.map Edits.cut reader.strip_cuts)
       (Long_lists.append
          (Typed_edits.strip_edits reader.tokens typed.proved.traps)
-         (Long_lists.append (Typed_edits.search_edits reader.tokens owned.searches) takes))
+         (Long_lists.append (Typed_edits.own_call_edits reader.tokens owned.own_calls) takes))
   in
   match Edits.text_with reader.text (Expect_edits.erased reader edits) with
   | Error (`Overlapping at) -> invalid_arg (Printf.sprintf "Kava_output.strip: two of kava's edits overlap at byte %d" at)

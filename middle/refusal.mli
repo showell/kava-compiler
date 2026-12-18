@@ -1,6 +1,6 @@
 type rule =
   | Tokens | Reader | Claims | Ghosts | Parse | Expects
-  | Defaults | Math | Searches | Builtins | Ownership
+  | Defaults | Math | Calls_only | Builtins | Ownership
   | Handovers | Block_functions | Early_calls | Cost | Enforced_only
   | Typing | Contracts | Arity
 

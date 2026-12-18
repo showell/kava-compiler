@@ -8,9 +8,9 @@ let span start stop : Edits.span = { start; stop }
 let applied text edits = match Edits.text_with text edits with Ok made -> made | Error (`Overlapping at) -> Printf.sprintf "<overlapping at %d>" at
 
 let () =
-  let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Math; Searches; Builtins; Ownership ] in
+  let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Math; Calls_only; Builtins; Ownership ] in
   same "the eleven found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
-    "tokens reader claims ghosts tree expects defaults math searches builtins found";
+    "tokens reader claims ghosts tree expects defaults math calls-only builtins found";
   let later = Refusal.[ Handovers; Block_functions; Early_calls; Cost; Enforced_only; Typing; Contracts; Arity ] in
   same "the read steps' words, in order, as `kava-proved 1` prints them" (String.concat " " (List.map Refusal.step_word later))
     "handovers block-functions early-calls cost enforced-only typing contracts arity"
@@ -1103,12 +1103,12 @@ let () =
   same "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nconsole.log(m.floor(1));\n") ("math 1:11 " ^ math "`Math` is read only as a member, `Math.<name>`");
   same "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nconsole.log(Math.pow);\n") "found";
   same "`indexOfFrom` used as a value is refused" (found_of_outcome "const f = indexOfFrom;\nconsole.log(f);\n")
-    "searches 1:11 search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made";
+    "calls-only 1:11 search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made";
   same "near miss: called" (found_of_outcome "console.log(indexOfFrom(\"ab\", \"b\", 0));\n") "found";
   same "near miss: an object's own `indexOfFrom` property" (found_of_outcome "const o = { indexOfFrom: 1 };\nconsole.log(o.indexOfFrom);\n") "found";
   same "the search calls, by their callee's place"
     (match Kava_program.owned ~file:"t.kava" "console.log(indexOfFrom(\"ab\", \"b\", 0), indexOfFrom(\"a\", \"a\", 0));\n" with
-     | Ok owned -> String.concat " " (List.map place (Rules_on_bindings.search_calls owned.bindings))
+     | Ok owned -> String.concat " " (List.map (fun (_, p) -> place p) (Rules_on_bindings.own_calls owned.bindings))
      | Error refusal -> refusal.why)
     "1:13 1:40";
   let over owner key = Printf.sprintf "builtins: this writes over %s `%s`, and kava's builtins are fixed: name your own function instead" owner key in
@@ -1656,10 +1656,15 @@ let () =
     "const o = { divTrunc: (a, b) => a - b };\nconsole.log(o.divTrunc(7, 2));\n";
   same "near miss: a local function named divTrunc can't shadow kava's: it is refused"
     (stripped "function u() { const divTrunc = (a, b) => a - b; return divTrunc(7, 2); }\nconsole.log(u());\n")
-    "refused: type: `divTrunc` is kava's own conversion: a program may not declare it: rename it";
+    "refused: type: `divTrunc` is kava's own builtin: a program may not declare it: rename it";
   same "a search is JavaScript's indexOf, from its first comma at depth 0"
     (stripped "console.log(indexOfFrom([\"a,b\"].join(\",\"), \",\", 0));\n")
     "console.log(([\"a,b\"].join(\",\")).indexOf( \",\", 0));\n";
+  same "print_line is node's console.log in strip mode" (stripped "const n: i32 = 4;\nprint_line(`n ${n}`);\n") "const n = 4;\nconsole.log(`n ${n}`);\n";
+  same "print_line of a number is refused" (stripped "const n: i32 = 4;\nprint_line(n);\n")
+    "refused: type: `n` is a built-in's text, a string, but it is i32: pass a string";
+  same "print_line used as a value is refused" (stripped "const f = print_line;\nf(\"a\");\n")
+    "refused: output: `print_line` is kava's own output, written only as a call, `print_line(s)`: call it where the line is printed";
   same "near miss: an object's property named indexOfFrom is left alone"
     (stripped "const o = { indexOfFrom: (a, b) => a };\nconsole.log(o.indexOfFrom(1, 2));\n")
     "const o = { indexOfFrom: (a, b) => a };\nconsole.log(o.indexOfFrom(1, 2));\n";

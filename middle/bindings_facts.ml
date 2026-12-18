@@ -58,7 +58,7 @@ type t = {
   math_uses : math_use list;
   builtin_calls : builtin_call list;
   member_writes : member_write list;
-  search_names : position list;
+  called_only : (string * position) list;
   written_methods : Names.t;
   reflective_uses : reflective_use list;
   names : names;

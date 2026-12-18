@@ -3,7 +3,7 @@
 -- `use("./found_format.shale")`.
 
 -- The steps a refusal names, in KavaProgram.read's order (KavaProgram.found_of's).
-const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "searches", "builtins", "found"}
+const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "calls-only", "builtins", "found"}
 
 -- A Found's sections in order: heading, item word, an item line's fields.
 const FOUND_SECTIONS = {{"moves", "move", 4}, {"appends", "append", 7}, {"takes", "take", 4}, {"take-calls", "take-call", 4}}

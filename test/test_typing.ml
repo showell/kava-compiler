@@ -149,7 +149,7 @@ let () =
   check "near miss: void is not untyped, and none is not one" (not (Typing_shapes.is_same_signature (signature Void_result []) (signature Untyped_result [])) && not (Typing_shapes.is_same_signature None (signature Void_result [])) && Typing_shapes.is_same_signature None None);
   check "records in another order are one type in a signature"
     (Typing_shapes.is_same_signature (signature (Typed_result (Record [ ("a", Text); ("b", Number) ])) []) (signature (Typed_result (Record [ ("b", Number); ("a", Text) ])) []));
-  check "kava's conversions are reserved, `indexOfFrom` last" (List.nth Typing_shapes.reserved_names 7 = "indexOfFrom" && List.length Typing_shapes.reserved_names = 8)
+  check "kava's own names are reserved, `print_line` last" (List.nth Typing_shapes.reserved_names 8 = "print_line" && List.length Typing_shapes.reserved_names = 9)
 
 let no_span : Ast.span = { start_offset = 0; end_offset = 0 }
 let call callee arguments : Ast.expression = Call { callee; arguments = List.map (fun argument -> Ast.Single argument) arguments; position = written_at 0; span = no_span }

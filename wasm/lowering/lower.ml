@@ -2380,7 +2380,7 @@ let statement_expression ctx (e : expression) =
       let place = place_of_binding ctx (slot_binding slot) in
       combined ctx place (match step with Increment -> Add | Decrement -> Subtract) (Number (1.0, Lexer.Integer, position))
         ~site:None ~position ~is_wanted:is_stepped_trap
-  | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; _ } ->
+  | Call { callee; arguments; _ } when Ast.is_console_log callee ->
       printed ctx arguments
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value = stored; position; _ }
     when (match Node_kinds.natural ctx.shared.facts receiver with Some (Array _ as k) -> is_inline ctx k | _ -> false) ->

@@ -219,7 +219,7 @@ and plain_expression facts own ~at (e : expression) =
       if not (List.mem key math_methods) then refuse (Printf.sprintf "`Math.%s`" key) (Some position);
       arguments_checked facts own ~at:(Some position) arguments;
       numeric_arguments facts arguments ~what:(Printf.sprintf "`Math.%s` of a value that is not a number or an integer" key) (Some position)
-  | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; position; _ } ->
+  | Call { callee; position; _ } when Ast.is_console_log callee ->
       refuse "console.log used as a value" (Some position)
   | Call { callee = Name ((("toNumber" | "toI32" | "toI64" | "wrapI32") as name), (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
       expression facts own ~at:(Some position) a;
@@ -399,7 +399,7 @@ let statement_expression facts own ~at (e : expression) =
       match Node_kinds.natural facts receiver with
       | Some (Array item as kind) when is_lowered_kind kind && item <> Kava_types.Boolean -> ()
       | _ -> refuse "a sort of anything but an array of numbers, integers, strings, arrays or objects" (Some member_at))
-  | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; position; _ } ->
+  | Call { callee; arguments; position; _ } when Ast.is_console_log callee ->
       List.iter
         (function
           | Single (Text _) -> ()
@@ -579,7 +579,7 @@ and comparator_checked facts (comparator : declared_function) =
             Program_facts.Binding_table.replace visited binding ();
             function_read (snd (Program_facts.Binding_table.find facts.functions binding)).definition
           end
-      | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; position; _ } -> refused "prints" (Some position)
+      | Call { callee; position; _ } when Ast.is_console_log callee -> refused "prints" (Some position)
       | Call { callee = Member { key = "sort"; _ }; position; _ } -> refused "sorts" (Some position)
       | Call { callee = Member { receiver = Name ("Math", Global _, _); _ }; arguments; _ }
       | Call { callee = Name (("toNumber" | "toI32" | "toI64" | "wrapI32" | "divTrunc" | "divFloor" | "indexOfFrom"), (Global _ | Undeclared), _); arguments; _ } ->

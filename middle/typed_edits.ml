@@ -58,9 +58,12 @@ let trap_edits tokens (trap : Trap.t) =
 
 let strip_edits tokens traps = Long_lists.concat_map (trap_edits tokens) traps
 
-let search_call_edits tokens position =
-  let name = token_index tokens position in
-  let call = call_tokens tokens name in
-  [ Edits.replacement (tokens_span tokens ~first:name ~last:call.opened) "("; Edits.replacement (comma_span tokens name call) ").indexOf(" ]
-
-let search_edits tokens searches = Long_lists.concat_map (search_call_edits tokens) searches
+let own_call_edits tokens calls =
+  Long_lists.concat_map
+    (fun (callee, position) ->
+      let name = token_index tokens position in
+      if callee = "print_line" then [ Edits.replacement (token_span tokens name) "console.log" ]
+      else
+        let call = call_tokens tokens name in
+        [ Edits.replacement (tokens_span tokens ~first:name ~last:call.opened) "("; Edits.replacement (comma_span tokens name call) ").indexOf(" ])
+    calls

@@ -2,9 +2,9 @@ val defaults_held : Bindings_facts.t -> (unit, Refusal.t) result
 
 val math_held : Bindings_facts.t -> (unit, Refusal.t) result
 
-val search_calls : Bindings_facts.t -> Lexer.source_position list
+val own_calls : Bindings_facts.t -> (string * Lexer.source_position) list
 
-val searches_held : Bindings_facts.t -> Lexer.source_position list -> (unit, Refusal.t) result
+val calls_held : Bindings_facts.t -> (string * Lexer.source_position) list -> (unit, Refusal.t) result
 
 val builtins_kept : Bindings_facts.t -> Receiver_kinds.t -> (unit, Refusal.t) result
 
