@@ -696,9 +696,119 @@ let join =
       i Ret;
     ]
 
+(* rt.c_string: a new string of the NUL-ended bytes at rdi (none when rdi
+   is 0), its UTF-16 units counted (one a code point, two past U+FFFF), in
+   rax. SysV. *)
+let c_string =
+  let l s = "rt.c_string." ^ s in
+  Assembly.
+    [
+      Function "rt.c_string";
+      i (Mov_rr (R10, Rdi));
+      i (Alu32_rr (Xor, Rcx, Rcx));
+      i (Alu32_rr (Xor, R11, R11));
+      i (Test_rr (R10, R10));
+      i (Jcc (E, l "counted"));
+      Label (l "count");
+      i (Load_byte (Rax, Memory { base = Some R10; index = Some (Rcx, 1); displacement = 0l }));
+      i (Test_rr (Rax, Rax));
+      i (Jcc (E, l "counted"));
+      i (Alu_ri (Add, Rcx, 1l));
+      i (Mov_rr (Rdx, Rax));
+      i (Alu_ri (And, Rdx, 0xC0l));
+      i (Alu_ri (Cmp, Rdx, 0x80l));
+      i (Jcc (E, l "count"));
+      i (Alu_ri (Add, R11, 1l));
+      i (Alu_ri (Cmp, Rax, 0xF0l));
+      i (Jcc (B, l "count"));
+      i (Alu_ri (Add, R11, 1l));
+      i (Jmp (l "count"));
+      Label (l "counted");
+      i (Push Rcx);
+      i (Push R11);
+      i (Lea (Rdi, at ~displacement:16l Rcx));
+      i (Mov_r32_imm (Rsi, string_kind));
+      i (Call "rt.allocate");
+      i (Pop R11);
+      i (Pop Rcx);
+      i (Store (at Rax, R11));
+      i (Store (at ~displacement:8l Rax, Rcx));
+      i (Mov_rr (R9, Rax));
+      i (Lea (Rdi, at ~displacement:16l Rax));
+      i (Mov_rr (Rsi, R10));
+      i (Call "rt.copy_bytes");
+      i (Mov_rr (Rax, R9));
+      i Ret;
+    ]
+
+(* rt.arguments: process.argv, made once from the stack the kernel gave the
+   entry (rt.start_stack: argc, then argv's pointers): the executable's path
+   twice (node's and wasm's items 0 and 1), then the program's own
+   arguments; the array kept (rt.arguments_array) for every later read, in
+   rax. SysV (rbx, r12 and r13 saved and restored). *)
+let arguments =
+  let l s = "rt.arguments." ^ s in
+  List.concat_map Fun.id
+    [
+      Assembly.
+        [
+          Function "rt.arguments";
+          i (Load (Rax, Rip_label "rt.arguments_array"));
+          i (Test_rr (Rax, Rax));
+          i (Jcc (E, l "make"));
+          i Ret;
+          Label (l "make");
+        ];
+      pushed [ Rbx; R12; R13 ];
+      Assembly.
+        [
+          i (Load (Rax, Rip_label "rt.start_stack"));
+          i (Load (Rbx, at Rax));
+          i (Alu32_rr (Xor, Rdi, Rdi));
+          i (Mov_r32_imm (Rsi, 8l));
+          i (Call "rt.array_new");
+          i (Mov_rr (R12, Rax));
+          i (Alu32_rr (Xor, Rdi, Rdi));
+          i (Test_rr (Rbx, Rbx));
+          i (Jcc (E, l "path"));
+          i (Load (Rax, Rip_label "rt.start_stack"));
+          i (Load (Rdi, at ~displacement:8l Rax));
+          Label (l "path");
+          i (Call "rt.c_string");
+          i (Mov_rr (R13, Rax));
+          i (Mov_rr (Rdi, R12));
+          i (Mov_rr (Rsi, R13));
+          i (Mov_r32_imm (Rdx, 8l));
+          i (Call "rt.array_push");
+          i (Mov_rr (Rdi, R12));
+          i (Mov_rr (Rsi, R13));
+          i (Mov_r32_imm (Rdx, 8l));
+          i (Call "rt.array_push");
+          i (Mov_r32_imm (R13, 1l));
+          Label (l "next");
+          i (Alu_rr (Cmp, R13, Rbx));
+          i (Jcc (Ae, l "made"));
+          i (Load (Rax, Rip_label "rt.start_stack"));
+          i (Load (Rdi, Memory { base = Some Rax; index = Some (R13, 8); displacement = 8l }));
+          i (Call "rt.c_string");
+          i (Mov_rr (Rdi, R12));
+          i (Mov_rr (Rsi, Rax));
+          i (Mov_r32_imm (Rdx, 8l));
+          i (Call "rt.array_push");
+          i (Alu_ri (Add, R13, 1l));
+          i (Jmp (l "next"));
+          Label (l "made");
+          i (Store (Rip_label "rt.arguments_array", R12));
+          i (Mov_rr (Rax, R12));
+        ];
+      popped [ Rbx; R12; R13 ];
+      [ i Ret ];
+    ]
+
 (* rt.out_of_memory: the buffer flushed, kava's out-of-memory text
-   (lowering_facts' Stop_texts, given to [routines]) to file 2, exit 1. *)
-let out_of_memory text =
+   (Stop_texts, its one home) to file 2, exit 1. *)
+let out_of_memory =
+  let text = Stop_texts.out_of_memory in
   List.concat_map Fun.id
     [
       Assembly.
@@ -721,23 +831,22 @@ let constant_string label text =
   Bytes.set_int64_le words 8 (Int64.of_int (String.length text));
   Assembly.[ Align 8; Label label; Data (Bytes.to_string words ^ text) ]
 
-(* Every routine, its read-only texts, and its zeroed words; the
-   out-of-memory text is kava's, the lowering's to give (no backend names
-   it: the X3 design's Q4). *)
-let routines ?(heap_cap = heap_cap) ~out_of_memory_text () =
+(* Every routine, its read-only texts, and its zeroed words. *)
+let routines ?(heap_cap = heap_cap) () =
   List.concat_map Fun.id
     [
       write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
-      copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; out_of_memory out_of_memory_text;
+      copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; c_string; arguments;
+      out_of_memory;
     ]
 
-let texts ~out_of_memory_text =
+let texts =
   List.concat_map Fun.id
     [
       Assembly.[ Align 8; Label "rt.true"; Data "true"; Label "rt.false"; Data "false" ];
       constant_string "rt.true_string" "true";
       constant_string "rt.false_string" "false";
-      Assembly.[ Label "rt.out_of_memory_text"; Data out_of_memory_text ];
+      Assembly.[ Label "rt.out_of_memory_text"; Data Stop_texts.out_of_memory ];
     ]
 let zeroed =
   Assembly.
@@ -750,4 +859,6 @@ let zeroed =
       Bss ("rt.overflow_action", 32);
       Bss ("rt.heap", 8);
       Bss ("rt.heap_end", 8);
+      Bss ("rt.start_stack", 8);
+      Bss ("rt.arguments_array", 8);
     ]

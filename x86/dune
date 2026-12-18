@@ -4,8 +4,9 @@
 ; (Assembly), the static ELF executable around them (Elf), and the runtime
 ; routines every executable carries (Runtime). The encoder is held by
 ; scripts/x86_encodings.shale (GNU as assembles each case to our bytes;
-; objdump disassembles our bytes to each case's text). It depends on no
-; library: the standard library alone.
+; objdump disassembles our bytes to each case's text). It depends on the
+; standard library and stop_texts (kava's stop texts) alone.
 (library
  (name x86_backend)
+ (libraries stop_texts)
  (flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))

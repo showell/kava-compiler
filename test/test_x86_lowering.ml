@@ -58,7 +58,7 @@ let () =
     "F(1234): xtrue 14 4 true false\ntrue false true false\nempty\n[exit 0]";
   check "the heap's cap reached: kava's out-of-memory stop, exit 1"
     (ran ~heap_cap:65536L "let s: string = \"ab\";\nconsole.log(\"before\");\nwhile (s.length < 1000000) s = s + s;\nconsole.log(s.length);")
-    ("before\n" ^ Lowering_facts.Stop_texts.out_of_memory ^ "[exit 1]");
+    ("before\n" ^ Stop_texts.out_of_memory ^ "[exit 1]");
   (* The x86 string review's finding: `||` and `&&` answer an operand, so
      one of strings or integers is refused (it printed a boolean). *)
   check "refused: a logical of strings"

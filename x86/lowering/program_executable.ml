@@ -103,6 +103,7 @@ let executable ?heap_cap (program : Walk.program) ~(census : Trap_census.census)
     Assembly.
       [
         Function Elf.entry;
+        Instruction (Store (Rip_label "rt.start_stack", Register.Rsp));
         Instruction (Call "rt.guard");
         Instruction (Call "rt.heap_init");
         Instruction (Mov_rr (Register.Rbp, Register.Rsp));
@@ -121,7 +122,7 @@ let executable ?heap_cap (program : Walk.program) ~(census : Trap_census.census)
          [
            [ entry; allocation.items; selected.stubs ];
            Long_lists.map code functions;
-           [ Runtime.routines ?heap_cap ~out_of_memory_text:Stop_texts.out_of_memory (); Runtime.texts ~out_of_memory_text:Stop_texts.out_of_memory; [ Assembly.Align 8 ]; selected.texts ];
+           [ Runtime.routines ?heap_cap (); Runtime.texts; [ Assembly.Align 8 ]; selected.texts ];
            Long_lists.map texts functions;
            [ Runtime.zeroed; words ];
          ])

@@ -1,10 +1,10 @@
 kava-reader 1
 file	"slice-inside-pair.kava"
 strip_edits	1
-strip_edits	0	{start=355, end=363, text=""}
+strip_edits	0	{start=376, end=384, text=""}
 checked_edits	2
-checked_edits	0	{start=355, end=363, text=""}
-checked_edits	1	{start=375, end=375, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (slice-inside-pair.kava, line 5)\");"}
+checked_edits	0	{start=376, end=384, text=""}
+checked_edits	1	{start=396, end=396, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (slice-inside-pair.kava, line 5)\");"}
 body_wraps	0
 uses	9
 uses	0	{name="t", index=1, line=5, column=7, role=Bound, code=Ordinary}

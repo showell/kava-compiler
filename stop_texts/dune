@@ -1,0 +1,5 @@
+; kava's stop texts (stop_texts.ml), a leaf library: each backend's runtime
+; and the checks read the one home of each text. It depends on nothing.
+(library
+ (name stop_texts)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

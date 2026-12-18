@@ -153,8 +153,8 @@ let () =
         Printf.printf "DIFFER oracles/wasm/x86_compiled.txt: this run's (%s) is not the held one\n" (Filename.concat output "x86_compiled.txt")
       end;
       (* kava's out-of-memory text, for the script to tell a run that stopped
-         at the heap's cap (Lowering_facts.Stop_texts, its one home). *)
-      Out_channel.with_open_bin (Filename.concat output "out_of_memory.txt") (fun c -> output_string c Lowering_facts.Stop_texts.out_of_memory);
+         at the heap's cap (Stop_texts, its one home). *)
+      Out_channel.with_open_bin (Filename.concat output "out_of_memory.txt") (fun c -> output_string c Stop_texts.out_of_memory);
       let counted = Hashtbl.fold (fun what count found -> (what, count) :: found) reasons [] in
       List.iter (fun (what, count) -> Printf.printf "refused %d: %s\n" count what) (List.sort compare counted);
       Printf.printf "X86 CENSUS: %d of %d programs' traps equal to wasm's, each Checked with its branch\n" (!census_compared - !census_differ) !census_compared;

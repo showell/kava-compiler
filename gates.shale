@@ -403,12 +403,12 @@ end
 -- that names lowering_facts and is named by it is a cycle dune refuses.
 -- wasm/: the front end, the middle, the lowering's facts and its own
 -- encoder and runtime (`wasm_backend`, which wasm/lowering builds on).
-const WASM_LIBRARIES = {"compiler", "middle", "lowering_facts", "wasm_backend"}
+const WASM_LIBRARIES = {"compiler", "middle", "lowering_facts", "wasm_backend", "stop_texts"}
 -- lowering_facts/: the front end and the middle alone.
 const FACTS_LIBRARIES = {"compiler", "middle"}
 -- x86/: the front end, the middle, the lowering's facts and its own
 -- encoder and runtime (`x86_backend`, which x86/lowering builds on).
-const X86_LIBRARIES = {"compiler", "middle", "lowering_facts", "x86_backend"}
+const X86_LIBRARIES = {"compiler", "middle", "lowering_facts", "x86_backend", "stop_texts"}
 function library_allowed(allowed, name)
   for a in allowed do if a == name then return true end end
   return false

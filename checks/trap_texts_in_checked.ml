@@ -149,13 +149,20 @@ let is_message line (messages : Middle.Trap_texts.messages) : bool =
     String.length line > String.length before + String.length after && String.starts_with ~prefix:before line && String.ends_with ~suffix:after line
   | Silent -> false
 
+(* kava's stops that are no trap of the census (Stop_texts, their one
+   home): a stop of the heap, of Number's grammar or of a slice's cut, with
+   no operation's place, so no trap's message is asked of it. *)
+let is_stop line : bool =
+  let unbroken text = if String.ends_with ~suffix:"\n" text then String.sub text 0 (String.length text - 1) else text in
+  List.exists (fun text -> line = unbroken text) Stop_texts.[ out_of_memory; number_of_text; slice_inside_pair ]
+
 let trap_runs folder =
   let runs = ref 0 and held = ref 0 in
   List.iter
     (fun path ->
       let run = path ^ ".wasm-run" in
       if Sys.file_exists run then
-        let printed = List.filter (String.starts_with ~prefix:"kava: ") (String.split_on_char '\n' (read run)) in
+        let printed = List.filter (fun line -> String.starts_with ~prefix:"kava: " line && not (is_stop line)) (String.split_on_char '\n' (read run)) in
         if printed <> [] then begin
           incr runs;
           let file = Filename.basename path in
@@ -204,9 +211,8 @@ let is_store_target (source_lines : string array) l c : bool =
 let plant_line_fault ~file ~source line =
   let fault why = Some (why ^ ": " ^ line) in
   let prefix = "kava: " in
-  (* The runtime's out-of-memory stop (Memory_layout.out_of_memory_text): a
-     stop of the heap, not of an operation, so it has no place. *)
-  if line ^ "\n" = Wasm_backend.Memory_layout.out_of_memory_text then None
+  (* kava's stops (is_stop): not of an operation, so no place. *)
+  if is_stop line then None
   else if not (String.starts_with ~prefix line && String.ends_with ~suffix:")" line) then fault "not `kava: ... (place)`"
   else
     match String.rindex_opt line '(' with
@@ -264,7 +270,7 @@ let plant_traps folder =
       (fun path ->
         let run = path ^ ".wasm-run" in
         if Sys.file_exists run then
-          let printed = List.filter (String.starts_with ~prefix:"kava: ") (String.split_on_char '\n' (read run)) in
+          let printed = List.filter (fun line -> String.starts_with ~prefix:"kava: " line && not (is_stop line)) (String.split_on_char '\n' (read run)) in
           if printed <> [] then begin
             incr plants;
             let faults = List.filter_map (plant_line_fault ~file:(Filename.basename path) ~source:(Corpus.read_source path)) printed in

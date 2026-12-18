@@ -420,11 +420,10 @@ function heapScenario(ex, freeing) {
   return s;
 }
 
-// The text allocate stops with past the memory (Memory_layout.out_of_memory_text), held here.
-const OUT_OF_MEMORY = "kava: out of memory: the heap can't grow past what wasm32's memory holds\n";
-
-// The text Number stops with (Arguments.roc's number_text), held here.
-const NUMBER_STOP = "wasm: `Number` of text other than a sign and up to 15 digits is not compiled yet";
+// The texts allocate and Number stop with: kava's (stop_texts/), which
+// compare_wasm_runtime.ml writes beside the manifest from their one home.
+const OUT_OF_MEMORY = readFileSync(join(folder, "out_of_memory.txt"), "utf8");
+const NUMBER_STOP = readFileSync(join(folder, "number_of_text.txt"), "utf8");
 
 // process.argv against node's own shape (the path twice, then the
 // arguments), its second call the same array; Number of text against

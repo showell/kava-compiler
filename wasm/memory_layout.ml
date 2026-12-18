@@ -60,16 +60,14 @@ let free_lists_bytes = high_word + 8
    layout, its two words and at most 25 bytes, 8-aligned. *)
 let scratch_bytes = 48
 
-(* The stop of a `slice` inside a surrogate pair (Strings.roc's cut_text). *)
-let cut_text =
-  "wasm: a string's `slice` inside a surrogate pair isn't compiled yet: "
-  ^ "`slice` compiles cuts on code-point boundaries"
+(* The stop of a `slice` inside a surrogate pair: kava's text (Stop_texts,
+   its one home). *)
+let cut_text = Stop_texts.slice_inside_pair
 
 (* The stop of an allocation the memory can't hold: the heap's next address
-   would pass wasm32's 4 GiB, or the engine refused more pages. Ours, not
-   the seed's (whose bump wrapped its i32 or hit `unreachable`): kava's
-   trap form, to file 2 with its newline. *)
-let out_of_memory_text = "kava: out of memory: the heap can't grow past what wasm32's memory holds\n"
+   would pass wasm32's 4 GiB, or the engine refused more pages: kava's text
+   (Stop_texts), to file 2 with its newline. *)
+let out_of_memory_text = Stop_texts.out_of_memory
 
 (* The area's bytes before the table (Printing.roc's small_area_bytes). *)
 let small_area_bytes =

@@ -24,8 +24,9 @@ let array_routine = 0
 let number_routine = 1
 let names = [| "arguments_array"; "number_of_text" |]
 
-(* The text number stops with, a constant of the module's. *)
-let number_text = "wasm: `Number` of text other than a sign and up to 15 digits is not compiled yet"
+(* The text number stops with, a constant of the module's: kava's
+   (Stop_texts, its one home). *)
+let number_text = Stop_texts.number_of_text
 
 let load_word = load Memory_access.I32_load ~align:2 ~offset:0
 let load_byte = load Memory_access.I32_load8_u ~align:0 ~offset:0

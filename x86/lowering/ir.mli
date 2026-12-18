@@ -127,6 +127,7 @@ type instruction = private
   | Item_store of { array : reference; index : integer; value : register; layout : item_layout }  (* the item at [index] written, below the length *)
   | Array_push of { array : reference; value : register; layout : item_layout }  (* [value] appended, the items grown when full *)
   | Array_join of reference * reference * reference  (* d = a string[]'s items joined by the separator *)
+  | Program_arguments of reference  (* d = process.argv, made once (Runtime's rt.arguments) *)
   | Parameter of register * int  (* a parameter's register and its index (0 the first): its definition at the function's entry *)
   | Call of { callee : string; arguments : register list; result : register option }  (* a kava function's call, by its label; result None for a void *)
   | Global_load of register * string  (* a top-level binding a function names, read from its .bss word (its label) *)
@@ -243,6 +244,7 @@ val item_load : t -> register_class -> reference -> integer -> item_layout -> re
 val item_store : t -> reference -> integer -> register -> item_layout -> unit
 val array_push : t -> reference -> register -> item_layout -> unit
 val array_join : t -> reference -> reference -> reference
+val program_arguments : t -> reference
 
 (* Parameter [index]'s register, defined at the function's entry (Allocate's
    invariant: every register written before it is read). *)

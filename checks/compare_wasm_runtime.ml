@@ -707,6 +707,10 @@ let () =
     (unit_cases ~area ~file:(variant_file false true) ~every_call_file:(variant_file true true)
        ~sequence_file ~numbers:(oracle_numbers "oracles/vm/numbers"));
   write_file (Filename.concat folder "manifest.txt") (Buffer.contents manifest);
+  (* kava's stop texts for checks/wasm_runtime.mjs to hold the runs to,
+     from their one home (Stop_texts), never a copy of its own. *)
+  write_file (Filename.concat folder "out_of_memory.txt") Stop_texts.out_of_memory;
+  write_file (Filename.concat folder "number_of_text.txt") Stop_texts.number_of_text;
   Printf.printf
     "RUNTIME: %d of %d bodies and %d of %d stubs byte-identical; kept %d of %d; areas %d of %d; constants %d of %d\n"
     counts.same_bodies counts.bodies counts.same_stubs counts.stubs

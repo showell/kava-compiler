@@ -351,6 +351,7 @@ let rec expression ctx (e : expression) : value =
   | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
       ignore (array_layout facts receiver);
       Int (Ir.array_length ctx.ir (as_reference (expression ctx receiver)))
+  | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; _ } -> Ref (Ir.program_arguments ctx.ir)
   | Array_lit (items, position) -> (
       let layout, c = array_layout facts e in
       let singles = Long_lists.map (function Single x -> x | Spread (_, p) -> refuse "an array literal with a spread (X3)" (Some p)) items in

@@ -1,3 +1,6 @@
+oracles/wasm/extra/argv-body-comment.kava
+oracles/wasm/extra/argv-none.kava
+oracles/wasm/extra/argv-one.kava
 oracles/wasm/extra/bitwise-literals-judged.kava
 oracles/wasm/extra/bitwise-literals.kava
 oracles/wasm/extra/division-literal-divisors.kava

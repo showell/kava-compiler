@@ -83,6 +83,7 @@ type instruction =
   | Item_store of { array : reference; index : integer; value : register; layout : item_layout }
   | Array_push of { array : reference; value : register; layout : item_layout }
   | Array_join of reference * reference * reference
+  | Program_arguments of reference
   | Parameter of register * int
   | Call of { callee : string; arguments : register list; result : register option }
   | Global_load of register * string
@@ -209,6 +210,7 @@ let item_load t c a i layout = let d = of_class_fresh t c in add t (Item_load { 
 let item_store t a i v layout = add t (Item_store { array = a; index = i; value = v; layout })
 let array_push t a v layout = add t (Array_push { array = a; value = v; layout })
 let array_join t a s = let d = fresh t in add t (Array_join (d, a, s)); d
+let program_arguments t = let d = fresh t in add t (Program_arguments d); d
 let of_class t (c : register_class) : register =
   match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
 let parameter t c index = let d = of_class t c in add t (Parameter (d, index)); d

@@ -477,6 +477,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (instruction ~defs:[ w ] (fun m -> Mov_r32_imm (m w, Int32.of_int (Ir.item_width layout))));
                 runtime_call emit "rt.array_push" [ Ir.reference_number array; Ir.register_number value; w ] ignored
             | Array_join (d, a, s) -> runtime_call emit "rt.join" [ Ir.reference_number a; Ir.reference_number s ] (Ir.reference_number d)
+            | Program_arguments d -> runtime_call emit "rt.arguments" [] (Ir.reference_number d)
             | Reference_select { destination; test; yes; no } ->
                 let d = Ir.reference_number destination and t = Ir.boolean_number test and y = Ir.reference_number yes in
                 emit (move d (Ir.reference_number no));
