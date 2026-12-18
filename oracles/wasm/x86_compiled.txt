@@ -5,8 +5,11 @@ oracles/wasm/extra/bitwise-literals-judged.kava
 oracles/wasm/extra/bitwise-literals.kava
 oracles/wasm/extra/c-global-update.kava
 oracles/wasm/extra/division-literal-divisors.kava
+oracles/wasm/extra/equal-i32-fraction.kava
 oracles/wasm/extra/evaluation-order.kava
 oracles/wasm/extra/exports-integers.kava
+oracles/wasm/extra/exports-start-fills-through-helper.kava
+oracles/wasm/extra/exports-start-grows-through-frame-step.kava
 oracles/wasm/extra/fire-division-constant.kava
 oracles/wasm/extra/fire-division-variable.kava
 oracles/wasm/extra/fire-inline-sites.kava
@@ -75,6 +78,9 @@ oracles/wasm/programs/benchmark_kava_programs/squares_race.kava
 oracles/wasm/programs/kava/tests/wasm/array-booleans.kava
 oracles/wasm/programs/kava/tests/wasm/array-join.kava
 oracles/wasm/programs/kava/tests/wasm/array-strings.kava
+oracles/wasm/programs/kava/tests/wasm/boolean-functions.kava
+oracles/wasm/programs/kava/tests/wasm/boolean-locals.kava
+oracles/wasm/programs/kava/tests/wasm/branch-free.kava
 oracles/wasm/programs/kava/tests/wasm/constant-divisors.kava
 oracles/wasm/programs/kava/tests/wasm/div-rem-pairs.kava
 oracles/wasm/programs/kava/tests/wasm/fib-recursive.kava

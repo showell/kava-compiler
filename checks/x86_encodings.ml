@@ -227,7 +227,44 @@ let cases : case list =
           case (Store (Rip_label "check.here", Register.Rax)) "mov QWORD PTR [rip+REL],rax" ];
       ]
   in
-  Long_lists.concat_map Fun.id [ per_register; moves; memory_cases; alu_cases; multiplies; plain; one_register; two_register; alu32_cases; per_condition; bytes_moved; edges; labelled; forward ]
+  (* X3's float class: each SSE2 form over every xmm register (xmm8 to
+     xmm15 need REX.R or REX.B, after the mandatory prefix), movsd through
+     the memory operands' corners, and the moves between the classes over
+     every general register. *)
+  let x = Register.xmm_name in
+  let floats =
+    let xmm_pairs = Long_lists.map (fun r -> (r, List.nth Register.xmms ((Register.number r + 5) mod 16))) Register.xmms in
+    let ops = [ Addsd; Subsd; Mulsd; Divsd; Sqrtsd; Ucomisd; Xorpd; Andpd ] in
+    Long_lists.concat_map Fun.id
+      [
+        Long_lists.concat_map
+          (fun (d, s) ->
+            both (Movapd_rr (d, s)) (Printf.sprintf "movapd %s, %s" (x d) (x s)) (Printf.sprintf "movapd %s,%s" (x d) (x s))
+            :: Long_lists.map
+                 (fun op -> let n = float_op_name op in both (Float_rr (op, d, s)) (Printf.sprintf "%s %s, %s" n (x d) (x s)) (Printf.sprintf "%s %s,%s" n (x d) (x s)))
+                 ops)
+          xmm_pairs;
+        Long_lists.concat_map
+          (fun m ->
+            let as_m, dump_m = memory_texts m in
+            Long_lists.concat_map
+              (fun r ->
+                [ both (Movsd_load (r, Memory m)) (Printf.sprintf "movsd %s, QWORD PTR %s" (x r) as_m) (Printf.sprintf "movsd %s,QWORD PTR %s" (x r) dump_m);
+                  both (Movsd_store (Memory m, r)) (Printf.sprintf "movsd QWORD PTR %s, %s" as_m (x r)) (Printf.sprintf "movsd QWORD PTR %s,%s" dump_m (x r)) ])
+              Register.[ Xmm0; Xmm9 ])
+          memories;
+        Long_lists.concat_map
+          (fun r ->
+            let xr = List.nth Register.xmms ((Register.number r * 7) mod 16) in
+            [ both (Cvtsi2sd (xr, r)) (Printf.sprintf "cvtsi2sd %s, %s" (x xr) (r64 r)) (Printf.sprintf "cvtsi2sd %s,%s" (x xr) (r64 r));
+              both (Cvttsd2si (r, xr)) (Printf.sprintf "cvttsd2si %s, %s" (r64 r) (x xr)) (Printf.sprintf "cvttsd2si %s,%s" (r64 r) (x xr));
+              both (Movq_to_xmm (xr, r)) (Printf.sprintf "movq %s, %s" (x xr) (r64 r)) (Printf.sprintf "movq %s,%s" (x xr) (r64 r));
+              both (Movq_of_xmm (r, xr)) (Printf.sprintf "movq %s, %s" (r64 r) (x xr)) (Printf.sprintf "movq %s,%s" (r64 r) (x xr)) ])
+          registers;
+        [ case (Movsd_load (Register.Xmm12, Rip_label "check.here")) "movsd xmm12,QWORD PTR [rip+REL]" ];
+      ]
+  in
+  Long_lists.concat_map Fun.id [ per_register; moves; memory_cases; alu_cases; multiplies; plain; one_register; two_register; alu32_cases; per_condition; bytes_moved; edges; labelled; forward; floats ]
 
 (* Where [needle] first starts in [s], or None. *)
 let substring_at s needle =
@@ -332,6 +369,10 @@ let () =
           ("rsp as an index with no base", Lea (Register.Rax, Memory { base = None; index = Some (Register.Rsp, 8); displacement = 0l }));
           ("a shift by 64", Shift_ri (Shl, Register.Rax, 64));
           ("a 32-bit shift by 32", Shift32_ri (Sar, Register.Rax, 32));
+          ("an xmm register in a general form", Mov_rr (Register.Rax, Register.Xmm1));
+          ("a general register in an SSE form", Float_rr (Addsd, Register.Xmm0, Register.Rcx));
+          ("an xmm register as a memory base", Movsd_load (Register.Xmm0, Memory { base = Some Register.Xmm3; index = None; displacement = 0l }));
+          ("cvtsi2sd's operands swapped", Cvtsi2sd (Register.Rax, Register.Xmm2));
         ];
       Printf.printf "X86 ENCODINGS: %d of %d assembled by as to our bytes; %d of %d disassembled by objdump to their text\n" !forward_matched
         (List.length forward_cases) !backward_matched (List.length cases);

@@ -53,6 +53,7 @@ type selected = {
   registers : int;
   outgoing : int;
   stub_traps : (string * Ir.stub) list;  (* each stub's label and the stub (its trap: the check that branches to it) *)
+  doubles : (int, unit) Hashtbl.t;  (* the virtual registers of the double class (Ir's and Select's own), which Allocate colours from the SSE registers *)
   unplaced_stubs : Ir.stub list;  (* the stubs a check in a block the entry doesn't reach (not placed) branches to *)
 }
 
@@ -156,9 +157,37 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
   let next = ref graph.registers in
   let outgoing = ref 0 in
   let temporary () = let r = !next in incr next; r in
+  let doubles = Hashtbl.create 16 in
+  List.iter (fun d -> Hashtbl.replace doubles (Ir.double_number d) ()) graph.doubles;
+  let double_temporary () = let r = temporary () in Hashtbl.replace doubles r (); r in
+  let is_double r : bool = Hashtbl.mem doubles r in
+  (* A word between a virtual register and a fixed general one (an
+     argument's, a parameter's, a result's) or memory: a double crosses a
+     call as its 64 bits in a general register (x86's own convention, the
+     X3 design's step 7: one argument sequence for every class). *)
+  let into_fixed_word r v = if is_double v then instruction ~uses:[ v ] ~clobbers:[ r ] (fun m -> Movq_of_xmm (r, m v)) else into_fixed r v in
+  let of_fixed_word d r =
+    if is_double d then instruction ~defs:[ d ] ~clobbers:[ r ] (fun m -> Movq_to_xmm (m d, r))
+    else instruction ~defs:[ d ] ~clobbers:[ r ] ~fixed_source:(d, r) (fun m -> Mov_rr (m d, r))
+  in
+  let load_word v x address = if is_double v then Movsd_load (x, address) else Load (x, address) in
+  let store_word v address x = if is_double v then Movsd_store (address, x) else Store (address, x) in
   let block_label l = Printf.sprintf "%s.b%d" part l in
   let stub_label (s : Ir.stub) = Printf.sprintf "%s.trap%d" part s.stub in
   let texts = ref [] and text_count = ref 0 in
+  (* A double's constant in the read-only data, one label for its bits. *)
+  let double_labels = Hashtbl.create 8 in
+  let double_label (bits : int64) =
+    match Hashtbl.find_opt double_labels bits with
+    | Some l -> l
+    | None ->
+        let l = Printf.sprintf "%s.double%d" part (Hashtbl.length double_labels) in
+        Hashtbl.replace double_labels bits l;
+        let word = Bytes.create 8 in
+        Bytes.set_int64_le word 0 bits;
+        texts := Assembly.Data (Bytes.to_string word) :: Assembly.Label l :: Assembly.Align 8 :: !texts;
+        l
+  in
   let text_label s =
     let l = Printf.sprintf "%s.text%d" part !text_count in
     incr text_count;
@@ -196,7 +225,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           | Item_store { value = Boolean_register t; _ } | Array_push { value = Boolean_register t; _ } -> read (Ir.boolean_number t)
           | Boolean_and (_, a, c) | Boolean_or (_, a, c) | Boolean_equal (_, a, c) -> read (Ir.boolean_number a); read (Ir.boolean_number c)
           | Boolean_select { test; yes; no; _ } -> read (Ir.boolean_number test); read (Ir.boolean_number yes); read (Ir.boolean_number no)
-          | Call { arguments; _ } -> List.iter (function Ir.Boolean_register a -> read (Ir.boolean_number a) | Integer_register _ | Reference_register _ -> ()) arguments
+          | Call { arguments; _ } -> List.iter (function Ir.Boolean_register a -> read (Ir.boolean_number a) | Integer_register _ | Reference_register _ | Double_register _ -> ()) arguments
           | Global_store (_, Boolean_register a) -> read (Ir.boolean_number a)
           | _ -> ())
         b.instructions;
@@ -473,7 +502,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
             | Item_load { destination; items; index; layout } ->
                 let d = Ir.register_number destination and items = Ir.integer_number items and i = Ir.integer_number index in
                 (match layout with
-                 | Word -> emit (instruction ~uses:[ items; i ] ~defs:[ d ] (fun m -> Load (m d, Memory { base = Some (m items); index = Some (m i, 8); displacement = 0l })))
+                 | Word -> emit (instruction ~uses:[ items; i ] ~defs:[ d ] (fun m -> load_word d (m d) (Memory { base = Some (m items); index = Some (m i, 8); displacement = 0l })))
                  | Byte -> emit (instruction ~uses:[ items; i ] ~defs:[ d ] (fun m -> Load_byte (m d, Memory { base = Some (m items); index = Some (m i, 1); displacement = 0l }))))
             | Item_store { items; index; value; layout } ->
                 let items = Ir.integer_number items and i = Ir.integer_number index and v = Ir.register_number value in
@@ -484,12 +513,21 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                   (instruction ~uses:[ items; i ] ~defs:[ address ] (fun m ->
                        Lea (m address, Memory { base = Some (m items); index = Some (m i, Ir.item_width layout); displacement = 0l })));
                 (match layout with
-                 | Word -> emit (instruction ~uses:[ address; v ] (fun m -> Store (X86_instr.at (m address), m v)))
+                 | Word -> emit (instruction ~uses:[ address; v ] (fun m -> store_word v (X86_instr.at (m address)) (m v)))
                  | Byte -> emit (instruction ~uses:[ address; v ] (fun m -> Store_byte (X86_instr.at (m address), m v))))
             | Array_push { array; value; layout } ->
                 let w = temporary () and ignored = temporary () in
                 emit (instruction ~defs:[ w ] (fun m -> Mov_r32_imm (m w, Int32.of_int (Ir.item_width layout))));
-                runtime_call emit "rt.array_push" [ Ir.reference_number array; Ir.register_number value; w ] ignored
+                let v = Ir.register_number value in
+                let v =
+                  if is_double v then begin
+                    let g = temporary () in
+                    emit (instruction ~uses:[ v ] ~defs:[ g ] (fun m -> Movq_of_xmm (m g, m v)));
+                    g
+                  end
+                  else v
+                in
+                runtime_call emit "rt.array_push" [ Ir.reference_number array; v; w ] ignored
             | Array_join (d, a, s) -> runtime_call emit "rt.join" [ Ir.reference_number a; Ir.reference_number s ] (Ir.reference_number d)
             | Program_arguments d -> runtime_call emit "rt.arguments" [] (Ir.reference_number d)
             | Number_of_text (d, s) -> runtime_call emit "rt.number_of_text" [ Ir.reference_number s ] (Ir.integer_number d)
@@ -502,27 +540,89 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
             | Parameter (d, index) -> (
                 let d = Ir.register_number d in
                 match List.nth_opt argument_registers index with
-                | Some a -> emit (instruction ~defs:[ d ] ~clobbers:[ a ] ~fixed_source:(d, a) (fun m -> Mov_rr (m d, a)))
+                | Some a -> emit (of_fixed_word d a)
                 | None ->
                     let at = Int32.of_int (16 + (8 * (index - List.length argument_registers))) in
-                    emit (instruction ~defs:[ d ] (fun m -> Load (m d, X86_instr.at ~displacement:at Register.Rbp))))
+                    emit (instruction ~defs:[ d ] (fun m -> load_word d (m d) (X86_instr.at ~displacement:at Register.Rbp))))
             | Call { callee; arguments; result } ->
                 let arguments = Long_lists.map Ir.register_number arguments in
                 let in_registers = List.filteri (fun k _ -> k < List.length argument_registers) arguments in
                 let on_stack = List.filteri (fun k _ -> k >= List.length argument_registers) arguments in
                 outgoing := max !outgoing (List.length on_stack);
                 List.iteri
-                  (fun k v -> emit (instruction ~uses:[ v ] (fun m -> Store (X86_instr.at ~displacement:(Int32.of_int (8 * k)) Register.Rsp, m v))))
+                  (fun k v -> emit (instruction ~uses:[ v ] (fun m -> store_word v (X86_instr.at ~displacement:(Int32.of_int (8 * k)) Register.Rsp) (m v))))
                   on_stack;
-                List.iteri (fun k v -> emit (into_fixed (List.nth argument_registers k) v)) in_registers;
+                List.iteri (fun k v -> emit (into_fixed_word (List.nth argument_registers k) v)) in_registers;
                 emit (instruction ~is_call:true (fun _ -> Call callee));
                 Option.iter
                   (fun d ->
-                    let d = Ir.register_number d in
-                    emit (instruction ~defs:[ d ] ~clobbers:[ Register.Rax ] ~fixed_source:(d, Register.Rax) (fun m -> Mov_rr (m d, Register.Rax))))
+                    emit (of_fixed_word (Ir.register_number d) Register.Rax))
                   result
-            | Global_load (d, label) -> let d = Ir.register_number d in emit (instruction ~defs:[ d ] (fun m -> Load (m d, Rip_label label)))
-            | Global_store (label, v) -> let v = Ir.register_number v in emit (instruction ~uses:[ v ] (fun m -> Store (Rip_label label, m v))))
+            | Global_load (d, label) -> let d = Ir.register_number d in emit (instruction ~defs:[ d ] (fun m -> load_word d (m d) (Rip_label label)))
+            | Global_store (label, v) -> let v = Ir.register_number v in emit (instruction ~uses:[ v ] (fun m -> store_word v (Rip_label label) (m v)))
+            | Double_constant (d, bits) ->
+                let d = Ir.double_number d in
+                if bits = 0L then emit (instruction ~defs:[ d ] (fun m -> Float_rr (Xorpd, m d, m d)))
+                else
+                  let l = double_label bits in
+                  emit (instruction ~defs:[ d ] (fun m -> Movsd_load (m d, Rip_label l)))
+            | Double_move (d, s) -> let d = Ir.double_number d and s = Ir.double_number s in emit (instruction ~uses:[ s ] ~defs:[ d ] ~move:(d, s) (fun m -> Movapd_rr (m d, m s)))
+            | Double_arithmetic (op, d, a, b) ->
+                (* Two-address, as an integer's: movapd d, a; op d, b (b in a
+                   temporary first when it is d and a isn't, unless the op
+                   commutes). *)
+                let d = Ir.double_number d and a = Ir.double_number a and b = Ir.double_number b in
+                let sse = match op with Double_add -> Addsd | Double_subtract -> Subsd | Double_multiply -> Mulsd | Double_divide -> Divsd in
+                let commutative = (match op with Double_add | Double_multiply -> true | Double_subtract | Double_divide -> false) in
+                let operated d b = instruction ~uses:[ d; b ] ~defs:[ d ] (fun m -> Float_rr (sse, m d, m b)) in
+                let double_move d s = instruction ~uses:[ s ] ~defs:[ d ] ~move:(d, s) (fun m -> Movapd_rr (m d, m s)) in
+                if b = d && a <> d then begin
+                  if commutative then emit (operated d a)
+                  else begin
+                    let t = double_temporary () in
+                    emit (double_move t a);
+                    emit (operated t b);
+                    emit (double_move d t)
+                  end
+                end
+                else begin
+                  emit (double_move d a);
+                  emit (operated d b)
+                end
+            | Double_negated (d, a) ->
+                (* The sign bit flipped by xorpd with -0's bits, so 0 gives -0. *)
+                let d = Ir.double_number d and a = Ir.double_number a in
+                if d = a then failwith "x86 bug: a negation written over its operand";
+                let mask = double_temporary () and l = double_label Int64.min_int in
+                emit (instruction ~defs:[ mask ] (fun m -> Movsd_load (m mask, Rip_label l)));
+                emit (instruction ~uses:[ a ] ~defs:[ d ] ~move:(d, a) (fun m -> Movapd_rr (m d, m a)));
+                emit (instruction ~uses:[ d; mask ] ~defs:[ d ] (fun m -> Float_rr (Xorpd, m d, m mask)))
+            | Double_compare (d, c, a, b) -> (
+                (* ucomisd: an unordered pair (a NaN) sets ZF, PF and CF, so
+                   a < b is seta after ucomisd b, a (CF and ZF clear) and <=
+                   setae; both false for NaN. === is sete and setnp; !== setne
+                   or setp. *)
+                let d = Ir.boolean_number d and a = Ir.double_number a and b = Ir.double_number b in
+                let ucomisd x y = instruction ~uses:[ x; y ] (fun m -> Float_rr (Ucomisd, m x, m y)) in
+                let set c r = emit (instruction ~defs:[ r ] (fun m -> Setcc (c, m r))); emit (instruction ~uses:[ r ] ~defs:[ r ] (fun m -> Movzx_r32_r8 (m r, m r))) in
+                let both c1 c2 op = let t = temporary () in emit (ucomisd a b); set c1 d; set c2 t; emit (instruction ~uses:[ d; t ] ~defs:[ d ] (fun m -> Alu32_rr (op, m d, m t))) in
+                match c with
+                | Less -> emit (ucomisd b a); set A d
+                | Less_or_equal -> emit (ucomisd b a); set Ae d
+                | Greater -> emit (ucomisd a b); set A d
+                | Greater_or_equal -> emit (ucomisd a b); set Ae d
+                | Equal -> both E Np And
+                | Unequal -> both Ne P Or)
+            | Double_truth (d, a) ->
+                (* a against 0: ZF set for 0, -0 and NaN (unordered), so setne. *)
+                let d = Ir.boolean_number d and a = Ir.double_number a and zero = double_temporary () in
+                emit (instruction ~defs:[ zero ] (fun m -> Float_rr (Xorpd, m zero, m zero)));
+                emit (instruction ~uses:[ a; zero ] (fun m -> Float_rr (Ucomisd, m a, m zero)));
+                emit (instruction ~defs:[ d ] (fun m -> Setcc (Ne, m d)));
+                emit (instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Movzx_r32_r8 (m d, m d)))
+            | Double_of_integer (d, a) ->
+                let d = Ir.double_number d and a = Ir.integer_number a in
+                emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Cvtsi2sd (m d, m a))))
           b.instructions;
         let jump_unless_next l = if following <> Some l then emit (fixed (Jmp (block_label l))) in
         let successors =
@@ -531,7 +631,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
           | Exit -> emit (fixed (Jmp "rt.exit")); []
           | Return value ->
               Option.iter
-                (fun v -> emit (into_fixed Register.Rax (Ir.register_number v)))
+                (fun v -> emit (into_fixed_word Register.Rax (Ir.register_number v)))
                 value;
               if following <> None then emit (fixed (Jmp (return_label part)));
               []
@@ -580,4 +680,4 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
       graph.stubs
   in
   let stub_traps = Long_lists.map (fun (s : Ir.stub) -> (stub_label s, s)) graph.stubs in
-  { blocks; stubs; texts = List.rev !texts; registers = !next; outgoing = !outgoing; stub_traps; unplaced_stubs }
+  { blocks; stubs; texts = List.rev !texts; registers = !next; outgoing = !outgoing; stub_traps; unplaced_stubs; doubles }

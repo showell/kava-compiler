@@ -35,10 +35,11 @@ type value =
   | Known of int64
   | Bool of Ir.boolean
   | Ref of Ir.reference  (* a string's address (X3) *)
+  | Dbl of Ir.double  (* a number (X3's step 7) *)
   | Nothing  (* a void call's: typing refuses its use *)
   | Unkept  (* a call's of a function with no result type (Typing_facts.Untyped): X2 keeps no value of one *)
 
-type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean | Reference_local of Ir.reference
+type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean | Reference_local of Ir.reference | Double_local of Ir.double
 
 (* A loop's or a switch's labels: where `break` goes, where `continue`
    goes (a switch has none), and the source's labels it carries. *)
@@ -109,6 +110,7 @@ let as_integer ctx (v : value) : Ir.integer =
   | Known n -> Ir.constant ctx.ir n
   | Bool _ -> kava_bug "a boolean where an integer was wanted"
   | Ref _ -> kava_bug "a string where an integer was wanted"
+  | Dbl _ -> kava_bug "a number where an integer was wanted"
   | Nothing -> void_read ()
   | Unkept -> unkept_read ()
 
@@ -117,13 +119,25 @@ let as_boolean (v : value) : Ir.boolean =
   | Bool r -> r
   | Int _ | Known _ -> kava_bug "an integer where a boolean was wanted"
   | Ref _ -> kava_bug "a string where a boolean was wanted"
+  | Dbl _ -> kava_bug "a number where a boolean was wanted"
   | Nothing -> void_read ()
   | Unkept -> unkept_read ()
 
 let as_reference (v : value) : Ir.reference =
   match v with
   | Ref r -> r
-  | Int _ | Known _ | Bool _ -> kava_bug "an integer or a boolean where a string was wanted"
+  | Int _ | Known _ | Bool _ | Dbl _ -> kava_bug "an integer, a boolean or a number where a string was wanted"
+  | Nothing -> void_read ()
+  | Unkept -> unkept_read ()
+
+(* A number's register: a number itself, or an integer widened (an i32 in
+   a number's place, LANGUAGE.md 2.1, or toNumber's i64), exact. *)
+let as_double ctx (v : value) : Ir.double =
+  match v with
+  | Dbl r -> r
+  | Int r -> Ir.double_of_integer ctx.ir r
+  | Known n -> Ir.double_constant ctx.ir (Int64.to_float n)
+  | Bool _ | Ref _ -> kava_bug "a boolean or a string where a number was wanted"
   | Nothing -> void_read ()
   | Unkept -> unkept_read ()
 
@@ -132,11 +146,15 @@ let as_register ctx (c : Ir.register_class) (v : value) : Ir.register =
   | Integer_class -> Integer_register (as_integer ctx v)
   | Boolean_class -> Boolean_register (as_boolean v)
   | Reference_class -> Reference_register (as_reference v)
+  | Double_class -> Double_register (as_double ctx v)
 
-let of_register (r : Ir.register) : value = match r with Integer_register r -> Int r | Boolean_register r -> Bool r | Reference_register r -> Ref r
+let of_register (r : Ir.register) : value =
+  match r with Integer_register r -> Int r | Boolean_register r -> Bool r | Reference_register r -> Ref r | Double_register r -> Dbl r
 
 let local_of_register (r : Ir.register) : local =
-  match r with Integer_register r -> Integer_local r | Boolean_register r -> Boolean_local r | Reference_register r -> Reference_local r
+  match r with
+  | Integer_register r -> Integer_local r | Boolean_register r -> Boolean_local r | Reference_register r -> Reference_local r
+  | Double_register r -> Double_local r
 
 (* A fresh variable of [c]'s class, its value [v] moved in. *)
 let register_variable ctx (c : Ir.register_class) : Ir.register =
@@ -144,6 +162,7 @@ let register_variable ctx (c : Ir.register_class) : Ir.register =
   | Integer_class -> Integer_register (Ir.integer_variable ctx.ir)
   | Boolean_class -> Boolean_register (Ir.boolean_variable ctx.ir)
   | Reference_class -> Reference_register (Ir.reference_variable ctx.ir)
+  | Double_class -> Double_register (Ir.double_variable ctx.ir)
 
 let moved_into ctx (r : Ir.register) (v : value) =
   match r, v with
@@ -151,25 +170,29 @@ let moved_into ctx (r : Ir.register) (v : value) =
   | Integer_register r, _ -> Ir.move ctx.ir r (as_integer ctx v)
   | Boolean_register r, _ -> Ir.boolean_move ctx.ir r (as_boolean v)
   | Reference_register r, _ -> Ir.reference_move ctx.ir r (as_reference v)
+  | Double_register r, _ -> Ir.double_move ctx.ir r (as_double ctx v)
 
 (* An array's items as x86 lays them out, and an item's class: an i64 a
-   word, a string or such an array its address (a word), a boolean a
-   byte; an i32's, a number's and any other kind's are later steps (X3). *)
+   word, a number its double (a word), a string or such an array its
+   address (a word), a boolean a byte; an i32's and any other kind's are
+   later steps (X3). *)
 let rec item_layout (item : Kava_types.shape) : (Ir.item_layout * Ir.register_class) option =
   match item with
   | Whole I64 -> Some (Word, Integer_class)
+  | Number -> Some (Word, Double_class)
   | Text -> Some (Word, Reference_class)
   | Boolean -> Some (Byte, Boolean_class)
   | Array_of inner -> Option.map (fun _ -> (Ir.Word, Ir.Reference_class)) (item_layout inner)
   | _ -> None
 
-(* An integer's, a boolean's, a string's or such an array's class; other
-   kinds have none yet. *)
+(* An integer's, a boolean's, a string's, a number's or such an array's
+   class; other kinds have none yet. *)
 let class_of_kind (k : Value_kind.t option) : Ir.register_class option =
   match k with
   | Some Value_kind.Integer -> Some Integer_class
   | Some Value_kind.Boolean -> Some Boolean_class
   | Some Value_kind.Text -> Some Reference_class
+  | Some Value_kind.Number -> Some Double_class
   | Some (Value_kind.Array item) when item_layout item <> None -> Some Reference_class
   | _ -> None
 
@@ -180,7 +203,7 @@ let array_layout facts (e : expression) : Ir.item_layout * Ir.register_class =
   | Some (Value_kind.Array item) -> (
       match item_layout item with
       | Some l -> l
-      | None -> refuse "an array of items other than i64s, strings, booleans or such arrays (X3)" (expression_place e))
+      | None -> refuse "an array of items other than i64s, numbers, strings, booleans or such arrays (X3)" (expression_place e))
   | _ -> refuse "an item of something other than an array" (expression_place e)
 
 let fits_int32 (n : int64) : bool = Int64.compare n (Int64.of_int32 Int32.min_int) >= 0 && Int64.compare n (Int64.of_int32 Int32.max_int) <= 0
@@ -206,6 +229,7 @@ let copied ctx (v : value) : value =
   | Int r -> let d = Ir.integer_variable ctx.ir in Ir.move ctx.ir d r; Int d
   | Bool r -> let d = Ir.boolean_variable ctx.ir in Ir.boolean_move ctx.ir d r; Bool d
   | Ref r -> let d = Ir.reference_variable ctx.ir in Ir.reference_move ctx.ir d r; Ref d
+  | Dbl r -> let d = Ir.double_variable ctx.ir in Ir.double_move ctx.ir d r; Dbl d
   | Known _ | Nothing | Unkept -> v
 
 (* [v] kept as it is now, when [later] could write what it reads. *)
@@ -288,12 +312,14 @@ let read ctx binding position : value =
   | Some { literal = Boolean b; kind = Value_kind.Boolean }, _ -> Bool (Ir.boolean_constant ctx.ir b)
   | Some { literal = Text s; _ }, _ -> Ref (Ir.text_constant ctx.ir s)
   | _, Some (Value_kind.Integer, v) -> Known (Int64.of_float v)
+  | _, Some (Value_kind.Number, v) -> Dbl (Ir.double_constant ctx.ir v)
   | _, Some _ -> refuse "a number (f64)" (Some position)
   | _, None -> (
       match Hashtbl.find_opt ctx.locals (Binding.to_int binding), Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
       | Some (Integer_local r), _ -> Int r
       | Some (Boolean_local r), _ -> Bool r
       | Some (Reference_local r), _ -> Ref r
+      | Some (Double_local r), _ -> Dbl r
       | None, Some g -> of_register (Ir.global_load ctx.ir g.class_of g.word)
       | None, None -> refuse "a binding of a kind other than an integer or a boolean" (Some position))
 
@@ -310,6 +336,7 @@ let stored ctx binding (v : value) position =
       | _ -> Ir.move ctx.ir r (as_integer ctx v))
   | Some (Boolean_local r) -> Ir.boolean_move ctx.ir r (as_boolean v)
   | Some (Reference_local r) -> Ir.reference_move ctx.ir r (as_reference v)
+  | Some (Double_local r) -> Ir.double_move ctx.ir r (as_double ctx v)
   | None -> (
       match Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
       | Some g -> Ir.global_store ctx.ir g.word (as_register ctx g.class_of v)
@@ -325,7 +352,19 @@ let rec expression ctx (e : expression) : value =
   | Number _ -> (
       match Node_kinds.literal facts e with
       | { kind = Value_kind.Integer; value } -> Known (Int64.of_float value)
+      | { kind = Value_kind.Number; value } -> Dbl (Ir.double_constant ctx.ir value)
       | _ -> refuse "a number (f64)" (expression_place e))
+  | Name ("Infinity", (Global _ | Undeclared), _) -> Dbl (Ir.double_constant ctx.ir Float.infinity)
+  | Name ("NaN", (Global _ | Undeclared), _) -> Dbl (Ir.double_constant ctx.ir Float.nan)
+  | Unary { operator = Negate; operand; _ } when Node_kinds.natural facts e = Some Value_kind.Number ->
+      Dbl (Ir.double_negated ctx.ir (as_double ctx (expression ctx operand)))
+  | Unary { operator = Plus; operand; _ } when Node_kinds.natural facts e = Some Value_kind.Number -> Dbl (as_double ctx (expression ctx operand))
+  | Binary { operator = (Add | Subtract | Multiply | Divide) as operator; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Number ->
+      (* IEEE's arithmetic, each side a number or an i32 widened. *)
+      let a = as_double ctx (kept ctx (expression ctx left) ~later:right) in
+      let b = as_double ctx (expression ctx right) in
+      let op : Ir.double_arithmetic = match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide in
+      Dbl (Ir.double_arithmetic ctx.ir op a b)
   | Boolean b -> Bool (Ir.boolean_constant ctx.ir b)
   | Name (_, Local { binding; _ }, position) -> read ctx binding position
   | Unary { operator = Plus; operand; _ } -> integer_only ctx e (fun () -> expression ctx operand)
@@ -451,6 +490,15 @@ let rec expression ctx (e : expression) : value =
       let joined = Ref (Ir.concatenated ctx.ir current (piece ctx value (expression ctx value))) in
       stored ctx binding joined position;
       joined
+  | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine ((Add | Subtract | Multiply | Divide) as operator); value; position; _ }
+    when Program_facts.binding_kind ctx.facts binding = Some Value_kind.Number ->
+      (* A number's compound: IEEE's operation, the target read first. *)
+      let current = as_double ctx (kept ctx (expression ctx (Name (name, slot, place))) ~later:value) in
+      let v = as_double ctx (expression ctx value) in
+      let op : Ir.double_arithmetic = match operator with Add -> Double_add | Subtract -> Double_subtract | Multiply -> Double_multiply | _ -> Double_divide in
+      let result = Dbl (Ir.double_arithmetic ctx.ir op current v) in
+      stored ctx binding result position;
+      result
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Combine _; position; _ }
     when Program_facts.binding_kind ctx.facts binding <> Some Value_kind.Integer ->
       refuse "a compound assignment to something other than an integer or a string's `+=`" (Some position)
@@ -460,6 +508,15 @@ let rec expression ctx (e : expression) : value =
       let result = integer_operation ?into:(integer_variable ctx binding) ctx operator current v position ~is_wanted:is_compound_trap in
       stored ctx binding result position;
       result
+  | Update { target = To_name (name, (Local { binding; _ } as slot), place); step; fixity; position; _ }
+    when Program_facts.binding_kind ctx.facts binding = Some Value_kind.Number ->
+      (* A number's step: x + 1 or x - 1 in IEEE's arithmetic (-0 + 1 is 1). *)
+      let current = as_double ctx (expression ctx (Name (name, slot, place))) in
+      let before = match fixity with Postfix -> Some (copied ctx (Dbl current)) | Prefix -> None in
+      let op : Ir.double_arithmetic = match step with Increment -> Double_add | Decrement -> Double_subtract in
+      let after = Dbl (Ir.double_arithmetic ctx.ir op current (Ir.double_constant ctx.ir 1.0)) in
+      stored ctx binding after position;
+      (match before with Some b -> b | None -> after)
   | Update { target = To_name (name, (Local { binding; _ } as slot), place); step; fixity; position; _ } ->
       let current = expression ctx (Name (name, slot, place)) in
       let before = match fixity with Postfix -> Some (copied ctx current) | Prefix -> None in
@@ -525,6 +582,12 @@ let rec expression ctx (e : expression) : value =
            | Some trap -> Trap_census.kept ctx.census trap
            | None -> ());
           integer_only ctx a (fun () -> expression ctx a))
+  | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
+      (* toNumber keeps its value (exact), its trap Kept, as wasm's. *)
+      (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
+       | Some trap -> Trap_census.kept ctx.census trap
+       | None -> ());
+      Dbl (as_double ctx (expression ctx a))
   | Call { position; _ } -> refuse "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods" (Some position)
   | Text s -> Ref (Ir.text_constant ctx.ir s)
   | Template _ -> refuse "a template (X3)" (expression_place e)
@@ -586,7 +649,7 @@ and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
         | Some local -> Hashtbl.replace ctx.locals (Binding.to_int binding) local
         | None -> kava_bug "an aliased argument that is no local")
     | Single _, Constant literal, _ ->
-        let kind = match c with Integer_class -> Value_kind.Integer | Boolean_class -> Value_kind.Boolean | Reference_class -> Value_kind.Text in
+        let kind = match c with Integer_class -> Value_kind.Integer | Boolean_class -> Value_kind.Boolean | Reference_class -> Value_kind.Text | Double_class -> Value_kind.Number in
         carried_before := (binding, Constant_bindings.carried_now ctx.carried binding) :: !carried_before;
         Constant_bindings.carry ctx.carried binding { literal; kind }
     | Single _, Fresh, Some v -> fresh v
@@ -690,13 +753,15 @@ and integer_only ctx e run : value =
   | Some Value_kind.Number -> refuse "a number (f64) operation" (expression_place e)
   | _ -> refuse "an operation on something other than integers" (expression_place e)
 
-(* The truth of [e]: a boolean itself, an integer unless 0. *)
+(* The truth of [e]: a boolean itself, an integer unless 0, a string
+   unless empty, a number unless 0, -0 or NaN. *)
 and tested ctx (e : expression) : Ir.boolean =
   match Node_kinds.natural ctx.facts e with
   | Some Value_kind.Boolean -> as_boolean (expression ctx e)
   | Some Value_kind.Integer -> Ir.compare ctx.ir Unequal (as_integer ctx (expression ctx e)) (Immediate 0l)
   | Some Value_kind.Text -> Ir.compare ctx.ir Unequal (Ir.text_length ctx.ir (as_reference (expression ctx e))) (Immediate 0l)
-  | _ -> refuse "the truth of something other than an integer, a boolean or a string" (expression_place e)
+  | Some Value_kind.Number -> Ir.double_truth ctx.ir (as_double ctx (expression ctx e))
+  | _ -> refuse "the truth of something other than an integer, a boolean, a string or a number" (expression_place e)
 
 and compared ctx operator left right position : value =
   match Node_kinds.compared ctx.facts ~operator left right with
@@ -722,7 +787,12 @@ and compared ctx operator left right position : value =
        | Strict_equal -> Bool (Ir.texts_equal ctx.ir a b)
        | Strict_not_equal -> Bool (Ir.boolean_not ctx.ir (Ir.texts_equal ctx.ir a b))
        | _ -> Bool (Ir.compare ctx.ir (ir_comparison operator) (Ir.text_order ctx.ir a b) (Immediate 0l)))
-  | Compared Value_kind.Number -> refuse "a comparison of numbers (X3)" (Some position)
+  | Compared Value_kind.Number ->
+      (* JavaScript's: every comparison with NaN false, but !== true; each
+         side a number or an i32 widened. *)
+      let a = as_double ctx (kept ctx (expression ctx left) ~later:right) in
+      let b = as_double ctx (expression ctx right) in
+      Bool (Ir.double_compare ctx.ir (ir_comparison operator) a b)
   | Compared _ -> refuse "a comparison of arrays, records, Maps or Sets (their identity)" (Some position)
 
 and logical ctx e operator left right : value =
@@ -752,12 +822,14 @@ and logical ctx e operator left right : value =
 and conditional ctx e test yes no : value =
   let kind =
     match Node_kinds.natural ctx.facts e with
-    | Some ((Value_kind.Integer | Value_kind.Boolean | Value_kind.Text) as k) -> k
-    | Some Value_kind.Number | None -> refuse "a number (f64) conditional (X3)" (expression_place e)
+    | Some ((Value_kind.Integer | Value_kind.Boolean | Value_kind.Text | Value_kind.Number) as k) -> k
+    | None -> refuse "a conditional of no known kind" (expression_place e)
     | Some _ -> refuse "a conditional of something other than integers, booleans, strings or numbers (X3)" (expression_place e)
   in
   let as_kind (v : value) : value = if kind = Value_kind.Integer then Int (as_integer ctx v) else v in
-  match If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind e with
+  (* A number's conditional branches: SSE2 has no select of a double. *)
+  let plan = If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind e in
+  match if kind = Value_kind.Number then If_conversion.Branch else plan with
   | Integer_of_test { negated } ->
       let t = tested ctx test in
       let t = if negated then Ir.boolean_not ctx.ir t else t in
@@ -780,6 +852,9 @@ and conditional ctx e test yes no : value =
         else if kind = Value_kind.Text then
           let r = Ir.reference_variable ctx.ir in
           (Ref r, fun v -> Ir.reference_move ctx.ir r (as_reference v))
+        else if kind = Value_kind.Number then
+          let r = Ir.double_variable ctx.ir in
+          (Dbl r, fun v -> Ir.double_move ctx.ir r (as_double ctx v))
         else
           let r = Ir.boolean_variable ctx.ir in
           (Bool r, fun v -> Ir.boolean_move ctx.ir r (as_boolean v))
@@ -822,6 +897,7 @@ and printed ctx (arguments : element list) position =
       | `Text s -> Buffer.add_string pending s
       | `Value (Bool b) -> flush (); Ir.print_boolean ctx.ir b
       | `Value (Ref r) -> flush (); Ir.print_string ctx.ir r
+      | `Value (Dbl _) -> refuse "console.log of a number (X3 step 8: its text)" (Some position)
       | `Value Nothing -> refuse "console.log of a void call's value" (Some position)
       | `Value Unkept -> refuse "console.log of a value of a function with no result type" (Some position)
       | `Value v -> flush (); Ir.print_integer ctx.ir (as_integer ctx v))
@@ -852,7 +928,12 @@ and declared ctx (d : declarator) =
               let r = Ir.reference_variable ctx.ir in
               Ir.reference_move ctx.ir r (as_reference v);
               Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r)
-          | _ -> refuse "a binding of a kind other than an integer, a boolean, a string or an array of them (X3)" (Some d.position)))
+          | Some Value_kind.Number ->
+              let v = expression ctx init in
+              let r = Ir.double_variable ctx.ir in
+              Ir.double_move ctx.ir r (as_double ctx v);
+              Hashtbl.replace ctx.locals (Binding.to_int binding) (Double_local r)
+          | _ -> refuse "a binding of a kind other than an integer, a boolean, a string, a number or an array of them (X3)" (Some d.position)))
   | _ -> refuse "a declaration other than one name with its value" (Some d.position)
 
 (* [e] for its effect alone, its value unread: a step in its prefix form,
@@ -1084,7 +1165,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
   let parameters =
     Long_lists.map
       (fun (k, (p : parameter_name)) ->
-        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer, a boolean, a string or an array of them (X3)" (Some p.position))
+        match class_of_kind k with Some c -> c | None -> refuse "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3)" (Some p.position))
       (Long_lists.combine kinds definition.parameters.names)
   in
   let result =
@@ -1093,7 +1174,7 @@ let declared_callee (facts : Program_facts.t) binding (definition : declared_fun
     | Value shape -> (
         match class_of_kind (Value_kind.of_shape shape) with
         | Some c -> Some c
-        | None -> refuse "a function's result of a kind other than an integer, a boolean, a string or an array of them (X3)" position)
+        | None -> refuse "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3)" position)
   in
   { label = definition.name; parameters; result; is_untyped = signature.result = Typing_facts.Untyped }
 

@@ -3,13 +3,15 @@
    registers, each block ended by one terminator. Built by one walk of the
    typed tree (Walk), read by instruction selection (Select).
 
-   Two register classes, so the boolean rule holds by construction (the
+   Register classes, so the boolean rule holds by construction (the
    design's F4, docs/X86.md's obligations): an [integer] is an i64 (an i32
-   sign-extended), a [boolean] exactly 0 or 1. Both types are abstract:
+   sign-extended), a [boolean] exactly 0 or 1; X3 adds a [reference] (an
+   address) and a [double] (a number, in an SSE register). Each type is
+   abstract:
    only the constructors below make a register, and a boolean is made only
    by a compare, a 0 or 1 constant, a combination of booleans (not, and,
-   or, equality, a select of two booleans) or a move of a boolean (X2's
-   calls add a parameter and a call's result). No constructor turns an
+   or, equality, a select of two booleans, a double's comparison or truth)
+   or a move of a boolean (X2's calls add a parameter and a call's result). No constructor turns an
    integer into a boolean; [integer_of_boolean] widens the other way.
 
    Traps: [trap_branch] (and [checked_product] and [checked_quotient],
@@ -27,10 +29,18 @@ type boolean
    .bss word's load or a move of a reference. No arithmetic takes one. *)
 type reference
 
+(* A number (X3's float class, the X3 design's section 3): a double in an
+   SSE register, made only by a constant, a move, an operation on doubles,
+   an integer converted (cvtsi2sd: exact, kava's integers being inside
+   2^53), a parameter, a call's result, a .bss word's load or an item's
+   load. *)
+type double
+
 (* A register's number, unique across every class in one graph. *)
 val integer_number : integer -> int
 val boolean_number : boolean -> int
 val reference_number : reference -> int
+val double_number : double -> int
 
 type label = int
 
@@ -46,6 +56,9 @@ type arithmetic = Add | Subtract | Multiply
 type bitwise = And | Or | Exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
 
 type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal
+
+(* A number's arithmetic, IEEE's (JavaScript's), no check. *)
+type double_arithmetic = Double_add | Double_subtract | Double_multiply | Double_divide
 
 (* An array's items as x86 lays them out (the X3 design's section 1): a
    word each (an i64, or a string's or an array's address), or a byte (a
@@ -80,9 +93,9 @@ val check_writes : check -> int
 (* A register of either class, where a call, a parameter or a .bss word
    takes both: a kava function's parameters and result, a top-level
    binding's word. *)
-type register_class = Integer_class | Boolean_class | Reference_class
+type register_class = Integer_class | Boolean_class | Reference_class | Double_class
 
-type register = Integer_register of integer | Boolean_register of boolean | Reference_register of reference
+type register = Integer_register of integer | Boolean_register of boolean | Reference_register of reference | Double_register of double
 
 val register_number : register -> int
 
@@ -136,6 +149,13 @@ type instruction = private
   | Call of { callee : string; arguments : register list; result : register option }  (* a kava function's call, by its label; result None for a void *)
   | Global_load of register * string  (* a top-level binding a function names, read from its .bss word (its label) *)
   | Global_store of string * register
+  | Double_constant of double * int64  (* d = the double of these bits *)
+  | Double_move of double * double  (* destination, source *)
+  | Double_arithmetic of double_arithmetic * double * double * double  (* d = a op b *)
+  | Double_negated of double * double  (* d = -a, its sign flipped (so -0 from 0) *)
+  | Double_compare of boolean * comparison * double * double  (* d = a op b, JavaScript's: false for NaN on either side, but !== true *)
+  | Double_truth of boolean * double  (* d = a's truth: false for 0, -0 and NaN *)
+  | Double_of_integer of double * integer  (* d = the integer as a double, exact *)
 
 type terminator =
   | Jump of label
@@ -149,7 +169,7 @@ type block = { label : label; depth : int; instructions : instruction list; term
 
 (* A finished graph: its blocks in the order placed (the first is the
    entry), and its stubs. *)
-type graph = { blocks : block list; stubs : stub list; registers : int }
+type graph = { blocks : block list; stubs : stub list; registers : int; doubles : double list  (* the double class's registers: Allocate colours them from the SSE registers *) }
 
 (* The builder. *)
 type t
@@ -270,6 +290,17 @@ val call : t -> string -> register list -> result:register_class option -> regis
    written. *)
 val global_load : t -> register_class -> string -> register
 val global_store : t -> string -> register -> unit
+
+(* Numbers (the X3 design's step 7): IEEE's arithmetic and JavaScript's
+   comparisons, each its SSE2 instructions (Select). *)
+val double_variable : t -> double
+val double_constant : t -> Float.t -> double
+val double_move : t -> double -> double -> unit
+val double_arithmetic : t -> double_arithmetic -> double -> double -> double
+val double_negated : t -> double -> double
+val double_compare : t -> comparison -> double -> double -> boolean
+val double_truth : t -> double -> boolean
+val double_of_integer : t -> integer -> double
 
 (* The graph built: every block ended (a block still open is the
    builder's bug). *)

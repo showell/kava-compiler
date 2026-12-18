@@ -124,6 +124,22 @@ let () =
     (span "console.log(f(a, b, 2, -1));\n")
     "6 1 3 6 3\n10 4 10\nkava: item read outside the array: `[]` (plant.kava, line 4, column 14)\n[exit 1]"
 
+
+(* X3's step 7, numbers: IEEE's arithmetic, JavaScript's comparisons and
+   truth (NaN and -0), an i32 widened, toNumber, number locals, arguments,
+   results, a global, items, a conditional and steps; printed through ===
+   until a number's text (step 8). The second program holds more doubles
+   live than the SSE registers (spills), doubles live across calls (no
+   SSE register is saved across one), eight number arguments (two on the
+   stack) and recursion. *)
+let () =
+  check "numbers: arithmetic, comparisons, truth, items, NaN and -0"
+    (ran "function f(x: number, y: number): number { return x * y + 0.5; }\nlet a: number = 0.1;\nlet b: number = 0.2;\nconst s: number = a + b;\nconsole.log(s === 0.30000000000000004, s > 0.3, s < 0.3, s !== s);\nconst n: number = NaN;\nconsole.log(n === n, n !== n, n < 1, n >= 1, n > 1, n <= 1);\nconst z: number = -0;\nconsole.log(z === 0, 1 / z < 0, z / 0 !== z / 0, -z === 0, 1 / -z > 0);\nconsole.log(f(3, 4) === 12.5, f(1e308, 10) === Infinity);\nlet k: i32 = 3;\nconst w: number = k + 0.25;\nconsole.log(w === 3.25, w > k);\nconst t: i64 = 7;\nconsole.log(toNumber(t) / 2 === 3.5);\nif (n) console.log(\"nan true\"); else console.log(\"nan false\");\nif (z) console.log(\"z true\"); else console.log(\"z false\");\nif (w) console.log(\"w true\");\nconst xs: number[] = [1.5, 2.5];\nxs.push(3.5);\nlet sum: number = 0;\nfor (const v of xs) sum = sum + v;\nconsole.log(sum === 7.5, xs.length, xs[2] === 3.5);\nconst c: number = sum > 1 ? sum : -1;\nconsole.log(c === 7.5);\n")
+    "true true false false\nfalse true false false false false\ntrue true true true true\ntrue true\ntrue true\ntrue\nnan false\nz false\nw true\ntrue 3 true\ntrue\n[exit 0]";
+  check "numbers: spills, calls, stack arguments, a global, recursion"
+    (ran "let g: number = 0.5;\nfunction bump(x: number): number { g = g + x; return g; }\nfunction many(a: number, b: number, c: number, d: number, e: number, f: number, h: number, i: number): number {\n  return a + 2 * b + 3 * c + 4 * d + 5 * e + 6 * f + 7 * h + 8 * i;\n}\nfunction fact(n: number): number { return n <= 1 ? 1 : n * fact(n - 1); }\nlet v0: number = 1.5; let v1: number = 2.5; let v2: number = 3.5; let v3: number = 4.5;\nlet v4: number = 5.5; let v5: number = 6.5; let v6: number = 7.5; let v7: number = 8.5;\nlet v8: number = 9.5; let v9: number = 10.5; let v10: number = 11.5; let v11: number = 12.5;\nlet v12: number = 13.5; let v13: number = 14.5; let v14: number = 15.5; let v15: number = 16.5;\nlet v16: number = 17.5;\nconst before: number = bump(1);\nconst total: number = v0 + v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 + v9 + v10 + v11 + v12 + v13 + v14 + v15 + v16;\nconsole.log(total === 161.5, before === 1.5, g === 1.5);\nlet acc: number = 0;\nfor (let i: i32 = 0; i < 10; i++) {\n  acc = acc + bump(0.25) * v16 - v0;\n}\nconsole.log(acc > 0, g === 4, acc === 10 * 0 + 0 || acc > 0);\nconsole.log(many(1, 2, 3, 4, 5, 6, 7, 8) === 204, many(v0, v1, v2, v3, v4, v5, v6, v7) === 1 * 1.5 + 2 * 2.5 + 3 * 3.5 + 4 * 4.5 + 5 * 5.5 + 6 * 6.5 + 7 * 7.5 + 8 * 8.5);\nconsole.log(fact(20) === 2432902008176640000, fact(171) === Infinity);\n")
+    "true true true\ntrue true true\ntrue true\ntrue true\n[exit 0]"
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran
@@ -168,11 +184,11 @@ let () =
      here its if's test, the === at line 3, column 13. *)
   check "refused with its place: a labelled break out of a block"
     (ran "let i: i64 = 0;\nblock: {\n  if (i === 0) break block;\n  console.log(i);\n}")
-    "not compiled yet: a labelled `break` out of a statement other than a loop; x86 compiles a program's top-level statements and functions: integers and booleans, their operators, divTrunc, divFloor, wrapI32 and Math's integer methods, strings (their `+` of strings, integers and booleans, length, comparisons and truth), arrays of i64s, strings, booleans and such arrays (literals, items read and stored, length, push, for-of, a string[]'s join), process.argv, toI32 and toI64 of Number(s), a string's slice, if, while, do, for, switch, break, continue, return, calls of the program's functions and console.log of integers, booleans and strings (line 3, column 13)";
+    ("not compiled yet: a labelled `break` out of a statement other than a loop; " ^ X86_lowering.Program_executable.supported ^ " (line 3, column 13)");
   check "near miss: a labelled break out of a loop"
     (ran "let i: i64 = 0;\nblock: while (true) {\n  if (i === 0) break block;\n}\nconsole.log(i);") "0\n[exit 0]";
-  check "refused: a number's conditional, as a number (f64)"
-    (refused_with "let i: i64 = 3;\nconsole.log(i > 2 ? 10 : 20);" "a number (f64) conditional (X3)") "not compiled yet: a number (f64) conditional (X3);";
+  check "refused: a conditional of untyped literals (no known kind)"
+    (refused_with "let i: i64 = 3;\nconsole.log(i > 2 ? 10 : 20);" "a conditional of no known kind") "not compiled yet: a conditional of no known kind;";
   check "near miss: an integer's conditional" (ran "let i: i64 = 3;\nlet j: i64 = i > 2 ? 10 : 20;\nconsole.log(j);") "10\n[exit 0]";
   check "fourteen values live around a loop: some spilled, every one right"
     (ran
@@ -194,8 +210,8 @@ let () =
     "8589934592\nkava: i64 overflow: `*` (plant.kava, line 4, column 15)\n[exit 1]";
   check "a function with a string parameter prints it" (ran "function f(s: string): void { console.log(s); }\nf(\"a\");") "a\n[exit 0]";
   check "refused: a function with a number parameter"
-    (refused_with "function f(x: number): void { console.log(x); }\nf(1.5);" "a parameter of a kind other than an integer, a boolean, a string or an array of them (X3)")
-    "not compiled yet: a parameter of a kind other than an integer, a boolean, a string or an array of them (X3);";
+    (refused_with "function f(x: Map<string, i64>): void { console.log(x.size); }\nf(new Map());" "a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3)")
+    "not compiled yet: a parameter of a kind other than an integer, a boolean, a string, a number or an array of them (X3);";
   check "near miss: a function with an integer parameter" (ran "function f(i: i64): void { console.log(i); }\nf(3);") "3\n[exit 0]";
   (* Typing lets a rest parameter and an unsigned function past (the x23
      review's F2, F3): each a refusal by name, never a kava bug, beside its
@@ -252,8 +268,8 @@ let () =
   check "a trap in a function: its message and place, stdout before it"
     (ran "function square(x: i64): i64 {\n  return x * x;\n}\nconsole.log(square(3));\nconsole.log(square(4294967296));")
     "9\nkava: i64 overflow: `*` (plant.kava, line 2, column 12)\n[exit 1]";
-  check "refused: a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(z);" "a binding of a kind other than an integer, a boolean, a string or an array of them (X3)")
-    "not compiled yet: a binding of a kind other than an integer, a boolean, a string or an array of them (X3);";
+  check "refused: console.log of a number, until its text (X3 step 8)" (refused_with "let z: number = 1.5;\nconsole.log(z);" "console.log of anything but integers, booleans and strings")
+    "not compiled yet: console.log of anything but integers, booleans and strings;";
   check "near miss: an integer binding" (ran "let z: i64 = 1;\nconsole.log(z);") "1\n[exit 0]";
   check "divTrunc and divFloor: the quotient cut toward 0, or floored by a remainder of the divisor's other sign"
     (ran
@@ -273,8 +289,8 @@ let () =
     (ran "let a: i32 = -2147483648;\nconsole.log(Math.abs(a));") "kava: i32 overflow: `Math.abs` (plant.kava, line 2, column 13)\n[exit 1]";
   check "wrapI32 of an integer: its low word, sign-extended"
     (ran "let a: i64 = 4294967297;\nlet b: i64 = 2147483648;\nconsole.log(wrapI32(a), wrapI32(b));") "1 -2147483648\n[exit 0]";
-  check "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(wrapI32(z));" "a binding of a kind other than an integer, a boolean, a string or an array of them (X3)")
-    "not compiled yet: a binding of a kind other than an integer, a boolean, a string or an array of them (X3);";
+  check "refused: wrapI32 of a number (f64)" (refused_with "let z: number = 1.5;\nconsole.log(wrapI32(z));" "wrapI32 of a number (f64) (X3)")
+    "not compiled yet: wrapI32 of a number (f64) (X3);";
   check "refused: a call of a builtin x86 doesn't compile"
     (refused_with "let a: i64 = 7;\nconsole.log(String(a));" "a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods")
     "not compiled yet: a call of something other than the program's own functions, console.log, divTrunc, divFloor, wrapI32 and Math's integer methods;";
@@ -287,9 +303,9 @@ let () =
   check "a string binding prints" (ran "let s: string = \"a\";\nconsole.log(s);") "a\n[exit 0]";
   check "near miss: a string literal printed" (ran "let one: i64 = 1;\nconsole.log(\"a\", one, true);") "a 1 true\n[exit 0]";
   check "a function's string result prints" (ran "function s(): string { return \"a\"; }\nconsole.log(s());") "a\n[exit 0]";
-  check "refused: a function's result of a kind other than an integer, a boolean or a string"
-    (refused_with "function s(): number { return 1.5; }\nconsole.log(\"x\");" "a function's result of a kind other than an integer, a boolean, a string or an array of them (X3)")
-    "not compiled yet: a function's result of a kind other than an integer, a boolean, a string or an array of them (X3);";
+  check "refused: a function's result of a kind other than an integer, a boolean, a string or a number"
+    (refused_with "function s(): Map<string, i64> { return new Map(); }\nconsole.log(s().size);" "a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3)")
+    "not compiled yet: a function's result of a kind other than an integer, a boolean, a string, a number or an array of them (X3);";
   check "near miss: an integer result" (ran "function s(): i64 { return 1; }\nconsole.log(\"x\", s());") "x 1\n[exit 0]";
   check "console.log of a void call's value: typing refuses it (Typing_texts.void_value_refusal)"
     (ran "function a(): void { }\nconsole.log(a());")

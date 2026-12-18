@@ -36,8 +36,10 @@ type rm = Direct of Register.t | Indirect of address
 (* Writes a ModRM form: the REX prefix when one is needed ([w], or any
    extended register, or [byte_rex]: a byte register that needs one),
    [opcode], ModRM with [reg] (a register's number, or an opcode's /n), then
-   SIB and the displacement. *)
-let modrm_form ?(byte_rex = false) b fixups ~w ~(opcode : int list) ~(reg : int) (operand : rm) =
+   SIB and the displacement. A mandatory [prefix] (SSE's F2 or 66) comes
+   first, before the REX prefix. *)
+let modrm_form ?(byte_rex = false) ?prefix b fixups ~w ~(opcode : int list) ~(reg : int) (operand : rm) =
+  Option.iter (fun p -> Buffer.add_char b (Char.chr p)) prefix;
   let r = reg >= 8 in
   let x, base_extended =
     match operand with
@@ -126,7 +128,30 @@ let shift_immediate b fixups ~w ~bits s r n =
     Buffer.add_char b (Char.chr n)
   end
 
+(* Each register an instruction names, with whether its form wants an
+   xmm (the float class) there; Encode refuses a register of the other
+   class, since one number encodes both. *)
+let operands (i : X86_instr.t) : (Register.t * bool) list =
+  let gp r = (r, false) and xmm r = (r, true) in
+  let in_address = function Memory { base; index; _ } -> List.filter_map Fun.id [ base; Option.map fst index ] | Rip_label _ -> [] in
+  let addressed rest a = List.rev_append (List.rev_map gp (in_address a)) rest in
+  match i with
+  | Movapd_rr (d, s) | Float_rr (_, d, s) -> [ xmm d; xmm s ]
+  | Movsd_load (x, a) | Movsd_store (a, x) -> addressed [ xmm x ] a
+  | Cvtsi2sd (x, r) | Movq_to_xmm (x, r) | Cvttsd2si (r, x) | Movq_of_xmm (r, x) -> [ xmm x; gp r ]
+  | Mov_r32_imm (r, _) | Mov_r64_simm (r, _) | Movabs (r, _) | Alu_ri (_, r, _) | Alu32_ri (_, r, _) | Neg r | Neg32 r | Not32 r
+  | Shift_cl (_, r) | Shift32_cl (_, r) | Shift_ri (_, r, _) | Shift32_ri (_, r, _) | Idiv r | Setcc (_, r) | Push r | Pop r -> [ gp r ]
+  | Mov_rr (d, s) | Alu_rr (_, d, s) | Imul_rr (d, s) | Imul_rri (d, s, _) | Alu32_rr (_, d, s) | Imul32_rr (d, s) | Imul32_rri (d, s, _)
+  | Test_rr (d, s) | Movsxd (d, s) | Mov32_rr (d, s) | Movzx_r32_r8 (d, s) | Cmov (_, d, s) -> [ gp d; gp s ]
+  | Load (r, a) | Store (a, r) | Lea (r, a) | Load_byte (r, a) | Store_byte (a, r) -> addressed [ gp r ] a
+  | Cqo | Call _ | Jmp _ | Jcc _ | Ret | Syscall -> []
+
 let instruction (i : X86_instr.t) : encoded =
+  List.iter
+    (fun (r, wants_xmm) ->
+      if Register.is_xmm r <> wants_xmm then
+        invalid_arg (Printf.sprintf "Encode: %s where the form wants %s" (Register.name64 r) (if wants_xmm then "an xmm register" else "a general register")))
+    (operands i);
   let b = Buffer.create 16 and fixups = ref [] in
   (match i with
    | Mov_r32_imm (r, n) -> plus_register b ~w:false 0xB8 r; add_int32 b n
@@ -168,5 +193,15 @@ let instruction (i : X86_instr.t) : encoded =
    | Jmp label -> rel32 b fixups ~opcode:[ 0xE9 ] label
    | Jcc (c, label) -> rel32 b fixups ~opcode:[ 0x0F; 0x80 + condition_number c ] label
    | Ret -> Buffer.add_char b '\xC3'
-   | Syscall -> Buffer.add_string b "\x0F\x05");
+   | Syscall -> Buffer.add_string b "\x0F\x05"
+   | Movapd_rr (dst, src) -> modrm_form ~prefix:0x66 b fixups ~w:false ~opcode:[ 0x0F; 0x28 ] ~reg:(Register.number dst) (Direct src)
+   | Movsd_load (x, a) -> modrm_form ~prefix:0xF2 b fixups ~w:false ~opcode:[ 0x0F; 0x10 ] ~reg:(Register.number x) (Indirect a)
+   | Movsd_store (a, x) -> modrm_form ~prefix:0xF2 b fixups ~w:false ~opcode:[ 0x0F; 0x11 ] ~reg:(Register.number x) (Indirect a)
+   | Float_rr (op, dst, src) ->
+       let prefix, second = float_op_encoding op in
+       modrm_form ~prefix b fixups ~w:false ~opcode:[ 0x0F; second ] ~reg:(Register.number dst) (Direct src)
+   | Cvtsi2sd (x, r) -> modrm_form ~prefix:0xF2 b fixups ~w:true ~opcode:[ 0x0F; 0x2A ] ~reg:(Register.number x) (Direct r)
+   | Cvttsd2si (r, x) -> modrm_form ~prefix:0xF2 b fixups ~w:true ~opcode:[ 0x0F; 0x2C ] ~reg:(Register.number r) (Direct x)
+   | Movq_to_xmm (x, r) -> modrm_form ~prefix:0x66 b fixups ~w:true ~opcode:[ 0x0F; 0x6E ] ~reg:(Register.number x) (Direct r)
+   | Movq_of_xmm (r, x) -> modrm_form ~prefix:0x66 b fixups ~w:true ~opcode:[ 0x0F; 0x7E ] ~reg:(Register.number x) (Direct r));
   { bytes = Buffer.contents b; fixups = List.rev !fixups }

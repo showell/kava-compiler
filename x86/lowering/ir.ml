@@ -3,10 +3,12 @@
 type integer = int
 type boolean = int
 type reference = int
+type double = int
 
 let integer_number (r : integer) = r
 let boolean_number (r : boolean) = r
 let reference_number (r : reference) = r
+let double_number (r : double) = r
 
 type label = int
 
@@ -17,6 +19,8 @@ type arithmetic = Add | Subtract | Multiply
 type bitwise = And | Or | Exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
 
 type comparison = Equal | Unequal | Less | Less_or_equal | Greater | Greater_or_equal
+
+type double_arithmetic = Double_add | Double_subtract | Double_multiply | Double_divide
 
 (* An array's items as x86 lays them out (the X3 design's section 1): a
    word each (an i64, or a string's or an array's address), or a byte (a
@@ -36,11 +40,11 @@ type stub = { stub : int; message : string; value_after : string option; trap : 
 
 let check_writes (check : check) : int = match check with Product_outside _ -> 2 | Outside _ | Zero _ | Item_outside _ | Converted_outside _ -> 1
 
-type register_class = Integer_class | Boolean_class | Reference_class
+type register_class = Integer_class | Boolean_class | Reference_class | Double_class
 
-type register = Integer_register of integer | Boolean_register of boolean | Reference_register of reference
+type register = Integer_register of integer | Boolean_register of boolean | Reference_register of reference | Double_register of double
 
-let register_number (r : register) = match r with Integer_register r | Boolean_register r | Reference_register r -> r
+let register_number (r : register) = match r with Integer_register r | Boolean_register r | Reference_register r | Double_register r -> r
 
 type instruction =
   | Integer_constant of integer * int64
@@ -92,12 +96,19 @@ type instruction =
   | Call of { callee : string; arguments : register list; result : register option }
   | Global_load of register * string
   | Global_store of string * register
+  | Double_constant of double * int64
+  | Double_move of double * double
+  | Double_arithmetic of double_arithmetic * double * double * double
+  | Double_negated of double * double
+  | Double_compare of boolean * comparison * double * double
+  | Double_truth of boolean * double
+  | Double_of_integer of double * integer
 
 type terminator = Jump of label | Branch of boolean * label * label | Exit | Return of register option
 
 type block = { label : label; depth : int; instructions : instruction list; terminator : terminator }
 
-type graph = { blocks : block list; stubs : stub list; registers : int }
+type graph = { blocks : block list; stubs : stub list; registers : int; doubles : double list }
 
 (* The block being placed: its label, depth and instructions, newest first. *)
 type open_block = { open_label : label; open_depth : int; mutable reversed : instruction list }
@@ -109,14 +120,17 @@ type t = {
   mutable current : open_block option;
   mutable stubs : stub list;  (* newest first *)
   mutable next_stub : int;  (* the next stub's number: a count kept, never the list's length *)
+  mutable doubles : double list;  (* the double class's registers, newest first *)
 }
 
-let create () = { next_register = 0; next_label = 0; placed = []; current = None; stubs = []; next_stub = 0 }
+let create () = { next_register = 0; next_label = 0; placed = []; current = None; stubs = []; next_stub = 0; doubles = [] }
 
 let fresh t =
   let r = t.next_register in
   t.next_register <- r + 1;
   r
+
+let fresh_double t : double = let d = fresh t in t.doubles <- d :: t.doubles; d
 
 let integer_variable t : integer = fresh t
 let boolean_variable t : boolean = fresh t
@@ -206,7 +220,9 @@ let text_constant t s = let d = fresh t in add t (Text_constant (d, s)); d
 let reference_move t d s = add t (Reference_move (d, s))
 let print_string t r = add t (Print_string r)
 let of_class_fresh t (c : register_class) : register =
-  match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
+  match c with
+  | Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
+  | Double_class -> Double_register (fresh_double t)
 let concatenated t a b = let d = fresh t in add t (Concatenated (d, a, b)); d
 let integer_text t a = let d = fresh t in add t (Integer_text (d, a)); d
 let boolean_text t a = let d = fresh t in add t (Boolean_text (d, a)); d
@@ -225,7 +241,9 @@ let program_arguments t = let d = fresh t in add t (Program_arguments d); d
 let number_of_text t s = let d = fresh t in add t (Number_of_text (d, s)); d
 let text_slice t s a b = let d = fresh t in add t (Text_slice (d, s, a, b)); d
 let of_class t (c : register_class) : register =
-  match c with Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
+  match c with
+  | Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
+  | Double_class -> Double_register (fresh_double t)
 let parameter t c index = let d = of_class t c in add t (Parameter (d, index)); d
 let call t callee arguments ~result =
   let result = Option.map (of_class t) result in
@@ -234,6 +252,15 @@ let call t callee arguments ~result =
 let global_load t c label = let d = of_class t c in add t (Global_load (d, label)); d
 let global_store t label r = add t (Global_store (label, r))
 
+let double_variable t = fresh_double t
+let double_constant t (f : Float.t) = let d = fresh_double t in add t (Double_constant (d, Int64.bits_of_float f)); d
+let double_move t d s = add t (Double_move (d, s))
+let double_arithmetic t op a b = let d = fresh_double t in add t (Double_arithmetic (op, d, a, b)); d
+let double_negated t a = let d = fresh_double t in add t (Double_negated (d, a)); d
+let double_compare t op a b = let d = fresh t in add t (Double_compare (d, op, a, b)); d
+let double_truth t a = let d = fresh t in add t (Double_truth (d, a)); d
+let double_of_integer t a = let d = fresh_double t in add t (Double_of_integer (d, a)); d
+
 let finished t =
   (match t.current with Some b -> failwith (Printf.sprintf "x86 bug: block %d left open" b.open_label) | None -> ());
-  { blocks = List.rev t.placed; stubs = List.rev t.stubs; registers = t.next_register }
+  { blocks = List.rev t.placed; stubs = List.rev t.stubs; registers = t.next_register; doubles = t.doubles }

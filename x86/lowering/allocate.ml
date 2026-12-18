@@ -52,6 +52,17 @@ let allocatable = Register.[ Rax; Rcx; Rdx; Rsi; Rdi; R8; R9; Rbx; R12; R13 ]
 let callee_saved = Register.[ Rbx; R12; R13 ]
 let scratch = Register.[ R10; R11 ]
 
+(* The double class (X3's step 7): xmm0 to xmm13, xmm14 and xmm15 carrying
+   spilled ones as r10 and r11 carry the general class's. SysV saves no
+   SSE register across a call, so a double live across one is split at it
+   or spilled whole, by the same rule as a caller-saved general one. *)
+let allocatable_doubles = Register.[ Xmm0; Xmm1; Xmm2; Xmm3; Xmm4; Xmm5; Xmm6; Xmm7; Xmm8; Xmm9; Xmm10; Xmm11; Xmm12; Xmm13 ]
+let scratch_doubles = Register.[ Xmm14; Xmm15 ]
+
+(* A word between a register of either class and memory. *)
+let loaded x address : X86_instr.t = if Register.is_xmm x then Movsd_load (x, address) else Load (x, address)
+let stored address x : X86_instr.t = if Register.is_xmm x then Movsd_store (address, x) else Store (address, x)
+
 module Ints = Set.Make (Int)
 
 type placed = Machine of Register.t | Slot of int
@@ -176,7 +187,9 @@ let allocated (s : Select.selected) : allocation =
     (fun (v : interval) ->
       active := List.filter (fun (a : interval) -> a.finish > v.start) !active;
       let taken = Long_lists.map machine_register !active in
-      let free = List.filter (fun r -> not (List.mem r taken) && not (List.mem r v.forbidden)) allocatable in
+      let is_double : bool = Hashtbl.mem s.doubles v.register in
+      let pool = if is_double then allocatable_doubles else allocatable in
+      let free = List.filter (fun r -> not (List.mem r taken) && not (List.mem r v.forbidden)) pool in
       (* The hints in order: its defining move's source's register, the
          fixed register it is moved from, the fixed one it is moved to. *)
       let is_free r : bool = List.mem r free in
@@ -203,7 +216,9 @@ let allocated (s : Select.selected) : allocation =
       | Some r, _ -> given v r; active := v :: !active
       | None, _ :: _ -> spill v  (* its saves around calls would cost more than its own loads *)
       | None, [] -> (
-          let candidates = List.filter (fun (a : interval) -> not (List.mem (machine_register a) v.forbidden)) !active in
+          let candidates =
+            List.filter (fun (a : interval) -> Hashtbl.mem s.doubles a.register = is_double && not (List.mem (machine_register a) v.forbidden)) !active
+          in
           let lightest = List.fold_left (fun best (a : interval) -> match best with Some (b : interval) when b.weight <= a.weight -> best | _ -> Some a) None candidates in
           match lightest with
           | Some a when a.weight < v.weight ->
@@ -234,28 +249,30 @@ let allocated (s : Select.selected) : allocation =
       List.iteri
         (fun k (m : Select.machine) ->
           let saved = if m.is_call then saves_at (starts.(i) + k) else [] in
-          List.iter (fun (x, slot) -> add (Assembly.Instruction (Store (slot_address slot, x)))) saved;
+          List.iter (fun (x, slot) -> add (Assembly.Instruction (stored (slot_address slot) x))) saved;
           let touched = List.sort_uniq compare (List.rev_append m.uses m.defs) in
           let spilled = List.filter (fun r -> match Hashtbl.find_opt placed r with Some (Slot _) -> true | _ -> false) touched in
+          (* Each spilled register its class's carrier, in order. *)
           let carried =
-            match spilled, scratch with
-            | [], _ -> []
-            | [ a ], x :: _ -> [ (a, x) ]
-            | [ a; b ], x :: y :: _ -> [ (a, x); (b, y) ]
-            | _ -> failwith "x86 bug: an instruction with more spilled registers than scratch ones"
+            let doubles, generals = List.partition (fun r -> Hashtbl.mem s.doubles r) spilled in
+            let paired rs carriers =
+              if List.length rs > List.length carriers then failwith "x86 bug: an instruction with more spilled registers than scratch ones";
+              Long_lists.combine rs (List.filteri (fun k _ -> k < List.length rs) carriers)
+            in
+            Long_lists.append (paired generals scratch) (paired doubles scratch_doubles)
           in
           let slot r = match Hashtbl.find_opt placed r with Some (Slot k) -> k | _ -> failwith "x86 bug: no slot" in
-          List.iter (fun (r, x) -> if List.mem r m.uses then add (Assembly.Instruction (Load (x, slot_address (slot r))))) carried;
+          List.iter (fun (r, x) -> if List.mem r m.uses then add (Assembly.Instruction (loaded x (slot_address (slot r))))) carried;
           let colour r =
             match List.assoc_opt r carried with
             | Some x -> x
             | None -> (match Hashtbl.find_opt placed r with Some (Machine x) -> x | _ -> failwith (Printf.sprintf "x86 bug: register %d has no place" r))
           in
           (match m.emit colour with
-           | Mov_rr (d, src) when d = src -> ()
+           | Mov_rr (d, src) | Movapd_rr (d, src) when d = src -> ()
            | i -> add (Assembly.Instruction i));
-          List.iter (fun (r, x) -> if List.mem r m.defs then add (Assembly.Instruction (Store (slot_address (slot r), x)))) carried;
-          List.iter (fun (x, slot) -> add (Assembly.Instruction (Load (x, slot_address slot)))) saved)
+          List.iter (fun (r, x) -> if List.mem r m.defs then add (Assembly.Instruction (stored (slot_address (slot r)) x))) carried;
+          List.iter (fun (x, slot) -> add (Assembly.Instruction (loaded x (slot_address slot)))) saved)
         b.code)
     blocks;
   let used = Hashtbl.fold (fun _ p acc -> match p with Machine r -> r :: acc | Slot _ -> acc) placed [] in

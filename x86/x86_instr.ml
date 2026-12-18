@@ -21,6 +21,11 @@ type alu = Add | Or | And | Sub | Xor | Cmp
 (* The shifts of the C1, D1 and D3 forms. *)
 type shift = Shl | Shr | Sar
 
+(* SSE2's operations on a double, register to register (X3's float
+   class): the sd ones on the low lane (F2 0F op), ucomisd's compare and
+   the bitwise pd ones (66 0F op). *)
+type float_op = Addsd | Subsd | Mulsd | Divsd | Sqrtsd | Ucomisd | Xorpd | Andpd
+
 type t =
   | Mov_r32_imm of Register.t * int32  (* mov r32, imm32: B8+r, zero-extended into the 64 bits *)
   | Mov_r64_simm of Register.t * int32  (* mov r64, simm32: REX.W C7 /0, sign-extended *)
@@ -61,6 +66,14 @@ type t =
   | Jcc of condition * string  (* 0F 80+cc rel32 *)
   | Ret
   | Syscall
+  | Movapd_rr of Register.t * Register.t  (* xmm = xmm (the whole register, so no merge with its old value): 66 0F 28 /r *)
+  | Movsd_load of Register.t * address  (* xmm's low lane = 8 bytes at [m], the high zeroed: F2 0F 10 /r *)
+  | Movsd_store of address * Register.t  (* 8 bytes at [m] = xmm's low lane: F2 0F 11 /r *)
+  | Float_rr of float_op * Register.t * Register.t  (* dst op= src (ucomisd: flags of dst against src) *)
+  | Cvtsi2sd of Register.t * Register.t  (* xmm = the i64 r as a double: F2 REX.W 0F 2A /r *)
+  | Cvttsd2si of Register.t * Register.t  (* r = xmm truncated to an i64 (0x8000000000000000 when outside): F2 REX.W 0F 2C /r *)
+  | Movq_to_xmm of Register.t * Register.t  (* xmm = r's 64 bits: 66 REX.W 0F 6E /r *)
+  | Movq_of_xmm of Register.t * Register.t  (* r = xmm's low 64 bits: 66 REX.W 0F 7E /r, the xmm in reg *)
 
 let condition_number = function
   | O -> 0 | No -> 1 | B -> 2 | Ae -> 3 | E -> 4 | Ne -> 5 | Be -> 6 | A -> 7
@@ -68,6 +81,14 @@ let condition_number = function
 
 (* The /n of the C1, D1 and D3 forms. *)
 let shift_number = function Shl -> 4 | Shr -> 5 | Sar -> 7
+
+(* A float operation's prefix and second opcode byte (after 0F), and its name. *)
+let float_op_encoding = function
+  | Addsd -> (0xF2, 0x58) | Mulsd -> (0xF2, 0x59) | Subsd -> (0xF2, 0x5C) | Divsd -> (0xF2, 0x5E) | Sqrtsd -> (0xF2, 0x51)
+  | Ucomisd -> (0x66, 0x2E) | Xorpd -> (0x66, 0x57) | Andpd -> (0x66, 0x54)
+
+let float_op_name = function
+  | Addsd -> "addsd" | Subsd -> "subsd" | Mulsd -> "mulsd" | Divsd -> "divsd" | Sqrtsd -> "sqrtsd" | Ucomisd -> "ucomisd" | Xorpd -> "xorpd" | Andpd -> "andpd"
 
 (* The /n of the 81 and 83 forms; the 01-style opcode is 8n + 1. *)
 let alu_number = function Add -> 0 | Or -> 1 | And -> 4 | Sub -> 5 | Xor -> 6 | Cmp -> 7
