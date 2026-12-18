@@ -1,5 +1,3 @@
-(* A local declaration's identity: binding.mli says what it is. *)
-
 type t = int
 
 let unminted = -1

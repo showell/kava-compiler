@@ -3,7 +3,6 @@ open Roc
 type ending = Finished | Faulted of Rstr.t | Uncaught of Rstr.t
 
 type settings_collecting = 
-(* port-suspect 2 anonymous-union-type: named for the union in Settings's field collecting (Roc line 99) *)
 Doubling | Every_allocation
 
 type settings = { library : Ast.library; steps : int; effects : int; collecting : settings_collecting }
@@ -14,122 +13,86 @@ type session = { machine : Machine.machine; program : Bytecode.program }
 
 type standing = Running | Faulted of Rstr.t | Uncaught of Rstr.t
 
-(* A run's counts. Start-up is what the builtins take before the program's
-   first step: start_up_cells cells issued, start_up_live of them live (all
-   of them: the builtins are roots for the whole run and their properties
-   can't be written). program_cells and program_live are the cells issued
-   and live at the end less start-up's, so a new builtin moves only the
-   start-up counts. *)
 type outcome = { ending : ending; steps : int; start_up_cells : int; start_up_live : int; program_cells : int; program_live : int; collections : int }
 
 type answered = { machine : Machine.machine; value : Heap.value }
 
 type array_call = { id : int; name : Rstr.t; count : int; result_at : int; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 873) *)
 at : Lexer.source_position }
 
 type walk = For_each | Map | Filter | Some_method | Every | Find | Find_index | Flat_map
 
 type v8_sort = { program : Bytecode.program; machine : Machine.machine; unsorted : Heap.value Rlist.t; compare : Heap.value; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1166) *)
 at : Lexer.source_position }
 
 type spread_called_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record spread_called! takes as argument (Roc line 484) *)
 { callee : Ast.expression; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 484) *)
 at : Lexer.source_position }
 
 type spread_method_called_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record spread_method_called! takes as argument (Roc line 497) *)
 { name : Rstr.t; callee : Ast.expression; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 497) *)
 at : Lexer.source_position }
 
 type method_called_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record method_called! takes as argument (Roc line 503) *)
 { name : Rstr.t; site : Bytecode.call_site }
 
 type native_called_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record native_called! takes as argument (Roc line 547) *)
 { native : Heap.native; calling : Instructions.calling }
 
 type emitted_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record emitted! takes as argument (Roc line 631) *)
 { effect_ : Canvas.effect_; result_at : int }
 
 type closure_called_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record closure_called! takes as argument (Roc line 767) *)
 { environment : int; arguments : Heap.value Rlist.t; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 767) *)
 at : Lexer.source_position }
 
 type call_function_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record call_function! takes as argument (Roc line 796) *)
 { callee : Heap.value; arguments : Heap.value Rlist.t; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 796) *)
 at : Lexer.source_position }
 
 type array_from_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record array_from! takes as argument (Roc line 832) *)
 { arguments : Builtin_arguments.t; calling : Instructions.calling }
 
 type with_built_argument = 
-(* port-suspect 2 anonymous-union-type: named for the union with_built takes as argument (Roc line 1016) *)
 int option
 
 type array_walk_back_argument = 
-(* port-suspect 2 anonymous-union-type: named for the union array_walk_back! takes as argument (Roc line 1025) *)
 Find_last | Find_last_index
 
 type array_reduce_argument = 
-(* port-suspect 2 anonymous-union-type: named for the union array_reduce! takes as argument (Roc line 1062) *)
 Forward | Backward
 
 type sort_as_v8_result = 
-(* port-suspect 2 anonymous-record-type: named for the record sort_as_v8! takes as result (Roc line 1190) *)
 { machine : Machine.machine; values : Heap.value Rlist.t }
 
 type merge_sorted_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record merge_sorted! takes as argument (Roc line 1285) *)
 { items : Heap.value Rlist.t; compare : Heap.value; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1285) *)
 at : Lexer.source_position }
 
 type ordering_of_result = 
-(* port-suspect 2 anonymous-record-type: named for the record ordering_of! takes as result (Roc line 1336) *)
 { machine : Machine.machine; order : Inspect.properties_in_key_order_after_before_same }
 
 type ordering_of_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record ordering_of! takes as argument (Roc line 1336) *)
 { compare : Heap.value; left : Heap.value; right : Heap.value; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1336) *)
 at : Lexer.source_position }
 
 type collection_walk_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record collection_walk! takes as argument (Roc line 1397) *)
 { id : int; count : int; result_at : int; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1397) *)
 at : Lexer.source_position }
 
 type first_frame_queued_frame_no_frame = 
-(* port-suspect 2 anonymous-union-type: named for the union first_frame_queued builds (Roc line 281) *)
 Heap.closure option
 
 type called_closure_native_no_function = 
-(* port-suspect 2 anonymous-union-type: named for the union called! builds (Roc line 446) *)
 Closure of int | Native of Heap.native | No_function
 
 type method_called_array_method_collection_method_held_text_method = 
-(* port-suspect 2 anonymous-union-type: named for the union method_called! builds (Roc line 510) *)
 Array_method of int | Collection_method of Collection_rules.collection_method_argument | Held | Text_method of Text_value.t
 
 type array_walk_building_machine = 
-(* port-suspect 2 anonymous-record-type: named for the record array_walk! builds (Roc line 919) *)
 { building : with_built_argument; machine : Machine.machine }
 
 type array_reduce_accumulated_taken = 
-(* port-suspect 2 anonymous-record-type: named for the record array_reduce! builds (Roc line 1067) *)
 { accumulated : Heap.value; taken : int }
 
 let answer_dropped (machine : Machine.machine) : Machine.machine =
@@ -147,7 +110,6 @@ let value = (Machine.value_at (machine) (1)) in
 end
 
 let emitted_effect (host : Canvas.host) (machine : Machine.machine) ~effect_:(
-(* port-suspect 1 keyword-rename: effect is an OCaml keyword (Roc line 632) *)
 effect_) ~result_at:(result_at) : Machine.machine =
 begin
 (if (Machine.is_effect_budget_spent machine) then (begin
@@ -182,7 +144,6 @@ let with_built (machine : Machine.machine) (building : with_built_argument) (val
 let max_callback_depth : int = 400
 
 let rec call_function_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~callee:(callee) ~arguments:(arguments) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 797) *)
 at) : Machine.machine =
 begin
 let result_at = (Machine.top machine) in
@@ -228,12 +189,10 @@ let shown = (match (calling : Instructions.calling).naming with
 end))))
 end
 
-(* port-suspect 4 long-function: 80 lines (Roc line 548) *)
 and native_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~native:(native) ~calling:(calling) : Machine.machine =
 begin
 let arguments = (Machine.builtin_arguments (machine) ((calling : Instructions.calling).count)) in
 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 550) *)
 let at = (calling : Instructions.calling).at in
 (match native with
 | Heap.Log -> ((match (Inspect.line_of ((Machine.store machine)) ((Builtin_arguments.to_values arguments))) with
@@ -241,7 +200,6 @@ let at = (calling : Instructions.calling).at in
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
 | Heap.Paint (paint) -> ((match (Canvas.effect_of (paint) (({ arguments = arguments; store = (Machine.store machine) } : Canvas.given))) with
 | Ok (
-(* port-suspect 1 keyword-rename: effect is an OCaml keyword (Roc line 560) *)
 effect_) -> ((emitted_effect (host) (machine) ~effect_:(effect_) ~result_at:((calling : Instructions.calling).result_at)))
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
 | Heap.Move (move) -> ((match (Canvas.moved ((Machine.turtle machine)) (({ move = move; arguments = arguments } : Canvas.moved_argument))) with
@@ -249,7 +207,6 @@ effect_) -> ((emitted_effect (host) (machine) ~effect_:(effect_) ~result_at:((ca
 let moved = (Machine.with_turtle (machine) (turtle)) in
 (match drawn with
 | Some (
-(* port-suspect 1 keyword-rename: effect is an OCaml keyword (Roc line 570) *)
 effect_) -> ((emitted_effect (host) (moved) ~effect_:(effect_) ~result_at:((calling : Instructions.calling).result_at)))
 | None -> ((Machine.with_result (moved) ((calling : Instructions.calling).result_at) (Heap.Undefined))))
 end)
@@ -311,15 +268,12 @@ let pinned = (Machine.allocated (back) (Heap.array_of (values))) in
 let ({ machine = building; id = out; _ } : Machine.placed) = (Machine.placed (pinned) (Heap.array_of (Rlist.empty))) in
 let machine' = ref ((Machine.pushed (building) (Heap.Reference (out)))) in
 let i = ref (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 850) *)
 0) in
 Rlist.iter (values) (fun value ->
 begin
 (if (Machine.is_running (!machine')) then (begin
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 853) *)
 after; value = mapped; _ } : answered) = (answered ((call_function_effect (host) (program) (!machine') ~callee:(mapper) ~arguments:((Rlist.of_list [ value; Heap.Number (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 853) *)
 (I64.to_f64 (!i))) ])) ~at:((calling : Instructions.calling).at)))) in
 machine' := (if (Machine.is_running (after)) then (begin
 ((Machine.with_store after (Heap_store.with_items_pushed ((Machine.store after)) (out) ((Rlist.of_list [ mapped ])))))
@@ -330,7 +284,6 @@ end));
 ()
 end));
 i := (I64.plus (!i) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 860) *)
 1));
 ()
 end);
@@ -352,7 +305,6 @@ while (((Machine.is_running (!machine'))) && ((U64.is_gte ((Machine.depth !machi
 begin
 (if (Machine.is_collection_due (!machine')) then (begin
 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 306) *)
 let ({ machine = swept; heard; _ } : Machine.collected) = (Machine.collected (!machine')) in
 let told_effect = (host : Canvas.host).collected in
 (told_effect (heard));
@@ -365,7 +317,6 @@ ops := ((Machine.code_of (program) (!code)) : Bytecode.code).ops;
 ()
 end));
 let op = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 317) *)
 (let pc = Machine.pc !machine' in
  if pc >= 0 && pc < Array.length !ops then Array.unsafe_get !ops pc else Crash.crash "Vm.loop!: every code ends in a return or a finish") in
 machine' := (dispatch_effect (host) (program) ((Machine.advanced !machine')) (op));
@@ -380,7 +331,6 @@ done;
 !machine'
 end
 
-(* port-suspect 4 long-function: 97 lines (Roc line 330) *)
 and dispatch_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (op : Bytecode.op) : Machine.machine =
 (match op with
 | Bytecode.Push_number (number) -> ((Machine.pushed_number (machine) (number)))
@@ -405,33 +355,25 @@ and dispatch_effect (host : Canvas.host) (program : Bytecode.program) (machine :
 | Bytecode.Copy_box (slot) -> ((Instructions.box_copied (machine) (slot)))
 | Bytecode.Load_builtin (index) -> ((Machine.pushed (machine) ((Machine.builtin_at machine index))))
 | Bytecode.Missing_name { name = name; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 356) *)
 at; _ } -> ((Instructions.missing_name (machine) (name) (at)))
 | Bytecode.Throw_unready { name = name; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 357) *)
 at; _ } -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) (at)))
 | Bytecode.Throw_constant (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 358) *)
 at) -> ((Machine.with_error (machine) (Heap.Type_error) ("Assignment to constant variable.") (at)))
 | Bytecode.Refuse (why) -> ((Machine.with_fault (machine) (why)))
 | Bytecode.Append_local { slot = slot; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 365) *)
 at; _ } -> ((Instructions.local_appended (machine) (slot) (at)))
 | Bytecode.Update_local { slot = slot; step = step; _ } -> ((Instructions.local_updated (machine) (slot) (step)))
 | Bytecode.Update_boxed (boxed) -> ((Instructions.boxed_updated (machine) (boxed)))
 | Bytecode.Update_fixed (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 368) *)
 at) -> ((Instructions.fixed_updated (machine) (at)))
 | Bytecode.Update_property { key = key; step = step; _ } -> ((Instructions.property_updated (machine) (key) (step)))
 | Bytecode.Update_index (step) -> ((Instructions.index_updated (machine) (step)))
 | Bytecode.Unary (operator, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 371) *)
 at) -> ((Instructions.unary (machine) (operator) (at)))
 | Bytecode.Binary (operator, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 372) *)
 at) -> ((Instructions.binary (machine) (operator) (at)))
 | Bytecode.Template_part (piece, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 373) *)
 at) -> ((Instructions.template_joined (machine) ~piece:(piece) ~at:(at)))
 | Bytecode.Jump (count) -> ((Machine.with_pc (machine) ((U64.plus ((Machine.pc machine)) (count)))))
 | Bytecode.Loop (count) -> ((Machine.stepped ((Machine.with_pc (machine) (U64.minus (Machine.pc machine) (count))))))
@@ -446,13 +388,11 @@ at) -> ((Instructions.template_joined (machine) ~piece:(piece) ~at:(at)))
 | Bytecode.New_array -> ((Machine.allocated (machine) (Heap.array_of (Rlist.empty))))
 | Bytecode.Append_item -> ((Instructions.item_appended (machine)))
 | Bytecode.Append_spread { source = source; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 386) *)
 at; _ } -> ((Instructions.spread_appended (machine) (source) (at)))
 | Bytecode.New_object -> ((Machine.allocated (machine) (Heap.Object (Heap.Properties.created ()))))
 | Bytecode.New_instance (classes) -> ((match (Machine.value_at (machine) (1)) with
 | Heap.Reference (methods) -> (begin
 
-(* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 390) *)
 let class_ = ({ names = classes; methods = methods } : Heap.class_) in
 (Machine.allocated ((Machine.dropped (machine) (1))) (Heap.Instance (class_, Heap.Properties.created ())))
 end)
@@ -460,27 +400,20 @@ end)
 | Bytecode.Instance_of (name) -> ((Instructions.instance_tested (machine) (name)))
 | Bytecode.Set_field (key) -> ((Instructions.field_set (machine) (key)))
 | Bytecode.Spread_fields (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 397) *)
 at) -> ((Instructions.fields_spread (machine) (at)))
 | Bytecode.Get_property (key, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 398) *)
 at) -> ((Instructions.property_read (machine) (key) (at)))
 | Bytecode.Get_index (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 399) *)
 at) -> ((Instructions.index_read (machine) (at)))
 | Bytecode.Set_property (key, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 400) *)
 at) -> ((Instructions.property_written (machine) (key) (at)))
 | Bytecode.Set_index (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 401) *)
 at) -> ((Instructions.index_written (machine) (at)))
 | Bytecode.Make_closure (made) -> ((Instructions.closure_made (machine) (made)))
 | Bytecode.Call (site) -> ((plain_called_effect (host) (program) (machine) (site)))
 | Bytecode.Call_spread { callee = callee; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 404) *)
 at; _ } -> ((spread_called_effect (host) (program) (machine) ~callee:(callee) ~at:(at)))
 | Bytecode.Method_lookup (name, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 405) *)
 at) -> ((Instructions.method_looked_up (machine) (name) (at)))
 | Bytecode.Call_method { name = name; site = site; _ } -> ((method_called_effect (host) (program) (machine) ~name:(name) ~site:(site)))
 | Bytecode.Call_indexed (site) -> (begin
@@ -488,31 +421,25 @@ let calling = (Instructions.indexed_calling (machine) (site)) in
 (called_effect (host) (program) (machine) (calling))
 end)
 | Bytecode.Call_method_spread { name = name; callee = callee; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 411) *)
 at; _ } -> ((spread_method_called_effect (host) (program) (machine) ~name:(name) ~callee:(callee) ~at:(at)))
 | Bytecode.Construct { count = count; callee = callee; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 412) *)
 at; _ } -> ((Instructions.constructed (machine) ~count:(count) ~callee:(callee) ~at:(at)))
 | Bytecode.Array_of_length (at) -> ((Instructions.array_of_length (machine) (at)))
 | Bytecode.Iter_start { source = source; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 413) *)
 at; _ } -> ((Instructions.iteration_started (machine) (source) (at)))
 | Bytecode.Iter_next { slot = slot; exit = exit; _ } -> ((Instructions.iterated (machine) (slot) (exit)))
 | Bytecode.Destructure_items { origin = origin; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 415) *)
 at; _ } -> ((Instructions.items_destructured (machine) (origin) (at)))
 | Bytecode.Item_of (position) -> ((Machine.replaced (machine) (1) ((Instructions.item_at (machine) ((Instructions.reference_id ((Machine.value_at (machine) (1))))) (position)))))
 | Bytecode.Items_from (position) -> ((Instructions.items_from (machine) (position)))
 | Bytecode.Check_destructurable (checked) -> ((Instructions.destructurable_checked (machine) (checked)))
 | Bytecode.Properties_left { keys = keys; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 419) *)
 at; _ } -> ((Instructions.properties_left (machine) (keys) (at)))
 | Bytecode.Enter_try { handler = handler; kind = kind; _ } -> ((Instructions.try_entered (machine) (handler) (kind)))
 | Bytecode.Leave_try -> ((Machine.handler_left machine))
 | Bytecode.Rethrow -> ((Instructions.rethrown (machine)))
 | Bytecode.Return -> ((Instructions.returned (machine)))
 | Bytecode.Throw (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 424) *)
 at) -> ((Instructions.thrown (machine) (at)))
 | Bytecode.Finish -> ((Machine.finished machine)))
 
@@ -520,13 +447,10 @@ and method_called_effect (host : Canvas.host) (program : Bytecode.program) (mach
 begin
 let count = (site : Bytecode.call_site).count in
 let result_at = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 506) *)
 (U64.minus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 506) *)
 (U64.minus ((Machine.top machine)) (count))) (2)) in
 let receiver = (Machine.value_at (machine) ((U64.plus (count) (2)))) in
 
-(* port-suspect 1 keyword-rename: method is an OCaml keyword (Roc line 508) *)
 let method_ = (match receiver with
 | Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | Value_rules.Array_kind (_) -> (Array_method (id))
@@ -572,14 +496,12 @@ let arguments = (Machine.builtin_arguments (machine) ((call : array_call).count)
 (Machine.with_rule_answer (machine) ((Array_rules.array_method ((Machine.rules_view machine)) ((call : array_call).id) ((call : array_call).name) (arguments) ((call : array_call).at))) ((call : array_call).result_at))
 end))
 
-(* port-suspect 4 long-function: 42 lines (Roc line 1063) *)
 and array_reduce_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (call : array_call) (direction : array_reduce_argument) : Machine.machine =
 begin
 let callback = (callback_of (machine) (call)) in
 let count = (Instructions.item_count (machine) ((call : array_call).id)) in
 let start = (if (U64.is_gt ((call : array_call).count) (1)) then (begin
 Some (({ accumulated = (Machine.value_at (machine) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 1067) *)
 (U64.minus ((call : array_call).count) (1)))); taken = 0 } : array_reduce_accumulated_taken))
 end)
 else ((if (U64.is_eq (count) (0)) then (begin
@@ -589,7 +511,6 @@ else (begin
 let first = (match direction with
 | Forward -> (0)
 | Backward -> (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 1073) *)
 (U64.minus (count) (1)))) in
 Some (({ accumulated = (Instructions.item_at (machine) ((call : array_call).id) (first)); taken = 1 } : array_reduce_accumulated_taken))
 end)))) in
@@ -604,14 +525,11 @@ let rec loop_1 done_ =
 let position = (match direction with
 | Forward -> (done_)
 | Backward -> (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 1086) *)
 (U64.minus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 1086) *)
 (U64.minus (count) (1))) (done_)))) in
 (if (U64.is_lt (position) ((Instructions.item_count (!machine') ((call : array_call).id)))) then (begin
 let item = (Instructions.item_at (!machine') ((call : array_call).id) (position)) in
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1091) *)
 after; value = value; _ } : answered) = (answered ((call_function_effect (host) (program) (!machine') ~callee:(callback) ~arguments:((Rlist.of_list [ !accumulated'; item; Heap.Number ((U64.to_f64 (position))); Heap.Reference ((call : array_call).id) ])) ~at:((call : array_call).at)))) in
 machine' := after;
 accumulated' := value;
@@ -631,7 +549,6 @@ loop_1 done_
 end))
 end
 
-(* port-suspect 4 long-function: 43 lines (Roc line 1111) *)
 and array_sort_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (call : array_call) : Machine.machine =
 begin
 let items = (match (Heap_store.cell ((Machine.store machine)) ((call : array_call).id)) with
@@ -646,13 +563,11 @@ let is_undefined = (fun value ->
 let defined = (Rlist.drop_if (items) (is_undefined)) in
 let v8_sort = ({ program = program; machine = pinned; unsorted = defined; compare = compare; at = (call : array_call).at } : v8_sort) in
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1134) *)
 after; values = values; _ } : sort_as_v8_result) = (sort_as_v8_effect (host) (v8_sort)) in
 let all = (values) in
 let all = Rlist.fold_left (fun all _ ->
 begin
 let all = 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1137) *)
 (Rlist.append (all) (Heap.Undefined)) in
 all
 end) all ((Rlist.keep_if (items) (is_undefined))) in
@@ -668,16 +583,11 @@ after
 end))
 end
 
-(* port-suspect 4 long-function: 87 lines (Roc line 1191) *)
-
-(* port-suspect 3 deep-nesting: blocks 6 deep (Roc line 1191) *)
 and sort_as_v8_effect (host : Canvas.host) (({ program = program; machine = machine; unsorted = unsorted; compare = compare; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1191) *)
 at; _ } : v8_sort) : v8_sort) : sort_as_v8_result =
 begin
 let count = (Rlist.len (unsorted)) in
 let compared_effect = (fun 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 1193) *)
 before left right ->
 (ordering_of_effect (host) (program) (before) ~compare:(compare) ~left:(left) ~right:(right) ~at:(at))) in
 (if (U64.is_lt (count) (2)) then (begin
@@ -685,10 +595,8 @@ before left right ->
 end)
 else (begin
 let second = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1203) *)
 (match (Rlist.get (unsorted) (1)) with Ok value -> value | Error _ -> (Crash.crash "Vm.sort_as_v8!: two items at least")) in
 let first = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1204) *)
 (match (Rlist.get (unsorted) (0)) with Ok value -> value | Error _ -> (Crash.crash "Vm.sort_as_v8!: two items at least")) in
 let ({ machine = started; order = opening; _ } : ordering_of_result) = (compared_effect (machine) (second) (first)) in
 let descending = ((opening) = (Inspect.Before)) in
@@ -698,15 +606,11 @@ let going = ref (true) in
 while ((!going) && ((((U64.is_lt (!run) (count))) && ((Machine.is_running (!machine')))))) do
 begin
 let later = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1211) *)
 (match (Rlist.get (unsorted) (!run)) with Ok value -> value | Error _ -> (Crash.crash "Vm.sort_as_v8!: inside the run")) in
 let earlier = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1212) *)
 (match (Rlist.get (unsorted) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 1212) *)
 (U64.minus (!run) (1)))) with Ok value -> value | Error _ -> (Crash.crash "Vm.sort_as_v8!: inside the run")) in
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1213) *)
 after; order = order; _ } : ordering_of_result) = (compared_effect (!machine') (later) (earlier)) in
 machine' := after;
 let ends = (if descending then (begin
@@ -732,13 +636,10 @@ let back = ref (!run) in
 while (U64.is_gt (!back) (0)) do
 begin
 back := 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 1231) *)
 (U64.minus (!back) (1));
 let back_item = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1232) *)
 (match (Rlist.get (unsorted) (!back)) with Ok value -> value | Error _ -> (Crash.crash "Vm.sort_as_v8!: inside the run")) in
 reversed := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1233) *)
 (Rlist.append (!reversed) (back_item));
 ()
 end
@@ -759,20 +660,16 @@ let start = (!run) in
 let rec loop_1 start =
 (if (((U64.is_lt (start) (count))) && ((Machine.is_running (!machine')))) then (begin
 let pivot = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1251) *)
 (match (Rlist.get (!work) (start)) with Ok value -> value | Error _ -> (Crash.crash "Vm.sort_as_v8!: an item after the run")) in
 let left' = ref (0) in
 let right' = ref (start) in
 while (((U64.is_lt (!left') (!right'))) && ((Machine.is_running (!machine')))) do
 begin
 let middle = (U64.plus (!left') ((U64.div_trunc_by (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 1255) *)
 (U64.minus (!right') (!left'))) (2)))) in
 let met = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1256) *)
 (match (Rlist.get (!work) (middle)) with Ok value -> value | Error _ -> (Crash.crash "Vm.sort_as_v8!: inside the sorted part")) in
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1257) *)
 after; order = order; _ } : ordering_of_result) = (compared_effect (!machine') (pivot) (met)) in
 machine' := after;
 (if ((order) = (Inspect.Before)) then (begin
@@ -787,7 +684,6 @@ end
 done;
 let placed = (let evaluated_1 = (Rlist.sublist (!work) ~start:(0) ~len:(!left')) in
 let evaluated_3 = (Rlist.sublist (!work) ~start:(!left') ~len:(
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 1268) *)
 (U64.minus (start) (!left')))) in
 let evaluated_4 = (Rlist.drop_first (!work) ((U64.plus (start) (1)))) in
 (Rlist.of_list [ evaluated_1; (Rlist.of_list [ pivot ]); evaluated_3; evaluated_4 ])) in
@@ -803,7 +699,6 @@ end))
 end
 
 and merge_sorted_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~items:(items) ~compare:(compare) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1286) *)
 at) : sort_as_v8_result =
 begin
 let count = (Rlist.len (items)) in
@@ -828,31 +723,24 @@ true
 end)
 else (begin
 let left = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1304) *)
 (match (Rlist.get (lower) (!i)) with Ok value -> value | Error _ -> (Crash.crash "Vm.merge_sorted!: inside the lower half")) in
 let right = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1305) *)
 (match (Rlist.get (upper) (!j)) with Ok value -> value | Error _ -> (Crash.crash "Vm.merge_sorted!: inside the upper half")) in
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1306) *)
 after; order = order; _ } : ordering_of_result) = (ordering_of_effect (host) (program) (!machine') ~compare:(compare) ~left:(right) ~right:(left) ~at:(at)) in
 machine' := after;
 ((order) <> (Inspect.Before))
 end)))) in
 (if take_left then (begin
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1311) *)
 (Rlist.append (!out) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1311) *)
 (match (Rlist.get (lower) (!i)) with Ok value -> value | Error _ -> (Crash.crash "Vm.merge_sorted!: inside the lower half"))));
 i := ((!i) + (1));
 ()
 end)
 else (begin
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1314) *)
 (Rlist.append (!out) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1314) *)
 (match (Rlist.get (upper) (!j)) with Ok value -> value | Error _ -> (Crash.crash "Vm.merge_sorted!: inside the upper half"))));
 j := ((!j) + (1));
 ()
@@ -863,9 +751,7 @@ done;
 end))
 end
 
-(* port-suspect 4 long-function: 56 lines (Roc line 1337) *)
 and ordering_of_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~compare:(compare) ~left:(left) ~right:(right) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1337) *)
 at) : ordering_of_result =
 (match compare with
 | Heap.Undefined -> (begin
@@ -873,7 +759,6 @@ let texts = (match (left, right) with
 | (Heap.Undefined, Heap.Undefined) -> (Ok (Inspect.Same))
 | (Heap.Undefined, _) -> (Ok (Inspect.After))
 | (_, Heap.Undefined) -> (Ok (Inspect.Before))
-(* Two texts compare in place: no flattening of either. *)
 | (Heap.Text (x), Heap.Text (y)) -> (Ok ((Value_rules.ordering_of_sign ((Text_value.compare_bytes (x) (y))))))
 | _ -> ((match (let evaluated_1 = (Value_rules.text_of ((Machine.store machine)) (left)) in
 let evaluated_2 = (Value_rules.text_of ((Machine.store machine)) (right)) in
@@ -896,7 +781,6 @@ end)
 end)
 else (begin
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1367) *)
 after; value = value; _ } : answered) = (answered ((call_function_effect (host) (program) (machine) ~callee:(compare) ~arguments:((Rlist.of_list [ left; right ])) ~at:(at)))) in
 (match value with
 | Heap.Number (x) -> ((if (F64.is_gt (x) (0.0)) then (begin
@@ -920,7 +804,6 @@ end)); order = Inspect.Same } : ordering_of_result)))
 end))
 end))
 
-(* port-suspect 4 long-function: 100 lines (Roc line 914) *)
 and array_walk_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (call : array_call) (walk : walk) : Machine.machine =
 begin
 let callback = (callback_of (machine) (call)) in
@@ -950,7 +833,6 @@ let rec loop_1 i =
 (if ((!going) && ((in_reach (i) (!machine')))) then (begin
 let item = (Instructions.item_at (!machine') ((call : array_call).id) (i)) in
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 943) *)
 after; value = value; _ } : answered) = (answered ((let evaluated_3 = (Machine.pushed (!machine') (item)) in
 let evaluated_5 = (Rlist.of_list [ item; Heap.Number ((U64.to_f64 (i))); Heap.Reference ((call : array_call).id) ]) in
 (call_function_effect (host) (program) (evaluated_3) ~callee:(callback) ~arguments:(evaluated_5) ~at:((call : array_call).at))))) in
@@ -1043,11 +925,9 @@ let going = ref (true) in
 let rec loop_1 k machine' =
 (if ((!going) && ((U64.is_gt (k) (0)))) then (begin
 let k = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 1036) *)
 (U64.minus (k) (1)) in
 let item = (Instructions.item_at (machine') ((call : array_call).id) (k)) in
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1039) *)
 after; value = value; _ } : answered) = (answered ((let evaluated_3 = (Machine.pushed (machine') (item)) in
 let evaluated_5 = (Rlist.of_list [ item; Heap.Number ((U64.to_f64 (k))); Heap.Reference ((call : array_call).id) ]) in
 (call_function_effect (host) (program) (evaluated_3) ~callee:(callback) ~arguments:(evaluated_5) ~at:((call : array_call).at))))) in
@@ -1078,7 +958,6 @@ loop_1 k machine'
 end
 
 and collection_walk_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~id:(id) ~count:(count) ~result_at:(result_at) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1398) *)
 at) : Machine.machine =
 begin
 let callback = (if (U64.is_eq (count) (0)) then (begin
@@ -1097,7 +976,6 @@ let i = place in
 (match step with
 | Collection_rules.Yield_pair (key, value) -> (begin
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1412) *)
 after; value = _; _ } : answered) = (answered ((call_function_effect (host) (program) (!machine') ~callee:(callback) ~arguments:((Rlist.of_list [ value; key; Heap.Reference (id) ])) ~at:(at)))) in
 machine' := after;
 ()
@@ -1122,29 +1000,23 @@ end
 and plain_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (site : Bytecode.call_site) : Machine.machine =
 begin
 let result_at = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 473) *)
 (U64.minus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 473) *)
 (U64.minus ((Machine.top machine)) ((site : Bytecode.call_site).count))) (1)) in
 let calling = ({ count = (site : Bytecode.call_site).count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = Instructions.Not_given } : Instructions.calling) in
 (called_effect (host) (program) (machine) (calling))
 end
 
 and spread_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~callee:(callee) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 485) *)
 at) : Machine.machine =
 begin
 let ({ machine = unpacked; count = count; _ } : Instructions.received) = (Instructions.spread_unpacked (machine)) in
 let calling = ({ count = count; result_at = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 489) *)
 (U64.minus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 489) *)
 (U64.minus ((Machine.top unpacked)) (count))) (1)); naming = Instructions.Written (callee); at = at; receiving = Instructions.Not_given } : Instructions.calling) in
 (called_effect (host) (program) (unpacked) (calling))
 end
 
 and spread_method_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~name:(name) ~callee:(callee) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 498) *)
 at) : Machine.machine =
 begin
 let ({ machine = unpacked; count = count; _ } : Instructions.received) = (Instructions.spread_unpacked (machine)) in
@@ -1152,7 +1024,6 @@ let ({ machine = unpacked; count = count; _ } : Instructions.received) = (Instru
 end
 
 let closure_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~environment:(environment) ~arguments:(arguments) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 768) *)
 at) : Machine.machine =
 begin
 let result_at = (Machine.top machine) in
@@ -1173,18 +1044,15 @@ end))
 end))
 end
 
-(* port-suspect 4 long-function: 66 lines (Roc line 681) *)
 let event_run_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (index : int) : Machine.machine =
 begin
 let event = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 682) *)
 (match (Rlist.get (((Machine.events machine) : Events.queue).pending_events) (index)) with Ok value -> value | Error _ -> (Crash.crash "Vm.event_run!: Events.earliest names an event the queue has")) in
 let taken = (Machine.with_events (machine) ((Events.with_event_taken ((Machine.events machine)) (index) ((event : Events.event).due)))) in
 (match (event : Events.event).happening with
 | Events.Timed { timer = timer; callback = callback; every = every; _ } -> (begin
 let firing = (Machine.with_events (Machine.budgeted_for (taken) (Machine.Timer_callback)) (Events.with_firing ((Machine.events taken)) (Events.Firing (timer)))) in
 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 690) *)
 let after = (answer_dropped ((call_function_effect (host) (program) (firing) ~callee:(callback) ~arguments:(Rlist.empty) ~at:((event : Events.event).site)))) in
 let again = ((((Machine.events after) : Events.queue).firing) = (Events.Firing (timer))) in
 let idle = (Machine.with_events (after) ((Events.with_firing ((Machine.events after)) (Events.Idle)))) in
@@ -1195,7 +1063,6 @@ end)
 | Events.Framed (closure, number) -> (begin
 let framing = (Machine.budgeted_for (taken) (Machine.Frame_call)) in
 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 712) *)
 let after = (answer_dropped ((closure_called_effect (host) (program) (framing) ~environment:((closure : Heap.closure).scope) ~arguments:((Rlist.of_list [ Heap.Number ((Events.frame_time (number))) ])) ~at:((event : Events.event).site)))) in
 let next = (let evaluated_1 = (Events.frame_due ((U64.plus (number) (1)))) in
 let evaluated_3 = Events.Framed (closure, (U64.plus (number) (1))) in
@@ -1209,7 +1076,6 @@ let clicking = (Machine.budgeted_for (taken) (Machine.Click_handler)) in
 end)
 | Events.No_handler -> (taken)))
 | Events.Collected { cells = cells; before = 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 730) *)
 before; live = live; _ } -> ((match ((Machine.events taken) : Events.queue).on_collect with
 | Events.Handler { handler = handler; site = site; _ } -> (begin
 let counts = (let evaluated_1 = ({ key = "cells"; value = Heap.Number ((U64.to_f64 (cells))) } : Heap.property) in
@@ -1281,8 +1147,6 @@ end)
 | None -> (machine))
 end
 
-(* port-suspect 4 long-function: 44 lines (Roc line 142) *)
-(* The machine before the program's first step: the builtins made, nothing run. *)
 let started_machine (program : Bytecode.program) (settings : settings) : Machine.machine =
 let ({ store = store; values = builtins; _ } : Builtin_rules.globals_result) = (Builtin_rules.globals ((Heap_store.created ())) ((settings).library)) in
 let schedule = (match (settings).collecting with
@@ -1309,9 +1173,7 @@ let start_effect (host : Canvas.host) (program : Bytecode.program) (settings : s
 let run_effect (host : Canvas.host) (program : Bytecode.program) (settings : settings) : outcome =
 begin
 let started = (started_machine program settings) in
-(* Read before the first step: the machine is mutated as it runs. *)
 let start_up_cells = (Machine.start_up_cells started) in
-(* Machine.started holds every start-up cell live. *)
 let start_up_live = start_up_cells in
 let ({ machine = begun; program = _; _ } : session) = (start_effect_from (host) (program) (settings) (started)) in
 let ended = (drained_effect (host) (program) (begun)) in
@@ -1327,7 +1189,6 @@ end
 let tick_effect (host : Canvas.host) (session : session) (seconds : float) (limits : limits) : session =
 begin
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 193) *)
 before; program = program; _ } : session) = session in
 (if (not ((Machine.is_running (before)))) then (begin
 ({ machine = before; program = program } : session)

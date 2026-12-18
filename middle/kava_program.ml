@@ -1,14 +1,10 @@
-(* The steps a program is read by, in KavaProgram.read_steps' order, through
-   the compilers' tree; the cost check (U6) and the contracts (U7) are
-   later layers. *)
-
 type owned = {
   reader : Reader_facts.t;
   tree : Resolve.resolved_program;
   bindings : Bindings_facts.t;
   kinds : Receiver_kinds.t;
   searches : Lexer.source_position list;
-  uses : Global_uses.t;  (* what each top-level function names and writes of the top-level variables, made once *)
+  uses : Global_uses.t;
   found : Ownership_facts.found;
 }
 
@@ -19,8 +15,6 @@ let owned ~file text =
   let* () = Rules_on_reader.ghosts_kept_apart reader in
   let* tree = Ownership.parse_blanked reader Expects_as_code in
   let* () = Expects_read_only.expects_read_only reader tree.tree in
-  (* The rules that resolve a name read the bindings, gathered once from
-     the tree; the defaults rule reads them before the ownership rules run. *)
   let bindings = Bindings_walk.facts tree in
   let kinds = Receiver_kinds.table bindings in
   let searches = Rules_on_bindings.search_calls bindings in
@@ -42,8 +36,6 @@ let ruled ~file text =
   let* () = Rules_on_bindings.block_functions_held bindings in
   let* () = Early_calls.early_calls_held owned.tree in
   let* () = Early_calls.case_declarations_held owned.tree in
-  (* The static cost check (U6) would be here, in a build whose claims are
-     checked; the `kava-proved 1` oracle leaves them to be measured. *)
   let* () = Rules_on_reader.enforced_only reader Enforced_only in
   Ok { owned; is_judged = Judged.is_judged reader }
 
@@ -56,7 +48,6 @@ let typed ~file text =
   let* ruled = ruled ~file text in
   let { reader; tree; bindings; found; _ } = ruled.owned in
   let* proved = Typing.proved_program ~loans:found.loans ~bare_items:found.bare_items reader tree ~written_methods:bindings.written_methods in
-  (* The contracts (U7) would be here. *)
   let* () = arity_reported ruled in
   Ok { ruled; proved }
 
@@ -64,7 +55,6 @@ type read = { typed : typed; compilers_tree : Ast.program; program_traps : Trap.
 
 exception Found
 
-(* Whether a node of [statements] passes [test]. *)
 let has_node test statements : bool =
   try
     Tree_nodes.iter (fun node -> if test node then raise Found) statements;
@@ -73,10 +63,6 @@ let has_node test statements : bool =
 
 let is_function_node (node : Tree_nodes.node) : bool = match node with An_expression (Function _) | A_statement (Function_declaration _) -> true | _ -> false
 
-(* The top-level statements that start outside every one of [spans], and
-   how many start inside one: one pass, as the starts and the spans are
-   both in source order. An `expect` is blanked to its expression in the
-   rules' text, so its statement starts inside its span. *)
 let outside_spans (spans : Edits.span list) starts statements =
   let rec go spans starts statements kept dropped =
     match (starts, statements) with
@@ -90,11 +76,6 @@ let outside_spans (spans : Edits.span list) starts statements =
   in
   go spans starts statements [] 0
 
-(* The compilers' tree (docs/ARCHITECTURE.md, one parse): the typed tree with its
-   top-level `expect` statements dropped, so every node, binding and
-   function number is the typed tree's; the program block captures only if
-   a function is left in it (the parser counted those inside an expect). An
-   expect is an expression, so it declares no name the rest can read. *)
 let compilers_tree (reader : Reader_facts.t) (resolved : Resolve.resolved_program) : Ast.program =
   let tree = resolved.tree in
   if reader.expects = [] then tree
@@ -106,11 +87,8 @@ let compilers_tree (reader : Reader_facts.t) (resolved : Resolve.resolved_progra
         (Printf.sprintf "Kava_program.compilers_tree: %d expects, but %d top-level statements start inside one, a fault of kava's own" (List.length reader.expects) dropped);
     { tree with statements; captures = tree.captures && has_node is_function_node statements }
 
-(* Whether [offset] is inside one of [spans], which are in source order
-   and apart: a binary search. *)
 let is_inside_any (spans : Edits.span array) offset : bool =
   let rec search low high =
-    (* The spans below [low] end at or before [offset]; those from [high] start after it. *)
     if low >= high then false
     else
       let middle = (low + high) / 2 in
@@ -121,8 +99,6 @@ let is_inside_any (spans : Edits.span array) offset : bool =
 
 let read ~file text =
   let ( let* ) = Result.bind in
-  (* The static cost check (U6) and the contracts (U7) are later layers:
-     [typed] runs neither, and says where each goes. *)
   let* typed = typed ~file text in
   let { reader; tree; _ } = typed.ruled.owned in
   let spans = Array.of_list (Long_lists.map (Reader_facts.expect_span reader) reader.expects) in

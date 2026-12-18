@@ -758,6 +758,16 @@ function main()
     fail(WHO .. ": 2 script runs lint failed")
   end
   print("ok   2 " .. sub(unrun_line.text, 6))
+  -- The no-comments lint (scripts/no_comments_lint.shale): no tracked
+  -- OCaml file holds a comment; a module's contract is its types (Steve
+  -- 12-18).
+  local comments = run({"shale", "scripts/no_comments_lint.shale"}, {timeout_ms = 300000, tail = 40})
+  local comments_line = re_find(comments.out, "ok   [^\n]*")
+  if comments.ended ~= "exit" or comments.code ~= 0 or comments_line == nil then
+    print(comments.out)
+    fail(WHO .. ": 2 no-comments lint failed")
+  end
+  print("ok   2 " .. sub(comments_line.text, 6))
   -- The no-warn lint (scripts/no_warn_lint.shale): no tracked code prints
   -- a warning line; each is a failure or a held fact; about 0.1 s.
   local warns = run({"shale", "scripts/no_warn_lint.shale"}, {timeout_ms = 60000, tail = 40})

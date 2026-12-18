@@ -1,5 +1,3 @@
-(* Roc's U8, 0 to 255, as an OCaml int. Plus and minus crash outside it. *)
-
 type t = int
 
 let in_range what r = if r < 0 || r > 255 then Crash.crash (what ^ ": the answer does not fit in a U8") else r

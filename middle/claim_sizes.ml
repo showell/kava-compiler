@@ -1,5 +1,3 @@
-(* A cost claim's size. Roc oracle: KavaCostSize. *)
-
 type measure = Value | Length
 type atom = { root : string; measure : measure }
 type term = Plain of atom | Difference of { larger : atom; smaller : string }
@@ -12,7 +10,6 @@ let without_spaces text =
 
 let is_word_byte byte : bool = match byte with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '$' -> true | _ -> false
 
-(* One name: letters, digits, `_` and `$`, not starting with a digit. *)
 let is_word text : bool =
   String.length text > 0 && (match text.[0] with '0' .. '9' -> false | _ -> true) && String.for_all is_word_byte text
 

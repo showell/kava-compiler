@@ -1,5 +1,3 @@
-(* The words each run-time trap prints. Roc oracle: KavaFacts.trap_messages. *)
-
 type position = Lexer.source_position
 type quoted = { spelling : string; place : position }
 

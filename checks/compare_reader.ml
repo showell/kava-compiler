@@ -1,27 +1,5 @@
-(* Hand-written. The hand reader's gate (the design's step 4): for every
-   program under oracles/middle/programs, the hand reader's facts printed
-   in the `kava-reader 1` grammar (Oracle_texts.reader) against the
-   program's `.reader` oracle, byte for byte.
-
-     compare_reader.exe <oracles/middle/programs>
-
-   A program whose output is the oracle's bytes matches; it is counted as
-   read or refused by the oracle's own second line. Anything else differs,
-   a reader that breaks (an exception) included, each named with its first
-   differing line. It prints the counts and the first differences, and
-   exits 1 when any program differs.
-
-   Then the front end's blanked texts (Oracle_texts.blanked): every
-   oracles/front_end/inputs/<program>.ExpectsAsCode.js and `.ExpectsCut.js`
-   whose program is here, against the port's text, byte for byte; a
-   program with the first and no second must have one text. Every such
-   file under the front end must be a program's here, so the line counts
-   them all: `blanked texts: N of M match; D differ`. *)
-
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* Each program by its outputs' stem: every program of the middle has a
-   `.proved`; its source is the corpus's (Corpus). *)
 let programs folder = Corpus.programs folder ~marker:".proved"
 
 let is_refusal oracle : bool = match String.split_on_char '\n' oracle with _ :: second :: _ -> String.length second >= 8 && String.sub second 0 8 = "refused\t" | _ -> false

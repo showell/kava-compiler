@@ -1,15 +1,9 @@
-(* The static rules on the reader's facts alone. Roc oracle: KavaRules'
-   claims_measured, ghosts_kept_apart and enforced_only. *)
-
 open Reader_facts
 
 let refused (reader : Reader_facts.t) rule index why : ('a, Refusal.t) result =
   Error { Refusal.rule; why; position = (Tokens.get reader.tokens index).position }
 
 let enforced_only (reader : Reader_facts.t) rule =
-  (* One fold for the least index: a pick is replaced only by a strictly
-     smaller one, so a tie keeps the first drafted, as the Roc's stable sort
-     does (KavaRules.roc:266-275). *)
   let first =
     List.fold_left
       (fun first (draft : draft) -> match first with Some (kept : draft) when (kept.index :> int) <= (draft.index :> int) -> first | _ -> Some draft)
@@ -19,11 +13,8 @@ let enforced_only (reader : Reader_facts.t) rule =
   | None -> Ok ()
   | Some draft -> refused reader rule draft.index (Reader_facts.drafted_text draft.addition ^ " isn't enforced yet, so a program can't use it")
 
-(* How a claim's size uses a name: by its length, by itself, or subtracted,
-   a difference's smaller side. *)
 type root_use = Length | Value | Subtracted
 
-(* Each name a claim's size measures, and how, in the size's order. *)
 let measured_roots (size : Claim_sizes.claim_size) =
   let measure_use (measure : Claim_sizes.measure) = match measure with Value -> Value | Length -> Length in
   List.rev
@@ -34,7 +25,6 @@ let measured_roots (size : Claim_sizes.claim_size) =
          | Difference { larger; smaller } -> (smaller, Subtracted) :: (larger.root, measure_use larger.measure) :: roots)
        [] size.terms)
 
-(* Why a typed parameter's type doesn't fit the claim's use of it, or "". *)
 let shape_fault (shape : Kava_types.shape) ~written ~root use =
   let is_number : bool = match shape with Number | Whole _ -> true | _ -> false in
   let is_lengthed : bool = match shape with Array_of _ | Text -> true | _ -> false in
@@ -54,9 +44,6 @@ let shape_fault (shape : Kava_types.shape) ~written ~root use =
       "the claim subtracts `%s`, but `%s` is %s: a difference's smaller side is a number its `requires` bounds: take it as a number parameter, `%s: i64`" root
       root written root
 
-(* The names written inside a claimed function's pattern parameters: each
-   name token from a pattern's first token up to its close. Gathered once a
-   claim, at its first root no plain parameter names. *)
 let destructured_names (reader : Reader_facts.t) (costed : costed) =
   let names = Hashtbl.create 16 in
   List.iter
@@ -73,8 +60,6 @@ let destructured_names (reader : Reader_facts.t) (costed : costed) =
     costed.parameters;
   names
 
-(* Why a name of a claim's size is no size of a typed parameter, or "" when
-   it is one. *)
 let root_fault (costed : costed) ~named ~(by_name : (string, Check_texts.parameter) Hashtbl.t) ~(destructured : unit -> (string, unit) Hashtbl.t) ~root use =
   let example = match use with Length -> Printf.sprintf "`%s: T[]` for an array of T, or `%s: string`" root root | Value | Subtracted -> Printf.sprintf "`%s: i64`" root in
   let said = if costed.is_result_said then "" else Printf.sprintf "; give %s its result's type too" named in
@@ -125,9 +110,6 @@ let claims_measured (reader : Reader_facts.t) =
         | Over { size; _ } -> (
           let gathered = ref None in
           let destructured () = match !gathered with Some names -> names | None -> let names = destructured_names reader costed in gathered := Some names; names in
-          (* The claimed function's named parameters, the first of a name
-             kept, as the Roc's find_first: a table a claim, so a size of n
-             roots over n parameters costs n lookups, not n². *)
           let by_name = Hashtbl.create 16 in
           List.iter
             (fun (parameter : Check_texts.parameter) ->

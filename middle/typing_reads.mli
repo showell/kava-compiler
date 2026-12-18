@@ -1,7 +1,3 @@
-(* The typing walk's leaves: a literal with the type its place wants, a
-   name read, an item read, and the type an untyped array's items agree
-   on. Roc oracle: KavaTypingReads. *)
-
 val item_read :
   Typing_state.t ->
   code:Ast.expression ->

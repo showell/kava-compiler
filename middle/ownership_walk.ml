@@ -1,6 +1,3 @@
-(* The walk of the ownership rules over the program's tree:
-   ownership_walk.mli says what it is. Roc oracle: KavaOwnershipWalk. *)
-
 open Ownership_paths
 open Ownership_names
 
@@ -8,7 +5,6 @@ let entered (flow : flow) scope : flow = { flow with walk = scope_entered flow.w
 
 let jump_paths jumps = Long_lists.map (fun (jump : jump) -> jump.path) jumps
 
-(* A name declared by a pattern: live again, with no assignment's checks. *)
 let name_renewed ~name:_ ~slot ~at:_ (flow : flow) : flow =
   match variable slot with Some binding -> { flow with path = renew flow.path binding } | None -> flow
 
@@ -19,9 +15,6 @@ let rec block (code : Ast.block) (flow : flow) : out =
     prune_out (statements code.statements (entered flow scope)) scope
   | None -> statements code.statements flow
 
-(* The statements in order, the scope's owned names and functions met
-   first (a function declaration is hoisted, and a closure in it may take an
-   owned name declared after it). *)
 and statements codes (flow : flow) : out =
   let outer_walk = flow.walk in
   let rec each (flow : flow) jumps_newest_first codes =
@@ -36,7 +29,6 @@ and statements codes (flow : flow) : out =
   in
   each (Ownership_scopes.hoisted_flow codes flow) [] codes
 
-(* One case for each statement form: long, as a dispatcher is. *)
 and statement (code : Ast.statement) (flow : flow) : out =
   match code with
   | Expression tree -> falling (expression tree Lent flow)
@@ -44,15 +36,12 @@ and statement (code : Ast.statement) (flow : flow) : out =
     falling
       (List.fold_left
          (fun (flow : flow) (declarator : Ast.declarator) ->
-           (* T1: an owned declaration's value is new; Q8: a plain one's isn't an
-              `): own` result, but for the program's own top-level names. *)
            (match (declarator.pattern, declarator.init) with
             | Leaf (To_name (name, slot, name_at)), Some tree -> (
               match Option.bind (variable slot) (tracked flow.path) with
               | Some ({ mode = Owned | Owned_const; _ } as held) -> Ownership_fresh.transfer ~into:("`" ^ name ^ "`") tree held.shape ~at:declarator.position flow
               | _ when is_made_once flow.walk name_at -> ()
               | _ ->
-                (* Q8: a plain name given an `): own` result. *)
                 let word = match kind with Let -> "let" | Const | Self_name -> "const" in
                 Ownership_fresh.plain_bound ~name ~fix:(Printf.sprintf "`own %s %s = ...`" word name) tree ~at:declarator.position flow)
             | _ -> ());
@@ -71,7 +60,6 @@ and statement (code : Ast.statement) (flow : flow) : out =
   | For_of loop -> item_loop_out loop flow
   | Block_statement inner -> block inner flow
   | Return tree ->
-    (* T4: a function declared `): own T` returns a new value. *)
     (match flow.walk.result with
      | Some { is_owned = true; shape; _ } ->
        let at = match Ownership_holds.first_place tree with Some place -> place | None -> Lexer.{ line = 0; column = 0; offset = 0; origin = Desugared } in
@@ -137,12 +125,9 @@ and stepped_loop_out (loop : Ast.for_loop) (flow : flow) : out =
 and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
   let walked = expression loop.iterable Lent flow in
   let scope = Ownership_scopes.scope loop.base loop.names in
-  (* A held container's items are lent to the loop, each name bound. *)
   let items =
     match Ownership_holds.held loop.iterable flow with
     | Some held when not (Ownership_holds.are_items_values held.shape) ->
-      (* A Map's walk gives its entries, `[key, value]`, which
-         Ownership_scopes.items_declared takes apart by the Map's type. *)
       let items_shape =
         match held.shape with
         | Some (Map_of _) -> held.shape
@@ -170,22 +155,11 @@ and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
   walked_root_kept loop walked;
   out
 
-(* An owned root a loop walks, or one lent for change to this function, is
-   kept whole in the loop's body, its item live or not: never handed over
-   nor lent for change (Ownership_freeze.root_handed; the owned-frees code
-   review's finding 3), and the part walked, or what holds it, never
-   dropped (Ownership_freeze.walked_dropped; finding 2), since the
-   owned-frees lane frees a dropped or handed-over value. Asked once the
-   body is walked, so A4's and A2's own refusals, more exact where they
-   apply, come first. *)
 and walked_root_kept (loop : Ast.for_of_loop) (flow : flow) =
   match Ownership_freeze.reached loop.iterable with
   | Undecided -> walked_undecided loop flow
   | Paths walked_paths -> List.iter (fun walked -> walked_path_kept loop walked flow) walked_paths
 
-(* A loop walking what Ownership_freeze can't follow to its places, when it
-   names a value held here (owned, or lent for change): refused, since no
-   loan could hold what it walks while the body changes it. *)
 and walked_undecided (loop : Ast.for_of_loop) (flow : flow) =
   let held = ref None in
   Tree_nodes.iter
@@ -225,8 +199,6 @@ and walked_path_kept (loop : Ast.for_of_loop) ((root, _) as walked) (flow : flow
         | None -> ()))
     | _ -> ()
 
-(* A4: a for-of's array is unchanged while an item of it that can change
-   is live. A scalar item is a copy, so it is no reason to freeze. *)
 and frozen_items_met (loop : Ast.for_of_loop) (flow : flow) =
   match Ownership_freeze.reached loop.iterable with
   | Undecided -> ()
@@ -243,8 +215,6 @@ and frozen_path_met (loop : Ast.for_of_loop) frozen (flow : flow) =
       | Member { receiver; key; _ } | Optional_member { receiver; key; _ } -> Ownership_holds.reached_shape (path_shape receiver) (Field key)
       | Index { receiver; _ } | Optional_index { receiver; _ } -> Ownership_holds.reached_shape (path_shape receiver) Item
       | Chain inner -> path_shape inner
-      (* Typing gives a conditional's arms one type, so the yes arm's shape
-         is the conditional's. *)
       | Conditional (_, yes, _) -> path_shape yes
       | Call { callee = Member { receiver; key; _ }; _ } -> (
         match (path_shape receiver, key) with
@@ -256,8 +226,6 @@ and frozen_path_met (loop : Ast.for_of_loop) frozen (flow : flow) =
       | _ -> None
     in
     let iterable_shape = path_shape loop.iterable in
-    (* A Map's key is a string or an integer (Kava_types.is_key), so a copy,
-       whether or not the Map's type is declared. *)
     let is_map : bool =
       match (iterable_shape, loop.iterable) with
       | Some (Map_of _), _ -> true
@@ -364,8 +332,6 @@ and switch_statement (code : Ast.switch_statement) (flow : flow) : out =
   let out = { falls = join_falls all_leaving; jumps = List.filter (fun jump -> not (is_mine jump)) jumps } in
   match scope with Some scope -> prune_out out scope | None -> out
 
-(* A pattern walked: [name_bound] for each name it binds, each default
-   walked as a hand-over, a member's or an index's parts read. *)
 and pattern_walked name_bound (code : Ast.pattern) (flow : flow) : flow =
   match code with
   | Leaf (To_name (name, slot, at)) -> name_bound ~name ~slot ~at flow
@@ -388,24 +354,15 @@ and pattern_walked name_bound (code : Ast.pattern) (flow : flow) : flow =
     in
     (match rest with Some inner -> pattern_walked name_bound inner flow | None -> flow)
 
-(* A pattern's names declared: each live, with no assignment's checks. *)
 and pattern_declared code flow = pattern_walked name_renewed code flow
 
-(* A pattern's names given values: each live again, or refused when it
-   can't take one. *)
 and pattern_assigned code flow = pattern_walked name_assigned code flow
 
-(* A pattern's default, handed to the pattern it defaults: `const [a = s]
-   = []` binds `s` to `a`. *)
 and default_walked pattern default flow = match default with Some tree -> expression tree (Moved (pattern_into pattern)) flow | None -> flow
 
-(* Where a value given to a pattern goes: a name's variable, or a
-   destructuring's names. *)
 and pattern_into (code : Ast.pattern) : Ownership_facts.into =
   match code with Leaf (To_name (_, slot, _)) -> Bound (variable slot) | _ -> Unpacked
 
-(* A function made here: its body judged in a walk of its own, and each
-   owned variable it captures taken by it, spent here. *)
 and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.visiting option -> flow =
  fun definition flow lent_items ->
   let outer_path = flow.path and outer_walk = flow.walk in
@@ -422,9 +379,6 @@ and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.v
     match definition.parameters.binding with
     | Plain -> inside
     | Patterned { items; rest } ->
-      (* A parameter's own default is refused before these rules run
-         (KavaRules.defaults_held); its pattern's defaults are walked with
-         the pattern. *)
       let flow = List.fold_left (fun flow (item : Ast.defaulted_pattern) -> pattern_declared item.pattern flow) inside items in
       (match rest with Some inner -> pattern_declared inner flow | None -> flow)
   in
@@ -436,8 +390,6 @@ and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.v
     (fun (after : flow) binding ->
       match tracked outer_path binding with
       | _ when hooks.loan_of_read ~function_at:definition.position binding ->
-        (* A global loan: read in place for the program's whole run, never
-           spent here (Ownership_global_loans judges it). *)
         after
       | Some held when held.owner = outer_walk.function_scope ->
         (match spent_why held.name held.status with
@@ -450,11 +402,8 @@ and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.v
         after)
     { path = outer_path; walk = outer_walk } (captures_left walk)
 
-(* Two operands read in turn, each in its handling. *)
 and operands left left_handling right right_handling flow = expression right right_handling (expression left left_handling flow)
 
-(* A spread walked: refused when it would copy a held container's items
-   that aren't values. *)
 and spread_walked code (flow : flow) : flow =
   (match Ownership_holds.held code flow with
    | Some held when not (Ownership_holds.are_items_values held.shape) ->
@@ -465,26 +414,12 @@ and spread_walked code (flow : flow) : flow =
    | _ -> ());
   expression code Lent flow
 
-(* An expression walked, the value it gives in its handling: refused when it
-   would keep what it reaches in a held variable. The left spine (a binary
-   or logical chain's left operands, a member's or an index's receivers, a
-   Chain's inside, a call's receiver or callee: Ownership_holds.spine_child)
-   is walked by loops, so a chain as long as the program never deepens the
-   stack: the spine is listed to its foot; each node's reaching is found
-   from its child's, foot first, so each is found once; then each node,
-   outermost first, is checked in its handling with the flow given, as the
-   Roc's recursion checks it on the way down, and gives its child's
-   handling and what it does after its child, as a function of the flow;
-   last the foot is walked and those functions applied, innermost first. *)
 and expression (code : Ast.expression) handling (flow : flow) : flow =
   let rec to_foot (code : Ast.expression) nodes_innermost_first =
     match Ownership_holds.spine_child code with Some child -> to_foot child (code :: nodes_innermost_first) | None -> (code, nodes_innermost_first)
   in
   let foot, nodes_innermost_first = to_foot code [] in
   let foot_reaching = Ownership_holds.reaching foot ~below:None flow in
-  (* The ids each spine node names, the foot's at 0, found on demand from
-     the nearest found below, each once (a call's `inout` check reads its
-     callee's). *)
   let spine = Array.of_list (foot :: nodes_innermost_first) in
   let spine_ids = Array.make (Array.length spine) None in
   let ids_at index =
@@ -516,8 +451,6 @@ and expression (code : Ast.expression) handling (flow : flow) : flow =
   part_checked foot foot_reaching foot_handling;
   List.fold_left (fun flow after -> after flow) (expression_walked foot foot_handling flow) afters_innermost_first
 
-(* A node kept, moved or handed over: refused when it is a part of a held
-   variable. *)
 and part_checked (code : Ast.expression) (mine : Ownership_holds.reaching) handling =
   match handling with
   | Kept | Moved _ | Handed _ -> (
@@ -526,13 +459,9 @@ and part_checked (code : Ast.expression) (mine : Ownership_holds.reaching) handl
     | None -> ())
   | Lent | Lent_for_change | Test -> ()
 
-(* One spine node above its child ([below] is the child's reaching): its
-   child's handling, and what it does after its child is walked. *)
 and spine_step (code : Ast.expression) handling ~(below : Ownership_holds.reaching) ~child_ids (flow : flow) : handling * (flow -> flow) =
   match code with
   | Binary { operator = Add; left; right; _ } ->
-    (* A sum is never an object, so an item that isn't a value (an array, a
-       record) is only read by it. *)
     let is_left_read : bool = below.part <> None in
     let is_right_read : bool = Ownership_holds.part right flow <> None in
     let left_handling = if Ownership_handlings.is_lengthening right || is_left_read then Lent else Kept in
@@ -551,12 +480,9 @@ and spine_step (code : Ast.expression) handling ~(below : Ownership_holds.reachi
     (receiver_handling, fun called -> call callee arguments position ~receiver:below ~callee_ids:(fun () -> Ownership_handlings.callee_ids callee ~child_ids) flow called)
   | _ -> invalid_arg "Ownership_walk.spine_step: a spine's foot has no child"
 
-(* One case for each expression form at a spine's foot: long, as a
-   dispatcher is. *)
 and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
   match code with
   | Name (name, slot, at) ->
-    (* `o.k = own v` and `let t = own v` hand `v` over. *)
     let handling = match handling with Moved into when argument_hold flow.walk at = Owned -> Handed into | _ -> handling in
     name_used ~name ~slot ~at ~handling flow
   | Template (texts, parts, _) ->
@@ -602,9 +528,6 @@ and elements items handling flow =
     (fun flow (item : Ast.element) -> match item with Single tree -> expression tree handling flow | Spread (tree, _) -> spread_walked tree flow)
     flow items
 
-(* An owned append (`s = s + piece`, or `s += piece`): the name read as a
-   lend at [appended_at], the piece lent, the name given its new value, and
-   the append recorded. *)
 and owned_append ~name ~slot ~name_at ~appended_at ~piece ~append flow =
   let read = name_used ~name ~slot ~at:appended_at ~handling:Lent flow in
   let pieced = expression piece Lent read in
@@ -622,8 +545,6 @@ and assignment (target : Ast.target) (operator : Ast.assignment_operator) given 
       owned_append ~name ~slot ~name_at ~appended_at ~piece ~append:{ name = appended_at; operator = operator_at } flow
     | Combine Add, _ when owned <> None ->
       owned_append ~name ~slot ~name_at ~appended_at:name_at ~piece:given ~append:{ name = name_at; operator = at } flow
-    (* Rule 8: an owned array given its own filter (a copy of some of its
-       items) back keeps what it owned, so the receiver is only read. *)
     | Set, Call { callee = Member { receiver = Name (_, receiver_slot, _); key; _ }; _ }
       when Ownership_fresh.is_keeping_method key && owned <> None && variable receiver_slot = owned ->
       name_assigned ~name ~slot ~at:name_at (expression given Lent flow)
@@ -642,8 +563,6 @@ and assignment (target : Ast.target) (operator : Ast.assignment_operator) given 
     Ownership_holds.change_met ~receiver ~change:"this assignment" ~at flow;
     expression given given_handling (operands receiver Lent key Lent flow)
 
-(* T2 and T3: a value given to an owned variable, or stored into a held
-   value at any depth, is new. *)
 and stored (target : Ast.target) given at (flow : flow) =
   let into_held receiver reach =
     let reached =
@@ -664,9 +583,6 @@ and stored (target : Ast.target) given at (flow : flow) =
       | Some held -> Ownership_fresh.transfer ~given_back:binding ~into:("`" ^ name ^ "`") given held.shape ~at flow
       | None -> ())
     | None -> (
-      (* Q8: a plain variable given an `): own` result. A plain parameter is
-         left alone: `own let` can't be written on it, and the backend's own
-         frees release what it is given (docs/LANGUAGE.md, Q8's row). *)
       match variable slot with
       | Some binding when not (is_parameter flow.walk binding) ->
         Ownership_fresh.plain_bound ~name ~fix:(Printf.sprintf "declare it `own let %s`" name) given ~at flow
@@ -674,9 +590,6 @@ and stored (target : Ast.target) given at (flow : flow) =
   | To_member (receiver, key) -> into_held receiver (Field key)
   | To_index { receiver; _ } -> into_held receiver Item
 
-(* T3 by a method: each argument `push` and `unshift` put into a held
-   array, `splice`'s inserted items, a Set's `add`, and a Map's `set`'s
-   value; `fill` puts its one value in every item, so only a scalar. *)
 and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reaching) arguments at (flow : flow) =
   match callee with
   | Member { key = ("push" | "unshift" | "fill" | "splice" | "set" | "add") as method_name; _ } -> (
@@ -712,7 +625,6 @@ and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reachin
                   Ownership_fresh.transfer ~into (Array_lit ([ Spread (tree, spread_at) ], spread_at)) (Option.map (fun item -> Kava_types.Array_of item) shape) ~at flow)
             arguments)
     | None -> (
-      (* Q8 extended: an `): own` result put in what no owner holds. *)
       match callee with
       | Member { receiver = put_in; key; _ } when key <> "fill" ->
         List.iteri
@@ -723,10 +635,6 @@ and method_stored (callee : Ast.expression) ~(receiver : Ownership_holds.reachin
       | _ -> ()))
   | _ -> ()
 
-(* A call after its callee is read ([called]; [receiver] is the reaching
-   of the spine child the callee was walked by, [flow] the expression's
-   entry): each argument in the handling its hold and the callee's
-   parameter give it. *)
 and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~(receiver : Ownership_holds.reaching) ~callee_ids (flow : flow) (called : flow) : flow =
   let is_log : bool = Ownership_handlings.is_console_log callee in
   Ownership_holds.method_change_met callee ~receiver called;
@@ -743,9 +651,6 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
           match (argument, visiting) with
           | Spread (tree, _), _ when is_log -> expression tree Lent walked
           | Spread (tree, spread_at), _ -> (
-            (* A spread gives its items bare: no hold, so a parameter at or
-               after it that holds one (`own`, `lent`, `inout`) can't be
-               given it (q256). *)
             let held_after =
               match declared with
               | Some found -> Option.map (fun held -> (found.name, held)) (List.find_opt (fun (held : Ownership_facts.parameter_hold) -> held.hold <> Shared) (List.filteri (fun i _ -> i >= number) found.holds))
@@ -777,18 +682,12 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
           | Single tree, _ -> (
             let place = Ownership_holds.first_place tree in
             let parameter = Ownership_handlings.parameter ~callee ~number flow in
-            (* A desugared name given whole (a class's maker forwarding its
-               parameters, and `this`, to its constructor) writes no hold: it
-               forwards the one its callee's parameter asks. Only a name
-               itself: a desugared receiver (`super.m`'s `this`) is no
-               forwarding. *)
             let hold : Kava_types.hold =
               match (tree, parameter, place) with
               | Name (_, _, { origin = Desugared; _ }), Some held, _ -> held.hold
               | _, _, Some at -> argument_hold flow.walk at
               | _, _, None -> Shared
             in
-            (* A refusal names a callee the program declares, which has a place. *)
             let refused why =
               let refused_at =
                 match place with
@@ -817,9 +716,6 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
                  refused (Printf.sprintf "`%s` is lent for change in this call, and used in it again" written)
                | _ -> ())
              | _ -> ());
-            (* A2: an argument lent for change or handed over excludes every
-               other argument with its root, a loop's or a callback's item
-               counted by its array. *)
             (match (hold, tree) with
              | (In_out | Owned), Name (written, slot, _) -> (
                match variable slot with
@@ -841,8 +737,6 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~
                    arguments
                | None -> ())
              | _ -> ());
-            (* T5: an argument to an `own` parameter, or lent to one whose
-               type holds a part that can change, is new. *)
             (match (parameter, declared) with
              | Some ({ hold = (Owned | Lent | In_out) as held_by; _ } as taking), Some known ->
                let shape = Option.join (List.nth_opt known.shapes number) in

@@ -1,36 +1,7 @@
-(* The VM's end-to-end compare: the transpiled VM, run by the hand drivers' bodies
-   (commands/vm_commands.ml), against every oracle the refresh wrote under
-   oracles/vm/programs, byte for byte (each input by its outputs' stem, its
-   text the program's one source, Corpus):
-
-   - each console input (a file with an `.out` beside it), run as js-vm
-     with --counts on the doubling schedule: what it printed but the
-     counts line, then `[exit <code>]`, against `.out`; the counts line
-     (`none` when the program was refused before it ran) against `.counts`;
-   - the same input run collecting at every allocation: its counts line
-     against `.every.counts`, and what it printed but that line must be
-     `.out` too (a root the collector misses shows there), as the refresh
-     requires of js-vm;
-   - each canvas input (a `.log` beside it), recorded as js-canvas: the
-     playground's samples at goldens.txt's frames, keys and clicks, and
-     js/tests/canvas_rails at 3 frames, as the refresh ran them, against
-     `.log`.
-
-     compare_vm.exe <oracles/vm/programs> <oracles/vm/goldens.txt>
-
-   It prints one line a kind, `vm out: N of M match`, `vm counts: ...`,
-   `vm every counts: ...`, `vm logs: ...`, then each differing input with
-   its first differing line (ten at most), and exits 1 when any differs or
-   a kind compared none. A run that raises (a crash in the port, or a Roc
-   crash the drivers repeat) differs too. *)
-
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* Every input of [folder] with a `<suffix>` oracle, by its outputs'
-   stem (its text the program's one source, Corpus), sorted. *)
 let inputs ~suffix folder = Oracle_compare.inputs ~suffix folder
 
-(* What a run printed, and its exit code, or the exception it raised. *)
 let captured run =
   let buffer = Buffer.create 4096 in
   match run (Buffer.add_string buffer) with
@@ -39,34 +10,22 @@ let captured run =
 
 let is_number w : bool = w <> "" && String.for_all (fun c -> c >= '0' && c <= '9') w
 
-(* Whether [l] is a counts line, the program's own counts: the refresh's
-   COUNTS, `^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$`. *)
 let is_counts_line l : bool =
   match String.split_on_char ' ' l with
   | [ "js-vm:"; "steps"; a; "cells"; b; "live"; c; "collections"; d ] -> is_number a && is_number b && is_number c && is_number d
   | _ -> false
 
-(* Whether [l] is a start-up line, the builtins' cells before the first
-   step: the refresh's START_UP, `^js-vm start-up: cells [0-9]+ live [0-9]+$`. *)
 let is_start_up_line l : bool =
   match String.split_on_char ' ' l with
   | [ "js-vm"; "start-up:"; "cells"; a; "live"; b ] -> is_number a && is_number b
   | _ -> false
 
-(* The counts of a `--counts` run, its start-up line and its counts line
-   (two lines, no final line break), `none` when it has neither, or why
-   they are out of place: they stand where js-vm prints them, together,
-   start-up first, after the program's lines, the last two lines of a run
-   that exits 0 and the two before the last (the fault or the uncaught
-   throw after them) of one that exits 1, and the run without them must be
-   [plain], the same run without `--counts`. *)
 let counts_apart ~plain printed code =
   let all = String.split_on_char '\n' printed in
   let found = List.filteri (fun _ l -> is_counts_line l || is_start_up_line l) all in
   match found with
   | [] -> if printed = plain then Ok "none" else Error "printed other than without --counts, and no counts line"
   | [ start_up; line ] when is_start_up_line start_up && is_counts_line line ->
-    (* The lines before the final line break's empty piece. *)
     let count = List.length all - 1 in
     let at = fst (List.fold_left (fun (found, i) l -> ((if l = line then i else found), i + 1)) (-1, 0) all) in
     let rest = String.concat "\n" (List.filteri (fun i _ -> i <> at && i <> at - 1) all) in
@@ -77,7 +36,6 @@ let counts_apart ~plain printed code =
     else Ok (start_up ^ "\n" ^ line)
   | _ -> Error "not one start-up line then one counts line"
 
-(* One comparison's verdict: None when equal, or the detail to print. *)
 let verdict path oracle_path got =
   let oracle = read oracle_path in
   if got = oracle then None
@@ -98,7 +56,6 @@ let () =
     List.iter
       (fun path ->
         let src = Oracle_compare.text path in
-        (* js-vm's three runs, with the refresh's arguments. *)
         let run arguments out = Vm_commands.js_vm_main ~out (src :: arguments) in
         match captured (run []) with
         | Error raised ->

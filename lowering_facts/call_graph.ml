@@ -1,40 +1,21 @@
-(* The program's call graph, a prepared input of the lowering's
-   optimizations (Inlining reads it): each unit, `_start` (unit 0) then
-   each top-level function in written order (unit 1 + its order), with the
-   top-level functions it calls, every call in the order Tree_nodes meets
-   it; and Tarjan's strongly connected components over it, numbered callee
-   first, so a unit's callees outside its own component are numbered below
-   it; and which functions are only ever called directly
-   (directly_called). One entry, of_program.
-
-   Pass_reset numbers its SCCs over Escapes.callees, whose order is the
-   evaluation order's; this graph's order is Tree_nodes', so the two
-   numberings of unrelated components may differ, and Pass_reset stays on
-   its own until that order is the same here. *)
-
 open Ast
 module B = Program_facts.Binding_table
 
-(* A top-level function only called directly (directly_called): each call's
-   arguments, every one a Single, as many as its parameters; and each
-   parameter, whether anything writes it (Local_writes, nested functions
-   included). *)
 type direct = { arguments : expression list list; written : bool array }
 
 type t = {
-  names : string array;  (* each unit's name, `_start` first *)
-  calls : int list array;  (* each unit's calls of top-level functions, every call, in Tree_nodes' order *)
-  callees : int list array;  (* the same, each callee once, in the order first met *)
-  component : int array;  (* each unit's SCC, numbered callee first *)
-  recursive_by_unit : bool array;  (* each unit: in an SCC of two or more units, or calling itself *)
-  callee_first : int array;  (* the units, their components' numbers ascending (Tarjan's pop order) *)
-  units : int B.t;  (* a top-level function's unit, by its binding *)
-  direct : direct B.t;  (* each top-level function only called directly, by its binding *)
+  names : string array;
+  calls : int list array;
+  callees : int list array;
+  component : int array;
+  recursive_by_unit : bool array;
+  callee_first : int array;
+  units : int B.t;
+  direct : direct B.t;
 }
 
 let start_unit = 0
 
-(* The calls of top-level functions in [statements], every one. *)
 let top_level_calls (facts : Program_facts.t) units statements =
   let calls = ref [] in
   Tree_nodes.iter
@@ -45,8 +26,6 @@ let top_level_calls (facts : Program_facts.t) units statements =
     statements;
   List.rev !calls
 
-(* Tarjan's SCCs without recursion: each unit's component, callee first,
-   and the units in pop order. *)
 let components (callees : int list array) =
   let count = Array.length callees in
   let index = Array.make count (-1) and low = Array.make count 0 and on_stack = Array.make count false in
@@ -89,19 +68,7 @@ let components (callees : int list array) =
   for v = 0 to count - 1 do if index.(v) < 0 then visit v done;
   (component, Array.of_list (List.rev !order))
 
-(* The one home of "a function only ever called directly by name": a
-   top-level function whose every naming is a call's callee (never a
-   value, an optional call's callee or a method's receiver), not exported
-   (a page's call passes what it likes), with plain parameters (no rest,
-   no pattern; a default is refused by kava, LANGUAGE.md's "Exactly N
-   parameters", and a call of a function value by its value-call rules),
-   each of its calls passing exactly one Single argument a parameter (no
-   spread). Its parameters' values are then exactly its calls' arguments:
-   Range_facts and Constant_arrays read them so. *)
 let direct_functions (facts : Program_facts.t) (program : program) =
-  (* Each function's namings and its namings as a callee, counted, never
-     keyed by offset: a tree whose Name nodes share an offset (a
-     desugaring's) can't hide a value naming behind a callee. *)
   let named = B.create 16 and called = B.create 16 and calls = B.create 16 in
   Tree_nodes.iter
     (function
@@ -155,7 +122,5 @@ let of_program (facts : Program_facts.t) (program : program) : t =
 
 let unit_of_binding t binding = B.find_opt t.units binding
 
-(* [binding]'s calls and its parameters' writes when it is a top-level
-   function only called directly (direct_functions' rule), else None. *)
 let directly_called t binding = B.find_opt t.direct binding
 let name t u = t.names.(u)

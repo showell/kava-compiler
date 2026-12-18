@@ -148,3 +148,9 @@
  (modules trap_texts_in_checked)
  (libraries corpus compiler middle strip_refusals wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+(executable
+ (name no_comments)
+ (modules no_comments)
+ (libraries compiler-libs.common)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

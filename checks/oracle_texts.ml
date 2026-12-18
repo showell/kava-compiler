@@ -1,21 +1,7 @@
-(* Hand-written. The port's text of each derived oracle file, the one home
-   of the printers the compares hold to the oracles and commands/oracle_print
-   prints: each function gives exactly the bytes the port's file of that
-   kind holds. The compares (checks/compare_*.ml) add only what is theirs:
-   catching a run that breaks, counting, the census. Printers that live in
-   a module of their own are named here as well: the resolved tree
-   (Ast_lines.resolved_lines), the reader's facts (Reader_lines), what
-   typing proved (Proved_lines) and the bytecode's places
-   (Bytecode_places). *)
-
-(* `<input>.tree`: kava's tree mode, the resolved tree or the first fault. *)
 let tree text = Ast_lines.resolved_lines text
 
-(* `<program>.reader`: the `kava-reader 1` oracle. *)
 let reader ~file text = Reader_lines.lines ~file text
 
-(* `<program>.found`, the `kava-found 1` format:
-   a refusal up to the ownership rules, or their Found. *)
 let found_refusal_lines (refusal : Middle.Refusal.t) =
   Printf.sprintf "kava-found 1\nrefused\t%s\t%d\t%d\t%s\n" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column
     refusal.why
@@ -24,9 +10,6 @@ let place_lines ~heading ~item (places : Lexer.source_position list) =
   let numbered = Long_lists.mapi (fun i (p : Lexer.source_position) -> Printf.sprintf "%s\t%d\t%d\t%d\n" item i p.line p.column) places in
   Printf.sprintf "%s\t%d\n%s" heading (List.length places) (String.concat "" numbered)
 
-(* FoundLines.roc's found_lines. An append's form is the Roc's: `PlusAssign`
-   for `s += e`, whose name and operator share the target's place, and
-   `Plus` for `s = s + e` (Middle.Ownership_facts.append says why). *)
 let found_lines (found : Middle.Ownership_facts.found) =
   let append i (a : Middle.Ownership_facts.append) =
     let form = if a.name.line = a.operator.line && a.name.column = a.operator.column then "PlusAssign" else "Plus" in
@@ -40,20 +23,16 @@ let found_lines (found : Middle.Ownership_facts.found) =
       place_lines ~heading:"takes" ~item:"take" (Long_lists.map (fun (t : Middle.Ownership_facts.take) -> t.dot) found.takes);
       place_lines ~heading:"take-calls" ~item:"take-call" (Long_lists.map (fun (t : Middle.Ownership_facts.take) -> t.call) found.takes) ]
 
-(* The `.found` text of Kava_program.owned's outcome. *)
 let found_of_owned (owned : (Middle.Kava_program.owned, Middle.Refusal.t) result) =
   match owned with Error refusal -> found_refusal_lines refusal | Ok owned -> found_lines owned.found
 
 let found ~file text = found_of_owned (Middle.Kava_program.owned ~file text)
 
-(* `<program>.proved`, the `kava-proved 1` format: the refusal line (no
-   line break), or what typing proved (Proved_lines). *)
 type proved = Proved_refused of string | Proved_read of string
 
 let proved_refusal_line (refusal : Middle.Refusal.t) =
   Printf.sprintf "refused\t%s\t%d\t%d\t%s" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column refusal.why
 
-(* What typing proved of a program read: the lines after the header. *)
 let proved_lines (read : Middle.Kava_program.read) =
   let typed = read.typed in
   let reader = typed.ruled.owned.reader in
@@ -71,8 +50,6 @@ let proved_text = function Proved_refused line -> "kava-proved 1\n" ^ line ^ "\n
 
 let proved ~file text = proved_text (proved_of_read (Middle.Kava_program.read ~file text))
 
-(* kava's strip mode: `<program>.strip.js`, its text, or
-   `<program>.strip.refusal`, kava's refusal line (Kava.roc). *)
 type strip = Strip_text of string | Strip_refused of string
 
 let strip_refusal_line (refusal : Middle.Refusal.t) = Printf.sprintf "kava: %s (line %d, column %d)\n" refusal.why refusal.position.line refusal.position.column
@@ -82,20 +59,11 @@ let strip ~file text =
   | Error refusal -> Strip_refused (strip_refusal_line refusal)
   | Ok typed -> Strip_text (Middle.Kava_output.strip typed)
 
-(* `<input>.places` (the core library) and `<input>.canvas-places` (the
-   canvas library): the bytecode's places then `[exit 0]`, or the refusal
-   then `[exit 1]`; the refresh writes the file only for an input that
-   compiles. *)
 let places_outcome library text = Bytecode_places.program_places text library
 
 let places_text (outcome : (string, string) result) =
   match outcome with Ok printed -> printed ^ "[exit 0]\n" | Error refusal -> refusal ^ "[exit 1]\n"
 
-(* The canvas modules, from oracles/wasm/MANIFEST's `canvas-module <name>
-   <input> <manifest> <file> <exports> run|boundary <keep>` rows: each one's
-   name, its input's path (under [oracles]/programs), its exports and its
-   keep set (the exports its page calls in the frame whose memory it
-   keeps; Lower_exports' contract). *)
 type canvas = { canvas_name : string; input : string; canvas_exports : string list; canvas_keep : string list }
 
 let canvas_modules oracles =
@@ -110,9 +78,6 @@ let canvas_modules oracles =
 
 let type_name (t : Wasm_backend.Value_type.t) = match t with I32 -> "i32" | I64 -> "i64" | F32 -> "f32" | F64 -> "f64"
 
-(* `<input>.wasm-exports`, a canvas module's: its export section, one
-   export a line, a function with its type, a global with its type and
-   mutability. *)
 let export_lines (m : Wasm_backend.Wasm_module.t) =
   let types = Array.of_list m.types and imports = Array.of_list m.function_imports in
   let codes = Array.of_list m.codes and globals = Array.of_list m.globals in
@@ -136,12 +101,6 @@ let export_lines (m : Wasm_backend.Wasm_module.t) =
              Printf.sprintf "%s global %s %s\n" e.export_name value_type (match g.mutability with Mutable -> "var" | Constant -> "const"))
        m.exports)
 
-(* kava's blanked mode, the front end's texts of a middle program
-   (oracles/front_end/inputs/<program>.ExpectsAsCode.js and
-   `.ExpectsCut.js`): the reader's refusal, or the text with each `expect`
-   kept as code and, when it differs, the text with each cut. A refused
-   program (kava's blanked mode refuses at later steps too) has no text
-   file, and a program with one text no `.ExpectsCut.js`. *)
 type blanked = Blanked_refused of string | Blanked_texts of { as_code : string; cut : string option }
 
 let blanked ~file text =

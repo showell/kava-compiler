@@ -1,44 +1,19 @@
-(* Roc's F64 transcendentals, ported exactly: the pinned Roc's
-   src/builtins/float_math/ (0.1.0_RC1, commit 15177e91): f64.zig's pow, and
-   its atan, which is the pinned Zig's std.math.atan (fdlibm's s_atan.c) as
-   f64.zig copies it, bit for bit by its own test; ieee.zig's powFn and scalePowerOfTwo, tan.zig's sin64, cos64 and
-   tan64, trig.zig's kernels, rem_pio2.zig and rem_pio2_large.zig. Those are
-   fdlibm's and musl's algorithms, which Roc carries in its builtins so every
-   target gives the same bits; the C library's (glibc's, OCaml's
-   Float.sin and Float.pow) differ from them in the last bit on some inputs,
-   which the vm-numbers 1 oracle found. So the port computes them
-   as Roc does, operation for operation, every one binary64 (OCaml's floats
-   are, and ocamlopt fuses no multiply-add).
-
-   The 32-bit words are Int32s, as the Zig's u32 and i32 are, so they hold
-   the same bits on a 31- or 32-bit int (wasm_of_ocaml, js_of_ocaml); a
-   word's comparisons are signed, so an unsigned one compares the word with
-   its sign bit cleared ([abs_high_word]) or tests the sign first. The small
-   fields taken from a word (an exponent, 20 bits of fraction) are ints. *)
-
 let bits = Int64.bits_of_float
 let of_bits = Int64.float_of_bits
 let high_word x : int32 = Int64.to_int32 (Int64.shift_right_logical (bits x) 32)
 let low_word x : int32 = Int64.to_int32 (bits x)
 
-(* The high word of |x|: the sign bit cleared. *)
 let abs_high_word x : int32 = Int32.logand (high_word x) 0x7fff_ffffl
 
-(* The 11-bit biased exponent in a high word. *)
 let exponent_of_high_word (high : int32) : int = Int32.to_int (Int32.shift_right_logical high 20) land 0x7ff
 
 let with_high_word x (high : int32) =
   of_bits (Int64.logor (Int64.shift_left (Int64.of_int32 high) 32) (Int64.logand (bits x) 0xffff_ffffL))
 
-(* [x] with its low word 0. *)
 let without_low_word x = of_bits (Int64.logand (bits x) 0xffff_ffff_0000_0000L)
 let positive_infinity = Float.infinity
 let canonical_nan = of_bits 0x7ff8_0000_0000_0000L
 
-(* ---- ieee.zig ---------------------------------------------------------- *)
-
-(* scalePowerOfTwo(f64, 54, value, power): value * 2^power, with correct
-   overflow, underflow and subnormal rounding. *)
 let scale_power_of_two value power =
   let subnormal_scale_log2 = 54 in
   let subnormal_scale = Float.ldexp 1.0 subnormal_scale_log2 in
@@ -70,8 +45,6 @@ let is_odd_integer value =
   else if Float.trunc value <> value then false
   else Int64.logand (Int64.of_float value) 1L <> 0L
 
-(* ---- f64.zig's pow ------------------------------------------------------- *)
-
 let bp = [| 1.0; 1.5 |]
 let dp_high = [| 0.0; 5.84962487220764160156e-01 |]
 let dp_low = [| 0.0; 1.35003920212974897128e-08 |]
@@ -100,12 +73,8 @@ let cp_low = -7.02846165095275826516e-09
 
 exception Return of float
 
-(* c0 + w * (c1 + w * (... + w * cn)), each operation in that order, as the
-   Zig writes its nested polynomials. *)
 let rec poly w = function [] -> 0.0 | [ c ] -> c | c :: rest -> c +. (w *. poly w rest)
 
-(* The magnitude of base^exponent for a positive, finite, nonzero base and a
-   finite, nonzero exponent: fdlibm's non-FMA path. *)
 let finite_power_magnitude base exponent =
   try
     let abs_base = ref base in
@@ -216,8 +185,6 @@ let finite_power_magnitude base exponent =
     scale_power_of_two exp_argument !scale_exponent
   with Return r -> r
 
-(* ieee.zig's powFn over finite_power_magnitude: every special case, then the
-   kernel. *)
 let rec pow b e =
   if e = 0.0 || b = 1.0 then 1.0
   else
@@ -246,8 +213,6 @@ let rec pow b e =
       else
         let result = finite_power_magnitude (Float.abs b) e in
         if b < 0.0 && is_odd_integer e then -.result else result
-
-(* ---- f64.zig's atan: Zig std's atan (fdlibm's s_atan.c) ---------------- *)
 
 let atan_high = [| 4.63647609000806093515e-01; 7.85398163397448278999e-01; 9.82793723247329054082e-01; 1.57079632679489655800e+00 |]
 let atan_low = [| 2.26987774529616870924e-17; 3.06161699786838301793e-17; 1.39033110312309984516e-17; 6.12323399573676603587e-17 |]
@@ -286,8 +251,6 @@ let atan value =
       let result = atan_high.(identity) -. ((reduced *. (odd +. even)) -. atan_low.(identity) -. reduced) in
       if negative then -.result else result
     else reduced -. (reduced *. (odd +. even))
-
-(* ---- trig.zig's kernels -------------------------------------------------- *)
 
 let kernel_cos x y =
   let c1 = 4.16666666666666019037e-02 and c2 = -1.38888888888741095749e-03 and c3 = 2.48015872894767294178e-05 in
@@ -344,8 +307,6 @@ let kernel_tan x y odd =
     let a = -1.0 /. w in
     let a0 = of_bits (Int64.logand (bits a) 0xffff_ffff_0000_0000L) in
     a0 +. (a *. (1.0 +. (a0 *. w0) +. (a0 *. v)))
-
-(* ---- rem_pio2_large.zig -------------------------------------------------- *)
 
 let ipio2 =
   [|
@@ -484,8 +445,6 @@ let floor_nonnegative value =
 let scalbn = Float.ldexp
 let trunc_int z = int_of_float z
 
-(* rem_pio2_large with prec 1 (53 bits, jk = 4): the last three bits of N,
-   with y.(0) + y.(1) = x - N*pi/2. *)
 let rem_pio2_large x y e0 nx =
   let jk = 4 in
   let jp = jk in
@@ -629,8 +588,6 @@ let rem_pio2_large x y e0 nx =
   in
   recompute ()
 
-(* ---- rem_pio2.zig -------------------------------------------------------- *)
-
 let toint = 1.5 /. epsilon_float
 let pio4 = 0x1.921fb54442d18p-1
 let invpio2 = 6.36619772367581382433e-01
@@ -736,8 +693,6 @@ let rem_pio2 x y =
       n
     end
   end
-
-(* ---- tan.zig ------------------------------------------------------------- *)
 
 let sin x =
   let ix = abs_high_word x in

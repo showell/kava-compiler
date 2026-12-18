@@ -1,5 +1,3 @@
-(* What typing knows of a program's classes. Roc oracle: KavaClasses. *)
-
 type position = Lexer.source_position
 
 type method_place = { method_name : string; position : position }
@@ -17,7 +15,6 @@ type declared_field = { owner : string; field_name : string; shape : Kava_types.
 
 module String_map = Map.Make (String)
 
-(* A class's members and its ancestors', the nearest of each name kept. *)
 type members = { field_types : Kava_types.shape String_map.t; method_places : method_place String_map.t }
 
 type t = {
@@ -29,15 +26,9 @@ type t = {
 
 let empty_members = { field_types = String_map.empty; method_places = String_map.empty }
 
-(* A list's entries by name, the first of each name kept. *)
 let first_by_name name_of_entry value_of_entry entries =
   List.fold_left (fun map entry -> let key = name_of_entry entry in if String_map.mem key map then map else String_map.add key (value_of_entry entry) map) String_map.empty entries
 
-(* Each class's members, flattened once: a class's own over its parent's,
-   each class after its ancestors. The walk up a chain stops at a class
-   already flattened, at a parent the table doesn't hold, or at a class met
-   twice on one walk (a cycle, which `extends` can't write), so each class
-   is flattened once and no walk is longer than the classes. *)
 let flattened (by_name : (string, class_facts) Hashtbl.t) classes =
   let members = Hashtbl.create (max 1 (List.length classes)) in
   let flatten (facts : class_facts) =
@@ -81,9 +72,6 @@ let indexed classes =
     classes;
   { in_order = classes; by_name; members = flattened by_name classes; typed_members }
 
-(* Each function's position by its number, for the functions a top-level
-   class declarator holds: its value (the constructor, the maker, a static
-   method) or its methods table's values. *)
 let class_functions (declarators : Ast.declarator list) positions =
   let add (definition : Ast.function_definition) = Hashtbl.replace positions definition.number definition.position in
   List.iter
@@ -94,13 +82,9 @@ let class_functions (declarators : Ast.declarator list) positions =
       | _ -> ())
     declarators
 
-(* The roots of the classes' parent edges: each class's representative,
-   one per connected lineage (a union-find over names). *)
 let lineage_root roots name =
   let rec root name = match Hashtbl.find_opt roots name with Some parent when parent <> name -> root parent | _ -> name in
   let top = root name in
-  (* Every name on the way points at the root after: each later walk from
-     them is one step (path compression). *)
   let rec compressed name =
     match Hashtbl.find_opt roots name with
     | Some parent when parent <> top && parent <> name ->
@@ -112,7 +96,6 @@ let lineage_root roots name =
   top
 
 let table (tree : Ast.program) (classes : Class_desugaring.class_table) ~fields ~mentioned ~signed =
-  (* The top-level classes, in written order, by their keywords' offsets. *)
   let positions = Hashtbl.create 16 in
   let keys_met = Hashtbl.create 16 in
   let keys_newest_first =
@@ -165,8 +148,6 @@ let table (tree : Ast.program) (classes : Class_desugaring.class_table) ~fields 
         { class_name = entry.class_name; parent_name = entry.parent_name; fields; methods; constructor_position; is_typed })
       keys_newest_first
   in
-  (* A typed class types its whole lineage, parents and children alike
-     (KavaClasses.typed_along's fixed point, in one pass). *)
   let roots = Hashtbl.create 16 in
   List.iter (fun facts -> Hashtbl.replace roots facts.class_name facts.class_name) read;
   List.iter

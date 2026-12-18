@@ -1,10 +1,5 @@
-(* KavaScript's ownership rules: ownership.mli says what each entry is.
-   Roc oracle: KavaOwnership. *)
-
 type expects = Expects_as_code | Expects_cut
 
-(* The refusal of a program whose text without its additions the subset's
-   parser refuses. *)
 let subset_refusal = "the program without its additions is not in the JavaScript subset"
 
 let blanked_text (reader : Reader_facts.t) expects =
@@ -27,8 +22,6 @@ let parse_blanked reader expects =
   | Ok resolved -> Ok resolved
   | Error (fault : Lexer.fault) -> Error { Refusal.rule = Parse; why = subset_refusal ^ ": " ^ fault.why; position = fault.position }
 
-(* Each variable's declared type (Ownership_facts.declared_type_at), or an
-   array literal's of number or string literals alone, noted for A4. *)
 let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
   let facts = Ownership_paths.facts walk in
   let literal_items (items : Ast.element list) : Kava_types.shape option =
@@ -45,8 +38,6 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
       | Some shape, _ -> Some shape
       | None, Some (Array_lit (items, _)) -> literal_items items
       | None, Some (New (Name ("Map", Global _, _), [ Single (Array_lit (entries, _)) ], _)) -> (
-        (* A Map written with literal entries of scalars: its keys' and
-           values' types are the literals'. *)
         let pair (entry : Ast.element) : (Kava_types.shape * Kava_types.shape) option =
           let scalar (code : Ast.expression) : Kava_types.shape option = match code with Number _ -> Some Number | Text _ -> Some Text | _ -> None in
           match entry with
@@ -86,8 +77,6 @@ let declared_shapes_noted (resolved : Resolve.resolved_program) walk =
       | _ -> ())
     resolved.tree.statements
 
-(* The method names of the builtins (Ownership_fresh.builtin_methods), for
-   Ownership_global_loans: a call of one reaches no program function. *)
 let builtin_method_names =
   let names = Hashtbl.create 128 in
   List.iter (fun name -> Hashtbl.replace names name ()) Ownership_fresh.builtin_methods;
@@ -110,8 +99,6 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
   in
   let walk = Ownership_paths.started facts ~classes ~loan_hooks:(Ownership_global_loans.hooks global_loans) ~binding_count:resolved.binding_count in
   declared_shapes_noted resolved walk;
-  (* Q8 leaves the program's own top-level declarations alone: made once,
-     they live as long as the program. *)
   List.iter
     (fun (statement : Ast.statement) ->
       match statement with
@@ -126,8 +113,6 @@ let found_with_spends (reader : Reader_facts.t) (resolved : Resolve.resolved_pro
     let _out : Ownership_paths.out = Ownership_walk.block resolved.tree { path = Ownership_paths.empty_path; walk } in
     match List.find_opt (fun offset -> not (Ownership_paths.is_matched walk offset)) (Ownership_facts.parameter_offsets facts) with
     | Some offset ->
-      (* The reader read a function's holds where the parse finds no
-         function: kava's bug, not the program's (C4). *)
       invalid_arg (Printf.sprintf "Ownership.found: the parameters' holds at byte %d match no function, a fault of kava's own" offset)
     | None -> (
       match

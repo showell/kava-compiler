@@ -1,12 +1,3 @@
-(* kava_to_counted_wasm: a kava program to its counted wasm module, the
-   module kava_to_wasm writes with wasm/counter.ml's counter added (the
-   COUNTED gate's count, Counter.roc's rule): after a run, its exported
-   `counted` global holds how many instructions the run executed. The
-   focused races (benchmark_races/run_focused_race.shale) compare two
-   checkouts by it, since a count is exact where a time is noisy. Usage:
-   kava_to_counted_wasm <file.kava> <out.wasm>. Exits as kava_to_wasm does:
-   0 written, 1 refused, 3 kava's bug. *)
-
 open Wasm_backend
 
 let () =

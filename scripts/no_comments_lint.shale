@@ -1,0 +1,24 @@
+-- scripts/no_comments_lint.shale: no tracked OCaml file holds a comment
+-- (Steve 12-18: "A module's contract is its types."). From the
+-- repository's root:
+--
+--   shale scripts/no_comments_lint.shale
+--
+-- It builds checks/no_comments.exe and runs it over every tracked .ml and
+-- .mli. The check lexes each file with OCaml's own lexer and fails naming
+-- each comment's file and line: delete the comment, and say what it said
+-- in a type or a name.
+
+const WHO = "scripts/no_comments_lint.shale"
+
+function main()
+  must(run({dune_exe(), "build", "--root", ".", "./checks/no_comments.exe"}, {timeout_ms = 300000, tail = 30}))
+  local files = lines(trim(must(run({"git", "ls-files", "*.ml", "*.mli"}, {timeout_ms = 30000, whole = 1000000})).out))
+  local argv = {dune_exe(), "exec", "--root", ".", "--no-build", "./checks/no_comments.exe", "--"}
+  for f in files do push(argv, f) end
+  local r = run(argv, {timeout_ms = 120000, tail = 300})
+  print(trim(r.out))
+  if r.code ~= 0 then fail(WHO .. ": an OCaml file holds a comment (above)") end
+end
+
+main()

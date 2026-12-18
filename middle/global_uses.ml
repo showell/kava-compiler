@@ -1,58 +1,16 @@
-(* Global uses: what each top-level function names and writes of the
-   program's top-level variables, the one home of the fact (Steve,
-   2026-12-17: the middle holds what the program says; each backend decides
-   for itself). Made once per program, from the tree before the ownership
-   walk (Kava_program.owned), and read by ownership's global-loan rule
-   (Ownership_global_loans), wasm's escapes and both backends' choice of the
-   variables kept where every function reaches them (wasm's globals, x86's
-   .bss words), each asking it directly.
-
-   It reads the tree the ownership rules judge, before Kava_program drops
-   the top-level `expect` statements to make the compilers' tree (whose
-   bindings are the same). The two agree on what this finds only because
-   an expect may not call sort: an expect holds no function declaration,
-   and a comparator written at a sort inside one would be walked here but
-   lifted from no backend's tree. If that rule goes, this must read the
-   compilers' tree.
-
-   A top-level variable is a binding of the program's scope that no
-   top-level function declaration declares ([top_level_variables], the
-   rule's one home, which Program_facts reads too). A top-level function's body,
-   the functions written inside it included (Tree_nodes walks them), names
-   one when it
-
-   - reads it (a Name), or
-   - gives it a new value: any of Local_writes' forms (an assignment of any
-     operator, a step, a pattern's name).
-
-   A change in place (a store into a part at any depth, a changing method,
-   an `inout` or `own` argument) is Ownership_freeze.changes' answer,
-   which needs the ownership rules' own facts: the global-loan rule asks it
-   of each variable a function names here, and follows the calls itself.
-
-   The top-level function declarations are walked, and each comparator
-   written at a sort in the top-level code (Sort_comparators), which every
-   backend's tree makes a top-level function of its own
-   (Comparators.lifted). Any other function written at the top level as a
-   value (an arrow, a callback) names variables this misses, and that is
-   sound today only because every backend refuses such a function
-   (closures come later, the x23 review's F6); when one compiles, its body
-   belongs here. *)
-
 open Ast
 
-(* One function's uses, each variable by its binding's id. *)
 type uses = {
   reads : (int, unit) Hashtbl.t;
   new_values : (int, unit) Hashtbl.t;
-  names : Binding.t list;  (* read or given a new value, newest first *)
+  names : Binding.t list;
 }
 
 type t = {
-  by_function : (int, uses) Hashtbl.t;  (* a top-level function's uses, by its binding's id *)
-  named : Binding.t list;  (* every variable some function names, in the order first met *)
-  named_ids : (int, unit) Hashtbl.t;  (* [named], by binding id *)
-  given_new_values : (int, unit) Hashtbl.t;  (* every variable some function gives a new value *)
+  by_function : (int, uses) Hashtbl.t;
+  named : Binding.t list;
+  named_ids : (int, unit) Hashtbl.t;
+  given_new_values : (int, unit) Hashtbl.t;
 }
 
 let id binding = Binding.to_int binding
@@ -107,9 +65,6 @@ let of_program (program : program) : t =
     { uses with names = !names }
   in
   List.iter (fun (f, (definition : declared_function)) -> Hashtbl.replace t.by_function (id f) (walked definition.statements)) functions;
-  (* Each sort comparator written in the top-level code: each backend's
-     tree makes it a top-level function (Sort_comparators), so what it
-     names is a function's too; it has no binding of the program's. *)
   Sort_comparators.iter_top_level (fun f -> ignore (walked f.statements)) program.statements;
   { t with named = List.rev !named }
 

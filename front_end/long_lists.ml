@@ -1,5 +1,3 @@
-(* List functions walked without the stack (long_lists.mli says why). *)
-
 let map f items = List.rev (List.rev_map f items)
 
 let mapi f items =

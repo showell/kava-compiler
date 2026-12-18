@@ -1,14 +1,9 @@
-(* B, the item loan `f(lent xs[k])`:
-   ownership_loans.mli says what it checks. *)
-
 open Ownership_paths
 
 let fact why = Refusal_kinds.said Fact_left_out why
 let unbuilt why = Refusal_kinds.said Unbuilt why
 let wrong why = Refusal_kinds.said Wrong why
 
-(* A loan's path: its root's name and variable, its item reads' places
-   (each `[`), or why it is no path. *)
 type path = { root_name : string; root_slot : Ast.slot; root_at : Lexer.source_position; reads : Lexer.source_position list }
 type parsed = Path of path | Optional_read | Map_read | Other
 
@@ -25,8 +20,6 @@ let parsed (code : Ast.expression) : parsed =
   in
   down code []
 
-(* Whether a path reaches a scalar, by its root's declared or held type:
-   lending one is C's D2, in the type rules, not a loan. *)
 let is_scalar_path (code : Ast.expression) (flow : flow) : bool =
   let rec shape (code : Ast.expression) : Kava_types.shape option =
     match code with
@@ -40,8 +33,6 @@ let is_scalar_path (code : Ast.expression) (flow : flow) : bool =
   in
   Ownership_holds.is_value (shape code)
 
-(* Where an argument's text starts, through optional links too, so its
-   written hold can be read there. *)
 let rec start_place (code : Ast.expression) : Lexer.source_position option =
   match code with
   | Name (_, _, at) | New (_, _, at) -> Some at
@@ -54,9 +45,6 @@ let element_code (element : Ast.element) = match element with Single code | Spre
 
 let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : flow) =
   let callee_name () = Expression_text.spelling callee in
-  (* The first spread's number (max_int for none), found once: whether a
-     spread comes before an argument is then one comparison, not a scan of
-     the arguments before it at each argument. *)
   let first_spread =
     let rec from number = function [] -> max_int | Ast.Spread _ :: _ -> number | Ast.Single _ :: rest -> from (number + 1) rest in
     from 0 arguments
@@ -72,8 +60,6 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
           let hold = Ownership_names.argument_hold flow.walk place in
           let parameter = Ownership_handlings.parameter ~callee ~number flow in
           match (hold, parsed tree) with
-          (* An item read passed bare to a `lent` parameter: the type rules'
-             refusal there says to lend it (R1). *)
           | Shared, Path { reads = _ :: _ as reads; _ } -> (
             match parameter with
             | Some { hold = Lent; _ } -> List.iter (fun (read : Lexer.source_position) -> add_bare_item flow.walk read.offset) reads
@@ -86,7 +72,6 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
             let text = Expression_text.spelling tree in
             let lent_text = "`lent " ^ text ^ "`" in
             let is_item_loan : bool = reads <> [] in
-            (* Check 1: the root is held by the calling function (R2, R10). *)
             let variable = Ownership_names.variable root_slot in
             let held = Option.bind variable (tracked flow.path) in
             let is_loop_item : bool = match variable with Some binding -> loop_item flow.walk binding <> None | None -> false in
@@ -115,11 +100,9 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                  Ownership_names.refuse root_at
                    (fact (Printf.sprintf "%s reaches into `%s`, which isn't this function's: pass it to this function as a `lent` or `inout` parameter" lent_text root_name))));
             if is_item_loan then begin
-              (* R7: only a declared function's parameter takes a loan. *)
               let declared = match callee with Name (_, slot, _) -> Option.bind (Ownership_names.variable slot) (Ownership_paths.callee flow.walk) | _ -> None in
               if declared = None then
                 Ownership_names.refuse place (unbuilt (Printf.sprintf "%s goes to `%s`, and only a declared function's `lent` parameter takes a loan of an item yet: call a declared function whose parameter is `lent`" lent_text (callee_name ())));
-              (* Check 3: the parameter is `lent` (R3, R3o, R3i). *)
               let root_is_lent : bool = match held with Some { mode = Lent_parameter; _ } -> true | _ -> false in
               (match parameter with
                | Some { hold = Lent; _ } -> ()
@@ -140,11 +123,9 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                | None ->
                  Ownership_names.refuse place
                    (wrong (Printf.sprintf "%s goes to `%s` where it takes no parameter (an extra argument, or a rest one): pass it to a `lent` parameter" lent_text (callee_name ()))));
-              (* A spread before the loan moves it to a parameter no one can name. *)
               if first_spread < number then
                 Ownership_names.refuse place
                   (wrong (Printf.sprintf "%s comes after a spread argument, so the parameter it goes to isn't known: pass the loan before the spread, or the spread's items one by one" lent_text));
-              (* Check 4, the freeze: nothing else in the call changes the root (R4). *)
               (match variable with
                | Some root ->
                  let others =
@@ -153,7 +134,6 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                  in
                  let keys = Ast.Expression tree in
                  let changes = Ownership_freeze.changes ~frozen:(root, []) ~judged:(Ownership_freeze.through_items (Ownership_freeze.flow_judged flow) flow) (keys :: others) in
-                 (* The root, or an item of it (A2's root counting). *)
                  let names_root (code : Ast.expression) : bool =
                    match code with
                    | Name (_, slot, _) -> (
@@ -177,7 +157,6 @@ let loan_met ~(callee : Ast.expression) ~(arguments : Ast.element list) (flow : 
                    Ownership_names.refuse at
                      (wrong (Printf.sprintf "%s lends `%s` to this call, and %s would change it during the call: make the change in a statement of its own, before or after the call" lent_text root_name what))
                  in
-                 (* The call's own arguments: the root passed `inout` or `own`. *)
                  List.iteri
                    (fun other (element : Ast.element) ->
                      match element with

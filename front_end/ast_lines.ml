@@ -1,25 +1,7 @@
-(* The tree printer: a program's tree, or the parser's fault, as the lines
-   of the `kava-tree 1` format the tree oracles hold (AstLines.roc's header
-   says the format). A node's line is `n <parent> <field> <kind>` and makes
-   the next node; an attribute's is `a <parent> <field> <parts...>`; fields
-   are tab-separated, and `parent` is the parent node's number (0 for the
-   root).
-
-   Every printer writes into one Buffer and counts the nodes as it goes:
-   print_node gives the node's number, which its children name as their
-   parent; print_leaf prints a node that has none. *)
-
-(* The lines printed so far, and the last node's number (print_node's
-   alone to read and move). *)
 type printer = { out : Buffer.t; mutable last_node : int }
 
 let header = "kava-tree 1"
 
-(* The tree's texts, numbers and fault line, in the oracle's format. *)
-
-(* A text as the oracle prints it: a tab, a newline and a backslash as
-   `\t`, `\n` and `\\`, any other control byte as `\xhh`, every other byte
-   as it is. *)
 let escaped_text (text : string) : string =
   let out = Buffer.create (String.length text) in
   String.iter
@@ -36,15 +18,10 @@ let escaped_text (text : string) : string =
 let fault_line ({ why; position = { line; column } } : Lexer.fault) : string =
   String.concat "\t" [ "fault"; string_of_int line; string_of_int column; escaped_text why ] ^ "\n"
 
-(* An F64's 64 bits as 16 lowercase hex digits, as Roc's F64.to_bits
-   prints them. *)
 let f64_bits (value : float) : string = Printf.sprintf "%016Lx" (Int64.bits_of_float value)
 
 let spelling_text (spelling : Lexer.spelling) : string = match spelling with Integer -> "Integer" | Decimal -> "Decimal"
 
-
-(* One line: its tag (`n` or `a`), its parent node, as which field, then
-   its parts, tab-separated. *)
 let add_line printer tag ~parent ~field parts =
   let out = printer.out in
   Buffer.add_string out tag;
@@ -59,16 +36,13 @@ let add_line printer tag ~parent ~field parts =
     parts;
   Buffer.add_char out '\n'
 
-(* A node's line, of kind [kind]: the next node, whose number it gives. *)
 let print_node printer ~parent ~field kind =
   add_line printer "n" ~parent ~field [ kind ];
   printer.last_node <- printer.last_node + 1;
   printer.last_node
 
-(* A node with no children: its line alone. *)
 let print_leaf printer ~parent ~field kind = ignore (print_node printer ~parent ~field kind : int)
 
-(* An attribute's line: of node [parent], its value's parts. *)
 let print_attribute printer ~parent ~field parts = add_line printer "a" ~parent ~field parts
 
 let print_text printer ~parent ~field text = print_attribute printer ~parent ~field [ escaped_text text ]
@@ -81,7 +55,6 @@ let print_place printer ~parent ~field ({ line; column } : Lexer.source_position
 let print_numbers printer ~parent ~field numbers =
   numbers |> List.iter (fun number -> print_attribute printer ~parent ~field [ string_of_int number ])
 
-(* A scope as the format spells it: `Scoped` with its names, or `Unscoped`. *)
 let print_scope printer ~parent ~field (scope : string list option) =
   match scope with
   | Some names ->
@@ -89,8 +62,6 @@ let print_scope printer ~parent ~field (scope : string list option) =
     print_texts printer ~parent:id ~field:"1" names
   | None -> print_leaf printer ~parent ~field "Unscoped"
 
-(* Whether a scope's names are captured by a function inside it, as the
-   format spells it. *)
 let capture_text captures = if captures then "Captures" else "CapturesNothing"
 
 let slot_parts (slot : Ast.slot) =
@@ -100,7 +71,6 @@ let slot_parts (slot : Ast.slot) =
   | Global index -> [ "Global"; string_of_int index ]
   | Undeclared -> [ "Undeclared" ]
 
-(* A name, read (`Name`) or written (`ToName`): its text, slot and place. *)
 let print_name printer ~parent ~field ~kind ~name ~slot ~position =
   let id = print_node printer ~parent ~field kind in
   print_text printer ~parent:id ~field:"1" name;
@@ -152,8 +122,6 @@ let rec print_block printer ~parent ~field ({ statements = block_statements; sco
 and print_statements printer ~parent ~field statements =
   statements |> List.iter (fun statement -> print_statement printer ~parent ~field statement)
 
-(* A workhorse: one case a statement kind, each the node and its children in
-   the format's order. *)
 and print_statement printer ~parent ~field (statement : Ast.statement) =
   match statement with
   | Expression expression ->
@@ -304,14 +272,6 @@ and print_default printer ~parent ~field (default : Ast.expression option) =
 
 and print_expression printer ~parent ~field (expression : Ast.expression) = print_spine printer ~parent ~field expression []
 
-(* The left spine (a binary or logical chain's left operands, a member,
-   index or call chain's receivers, a Chain's inside) printed by a loop, so
-   a chain as long as the program never deepens the stack: each spine
-   node's lines before its left side are printed going down, and the rest
-   of its lines, which come after its left side's, kept in [rests] as a
-   function, innermost first; at the spine's foot, print_form prints the
-   foot, then each rest is printed. The lines come in the order recursion
-   gave them. *)
 and print_spine printer ~parent ~field (expression : Ast.expression) (rests : (unit -> unit) list) =
   match expression with
   | Binary { operator; left; right; position; span = _ } ->
@@ -340,8 +300,6 @@ and print_spine printer ~parent ~field (expression : Ast.expression) (rests : (u
     print_form printer ~parent ~field expression;
     List.iter (fun rest -> rest ()) rests
 
-(* A workhorse: one case an expression kind, as print_statement; a spine
-   node is print_spine's. *)
 and print_form printer ~parent ~field (expression : Ast.expression) =
   match expression with
   | Binary _ | Logical _ | Member _ | Index _ | Call _ | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ ->
@@ -369,7 +327,6 @@ and print_form printer ~parent ~field (expression : Ast.expression) =
     print_elements printer ~parent:id ~field:"1" items;
     print_place printer ~parent:id ~field:"2" position
   | Object_lit (parts, _) ->
-    (* The Roc's ObjectLit carries no place, so its `{`'s is not printed. *)
     let id = print_node printer ~parent ~field "ObjectLit" in
     print_object_parts printer ~parent:id ~field:"1" parts
   | Unary { operator; operand; position; span = _ } ->
@@ -414,8 +371,6 @@ and print_form printer ~parent ~field (expression : Ast.expression) =
     print_text printer ~parent:id ~field:"3" name;
     print_place printer ~parent:id ~field:"4" position
 
-(* A call's lines (or `new`'s), its callee walked as print_spine walks a
-   spine, [rests] after them. *)
 and print_call printer ~parent ~field ~kind ~callee ~arguments ~position rests =
   let id = print_node printer ~parent ~field kind in
   print_spine printer ~parent:id ~field:"1" callee
@@ -440,9 +395,6 @@ and print_spread printer ~parent ~field ~expression ~position =
 and print_expressions printer ~parent ~field expressions =
   expressions |> List.iter (fun expression -> print_expression printer ~parent ~field expression)
 
-(* A function, its name printed as [name_text] reads the shape's own name
-   (a declaration's is a string; an expression's is None when anonymous,
-   printed ""). *)
 and print_function : 'name. printer -> parent:int -> field:string -> name_text:('name -> string) -> 'name Ast.function_shape -> unit =
  fun printer ~parent ~field ~name_text
     ({ name = function_name; parameters = { names = parameter_names; binding }; locals = function_locals; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
@@ -476,7 +428,6 @@ and print_rest printer ~parent ~field (rest : Ast.pattern option) =
     print_pattern printer ~parent:id ~field:"1" inner
   | None -> print_leaf printer ~parent ~field "NoRest"
 
-(* An index's lines, as print_call's. *)
 and print_index printer ~parent ~field ~kind ~receiver ~index ~position rests =
   let id = print_node printer ~parent ~field kind in
   print_spine printer ~parent:id ~field:"1" receiver
@@ -485,7 +436,6 @@ and print_index printer ~parent ~field ~kind ~receiver ~index ~position rests =
        print_place printer ~parent:id ~field:"3" position)
     :: rests)
 
-(* A member's lines, as print_call's. *)
 and print_member printer ~parent ~field ~kind ~receiver ~name ~position rests =
   let id = print_node printer ~parent ~field kind in
   print_spine printer ~parent:id ~field:"1" receiver
@@ -526,7 +476,6 @@ and print_declarator printer ~parent ~field ({ pattern = declarator_pattern; ini
    | None -> print_leaf printer ~parent:id ~field:"init" "Uninitialized");
   print_place printer ~parent:id ~field:"at" declarator_position
 
-(* The resolved tree, or the parser's fault, after the format's header. *)
 let program_lines (parsed : (Resolve.resolved_program, Lexer.fault) result) =
   match parsed with
   | Ok resolved ->
@@ -536,6 +485,4 @@ let program_lines (parsed : (Resolve.resolved_program, Lexer.fault) result) =
     Buffer.contents printer.out
   | Error fault -> header ^ "\n" ^ fault_line fault
 
-(* The resolved tree's text, as kava's `tree` mode prints it: the core
-   library's globals only. *)
 let resolved_lines text = program_lines (Front_end.resolved_program text Ast.Core)

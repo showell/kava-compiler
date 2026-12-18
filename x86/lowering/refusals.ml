@@ -1,8 +1,3 @@
-(* What the x86 lowering doesn't compile yet, refused by name ("not
-   compiled yet"), with the node's place where one is kept: the one home of
-   the refusal and of how a form is named (Walk raises it, Program_executable
-   reports it). *)
-
 open Ast
 open Ast_places
 
@@ -12,8 +7,6 @@ exception Refused of refusal
 
 let refuse what position = raise (Refused { what; position })
 
-(* A statement's form, as a refusal names it, and its place where one is
-   kept. *)
 let statement_form (s : statement) : string * Lexer.source_position option =
   match s with
   | Expression e -> ("an expression statement", expression_place e)

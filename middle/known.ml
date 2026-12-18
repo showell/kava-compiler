@@ -1,5 +1,3 @@
-(* What typing knows of an expression. Roc oracle: KavaTypingTypes. *)
-
 type subject = Unnamed | Named of string | Written of Ast.expression
 
 type described = Described_shape of Kava_types.shape | Described_literal | Described_unassigned | Described_untyped
@@ -13,7 +11,7 @@ type unknowing =
   | Is_function
   | Is_instance
   | Unproved_instance
-  | Array_holes  (* `new Array(n)` not filled: its items are holes *)
+  | Array_holes
   | Destructuring
   | Given_by_pattern
   | Bound_by_pattern

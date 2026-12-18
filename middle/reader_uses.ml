@@ -1,14 +1,9 @@
-(* What the reader records as it passes a token. Roc oracle:
-   KavaReaderUses. *)
-
 module S = Reader_state
 
 let add_charged st (charge : Reader_facts.charge) =
   let site = { Reader_facts.index = S.at st; charge } in
   S.record st (fun b -> { b with sites = site :: b.sites })
 
-(* Whether a statement can start at a name after [previous], with the break
-   [before] the name: a counted `s += e` becomes `$kava_grow(...), s += e`. *)
 let is_statement_start (previous : Lexer.token_kind) (before : Lexer.break) : bool =
   match previous with
   | Punct (";" | "{" | "}" | ")") | Name ("else" | "do") -> true
@@ -29,7 +24,6 @@ let record_site st =
     let is_member : bool = is_member_dot previous in
     match (current.kind, after) with
     | Name word, Punct "(" when is_member ->
-      (* `super.m()` calls the parent's `m` on `this`: no site. *)
       if back 2 <> Lexer.Name "super" then add_charged st (Called word)
     | Name word, Punct "+=" when (not is_member) && not (Reader_words.is_keyword word) ->
       if is_statement_start previous current.before then add_charged st (Grown word)
@@ -43,10 +37,6 @@ let spread_met st =
   S.advance st
 
 let drop_pattern_spreads st ~opener ~sites_mark =
-  (* The sites are newest first, and their indices fall: the place never
-     moves back while a site is recorded (the class invariants' rewind
-     reads clauses, which record none). So the newest site before the mark
-     is the only one that could lie inside the bracket. *)
   (match sites_mark with (latest : Reader_facts.charged_site) :: _ -> assert (latest.index < opener) | [] -> ());
   match (S.token st).kind with
   | Punct "=" | Name ("of" | "in") ->

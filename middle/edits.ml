@@ -1,5 +1,3 @@
-(* The changes kava makes to a program's text. Roc oracle: Edits. *)
-
 type span = { start : int; stop : int }
 
 type edit =
@@ -32,8 +30,6 @@ let deletion text span side =
 
 let edit_start = function Insert { at; _ } -> at | Replace { span; _ } -> span.start
 
-(* Edits.roc's order_of, less its numbering: List.stable_sort keeps the
-   given order where this says neither comes first. *)
 let edit_order left right =
   match compare (edit_start left) (edit_start right) with
   | 0 -> (

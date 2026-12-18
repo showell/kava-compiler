@@ -1,35 +1,5 @@
-(* Which holders are live just after each allocation site: the heap-kind
-   locals, and each enclosing for-of's hidden iterable, live through its
-   whole body whatever its name holds later (the
-   wasm design's 5.2, F11; W8's L2): facts only, which L3's frees read (a
-   site's previous value may be freed only when no other binding of its
-   class is live there). One entry, of_program; one question, live_after.
-
-   A backward pass over each function's structured tree, `_start`'s
-   included, with bitsets of the function's own heap-kind bindings (a
-   top-level binding is no function's local, so a function never answers
-   for it). Expressions are walked in reverse evaluation order (Lower's,
-   left to right: lower_expressions' rule).
-
-   Loops, without a fixed-point iteration (F11). A loop's head live set
-   is the least solution of H = f(H, E), where E is what is live after the
-   loop and f, built of gen and kill sets, distributes over union:
-   f(H, E) = G | (H & T) | (E & U). Its least solution is G | (E & U),
-   which is f(empty, E): one pass with nothing live at the back edges
-   gives the head exactly. A second pass, with the head at the back edges,
-   is the one that answers at the sites inside. Since f is G | (E & U) in
-   E, two passes with E empty and E full give H0 = G and H1 = G | U, and
-   then H(E) = H0 | (E & H1) for any E, with no walk: each loop keeps that
-   summary, so an outer loop's passes reuse its inner loops' heads and
-   nesting adds no factor. A loop whose body jumps past itself (a
-   labelled break or continue to an outer loop) depends on more than E
-   and keeps no summary; it is walked each time (none in the corpus is
-   nested deeply). Each loop's body is walked three times in all: twice
-   for its summary, once to answer. *)
-
 open Ast
 
-(* A set of a function's bindings, by index, 63 a word. *)
 module Bits = struct
   type t = int array
 
@@ -49,24 +19,20 @@ module Statements = Hashtbl.Make (struct
   let hash = Hashtbl.hash
 end)
 
-(* A jump's target: a loop's or a switch's labels, what is live after it
-   and (a loop's) at its continue, its depth among the targets, and whether
-   it or a target around it is a loop (kept as each is pushed, so a
-   statement asks its innermost target, not a scan of them all). *)
 type target = { labels : int list; is_loop : bool; within_loop : bool; exit : Bits.t; continue_at : Bits.t; depth : int }
 
 type walk = {
   facts : Program_facts.t;
   escapes : Escapes.t;
-  index : int Program_facts.Binding_table.t;  (* the function's heap-kind bindings *)
+  index : int Program_facts.Binding_table.t;
   count : int;
-  answers : Escapes.holder list option array;  (* by site number *)
+  answers : Escapes.holder list option array;
   bindings : Binding.t array;
-  summaries : (Bits.t * Bits.t) option Statements.t;  (* a loop's (H0, H1), or None: no summary *)
-  mutable iterating : Lexer.source_position list;  (* the for-ofs whose bodies enclose the walk: each holds its iterable *)
-  mutable lowest : int;  (* the shallowest target a jump reached, while a loop's body is walked *)
-  after : Escapes.holder list Statements.t;  (* an expression's or a declaration's statement: the holders live after it *)
-  looped : unit Statements.t;  (* those of [after] inside a loop, which may run again in one call *)
+  summaries : (Bits.t * Bits.t) option Statements.t;
+  mutable iterating : Lexer.source_position list;
+  mutable lowest : int;
+  after : Escapes.holder list Statements.t;
+  looped : unit Statements.t;
 }
 
 let gen_binding w binding live =
@@ -77,8 +43,6 @@ let gen w (e : expression) live = match e with Name (_, Local { binding; _ }, _)
 let killed w binding live =
   match Program_facts.Binding_table.find_opt w.index binding with Some i -> Bits.remove live i | None -> live
 
-(* The holders [live] names, with the enclosing for-ofs' hidden iterables:
-   only the set bits, a word at a time. *)
 let live_holders w live =
   let found = ref (List.rev_map (fun at -> Escapes.Iterated at) w.iterating) in
   Array.iteri
@@ -99,7 +63,6 @@ let answer w ~recording (e : expression) live =
     | Some n -> w.answers.(n) <- Some (live_holders w live)
     | None -> ()
 
-(* The live set before [e], given [live] after it. *)
 let rec expr w ~recording (e : expression) live =
   answer w ~recording e live;
   let before_all items live = List.fold_left (fun live x -> expr w ~recording x live) live (List.rev items) in
@@ -123,7 +86,6 @@ let rec expr w ~recording (e : expression) live =
   | Template (_, items, _) -> before_all items live
   | Member { receiver; _ } | Optional_member { receiver; _ } -> expr w ~recording receiver live
   | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> before_all [ receiver; key ] live
-  (* `new Array(n).fill(v)`: n, then v (the `new` reads nothing else). *)
   | Call { callee = Member { receiver = New (Name ("Array", Global _, _), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; _ } ->
       before_all [ length; filler ] live
   | Call { callee = Member { receiver; _ }; arguments; _ } -> before_all (receiver :: elements arguments) live
@@ -145,8 +107,6 @@ let jump_target targets ~is_continue (label : label option) =
   in
   go targets
 
-(* The depth a new target takes: one past the innermost's, never a count of
-   the list (a nest of loops would count it again at each level). *)
 let next_depth targets = match targets with t :: _ -> t.depth + 1 | [] -> 0
 
 let within_loop targets = match targets with t :: _ -> t.within_loop | [] -> false
@@ -204,8 +164,6 @@ let rec stmt w ~recording targets (s : statement) live =
 and statements_before w ~recording targets statements live =
   List.fold_left (fun live s -> stmt w ~recording targets s live) live (List.rev statements)
 
-(* A loop's head, given [head] at its back edges and [exit] after it: what
-   is live where each pass starts. *)
 and head_given w ~recording targets (s : statement) ~head ~exit =
   let depth = next_depth targets in
   match s with
@@ -231,7 +189,6 @@ and head_given w ~recording targets (s : statement) ~head ~exit =
       Bits.union exit body_live
   | _ -> invalid_arg "Liveness: not a loop"
 
-(* The head for [exit], from the loop's summary when it has one. *)
 and summed_head w targets (s : statement) ~exit =
   let walked exit =
     let saved = w.lowest in
@@ -288,7 +245,6 @@ let rec declared add (s : statement) =
   | Labelled (_, inner) -> declared add inner
   | _ -> ()
 
-(* The one entry: every site's answer, each function walked once to answer. *)
 let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : Escapes.t) : t =
   let answers = Array.make (List.length (Escapes.sites escapes)) None in
   let names = Program_facts.Binding_table.create 64 in
@@ -320,11 +276,8 @@ let of_program (read : Kava_program.read) (facts : Program_facts.t) (escapes : E
   walked ~parameters:[] read.compilers_tree.statements;
   { facts; escapes; answers; names; after; looped }
 
-(* The holders live just after a site: for the plants and the dump only.
-   L3 asks freeable_after, never this. *)
 let live_after t e = match Escapes.site_index t.escapes e with Some n -> t.answers.(n) | None -> None
 
-(* An expression's subexpressions, in evaluation order. *)
 let subexpressions (e : expression) : expression list =
   let elements items = List.rev (List.fold_left (fun acc el -> match el with Single x | Spread (x, _) -> x :: acc) [] items) in
   match e with
@@ -346,36 +299,6 @@ let subexpressions (e : expression) : expression list =
   | Chain inner -> [ inner ]
   | Instance_of (a, b, _, _) -> [ a; b ]
 
-(* THE ONE QUESTION L3's loop frees (O2) may ask: for each allocation site
-   in [statement]'s own expressions, whether the value that site made on
-   its previous run may be freed at the END of [statement]. It takes the
-   statement, never a site: right after a site, a previous value may still
-   sit in an array being built or on the stack as an earlier operand
-   (`const row = [cur, "c" + i]`, `cur = pick(cur, "c" + i)`), and only
-   the statement's end has none of those. A site answers true only when
-   both hold:
-   - its value never escapes its function (Escapes: Local or Passed_down;
-     a global, a return, a parameter's contents or an unknown call keeps
-     it, and liveness sees none of those: a global a callee reads, say);
-   - no holder that may reach its value (Escapes.holders: the bindings of
-     its class and of the classes holding it, and for-ofs iterating one)
-     is live after the statement, but the binding the statement writes
-     when the site is its whole value (`x = site`, `const x = site`,
-     `x += ...`) or a part of a whole value made fresh (fresh_parts),
-     which holds the new value then, not the previous one.
-   A push's growth answers false (the runtime frees what it leaves). An
-   expression or declaration statement only; any other answers []. *)
-(* The sites a statement's whole value [whole] is made of, whose new
-   values, not their previous ones, the binding it writes holds: [whole]
-   itself and, when [whole] is a literal every part of which this run of
-   the statement makes (a nested literal by the same rule, a new string, a
-   value record boxed) or that is no heap value at all, each nested site
-   too. Such a value reaches only blocks this run made, so no previous
-   value of any of its sites (`g = { a: { x: i }, b: { x: i } }`). One
-   part that may name an older block (`g = { a: { x: i }, b: g.b }`, a
-   spread) leaves the nested sites to their holders. Asked only inside a
-   loop: elsewhere a statement runs once a call, its sites' previous
-   values are none, and a free of one would be code that never frees. *)
 let fresh_parts t (whole : expression) : expression list =
   let rec made (e : expression) : expression list option =
     match Escapes.site_at t.escapes e, e with
@@ -386,8 +309,6 @@ let fresh_parts t (whole : expression) : expression list =
     | Some { form = Text_joined | Templated | Sliced | Joined | Stringified | Remade | Boxed; _ }, _ -> Some [ e ]
     | Some _, _ -> None
     | None, (Number _ | Boolean _ | Text _ | Null | Undefined) -> Some []
-    (* An allow-list: a part of a scalar kind is fresh; any other kind, or
-       one Node_kinds doesn't know, may name an older block. *)
     | None, _ -> (
         match Node_kinds.natural t.facts e with
         | Some (Number | Integer | Boolean) -> Some []
@@ -434,7 +355,6 @@ let freeable_after t (statement : statement) : (expression * bool) list =
       done;
       List.rev !found
 
-(* The review aid beside Escapes.dump: each site's live bindings, by name. *)
 let dump t =
   let b = Buffer.create 4096 in
   List.iteri

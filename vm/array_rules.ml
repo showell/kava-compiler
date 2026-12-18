@@ -1,11 +1,9 @@
 open Roc
 
 type first_place_result = 
-(* port-suspect 2 anonymous-union-type: named for the union first_place takes as result (Roc line 32) *)
 Place of int | No_place
 
 type flattened_lone_nested = 
-(* port-suspect 2 anonymous-union-type: named for the union flattened builds (Roc line 80) *)
 Heap.value Rlist.t option
 
 let item_count (store : Heap_store.t) (id : int) : int =
@@ -18,17 +16,13 @@ let item_at (store : Heap_store.t) (id : int) (position : int) : Heap.value =
 | Heap.Array (items) -> (Heap.Items.value_at items position)
 | _ -> ((Crash.crash "ArrayRules.item_at: the interpreter asks only an array for an item")))
 
-(* An array's own items, not a copy: for a rule that reads a few of them
-   and writes nothing before it is done. *)
 let items_in (store : Heap_store.t) (id : int) : Heap.Items.t =
 (match (Heap_store.cell (store) (id)) with
 | Heap.Array (items) -> (items)
 | _ -> ((Crash.crash "ArrayRules.items_in: the interpreter asks only an array for its items")))
 
 let first_place (items : Heap.Items.t) (
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 33) *)
 from : int) (test : (Heap.value -> bool)) : first_place_result =
-(* From [from] forward, stopping at the first item [test] accepts. *)
 let count = Heap.Items.count items in
 let rec scan position =
   if position >= count then No_place
@@ -38,7 +32,6 @@ in
 scan (max from 0)
 
 let last_place (items : Heap.Items.t) (test : (Heap.value -> bool)) : first_place_result =
-(* From the end backward, stopping at the first item [test] accepts. *)
 let rec scan position =
   if position < 0 then No_place
   else if test (Heap.Items.value_at items position) then Place position
@@ -51,8 +44,6 @@ let place_number (found : first_place_result) : float =
 | Place (position) -> ((U64.to_f64 (position)))
 | No_place -> (-1.0))
 
-(* [out] with [items] flattened [depth] levels appended: each item lands in
-   [out] once, however deep it sits. *)
 let rec flattened_onto (store : Heap_store.t) (out : Heap.value Rlist.t) (items : Heap.value Rlist.t) (depth : int) : Heap.value Rlist.t =
 Rlist.fold_left (fun out item ->
 begin
@@ -63,7 +54,6 @@ let inner = (match item with
 | _ -> (None)) in
 (match inner with
 | Some (nested) -> (flattened_onto (store) (out) (nested) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 86) *)
 (U64.minus (depth) (1))))
 | None -> (Rlist.append (out) (item)))
 end) out (items)
@@ -79,7 +69,6 @@ let numbered_arguments (name : Rstr.t) : int Rlist.t =
 | "fill" -> ((Rlist.of_list [ 1; 2 ]))
 | _ -> (Rlist.empty))
 
-(* port-suspect 4 long-function: 237 lines (Roc line 108) *)
 let rec array_method (machine : Value_rules.machine) (id : int) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
 (match name with
 | _ when (not ((Value_rules.is_numbered (arguments) ((numbered_arguments (name)))))) -> (begin
@@ -102,7 +91,6 @@ let count = (item_count ((machine : Value_rules.machine).store) (id)) in
 end)
 else (begin
 let last = (item_at ((machine : Value_rules.machine).store) (id) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 137) *)
 (U64.minus (count) (1)))) in
 ({ machine = ({ (machine) with store = (Heap_store.with_last_dropped ((machine : Value_rules.machine).store) (id)) } : Value_rules.machine); value = last } : Value_rules.got)
 end))
@@ -125,7 +113,6 @@ let part = (match item with
 (match part with
 | Ok (phrase) -> (begin
 parts := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 163) *)
 (Rlist.append (!parts) (phrase));
 ()
 end)
@@ -148,7 +135,6 @@ let target =
 (Builtin_arguments.at arguments 0) in
 let items = (items_in ((machine : Value_rules.machine).store) (id)) in
 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 185) *)
 let from = (Value_rules.relative_index (
 (Builtin_arguments.at arguments 1)) ((Heap.Items.count items)) (0)) in
 let found = (first_place (items) (from) ((fun item ->
@@ -160,7 +146,6 @@ let target =
 (Builtin_arguments.at arguments 0) in
 let items = (items_in ((machine : Value_rules.machine).store) (id)) in
 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 192) *)
 let from = (Value_rules.relative_index (
 (Builtin_arguments.at arguments 1)) ((Heap.Items.count items)) (0)) in
 let found = (first_place (items) (from) ((fun item ->
@@ -213,7 +198,6 @@ let removing = (match (if Builtin_arguments.is_given arguments 1 then Some (Buil
 end)
 else (begin
 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 246) *)
 (U64.minus (count) (start))
 end)))
 | Some (Heap.Number (wanted)) -> (begin
@@ -221,15 +205,12 @@ end)))
 0
 end)
 else ((if (F64.is_gte (wanted) ((U64.to_f64 (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 251) *)
 (U64.minus (count) (start)))))) then (begin
 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 252) *)
 (U64.minus (count) (start))
 end)
 else (begin
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 254) *)
 (match (F64.to_u64_try ((F64.div_trunc_by (wanted) (1.0)))) with Ok value -> value | Error _ -> 0)
 end))))
 end)
@@ -248,13 +229,9 @@ let count = (Rlist.len (items)) in
 let value = 
 (Builtin_arguments.at arguments 0) in
 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 270) *)
 let from = (Value_rules.relative_index (
 (Builtin_arguments.at arguments 1)) (count) (0)) in
 
-(* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 271) *)
-
-(* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 271) *)
 let to_ = (Value_rules.relative_index (
 (Builtin_arguments.at arguments 2)) (count) (count)) in
 let filled = (Rlist.map_with_index (items) ((fun item position ->
@@ -273,7 +250,6 @@ let depth = (match (Builtin_arguments.at arguments 0) with
 end)
 else (begin
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 290) *)
 (match (F64.to_u64_try ((F64.div_trunc_by (levels) (1.0)))) with Ok value -> value | Error _ -> 0)
 end)))
 | Heap.Number (_) -> (0)
@@ -284,18 +260,13 @@ end)
 let items = (items_in ((machine : Value_rules.machine).store) (id)) in
 let count = (Heap.Items.count items) in
 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 300) *)
 let from = (Value_rules.relative_index (
 (Builtin_arguments.at arguments 0)) (count) (0)) in
 
-(* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 301) *)
-
-(* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 301) *)
 let to_ = (Value_rules.relative_index (
 (Builtin_arguments.at arguments 1)) (count) (count)) in
 let cut = (if (U64.is_gt (to_) (from)) then (begin
 (Heap.Items.listed_range (items) ~start:(from) ~len:(
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 303) *)
 (U64.minus (to_) (from))))
 end)
 else (begin
@@ -310,13 +281,10 @@ begin
 let out = (match argument with
 | Heap.Reference (other) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (other)) with
 | Heap.Array (more) -> (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 314) *)
 (Rlist.concat (out) (Heap.Items.listed more)))
 | _ -> (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 315) *)
 (Rlist.append (out) (argument)))))
 | _ -> (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 317) *)
 (Rlist.append (out) (argument)))) in
 out
 end) out ((Builtin_arguments.to_values arguments)) in
@@ -329,12 +297,9 @@ let k = ((Rlist.len (items))) in
 let rec loop_1 k reversed' =
 (if (U64.is_gt (k) (0)) then (begin
 let reversed' = (Rlist.append (reversed') (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 327) *)
 (match (Rlist.get (items) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 327) *)
 (U64.minus (k) (1)))) with Ok value -> value | Error _ -> (Crash.crash "ArrayRules.array_method: inside the items")))) in
 let k = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 328) *)
 (U64.minus (k) (1)) in
 (loop_1 (k) (reversed'))
 end)

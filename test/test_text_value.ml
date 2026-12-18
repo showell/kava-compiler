@@ -1,8 +1,3 @@
-(* Text_value (vm/text_value.ml), the VM's string value: each case states a
-   rule of the module beside its near miss, the expected answers written by
-   hand or by OCaml's own string functions (String.compare, Rstr.find),
-   never by the module itself. *)
-
 module T = Text_value
 
 let failures = ref 0
@@ -19,15 +14,11 @@ let text_is what t expected = check (Printf.sprintf "%s reads %S" what expected)
 
 let raises_invalid_argument f = match f () with _ -> false | exception Invalid_argument _ -> true
 
-(* A text of the given bytes made by appending, so it is stored, not a
-   literal: "" then each byte one at a time. *)
 let stored s =
   let t = ref T.empty in
   String.iter (fun c -> t := T.appended !t (T.of_string (String.make 1 c))) s;
   !t
 
-(* The versions: the newest appended in place, an older one branched off,
-   two holders of one value. *)
 let () =
   let s = T.appended (T.of_string "ab") (T.of_string "c") in
   let newest = T.appended s (T.of_string "d") in
@@ -49,8 +40,6 @@ let () =
   text_is "an append to the first holder's newest" again "abcde1!";
   text_is "the second holder's text after it" two "abcde2"
 
-(* An append of "" or onto "" is the other value itself; the near miss, an
-   append of one byte, is a new value. *)
 let () =
   let s = stored "xyz" in
   check "s + \"\" is s" (T.appended s T.empty == s);
@@ -59,8 +48,6 @@ let () =
   check "s + \"q\" is a new value (near miss)" (not (T.appended s (T.of_string "q") == s));
   text_is "s after s + \"q\"" s "xyz"
 
-(* Growth across a capacity: every prefix kept, appended one piece at a
-   time with pieces of 1 to 4 bytes, reads its own text after the last. *)
 let () =
   let pieces = [| "a"; "\xc3\xa9"; "\xe2\x82\xac"; "\xf0\x9f\x98\x80" |] in
   let expected = Buffer.create 4096 in
@@ -78,8 +65,6 @@ let () =
   check "multibyte pieces make it non-ASCII" (not (T.is_ascii !t));
   check "ASCII pieces keep it ASCII (near miss)" (T.is_ascii (stored "plain"))
 
-(* The ASCII flag's boundary: 127 is ASCII, 128 is not; and an append's
-   flag is both sides'. *)
 let () =
   check "byte 127 is ASCII" (T.is_ascii (T.of_string "\x7f"));
   check "byte 128 is not ASCII" (not (T.is_ascii (T.of_string "\xc2\x80")));
@@ -87,7 +72,6 @@ let () =
   check "ASCII + non-ASCII is not ASCII" (not (T.is_ascii (T.appended (stored "ab") (T.of_string "\xc3\xa9"))));
   check "ASCII + ASCII is ASCII" (T.is_ascii (T.appended (stored "ab") (T.of_string "cd")))
 
-(* byte_at at both ends and one past each. *)
 let () =
   let t = stored "a\xc3\xa9" in
   check "byte 0" (T.byte_at t 0 = 97);
@@ -101,7 +85,6 @@ let () =
      ignore longer;
      raises_invalid_argument (fun () -> T.byte_at t 3))
 
-(* equal across stores and on one store, and its near misses. *)
 let () =
   let a = stored "hello" and b = T.of_string "hello" in
   check "a stored and a literal text with the same bytes are equal" (T.equal a b);
@@ -114,8 +97,6 @@ let () =
   check "polymorphic = on two texts raises" (raises_invalid_argument (fun () -> a = b));
   check "polymorphic <> on two texts raises" (raises_invalid_argument (fun () -> a <> b))
 
-(* of_ascii_byte: every ASCII byte's one-byte text, shared; 128 and -1 are
-   refused. *)
 let () =
   check "of_ascii_byte gives each ASCII byte's text"
     (List.for_all (fun byte -> T.to_string (T.of_ascii_byte byte) = String.make 1 (Char.chr byte)) (List.init 128 Fun.id));
@@ -128,8 +109,6 @@ let sign n = if n < 0 then -1 else if n > 0 then 1 else 0
 
 let samples = [ ""; "a"; "ab"; "abc"; "b"; "B"; "\x7f"; "\xc2\x80"; "\xc3\xa9"; "a\xc3\xa9"; "\xf0\x9f\x98\x80"; "\xe2\x82\xac"; "aa"; "a\x00" ]
 
-(* compare_bytes against String.compare on every pair, each side literal
-   and stored; and two prefixes of one store. *)
 let () =
   List.iter
     (fun x ->
@@ -148,8 +127,6 @@ let () =
   check "a shorter prefix on one store orders first" (T.compare_bytes short long < 0);
   check "a longer prefix on one store orders after" (T.compare_bytes long short > 0)
 
-(* sub: the bytes asked for, both ends; a cut inside a character raises,
-   and the near miss, a cut between characters, does not. *)
 let () =
   let t = stored "a\xc3\xa9b" in
   text_is "sub from 0, 1 byte" (T.sub t ~start_byte:0 ~length_in_bytes:1) "a";
@@ -168,8 +145,6 @@ let () =
   check "a sub past a stored value's length raises, though its store holds the bytes"
     (raises_invalid_argument (fun () -> T.sub t ~start_byte:3 ~length_in_bytes:2))
 
-(* byte_index_from against Rstr.find on every text, phrase and start of a
-   set; last_byte_index against a search from the end, written here. *)
 let () =
   let texts = [ ""; "a"; "a,b,,c"; "aaa"; "\xc3\xa9a\xc3\xa9"; "abcabc" ] in
   let phrases = [ ""; "a"; ","; ",,"; "aa"; "\xc3\xa9"; "abc"; "zzzzzzz" ] in
@@ -190,7 +165,6 @@ let () =
         phrases)
     texts
 
-(* starts_with and ends_with at their boundaries. *)
 let () =
   let t = stored "abc" in
   check "starts with itself" (T.starts_with t ~prefix:(T.of_string "abc"));
@@ -202,7 +176,6 @@ let () =
   check "does not end with \"ab\" (near miss)" (not (T.ends_with t ~suffix:(T.of_string "ab")));
   check "does not end with a longer text" (not (T.ends_with t ~suffix:(T.of_string "zabc")))
 
-(* characters: each 1- to 4-byte sequence whole, in order. *)
 let () =
   let read t = List.map T.to_string (Roc.Rlist.to_list (T.characters t)) in
   check "the characters of 1- to 4-byte sequences"
@@ -210,9 +183,6 @@ let () =
   check "the empty text has no characters" (read T.empty = []);
   check "one byte, one character" (read (T.of_string "q") = [ "q" ])
 
-(* A random walk of appends among 32 holders, each held to a model string:
-   appends of a holder onto another, onto itself, of "" and onto "", with
-   pieces of 1 to 4 bytes, every holder read after every step. *)
 let () =
   Random.init 2026;
   let pieces = [| ""; "x"; "yz"; "\xc3\xa9"; "\xe2\x82\xac"; "\xf0\x9f\x98\x80" |] in
@@ -232,7 +202,6 @@ let () =
      | _ ->
        holders.(target) <- T.empty;
        models.(target) <- "");
-    (* Appends of two holders double a text; past 4096 bytes, start again. *)
     if String.length models.(target) > 4096 then begin
       holders.(target) <- T.empty;
       models.(target) <- ""
@@ -244,8 +213,6 @@ let () =
   check "every holder reads as its model at the end"
     (Array.for_all2 (fun t m -> T.to_string t = m && T.equal t (T.of_string m)) holders models)
 
-(* A start in the UTF-16 index is a signed 32-bit int: both sides of each
-   end, natively (63 bits), where an int can pass it. *)
 let () =
   check "int32_holds 0 and 2^31 - 1" (T.int32_holds 0 && T.int32_holds 2_147_483_647);
   check "near miss: not int32_holds 2^31" (not (T.int32_holds 2_147_483_648));

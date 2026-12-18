@@ -1,24 +1,5 @@
-(* The one allow-list of what the lowering compiles (the wasm design's 3.2,
-   M3): each form it lowers has an arm here, and every other form falls to
-   a refusal that names it. Lower trusts this walk: a form it meets that
-   isn't listed is its caller's bug. W3's slice: numbers, integers and
-   booleans in locals, globals and parameters; their operators; if, while,
-   do, for, break and continue; top-level functions and their calls;
-   Math's instruction methods; console.log of those values and of string
-   literals; kava's conversions that keep their value (toNumber, and
-   toI32 or toI64 of an integer that fits). W4 added the traps' checks,
-   W5 strings. W6: arrays of every kind of value (literals with a typed
-   place, or whose items name their type; index reads and stores; length,
-   push and a string[]'s join; for-of) and objects (literals, field reads,
-   writes and steps); printing either, another method of an array, and an
-   empty `[]` with no type kava proves ("type it", the design's 3.5) are
-   refused by name. *)
-
 open Ast
 
-(* What a refusal says of the program: a form this backend doesn't
-   compile yet, or a module with exports breaking the page contract
-   (Lower_exports.page_checked), which no later work compiles. *)
 type kind = Lowering_gap | Page_contract
 
 type refusal = { what : string; position : Lexer.source_position option; kind : kind }
@@ -27,8 +8,6 @@ exception Refused of refusal
 
 let supported = "W6 compiles numbers, integers, booleans, strings, arrays, objects, Maps and Sets, if, loops, switch, functions, Math's instructions and console.log"
 
-(* What a page's call may do (Lower_exports' contract), the page contract
-   refusal's second half. *)
 let page_allows =
   "a page's call may make values for its own use and write items in place; only `_start` keeps values in globals, and only a keep export grows an array the page passed"
 
@@ -44,12 +23,8 @@ let math_methods = [ "floor"; "ceil"; "round"; "trunc"; "abs"; "sqrt"; "fround";
 
 let binary_name = function
   | Power -> Some "the operator `**`"
-  | _ -> None  (* the arithmetic, comparing and bitwise (Node_kinds.is_bitwise) operators are lowered *)
+  | _ -> None
 
-(* Whether a kind's values are lowered: an array's only where its items
-   have a layout (Item_layout). *)
-(* An object's answer is read once per fields list (Value_kind.Fields_memo's
-   reason): a width-n record used n times cost n^2. *)
 let fields_lowered : bool Value_kind.Fields_memo.t = Value_kind.Fields_memo.create 16
 
 let rec is_lowered_kind (kind : Value_kind.t) : bool =
@@ -64,13 +39,10 @@ let rec is_lowered_kind (kind : Value_kind.t) : bool =
           let lowered = List.for_all (fun (_, field) -> is_lowered_shape field) fields in
           Value_kind.Fields_memo.replace fields_lowered fields lowered;
           lowered)
-  (* A Map's values are kept as an array's items are (Maps_runtime). *)
   | Map (_, value) -> Item_layout.of_item value <> None && is_lowered_shape value
   | Set _ -> true
   | Number | Integer | Boolean | Text -> true
 
-(* A union in [kind] whose variants give one field name two types, which
-   its union record can't hold (Union_facts.record_fields). *)
 let union_conflict (kind : Value_kind.t option) : string option =
   let of_fields fields = Option.bind (Union_facts.record_union fields) Union_facts.slot_conflict in
   match kind with
@@ -88,21 +60,11 @@ let kind_named facts binding position =
   | Some kind -> if not (is_lowered_kind kind) then array_kind_refused ~kind position
   | None -> refuse "a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set" position
 
-(* The items' shape of the array [e], whose items have a layout, or the
-   refusal [what]. *)
 let lowered_items facts (e : expression) ~what position =
   match Node_kinds.natural facts e with
   | Some (Array item as kind) -> if is_lowered_kind kind then item else array_kind_refused position
   | _ -> refuse what position
 
-(* Whether [e] goes where Lower.known puts a value of [wanted], the one
-   rule of how a value meets its place: of that kind, an integer where a
-   number is wanted (widened exactly), a bare number literal (no kind of
-   its own, Node_kinds.natural) where either is wanted, or another node of
-   no kind of its own (an object literal), which takes its place's.
-   Untyped code reaches here with any kind (`~true`, `"7" | 0`,
-   `"abcd".slice("1", 4)`): refused by [what], never kava's bug in the
-   lowering. *)
 let is_numeric (kind : Value_kind.t) : bool = match kind with Number | Integer -> true | Boolean | Text | Array _ | Object _ | Map _ | Set _ -> false
 
 let rec is_bare_number (e : expression) : bool =
@@ -122,11 +84,6 @@ let operand_wanted facts (e : expression) ~(wanted : Value_kind.t) ~what positio
 
 let numeric_operand facts e ~what position = operand_wanted facts e ~wanted:Number ~what position
 
-(* The methods the lowering compiles, by their receiver: the one list of
-   each, which expression's arms ask first (a name off its list is refused
-   before its arity is read), and compiled_methods, every one of them, which
-   a test holds Receiver_writes to: every method compiled has an answer for
-   what it writes into its receiver. *)
 let array_methods = [ "push"; "unshift"; "join"; "slice"; "sort"; "lastIndexOf" ]
 let text_methods = Long_lists.append [ "slice"; "charCodeAt"; "indexOf"; "includes" ] String_methods.keys
 let compiled_methods = Long_lists.append array_methods (Long_lists.append text_methods Map_forms.method_names)
@@ -141,22 +98,16 @@ let text_method_text key count =
     "the string method `%s` of %d arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)"
     key count
 
-(* [own] is the current function's bindings; a name is its own, a
-   top-level value, or (as a callee only) a top-level function. *)
 let rec expression facts own ~at (e : expression) =
   match Map_forms.form ~kind_of:(Node_kinds.natural facts) e with
   | Some form -> collection_form facts own ~at e form
   | None -> plain_expression facts own ~at e
 
-(* A Map's or a Set's call or size (Map_forms.form). *)
 and collection_form facts own ~at (e : expression) (form : Map_forms.form) =
   let place = match e with Call { position; _ } | Member { position; _ } -> Some position | _ -> at in
   match form with
   | Iterator _ -> refuse "a Map's keys(), values() or entries() anywhere but a for-of's head" place
   | Method c -> (
-      (* A Map's get, set, has and delete, a Set's add, has and delete: the
-         collection, its key at the key's kind and set's value at the
-         values', as Lower_maps takes them. *)
       expression facts own ~at c.receiver;
       if not (is_lowered_kind c.collection) then array_kind_refused (Some c.position);
       expression facts own ~at c.key;
@@ -169,7 +120,6 @@ and collection_form facts own ~at (e : expression) (form : Map_forms.form) =
       | None, _ | Some _, None -> ())
   | Size receiver -> expression facts own ~at receiver
   | Unwritten_method (("keys" | "values" | "entries") as name) ->
-      (* Only a Map's walks are written in place (Map_forms.map_iterator). *)
       refuse (Printf.sprintf "a Set's `%s()` (walk the Set itself: `for (const x of s)`)" name) place
   | Unwritten_method name ->
       refuse
@@ -204,8 +154,6 @@ and plain_expression facts own ~at (e : expression) =
       | Some name -> refuse name (Some position)
       | None ->
           if Map_forms.is_made left || Map_forms.is_made right then refuse "a Map or a Set made as an operand" (Some position);
-          (* A union's tag beside a written tag: the read's receiver, then
-             the two numbers (Union_facts.compared_tag_receiver). *)
           let walked side =
             match Union_facts.compared_tag_receiver ~operator ~tag_union:(Node_kinds.tag_read_union facts) left right side with
             | Some receiver -> object_read facts own ~at receiver (Some position)
@@ -223,9 +171,6 @@ and plain_expression facts own ~at (e : expression) =
           in
           if (is_boxed left || is_boxed right) && operator <> Strict_equal && operator <> Strict_not_equal then
             refuse "an array, an object, a Map or a Set as an operand of anything but `===` or `!==`" (Some position);
-          (* An operator's operands as Lower takes them: a bitwise one's
-             integers; an arithmetic one's numbers or integers, but for `+`
-             beside a string (Node_kinds.natural's concatenation rule). *)
           let is_text side : bool = Node_kinds.natural facts side = Some Value_kind.Text in
           if Node_kinds.is_bitwise operator then
             List.iter
@@ -244,17 +189,12 @@ and plain_expression facts own ~at (e : expression) =
 
   | Conditional (test, yes, no) ->
       List.iter (expression facts own ~at) [ test; yes; no ];
-      (* Its arms of one kind, or numbers and integers (Node_kinds.natural's
-         either rule). *)
       (match Node_kinds.arm_kind facts yes, Node_kinds.arm_kind facts no with
        | Some a, Some b when not (Value_kind.equal a b) && not (is_numeric a && is_numeric b) ->
            refuse "a conditional whose arms are values of different kinds" at
        | Some k, None when is_bare_number no && not (is_numeric k) -> refuse "a conditional whose arms are values of different kinds" at
        | None, Some k when is_bare_number yes && not (is_numeric k) -> refuse "a conditional whose arms are values of different kinds" at
        | _ -> ())
-  (* `new Array(n).fill(v)` (Typing_walk.array_filled): made here when its
-     items are scalars, laid out in place (Item_layout); any other is
-     refused by name. *)
   | Call { callee = Member { receiver = New (Name ("Array", Global _, _), [ Single length ], _); key = "fill"; _ }; arguments = [ Single filler ]; position; _ } -> (
       expression facts own ~at length;
       expression facts own ~at filler;
@@ -264,8 +204,6 @@ and plain_expression facts own ~at (e : expression) =
   | Call { callee = Name (_, Local { binding; _ }, _); arguments; position; _ }
     when Program_facts.Binding_table.mem facts.functions binding ->
       arguments_checked facts own ~at:(Some position) arguments;
-      (* Each argument at its parameter's kind (JavaScript drops one past
-         the parameters; kava's rule holds a missing one). *)
       let f = snd (Program_facts.Binding_table.find facts.functions binding) in
       let kinds = Program_facts.parameter_kinds f in
       if List.length arguments > List.length f.definition.parameters.names then
@@ -278,7 +216,6 @@ and plain_expression facts own ~at (e : expression) =
           | _ -> ())
         arguments
   | Call { callee = Member { receiver = Name ("Math", Global _, _); key; _ }; arguments; position; _ } ->
-      (* kava's arity rule holds each method's count of arguments. *)
       if not (List.mem key math_methods) then refuse (Printf.sprintf "`Math.%s`" key) (Some position);
       arguments_checked facts own ~at:(Some position) arguments;
       numeric_arguments facts arguments ~what:(Printf.sprintf "`Math.%s` of a value that is not a number or an integer" key) (Some position)
@@ -304,15 +241,12 @@ and plain_expression facts own ~at (e : expression) =
           numeric_operand facts n ~what:"`String` of a value that is not a number or an integer" (Some position)
       | None -> invalid_arg "Lower_refusals: a conversion recognised, then not")
   | Member { receiver = Name ("process", (Global _ | Undeclared), _); key = "argv"; position; _ } ->
-      (* A page supplies no arguments, nor the imports that read them (Module_imports). *)
       if Program_facts.is_exported facts then refuse "process.argv in a module with exports (a page passes no arguments)" (Some position)
   | Member { receiver = Name ("Math", Global _, _); key = "PI" | "E"; _ } -> ()
   | Call { callee = Member { receiver; key; position = member_at; _ }; arguments; position; _ }
     when (match Node_kinds.natural facts receiver with Some (Array _) -> true | _ -> false) ->
       let item = lowered_items facts receiver ~what:"" (Some member_at) in
       expression facts own ~at receiver;
-      (* Typing keeps no answer's shape for a method of an array written
-         with no typed place (`["a"].join(",")`): refused until it does. *)
       (match receiver with
        | Array_lit (_, at_bracket)
          when not (Typing_facts.Site_map.mem { operation = Array_literal; position = at_bracket } facts.typing.operation_shapes) ->
@@ -336,14 +270,11 @@ and plain_expression facts own ~at (e : expression) =
       let count = List.length arguments in
       if not (List.mem key text_methods) then refuse (text_method_text key count) (Some member_at);
       (match key with
-       | "slice" when count = 2 -> ()  (* kava's arity rule asks both ends *)
+       | "slice" when count = 2 -> ()
        | ("charCodeAt" | "indexOf" | "includes") when count = 1 -> ()
        | _ when (match String_methods.arguments_of_key key with Some kinds -> List.length kinds = count | None -> false) -> ()
        | _ -> refuse (text_method_text key count) (Some member_at));
       arguments_checked facts own ~at:(Some position) arguments;
-      (* Each argument at the kind Lower takes it: String_methods' by
-         arguments_of_key (a number or an integer, or a string); indexOf's
-         and includes' a string; slice's ends and charCodeAt's place numbers. *)
       let text_wanted a = operand_wanted facts a ~wanted:Value_kind.Text ~what:(Printf.sprintf "`%s` of a value that is not a string" key) (Some member_at) in
       let numbers_wanted given = numeric_arguments facts given ~what:(Printf.sprintf "the string method `%s` of a value that is not a number or an integer" key) (Some member_at) in
       (match String_methods.arguments_of_key key with
@@ -379,7 +310,6 @@ and plain_expression facts own ~at (e : expression) =
         (function
           | Single item -> expression facts own ~at:(Some position) item
           | Spread (operand, p) ->
-              (* A spread of an array of the literal's own kind (Array_methods' extended). *)
               expression facts own ~at:(Some p) operand;
               if Node_kinds.natural facts operand <> Node_kinds.natural facts e then
                 refuse "a spread in an array of anything but an array of the literal's own type" (Some p))
@@ -412,24 +342,18 @@ and plain_expression facts own ~at (e : expression) =
   | Chain _ -> refuse "an optional chain" at
   | Function f -> refuse "a function value (closures come later)" (Some f.position)
   | Destructure (_, _, position) -> refuse "a destructuring" (Some position)
-  (* `new Map()` takes its typed place's kind (typing keeps none at the
-     `new`): a declaration's (kind_named), a parameter's, a result's
-     (operand_wanted), a field's, an item's or a Map's value's; any other
-     place is refused where it is met. *)
   | New _ when Map_forms.is_made e -> ()
   | New (_, _, position) when Map_forms.is_made_with_source e -> refuse "a Map or a Set made from items (`new Set(xs)`)" (Some position)
   | New (_, _, position) -> refuse "`new` (classes come at W9)" (Some position)
   | Instance _ -> refuse "a class instance (classes come at W9)" at
   | Instance_of (_, _, _, position) -> refuse "`instanceof`" (Some position)
 
-(* `o.k`'s object: one whose kind the lowering knows. *)
 and object_read facts own ~at receiver position =
   expression facts own ~at receiver;
   match Node_kinds.natural facts receiver with
   | Some (Object _ as kind) -> if not (is_lowered_kind kind) then array_kind_refused ~kind position
   | _ -> refuse "a property read" position
 
-(* `a[i] = v`: the array, its index and the value, each walked. *)
 and item_stored facts own ~at ~receiver ~key ~value ~bracket_at =
   ignore (lowered_items facts receiver ~what:"an item stored into anything but an array" (Some bracket_at));
   expression facts own ~at receiver;
@@ -446,8 +370,6 @@ and arguments_checked facts own ~at arguments =
       | Spread (_, position) -> refuse "a spread argument" (Some position))
     arguments
 
-(* An expression in a statement's place: also an assignment or a step of a
-   name, and console.log. *)
 let statement_expression facts own ~at (e : expression) =
   match e with
   | Assign { target = To_name (_, Local { binding; _ }, _) as target; operator; value; position; _ } -> (
@@ -474,7 +396,6 @@ let statement_expression facts own ~at (e : expression) =
   | Call { callee = Member { receiver; key = "sort"; position = member_at; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }
     when Program_facts.is_comparator facts binding -> (
       expression facts own ~at receiver;
-      (* Sort_runtime moves 8-byte items: every array's but a boolean[]'s. *)
       match Node_kinds.natural facts receiver with
       | Some (Array item as kind) when is_lowered_kind kind && item <> Kava_types.Boolean -> ()
       | _ -> refuse "a sort of anything but an array of numbers, integers, strings, arrays or objects" (Some member_at))
@@ -495,7 +416,6 @@ let statement_expression facts own ~at (e : expression) =
   | New (_, _, position) when Map_forms.is_made e -> refuse "a Map or a Set made and dropped" (Some position)
   | _ -> expression facts own ~at e
 
-
 let rec statement facts own ~result ~top ~at (s : statement) =
   match s with
   | For_of ({ iterable; _ } as loop) -> (
@@ -504,9 +424,6 @@ let rec statement facts own ~result ~top ~at (s : statement) =
       | None -> plain_statement facts own ~result ~top ~at s)
   | _ -> plain_statement facts own ~result ~top ~at s
 
-(* A Map's keys, values or entries, a Set's items, walked in place
-   (Lower_maps): the collection walked once, its names its key's and
-   value's kinds. *)
 and collection_walk facts own ~result ~at ({ pattern; body; position; _ } : for_of_loop) (walk : Map_forms.walk) collection =
       expression facts own ~at collection;
       (match Node_kinds.natural facts collection with
@@ -534,13 +451,10 @@ and plain_statement facts own ~result ~top ~at (s : statement) =
           match d.pattern, d.init with
           | Leaf (To_name (name, Local _, position)), Some (Array_lit ([], _) as init)
             when Node_kinds.natural facts init = None ->
-              (* The wasm design's 3.5 (b): the language decides what is typed,
-                 and an empty `[]` with no typed place has no item type. *)
               refuse (Printf.sprintf "`%s` has no type kava proves: type it (`%s: T[]`, T the type its items hold)" name name)
                 (Some position)
           | Leaf (To_name (name, Local { binding; _ }, position)), Some init
             when Map_forms.is_made init && Program_facts.binding_kind facts binding = None ->
-              (* As an empty `[]`'s: the language decides what is typed. *)
               refuse (Printf.sprintf "`%s` has no type kava proves: type it (`%s: Map<K, V>` or `%s: Set<T>`)" name name name)
                 (Some position)
           | Leaf (To_name (_, Local { binding; _ }, position)), Some init ->
@@ -572,9 +486,6 @@ and plain_statement facts own ~result ~top ~at (s : statement) =
       Option.iter (statement_expression facts own ~at) update;
       statement facts own ~result ~top:false ~at body
   | Block_statement { statements; _ } -> List.iter (statement facts own ~result ~top:false ~at) statements
-  (* A value returned at its function's result kind, as Lower returns it;
-     a function with no result type returns none (`function f() { return 1;
-     }` is untyped code kava leaves to JavaScript). *)
   | Return Undefined -> if result <> None then refuse "a `return` with no value from a function with a result type" at
   | Return e -> (
       expression facts own ~at e;
@@ -628,19 +539,6 @@ and function_checked facts (f : declared_function) =
   List.iter (statement facts own ~result ~top:false ~at) f.statements;
   if f.captures then refuse "a function a closure captures" at
 
-(* A sort's comparator, and every function it calls, held to reading (the
-   comparators' allow-list): it reads its two items, its own locals and
-   top-level numbers, integers, booleans and strings, calls the program's
-   functions (each held the same), Math's methods, the conversions and a
-   string's charCodeAt, indexOf and includes, and writes only its own
-   locals; every form is listed, and each other one is refused by name.
-   So a comparator neither prints, allocates, sorts, writes
-   anything another call could read, nor names the array being sorted (a
-   variable of the function around the sort, or a top-level array or
-   record): the order of its calls is never seen but through its answers
-   and its traps. Each comparator's own bindings are its own table, built
-   as function_checked builds one. Every other form is left to the walk
-   of each function, which refuses it by its own name. *)
 and comparator_checked facts (comparator : declared_function) =
   let refused what position =
     refuse
@@ -731,12 +629,6 @@ and comparator_checked facts (comparator : declared_function) =
   in
   function_read comparator
 
-(* A trap kind Lower_traps doesn't check yet, by name. No text here can be
-   reached today: each kind's operation is refused earlier, by its own form
-   (a Map's `get` as a call, `**` as an operator, Math.abs of an integer as
-   Math of an integer), and the walk's refusals come before the
-   traps'. They stay as the allow-list's other side, for when those forms
-   are lowered. *)
 let trap_named (trap : Trap.t) =
   match trap.operation with
   | Integer_trap (Powered, _) -> "an integer's `**` and its trap"
@@ -744,9 +636,6 @@ let trap_named (trap : Trap.t) =
   | Item_trap (Indexed | Stored | Missing) | Made_length | Kept _ ->
       "a trap the lowering checks (a bug in Lower_traps.is_lowered)"
 
-(* The program's first refusal in written order, then its first trap of
-   a kind Lower_traps doesn't check yet (Lower_traps.is_lowered, the one
-   allow-list); or Ok. *)
 let check (facts : Program_facts.t) (program : program) (traps : Trap.t list) : (unit, refusal) result =
   match
     let own = Program_facts.Binding_table.create 16 in

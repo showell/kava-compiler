@@ -1,7 +1,3 @@
-(* An untyped local: its first value's type, the writes held to it, and a
-   typed value kept in an untyped place refused. Roc oracle:
-   KavaTypingLocals. Texts are Typing_texts'. *)
-
 val numeric_shape : Known.known -> Kava_types.shape option
 val literal_written :
   Typing_state.t ->

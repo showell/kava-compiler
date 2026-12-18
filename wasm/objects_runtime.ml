@@ -1,18 +1,3 @@
-(* The runtime's plain objects: Objects.roc's two routines, ported from
-   roc-js-interpreter's wasm/roc/Objects.roc and held byte for byte by
-   runtime.txt, with one departure: every block they ask is a power of two,
-   so a freed one is taken again (the seed's 112-byte object was filed under
-   64's and never taken again), and new takes the bytes to ask for every
-   key's entry (asked_for_entries), as the lowering knows each object's
-   keys; the record keeps no table. An object is js-x86's: a block whose header holds
-   the kind code 4 (Object) and the bytes asked, then the record
-   (Memory_layout's object_record_bytes), then room for its entries.
-   A value that is one is NaN-boxed with the tag 0xFFFC and the record's
-   address. A full object grows its entries to an Entries block (kind 5)
-   of twice its capacity; the old block is freed when the module frees and
-   it is a block of its own. No lowered code grows one today (new makes
-   room for every key), so grow is a stub in every module. *)
-
 open Runtime_instr
 open Numeric_op
 
@@ -25,19 +10,11 @@ let header = Memory_layout.heap_header_bytes
 
 let store_record_word offset = store Memory_access.I64_store ~align:3 ~offset
 
-(* The bytes a new object's block asks past its header, for room for
-   [entries] entries: its block the least power of two holding the header,
-   the record and the entries, so its free files it under the class
-   allocate takes it from. The lowering knows every object's keys, so it
-   asks this of new at compile time and never grows one. *)
 let asked_for_entries entries =
   let needed = header + Memory_layout.object_record_bytes + (entries * Memory_layout.entry_bytes) in
   let rec least_power_of_two k = if k >= needed then k else least_power_of_two (2 * k) in
   least_power_of_two 1 - header
 
-(* new(asked): the block's header, then the record: no keys, its capacity
-   all the room past the record, the entries just past it. [asked] is
-   asked_for_entries' answer. *)
 let new_instructions allocate =
   let asked = 0 and block_local = 1 and record = 2 in
   let stored offset value = instructions [ [ local_get record ]; value; [ store_record_word offset ] ] in
@@ -54,11 +31,6 @@ let new_instructions allocate =
     [ local_get record; num I64_extend_i32_u; i64_const tag_bits; num I64_or ];
   ]
 
-(* grow(record): an Entries block of the least power of two holding twice
-   the entries and its header (Arrays_runtime.class_payload_instructions, so
-   its free files it under the class allocate takes it from), the full
-   entries copied in, its address and the doubled capacity stored. The old
-   block, when it is one of its own, is freed by its header's bytes. *)
 let grow_instructions ~allocate ~free =
   let record = 0 and room = 1 and asked = 2 and entries = 3 and old = 4 in
   instructions [

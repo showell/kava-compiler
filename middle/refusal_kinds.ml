@@ -1,5 +1,3 @@
-(* A refusal's kind: refusal_kinds.mli says what it is. *)
-
 type kind = Fact_left_out | Unbuilt | Wrong
 
 let said kind why =

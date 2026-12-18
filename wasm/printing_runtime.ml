@@ -1,10 +1,3 @@
-(* The runtime's printing through WASI: Printing.roc's own twelve routines,
-   ported line for line from roc-js-interpreter's wasm/roc/Printing.roc and
-   held byte for byte by runtime.txt. Every module imports
-   wasi_snapshot_preview1's fd_write (function 0) and proc_exit (function
-   1); write_all writes to file 1 itself, numbers by NumberText's
-   number_text, booleans from the area's "falsetrue". *)
-
 open Runtime_instr
 open Numeric_op
 
@@ -13,9 +6,6 @@ let word_place = (2, 0)
 let i32_store_word = let align, offset = word_place in store Memory_access.I32_store ~align ~offset
 let i32_load_word = let align, offset = word_place in load Memory_access.I32_load ~align ~offset
 
-(* The bytes at local 0, local 1's count of them, to [file], fd_write again
-   for what a short write left, trapping on an error; [wrote] the local the
-   count each write answers goes in. *)
 let file_written ~area ~file ~wrote =
   let address = 0 and count = 1 in
   let iovec = i32_const area in
@@ -32,8 +22,6 @@ let file_written ~area ~file ~wrote =
       Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
   ]
 
-(* A number printed, then its separator: -0 as `-0`, any other by
-   number_text into the area's buffer. *)
 let number_printed_instructions ~write_all ~number_text ~area ~separator =
   let buffer = i32_const (area + Memory_layout.buffer_offset) in
   let minus_zero = i32_const (area + Memory_layout.minus_zero_offset) in
@@ -44,18 +32,11 @@ let number_printed_instructions ~write_all ~number_text ~area ~separator =
     [ i32_const separator; i32_const 1; call write_all ];
   ]
 
-(* A boolean printed, then its separator. A boolean's i32 is 0 or 1, so
-   "falsetrue" gives its text: false from the start, 5 bytes, or true 5
-   bytes on, 4 bytes. *)
 let boolean_printed_instructions ~write_all ~area ~separator =
   [ i32_const (area + Memory_layout.booleans_offset); local_get 0; i32_const 5; num I32_mul;
     num I32_add; i32_const 5; local_get 0; num I32_sub; call write_all;
     i32_const separator; i32_const 1; call write_all ]
 
-(* The trap routine's body: each text to file 2 by file_written's loop on its
-   parameters 0 and 1 (local 6 the count each write answers), the value's
-   text from number_text into the area's buffer and the text after it
-   where parameter 3 is 1, a newline, then proc_exit(1) (import 1). *)
 let trap_instructions ~area ~number_text =
   let buffer = i32_const (area + Memory_layout.buffer_offset) in
   let written = file_written ~area ~file:2 ~wrote:6 in
@@ -71,9 +52,6 @@ let trap_instructions ~area ~number_text =
     [ i32_const 1; call 1; Wasm_instr.Unreachable ];
   ]
 
-(* Printing.roc's own routines that this module writes, by name; Runtime
-   places each at its offset (the remainder is Remainder's, and
-   NumberText's five are W2c's). *)
 type routines = {
   write_all : Runtime_routine.t;
   number_print : Runtime_routine.t;
@@ -83,8 +61,6 @@ type routines = {
   trap : Runtime_routine.t;
 }
 
-(* The routines, given the area's address and the function indexes of
-   write_all and number_text. *)
 let routines ~area ~write_all ~number_text =
   let number separator : Runtime_routine.t = {
     signature = { parameters = [ F64 ]; results = [] };

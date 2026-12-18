@@ -1,15 +1,9 @@
-(* Which record types are values: value_records.mli says what they are. *)
-
 open Ast
 module B = Program_facts.Binding_table
 module Nodes = Program_facts.Node_table
 
 let widest = 16
 
-(* Where an expression of a record type sits: the parent form that uses it,
-   the allow-list of value_records.mli's rule 3. *)
-(* A record's fields list, by its physical identity (typing hands a named
-   type's one value to its every use), as Record_layout keys its own. *)
 module Fields_memo = Hashtbl.Make (struct
   type t = (string * Kava_types.shape) list
   let equal = ( == )
@@ -17,32 +11,32 @@ module Fields_memo = Hashtbl.Make (struct
 end)
 
 type place =
-  | Bound of Binding.t  (* a declaration's value, or an assignment's to a name *)
-  | Argument of Binding.t * int  (* an argument of a program function, by its number *)
-  | Returned of Binding.t  (* a `return`'s value, in that function *)
-  | Held of Value_kind.t option  (* a place that holds an object (a field of a reference record), its kind *)
-  | Held_item of Value_kind.t option  (* an array's item (a store, a push, an array literal's), the items' kind: slots where the array is inline *)
-  | Field_of of expression * string  (* a field's value in that record literal *)
-  | Receiver  (* the receiver of a field read *)
-  | Arm_of of expression  (* an arm of that conditional *)
-  | Whole_statement  (* an assignment or a store that is a whole statement: its value unused *)
+  | Bound of Binding.t
+  | Argument of Binding.t * int
+  | Returned of Binding.t
+  | Held of Value_kind.t option
+  | Held_item of Value_kind.t option
+  | Field_of of expression * string
+  | Receiver
+  | Arm_of of expression
+  | Whole_statement
 
 type t = {
-  facts : Program_facts.t option;  (* None: [none] *)
+  facts : Program_facts.t option;
   places : place Nodes.t;
   kinds : Value_kind.t option Nodes.t;
-  sets : (string, string list) Hashtbl.t;  (* each field set met: its names, sorted *)
-  references : (string, string) Hashtbl.t;  (* a reference set's key: why, its first place *)
-  uninlined : (string, string) Hashtbl.t;  (* a set whose arrays hold objects, not slots: why, its first place *)
-  arrays_ok : unit Nodes.t;  (* the arrays of records rule 6's allow-list names, by node *)
+  sets : (string, string list) Hashtbl.t;
+  references : (string, string) Hashtbl.t;
+  uninlined : (string, string) Hashtbl.t;
+  arrays_ok : unit Nodes.t;
   flat_forms : bool Nodes.t;
   boxed : unit Nodes.t;
-  flat_bindings : bool B.t;  (* is_flat_binding's answers, each found once *)
-  keys : string Fields_memo.t;  (* each fields list's set key, found once *)
-  noted : unit Fields_memo.t;  (* the fields lists rule 1 has read *)
-  lists : (string, (string * Kava_types.shape) list) Hashtbl.t;  (* every fields list of a set, by its key (find_all) *)
-  function_bindings : (int, Binding.t) Hashtbl.t;  (* a top-level function's number: its binding *)
-  value_fields : bool Fields_memo.t;  (* is_value_kind's, by the fields list's identity *)
+  flat_bindings : bool B.t;
+  keys : string Fields_memo.t;
+  noted : unit Fields_memo.t;
+  lists : (string, (string * Kava_types.shape) list) Hashtbl.t;
+  function_bindings : (int, Binding.t) Hashtbl.t;
+  value_fields : bool Fields_memo.t;
 }
 
 let empty facts =
@@ -52,7 +46,6 @@ let empty facts =
 
 let none = empty None
 
-(* A field set's key: Record_layout's, its names sorted, each once. *)
 let set_key t fields =
   match Fields_memo.find_opt t.keys fields with
   | Some k -> k
@@ -70,20 +63,14 @@ type walk = {
   w : t;
   facts_w : Program_facts.t;
   mutable near : Lexer.source_position option;
-  mutable met : expression list;  (* every expression of a record type, newest first *)
+  mutable met : expression list;
 }
 
 let place_text (p : Lexer.source_position option) = match p with Some p -> Printf.sprintf " (%d:%d)" p.line p.column | None -> ""
 
-(* [key]'s set made a reference set, its first reason kept. *)
 let referenced w key why =
   if not (Hashtbl.mem w.w.references key) then Hashtbl.replace w.w.references key (why ^ place_text w.near)
 
-(* A record's fields list met, and every record inside it: rule 1 read
-   here, of EVERY fields list, not once a set: two record types of one name
-   set (`{ p: number, q: number }` and `{ p: V, q: number }`) share
-   Record_layout's set, and either's field can make it a reference. Each
-   list is kept beside its set for rules 1's width and 4. *)
 let rec noted w (fields : (string * Kava_types.shape) list) =
   if not (Fields_memo.mem w.w.noted fields) then begin
     Fields_memo.replace w.w.noted fields ();
@@ -101,10 +88,6 @@ let rec noted w (fields : (string * Kava_types.shape) list) =
 
 let kind_noted w (kind : Value_kind.t option) = match kind with Some (Object fields) -> noted w fields | _ -> ()
 
-
-(* Only a form that may be a record is placed: a literal of a scalar has no
-   place to keep, and Node_table hashes a node with no position by its
-   shape, so keeping every `1` would chain them in one bucket. *)
 let placed w (e : expression) place =
   match e with
   | Object_lit _ | Name (_, Local _, _) | Member _ | Index _ | Call _ | Conditional _ | Assign _ -> Nodes.replace w.w.places e place
@@ -115,10 +98,6 @@ let parameter_kind facts f i =
   | Some (_, top) -> (match List.nth_opt (Program_facts.parameter_kinds top) i with Some k -> k | None -> None)
   | None -> None
 
-(* [e]'s own kind, asked only of the forms that may be records (a name, a
-   field read of a record, an item read, a call of a program function, a
-   conditional, a store): Node_kinds answers each of them; a call of a
-   builtin or a method is never a record and keeps no shape to ask. *)
 let record_candidate facts (e : expression) : Value_kind.t option =
   match e with
   | Name (_, Local _, _) | Index _ | Conditional _ | Assign { target = To_index _ | To_member _; operator = Set; _ } -> Node_kinds.natural facts e
@@ -126,15 +105,11 @@ let record_candidate facts (e : expression) : Value_kind.t option =
   | Call { callee = Name (_, Local { binding; _ }, _); _ } when B.mem facts.Program_facts.functions binding -> Program_facts.result_kind facts binding
   | _ -> None
 
-(* [e]'s kind: its own, or a literal's (or a conditional of literals') from
-   its place. *)
 let rec kind_of_walk (t : t) facts (e : expression) : Value_kind.t option =
   match e with
   | Object_lit _ | Conditional _ -> placed_kind t facts e
   | _ -> record_candidate facts e
 
-(* A literal's or a conditional's kind, from its place where it has none
-   of its own, found once. *)
 and placed_kind (t : t) facts (e : expression) : Value_kind.t option =
   match Nodes.find_opt t.kinds e with
   | Some k -> k
@@ -164,8 +139,6 @@ and placed_kind (t : t) facts (e : expression) : Value_kind.t option =
 
 let is_record kind : bool = match kind with Some (Value_kind.Object _) -> true | _ -> false
 
-(* [e], when an array of a record's, makes that record's arrays hold
-   objects, its first reason kept. *)
 let array_uninlined w (e : expression) why =
   match Node_kinds.natural w.facts_w e with
   | Some (Value_kind.Array (Kava_types.Record fields)) ->
@@ -176,7 +149,6 @@ let array_uninlined w (e : expression) why =
 let item_kind facts receiver =
   match Node_kinds.natural facts receiver with Some (Value_kind.Array item) -> Value_kind.of_shape item | _ -> None
 
-(* The places a node gives its record-typed parts, and rule 2's writes. *)
 let expression_parts w (current : Binding.t option) (e : expression) =
   let facts = w.facts_w in
   let receiver_written receiver =
@@ -211,16 +183,6 @@ let expression_parts w (current : Binding.t option) (e : expression) =
   | Conditional (_, yes, no) -> placed w yes (Arm_of e); placed w no (Arm_of e)
   | _ -> ()
 
-(* Rule 6's allow-list, read at the parent: the forms an array of value
-   records may take and stay inline. The array as the receiver of an item
-   read or an item store, of `push` of one item, of `slice` of two ends,
-   of `length`; the iterable of a for-of into a name; and the array moved
-   whole (a declaration's value, an assignment's to a name, a program
-   function's argument, a `return`'s value, a field's value in a record
-   literal or a field store, an item of an array literal, an item store's
-   value, a push's argument, an arm). Any other use of one (another
-   method, a spread, a walk into a pattern, a builtin's argument, a test)
-   makes the set's arrays hold objects (visit). *)
 let array_allowed w (e : expression) = Nodes.replace w.w.arrays_ok e ()
 
 let array_uses w (e : expression) =
@@ -238,8 +200,6 @@ let array_uses w (e : expression) =
   | Conditional (_, yes, no) -> array_allowed w yes; array_allowed w no
   | _ -> ()
 
-(* The forms whose kind may be an array of records, asked of Node_kinds
-   (each one it answers). *)
 let array_candidate facts (e : expression) : Value_kind.t option =
   match e with
   | Name (_, Local _, _) | Index _ | Conditional _ | Array_lit _ -> Node_kinds.natural facts e
@@ -249,7 +209,6 @@ let array_candidate facts (e : expression) : Value_kind.t option =
       match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> Node_kinds.natural facts e | _ -> None)
   | _ -> None
 
-(* A store, or a call whose answer is dropped, that is a whole statement. *)
 let whole_statement w (e : expression) = match e with Assign _ | Call _ -> placed w e Whole_statement | _ -> ()
 
 let statement_parts w (current : Binding.t option) (s : statement) =
@@ -270,9 +229,6 @@ let statement_parts w (current : Binding.t option) (s : statement) =
   | Expression e -> whole_statement w e
   | For { update = Some e; _ } -> whole_statement w e
   | Return e -> Option.iter (fun f -> placed w e (Returned f)) current
-  (* A for-of's name over an array of records takes an item; every name a
-     walk of anything else binds (a Map's or a Set's, a key, a value, an
-     entry's pattern) or a pattern binds makes its record a reference. *)
   | For_of { pattern; iterable; _ } ->
       let is_array_name : bool =
         match pattern, Node_kinds.natural facts iterable with Leaf (To_name _), Some (Array _) -> true | _ -> false
@@ -301,8 +257,6 @@ let visit w current (node : Tree_nodes.node) =
             | Array_lit (items, _) when List.exists (function Spread _ -> true | Single _ -> false) items -> array_uninlined w e "a literal with a spread"
             | _ -> ())
        | _ -> ());
-      (* A store into an array of records that is no whole statement (its
-         value used): the set's arrays hold objects. *)
       (match e with
        | Assign { target = To_index { receiver; _ }; operator = Set; _ } when Nodes.find_opt w.w.places e <> Some Whole_statement ->
            array_uninlined w receiver "a store used as a value"
@@ -319,7 +273,6 @@ let visit w current (node : Tree_nodes.node) =
       else (
         match e with
         | Object_lit (parts, _) when not (Nodes.mem w.w.places e) ->
-            (* A literal in a place that gives it no type: its set by its keys. *)
             let names = List.filter_map (function Field { key; _ } -> Some key | Object_spread _ -> None) parts in
             referenced w (Record_layout.key names) "a literal in a place the allow-list doesn't name"
         | _ -> ());
@@ -327,8 +280,6 @@ let visit w current (node : Tree_nodes.node) =
 
 let is_value_set t key : bool = Hashtbl.mem t.sets key && not (Hashtbl.mem t.references key)
 
-(* Asked only once the sets are final: the memo holds answers from then on
-   ([finished]). *)
 let is_value_kind t (kind : Value_kind.t option) : bool =
   match t.facts, kind with
   | Some _, Some (Object fields) -> (
@@ -339,8 +290,6 @@ let is_value_kind t (kind : Value_kind.t option) : bool =
 
 let record_kind t e = match t.facts with Some facts -> kind_of_walk t facts e | None -> None
 
-(* Whether an array whose items are [item] holds them inline, as slots:
-   a value record's, none of whose arrays met a use rule 6 refuses. *)
 let is_inline_item t (item : Kava_types.shape) : bool =
   match item with
   | Record fields -> is_value_kind t (Some (Value_kind.Object fields)) && not (Hashtbl.mem t.uninlined (set_key t fields))
@@ -349,7 +298,6 @@ let is_inline_item t (item : Kava_types.shape) : bool =
 let is_inline_kind t (kind : Value_kind.t option) : bool =
   match kind with Some (Value_kind.Object fields) -> is_inline_item t (Kava_types.Record fields) | _ -> false
 
-(* Whether an array of [kind] (an Array) holds its items inline. *)
 let is_inline_array t (kind : Value_kind.t option) : bool =
   match kind with Some (Value_kind.Array item) -> is_inline_item t item | _ -> false
 
@@ -390,7 +338,6 @@ let flat_parameter t f i =
       | Some (_, top) when not (Program_facts.is_comparator facts f) -> i < List.length top.definition.parameters.names && is_flat_binding t (Binding.nth top.definition.base i)
       | _ -> false)
 
-(* Whether the place [e] sits at keeps slots. *)
 let rec flat_place t (e : expression) =
   match Nodes.find_opt t.places e with
   | Some (Bound b) -> is_flat_binding t b
@@ -426,14 +373,12 @@ let rec of_program (read : Kava_program.read) (facts : Program_facts.t) : t =
 and of_walked (read : Kava_program.read) (facts : Program_facts.t) : t =
   let t = empty (Some facts) in
   let w = { w = t; facts_w = facts; near = None; met = [] } in
-  (* Every function's parameters and result are met, used or not. *)
   B.iter
     (fun binding ((_, top) : int * Program_facts.top_function) ->
       List.iter (kind_noted w) (Program_facts.parameter_kinds top);
       kind_noted w (Program_facts.result_kind facts binding))
     facts.functions;
   B.iter (fun b ((_, f) : int * Program_facts.top_function) -> Hashtbl.replace t.function_bindings f.definition.number b) facts.functions;
-  (* Every binding's record, declared and never used too. *)
   B.iter (fun binding _ -> kind_noted w (Program_facts.binding_kind facts binding)) facts.declarations;
   List.iter
     (fun (top : Program_facts.top_function) ->
@@ -444,8 +389,6 @@ and of_walked (read : Kava_program.read) (facts : Program_facts.t) : t =
   w.near <- None;
   let start = List.filter (function Function_declaration _ -> false | _ -> true) read.compilers_tree.statements in
   Tree_nodes.iter (visit w None) start;
-  (* Rule 1's width, then rule 4 to its fixed point, over every fields list
-     met (noted kept each, its nested ones too). *)
   let set_fields = t.lists in
   let changed = ref true in
   while !changed do
@@ -470,10 +413,6 @@ and of_walked (read : Kava_program.read) (facts : Program_facts.t) : t =
         let n = if List.length fields > widest then List.length fields else Inline_layout.width facts.records fields in
         if n > widest then (w.near <- None; referenced w key (Printf.sprintf "%d slots, past %d" n widest)))
     set_fields;
-  (* The boxes: a flat form at a place that holds an object, and a value
-     record's field read from an object there: copied, so a block a boxed
-     value holds is never shared, and its free frees it (Lower's
-     slot_released). A dropped answer is no place. *)
   List.iter
     (fun e ->
       if is_value_kind t (record_kind t e) && not (flat_place t e) && Nodes.find_opt t.places e <> Some Whole_statement then
@@ -507,9 +446,6 @@ let dump t =
   in
   String.concat "" (Long_lists.map (fun l -> l ^ "\n") (List.sort compare lines))
 
-(* Escapes' answers of wasm's layouts (Escapes.backend_answers, the x86 X3
-   design's step 9): this module's record kinds, boxes and flat literals,
-   and String_methods' list of the methods whose answer is a fresh string. *)
 let escapes_answers values : Escapes.backend_answers =
   {
     record_kind = record_kind values;

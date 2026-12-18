@@ -1,5 +1,3 @@
-(* The JavaScript a checked build adds to a function. Roc oracle: KavaChecks. *)
-
 type clause = { text : string; code : string; line : int }
 type typed = { shape : Kava_types.shape; written : string }
 type parameter_name = Named of string | Patterned
@@ -85,7 +83,6 @@ let exit_checks file contract =
   in
   String.concat " " (Long_lists.append result (Long_lists.append (clause_guards file "ensures" contract.ensured) (clause_guards file "invariant" contract.invariants)))
 
-(* `$kava_is_i32`'s test of an i32's range, from Kava_integers. *)
 let i32_range_test =
   let i32 = Kava_integers.i32_range in
   Printf.sprintf "  return Number.isInteger(v) && v >= %.0f && v <= %.0f" i32.low i32.high

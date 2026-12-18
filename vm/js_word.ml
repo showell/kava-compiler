@@ -1,14 +1,9 @@
-(* JavaScript's 32-bit word (js_word.mli). Every step is a float or Int32
-   primitive and word_of is inlined, so ocamlopt keeps the words unboxed. *)
-
 let two_to_32 = 4294967296.0
 let two_to_31 = 2147483648.0
 
 let[@inline] word_of (number : float) : int32 =
   if not (Float.is_finite number) then 0l
   else
-    (* In (-2^32, 2^32), then moved by 2^32 into [-2^31, 2^31), where the
-       conversion is exact on every target. *)
     let whole = Float.trunc (Float.rem number two_to_32) in
     let signed = if whole >= two_to_31 then whole -. two_to_32 else if whole < -.two_to_31 then whole +. two_to_32 else whole in
     Int32.of_float signed

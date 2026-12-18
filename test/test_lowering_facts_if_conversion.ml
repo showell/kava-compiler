@@ -1,14 +1,3 @@
-(* If_conversion (lowering_facts/if_conversion.ml), with wasm's budget, seen
-   through what wasm writes: each converted shape
-   beside its near miss that must stay a branch, held by the instructions
-   of the plant's function f: its selects, its ifs and the test's own
-   widenings (a near miss's trap check adds its own if and i32.or). Then
-   [planned] itself under a budget other than wasm's (every truth light, as
-   x86's will be), beside wasm's, so the neutral rule is held to its
-   parameter. The runs (NaN, -0 and mixed arms, a guard whose right side
-   would trap, a test that traps) are oracles/wasm/extra's if-conversion
-   plants. Its line: `LOWERING FACTS IF CONVERSION: N of N cases`. *)
-
 open Wasm_backend
 open Wasm_lowering
 
@@ -22,8 +11,6 @@ let check what got expected =
     Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
   end
 
-(* What f's body holds: its selects, its ifs, its i64.extend_i32_u, its
-   f64.convert_i32_u, its i32.eqz and its i32.and and i32.or. *)
 let shape text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> (
@@ -40,17 +27,12 @@ let shape text =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
-(* f of [answer] holding [body], over a boolean, integers, numbers, an
-   array, a string and a boolean array, called once and printed. *)
 let plant ?(before = "") answer body =
   before ^ "function g(): i64 { console.log(\"g\"); return 7; }\n"
   ^ "function f(t: boolean, x: i64, y: i64, a: number, b: number, xs: i64[], s: string, bs: boolean[]): " ^ answer ^ " {\n" ^ body ^ "\n}\n"
   ^ "function main(): void { console.log(f(xs0() > 1, 3, 4, 1.5, 2.5, [1, 9, 4], \"a\", [true, false])); }\n"
   ^ "function xs0(): i64 { return 2; }\nmain();"
 
-(* The plan If_conversion.planned gives the first logical of [text] under a
-   budget of [light_truths], read from the tree alone (no backend writes
-   it), so the neutral rule is held to its parameter. *)
 let planned_with ~light_truths text =
   match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
@@ -81,7 +63,6 @@ let planned_with ~light_truths text =
           | Combined -> "Combined"
           | Guarded_read -> "Guarded_read"))
 
-(* b && !n, n a number: its truth is light only where the budget says. *)
 let logical_plant =
   "function f(b: boolean, n: number): boolean { return b && !n; }\nfunction main(): void { console.log(f(true, 0.5)); }\nmain();"
 

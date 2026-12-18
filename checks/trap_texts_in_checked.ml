@@ -1,41 +1,8 @@
-(* The trap texts' check (U8-b): the words
-   Middle.Trap_texts gives each trap, held to oracles we already own, both
-   ways, with no new oracle file.
-
-     trap_texts_in_checked.exe <oracles/middle/programs> <oracles/wasm/programs>
-
-   - The checked builds. A `.checked.js` passes each trap's quoted operation
-     and place to its helper as two JavaScript strings, `"`+`", "f.kava,
-     line 6, column 10"`, and a conversion's place alone. For every program
-     with a `.checked.js`, each trap outside its expects
-     (Kava_program.read's [program_traps]) has its strings there, written
-     by Check_texts.string_literal; and every such string there, a place in
-     the program's file with a line and a column, with or without a quoted
-     operation before it, is some trap's. A program with no `.checked.js`, its
-     `.checked.refusal` judged by Strip_refusals' rule as the strip compare
-     judges a strip refusal, is a later layer (U6's cost check or U7's
-     contracts) or the port's same refusal (refused alike); any other differs.
-     A program with neither was edited since its seed: its checked build
-     was the Roc's, and none is compared.
-   - The trap runs. Each `.wasm-run` under the wasm oracles that prints a
-     `kava: ` line prints one of its program's traps' messages
-     (Trap_texts.messages), a conversion's as its text before the value and
-     its text after.
-
-   - The plants' trap lines (plant_traps, below): oracles/wasm/extra's,
-     read without Trap_texts.
-
-   It prints `trap texts: ...`, `trap runs: ...` and `plant traps: ...`, then the first
-   differences, and exits 1 when any program differs. *)
-
 let read path = In_channel.with_open_bin path In_channel.input_all
 
 let differing = ref []
 let differ path detail = differing := (path, detail) :: !differing
 
-(* What a trap's patch passes in a checked build: its quoted operation and
-   place, its place alone (a conversion), or nothing (a wrapping or keeping
-   conversion). *)
 type passed = Quoted_and_place of string | Place_alone of string | Nothing_passed
 
 let passed ~file tokens (trap : Middle.Trap.t) =
@@ -49,7 +16,6 @@ let passed ~file tokens (trap : Middle.Trap.t) =
 
 let is_digits text : bool = text <> "" && String.for_all (fun c -> c >= '0' && c <= '9') text
 
-(* Whether [literal] is a place string, `"<file>, line <n>, column <n>"`. *)
 let is_place ~file literal : bool =
   let prefix = "\"" ^ file ^ ", line " in
   String.starts_with ~prefix literal
@@ -58,8 +24,6 @@ let is_place ~file literal : bool =
   let rest = String.sub literal (String.length prefix) (String.length literal - String.length prefix - 1) in
   match String.split_on_char ',' rest with [ line; column ] -> is_digits line && String.starts_with ~prefix:" column " column && is_digits (String.sub column 8 (String.length column - 8)) | _ -> false
 
-(* Every place string in a checked build, each with the quoted operation
-   before it when one is: `"`x`", ` just before the place. *)
 let strings_passed ~file js =
   let opening = "\"" ^ file ^ ", line " in
   let found = ref [] in
@@ -89,9 +53,6 @@ let strings_passed ~file js =
 
 let passed_text = function Quoted_and_place text | Place_alone text -> text | Nothing_passed -> "nothing"
 
-(* A program checked mode refused, by Strip_refusals' rule (the strip
-   compare's): a later layer's (U6's or U7's), the middle's same refusal, or
-   a difference. *)
 let refused_verdict path (port : (Middle.Kava_program.read, Middle.Refusal.t) result) =
   let proved =
     match Strip_refusals.proved_outcome (Beyond_roc.as_held ~path (read (path ^ ".proved"))) with
@@ -111,8 +72,6 @@ let checked_builds folder =
       let checked = path ^ ".checked.js" in
       match (try Ok (Middle.Kava_program.read ~file (Corpus.read_source path)) with e -> Error (Printexc.to_string e)) with
       | Error why -> differ path ("the read broke: " ^ why)
-      (* No checked output: a program edited since its seed, whose checked
-         build was the Roc's and left with it (the port writes none yet). *)
       | Ok _ when not (Sys.file_exists checked) && not (Sys.file_exists (path ^ ".checked.refusal")) -> incr no_checked_build
       | Ok port when not (Sys.file_exists checked) -> (
         match refused_verdict path port with
@@ -139,7 +98,6 @@ let checked_builds folder =
   Printf.sprintf "trap texts: %d of %d traps' strings in %d programs' checked builds (%d traps print nothing); %d programs the port refuses alike; %d programs a later layer; %d refused beyond the Roc (Beyond_roc); %d with no checked build" !held !with_texts
     !checked_programs !no_text !refused_alike !later_layer !beyond !no_checked_build
 
-(* Whether a printed line is one of [messages]. *)
 let is_message line (messages : Middle.Trap_texts.messages) : bool =
   match messages with
   | Overflow_message text | Remainder_messages { zero = text } | Outside_message text | Missing_message text | Length_message text -> line = text
@@ -149,9 +107,6 @@ let is_message line (messages : Middle.Trap_texts.messages) : bool =
     String.length line > String.length before + String.length after && String.starts_with ~prefix:before line && String.ends_with ~suffix:after line
   | Silent -> false
 
-(* kava's stops that are no trap of the census (Stop_texts, their one
-   home): a stop of the heap, of Number's grammar or of a slice's cut, with
-   no operation's place, so no trap's message is asked of it. *)
 let is_stop line : bool =
   let unbroken text = if String.ends_with ~suffix:"\n" text then String.sub text 0 (String.length text - 1) else text in
   List.exists (fun text -> line = unbroken text) Stop_texts.[ out_of_memory; number_of_text; slice_inside_pair ]
@@ -178,19 +133,6 @@ let trap_runs folder =
     (Corpus.programs folder ~marker:".wasm-run");
   Printf.sprintf "trap runs: %d of %d runs that trap print one of their traps' messages" !held !runs
 
-(* The plants' trap lines, read without Trap_texts: each `kava: ` line a
-   `.wasm-run` under oracles/wasm/extra prints is in the form the checked
-   builds' helpers print, `kava: <i32|i64> <overflow|remainder by
-   zero|division by zero>: `<op>` (<file>, line <l>, column <c>)` or
-   `kava: <toI32|toI64> of <value> traps: no <i32|i64> holds it (<place>)`
-   or `kava: item <read|stored> outside the array: `[]` (<place>)` or
-   `kava: <get|take> of a key the Map doesn't hold: `<get|take>` (<place>)`, its
-   file the plant's, and its quoted operation (or conversion, or an item's
-   `[`) the source's own text at that line and column. So a plant's expected trap
-   line is held by the program's text, not by the words the lowering
-   emits. *)
-(* Whether the `[` at line [l], column [c] (1-based) opens a store's
-   target: past its matching `]`, on its line, comes `=` and not `==`. *)
 let is_store_target (source_lines : string array) l c : bool =
   let row = source_lines.(l - 1) in
   let n = String.length row in
@@ -211,7 +153,6 @@ let is_store_target (source_lines : string array) l c : bool =
 let plant_line_fault ~file ~source line =
   let fault why = Some (why ^ ": " ^ line) in
   let prefix = "kava: " in
-  (* kava's stops (is_stop): not of an operation, so no place. *)
   if is_stop line then None
   else if not (String.starts_with ~prefix line && String.ends_with ~suffix:")" line) then fault "not `kava: ... (place)`"
   else
@@ -258,7 +199,6 @@ let plant_line_fault ~file ~source line =
                   if quoted <> "`" ^ method_name ^ "`" then fault "a Map's trap quoting another method"
                   else if not (at_place method_name) then fault "its Map's method isn't at its place"
                   else None
-              (* `new Array(n).fill(v)`'s length, quoting its `Array`. *)
               | [ "array"; "made"; "with"; "a"; "length"; "outside"; "0"; "to"; "2^32"; "-"; "1:"; "`Array`" ] ->
                   if not (at_place "Array") then fault "its `Array` isn't at its place" else None
               | _ -> fault "neither an integer's trap, a conversion's, an item's, a Map's nor an array's length")

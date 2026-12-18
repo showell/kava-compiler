@@ -7,7 +7,6 @@ type axis = X | Y
 type key_state = Down | Up
 
 type sweep = { cells : int; 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 75) *)
 before : int; live : int }
 
 type host = { emit : (effect_ -> unit); pointer : (axis -> float); key : (Rstr.t -> key_state); collected : (sweep -> unit) }
@@ -17,37 +16,29 @@ type turtle = { x : float; y : float; heading : float; pen : key_state }
 type given = { arguments : Builtin_arguments.t; store : Heap_store.t }
 
 type moved_drawn = 
-(* port-suspect 2 anonymous-union-type: named for the union in Moved's field drawn (Roc line 337) *)
 effect_ option
 
 type moved = { turtle : turtle; drawn : moved_drawn }
 
 type run_limits_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record run_limits takes as argument (Roc line 103) *)
 { steps : int; effects : int }
 
 type numbers_given_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record numbers_given takes as argument (Roc line 228) *)
 { count : int; call : Rstr.t }
 
 type optional_number_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record optional_number takes as argument (Roc line 260) *)
 { position : int; default : float; name : Rstr.t }
 
 type color_at_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record color_at takes as argument (Roc line 276) *)
 { position : int; name : Rstr.t }
 
 type moved_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record moved takes as argument (Roc line 340) *)
 { move : Heap.move; arguments : Builtin_arguments.t }
 
 type went_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record went takes as argument (Roc line 373) *)
 { x : float; y : float }
 
 type direction_result = 
-(* port-suspect 2 anonymous-record-type: named for the record direction takes as result (Roc line 395) *)
 { sin : float; cos : float }
 
 let run_limits : run_limits_argument = ({ steps = 3000000; effects = 20000 } : run_limits_argument)
@@ -58,16 +49,13 @@ let frames_per_second : int = 30
 
 let turtle_start : turtle = ({ x = 200.0; y = 200.0; heading = 0.0; pen = Down } : turtle)
 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 255) *)
 let at (given : float Rlist.t) (position : int) : float =
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 255) *)
 (match (Rlist.get (given) (position)) with Ok value -> value | Error _ -> (Crash.crash "Canvas.at: Canvas.numbers_given answers as many as it is asked for"))
 
 let is_color_byte (byte : int) : bool =
-(((((U8.is_gte (byte) (97 (* 'a' *)))) && ((U8.is_lte (byte) (122 (* 'z' *)))))) || ((((((U8.is_gte (byte) (65 (* 'A' *)))) && ((U8.is_lte (byte) (90 (* 'Z' *)))))) || ((((((U8.is_gte (byte) (48 (* '0' *)))) && ((U8.is_lte (byte) (57 (* '9' *)))))) || ((((U8.is_eq (byte) (35 (* '#' *)))) || ((((U8.is_eq (byte) (40 (* '(' *)))) || ((((U8.is_eq (byte) (41 (* ')' *)))) || ((((U8.is_eq (byte) (44 (* ',' *)))) || ((((U8.is_eq (byte) (46 (* '.' *)))) || ((((U8.is_eq (byte) (37 (* '%' *)))) || ((U8.is_eq (byte) (32 (* ' ' *)))))))))))))))))))))
+(((((U8.is_gte (byte) (97))) && ((U8.is_lte (byte) (122))))) || ((((((U8.is_gte (byte) (65))) && ((U8.is_lte (byte) (90))))) || ((((((U8.is_gte (byte) (48))) && ((U8.is_lte (byte) (57))))) || ((((U8.is_eq (byte) (35))) || ((((U8.is_eq (byte) (40))) || ((((U8.is_eq (byte) (41))) || ((((U8.is_eq (byte) (44))) || ((((U8.is_eq (byte) (46))) || ((((U8.is_eq (byte) (37))) || ((U8.is_eq (byte) (32))))))))))))))))))))
 
-(* A color's text: 1 to 64 bytes, each a color byte, read in place. *)
 let is_color_text (color : Rstr.t) : bool =
   let length = String.length color in
   length > 0 && length <= 64 && String.for_all (fun byte -> is_color_byte (Char.code byte)) color
@@ -96,9 +84,7 @@ begin
 | Heap.Array (items) -> ((match (Rlist.first_items (Heap.Items.listed_range items ~start:0 ~len:3) 3) with
 | [Heap.Number (x); Heap.Number (y)] -> (begin
 coordinates := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 322) *)
 (Rlist.append (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 322) *)
 (Rlist.append (!coordinates) (x))) (y));
 ()
 end)
@@ -144,9 +130,6 @@ let optional_number (arguments : Builtin_arguments.t) ~position:(position) ~defa
 | Heap.Undefined -> (default)
 | _ -> ((raise (Run_status.Refused (Run_status.Unsupported (("unsupported: " ^ (name) ^ " of anything but a number there")))))))
 
-(* port-suspect 4 long-function: 92 lines (Roc line 133) *)
-
-(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; suggested: effect_of paint ~arguments ~store (Roc line 133) *)
 let effect_of (paint : Heap.paint) (({ arguments = arguments; store = store; _ } : given) : given) : (effect_, Run_status.refusal) result =
 (match ((match paint with
 | Heap.Background -> (Background ((color_at (arguments) ~position:(0) ~name:("background"))))
@@ -224,9 +207,7 @@ let evaluated_2 = (F64.cos (radians)) in
 end))))))))
 
 let went (turtle : turtle) (
-(* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 374) *)
 
-(* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 374) *)
 to_ : went_argument) : moved =
 begin
 let drawn = (match (turtle).pen with
@@ -243,7 +224,6 @@ let evaluated_2 = (F64.minus ((turtle : turtle).y) ((F64.times (distance) (cos))
 ({ x = evaluated_1; y = evaluated_2 } : went_argument))))
 end
 
-(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; suggested: moved turtle ~move ~arguments (Roc line 344) *)
 let moved (turtle : turtle) (({ move = move; arguments = arguments; _ } : moved_argument) : moved_argument) : (moved, Run_status.refusal) result =
 (match ((match move with
 | Heap.Forward -> (begin
@@ -273,31 +253,25 @@ begin
 let bytes = ref (Rlist.empty) in
 Rlist.iter ((Rstr.to_utf8 (text))) (fun byte ->
 begin
-(if (U8.is_eq (byte) (92 (* '\\' *))) then (begin
+(if (U8.is_eq (byte) (92)) then (begin
 bytes := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 444) *)
 (Rlist.append (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 444) *)
-(Rlist.append (!bytes) (92 (* '\\' *)))) (92 (* '\\' *)));
+(Rlist.append (!bytes) (92))) (92));
 ()
 end)
-else ((if (U8.is_eq (byte) (10 (* '\n' *))) then (begin
+else ((if (U8.is_eq (byte) (10)) then (begin
 bytes := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 446) *)
 (Rlist.append (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 446) *)
-(Rlist.append (!bytes) (92 (* '\\' *)))) (110 (* 'n' *)));
+(Rlist.append (!bytes) (92))) (110));
 ()
 end)
 else (begin
 bytes := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 448) *)
 (Rlist.append (!bytes) (byte));
 ()
 end))))
 end);
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 451) *)
 (match (Rstr.from_utf8 (!bytes)) with Ok value -> value | Error _ -> (Crash.crash "Canvas.escaped: a backslash and an n keep UTF-8 whole"))
 end
 
@@ -305,7 +279,6 @@ let number_words (values : float Rlist.t) : Rstr.t =
 (Rstr.join_with ((Rlist.map (values) (Number_text.number_text))) (" "))
 
 let line_of (
-(* port-suspect 1 keyword-rename: effect is an OCaml keyword (Roc line 417) *)
 effect_ : effect_) : Rstr.t =
 (match effect_ with
 | Log (text) -> (("log " ^ ((escaped (text)))))

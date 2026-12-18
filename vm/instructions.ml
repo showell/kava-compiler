@@ -5,65 +5,48 @@ type naming = Written of Ast.expression | Shown
 type receiving = Given of Heap.value | Not_given
 
 type calling = { count : int; result_at : int; naming : naming; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 687) *)
 at : Lexer.source_position; receiving : receiving }
 
 type received = { machine : Machine.machine; count : int }
 
 type combined_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record combined takes as argument (Roc line 144) *)
 { operator : Ast.binary_operator; left : Heap.value; right : Heap.value; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 144) *)
 at : Lexer.source_position }
 
 type template_joined_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record template_joined takes as argument (Roc line 157) *)
 { piece : Rstr.t; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 157) *)
 at : Lexer.source_position }
 
 type skipped_if_argument = 
-(* port-suspect 2 anonymous-union-type: named for the union skipped_if takes as argument (Roc line 188) *)
 Falsy | Truthy | Defined | Not_undefined
 
 type destructurable_checked_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record destructurable_checked takes as argument (Roc line 336) *)
 Bytecode.op_check_destructurable
 
 type boxed_updated_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record boxed_updated takes as argument (Roc line 410) *)
 Bytecode.op_update_boxed
 
 type stored_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record stored takes as argument (Roc line 622) *)
 { key : Heap.value; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 622) *)
 at : Lexer.source_position }
 
 type closure_made_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record closure_made takes as argument (Roc line 666) *)
 Bytecode.op_make_closure
 
 type closure_entered_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record closure_entered takes as argument (Roc line 731) *)
 { environment : int; calling : calling }
 
 type frame_filled_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record frame_filled takes as argument (Roc line 779) *)
 { code : Bytecode.code; given : int; boxes : int Rlist.t }
 
 type constructed_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record constructed takes as argument (Roc line 889) *)
 { count : int; callee : Ast.expression; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 889) *)
 at : Lexer.source_position }
 
 type timer_set_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record timer_set takes as argument (Roc line 901) *)
 { repeats : Events.timer_requested_repeats; arguments : Builtin_arguments.t; calling : calling }
 
 type stored_elsewhere_item_property = 
-(* port-suspect 2 anonymous-union-type: named for the union stored builds (Roc line 629) *)
 Elsewhere | Item of int * int | Property of int * Rstr.t
 
 let instance_tested (machine : Machine.machine) (name : Rstr.t) : Machine.machine =
@@ -71,7 +54,6 @@ begin
 let is_instance = (match (Machine.value_at (machine) (2)) with
 | Heap.Reference (id) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
 | Heap.Instance (
-(* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 43) *)
 class_, _) -> ((Rlist.contains ~eq:Rstr.is_eq ((class_ : Heap.class_).names) (name)))
 | _ -> (false)))
 | _ -> (false)) in
@@ -79,26 +61,23 @@ class_, _) -> ((Rlist.contains ~eq:Rstr.is_eq ((class_ : Heap.class_).names) (na
 end
 
 let missing_name (machine : Machine.machine) (name : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 52) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 (Machine.with_rule_answer (machine) ((Value_rules.missing_name_got ((Machine.rules_view machine)) (name) (at))) ((Machine.top machine)))
 end
 
 let boxed_loaded (machine : Machine.machine) (({ slot = slot; name = name; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 60) *)
 at; _ } : Bytecode.named) : Bytecode.named) : Machine.machine =
 (match (Machine.box_cell (machine) ((Machine.box_of (machine) (slot)))) with
 | Heap.Variable (value) -> ((Machine.pushed (machine) (value)))
-| _ (* unready *) -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) (at))))
+| _ -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) (at))))
 
 let boxed_peeked (machine : Machine.machine) (slot : int) : Machine.machine =
 (match (Machine.box_cell (machine) ((Machine.box_of (machine) (slot)))) with
 | Heap.Variable (value) -> ((Machine.pushed (machine) (value)))
-| _ (* unready *) -> ((Machine.pushed (machine) (Heap.Undefined))))
+| _ -> ((Machine.pushed (machine) (Heap.Undefined))))
 
 let boxed_stored (machine : Machine.machine) (({ slot = slot; name = name; kind = kind; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 79) *)
 at; _ } : Bytecode.assigned) : Bytecode.assigned) : Machine.machine =
 begin
 let box = (Machine.box_of (machine) (slot)) in
@@ -106,7 +85,7 @@ let box = (Machine.box_of (machine) (slot)) in
 | (Heap.Variable (_), Bytecode.Fixed) -> ((Machine.with_error (machine) (Heap.Type_error) ("Assignment to constant variable.") (at)))
 | (Heap.Variable (_), Bytecode.Mutable) -> ((Machine.with_box (machine) (box) ((Machine.value_at (machine) (1)))))
 | (Heap.Variable (_), Bytecode.Self_name) -> ((Crash.crash "Instructions: Compile refuses a SelfName's write"))
-| (_ (* unready *), _) -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) (at))))
+| (_, _) -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) (at))))
 end
 
 let boxed_set (machine : Machine.machine) (slot : int) : Machine.machine =
@@ -124,13 +103,12 @@ let box_copied (machine : Machine.machine) (slot : int) : Machine.machine =
 begin
 let cell = (match (Machine.box_cell (machine) ((Machine.box_of (machine) (slot)))) with
 | Heap.Variable (value) -> (Heap.Variable (value))
-| _ (* unready *) -> (Heap.Unready_variable)) in
+| _ -> (Heap.Unready_variable)) in
 let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (cell)) in
 (Machine.with_slot (made) (slot) (Heap.Reference (id)))
 end
 
 let unary (machine : Machine.machine) (operator : Ast.unary_operator) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 116) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let operand = (Machine.value_at (machine) (1)) in
@@ -143,14 +121,12 @@ let operand = (Machine.value_at (machine) (1)) in
 | _ -> (begin
 (let evaluated_2 = (Value_rules.unary ((Machine.rules_view machine)) (operator) (operand) (at)) in
 let evaluated_3 = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 127) *)
 (U64.minus ((Machine.top machine)) (1)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
 end
 
 let combined (machine : Machine.machine) ~operator:(operator) ~left:(left) ~right:(right) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 145) *)
 at) : Machine.machine =
 (match operator with
 | Ast.Strict_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((Value_rules.is_strictly_equal (left) (right))))))
@@ -158,13 +134,11 @@ at) : Machine.machine =
 | _ -> (begin
 (let evaluated_2 = (Value_rules.binary ((Machine.rules_view machine)) (operator) (left) (right) (at)) in
 let evaluated_3 = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 151) *)
 (U64.minus ((Machine.top machine)) (2)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
 
 let binary (machine : Machine.machine) (operator : Ast.binary_operator) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 133) *)
 at : Lexer.source_position) : Machine.machine =
 if Machine.numbers_combined machine operator then machine
 else begin
@@ -175,12 +149,7 @@ let left = (Machine.value_at (machine) (2)) in
 | _ -> ((combined (machine) ~operator:(operator) ~left:(left) ~right:(right) ~at:(at))))
 end
 
-(* A template's next part and the literal text after it, appended to the
-   text so far (the stack's second value), which the part replaces. The text
-   so far is the newest value on its bytes after its first append, so the
-   rest append in place (Text_value.appended). *)
 let template_joined (machine : Machine.machine) ~piece:(piece) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 158) *)
 at) : Machine.machine =
   let part = Machine.value_at machine 1 in
   let part_text =
@@ -255,7 +224,6 @@ let try_entered (machine : Machine.machine) (handler : int) (kind : Bytecode.han
 let held_place (held : Heap.value) : int =
 (match held with
 | Heap.Number (number) -> (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 292) *)
 (match (F64.to_u64_try (number)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.held_place: a throw's line and column are whole numbers")))
 | _ -> ((Crash.crash "Instructions.held_place: a finally holds a throw's line and column as numbers")))
 
@@ -268,7 +236,6 @@ let dropped = (Machine.dropped (machine) (3)) in
 end
 
 let items_destructured (machine : Machine.machine) (origin : Value_rules.origin) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 302) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let given = (Machine.value_at (machine) (1)) in
@@ -289,7 +256,6 @@ end)
 | None -> (begin
 let failed = (Value_rules.with_not_iterable ((Machine.rules_view back)) (given) (origin) (at)) in
 (Machine.with_rule_answer (back) (({ machine = failed; value = Heap.Undefined } : Value_rules.got)) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 322) *)
 (U64.minus ((Machine.top back)) (1))))
 end))
 end))
@@ -309,7 +275,6 @@ let ({ machine = made; id = rest_id; _ } : Machine.placed) = (Machine.placed (ma
 end
 
 let destructurable_checked (machine : Machine.machine) (({ properties = properties; origin = origin; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 337) *)
 at; _ } : destructurable_checked_argument) : destructurable_checked_argument) : Machine.machine =
 begin
 let given = (Machine.value_at (machine) (1)) in
@@ -322,7 +287,6 @@ end))
 end
 
 let properties_left (machine : Machine.machine) (keys : Rstr.t Rlist.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 347) *)
 at : Lexer.source_position) : Machine.machine =
 (match (Value_rules.properties_left ((Machine.store machine)) ((Machine.value_at (machine) (1))) (keys)) with
 | Ok (left) -> (begin
@@ -331,12 +295,7 @@ let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine
 end)
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
 
-(* `s += piece` on a local slot holding text: the slot's text with the
-   piece appended (in place when the slot's text is the newest on its
-   bytes: Text_value.appended), written back to the slot and left on the
-   stack's top. A slot holding anything else goes through `binary`'s Add. *)
 let local_appended (machine : Machine.machine) (slot : int) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 364) *)
 at : Lexer.source_position) : Machine.machine =
   let piece = Machine.value_at machine 1 in
   match Machine.slot_value machine slot with
@@ -356,7 +315,6 @@ let update_answer (({ delta = delta; fixity = fixity; at = _; _ } : Bytecode.upd
 | Ast.Postfix -> (Heap.Number (old)))
 
 let not_a_number_update (machine : Machine.machine) (current : Heap.value) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 401) *)
 at : Lexer.source_position) : Machine.machine =
 (Machine.with_fault (machine) ((let evaluated_1 = ((Value_rules.type_of ((Machine.store machine)) (current))) in
 let evaluated_2 = ((Value_rules.line_note (at))) in
@@ -377,24 +335,18 @@ let evaluated_2 = (update_answer (step) (old)) in
 (Machine.pushed (evaluated_1) (evaluated_2))))
 | Bytecode.Self_name -> ((Crash.crash "Instructions: Compile refuses every write to a SelfName"))))
 | Heap.Variable (current) -> ((not_a_number_update (machine) (current) ((step : Bytecode.update).at)))
-| _ (* unready *) -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) ((step : Bytecode.update).at))))
+| _ -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) ((step : Bytecode.update).at))))
 end
 
 let fixed_updated (machine : Machine.machine) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 435) *)
 at : Lexer.source_position) : Machine.machine =
 (match (Machine.value_at (machine) (1)) with
 | Heap.Number (_) -> ((Machine.with_error (machine) (Heap.Type_error) ("Assignment to constant variable.") (at)))
 | current -> ((not_a_number_update (machine) (current) (at))))
 
-(* What a dot read finds in its holder's own cell, scanned once: the value,
-   a miss on an object or an instance (whose answer is
-   Value_rules.missing_property's, with no second scan), or a holder the
-   general read must answer. *)
 type own_read = Found_own of Heap.value | Missing_own | Other_holder
 
 let property_read (machine : Machine.machine) (key : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 562) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let holder = (Machine.value_at (machine) (1)) in
@@ -403,7 +355,6 @@ let found = (match holder with
 | Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with Some (value) -> Found_own (value) | None -> Missing_own))
 | Heap.Namespace (_, properties) -> ((match (Heap.found_property (properties) (key)) with Some (value) -> Found_own (value) | None -> Other_holder))
 | Heap.Instance (
-(* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 570) *)
 class_, properties) -> (begin
 let read = ({ class_ = class_; properties = properties; key = key } : Heap.instance_read) in
 (match (Value_rules.instance_property ((Machine.store machine)) (read)) with
@@ -423,14 +374,12 @@ end)
 | Other_holder -> (begin
 (let evaluated_2 = (Value_rules.property ((Machine.rules_view machine)) (holder) (key) (at)) in
 let evaluated_3 = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 586) *)
 (U64.minus ((Machine.top machine)) (1)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
 end
 
 let stored (machine : Machine.machine) ~key:(key) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 623) *)
 at) : Machine.machine =
 begin
 let holder = (Machine.value_at (machine) (2)) in
@@ -438,7 +387,6 @@ let value = (Machine.value_at (machine) (1)) in
 let place = (match holder with
 | Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | Value_rules.Object_kind -> ((match key with
-(* `__proto__` goes the long way, where Value_rules.with_stored refuses it. *)
 | Heap.Text (text) when Text_value.to_string text <> "__proto__" -> (Property (id, (Text_value.to_string (text))))
 | _ -> ((Elsewhere : stored_elsewhere_item_property))))
 | Value_rules.Array_kind (length) -> ((match (Value_rules.index_of (key)) with
@@ -452,7 +400,6 @@ let place = (match holder with
 | Elsewhere -> (begin
 (let evaluated_2 = (Value_rules.with_stored ((Machine.rules_view machine)) (holder) (key) (value) (at)) in
 let evaluated_3 = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 645) *)
 (U64.minus ((Machine.top machine)) (2)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
@@ -481,18 +428,12 @@ end)
 end))
 end
 
-(* An index read that is not an array's item at a position: the value
-   rules' answer, over the holder and the key on top. *)
 let index_read_by_rules (machine : Machine.machine) (holder : Heap.value) (at : Lexer.source_position) : Machine.machine =
   let key = Machine.value_at machine 1 in
-  (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 614) *)
   let place = U64.minus (Machine.top machine) 2 in
   Machine.with_rule_answer machine (Value_rules.indexed_value (Machine.rules_view machine) holder key at) place
 
-(* An array's item at a position the key names, read with no Heap.value
-   built for the key (Machine.index_at); anything else by the rules. *)
 let index_read (machine : Machine.machine) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 600) *)
 at : Lexer.source_position) : Machine.machine =
   let holder = Machine.value_at machine 2 in
   let position = Machine.index_at machine 1 in
@@ -504,7 +445,6 @@ at : Lexer.source_position) : Machine.machine =
   | _ -> index_read_by_rules machine holder at
 
 let index_written (machine : Machine.machine) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 654) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let key = (Machine.value_at (machine) (2)) in
@@ -550,7 +490,6 @@ let item = (Machine.value_at (machine) (1)) in
 end
 
 let spread_appended (machine : Machine.machine) (source : Ast.expression) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 519) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (2)))) in
@@ -561,7 +500,6 @@ let ({ machine = ruled; values = values; _ } : Collection_rules.iterated) = (Col
 | None -> (begin
 let failed = (Value_rules.with_not_iterable (ruled) (given) (Value_rules.Written (source)) (at)) in
 (Machine.with_rule_answer (machine) (({ machine = failed; value = Heap.Undefined } : Value_rules.got)) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 528) *)
 (U64.minus ((Machine.top machine)) (1))))
 end))
 end
@@ -574,7 +512,6 @@ let value = (Machine.value_at (machine) (1)) in
 end
 
 let fields_spread (machine : Machine.machine) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 541) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (2)))) in
@@ -593,7 +530,6 @@ end)
 end
 
 let property_written (machine : Machine.machine) (key : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 651) *)
 at : Lexer.source_position) : Machine.machine =
 (stored (machine) ~key:(Heap.Text ((Text_value.of_string (key)))) ~at:(at))
 
@@ -607,22 +543,18 @@ end
 
 let indexed_calling (machine : Machine.machine) (site : Bytecode.call_site) : calling =
 (let evaluated_2 = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 696) *)
 (U64.minus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 696) *)
 (U64.minus ((Machine.top machine)) ((site : Bytecode.call_site).count))) (2)) in
 let evaluated_5 = Given ((Machine.value_at (machine) ((U64.plus ((site : Bytecode.call_site).count) (2))))) in
 ({ count = (site : Bytecode.call_site).count; result_at = evaluated_2; naming = Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = evaluated_5 } : calling))
 
 let stack_exceeded (machine : Machine.machine) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 704) *)
 at : Lexer.source_position) : Machine.machine =
 (Machine.with_error (machine) (Heap.Range_error) ("Maximum call stack size exceeded") (at))
 
 let place_receiver (machine : Machine.machine) (calling : calling) : received =
 (match (calling).receiving with
 | Given (receiver) -> (begin
-(* The callee's place, under the arguments, takes the receiver. *)
 ({ machine = (Machine.with_value_at machine ((calling : calling).count + 1) receiver); count = (U64.plus ((calling : calling).count) (1)) } : received)
 end)
 | Not_given -> (begin
@@ -632,16 +564,12 @@ let shifted = (Machine.pushed_values shifted arguments) in
 ({ machine = shifted; count = (U64.plus ((calling : calling).count) (1)) } : received)
 end))
 
-(* port-suspect 4 long-function: 49 lines (Roc line 780) *)
-
-(* port-suspect 2 record-as-named-arguments: 2 callers, not all literals; reads every field; suggested: frame_filled machine ~code ~given ~boxes (Roc line 780) *)
 let frame_filled (machine : Machine.machine) (({ code = code; given = given; boxes = boxes; _ } : frame_filled_argument) : frame_filled_argument) : Machine.machine =
 begin
 let machine' = ((match (code : Bytecode.code).arguments with
 | Bytecode.Each (parameters) -> (begin
 let taken = ref ((if (U64.is_gt (given) (parameters)) then (begin
 (Machine.dropped (machine) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 784) *)
 (U64.minus (given) (parameters))))
 end)
 else (begin
@@ -694,7 +622,6 @@ end)
 else (begin
 let counted = (Machine.stepped (given)) in
 let base = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 750) *)
 (U64.minus ((Machine.top counted)) (count)) in
 let inside = (Machine.frame_entered counted ~code ~base ~result_at:(calling).result_at) in
 let filling = ({ code = entered_code; given = count; boxes = boxes } : frame_filled_argument) in
@@ -705,7 +632,6 @@ end
 let returned (machine : Machine.machine) : Machine.machine = Machine.frame_returned machine
 
 let thrown (machine : Machine.machine) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 846) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let value = (Machine.value_at (machine) (1)) in
@@ -729,7 +655,6 @@ end) machine' (items) in
 end
 
 let method_looked_up (machine : Machine.machine) (name : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 872) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let receiver = (Machine.value_at (machine) (1)) in
@@ -747,8 +672,6 @@ else (begin
 end))
 end
 
-(* `new Array(n)` as `.fill`'s receiver (Compile): the length on top
-   replaced by its array (Builtin_rules.array_of_length). *)
 let array_of_length (machine : Machine.machine) (at : Lexer.source_position) : Machine.machine =
 let length = (Machine.value_at (machine) (1)) in
 let below = (U64.minus ((Machine.top machine)) (1)) in
@@ -756,16 +679,13 @@ let made = (Builtin_rules.array_of_length ((Machine.rules_view machine)) (length
 (Machine.with_rule_answer (machine) (made) (below))
 
 let constructed (machine : Machine.machine) ~count:(count) ~callee:(callee) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 890) *)
 at) : Machine.machine =
 begin
 let maker = (Machine.value_at (machine) ((U64.plus (count) (1)))) in
 let arguments = (Machine.builtin_arguments (machine) (count)) in
 (let evaluated_2 = (Builtin_rules.constructed ((Machine.rules_view machine)) (maker) (callee) (arguments) (at)) in
 let evaluated_3 = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 894) *)
 (U64.minus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 894) *)
 (U64.minus ((Machine.top machine)) (count))) (1)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end
@@ -774,7 +694,6 @@ let timer_set (machine : Machine.machine) ~repeats:(repeats) ~arguments:(argumen
 begin
 let asked = ({ repeats = repeats; arguments = arguments; at = (calling : calling).at; timer = ((Machine.events machine) : Events.queue).made; clock = ((Machine.events machine) : Events.queue).clock } : Events.timer_requested_argument) in
 let ({ machine = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 905) *)
 after; value = value; queued = queued; _ } : Events.timer_requested_result) = (Events.timer_requested ((Machine.rules_view machine)) (asked)) in
 let back = (match queued with
 | Some (event) -> ((Machine.with_events (machine) ((Events.with_event ((Machine.events machine)) (event)))))
@@ -793,12 +712,10 @@ let item_at (machine : Machine.machine) (id : int) (position : int) : Heap.value
 | _ -> ((Crash.crash "Instructions.item_at: asked only of an array")))
 
 let not_iterable (machine : Machine.machine) (source : Ast.expression) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 952) *)
 at : Lexer.source_position) : Machine.machine =
 (Machine.with_error (machine) (Heap.Type_error) ((((Value_rules.source_text (source))) ^ " is not iterable")) (at))
 
 let iteration_started (machine : Machine.machine) (source : Ast.expression) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 933) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let given = (Machine.value_at (machine) (1)) in
@@ -825,7 +742,6 @@ let step' = (Collection_rules.Skip) in
 let rec loop_1 place step' =
 (if ((step') = (Collection_rules.Skip)) then (begin
 let ({ step = step; after = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 984) *)
 after; _ } : Collection_rules.stepped) = (Collection_rules.step_at ((Machine.store machine)) (source) (view) (place)) in
 let step' = step in
 let place = after in
@@ -848,13 +764,10 @@ let id = (reference_id ((Machine.slot_value (machine) (slot)))) in
 | _ -> (begin
 let position = (match (Machine.slot_value (machine) ((U64.plus (slot) (1)))) with
 | Heap.Number (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 966) *)
 at) -> (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 966) *)
 (match (F64.to_u64_try (at)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.iterated: a `for ... of`'s place is a whole number")))
 | _ -> ((Crash.crash "Instructions.iterated: a `for ... of`'s place is a number"))) in
 (if (U64.is_lt (position) ((item_count (machine) (id)))) then (begin
-(* The item read first: writing the place consumes the machine. *)
 let item = (item_at (machine) (id) (position)) in
 let counted = (Machine.with_slot (machine) ((U64.plus (slot) (1))) (Heap.Number ((U64.to_f64 ((U64.plus (position) (1))))))) in
 (Machine.pushed (counted) (item))

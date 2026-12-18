@@ -1,5 +1,3 @@
-(* Typing's checks of classes before its walk. Roc oracle: KavaTypingClasses. *)
-
 exception Refused of Refusal.t
 
 let refused (position : Lexer.source_position) refusal = raise (Refused { Refusal.rule = Typing; why = Typing_texts.class_refusal_text refusal; position })
@@ -15,12 +13,8 @@ let classes_named shape =
   in
   List.rev (add [] shape)
 
-(* TypeScript's type names that KavaScript has no type for, named apart so
-   the refusal says to write the value's own type. *)
 let typescript_only_names = [ "any"; "unknown"; "object"; "never"; "undefined"; "null"; "symbol" ]
 
-(* Where a written type stands: a name's or a function's token, by its
-   offset, or a field's name, by its index. Read only for a refusal. *)
 type place = Offset of int | Token of Tokens.index
 
 let position_placed (reader : Reader_facts.t) = function
@@ -34,7 +28,6 @@ let token_text (reader : Reader_facts.t) index = Tokens.one_line reader.tokens r
 
 let field_owner (field : Reader_facts.typed_field) = Option.value field.class_name ~default:""
 
-(* A reader's signature as typing reads it. *)
 let function_types (signature : Reader_facts.signature) : Typing_shapes.function_types =
   { name = None;
     parameters =
@@ -46,11 +39,8 @@ let function_types (signature : Reader_facts.signature) : Typing_shapes.function
         signature.parameters;
     result = (match signature.result with Typed_result typed -> Typed_result typed.shape | Void_result -> Void_result | Untyped_result -> Untyped_result) }
 
-(* A member a class writes: a field of its type, or a method, by its
-   function's position. *)
 type own = Own_field of Kava_types.shape | Own_method of Lexer.source_position
 
-(* A SUBCLASS'S MEMBER KEEPS ITS PARENT'S TYPES (KavaTypingClasses.overrides_checked). *)
 let override_checked classes signatures ~class_name ~member_name ~own ~(position : Lexer.source_position) =
   match Class_table.class_named classes class_name with
   | Some { parent_name = Some parent; _ } -> (
@@ -68,8 +58,6 @@ let override_checked classes signatures ~class_name ~member_name ~own ~(position
     | _ -> ())
   | _ -> ()
 
-(* A declared field's value: a literal of its type
-   (KavaTypingClasses.field_value_checked). *)
 let field_value_checked (reader : Reader_facts.t) (field : Reader_facts.typed_field) =
   let here = (Tokens.get reader.tokens field.name_index).position in
   let field_name = token_text reader field.name_index in
@@ -79,15 +67,12 @@ let field_value_checked (reader : Reader_facts.t) (field : Reader_facts.typed_fi
     let kind index = (Tokens.get reader.tokens index).kind in
     let first = kind stretch.first and second = kind (Tokens.next stretch.first) in
     let count = (stretch.past :> int) - (stretch.first :> int) in
-    (* An integer field's literal is spelled as an integer, after its `-` too. *)
     let is_integer_token (token : Lexer.token_kind) : bool = match token with Number (value, spelling) -> Typing_shapes.is_integer_literal value spelling | _ -> false in
     let is_fitting : bool =
       match (field.shape, first) with
       | Number, Number _ -> count = 1
       | Number, Punct "-" -> count = 2
       | Whole I32, Number (value, _) -> count = 1 && is_integer_token first && value <= Kava_integers.i32_range.high
-      (* After a `-`, the negated value is held to i32's range too: the Roc
-         tests none there, and accepted `-3000000000`. *)
       | Whole I32, Punct "-" -> (
         count = 2 && is_integer_token second && match second with Number (value, _) -> -.value >= Kava_integers.i32_range.low | _ -> false)
       | Whole I64, Number _ -> count = 1 && is_integer_token first
@@ -107,8 +92,6 @@ let field_value_checked (reader : Reader_facts.t) (field : Reader_facts.typed_fi
     end)
 
 let checked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
-  (* Each type written, at the place of what it types: a name's, a
-     function's, a declared field's. *)
   let placed_newest_first =
     List.fold_left (fun placed (typed : Reader_facts.typed_name) -> (typed.shape, Offset typed.name_offset) :: placed) [] reader.typed_names
   in
@@ -150,7 +133,6 @@ let checked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
       if Class_table.class_named classes class_name = None then refused position (Class_missing class_name))
     places;
   List.iter (field_value_checked reader) reader.typed_fields;
-  (* Each function's signature by its written offset, the first given. *)
   let signatures = Hashtbl.create 16 in
   List.iter
     (fun (signature : Reader_facts.signature) ->

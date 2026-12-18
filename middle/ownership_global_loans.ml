@@ -1,42 +1,20 @@
-(* Global loans (Steve, 2026-12-17): the rule's one home. A top-level
-   function's read of a top-level owned variable is a loan for the
-   program's whole run, not a capture: the variable is never spent by it,
-   so two functions may read it and the top level may read, change and
-   give it a new value. Everything the rule judges is here:
-
-   - which reads are loans (Ownership_walk asks [is_loan] as it makes a
-     function, and spends nothing for one);
-   - which top-level functions may change each loaned variable, from the
-     tree before the walk: a function changes it when it gives it a new
-     value, stores into a part of it, calls a changing method on it or
-     lends it for change (`inout`), or calls a function that may; a call
-     this can't name (a function value, a program's method) may reach
-     every function that changes it;
-   - the refusals, judged after the walk, the first in written order
-     ([refusal]): a loaned variable handed over, returned or captured,
-     at the top level or in a function (whatever the order of the lines);
-     and a loaned variable, or a part of it, lent (`lent`, `inout`, a
-     for-of's item, a callback's item) across a call that may reach a
-     function changing it, which would free what the loan still reads. *)
-
 open Ast
 
 type t = {
-  top_functions : (int, string) Hashtbl.t;  (* a top-level function's name, by its definition's offset *)
-  function_names : (int, string) Hashtbl.t;  (* a top-level function's name, by its binding's id *)
-  owned : (int, string * Binding.t) Hashtbl.t;  (* a top-level owned variable's name and binding, by its binding's id *)
-  lenders : (int, string) Hashtbl.t;  (* a loaned variable's first reader, by its id *)
-  changers : (int * int, string) Hashtbl.t;  (* (function's binding id, variable's id): the function that changes it, which it reaches *)
-  any_changer : (int, string) Hashtbl.t;  (* a variable some function changes: the first such function *)
-  mutable open_function : string option;  (* the top-level function whose body the walk is in *)
-  mutable handed_inside : (Lexer.source_position * string * string * string) list;  (* newest first: place, variable, function, how *)
+  top_functions : (int, string) Hashtbl.t;
+  function_names : (int, string) Hashtbl.t;
+  owned : (int, string * Binding.t) Hashtbl.t;
+  lenders : (int, string) Hashtbl.t;
+  changers : (int * int, string) Hashtbl.t;
+  any_changer : (int, string) Hashtbl.t;
+  mutable open_function : string option;
+  mutable handed_inside : (Lexer.source_position * string * string * string) list;
 }
 
 let id binding = Binding.to_int binding
 
 let local (slot : slot) = match slot with Local { binding; _ } -> Some binding | Unresolved | Global _ | Undeclared -> None
 
-(* The variable a place starts from: `g` of `g[1].xs`. *)
 let rec root (code : expression) : (string * Binding.t * Lexer.source_position) option =
   match code with
   | Name (name, slot, at) -> Option.map (fun binding -> (name, binding, at)) (local slot)
@@ -46,8 +24,6 @@ let rec root (code : expression) : (string * Binding.t * Lexer.source_position) 
 
 let owned_root t code = match root code with Some (name, binding, at) when Hashtbl.mem t.owned (id binding) -> Some (name, binding, at) | _ -> None
 
-(* A call's target: a top-level function by its binding's id, a builtin
-   (nothing of the program's), or something this can't name. *)
 type target = Function of int | Builtin | Unnamed
 
 let target t ~is_builtin_method (callee : expression) : target =
@@ -60,11 +36,6 @@ let target t ~is_builtin_method (callee : expression) : target =
 
 let statements_of_expression code = [ Expression code ]
 
-(* The containers each variable is an item of, nearest first, at any
-   depth: a for-of's item variable is an item of what its iterable may
-   reach, and a callback's first parameter an item of what its method's
-   receiver may reach (Ownership_freeze.roots, the one home of what an
-   expression may reach), so an item of an item reaches both. *)
 let item_containers (statements : statement list) : Binding.t -> Binding.t list =
   let direct = Hashtbl.create 16 in
   let add item containers = if containers <> [] then Hashtbl.replace direct (id item) (Long_lists.append containers (Option.value ~default:[] (Hashtbl.find_opt direct (id item)))) in
@@ -100,15 +71,9 @@ let item_containers (statements : statement list) : Binding.t -> Binding.t list 
     up binding;
     List.rev !found
 
-(* Whether the top-level function [f] changes the top-level owned
-   [variable] itself: a new value for its name (Global_uses, the one home of
-   what a function names and writes), or any change Ownership_freeze.changes
-   finds of it (a store at any depth, a changing method, an `inout` or `own`
-   argument), through any route it may be reached by, its items' included. *)
 let changes_itself ~uses ~(judged : Ownership_freeze.judged) ~function_binding statements variable : bool =
   Global_uses.function_gives_new_value uses ~function_binding variable || Ownership_freeze.changes ~frozen:(variable, []) ~judged statements <> []
 
-(* The calls [statements] make, each given to [called]. *)
 let calls statements called =
   Tree_nodes.iter (fun node -> match node with Tree_nodes.An_expression (Call { callee; _ } | Optional_call { callee; _ }) -> called callee | _ -> ()) statements
 
@@ -144,8 +109,6 @@ let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : 
       | _ -> ())
     statements;
   let functions = List.rev !functions in
-  (* The lenders: the first function reading each top-level owned
-     variable by name (Global_uses). *)
   List.iter
     (fun (function_binding, (definition : declared_function)) ->
       List.iter
@@ -154,11 +117,6 @@ let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : 
             Hashtbl.replace t.lenders (id variable) definition.name)
         (Global_uses.function_names uses ~function_binding))
     functions;
-  (* Each function's own changes, then what its calls reach, to a fixed
-     point: a function reaches a change when a function it calls does, or
-     when it calls what this can't name and any function changes it. *)
-  (* Each function's own changes, of each owned variable it names, read
-     or given a new value (Global_uses). *)
   List.iter
     (fun (function_binding, (definition : declared_function)) ->
       let f = id function_binding in
@@ -171,8 +129,6 @@ let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : 
           end)
         (Global_uses.function_names uses ~function_binding))
     functions;
-  (* The callers of each function, by its id, and the functions making a
-     call this can't name. *)
   let callers = Hashtbl.create 16 and unnamed = ref [] in
   List.iter
     (fun (function_binding, (definition : declared_function)) ->
@@ -183,9 +139,6 @@ let made ~(statements : statement list) ~(uses : Global_uses.t) ~(is_owned_at : 
           | Unnamed -> unnamed := f :: !unnamed
           | Builtin -> ()))
     functions;
-  (* For each changed variable, back from its changers through the callers
-     (a function making an unnamed call is a caller of every changer): each
-     function reached changes it, its witness the changer it reaches. *)
   Hashtbl.iter
     (fun v first_changer ->
       let queue = Queue.create () in
@@ -222,7 +175,6 @@ let handed_inside_noted t binding ~name ~(at : Lexer.source_position) ~(into : O
     true
   | _ -> false
 
-(* The function changing [v] that some call in [statements] may reach. *)
 let reached_change t ~is_builtin_method statements v : string option =
   let found = ref None in
   calls statements (fun callee ->
@@ -239,8 +191,6 @@ let loan_across ~what ~name ~changer =
     "%s lends `%s` across a call that may reach `%s`, which changes `%s` (it reads `%s` as a global loan), so the loan could read a value already freed: read `%s` by name in the function instead"
     what name changer name name name
 
-(* Each loan of a loaned variable, or of a part of it, across a call that
-   may change it: (place, why). *)
 let loans_across t ~is_builtin_method ~argument_hold statements =
   let found = ref [] in
   let loan_judged code ~what ~region =
@@ -268,7 +218,6 @@ let loans_across t ~is_builtin_method ~argument_hold statements =
               | None -> ())
             | Spread _ -> ())
           arguments;
-        (* A callback given the items of a loaned variable's part. *)
         (match callee with
          | Member { receiver; _ } ->
            List.iter

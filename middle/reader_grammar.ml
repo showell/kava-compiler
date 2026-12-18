@@ -1,21 +1,13 @@
-(* The reader's recursive descent. Roc oracle: KavaReaderGrammar. Each
-   function reads from the state's place and leaves it past what it read;
-   a refusal raises (Reader_state). *)
-
 module S = Reader_state
 module F = Reader_functions
 module Sy = Reader_syntax
 
 type declaration_kind = Let | Const
 
-(* A typed name a declaration declares, for its check after the statement. *)
 type declared = { name : string; typed : Check_texts.typed; line : int }
 
-(* What a function's head gives its body. *)
 type head = { contract : Check_texts.contract; claims : Reader_facts.claim list; proves_result : bool }
 
-(* A class's invariant, read ahead of its members, with the tokens the
-   members' reading skips. *)
 type class_invariant = { clause : Check_texts.clause; first : Tokens.index; past : Tokens.index }
 
 let is_end st : bool = match (S.token st).kind with End -> true | _ -> false
@@ -26,8 +18,6 @@ let end_offset st index = Tokens.end_offset (S.tokens st) index
 let add_drafted st addition index = S.record st (fun b -> { b with drafted = { addition; index } :: b.drafted })
 
 let word_deletion st index = Edits.deletion (S.text st) { start = start_offset st index; stop = end_offset st index } Edits.Spaces_after
-
-(* ---- statements ---- *)
 
 let rec statements st =
   while not (S.is_punct st "}" || is_end st) do
@@ -50,8 +40,6 @@ and statement st =
   | Name "own" when on_line && (next_kind = Name "let" || next_kind = Name "const") ->
     Reader_holds.owned_marked st;
     S.advance st;
-    (* `own const` is read as a `let`, as the Roc reads it: its name is no
-       `constants` entry. *)
     declaration_statement st Let
   | Name "function" ->
     S.advance st;
@@ -94,7 +82,6 @@ and statement st =
     S.refuse st (Reader_syntax.misplaced_clause word)
   | Name "cost" when Reader_claims.is_cost_start st -> S.refuse st (Reader_syntax.misplaced_clause "cost")
   | Name word when next_kind = Punct ":" && not (Reader_words.is_keyword word) ->
-    (* A label. *)
     S.advance st;
     S.advance st;
     statement st
@@ -102,13 +89,11 @@ and statement st =
     expression st Sy.Statement_end;
     Reader_syntax.statement_end st
 
-(* `(e)`, from its `(`: an `if`'s or a loop's test, or a group. *)
 and parenthesized st =
   S.expect_punct st "(";
   expression st Sy.Close;
   S.expect_punct st ")"
 
-(* A `break` or a `continue`, and the label it may name. *)
 and jump st =
   let next = S.next_token st in
   let label = match next.kind with Name word when next.before = Lexer.Same_line -> Some word | _ -> None in
@@ -162,8 +147,6 @@ and switch_statement st =
   done;
   S.expect_punct st "}"
 
-(* A `let` or `const` statement; a checked build checks each typed name
-   after it. *)
 and declaration_statement st kind =
   let declared = declaration st kind in
   Reader_syntax.statement_end st;
@@ -182,7 +165,6 @@ and declaration_statement st kind =
     in
     S.add_edits st ~strip_cuts:[] ~checked_edits:[ inserted ]
 
-(* Past the declaration's keyword and each declarator: the typed names. *)
 and declaration st kind =
   S.advance st;
   let rec declarator typed_newest_first =
@@ -225,8 +207,6 @@ and declaration st kind =
   in
   declarator []
 
-(* `type Name = T;`, scanned and resolved before any statement was read:
-   deleted whole in both modes. It stands at the top level alone. *)
 and type_alias st =
   let at = S.at st in
   let name = S.one_line st { first = Tokens.next at; past = Tokens.plus at 2 } in
@@ -237,9 +217,6 @@ and type_alias st =
   S.delete_in_both st { first = at; past };
   S.set_place st past
 
-(* ---- bindings ---- *)
-
-(* A name or a pattern that binds names, each a [Bound] use. *)
 and binding st =
   match (S.token st).kind with
   | Name word when not (Reader_words.is_keyword word) ->
@@ -287,14 +264,11 @@ and object_pattern st =
   done;
   S.expect_punct st "}"
 
-(* Past a binding's default, `= e`, when it has one. *)
 and binding_default st =
   if S.is_punct st "=" then begin
     S.advance st;
     expression st Sy.Element_end
   end
-
-(* ---- expressions ---- *)
 
 and expression st stop =
   let first = S.at st in
@@ -302,13 +276,10 @@ and expression st stop =
     term st stop
   done
 
-(* Past one piece of an expression: a token, or a bracket and all it
-   holds, or a function. *)
 and term st stop =
   Reader_uses.record_site st;
   let current = S.token st in
   let next = S.next_token st in
-  (* `own` or `lent` before a name, outside a call's arguments. *)
   let is_held : bool = S.is_next_on_line st && Reader_syntax.is_clause_start next.kind in
   match current.kind with
   | Punct "(" -> parenthesis st stop
@@ -334,14 +305,12 @@ and term st stop =
   | Name (("own" | "lent" | "inout") as word) when is_held -> S.refuse st ("`" ^ word ^ "` goes before a parameter or a call's argument")
   | Name word when Reader_holds.is_held_opener st word -> S.refuse st (Reader_holds.held_opener_fault word next.kind)
   | Name word when Reader_words.is_keyword word -> S.advance st
-  (* `new Map<K, V>(...)`, `new Set<T>(...)`: the type it is made as. *)
   | Name made when (S.previous_token st).kind = Name "new" && next.kind = Punct "<" -> Reader_annotations.made_type st ~made
   | Name word ->
     Reader_uses.name_met st word;
     S.advance st
   | _ -> S.advance st
 
-(* A `(`: an arrow function's parameters, a call's arguments, or a group. *)
 and parenthesis st stop =
   let is_callee : bool = (S.at st :> int) > 0 && Reader_syntax.is_callee_end (S.previous_token st).kind in
   if Reader_syntax.is_arrow st then begin
@@ -352,8 +321,6 @@ and parenthesis st stop =
   else if is_callee then arguments st
   else parenthesized st
 
-(* A call's arguments, from its `(`; one may be handed over (`own a`), lent
-   (`lent e`) or lent for change (`inout a`). *)
 and arguments st =
   S.advance st;
   while not (S.is_punct st ")" || is_end st) do
@@ -369,7 +336,6 @@ and arguments st =
   done;
   S.expect_punct st ")"
 
-(* `lent e` among a call's arguments. *)
 and lending st =
   let keyword = S.at st in
   let place = S.file st ^ ", line " ^ string_of_int (at_line st) in
@@ -378,8 +344,6 @@ and lending st =
   expression st Sy.Element_end;
   Reader_holds.lent_marked st ~keyword ~first ~place
 
-(* An array literal, or a computed key (`[k]`), from its `[`: each item,
-   its spreads recorded unless it was a pattern. *)
 and array_literal st =
   let opener = S.at st in
   let sites_mark = (S.building st).sites in
@@ -411,8 +375,6 @@ and template st =
   in
   substitution ()
 
-(* An object literal, from its `{`: its keys are no names read, a shorthand
-   `{ a }` reads `a`, and a method is a function. *)
 and object_literal st =
   let opener = S.at st in
   let sites_mark = (S.building st).sites in
@@ -420,7 +382,6 @@ and object_literal st =
   while not (S.is_punct st "}" || is_end st) do
     let current = S.token st in
     let after = (S.next_token st).kind in
-    (* A method's placing, its site at its key. *)
     let placing = { F.member = Plain_function; kind = Method; invariants = []; name = None; site = S.at st } in
     if S.is_punct st "..." then begin
       Reader_uses.spread_met st;
@@ -456,16 +417,11 @@ and object_literal st =
   S.expect_punct st "}";
   Reader_uses.drop_pattern_spreads st ~opener ~sites_mark
 
-(* ---- functions ---- *)
-
-(* A function after its `function` keyword: an optional name, then the rest
-   as every function has it. *)
 and function_rest st =
   let site = Tokens.previous (S.at st) in
   let name = Reader_uses.bound_name st in
   method_rest st { F.member = Plain_function; kind = Function; invariants = []; name; site }
 
-(* A function from its parameters' `(` to its body's `}`. *)
 and method_rest st (placing : F.placing) =
   let binding_name = F.binding_name st placing in
   let parameters = parameter_list st in
@@ -476,11 +432,8 @@ and method_rest st (placing : F.placing) =
   function_body st
     { F.contract = head.contract; kind = placing.kind; binding_name; name = placing.name; claims = head.claims; proves_result = head.proves_result }
 
-(* A function's head after its parameters: their holds recorded, its
-   result's type read and said, its clauses read, and its contract. *)
 and contract_head st ~site ~name ~parameters ~invariants ~is_constructor =
   F.add_holds st ~site parameters;
-  (* `): own T`: the type reader skips the word, so it is noted here. *)
   if S.is_punct st ":" && (S.next_token st).kind = Name "own" then begin
     let offset = Tokens.start_offset (S.tokens st) site in
     S.record st (fun b -> { b with owned_results = offset :: b.owned_results })
@@ -489,14 +442,10 @@ and contract_head st ~site ~name ~parameters ~invariants ~is_constructor =
   Reader_annotations.check_result_said st ~site ~name ~parameters ~result ~is_constructor;
   Reader_annotations.add_signature st ~site ~parameters ~result;
   let claims, proved = function_clauses st in
-  (* Every `requires` and `ensures` is proved (the reader reads `Proved`
-     mode alone), so none is a check: the contract's own lists are empty. *)
   let contract = { Check_texts.parameters; result; required = []; ensured = []; invariants; olds = [] } in
   F.add_contracted st ~site ~name parameters proved;
   { contract; claims; proves_result = List.exists (fun (clause : Reader_facts.proved_clause) -> clause.word = Ensures) proved }
 
-(* The rest of an arrow function, after its parameters: its result's type
-   and contract, `=>`, and its body. *)
 and arrow_rest st ~parameters ~stop ~site =
   let head = contract_head st ~site ~name:None ~parameters ~invariants:[] ~is_constructor:false in
   let contract = head.contract in
@@ -516,8 +465,6 @@ and arrow_rest st ~parameters ~stop ~site =
     let exits = Check_texts.exit_checks (S.file st) contract in
     if entry <> "" || exits <> "" then begin
       F.check_result_kept_apart st ~results_mark stretch;
-      (* Recorded as add_edits records a checked edit: none inside a clause,
-         whose text is written again whole. *)
       match S.code st with
       | Clausal -> ()
       | Ordinary | Ghostly ->
@@ -531,8 +478,6 @@ and arrow_rest st ~parameters ~stop ~site =
     end
   end
 
-(* A function's parameters, from their `(`, each with its type and how it
-   is held. *)
 and parameter_list st =
   S.expect_punct st "(";
   let rec each parameters_newest_first =
@@ -574,8 +519,6 @@ and parameter_list st =
   S.expect_punct st ")";
   parameters
 
-(* A function's contract: its `requires`, `ensures` and `cost` clauses, each
-   deleted from both modes' text: its cost claims and its proved clauses. *)
 and function_clauses st =
   let rec each claims proved_newest_first =
     if not (Reader_syntax.is_clause_word (S.token st).kind) then (claims, List.rev proved_newest_first)
@@ -587,7 +530,6 @@ and function_clauses st =
     else begin
       let word : Reader_facts.clause_word = if S.is_word st "ensures" then Ensures else Requires in
       let keyword = S.at st in
-      (* A proved clause is no draft: KavaContracts holds it. *)
       let (read_clause : Check_texts.clause), _olds = clause st Sy.Clause_end ~is_drafted:false in
       S.delete_in_both st { first = keyword; past = S.at st };
       each claims ({ Reader_facts.word; text = read_clause.text; word_index = keyword } :: proved_newest_first)
@@ -595,8 +537,6 @@ and function_clauses st =
   in
   each [] []
 
-(* A clause's keyword and its expression: the clause as written, and as a
-   check runs it. The caller deletes it, with what else ends it. *)
 and clause st stop ~is_drafted =
   let keyword = S.at st in
   let first = Tokens.next keyword in
@@ -610,10 +550,6 @@ and clause st stop ~is_drafted =
   if is_drafted then add_drafted st Invariant_clause keyword;
   (clause, olds)
 
-(* `cost constant` or `cost <class>(e)`, read and carried: strip mode
-   deletes it, and a checked build keeps it as a comment. A loop's claim is
-   drafted whatever its class, so a drafted class marks no draft of its own
-   there ([is_loop]). *)
 and cost_clause st ~is_loop : Reader_facts.claim =
   let cost_word = S.at st in
   let class_at = Tokens.next cost_word in
@@ -642,8 +578,6 @@ and cost_clause st ~is_loop : Reader_facts.claim =
   (match over with Over { sized_class; _ } when Reader_claims.is_drafted sized_class && not is_loop -> add_drafted st Cubic_claim class_at | _ -> ());
   { over; cost_word }
 
-(* A class's size, `(e)`, from its `(`, read as a clause's code is: its code
-   on one line. *)
 and claim_size st word =
   let takes = "`" ^ word ^ "` takes its size: `cost " ^ word ^ "(xs.length)`" in
   if not (S.is_punct st "(") then S.refuse st takes;
@@ -657,8 +591,6 @@ and claim_size st word =
   S.expect_punct st ")";
   size
 
-(* The refusal of a claim in the old spelling, `cost O(n) where n = e`, at
-   its `cost`, naming the new spelling. *)
 and old_cost_port : 'a. S.t -> 'a =
  fun st ->
   let cost_word = S.at st in
@@ -671,8 +603,6 @@ and old_cost_port : 'a. S.t -> 'a =
     port (Reader_claims.ported_spelling claim (old_size st past_claim))
   end
 
-(* The code of an old claim's `where n = e`, read from [where_at], or `size`
-   for none. Each `name = e` is read speculatively; the state is put back. *)
 and old_size st where_at =
   let kind_at index = (S.token_at st index).kind in
   if kind_at where_at <> Name "where" then "size"
@@ -695,7 +625,6 @@ and old_size st where_at =
     in
     each (Tokens.next where_at)
 
-(* A function's block body, from its `{`, then its checks. *)
 and function_body st (costing : F.costing) =
   S.open_frame st;
   S.expect_punct st "{";
@@ -707,7 +636,6 @@ and function_body st (costing : F.costing) =
   S.expect_punct st "}";
   F.close_block_body st costing ~open_offset ~close_offset:(start_offset st closing) ~stretch:{ first; past = closing } ~results_mark
 
-(* A `return` and its value, recorded for the function it is in. *)
 and return_statement st =
   let keyword = S.at st in
   if S.code st <> Ordinary then S.refuse st "a ghost or a clause can't return";
@@ -719,9 +647,6 @@ and return_statement st =
   Reader_syntax.statement_end st;
   S.add_return st { keyword; returned = (if is_bare then Bare else Valued); ending = Reader_syntax.ended_at st; next_token = S.at st }
 
-(* ---- loops ---- *)
-
-(* A `for`'s head, from its `(`. *)
 and loop_head st =
   S.expect_punct st "(";
   if S.is_word st "let" then ignore (declaration st Let)
@@ -742,9 +667,6 @@ and loop_head st =
     S.expect_punct st ")"
   end
 
-(* A loop after its head, its keyword at [keyword]: its invariants and its
-   cost, then its body; a checked build checks each invariant at the head
-   of every pass. *)
 and loop_rest st keyword =
   let rec read_clauses invariants_newest_first =
     let on_line = S.is_next_on_line st in
@@ -791,10 +713,6 @@ and do_while st =
   S.add_loop_body st ~code { keyword; body = { first = Tokens.next keyword; past = body_past } };
   S.record st (fun b -> { b with loops = { first = keyword; past = S.at st } :: b.loops })
 
-(* ---- classes ---- *)
-
-(* A class after its `class` keyword: its name, its parent, then its
-   members, its invariants read first so each method's checks hold them. *)
 and class_rest st =
   let class_name = Reader_uses.bound_name st in
   if S.is_word st "extends" then begin
@@ -804,8 +722,6 @@ and class_rest st =
     done
   end;
   S.expect_punct st "{";
-  (* The invariants are read before the members, then the place rewound:
-     their uses and edits come first in the lists, which is the Roc's order. *)
   let invariants = class_invariants st in
   let clauses = Long_lists.map (fun (each : class_invariant) -> each.clause) invariants in
   let rec members (remaining : class_invariant list) =
@@ -824,17 +740,11 @@ and class_rest st =
   members invariants;
   S.expect_punct st "}"
 
-(* A class's invariants, read ahead of its members from the token after its
-   `{`: a member that starts with `invariant` and, on its line, no `(`,
-   `=`, `;` or `}`. The place is left where it was. The Roc's algorithm:
-   each nested class scans its body again, quadratic only in nesting depth. *)
 and class_invariants st =
   let start = S.at st in
   let rec scan at depth starts_member found_newest_first =
     let here = S.token_at st at in
     let is_open : bool = depth > 0 || match here.kind with Punct "}" | End -> false | _ -> true in
-    (* A class whose brackets never close would scan for ever in the Roc;
-       here End ends the scan. *)
     if not is_open || here.kind = End then List.rev found_newest_first
     else begin
       let next = S.token_at st (Tokens.next at) in
@@ -862,8 +772,6 @@ and class_invariants st =
   in
   scan start 0 true []
 
-(* One member of a class: a method, a constructor, a ghost field, a
-   declared field, or a field the subset's parser judges. *)
 and member st ~invariants ~class_name =
   if S.is_punct st ";" then S.advance st
   else begin
@@ -895,9 +803,6 @@ and member st ~invariants ~class_name =
     end
   end
 
-(* A class's declared field, `balance: number = 0;`, from its `:`: its type
-   deleted in both modes, its name and value cut from the tree alone, and
-   its fact recorded for the typing pass. *)
 and declared_field st ~class_name ~name_index =
   let typed = Reader_annotations.annotation st ~is_proved:true in
   let type_past = S.at st in
@@ -910,8 +815,6 @@ and declared_field st ~class_name ~name_index =
     else Uninitialized { type_past }
   in
   Reader_syntax.statement_end st;
-  (* The rest's span runs from the token after the type to the last token
-     read; with no `=` and no `;` it stops before it starts, as the Roc's. *)
   let cuts =
     [ { Reader_facts.start = start_offset st name_index; stop = end_offset st name_index };
       { start = start_offset st type_past; stop = end_offset st (Tokens.previous (S.at st)) } ]
@@ -919,10 +822,6 @@ and declared_field st ~class_name ~name_index =
   let field = { Reader_facts.class_name; name_index; shape = typed.shape; value } in
   S.record st (fun b -> { b with typed_fields = field :: b.typed_fields; tree_cuts = List.rev_append cuts b.tree_cuts })
 
-(* ---- ghosts ---- *)
-
-(* `ghost let x = e;`, `ghost { ... }` or `ghost <statement>`: strip mode
-   deletes it whole, and a checked build deletes `ghost` alone. *)
 and ghost_statement st =
   let keyword = S.at st in
   S.with_code st Ghostly (fun () ->
@@ -937,7 +836,6 @@ and ghost_statement st =
       | None -> statement st);
   S.delete_ghost st keyword
 
-(* A class's `ghost f = e;`: a field only checks read. *)
 and ghost_field st =
   let keyword = S.at st in
   S.with_code st Ghostly (fun () ->
@@ -953,9 +851,6 @@ and ghost_field st =
       Reader_syntax.statement_end st);
   S.delete_ghost st keyword
 
-(* `size name(n) { ... }`, the generator of `name`'s arguments at size `n`:
-   strip mode deletes it whole; a checked build writes it as the function
-   `$kava_size_name`. *)
 and size_generator st =
   let keyword = S.at st in
   let named = Tokens.next keyword in
@@ -970,6 +865,4 @@ and size_generator st =
   let whole =
     Edits.deletion (S.text st) { start = start_offset st keyword; stop = end_offset st (Tokens.previous (S.at st)) } Edits.Spaces_after
   in
-  (* The strip cuts made inside are dropped for the whole generator's. *)
   S.record st (fun b -> { b with strip_cuts = whole :: kept; sized_functions = name :: b.sized_functions })
-

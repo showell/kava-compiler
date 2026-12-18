@@ -1,6 +1,3 @@
-(* The one home of typing's message text. Roc oracle: KavaTypingReasons,
-   and KavaTypingSyntax's texts. *)
-
 open Known
 
 let name = Typing_shapes.written_name
@@ -29,13 +26,8 @@ let typed_root_fix root = "type `" ^ root ^ "` where it is declared: `let " ^ ro
 
 let passed_function_fix = "call the function it stands for by its own name"
 
-(* Why an i64 meets a number only through `toNumber` (Steve, 12-17): an
-   i64 is held to ±(2^53 - 1), so the conversion is exact, and it is
-   written out so the change of arithmetic shows. Roc-held oracles print
-   the Roc's older words; checks/beyond_roc.ml's [reworded] holds them. *)
 let i64_to_number_why = "an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code"
 
-(* Why an i64 doesn't meet a number, after what `is` it. *)
 let rounded_i64_text what = "is " ^ what ^ ", and " ^ i64_to_number_why
 
 let reason = function
@@ -118,13 +110,10 @@ type fitting = { text : string; is_division : bool; place : string; shape : Kava
 
 let fraction_why = "a number may hold a fraction or NaN, so name the rounding"
 
-(* A number's fix for an integer's place: the rounding named, and
-   `divTrunc` when the value is a division. *)
 let rounding_fix ~text ~is_division ~convert =
   let divided = if is_division then ", or `divTrunc(a, b)` for a division rounded toward zero" else "" in
   fraction_why ^ ": `" ^ convert ^ "(Math.floor(" ^ text ^ "))`" ^ divided
 
-(* The conversion a number type's value needs for another's place. *)
 let conversion_fix ~(found : Kava_types.shape) fitting ~convert =
   match (found, fitting.shape) with
   | Whole I64, Number -> i64_to_number_why ^ ": write `toNumber(" ^ fitting.text ^ ")`"
@@ -132,17 +121,12 @@ let conversion_fix ~(found : Kava_types.shape) fitting ~convert =
   | Whole I64, Whole I32 -> "an i64 may be past an i32's range: write `toI32(" ^ fitting.text ^ ")`, which traps when it is"
   | _ -> "convert it: `" ^ convert ^ "(" ^ fitting.text ^ ")`"
 
-(* The fix for a value of [found] at a Map's key or a Set's item, whose type
-   can't become [found]: the value converted where a conversion is known,
-   else keyed otherwise. *)
 let key_fix ~(found : Kava_types.shape) fitting ~convert =
   match (fitting.shape, found) with
   | Text, (Number | Boolean | Big) -> "a Map's key or a Set's item can't be a " ^ name found ^ ": convert it: `String(" ^ fitting.text ^ ")`"
   | Whole _, Number -> rounding_fix ~text:fitting.text ~is_division:fitting.is_division ~convert
   | _ -> "a Map's key or a Set's item is a string, an i32 or an i64, not " ^ name found ^ ": key by a string or an integer id"
 
-(* Whether [text] is a bare name, a local's: a letter, `_` or `$`, then
-   those or digits. *)
 let is_local_name text : bool =
   let is_start c : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '_' | '$' -> true | _ -> false in
   let is_part c : bool = is_start c || match c with '0' .. '9' -> true | _ -> false in
@@ -169,15 +153,12 @@ let fix (known : Known.known) fitting =
     let result_fix callee =
       "give `" ^ callee ^ "` the result type `" ^ target ^ "`, declared by name: `function " ^ callee ^ "(...): " ^ target ^ "`"
     in
-    (* An array of n items made in place: its item type written, filled. *)
     let filled_fix = "make it filled, with its item type: `new Array<" ^ (match fitting.shape with Array_of item -> name item | _ -> "T") ^ ">(n).fill(v)`" in
     let made_fix made = "declare it with its type where it is made: `const m: " ^ target ^ " = new " ^ made ^ "()`" in
     match why with
     | Untyped_parameter -> "type the parameter `" ^ named ^ "` as `" ^ target ^ "`"
     | Given_both _ | Given_by_pattern | Starts_as_literal | Declared_valueless -> "type `" ^ named ^ "` where it is declared: `let " ^ named ^ ": " ^ target ^ " = ...`"
     | Call_untyped callee -> result_fix callee
-    (* A callee of no function type carries no name a declaration could
-       take, so the fix names the placeholder `f`. *)
     | Named_untyped _ | Untyped_callee -> result_fix "f"
     | Index_not_integer _ | Index_unknown _ ->
       "an index is a whole number, and a read outside the array traps: " ^ "type the index `i32` where it is declared, or convert it: `toI32(...)`"
@@ -207,24 +188,16 @@ let fix (known : Known.known) fitting =
     | Closure_made _ | Closure_used _ -> closure_fix
     | Parameter_called _ -> passed_function_fix
     | Builtin_arithmetic (Some root) -> typed_root_fix root
-    (* The place's own record type when the object goes there whole. *)
     | Untyped_object_literal when (match fitting.shape with Union _ -> true | _ -> false) ->
       "give `" ^ named ^ "` its union type where it is written: `const " ^ named ^ ": " ^ target ^ " = { tag: ..., ... }`"
     | Untyped_object_literal when (match fitting.shape with Record _ -> true | _ -> false) ->
       "give `" ^ named ^ "` its record type where it is written: `const " ^ named ^ ": " ^ target ^ " = { ... }`"
     | Untyped_object_literal -> "give `" ^ named ^ "` a record type where it is written: " ^ "`const " ^ named ^ ": { <field>: <type>, ... } = { ... }`"
     | Unknown_receiver receiver -> "type `" ^ Expression_text.spelling receiver ^ "` where it comes from, " ^ "as the type it holds"
-    (* A pattern's names take no type (section 2.16), so the fix is the read. *)
     | Taken_apart ->
       "a pattern's names have no type: read the part from the typed value " ^ "itself, a field `<value>." ^ named ^ "` or an item `<array>[i]`"
-    (* A Map or a Set made with no type, read through the local that holds
-       it: the local is typed where it is declared, which types the source
-       made there (q174). The `new` may carry its type instead,
-       `new Map<K, V>(...)`. *)
     | Unproved_instance when is_collection_place && is_local_name fitting.text ->
       "type `" ^ fitting.text ^ "` where it is declared: `let " ^ fitting.text ^ ": " ^ target ^ " = ...`"
-    (* An array made by `Array(n)`, `Array.from(...)` or `new Array(n)`
-       at a typed place: kava's array of n items is made filled. *)
     | _ when is_array_place && List.exists (fun prefix -> String.starts_with ~prefix named) [ "Array("; "Array.from("; "new Array(" ] -> filled_fix
     | _ when convert <> "" -> "convert it to its type where it comes from: `" ^ convert ^ "(...)` " ^ "of a number, or annotate its source as `" ^ target ^ "`"
     | _ -> "annotate where `" ^ named ^ "` comes from as `" ^ target ^ "`")
@@ -237,7 +210,6 @@ let fit_refusal (known : Known.known) fitting =
     Some
       (match known with
        | Declared found -> mismatch found
-       (* An inferred array (KavaTypingReads.agreed_item) is held by no type. *)
        | Plain found when Typing_shapes.is_changeable found ->
          let inferred = "an array written with no type, which untyped code may change" in
          let typed = "give it its type where it is written: `const " ^ fitting.text ^ ": " ^ name found ^ " = ...`" in
@@ -302,7 +274,6 @@ let operator_verb : Ast.binary_operator -> string = function
 
 let compound_text operator = Expression_text.operator_spelling operator ^ "="
 
-(* A signature's parameter as a refusal writes it, a rest marked. *)
 let rest_mark (parameter : Typing_shapes.parameter_types) = if parameter.is_rest then "..." else ""
 
 let signature_text method_name (found : Typing_shapes.function_types option) =
@@ -364,10 +335,6 @@ let class_refusal_text refusal =
   | Method_retyped { class_name; member_name; own; inherited } ->
     member class_name member_name
       ("is " ^ signature_text member_name own ^ ", and the method it overrides is " ^ signature_text member_name inherited ^ ": " ^ keeps)
-
-(* ---- The walk's refusals (KavaTypingExpressions, Declarations,
-   Statements, Functions, Reads, Locals), each without its `type: `,
-   which the state adds. ---- *)
 
 let decimal_literal_refusal shape value =
   "this literal is spelled with a decimal point or an exponent, and an " ^ name shape ^ " takes an integer literal: write `" ^ Expression_text.number_text value ^ "`"
@@ -434,12 +401,9 @@ let kept_typed_refusal ~text shape place =
   in
   "`" ^ text ^ "` is " ^ named ^ ", and " ^ untyped_place_text place ^ ", so untyped code could change it: " ^ fix
 
-(* A typed Map's source that isn't its pairs written in place. *)
-(* `new Array(n).fill(v)`'s length, which is a whole number. *)
 let array_length_refusal ~text found =
   "`" ^ text ^ "` is an array's length, a whole number, and it is " ^ found ^ ": give it an integer type, or convert it, `toI32(" ^ text ^ ")`"
 
-(* `new Array<T>(n)` not filled where it is made. *)
 let array_holes_refusal item =
   "`new Array<" ^ name item ^ ">(n)` has holes until it is filled: fill it where it is made, `new Array<" ^ name item ^ ">(n).fill(v)`"
 
@@ -447,12 +411,9 @@ let map_source_refusal ~text map =
   "`" ^ text ^ "` is the source of a " ^ name map ^ ", which is made from its pairs written in place: "
   ^ "write them, `new Map([[key, value], ...])`, or make it empty, `new Map()`, and add each with `set(key, value)`"
 
-(* An item of a typed Map's source that isn't a `[key, value]` written out. *)
 let map_pair_refusal ~text map =
   "`" ^ text ^ "` is an item of a " ^ name map ^ "'s source, and each is a pair written out: write `[key, value]`"
 
-(* A typed Set's source not written in place whose items aren't the Set's
-   [item]: [found], its items' type where it is known. *)
 let set_source_refusal ~text ~item ~(found : Kava_types.shape option) =
   let said = match found with Some found -> "its items are " ^ name found ^ ", not " ^ name item | None -> "its items aren't known to be " ^ name item in
   "`" ^ text ^ "` is the source of a " ^ name (Kava_types.Set_of item) ^ ", and " ^ said ^ ": "
@@ -503,12 +464,6 @@ let power_range_refusal ~literal (integer_type : Kava_integers.integer_type) =
 
 let power_refusal power_text = "`" ^ power_text ^ "` isn't an integer power: " ^ power_allowed
 
-(* Two types on one operator: two numbers are converted (section 2.2's
-   widening); kava has no conversion between any other two types, so their
-   refusal names none (`toI64` of a record would not compile). A boolean
-   beside a number is made one by a choice, [narrow] the boolean; a string
-   compared with a number by the number written as a string, [narrow] the
-   number; a string in arithmetic names none, as two other types. *)
 let mixed_refusal ~text ~operator ~(narrow : string) one other =
   let is_compared : bool = match (operator : Ast.binary_operator) with Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal -> true | _ -> false in
   let is_text : bool = one = Kava_types.Text || other = Kava_types.Text in
@@ -525,7 +480,6 @@ let mixed_refusal ~text ~operator ~(narrow : string) one other =
   let reason = if is_rounded then ", and " ^ i64_to_number_why else "" in
   "`" ^ text ^ "` " ^ operator_verb operator ^ " " ^ name one ^ " and " ^ name other ^ reason ^ ": convert one (`" ^ convert ^ "(" ^ narrow ^ ")`)"
 
-(* A `typeof` compared with a string it never answers (Typeof_answers). *)
 let typeof_answer_refusal ~text ~(operator : Ast.binary_operator) ~missed =
   let always = match operator with Strict_not_equal -> "true" | _ -> "false" in
   "`" ^ text ^ "` is always " ^ always ^ ": `typeof` never answers " ^ Printf.sprintf "%S" missed ^ "; its answers are "
@@ -550,9 +504,6 @@ let step_refusal ~text ~local shape = "`" ^ text ^ "` steps a number, and `" ^ l
 let typed_member_reach_refusal ~text ~object_text method_name =
   "`" ^ text ^ "`: `" ^ object_text ^ "` has no known type, and a typed class has a member `" ^ method_name ^ "`, which this call could reach: type `" ^ object_text ^ "`"
 
-(* Two arguments of one call that reach one array (Steve 12-17:
-   "I think we should just refuse this. There's almost never a reason to
-   pass the same array twice"). *)
 let shared_arguments_refusal ~function_name ~first ~second ~first_text ~second_text =
   "`" ^ function_name ^ "` is given one array twice: `" ^ second_text ^ "` (its parameter `" ^ second ^ "`) is, holds or is part of `" ^ first_text
   ^ "` (its parameter `" ^ first ^ "`): give the call two arrays, copying one (`[...xs]`), or give it one"
@@ -699,8 +650,6 @@ let other_record_refusal ~text found record =
 let record_spread_refusal said = "a record update spreads a record of the type it makes: " ^ said
 
 let unrecorded_text ~text record = "`" ^ text ^ "` isn't a " ^ name record
-
-(* ---- Tagged unions (LANGUAGE.md, "Tagged unions") ---- *)
 
 let quoted_tags (union : Kava_types.union) = String.concat ", " (Long_lists.map (fun tag -> "\"" ^ tag ^ "\"") (Kava_types.tags union))
 

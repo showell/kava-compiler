@@ -1,19 +1,13 @@
-(* A program's type aliases, scanned and resolved. Roc oracle:
-   KavaTypingAliases' scanned_in, expansion and resolved_in. *)
-
 open Kava_types
 
 type t = { resolved_by_name : (string, shape) Hashtbl.t; declaration_flags : bool array }
 
-(* An alias as written, its type not yet resolved, by its name's token. *)
 type written = { name : string; shape : shape; name_index : Tokens.index }
 
 let ( let* ) = Result.bind
 
 let kind_at tokens at = (Tokens.get tokens at).Lexer.kind
 
-(* Whether the token at [at] exists and stands on the line of the one before
-   it; past the end, no token does (the Roc's `tokens.get`). *)
 let is_on_line tokens (at : Tokens.index) : bool = (at :> int) < Tokens.count tokens && (Tokens.get tokens at).before = Lexer.Same_line
 
 let is_punct tokens at text : bool = match kind_at tokens at with Lexer.Punct p -> String.equal p text | _ -> false
@@ -28,15 +22,12 @@ let alias_name_at tokens at =
 
 let is_builtin_name name : bool = match name with "number" | "i32" | "i64" | "string" | "boolean" | "bigint" -> true | _ -> false
 
-(* The bracket depth after the token [kind], as the Roc's scan counts it. *)
 let depth_after (kind : Lexer.token_kind) depth =
   match kind with
   | Punct ("(" | "[" | "{") | Template_head _ -> depth + 1
   | Punct (")" | "]" | "}") | Template_tail _ -> max 0 (depth - 1)
   | _ -> depth
 
-(* Why [owner]'s expansion meets an alias already open on the way in:
-   [open_newest_first] holds the open aliases, [owner] last. *)
 let names_itself owner open_newest_first =
   let through = match List.rev open_newest_first with _ :: rest -> rest | [] -> [] in
   let how = match through with [] -> "" | _ -> ", through " ^ String.concat " and " (Long_lists.map (fun step -> "`" ^ step ^ "`") through) in
@@ -49,22 +40,13 @@ let names_no_type owner name =
     [ "type: the alias `" ^ owner ^ "` names `" ^ name ^ "`,"; "which is no type of this program:";
       "declare `type " ^ name ^ " = <type>;` or `class " ^ name ^ "`,"; "or name a type it declares" ]
 
-(* A union's payload field of a type no union may hold yet. *)
 let payload_not_scalar union_name tag field_name found =
   Refusal_kinds.said Unbuilt @@ String.concat " "
     [ "the union `" ^ union_name ^ "`'s variant \"" ^ tag ^ "\" has the field `" ^ field_name ^ "` of type `"
       ^ spelling found ^ "`,"; "and a union's fields are numbers, i32s, i64s or booleans for now:"; "keep the " ^ spelling found ^ " beside the union instead" ]
 
-(* What an expansion reads: the aliases as written by name, the classes, and
-   each alias already expanded (a success alone is kept: it reaches no
-   cycle, so it is the same whichever alias reached it). *)
 type expanding = { written_by_name : (string, written) Hashtbl.t; classes : (string, unit) Hashtbl.t; expanded : (string, shape) Hashtbl.t }
 
-(* [shape] with every alias it names written out, or why it can't be. The
-   open path is tested before the memo is read, so a cycle's text is the
-   Roc's. *)
-(* The aliases open on the path: newest first, as a cycle's text names
-   them, and as a set, so whether one is open is no scan of the path. *)
 module Names = Set.Make (String)
 
 type open_path = { newest_first : string list; names : Names.t }
@@ -123,7 +105,6 @@ let scanned tokens =
   let written_by_name = Hashtbl.create 8 in
   let declaration_flags = Array.make count false in
   let refused at why = Error { Type_syntax.at; why } in
-  (* The aliases in written order, newest first, while the scan runs. *)
   let rec scan (at : Tokens.index) depth written_newest_first =
     if (at :> int) >= count then Ok (List.rev written_newest_first)
     else begin

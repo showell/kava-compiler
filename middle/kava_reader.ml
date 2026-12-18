@@ -1,11 +1,5 @@
-(* A KavaScript program read. Roc oracle: KavaReader. *)
-
 module S = Reader_state
 
-(* `expect e;` at the top level: the passes read `e;` in its place, and
-   strip, checked and counted modes erase it whole. An expression that
-   starts with `(`, `[` or `-` follows a `;`, and the expect ends with its
-   own `;`. *)
 let expect_statement st =
   let next = (S.next_token st).kind in
   if next = Punct "{" || not (Reader_expects.is_expect_start next) then Reader_expects.refuse_misplaced st;

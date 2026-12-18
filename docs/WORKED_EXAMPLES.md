@@ -8,11 +8,11 @@ the cases.
 
 ## 1. A rule list became constructors
 
-**The copy.** String_counts' header lists ten obligations a backend must
-carry out for each counted string: when to drop it, which scope holds it,
-when an append works in place. Each backend's walk derives those choices
-from the facts again, so every walk is a copy of one decision, and the list
-is what keeps the copies honest.
+**The copy.** String_counts' header listed ten obligations a backend
+must carry out for each counted string: when to drop it, which scope holds
+it, when an append works in place. Each backend's walk derives those
+choices from the facts again, so every walk is a copy of one decision, and
+the list was what kept the copies honest.
 
 **The moment.** Lowering strings for x86 (463c3ac4), where the walk
 counted strings itself beside String_counts.
@@ -22,9 +22,9 @@ counted strings itself beside String_counts.
 `Given_to_its_place | Until_statement_end | Until_scope_end`, `old_text`
 is `Old_kept | Old_dropped`, `append` is `In_place | Joined`. A backend
 that folds over the tree reads each decision from its type and can't
-decide it again. No backend folds over it yet; until one does, the list is
-the contract. A rule list that callers must remember is a type not yet
-designed.
+decide it again. The list left with the comments; no backend folds over
+the tree yet, and git keeps the list (37920240) until one does. A rule
+list that callers must remember is a type not yet designed.
 
 ## 2. Two walks became total facts
 
@@ -57,10 +57,10 @@ are each backend's own. A change needs a fact (ARCHITECTURE.md).
 obligation, so wasm, which meets it another way, read as wrong. The port's
 provenance headers and cutover notes were copies of git.
 
-**What replaced it.** Obligation 2 states what must hold, and names each
-encoding as that backend's own (37920240). The history left the comments
-(2c6acfb3) and the docs (a784899d, dced10af, 7931d343). A module's
-contract is its types; git holds why.
+**What replaced it.** OCaml holds no comments (Steve, 12-18: "A module's
+contract is its types."). checks/no_comments.ml lexes every tracked .ml
+and .mli with OCaml's own lexer, and gate 2 fails on any comment. What a
+comment said goes into a type or a name; git holds why.
 
 ## 5. A memory that drifted became a hook
 

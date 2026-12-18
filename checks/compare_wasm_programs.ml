@@ -1,45 +1,5 @@
-(* The wasm programs' compare, its compiling half (scripts/wasm_programs_compare.shale):
-   every `.wasm-run` oracle under oracles/wasm/programs/ and
-   oracles/wasm/extra/, its program (its one source, Corpus) compiled by
-   Program_module (checks/one_copy.ml holds that every plant has its
-   `.wasm-run`). A module is written to the output
-   folder and named in its manifest.txt with the oracle's path and its
-   poisoned build (Strings_runtime's Poisoning free, the wasm design's F7),
-   for checks/wasm_programs.mjs to run and hold, with its pages after the
-   run; a poisoned build that fails is a difference; a refusal is counted by its
-   reason. Kava refusing a program that has a run oracle, and the lowering
-   stopping on kava's bug (a Failure: Node_kinds' coverage gate, a kind
-   disagreeing), are differences, listed. The manifest's first line is
-   `total <T> refused <R> kava-refused <K> kava-bugs <B> census-differ <C>`.
-   Each compiled program's trap census (Lower_traps) is a line of
-   oracles/wasm/census.txt, held byte for byte so a dropped trap can't
-   pass, and its count is held to the middle oracle's `.proved` trap count
-   where one exists; the totals print as the TRAPS line. Each module's size
-   and md5 are a line of oracles/wasm/modules.txt, held byte for byte too. Prints the
-   refusals' counts by reason. Every program with a `.wasm-refusal` oracle
-   (the Roc's refusal, whose words are not ours) is compiled too, so a
-   crash there is a difference: its outcome, our refusal's text, kava's
-   refusal or "compiled", is a line of oracles/wasm/refusals.txt, held
-   byte for byte; the totals print as the REFUSALS line.
-
-   Exports (W6b): a program compiles with the exports its MANIFEST
-   `canvas-module` row names, or its own `// exports: a,b` line (a plant),
-   else none. Every canvas module's export section, rendered one export a
-   line, is held to its `.wasm-exports` byte for byte (the EXPORTS line);
-   each module with exports is written with its strip (kava's strip mode,
-   node's side) and named in pages.txt, for checks/wasm_pages.mjs to drive
-   both as the page does and hold each call's answer equal.
-
-   Counts (W7): every program with a `.wasm-counted` golden (our own
-   count, under programs/) is also written counted (wasm/counter.ml) and
-   named in counted.txt, for checks/wasm_counted.mjs to run and hold to
-   its golden exactly. counted.txt also
-   carries the hand count (below), wasm/counted.shale's ported. Usage:
-   compare_wasm_programs <oracles/wasm> <out folder>. *)
-
 open Wasm_backend
 
-(* The files under [folder] ending in [suffix], sorted, in one walk. *)
 let files_under ~suffix folder =
   let rec walk folder found =
     let entries = Sys.readdir folder in
@@ -60,37 +20,24 @@ let file_lines path = String.split_on_char '\n' (In_channel.with_open_bin path I
 
 let stop why = prerr_endline ("compare_wasm_programs: " ^ why); exit 1
 
-(* The corpus programs oracles/middle holds no copy of, each with why: its
-   census is held to typing's own list, as an extra plant's is. The one
-   allow-list; any other program with no `.proved` is a difference. *)
 let programs_middle_lacks =
-  [ (* The squares race's wasm contestant, the race's own program (benchmark_kava_programs/); middle holds the seed's pieces, benchmark_races/squares/. *)
+  [
     "benchmark_kava_programs/squares_race.kava";
-    (* The canvas digests, each assembled from its scene's parts (the MANIFEST's canvas-module
-       rows); middle holds the parts (canvas/queens/queens.kava, ...), not the assembled program. *)
     "canvas/campfire_digest.kava";
     "canvas/corner_digest.kava";
     "canvas/queens_digest.kava" ]
 
-(* Where [needle] first starts in [s], or None. *)
 let substring_at s needle =
   let n = String.length needle and m = String.length s in
   let rec look i = if i + n > m then None else if String.sub s i n = needle then Some i else look (i + 1) in
   look 0
 
-
-(* A program's arguments, as the JSON list checks/wasm_programs.mjs reads
-   (Program_arguments, the rule's one home, which x86's compare shares). *)
 let program_arguments ~races source = Program_arguments.json (Program_arguments.of_program ~races source)
 
-(* The canvas modules, from the MANIFEST's `canvas-module` rows
-   (Oracle_texts.canvas_modules, their one reading). *)
 type canvas = Oracle_texts.canvas = { canvas_name : string; input : string; canvas_exports : string list; canvas_keep : string list }
 
 let canvas_modules = Oracle_texts.canvas_modules
 
-(* A plant's header line starting [prefix], among its leading `//` lines:
-   the rest of it, trimmed. *)
 let header_value path prefix =
   let rec look = function
     | line :: rest when String.starts_with ~prefix:"//" line ->
@@ -100,8 +47,6 @@ let header_value path prefix =
   in
   look (file_lines (Corpus.source path))
 
-(* The exports a program compiles with: its canvas row's, else its
-   `// exports: a,b` line's, else none. *)
 let program_exports canvases source =
   match List.find_opt (fun c -> c.input = source) canvases with
   | Some c -> c.canvas_exports
@@ -110,9 +55,6 @@ let program_exports canvases source =
       | Some names -> List.filter (( <> ) "") (Long_lists.map String.trim (String.split_on_char ',' names))
       | None -> [])
 
-(* A plant's `// export-calls-json:` line read as JSON, enough of it for
-   its frames: a number or a literal is kept as its text, and a string's
-   backslash keeps the character after it. *)
 type json = Literal of string | Text of string | Items of json list | Fields of (string * json) list
 
 let json_value text =
@@ -167,10 +109,6 @@ let json_value text =
   skip ();
   if !at <> n then stop "text past the value" else v
 
-(* The keep set a plant's page calls derive: the exports called in its
-   frames with `"keep": true` (wasm_pages.mjs sets the heap back to
-   `_start`'s mark for those and keeps their answers), each once, in the
-   order met; none for a plant with no such frame. *)
 let keep_of_calls text =
   let frames = match json_value text with Items frames -> frames | _ -> failwith ("the export-calls-json line `" ^ text ^ "` is not a list of frames") in
   let met = Hashtbl.create 8 in
@@ -193,49 +131,17 @@ let keep_of_calls text =
          | _ -> failwith ("the export-calls-json line `" ^ text ^ "` has a frame that is not an object"))
        [] frames)
 
-(* The keep set a program compiles with: its canvas row's, else its calls'
-   (keep_of_calls), else none. *)
 let program_keep canvases source ~calls =
   match List.find_opt (fun c -> c.input = source) canvases with
   | Some c -> c.canvas_keep
   | None -> if calls = "" then [] else keep_of_calls calls
 
-(* The hand count, roc-js-interpreter wasm/counted.shale's ported: LOOP at
-   each of [hand_trips] counted, held to [hand_once] + [hand_per_trip] n
-   plus what printing n costs, measured as `console.log(n);`'s count less
-   its `_start`'s own [hand_print_main] (f64.const n, local.set, local.get,
-   call). LOOP's `i` is a top-level binding, so a global (global 2), and
-   its `i++` traps past 2^31 - 1; the lowering makes its `_start`
-
-     i64.const 0, global.set 2, block, loop                         entry, 4
-     global.get 2, i64.const n, i64.lt_s, i32.eqz, br_if 1           test, 5
-     block, global.get 2, i64.const 1, i64.add, local.tee 0,
-       i64.const 2^31, i64.add, i64.const 2^32 - 1, i64.gt_u, if     step, 10
-     (the trap's arguments and call, unreachable; end), which a loop in
-       range never runs
-     local.get 0, global.set 2, end                         the if's end, 3
-     br 0                                                 the block's end, 1
-     end, end                    the loop's and the block's, each one, never run
-     global.get 2, f64.convert_i64_s, local.set 1, local.get 1,
-       call print_number                                             exit, 5
-
-   Counter's blocks start after the `loop`, the `br_if`, each `if`, the
-   `unreachable`, each `end` and the `br`. The test runs n + 1 times; the
-   step, the if's end and the `br` n times; the loop is left only by the
-   `br_if`, whose label is the outer block's. So n trips run 4 + 5 (n + 1)
-   + 14 n + 5, that is 14 + 19 n (21 n before the range check became one
-   unsigned compare, Lower_traps.range_checked_with). The Roc's module of
-   the same program runs 18 + 21 n (counted.shale), its `i` a local and
-   its main ending in a `return`. These constants are the lowering's code for this loop: a
-   change to wasm/lowering that changes that code changes them, worked out
-   again here by hand. *)
 let hand_loop = "let i: i32 = 0; while (i < TRIPS) { i++; } console.log(i);"
 let hand_once = 14
 let hand_per_trip = 19
 let hand_print_main = 4
 let hand_trips = [ 0; 1; 10; 1000 ]
 
-(* [hand_loop] with [trips] for TRIPS. *)
 let hand_source trips =
   let marker = "TRIPS" in
   match substring_at hand_loop marker with
@@ -244,8 +150,6 @@ let hand_source trips =
       ^ String.sub hand_loop (at + String.length marker) (String.length hand_loop - at - String.length marker)
   | None -> failwith "hand_loop has no TRIPS"
 
-(* The module of [text], counted when [counted], written to [output]/[name];
-   or a stop. *)
 let hand_written ~output ~counted name text =
   match Wasm_lowering.Program_module.compiled ~file:"loop.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled compiled ->
@@ -254,27 +158,14 @@ let hand_written ~output ~counted name text =
   | Kava_refused why -> stop ("the hand count's program is refused by kava: " ^ why)
   | Lowering_refused refusal -> stop ("the hand count's program is not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)
 
-(* A module's export section in `.wasm-exports`' form (Oracle_texts). *)
 let export_lines = Oracle_texts.export_lines
 
-(* The same program built with the poisoned free (Strings_runtime's
-   Poisoning; the wasm design's F7), lowered from the plain build's read of
-   the text (kava's read doesn't depend on the free): its bytes, which must
-   run as the plain module does; or why not, a difference. *)
 let poisoned_bytes ~exports ~keep source (compiled : Wasm_lowering.Program_module.compiled_module) =
   match Wasm_lowering.Program_module.module_of_read ~file:(Filename.basename source) ~exports ~keep ~free_body:Poisoning compiled.read with
   | Ok (m, _, _) -> Ok (Encode.module_bytes m)
   | Error refusal -> Error ("its poisoned build is not compiled: " ^ Wasm_lowering.Lower_refusals.text refusal)
   | exception (Failure why | Invalid_argument why) -> Error ("its poisoned build stopped: " ^ why)
 
-(* A module a page calls, written beside its strip, its export lines
-   (`p_<name>.exports`) and its poisoned build (`z_<name>.wasm`), and its
-   pages.txt row: `<name> <module> <strip> <calls> <integer answers>
-   <poisoned module> <keep>`, the calls a plant's `// export-calls-json:` line,
-   `-` for a canvas module (the harness holds the page's own), the
-   exports whose integer answer crosses as an f64, comma-separated, and the
-   keep set it was compiled with, comma-separated (the harness holds its
-   keep frames' calls to it). *)
 let page_written ~output ~pages ~name ~calls ~exports ~keep source (compiled : Wasm_lowering.Program_module.compiled_module) =
   let typed = compiled.read.typed in
       match poisoned_bytes ~exports ~keep source compiled with
@@ -327,7 +218,6 @@ let () =
               incr kava_bugs;
               Printf.printf "DIFFER %s: %s\n" source why
           | Compiled ({ bytes; census; expect_traps; _ } as compiled) ->
-              (* A plant with exports is also driven as a page drives it. *)
               (if exports <> [] && not (List.exists (fun c -> c.input = source) canvases) then
                  let name = Filename.chop_suffix (Filename.basename source) ".kava" in
                  if calls = "" then begin
@@ -340,13 +230,11 @@ let () =
                    | Error why -> incr pages_differ; Printf.printf "DIFFER %s: no strip: %s\n" source why);
               let name = Printf.sprintf "m%03d.wasm" i in
               Out_channel.with_open_bin (Filename.concat output name) (fun c -> output_string c bytes);
-              (* Its poisoned build beside it, run and held the same. *)
               let poisoned_name = Printf.sprintf "z%03d.wasm" i in
               (match poisoned_bytes ~exports ~keep source compiled with
                | Ok poisoned -> Out_channel.with_open_bin (Filename.concat output poisoned_name) (fun c -> output_string c poisoned)
                | Error why -> incr kava_bugs; Printf.printf "DIFFER %s: %s\n" source why);
               Buffer.add_string manifest (Printf.sprintf "%s\t%s\t%s\t%s\n" name run (program_arguments ~races source) poisoned_name);
-              (* A program with a counted golden is written counted too. *)
               let counted_oracle = source ^ ".wasm-counted" in
               if Sys.file_exists counted_oracle then begin
                 let counted_name = Printf.sprintf "c%03d.wasm" i in
@@ -359,12 +247,6 @@ let () =
                 (Printf.sprintf "%s\t%d traps: %d checked, %d kept, %d elided\n" source census.traps census.checked census.kept census.elided);
               Buffer.add_string module_lines (Printf.sprintf "%s\t%d bytes, md5 %s\n" source (String.length bytes) (Digest.to_hex (Digest.string bytes)));
               total := { !total with traps = !total.traps + census.traps; checked = !total.checked + census.checked; kept = !total.kept + census.kept; elided = !total.elided + census.elided };
-              (* The traps the census should hold: for a corpus program, the
-                 middle oracle's `.proved` count less its expects' (an
-                 oracle independent of this run; one missing is a
-                 difference); for an extra plant, which has no `.proved`,
-                 typing's own list, as for the programs named in
-                 [programs_middle_lacks]. Every one must have an outcome. *)
               let relative_to_programs =
                 if String.starts_with ~prefix:programs_prefix source then
                   Some (String.sub source (String.length programs_prefix) (String.length source - String.length programs_prefix))
@@ -409,8 +291,6 @@ let () =
         runs;
       let sorted = List.sort (fun (_, a) (_, b) -> compare b a) (Hashtbl.fold (fun k v l -> (k, v) :: l) reasons []) in
       List.iter (fun (what, n) -> Printf.printf "refused %d: not compiled yet: %s\n" n what) sorted;
-      (* The census held to oracles/wasm/census.txt, byte for byte; the
-         folder gets this run's, to see or to take as the new census. *)
       let census_text = Buffer.contents census_lines in
       Out_channel.with_open_bin (Filename.concat output "census.txt") (fun c -> output_string c census_text);
       let held_census = Filename.concat oracles "census.txt" in
@@ -420,11 +300,6 @@ let () =
         Printf.printf "DIFFER oracles/wasm/census.txt: this run's census (%s) is not the held one\n"
           (Filename.concat output "census.txt")
       end;
-      (* The programs refused "not compiled yet" held to
-         oracles/wasm/lowering_refused.txt, one line each (its path and the
-         refusal's reason), byte for byte: a program that stops compiling,
-         or a new plant refused, is a difference until its line is taken,
-         and gates_derived.shale counts the WASM RUNS line from it. *)
       let lowering_refused_text = String.concat "" (List.sort compare !lowering_refused_lines) in
       Out_channel.with_open_bin (Filename.concat output "lowering_refused.txt") (fun c -> output_string c lowering_refused_text);
       let held_lowering_refused = Filename.concat oracles "lowering_refused.txt" in
@@ -433,9 +308,6 @@ let () =
         incr census_differ;
         Printf.printf "DIFFER oracles/wasm/lowering_refused.txt: this run's (%s) is not the held one\n" (Filename.concat output "lowering_refused.txt")
       end;
-      (* Each module's bytes held to oracles/wasm/modules.txt (its size and
-         md5), so a change to what the lowering writes names every program
-         it moves; the folder gets this run's, to see or to take. *)
       let module_text = Buffer.contents module_lines in
       Out_channel.with_open_bin (Filename.concat output "modules.txt") (fun c -> output_string c module_text);
       let held_modules = Filename.concat oracles "modules.txt" in
@@ -444,8 +316,6 @@ let () =
         incr census_differ;
         Printf.printf "DIFFER oracles/wasm/modules.txt: this run's modules (%s) are not the held ones\n" (Filename.concat output "modules.txt")
       end;
-      (* Each entry of programs_middle_lacks names a program compiled here:
-         an entry that names none is stale, a difference. *)
       List.iter
         (fun relative ->
           if not (List.mem relative !lacked_seen) then begin
@@ -453,7 +323,6 @@ let () =
             Printf.printf "DIFFER programs_middle_lacks: %s names no compiled program\n" relative
           end)
         programs_middle_lacks;
-      (* The `.wasm-refusal` programs: each compiled, its outcome held. *)
       let refusal_lines = Buffer.create 4096 in
       let lowering_refused = ref 0 and kava_refused_too = ref 0 and compiled_too = ref 0 in
       List.iter
@@ -480,8 +349,6 @@ let () =
         incr census_differ;
         Printf.printf "DIFFER oracles/wasm/refusals.txt: this run's (%s) is not the held one\n" (Filename.concat output "refusals.txt")
       end;
-      (* Each program's outcome is a fact: its line, held. The kinds' sizes
-         print for people and hold nothing. *)
       let nonblank t = List.filter (fun l -> l <> "") (String.split_on_char '\n' t) in
       let held_lines = nonblank held_text in
       let now_lines = nonblank refusals_text in
@@ -490,8 +357,6 @@ let () =
         as_held (List.length now_lines) !lowering_refused !kava_refused_too !compiled_too;
       Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, %d elided\n" (!total.checked + !total.kept + !total.elided)
         !expected_traps !total.checked !total.kept !total.elided;
-      (* Each canvas module compiled with its exports: its export section
-         held to its `.wasm-exports`; one with exports written as a page's. *)
       let exports_equal = ref 0 in
       List.iter
         (fun c ->
@@ -518,8 +383,6 @@ let () =
         canvases;
       Out_channel.with_open_bin (Filename.concat output "pages.txt") (fun c ->
           Printf.fprintf c "exports %d of %d differ %d\n%s" !exports_equal (List.length canvases) !pages_differ (Buffer.contents pages));
-      (* The hand count's modules: LOOP counted (twice run) and plain, and
-         `console.log(n);` counted, at each trip count. *)
       List.iter
         (fun trips ->
           let loop_name = Printf.sprintf "hand-loop-%d.wasm" trips and plain_name = Printf.sprintf "hand-plain-%d.wasm" trips in

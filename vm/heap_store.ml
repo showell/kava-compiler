@@ -1,16 +1,7 @@
-(* The VM's heap: every cell by id, and the free list (heap_store.mli). *)
-
 open Roc
 
-(* An id's slot: a live cell, or a freed one holding the free list's next
-   id (the next lowest freed id, None at the list's end). *)
 type slot = Live of Heap.cell | Freed of int option
 
-(* slots.(0 .. issued - 1) are the ids issued; past issued is spare
-   capacity, never read. free is the free list's head: the lowest freed id,
-   None when no id is free. The array is private to this module, so no
-   reader can take the capacity for the count, or hold the array across a
-   growth that replaces it. *)
 type t = { mutable slots : slot array; mutable issued : int; mutable free : int option }
 
 let created () : t = { slots = Array.make 1024 (Freed None); issued = 0; free = None }
@@ -25,7 +16,6 @@ let cell (store : t) (id : int) : Heap.cell =
 
 let cells_issued (store : t) : int = store.issued
 
-(* The free list's next id after a freed cell's. *)
 let freed_next (store : t) (id : int) (crash_text : Rstr.t) : int option =
   match slot_at store id crash_text with Freed next -> next | Live _ -> Crash.crash crash_text
 
@@ -40,8 +30,6 @@ let cells_in_use (store : t) : int =
 
 type placed = { store : t; id : int }
 
-(* The id is bound before any write: issued is the new id only until the
-   append moves it. *)
 let placed (store : t) (made : Heap.cell) : placed =
   match store.free with
   | None ->
@@ -60,9 +48,6 @@ let placed (store : t) (made : Heap.cell) : placed =
     store.free <- next;
     { store; id }
 
-(* The one write of a cell's contents: every writer below goes through it,
-   so a Ref naming no live cell crashes here and nowhere else. The slot is
-   written in place. *)
 let updated (store : t) (id : int) (write : Heap.cell -> Heap.cell) : t =
   (match slot_at store id "Heap_store.updated: a Ref names a cell the heap has" with
    | Live found -> store.slots.(id) <- Live (write found)
@@ -75,7 +60,6 @@ let with_property (store : t) (id : int) (key : Rstr.t) (value : Heap.value) : t
   | Live _ -> Crash.crash "Heap_store.with_property: the interpreter writes properties only to objects"
   | Freed _ -> Crash.crash "Heap_store.with_property: a write to a freed cell, so a value still names it and a root was missed"
 
-(* An array's items, written in place (Heap.Items). *)
 let items_in (store : t) (id : int) : Heap.Items.t =
   match slot_at store id "Heap_store.items_in: a Ref names a cell the heap has" with
   | Live (Heap.Array items) -> items
@@ -117,7 +101,6 @@ let with_iterator_at (store : t) (id : int) (next : int) : t =
 let with_variable (store : t) (id : int) (value : Heap.value) : t =
   updated store id (fun _ -> Heap.Variable value)
 
-(* Two immutable numbers, so a mark never sees the store's later writes. *)
 type allocation_mark = { issued : int; free_head : int option }
 
 let allocation_mark (store : t) : allocation_mark = { issued = cells_issued store; free_head = store.free }
@@ -130,10 +113,6 @@ let is_free_list_empty (store : t) : bool =
 
 type swept = { store : t; live : int }
 
-(* From the top id down, each unreached cell is freed (a freed one again
-   too, since nothing reaches it), so the free list's head ends as the
-   lowest freed id. is_reached must not read the cells, which the walk
-   writes as it goes: the collector's marks are made in full first. *)
 let swept (store : t) ~(is_reached : int -> bool) : swept =
   let rec walk (at : int) (free : int option) (live : int) : swept =
     if at = 0 then begin

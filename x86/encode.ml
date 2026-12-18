@@ -1,17 +1,5 @@
-(* One instruction's bytes (X86_instr's forms), as the Intel manual
-   encodes them and as GNU as assembles the same text (the as/objdump
-   check, scripts/x86_encodings.shale). A rel32 to a label is left 0, with
-   a fixup Assembly patches: the label's place less the instruction's end
-   (no form here writes an immediate after a rel32).
-
-   ModRM and SIB, the corner cases: a base of rsp or r12 (low bits 100)
-   needs a SIB byte; a base of rbp or r13 (low bits 101) with mode 00 would
-   mean rip or no base, so it takes a disp8 of 0; no base with an index is
-   mode 00, SIB base 101, and a disp32. *)
-
 open X86_instr
 
-(* A rel32 at byte [at] of the instruction, to [label]. *)
 type fixup = { at : int; label : string }
 
 type encoded = { bytes : string; fixups : fixup list }
@@ -30,14 +18,8 @@ let scale_bits = function
   | 8 -> 3
   | n -> invalid_arg (Printf.sprintf "Encode: a scale of %d (1, 2, 4 or 8)" n)
 
-(* The r/m operand of a ModRM form: a register, or memory. *)
 type rm = Direct of Register.t | Indirect of address
 
-(* Writes a ModRM form: the REX prefix when one is needed ([w], or any
-   extended register, or [byte_rex]: a byte register that needs one),
-   [opcode], ModRM with [reg] (a register's number, or an opcode's /n), then
-   SIB and the displacement. A mandatory [prefix] (SSE's F2 or 66) comes
-   first, before the REX prefix. *)
 let modrm_form ?(byte_rex = false) ?prefix b fixups ~w ~(opcode : int list) ~(reg : int) (operand : rm) =
   Option.iter (fun p -> Buffer.add_char b (Char.chr p)) prefix;
   let r = reg >= 8 in
@@ -80,8 +62,6 @@ let modrm_form ?(byte_rex = false) ?prefix b fixups ~w ~(opcode : int list) ~(re
       if mode = 1 then Buffer.add_char b (Char.chr (Int32.to_int displacement land 0xFF))
       else if mode = 2 then add_int32 b displacement
 
-(* A one-byte opcode plus the register's low bits, with REX.B (and REX.W
-   when [w]) as needed. *)
 let plus_register b ~w opcode r =
   if w || Register.is_extended r then Buffer.add_char b (Char.chr (rex ~w ~r:false ~x:false ~b:(Register.is_extended r)));
   Buffer.add_char b (Char.chr (opcode + Register.low_bits r))
@@ -91,8 +71,6 @@ let rel32 b fixups ~(opcode : int list) label =
   fixups := { at = Buffer.length b; label } :: !fixups;
   add_int32 b 0l
 
-(* An ALU operation with an immediate, 64 bits when [w] (Alu_ri, Alu32_ri):
-   83 /n ib when it fits a byte, else rax's accumulator form, else 81 /n id. *)
 let alu_immediate b fixups ~w op r n =
   if fits_int8 n then begin
     modrm_form b fixups ~w ~opcode:[ 0x83 ] ~reg:(alu_number op) (Direct r);
@@ -108,7 +86,6 @@ let alu_immediate b fixups ~w op r n =
     add_int32 b n
   end
 
-(* imul dst, src, n: 6B /r ib when n fits a byte, else 69 /r id. *)
 let multiply_immediate b fixups ~w dst src n =
   if fits_int8 n then begin
     modrm_form b fixups ~w ~opcode:[ 0x6B ] ~reg:(Register.number dst) (Direct src);
@@ -119,7 +96,6 @@ let multiply_immediate b fixups ~w dst src n =
     add_int32 b n
   end
 
-(* A shift by an immediate: D1 /n for 1 (as GNU as writes it), else C1 /n ib. *)
 let shift_immediate b fixups ~w ~bits s r n =
   if n < 1 || n >= bits then invalid_arg (Printf.sprintf "Encode: a shift by %d (1 to %d)" n (bits - 1));
   if n = 1 then modrm_form b fixups ~w ~opcode:[ 0xD1 ] ~reg:(shift_number s) (Direct r)
@@ -128,9 +104,6 @@ let shift_immediate b fixups ~w ~bits s r n =
     Buffer.add_char b (Char.chr n)
   end
 
-(* Each register an instruction names, with whether its form wants an
-   xmm (the float class) there; Encode refuses a register of the other
-   class, since one number encodes both. *)
 let operands (i : X86_instr.t) : (Register.t * bool) list =
   let gp r = (r, false) and xmm r = (r, true) in
   let in_address = function Memory { base; index; _ } -> List.filter_map Fun.id [ base; Option.map fst index ] | Rip_label _ -> [] in

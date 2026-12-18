@@ -1,8 +1,3 @@
-(* Roc's Set, for items OCaml's [compare] tells apart exactly as Roc's [==]
-   does: Strs and whole numbers. A persistent AVL tree.
-   Nothing iterates over a Set yet, so Roc's insertion order is never seen
-   here; a Set iterated over needs that order first. *)
-
 type 'a t = Empty | Node of { left : 'a t; item : 'a; right : 'a t; height : int }
 
 let empty : 'a t = Empty
@@ -11,8 +6,6 @@ let height = function Empty -> 0 | Node n -> n.height
 
 let node left item right = Node { left; item; right; height = 1 + max (height left) (height right) }
 
-(* [left], [item] and [right] as one tree again, after an insert made one
-   side two levels taller than the other. *)
 let balanced left item right =
   let hl = height left and hr = height right in
   if hl > hr + 1 then

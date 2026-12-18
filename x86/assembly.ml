@@ -1,33 +1,11 @@
-(* Instructions, labels and data placed one after another into one block
-   of code, each rel32 patched once every label's place is known. Every
-   jump, call and rip-relative address is a rel32 (X86_instr), so each
-   item's size is known when it is met: one pass places, one patches.
-
-   A function starts at its Function item, which is also a label, and ends
-   at the next Function, Data or Align item or the block's end: the symbols
-   the ELF writer gives perf and gdb (Elf.executable).
-
-   Names (the X0/X1 review's finding 11): a Label holds a `.`
-   (`rt.write_all.loop`, `f.loop3`), which no kava name can, so a label
-   never meets a kava function's name; a Function keeps its name, kava's
-   (perf reads it), the runtime's (`rt.`) or the entry's (Elf.entry, `kava.start`).
-
-   Bss items are zeroed read-write words, placed after the code from the
-   first page boundary past it (the code starting [code_at] bytes into its
-   page: Elf.code_offset), so the ELF writer maps them as a second
-   segment and a rip-relative rel32 reaches each. *)
-
 type item =
   | Function of string
   | Label of string
   | Instruction of X86_instr.t
-  | Data of string  (* bytes, read-only, beside the code *)
-  | Align of int  (* zeros up to the next multiple of [n] *)
-  | Bss of string * int  (* a label and its bytes (a multiple of 8), zeroed, read-write *)
+  | Data of string
+  | Align of int
+  | Bss of string * int
 
-(* The block: its bytes, each label's offset, and each function's start and
-   size, in order; then the zeroed words, from [bss_at] (an offset from the
-   block's start, past its end), [bss_size] bytes. *)
 type assembled = { bytes : string; labels : (string, int) Hashtbl.t; functions : (string * int * int) list; bss_at : int; bss_size : int }
 
 let page = 0x1000
@@ -39,7 +17,6 @@ let assembled ?(code_at = 0) (items : item list) : assembled =
     if Hashtbl.mem labels label then failwith ("x86 bug: the label " ^ label ^ " placed twice");
     Hashtbl.replace labels label at
   in
-  (* Each rel32's place in the block and the end of its instruction. *)
   let patches = ref [] in
   let functions = ref [] and open_function = ref None and bss = ref [] in
   let close_function () =

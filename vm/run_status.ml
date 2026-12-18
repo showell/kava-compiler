@@ -1,7 +1,3 @@
-(* How a run stands: running, finished, faulted (the VM refuses; the first
-   fault wins) or thrown (a JavaScript throw in flight). One type for the
-   machine and the value rules alike. *)
-
 open Roc
 
 type throw_place = { line : int; column : int }
@@ -34,12 +30,8 @@ let caught (status : t) : t =
 let resumed_for_events (status : t) : t =
   match status with Finished -> Running | Running | Faulted _ | Thrown _ -> status
 
-(* What the VM refuses to run: the "unsupported: ..." text, to which the
-   place that faults adds the line's note. *)
 type refusal = Unsupported of Rstr.t
 
-(* A refusal, raised where it is found and caught where a result is given. *)
 exception Refused of refusal
 
-(* A result's value, or its refusal raised. *)
 let or_refused = function Ok value -> value | Error refusal -> raise (Refused refusal)

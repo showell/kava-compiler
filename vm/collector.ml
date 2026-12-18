@@ -1,7 +1,5 @@
 open Roc
 
-(* The ids still to visit: a stack in a growable int array, written in
-   place. *)
 type waiting = { mutable ids : int array; mutable count : int }
 
 let least_threshold : int = 1024
@@ -39,8 +37,6 @@ let with_references_of (waiting : waiting) (cell : Heap.cell) : unit =
   | Heap.Iteration { source; view = _; next = _; _ } -> waiting_with waiting source
   | Heap.Unready_variable | Heap.Timer_handle _ | Heap.Failure (_, _) -> ()
 
-(* One byte a cell issued: 1 when a root reaches it. Made in full before
-   anything reads it, so a sweep that writes the cells can't change it. *)
 type marks = { reached : Bytes.t }
 
 let marked (store : Heap_store.t) (roots : int Rlist.t) : marks =

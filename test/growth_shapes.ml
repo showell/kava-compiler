@@ -1,7 +1,3 @@
-(* The growth checks' programs, by size: test/test_wasm_escapes.ml holds
-   their words, test/growth_counted.ml runs them for
-   scripts/compiler_growth.shale, which holds their instructions. *)
-
 let repeat n f = String.concat "" (List.init n f)
 
 let call_chain n =
@@ -35,8 +31,6 @@ let linked_ring n =
   repeat n (fun i -> Printf.sprintf "function f%d(a: string[], b: string[], k: number): void { if (k <= 0) { b.push(a[0]); return; } f%d(b, a, k - 1); }\n" i ((i + 1) mod n))
   ^ "function g(t: string): i64 { const out: string[] = []; f0([t + \"!\"], out, 5); return out.length; }\nconsole.log(g(\"a\"));\n"
 
-(* The third review's wide shared record: n fields, read by h, passed by
-   n functions g0.. to h. *)
 let wide n =
   let fields = String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: string" i)) in
   let reads = String.concat "" (List.init n (fun i -> Printf.sprintf "  t = t + toNumber(r.f%d.length);\n" i)) in
@@ -46,9 +40,6 @@ let wide n =
     (String.concat ", " (List.init n (fun i -> Printf.sprintf "f%d: \"a\"" i)))
     (repeat n (fun i -> Printf.sprintf "u = u + g%d(o);\n" i))
 
-(* A callee of n `string[]` parameters, each pushed onto once, its
-   caller's lengths summed back in one chain of n `+`s: Node_kinds asked
-   each `+`'s left operand three times, 3^n in all (14 took 6 s). *)
 let many_params n =
   let each f = List.init n f in
   Printf.sprintf "function h(i: i32, %s): void {\n%s}\nfunction f(n: i32): i32 {\n  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n%s    h(i, %s);\n    t = t + %s;\n  }\n  return t;\n}\nconsole.log(f(5));\n"
@@ -58,21 +49,15 @@ let many_params n =
     (String.concat ", " (each (Printf.sprintf "a%d")))
     (String.concat " + " (each (Printf.sprintf "toI32(a%d.length)")))
 
-(* Integers alone, which the x86 lowering compiles too: a chain of n
-   functions, each calling the next. *)
 let integer_chain n =
   repeat n (fun i -> Printf.sprintf "function f%d(k: i64): i64 { return f%d(k + 1) - 1; }\n" i (i + 1))
   ^ Printf.sprintf "function f%d(k: i64): i64 { return k; }\nconsole.log(f0(2));\n" n
 
-(* One function of n statements, integers alone, a branch at each. *)
 let integer_body n =
   "function f(k: i64): i64 {\n  let t: i64 = 0;\n"
   ^ repeat n (fun i -> Printf.sprintf "  if (t > %d) { t = t - k; } else { t = t + %d; }\n" i i)
   ^ "  return t;\n}\nconsole.log(f(3));\n"
 
-(* One loop calling each of n recursive functions (which stay calls), in
-   a wide body: the inliner's planner keeps the calls a body still makes
-   at a hot site, n of them here (Inlining.decided). *)
 let wide_calls n =
   repeat n (fun i -> Printf.sprintf "function r%d(k: i64): i64 { if (k <= 0) { return 0; } return r%d(k - 1) + 1; }\n" i i)
   ^ "function f(k: i64): i64 {\n  let t: i64 = 0;\n  for (let i: i64 = 0; i < k; i++) {\n"

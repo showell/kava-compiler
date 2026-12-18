@@ -1,10 +1,3 @@
-(* Small_products (lowering_facts/small_products.ml): each kind of bounded
-   operand beside its near miss, held by the trap census of a compiled plant:
-   a product the operands bound is Elided, one they don't is Checked (a
-   plant's loop step, i++ under i < xs.length, is Elided too: Range_facts,
-   one more in each count of a plant with that loop). Its
-   line: `LOWERING FACTS SMALL PRODUCTS: N of N cases`. *)
-
 open Wasm_lowering
 
 let failures = ref 0
@@ -17,14 +10,12 @@ let check what got expected =
     Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
   end
 
-(* The products elided in [text]'s census, or why it didn't compile. *)
 let elided text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c -> Printf.sprintf "%d elided" c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
-(* A function [body] over xs, called once, its answer printed. *)
 let plant ?(before = "") body =
   before ^ "function f(xs: i64[]): i64 {\n" ^ body ^ "\n}\nfunction main(): void { console.log(f([1, 9, 4])); }\nmain();"
 

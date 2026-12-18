@@ -1,6 +1,3 @@
-(* The hand-owned compiler's rules that no oracle can hold: Roc's Str is
-   always UTF-8, so the oracles have no source that is not. *)
-
 let failures = ref 0
 let checks = ref 0
 
@@ -13,7 +10,6 @@ let check name ok =
 
 let fault_of text = match Lexer.tokens text with Ok _ -> None | Error (fault : Lexer.fault) -> Some fault.why
 
-(* The parser's state at the first token of [text]. *)
 let state_of text : Parser_basics.state =
   match Lexer.tokens text with
   | Error _ -> failwith ("the lexer refused " ^ text)
@@ -24,7 +20,6 @@ let () =
   check "half a character at the end is a fault" (fault_of "x \xc3" = Some "a source that is not UTF-8");
   check "a UTF-8 character in a string is read" (match Lexer.tokens "let s = \"caf\xc3\xa9\";" with Ok _ -> true | Error _ -> false);
   check "a NUL is still its own fault" (fault_of "a\000\xe9" = Some "a NUL byte in the source");
-  (* ParserBasics' lookahead over the token array, each beside its near miss. *)
   check "the close of `(a, [b])` is its `)`" (Parser_basics.matching_close (state_of "(a, [b]) => c") = 6);
   check "an arrow function's start" (Parser_basics.is_arrow_start (state_of "(a, [b]) => c"));
   check "a parenthesized operand is no arrow's start" (not (Parser_basics.is_arrow_start (state_of "(a) + b")));
@@ -45,14 +40,12 @@ let () =
   check "a label not in force numbers 0, as in the Roc" (Parser_basics.label_number enclosing "c" = 0);
   check "`var` is refused with its reason" (Parser_basics.unsupported_word "var" = Some "unsupported: `var` (use `let` or `const`)");
   check "`let` is no unsupported word" (Parser_basics.unsupported_word "let" = None);
-  (* NumberText against JavaScript's Number#toString. *)
   List.iter
     (fun (number, text) -> check (Printf.sprintf "Number#toString of %h is %s" number text) (Number_text.number_text number = text))
     [ (0., "0"); (-0., "0"); (Float.nan, "NaN"); (Float.infinity, "Infinity"); (Float.neg_infinity, "-Infinity");
       (100., "100"); (1.5, "1.5"); (-1.5, "-1.5"); (0.1, "0.1"); (123.456, "123.456"); (0.000001, "0.000001");
       (1e-7, "1e-7"); (1.23e-18, "1.23e-18"); (1e21, "1e+21"); (123456789012345680000., "123456789012345680000");
       (1.5e300, "1.5e+300"); (5e-324, "5e-324"); (1.7976931348623157e308, "1.7976931348623157e+308") ];
-  (* ScopeLayout's redeclarations, each beside its near miss. *)
   let names_of text =
     match Parser.unresolved_program text with
     | Ok program -> (match program.scope with Some declared -> String.concat "," declared.names | None -> "")
@@ -67,7 +60,6 @@ let () =
   check "a destructured name declared twice is refused" (names_of "let [a, b] = c; let a = 1;" = "fault: SyntaxError: Identifier 'a' has already been declared");
   check "the first repeated name" (Scope_layout.repeated_name [ "a"; "b"; "b"; "a" ] = Some "b");
   check "no name repeated" (Scope_layout.repeated_name [ "a"; "b" ] = None);
-  (* ClassDesugaring's refusals, each beside its accepted near miss. *)
   let parse_fault text = match Parser.unresolved_program text with Ok _ -> "parsed" | Error (fault : Lexer.fault) -> fault.why in
   check "two classes of one name are refused" (parse_fault "class A {} class A {}" = "unsupported: two classes named `A`");
   check "two classes of two names parse" (parse_fault "class A {} class B {}" = "parsed");
@@ -80,9 +72,6 @@ let () =
   check "super.m of a method the parent lacks is refused"
     (parse_fault "class A { m() {} } class B extends A { n() { return super.n(); } }" = "unsupported: `super.n`, which no parent class has");
   check "extends of a class not declared above is refused" (parse_fault "class B extends A {}" = "unsupported: `extends` of anything but a class declared above");
-  (* The review's gaps. *)
-  (* F5: a position's offset is its byte, counted from 0, beside its line
-     and column; a fault's too. *)
   check "the offset of `bc` in \"a\\n  bc\" is 4, on line 2, column 3"
     (match Lexer.tokens "a\n  bc" with
      | Ok [ _; second; _ ] -> second.position = { line = 2; column = 3; offset = 4; origin = Written }
@@ -91,9 +80,6 @@ let () =
     (match Lexer.tokens "a\n  bc" with Ok [ _; _; ended ] -> ended.position.offset = 6 | Ok _ | Error _ -> false);
   check "a lexer fault's offset is its byte"
     (match Lexer.tokens "a\n \xc3\xa9" with Ok _ -> false | Error fault -> fault.position = { line = 2; column = 2; offset = 3; origin = Written });
-  (* F1: a parameter's written position, and the desugaring's positions
-     Desugared at the class keyword, a written method's own parameter
-     staying Written. *)
   let functions_of text =
     match Parser.unresolved_program text with
     | Ok { statements = [ Ast.Expression (Ast.Function f) ] ; _ } -> Some f
@@ -127,8 +113,6 @@ let () =
          this.position.origin = Desugared && x.position = { line = 1; column = 13; offset = 12; origin = Written }
        | _ -> false)
      | _ -> false);
-  (* F6: a node's span, its first token to its last; a Binary's starts at
-     its level's first token, a leading `(` included. *)
   let expression_of text =
     match Parser.unresolved_program text with Ok { statements = [ Ast.Expression e ]; _ } -> Some e | _ -> None
   in
@@ -145,8 +129,6 @@ let () =
      | _ -> false);
   check "`x++;`: the postfix Update ends past its `++`"
     (match expression_of "x++;" with Some (Update { span; _ }) -> span = { start_offset = 0; end_offset = 3 } | _ -> false);
-  (* F7: a local slot's binding is its declaration's, the same at every
-     read of it and below the program's count. *)
   check "F7: `x` read before and after a block that shadows it is one binding; the block's `x` is another"
     (match Front_end.resolved_program "let x = 1; x; { let x = 2; x; } x;" Ast.Core with
      | Ok
@@ -184,10 +166,6 @@ let () =
   check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:[])));
   check "tokens without End are refused"
     (match Parser_basics.start (List.filter (fun (token : Lexer.token) -> token.kind <> End) tokens) ~class_names:[] with _ -> false | exception Invalid_argument _ -> true);
-  (* The parser's fault boundary: a fault raised deep in the parse comes out
-     of Parser.unresolved_program as its result, with its text and
-     position, and no exception escapes. Each refusal beside its accepted
-     near miss. *)
   let outcome text =
     match Parser.unresolved_program text with
     | Ok _ -> "parsed"
@@ -246,13 +224,6 @@ let () =
   check_outcome "a hexadecimal number" "x = 0x1F;" "parsed";
   check_outcome "a numeric separator" "x = 1_000;" "1:5 unsupported: a numeric separator or a BigInt";
   check_outcome "a name after a number" "x = 3in;" "1:5 a name straight after a number";
-  (* `/` is division or a regular expression's start by where it stands,
-     never by the token before it: the lexer reads every `/` as a
-     punctuator, the parser's binary level takes it after an operand, and
-     only an operand's start (Parser's primary) refuses it as a regular
-     expression. So `}` is decided by the grammar: a block's ends a
-     statement, an object literal's ends an operand. Each division beside
-     its near miss, the same `/` where an operand starts. *)
   let divides text =
     match Front_end.resolved_program text Ast.Core with
     | Error (fault : Lexer.fault) -> Printf.sprintf "%d:%d %s" fault.position.line fault.position.column fault.why
@@ -286,11 +257,8 @@ let () =
   check_outcome "a regex after +" "x = 1 + /a/;" ("1:9 " ^ regex);
   check_outcome "a regex after a block's }" "{}\n/a/;" ("2:1 " ^ regex);
   check_outcome "a regex after an if's block" "if (x) {}\n/a/;" ("2:1 " ^ regex);
-  (* Refusals no oracle holds, each beside its accepted near miss. *)
   check_outcome "a rest parameter before another" "function f(...a, b) {}" "1:16 SyntaxError: Rest parameter must be last formal parameter";
   check_outcome "a rest parameter last" "function f(a, ...b) {}" "parsed";
-  (* Parser.function_name, the one home of a function's `*` and name checks,
-     from a declaration and from an expression. *)
   check_outcome "a generator declared" "function* f() {}" "1:9 unsupported: generators";
   check_outcome "a function declared" "function f() {}" "parsed";
   check_outcome "a generator expression" "x = function* () {};" "1:13 unsupported: generators";
@@ -333,14 +301,11 @@ let () =
   check_outcome "super() in a constructor" "class A {} class B extends A { constructor() { super(); } }" "parsed";
   check_outcome "a class that never ends" "class A {" "1:10 a class that never ends (expected `}`)";
   check_outcome "a class that ends" "class A {}" "parsed";
-  (* `extends` reads the classes in scope (the port's own refusal). *)
   let out_of_scope = "unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)" in
   check_outcome "extends of a class declared in a function that has ended" "function f() { class A {} } class B extends A {}" ("1:45 " ^ out_of_scope);
   check_outcome "extends of a class declared in a block that has ended" "{ class A {} } class B extends A {}" ("1:32 " ^ out_of_scope);
   check_outcome "extends of a class declared earlier in the same scope" "function f() { class A {} class B extends A {} }" "parsed";
   check_outcome "extends of a class declared earlier in an enclosing scope" "class A {} function f() { class B extends A {} }" "parsed";
-  (* A type argument on `new` in plain JavaScript (the port's own refusal),
-     at its `<`; kava's reader reads a Map's or a Set's first. *)
   let type_argument = "a type argument on `new` is kava's, read in a .kava file; JavaScript reads `new Set<i64>(xs)` as the comparisons `(new Set < i64) > (xs)`" in
   check_outcome "a type argument on new" "const s = new Set<i64>([1]);" ("1:18 " ^ type_argument);
   check_outcome "new's instance compared, in parentheses" "const b = (new Set) < 3;" "parsed";
@@ -353,9 +318,6 @@ let () =
   check_outcome "plus" "\"a\" + o;" "parsed";
   check_outcome "the lexer's fault, before the parse" "let s = \"open;" "1:9 a string that never ends";
   check_outcome "a class named twice, before the parse" "class A {} class A {}" "1:18 unsupported: two classes named `A`";
-  (* Resolve's slots, read from the printed tree: the last read or write of
-     a name. The oracles are written with the core library alone, so the
-     canvas's names have no oracle. *)
   let slot_of library text name =
     match Front_end.resolved_program text library with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
@@ -383,11 +345,6 @@ let () =
   check "a block with names is a scope" (slot_of Ast.Core "let a = 1; { let b = 2; a; }" "a" = "Local 1 0");
   check "a for-of's iterable is read outside the loop's scope" (slot_of Ast.Core "let a = 1; for (const b of a) {}" "a" = "Local 0 0");
   check "a for-of's body is read inside it" (slot_of Ast.Core "let a = 1; for (const b of c) { a; }" "a" = "Local 1 0");
-  (* An index counts a scope's names in order, parameters first. A repeated
-     name would leave a gap after it (frame keeps a name's first index), but
-     the parser refuses every repetition it was tried with (parameters,
-     patterns, catch bindings, lets) and ScopeLayout keeps a hoisted
-     function's name once, so no test can reach that rule. *)
   check "a local after two parameters is the third name" (slot_of Ast.Core "function f(p, q) { let r = 1; return r; }" "r" = "Local 0 2");
   check "the second parameter is the second name" (slot_of Ast.Core "function f(p, q) { let r = 1; return q; }" "q" = "Local 0 1");
   check "a block that declares no name but has a pattern is a scope" (slot_of Ast.Core "let a = 1; { let [] = []; a; }" "a" = "Local 1 0");
@@ -397,9 +354,6 @@ let () =
   check "a while loop is no scope" (slot_of Ast.Core "let a = 1; while (x) { a; }" "a" = "Local 0 0");
   check "a switch whose cases declare is a scope" (slot_of Ast.Core "let a = 1; switch (x) { case 1: let b = 2; a; }" "a" = "Local 1 0");
   check "a switch whose cases declare nothing is no scope" (slot_of Ast.Core "let a = 1; switch (x) { case 1: a; }" "a" = "Local 0 0");
-  (* A function declaration's own slot: its name looked up where it is
-     declared, outside its own scope. The printer writes it as the
-     declaration's second field, after the definition. *)
   let declaration_slot text name =
     match Front_end.resolved_program text Ast.Core with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
@@ -423,17 +377,10 @@ let () =
   in
   check "a function declaration's slot is read where it is declared" (declaration_slot "let a = 1; function f(p) {}" "f" = "Local 0 1");
   check "a nested one's slot is in its enclosing function" (declaration_slot "let a = 1; function f(p) { function g() {} }" "g" = "Local 0 1");
-  (* The lexer's tokens, every field. A tree shows a token's kind and spelling only
-     through the node it builds, and never a token's line break before it
-     or a template head's or middle's substitution place. Each beside its
-     near miss. A token's end_offset is not printed here: gate 3's token
-     invariants hold it to its span on every input, and the end offsets
-     below hold its cases. *)
   let token_text ({ kind; position; before; end_offset = _ } : Lexer.token) =
     let place_text (place : Lexer.source_position) = Printf.sprintf "%d:%d" place.line place.column in
     let kind_text =
       match kind with
-      (* %.17g reads back exactly, so no two numbers print alike. *)
       | Number (value, Integer) -> Printf.sprintf "Number %.17g Integer" value
       | Number (value, Decimal) -> Printf.sprintf "Number %.17g Decimal" value
       | Text text -> "Text " ^ String.escaped text
@@ -480,8 +427,6 @@ let () =
   check_tokens "a keyword is a name" "let" "Name let at 1:1 newline, End at 1:4 newline";
   check_tokens "a fault's position" "a 'b" "fault 1:3 a string that never ends";
   check_tokens "a closed string" "a 'b'" "Name a at 1:1 newline, Text b at 1:3, End at 1:6 newline";
-  (* Each token's end_offset, the byte just past it; a gap's blanks and
-     comments are no token's. *)
   let check_end_offsets name text expected =
     let actual = match Lexer.tokens text with Ok tokens -> List.map (fun (token : Lexer.token) -> token.end_offset) tokens | Error _ -> [] in
     check (Printf.sprintf "end offsets: %s (%S gave %s)" name text (String.concat " " (List.map string_of_int actual))) (actual = expected)
@@ -491,10 +436,6 @@ let () =
   check_end_offsets "a comment after a token is not its" "a /* c */ b // d" [ 1; 11; 16 ];
   check_end_offsets "a template's head and middle end past their ${" "`a${b}c${d}e`" [ 4; 5; 9; 10; 13; 13 ];
   check_end_offsets "End's is the text's length, after trailing spaces" "a  " [ 1; 3 ];
-  (* The parser's nesting limit (Parser_basics.nesting_limit), held at the
-     limit and one past it: a block is one level, so N blocks parse and
-     N + 1 are refused at the last `{`; `let v = ...` is two levels (the
-     statement and its value), and each parenthesis one more. *)
   let limit = Parser_basics.nesting_limit in
   let too_deep = "unsupported: nesting deeper than 1000 levels (each statement or expression inside another is a level; `function () { return x; }` is two)" in
   let fault_place text =

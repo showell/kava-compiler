@@ -1,8 +1,3 @@
-(* The counted module (wasm/counter.ml): every expect of roc-js-interpreter's
-   wasm/roc/Counter.roc ported as a case, the same input and the same
-   bytes; then the counter's own rules, each beside a near miss. Its line:
-   `COUNTER: N of N cases`. *)
-
 open Wasm_backend
 
 let failures = ref 0
@@ -35,8 +30,6 @@ let local = Local_index.of_int
 let i32 value = Wasm_i32.of_int32 (Int32.of_int value)
 let lengths body = List.map snd (Counter.block_spans (Array.of_list body))
 
-(* The bytes of a module whose one code's body is [body]: an instruction
-   is held by its bytes, as Counter.roc's expects hold it. *)
 let body_bytes (body : Wasm_instr.t array) =
   let open Wasm_module in
   Encode.module_bytes
@@ -46,9 +39,7 @@ let body_bytes (body : Wasm_instr.t array) =
 
 let counter g n : Wasm_instr.t list = [ Global_get g; I64_const (Int64.of_int n); Numeric I64_add; Global_set g ]
 
-(* Counter.roc's four expects. *)
 let roc_expects () =
-  (* A count down of local 0, its blocks by hand: 5 + 8N. *)
   let loop : Wasm_instr.t list =
     [ Block Empty; Loop Empty; Local_get (local 0); Numeric I32_eqz; Br_if 1; Local_get (local 0); I32_const (i32 1);
       Numeric I32_sub; Local_set (local 0); Br 0; End; End ]
@@ -70,7 +61,6 @@ let roc_expects () =
     (hex_text (String.sub bytes 8 (String.length bytes - 8)))
     "06 06 01 7e 01 42 00 0b 07 0b 01 07 63 6f 75 6e 74 65 64 03 00"
 
-(* The counter's own rules, each beside a near miss. *)
 let own_rules () =
   let call : Wasm_instr.t = Call (Func_index.of_int 0) in
   check "a call runs on: one block" (lengths [ call; Nop; call ] = [ 3 ]);
@@ -79,7 +69,6 @@ let own_rules () =
   check "near miss: a loop starts one" (lengths [ Loop Empty; Nop; End ] = [ 1; 2 ]);
   check "after a br_table and an unreachable, a block of its own"
     (lengths [ Br_table ([| 0 |], 0); Nop; Unreachable; Nop ] = [ 1; 2; 1 ]);
-  (* The new global is past the module's own, and the exports keep theirs first. *)
   let open Wasm_module in
   let m =
     { empty with

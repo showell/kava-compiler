@@ -1,59 +1,30 @@
-(* The runtime's strings: the allocator with its free lists, and the string
-   routines the lowering calls, Strings.roc's thirteen, ported line for
-   line from roc-js-interpreter's wasm/roc/Strings.roc and held byte for
-   byte by runtime.txt. A string is String_layout's: its count of bytes, its
-   count of UTF-16 units, then its UTF-8 bytes; a value that is one is
-   NaN-boxed, the tag 0xFFFA in its top 16 bits and its address in the low
-   48, of which a wasm32 address fills the low 32, so i32.wrap_i64 unboxes
-   it (String_layout).
-
-   Memory is a bump allocator with free lists and no collector. The heap's
-   next free address is a global; bump grows the memory, at least doubling
-   it, when a block would pass its end, and traps when the engine gives no
-   more. free(block, size) files a block under the class k whose 2^k is the
-   most that fits in it; allocate(n) takes the first block of the class of
-   the least 2^k at least n, at or above the floor, else bumps. *)
-
 open Runtime_instr
 open Numeric_op
 
-(* The low 32 bits of a string's length word, or of any 4 bytes at a
-   multiple of 4. *)
 let load_word = load Memory_access.I32_load ~align:2 ~offset:0
 let store_word = store Memory_access.I32_store ~align:2 ~offset:0
 
-(* A string's length word, its count of bytes, whole; and its units word. *)
 let load_length = load Memory_access.I64_load ~align:3 ~offset:String_layout.bytes_offset
 let store_length = store Memory_access.I64_store ~align:3 ~offset:String_layout.bytes_offset
 let load_units = load Memory_access.I64_load ~align:3 ~offset:String_layout.units_offset
 let store_units = store Memory_access.I64_store ~align:3 ~offset:String_layout.units_offset
 
-(* A byte of a string's text, past its two words. *)
 let load_text_byte = load Memory_access.I32_load8_u ~align:0 ~offset:String_layout.text_offset
 
-(* How far a string's text is past its address, an i32. *)
 let text_start = i32_const String_layout.text_offset
 
 let floor_word = Memory_layout.floor_word
 let high_word = Memory_layout.high_word
 
-(* The bits of an i32, which i32.clz counts from. *)
 let word_bits = 32
 
-(* A page is 2^page_bits bytes. *)
 let page_bits = 16
 let page_bytes = 1 lsl page_bits
 
-(* The least block free lists: a smaller one is left, a leak. *)
 let least_listed_block = 8
 
-(* The pages a doubling grows the memory to at most: one under wasm32's
-   65,536, so memory_end's i32 never wraps by a doubling. *)
 let growth_cap = 65535
 
-(* The bytes of a string block holding the count the instructions push: its
-   two words and the text, up to the least power of two that holds them, so
-   a freed block is filed under the very class allocate takes it from. *)
 let block_size_instructions count_instructions =
   instructions [
     [ i32_const 1; i32_const word_bits ];
@@ -61,13 +32,9 @@ let block_size_instructions count_instructions =
     [ i32_const (String_layout.text_offset - 1); num I32_add; num I32_clz; num I32_sub; num I32_shl ];
   ]
 
-(* allocate(n)'s first part: the first block of the free list of n's
-   class, taken off the list and answered when it is at or above the floor;
-   else bump_instructions run. Its locals are bump's and two more, 5 and 6. *)
 let taken_instructions table =
   let count = 0 and head = 5 and block_local = 6 in
   instructions [
-    (* The class k = 32 - clz(n - 1), its head at table + 4 * k. *)
     [ i32_const (table + Memory_layout.head_offset word_bits); local_get count; i32_const 1; num I32_sub; num I32_clz;
       i32_const 2; num I32_shl; num I32_sub; local_tee head ];
     [ load_word; local_tee block_local; num I32_eqz; num I32_eqz; local_get block_local;
@@ -76,9 +43,6 @@ let taken_instructions table =
       Wasm_instr.Return; Wasm_instr.End ];
   ]
 
-(* free(block, size): the block pushed onto the list of its class, and the
-   highest listed address raised to it; a block under 8 bytes, or below the
-   floor, is left. *)
 let free_instructions table =
   let block_local = 0 and size = 1 and head = 2 in
   let high = i32_const (table + high_word) in
@@ -86,7 +50,6 @@ let free_instructions table =
     [ local_get size; i32_const least_listed_block; num I32_lt_u; local_get block_local;
       i32_const (table + floor_word); load_word; num I32_lt_u; num I32_or; if_;
       Wasm_instr.Return; Wasm_instr.End ];
-    (* The class k = 31 - clz(size), its head at table + 4 * k. *)
     [ i32_const (table + Memory_layout.head_offset (word_bits - 1)); local_get size; num I32_clz; i32_const 2; num I32_shl;
       num I32_sub; local_set head ];
     [ local_get block_local; local_get head; load_word; store_word; local_get head;
@@ -95,27 +58,8 @@ let free_instructions table =
       num I32_gt_u; Wasm_instr.Select; store_word ];
   ]
 
-(* Which body free gets: the Roc's, which lists the block for allocate to
-   take again (Listing, the only one tier R holds and every module ships
-   with), or the use-after-free check's (Poisoning, built only when the
-   compare asks for it, Program_module.compiled's [free_body]): the block
-   filled with 0xFF, so a value read from it after its free is NaN, a
-   length of 2^64 - 1 or an address past the memory, and never listed, so
-   no later allocation writes over the poison and hides the read. The two
-   share the routine's index, signature and locals. *)
 type free_body = Listing | Poisoning
 
-(* The poisoned free(block, size): every byte of the block 0xFF, eight at a
-   time and then one at a time, its end in local 2; the block is listed
-   nowhere. A block whose first 8 bytes are already all 0xFF was freed
-   before (no live block starts so: a string's count of bytes, a heap
-   block's header), so a second free stops the run with `unreachable`, and
-   the poisoned compare catches a double free too. A size that is not a
-   power of two stops it the same way: free files a block under the
-   largest class that fits in it and allocate takes an ask from the least
-   class that holds it, so only a power of two is taken again, and every
-   caller of allocate whose block is freed asks one; the poisoned compare
-   holds every program to that. *)
 let poisoned_free_instructions =
   let at = 0 and size = 1 and end_local = 2 in
   instructions [
@@ -133,12 +77,8 @@ let poisoned_free_instructions =
       local_get at; i32_const 1; num I32_add; local_set at; Wasm_instr.Br 0; Wasm_instr.End; Wasm_instr.End ];
   ]
 
-(* floor(at): the floor set to at, a proved loop's mark. *)
 let floor_instructions table = [ i32_const (table + floor_word); local_get 0; store_word ]
 
-(* The free lists' reset at a proved loop's jump back: the floor set to the
-   mark, and every block at or above it taken off the lists; with the
-   highest listed address below the mark, no list is walked. *)
 let lists_reset_instructions table =
   let mark = 0 and head = 1 and block_local = 2 in
   let high = i32_const (table + high_word) in
@@ -154,10 +94,6 @@ let lists_reset_instructions table =
     [ high; local_get mark; i32_const 1; num I32_sub; store_word ];
   ]
 
-(* The out-of-memory stop: Memory_layout.out_of_memory_text to file 2, then
-   proc_exit(1) (import 1). It reuses bump's locals 0 and 1 (the text and
-   its length) and 3 (the count each write answers), as the stop ends the
-   routine. *)
 let out_of_memory_instructions ~area ~out_of_memory =
   instructions [
     [ i32_const out_of_memory; local_set 0;
@@ -166,14 +102,6 @@ let out_of_memory_instructions ~area ~out_of_memory =
     [ i32_const 1; call 1; Wasm_instr.Unreachable ];
   ]
 
-(* bump(n): the heap's next free address, moved past n bytes and up to a
-   multiple of 8; past the memory's end the memory grows by the pages
-   lacked or by its own size, whichever is more (under growth_cap), and
-   falls back to the pages lacked. Where the seed's bump trapped
-   (`unreachable`) on a refused growth and let the i32 add wrap past
-   4 GiB, ours stops with kava's out-of-memory message: an end below the
-   start is the wrap. A deliberate departure from the seed, held by our
-   runtime.txt. *)
 let bump_instructions ~area ~out_of_memory heap =
   let count = 0 and start = 1 and end_local = 2 and lacking = 3 and doubled = 4 in
   let stop = out_of_memory_instructions ~area ~out_of_memory in
@@ -208,12 +136,9 @@ let bump_instructions ~area ~out_of_memory heap =
     [ local_get start ];
   ]
 
-(* The code that leaves the boxed bits of the address in [local]. *)
 let boxed_instructions local =
   [ local_get local; num I64_extend_i32_u; i64_const String_layout.tag_bits; num I64_or ]
 
-(* concat(a, b): a block of both lengths' bytes, the counts of bytes and of
-   units added, then a's bytes and b's copied in. *)
 let concat_instructions allocate =
   let first = 2 and second = 3 and first_count = 4 and second_count = 5 and made = 6 in
   instructions [
@@ -231,8 +156,6 @@ let concat_instructions allocate =
     boxed_instructions made;
   ]
 
-(* equal(a, b): 1 for the same bits, 0 for two lengths that differ, else
-   the bytes compared one by one. *)
 let equal_instructions =
   let first = 2 and second = 3 and count = 4 and place = 5 in
   instructions [
@@ -249,21 +172,12 @@ let equal_instructions =
     [ i32_const 1 ];
   ]
 
-(* compare(a, b): -1, 0 or 1 by UTF-16's code units, as JavaScript's `<`
-   orders strings: UTF-8's bytes by code point, but at the first byte that
-   differs, a 4-byte character (a lead from 0xF0) is before one from
-   U+E000 (a lead 0xEE or 0xEF); a string that is the other's start is
-   first. *)
 let compare_instructions =
   let first = 2 and second = 3 and first_count = 4 and second_count = 5 and shorter = 6 in
   let place = 7 and first_byte = 8 and second_byte = 9 and start = 10 in
-  (* The lead bytes at the start of the character that differs, in the
-     counts' locals, done with by then (the Roc shares them). *)
   let first_lead = first_count and second_lead = second_count in
   let byte_at text at = [ local_get text; local_get at; num I32_add; load_text_byte ] in
-  (* 1 when the lead byte in [local] starts 4 bytes, past U+FFFF. *)
   let astral local = [ local_get local; i32_const String_layout.lead_four_bytes; num I32_ge_u ] in
-  (* 1 when the lead byte in [local] starts a character from U+E000 to U+FFFF. *)
   let from_e000 local =
     [ local_get local; i32_const String_layout.lead_e000; num I32_ge_u; local_get local;
       i32_const String_layout.lead_four_bytes;
@@ -304,13 +218,9 @@ let compare_instructions =
       Wasm_instr.Select ];
   ]
 
-(* length(a): a's units word, one load. *)
 let length_instructions =
   [ local_get 0; num I32_wrap_i64; load_units; num F64_convert_i64_u ]
 
-(* number_joined(x, a, b): x's text written past the scratch string's two
-   words, both its counts set to the text's length (ASCII), then
-   concat3(a, scratch, b). *)
 let number_joined_instructions ~concat3 ~scratch ~text =
   let count = 3 in
   let at = i32_const scratch in
@@ -321,12 +231,8 @@ let number_joined_instructions ~concat3 ~scratch ~text =
     [ local_get 1; i64_const (String_layout.boxed_bits scratch); local_get 2; call concat3 ];
   ]
 
-(* concat3(a, b, c): one block of the three lengths' bytes, the counts
-   added, then each one's bytes copied in, in order; an operand whose
-   address is 0 counts no bytes and no units. *)
 let concat3_instructions allocate =
   let made = 9 in
-  (* Each operand's address (local 3 + i) and count of bytes (local 6 + i). *)
   let unboxed operand =
     [ local_get operand; num I32_wrap_i64; local_tee (3 + operand); load_word; i32_const 0;
       local_get (3 + operand); Wasm_instr.Select; local_set (6 + operand) ]
@@ -356,10 +262,6 @@ let concat3_instructions allocate =
     boxed_instructions made;
   ]
 
-(* The step past the character whose lead byte is in [lead]: [seen] its
-   UTF-16 units on (1, 2 from a 4-byte lead), and [place] its bytes (1, 2
-   from a 2-byte lead, 3 from a 3-byte one, 4 from a 4-byte one): slice's
-   walk and the reads'. *)
 let past_character_instructions ~lead ~seen ~place =
   [ local_get seen; i32_const 1; num I32_add; local_get lead; i32_const String_layout.lead_four_bytes;
     num I32_ge_u; num I32_add; local_set seen;
@@ -368,17 +270,9 @@ let past_character_instructions ~lead ~seen ~place =
     num I32_add; local_get lead; i32_const String_layout.lead_four_bytes; num I32_ge_u; num I32_add;
     local_set place ]
 
-(* slice(s, start, end): each index made a place in 0 to s's units as
-   JavaScript's slice makes it, end raised to start, the units between
-   copied to a new string. An ASCII string has a byte a unit; any other is
-   walked a character at a time; a place between a surrogate pair's two
-   units isn't compiled yet, and stops the run through the trap routine,
-   writing the cut text at [cut]. *)
 let slice_instructions ~allocate ~trap ~cut =
   let start = 1 and end_local = 2 and text = 3 and from = 4 and to_ = 5 and place = 6 in
   let seen = 7 and from_byte = 8 and count = 9 and made = 10 and units = 11 in
-  (* The walk's lead byte, in count's local, which the walk is done with
-     before count is set (the Roc shares it). *)
   let lead = count in
   let clamped index into =
     [ local_get index; num F64_trunc; f64_const 0.0; local_get index; local_get index; num F64_eq;
@@ -421,7 +315,6 @@ let slice_instructions ~allocate ~trap ~cut =
     boxed_instructions made;
   ]
 
-(* A string's bytes, then a separator's one byte, handed to [write]. *)
 let handed_instructions ~write ~separator =
   let text = 1 in
   instructions [
@@ -430,7 +323,6 @@ let handed_instructions ~write ~separator =
     [ i32_const separator; i32_const 1; call write ];
   ]
 
-(* Strings.roc's routines by name; Runtime places each at its offset. *)
 type routines = {
   allocate : Runtime_routine.t;
   concat : Runtime_routine.t;
@@ -449,10 +341,6 @@ type routines = {
 
 let repeat n value_type = List.init n (fun _ -> value_type)
 
-(* The routines, given where the module puts what they use: the function
-   indexes of allocate and concat3 (Runtime's offsets), the heap's global,
-   the free lists' table, write_all and number_text, the separators, the
-   scratch string, the trap routine and the cut text; and free's body. *)
 let routines ~allocate ~concat3 ~heap ~table ~write ~number_text ~space ~newline ~scratch ~trap ~cut ~area ~out_of_memory ~free_body =
   let routine parameters results locals body : Runtime_routine.t =
     { signature = { parameters; results }; locals; body }

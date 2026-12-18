@@ -1,13 +1,3 @@
-(* Narrow_division (wasm/lowering/narrow_division.ml, W10): each division's
-   instructions, written into a bare builder, held to the rule: an I32
-   division divides as i32s alone, its quotient's -2^31 / -1 tested before
-   the divide, a remainder with no such test; an I64 division by a
-   divisor the wasm doesn't carry as a constant guarded at run time, its
-   i32 path beside its i64 one, and by a literal, an unrolled item or an
-   inlined constant parameter as i64s alone; the zero test first in each. Then the trap
-   census of divisions the inliner copies. Its line:
-   `WASM NARROW DIVISION: N of N cases`. *)
-
 open Wasm_backend
 open Wasm_lowering
 open Lowering_facts
@@ -22,9 +12,6 @@ let check what got expected =
     Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
   end
 
-(* The instructions [operation] of [integer_type] writes, and the messages
-   of its traps in the order they are tested. A trap is written as an if
-   holding unreachable. *)
 let written ?divisor ?(constant_divisor = false) operation integer_type =
   let code = Code.create () in
   let locals = ref 0 in
@@ -41,15 +28,12 @@ let written ?divisor ?(constant_divisor = false) operation integer_type =
 
 let count instructions wanted = List.length (List.filter (fun i -> i = wanted) instructions)
 
-(* Where [wanted] first is, or -1. *)
 let first instructions wanted =
   let rec at i = function [] -> -1 | x :: rest -> if x = wanted then i else at (i + 1) rest in
   at 0 instructions
 
 let numeric op = Wasm_instr.Numeric op
 
-(* The divisions' counts: i32.div_s, i32.rem_s, i64.div_s, i64.rem_s, and
-   the ifs with an i64 value, the shape of W10's run-time guard. *)
 let shape (instructions, messages) =
   Printf.sprintf "i32 div %d, i32 rem %d, i64 div %d, i64 rem %d, i64 if %d; traps %s"
     (count instructions (numeric I32_div_s)) (count instructions (numeric I32_rem_s))
@@ -59,13 +43,10 @@ let shape (instructions, messages) =
 
 let quotient floored : Narrow_division.operation = Quotient { floored; overflow = "overflow" }
 
-(* A plan as text: which tests it writes. *)
 let plan_text (plan : Narrow_division.plan) = Printf.sprintf "zero %b, overflow %b" plan.zero_tested plan.overflow_tested
 
 let only n : Range_facts.range = { low = n; high = n }
 
-(* The run-time guards (ifs with an i64 value) in [text]'s compiled
-   module, every function's. *)
 let guards text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c ->
@@ -95,8 +76,6 @@ let () =
   check "the context changes the guard alone, never the tests"
     (plan_text (Narrow_division.planned I64 Remainder ~divisor:None ~constant_divisor:true)) (plan_text (Narrow_division.planned I64 Remainder ~divisor:None ~constant_divisor:false));
   check "an i32's division: never the guard (its i32 path is proved)" (string_of_bool (Narrow_division.planned I32 Remainder ~divisor:None ~constant_divisor:false).i64_guarded) "false";
-  (* The order: the zero test before any divide, and an i32's overflow
-     test before its divide. *)
   let instructions, _ = written (quotient false) I32 in
   let unreachable = first instructions Wasm_instr.Unreachable and divide = first instructions (numeric I32_div_s) in
   check "an i32's two tests come before its divide"
@@ -108,14 +87,12 @@ let () =
     (Printf.sprintf "%d %d %d" (count instructions (Wasm_instr.I64_const 0x4000_0000L)) (count instructions (Wasm_instr.I64_const 0x8000_0000L)) (count instructions (numeric I64_lt_u))) "2 1 1";
   check "the i64 zero test comes before the guard"
     (string_of_bool (let unreachable = first instructions Wasm_instr.Unreachable in unreachable >= 0 && unreachable < first instructions (Wasm_instr.If (Block_type.Value Value_type.I64)))) "true";
-  (* The census of divisions the inliner copies: one trap each, checked once. *)
   check "an i32's divisions copied twice: one trap each, checked once"
     (census "function q(a: i32, b: i32): i32 { return divFloor(a, b) + a % b; }\nfunction main(): void { console.log(q(9, 2), q(-9, 2)); }\nmain();")
     "3 traps, 3 checked, 0 kept, 0 elided";
   check "an i64's divisions copied twice: one trap each, checked once"
     (census "function q(a: i64, b: i64): i64 { return divTrunc(a, b) + a % b; }\nfunction main(): void { console.log(q(9, 2), q(-9, 2)); }\nmain();")
     "3 traps, 3 checked, 0 kept, 0 elided";
-  (* The plan: each test only where its divisor allows it, each beside its near miss. *)
   check "a divisor of any value: both an i32 quotient's tests" (plan_text (Narrow_division.planned I32 (quotient false) ~divisor:None ~constant_divisor:false)) "zero true, overflow true";
   check "a literal 4: no test" (plan_text (Narrow_division.planned I32 (quotient false) ~divisor:(Some (only 4)) ~constant_divisor:false)) "zero false, overflow false";
   check "a literal 0: the zero test" (plan_text (Narrow_division.planned I64 Remainder ~divisor:(Some (only 0)) ~constant_divisor:false)) "zero true, overflow false";
@@ -124,8 +101,6 @@ let () =
   check "a divisor of -1 alone: an i64 quotient has no overflow test" (plan_text (Narrow_division.planned I64 (quotient false) ~divisor:(Some (only (-1))) ~constant_divisor:false)) "zero false, overflow false";
   check "an i32's divTrunc by a literal 4: i32s alone, no test" (shape (written ~divisor:(only 4) (quotient false) I32)) "i32 div 1, i32 rem 0, i64 div 0, i64 rem 0, i64 if 0; traps ";
   check "an i64's % by a literal 4: i64s alone, no test" (shape (written ~divisor:(only 4) Remainder I64)) "i32 div 0, i32 rem 0, i64 div 0, i64 rem 1, i64 if 0; traps ";
-  (* The census: a nonzero literal divisor's division is Elided, a
-     variable's and a literal 0's Checked. *)
   check "a % by a literal 4, divTrunc by 3, divFloor by 2: elided (the two sums checked)"
     (census "function q(a: i64): i64 { return a % 4 + divTrunc(a, 3) + divFloor(a, 2); }\nconsole.log(q(-9));")
     "5 traps, 2 checked, 0 kept, 3 elided";
@@ -138,9 +113,6 @@ let () =
   check "near miss: an i32's divTrunc by -1 (a negated literal, no fact): checked"
     (census "function q(a: i32): i32 { return divTrunc(a, -1); }\nconsole.log(q(5));")
     "1 traps, 1 checked, 0 kept, 0 elided";
-  (* In compiled modules: a divisor in a loop kept as a loop takes the
-     guard; an unrolled copy's item (Unrolled_loops) is a constant in each
-     copy and takes none; a literal takes none. *)
   check "a for-of kept as a loop (9 items) dividing by its item: guarded"
     (guards "function main(): void { const ds: i64[] = [1, 2, 3, 4, 5, 6, 7, 8, 9]; let t: i64 = 0; for (const d of ds) t = t + divTrunc(100, d); console.log(t); }\nmain();") "1";
   check "the same, 3 items, unrolled: no guard in any copy"

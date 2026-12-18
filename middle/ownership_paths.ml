@@ -1,7 +1,3 @@
-(* What a way through the program knows for the ownership rules:
-   ownership_paths.mli says what each part is. Roc oracle:
-   KavaOwnershipPaths and KavaOwnershipTypes. *)
-
 module Int_set = Set.Make (Int)
 
 type status = Live | Spent of int | Maybe_spent of int
@@ -10,19 +6,8 @@ type mode = Plain | Owned | Owned_const | In_out | Lent_parameter | Part of cont
 type owner = Top_level | In_function of Ast.function_number
 type tracked = { binding : Binding.t; name : string; mode : mode; status : status; owner : owner; shape : Kava_types.shape option }
 
-(* By binding id: a path holds each variable once. A little-endian
-   Patricia tree (Okasaki and Gill, "Fast Mergeable Integer Maps"): its
-   shape is its ids' alone, and a change copies only the way down to its
-   leaf, so two paths grown from one share, physically, every subtree
-   neither changed, and a join or a comparison passes such a subtree at
-   once: a join costs what changed since the ways parted, not the whole
-   path. A branch splits on [bit], the lowest bit its two sides differ in,
-   above the [prefix] bits they share; neither side is ever Empty. *)
 type path = Empty | Leaf of int * tracked | Branch of { prefix : int; bit : int; zero : path; one : path }
 
-(* Whether a type's values are never changed in place: a number, a string,
-   a boolean or a bigint (the one home; Ownership_holds and Ownership_names
-   read it). *)
 let is_value (shape : Kava_types.shape option) : bool = match shape with Some known -> Kava_types.is_value known | None -> false
 
 let empty_path = Empty
@@ -30,14 +15,12 @@ let is_zero_bit id bit : bool = id land bit = 0
 let prefix_below id bit = id land (bit - 1)
 let has_prefix id prefix bit : bool = prefix_below id bit = prefix
 
-(* Two non-empty trees whose prefixes differ, under one new branch. *)
 let branch_of_two prefix_a a prefix_b b =
   let differing = prefix_a lxor prefix_b in
   let bit = differing land -differing in
   let prefix = prefix_below prefix_a bit in
   if is_zero_bit prefix_a bit then Branch { prefix; bit; zero = a; one = b } else Branch { prefix; bit; zero = b; one = a }
 
-(* A branch with its sides, [kept] itself when they are its own. *)
 let branch_rebuilt kept prefix bit zero one =
   match (kept, zero, one) with
   | Branch k, _, _ when k.zero == zero && k.one == one -> kept
@@ -76,11 +59,9 @@ type callee = {
   holds : Ownership_facts.parameter_hold list;
   shapes : Kava_types.shape option list;
   result : Ownership_facts.result;
-  signed : Kava_types.shape option list option;  (* the written parameters' types, when the function has a signature *)
+  signed : Kava_types.shape option list option;
 }
 
-(* A list grown at its end, held newest first with its length, so a pass
-   can go back to an earlier length and a suffix can be read. *)
 type 'a appender = { mutable newest_first : 'a list; mutable length : int }
 
 let appender () = { newest_first = []; length = 0 }
@@ -96,13 +77,10 @@ let truncate appender length =
 
 let in_order appender = List.rev appender.newest_first
 
-(* The items pushed since the appender held [length], in order. *)
 let since appender length =
   let rec take items n kept = if n <= 0 then kept else match items with [] -> kept | item :: rest -> take rest (n - 1) (item :: kept) in
   take appender.newest_first (appender.length - length) []
 
-(* The variables of outer functions one function's body uses: in order, and
-   each once. *)
 type captured_frame = { used : Binding.t appender; seen : (int, unit) Hashtbl.t }
 
 type loan_hooks = {
@@ -118,28 +96,17 @@ let loanless_hooks =
 type gathered = {
   facts : Ownership_facts.facts;
   classes : Ownership_classes.t;
-  (* Each for-of loop's item, by its binding's id: the loop's iterable as
-     written, for A1's messages. *)
   loop_items : (int, Ast.expression) Hashtbl.t;
-  (* Every function's parameters' variables, by id, for A1's fixes. *)
   parameters : (int, unit) Hashtbl.t;
-  (* Each variable's type as declared, or as an array literal of numbers or
-     of strings starts it, by id, for A4. *)
   declared_shapes : (int, Kava_types.shape) Hashtbl.t;
-  (* Each variable a `new Map(...)` of no declared type starts, by id. *)
   untyped_maps : (int, unit) Hashtbl.t;
-  (* Each variable whose type is written where it is declared, by id. *)
   declared_typed : (int, unit) Hashtbl.t;
-  (* B's accepted item loans' and bare items' reads, by offset. *)
   loans : (int, unit) Hashtbl.t;
   bare_items : (int, unit) Hashtbl.t;
   moves : Lexer.source_position appender;
   appends : Ownership_facts.append appender;
   appended : (int * int, unit) Hashtbl.t;
   takes : Ownership_facts.take appender;
-  (* The holds and the handovers, each once by its key (a loop's body and
-     a closure in it are walked again): a hold by its variable, a handover
-     by its variable and its place. *)
   held : Ownership_facts.held appender;
   held_seen : (int, unit) Hashtbl.t;
   handovers : Ownership_facts.handover appender;
@@ -148,14 +115,9 @@ type gathered = {
   callees : (int, callee) Hashtbl.t;
   matched : (int, unit) Hashtbl.t;
   mutable captured_frames : captured_frame list;
-  (* Each binding's scope's base, filled as each scope is entered. *)
   scope_bases : Binding.t option array;
-  (* Q8: the program's own top-level declarations, by their names'
-     offsets, made once; and the first plain name given an `): own` result,
-     in written order, refused once the walk finds nothing else. *)
   made_once : (int, unit) Hashtbl.t;
   mutable plain_bound : (Lexer.source_position * string) option;
-  (* Global loans (Steve, 2026-12-17): Ownership_global_loans' hooks. *)
   global_loan_hooks : loan_hooks;
 }
 
@@ -180,9 +142,6 @@ let started facts ~classes ~loan_hooks ~binding_count =
 
 let facts walk = walk.gathered.facts
 
-(* A scope that declares no name holds no binding, and its base may be the
-   next scope's (F7), so only a scope with names is noted open: a base is
-   then its first binding's id, which no other scope shares. *)
 let scope_entered walk scope =
   if scope.count = 0 then walk
   else begin
@@ -221,7 +180,6 @@ let loan_hooks walk = walk.gathered.global_loan_hooks
 let tracked path binding = found_tracked (Binding.to_int binding) path
 let with_tracked path (tracked : tracked) = with_id (Binding.to_int tracked.binding) tracked path
 
-(* KavaOwnershipPaths.status_join, case for case. *)
 let status_join one other =
   match (one, other) with
   | Live, Live -> Live
@@ -231,26 +189,18 @@ let status_join one other =
   | Spent line, Live -> Maybe_spent line
   | Live, Spent line -> Maybe_spent line
 
-(* A variable on both ways: the left's record, its status joined; the
-   record itself when the status stays. *)
 let both_joined (mine : tracked) (theirs : tracked) =
   let status = status_join mine.status theirs.status in
   if status = mine.status then mine else { mine with status }
 
-(* A variable on one way only: spent there is maybe spent. *)
 let alone_joined (tracked : tracked) = match tracked.status with Spent line -> { tracked with status = Maybe_spent line } | Live | Maybe_spent _ -> tracked
 
-(* A subtree whose ids only one way holds, each joined alone. *)
 let rec alone_tree tree =
   match tree with
   | Empty -> Empty
   | Leaf (id, tracked) -> let joined = alone_joined tracked in if joined == tracked then tree else Leaf (id, joined)
   | Branch { prefix; bit; zero; one } -> branch_rebuilt tree prefix bit (alone_tree zero) (alone_tree one)
 
-(* KavaOwnershipPaths.join_paths: every id of either way, joined. A subtree
-   both share physically is its own join (status_join of a status with
-   itself is that status), so it is passed at once; the walk goes down only
-   where the ways differ, at most a word's bits deep. *)
 let rec join (one : path) (other : path) : path =
   if one == other then one
   else
@@ -277,8 +227,6 @@ let join_all first others = List.fold_left join first others
 
 let join_falls paths = match paths with [] -> None | first :: others -> Some (join_all first others)
 
-(* The same ids with the same statuses; a subtree both share physically
-   is the same at once, and the shapes are the ids'. *)
 let rec is_same one other : bool =
   one == other
   ||
@@ -320,7 +268,6 @@ let continue_paths labels jumps = Long_lists.map (fun (jump : jump) -> jump.path
 
 let jumps_kept labels jumps = List.filter (fun jump -> not (is_loop_continue labels jump)) jumps
 
-(* A head only rises, so it settles; 16 rounds is the Roc's bound. *)
 let loop_rounds_bound = 16
 
 let loop_out ~(entry : flow) ~labels ~pass =
@@ -364,9 +311,6 @@ let caught_path ~tried ~(flow : flow) ~spent_before =
 let add_move walk position = push walk.gathered.moves position
 
 let add_append walk (made : Ownership_facts.append) =
-  (* The key is the whole append, both its places, so a key met again is
-     the same append met again (a loop's body is walked twice), never
-     another node's overwriting it: kept once, as the Roc's dedup. *)
   let key = (made.name.offset, made.operator.offset) in
   if not (Hashtbl.mem walk.gathered.appended key) then begin
     Hashtbl.add walk.gathered.appended key ();

@@ -1,45 +1,23 @@
-(* The shortest digits of a double, Raffaello Giulietti's Schubfach ("The
-   Schubfach way to render doubles", 2020; OpenJDK's
-   DoubleToDecimal.toDecimal), with JavaScript's two changes (the shorter
-   candidate tried from 10 up, nothing scaled, so 5e-324 is `5e-324`):
-   NumberText.roc's shortest, rounded_product and high_product, ported line
-   for line from roc-js-interpreter's wasm/roc/NumberText.roc and held byte
-   for byte by runtime.txt. Exact on every double with fixed-width
-   arithmetic: one table of 617 rounded-up 126-bit powers of ten
-   (Number_table) and three 64-by-128-bit products; wasm has no 128-bit
-   product, so high_product makes the high half of a 64-by-64 product from
-   32-bit halves. *)
-
 open Runtime_instr
 open Numeric_op
 
 let low_32 = 0xFFFFFFFFL
 let low_63 = Int64.max_int
 
-(* The double's significand's hidden bit, 2^52. *)
 let hidden_bit = 0x10000000000000L
 
-(* The least binary exponent, a subnormal's. *)
 let least_binary_exponent = -1074
 
-(* floor(log10(2^q)) is (q * log10_pow2) >> 41 for |q| up to 1100, and
-   floor(log10(3/4 * 2^q)) the same less log10_three_quarters;
-   floor(log2(10^k)) is (k * log2_pow10) >> 38 for |k| up to 400: the JDK's
-   MathUtils. *)
 let log10_pow2 = 661971961083L
 let log10_three_quarters = 274743187321L
 let log2_pow10 = 913124641741L
 
-(* floor(s / 10) is the high half of s * tenth, for s below 2^63. *)
 let tenth = 1844674407370955168L
 
-(* A table entry's two words, high then low (Memory_layout.table_entry_bytes
-   apart from the next entry's), and the i32 word the exponent is left in. *)
 let load_high_word = load Memory_access.I64_load ~align:3 ~offset:0
 let load_low_word = load Memory_access.I64_load ~align:3 ~offset:8
 let store_word = store Memory_access.I32_store ~align:2 ~offset:0
 
-(* high_product(left, right): the high 64 bits of left * right, unsigned. *)
 let high_product_instructions =
   let left = 0 and right = 1 and a_low = 2 and a_high = 3 and b_low = 4 and b_high = 5 in
   let cross_low = 6 and cross_high = 7 and middle_sum = 8 in
@@ -59,8 +37,6 @@ let high_product_instructions =
     [ local_get middle_sum; i64_const 32L; num I64_shr_u; num I64_add ];
   ]
 
-(* The JDK's rop: g * bound / 2^127, rounded to odd, of the table's
-   g = high 2^63 + low. *)
 let rounded_product_instructions ~high_product =
   let high = 0 and low = 1 and bound = 2 and low_product = 3 and cross = 4 in
   let high_half = 5 and sum = 6 in
@@ -74,8 +50,6 @@ let rounded_product_instructions ~high_product =
     [ i64_const 63L; num I64_shr_u; num I64_or ];
   ]
 
-(* The locals of shortest, past its parameters binary_exponent (0) and
-   significand (1). *)
 let binary_exponent = 0
 let significand = 1
 let odd = 2
@@ -98,13 +72,10 @@ let above_inside = 18
 let entry_address = 19
 let distance = 20
 
-(* A bound scaled by the table's entry into [into]. *)
 let scaled_instructions ~rounded_product ~bound ~into =
   [ local_get table_high; local_get table_low; local_get bound; local_get shift;
     num I64_extend_i32_u; num I64_shl; call rounded_product; local_set into ]
 
-(* Whether the candidates in [below] and [above] lie in the rounding
-   interval, into below_inside and above_inside. *)
 let tested_instructions below above =
   instructions [
     [ local_get scaled_lower; local_get odd; num I64_add ];
@@ -113,15 +84,11 @@ let tested_instructions below above =
     [ local_get scaled_upper; num I64_le_u; local_set above_inside ];
   ]
 
-(* The one candidate inside the interval returned, when only one is. *)
 let chosen_instructions below above =
   [ local_get below_inside; local_get above_inside; num I32_ne; if_;
     local_get below; local_get above; local_get below_inside; Wasm_instr.Select;
     Wasm_instr.Return; Wasm_instr.End ]
 
-(* The decimal exponent from the binary one: floor(log10(2^q)), or
-   floor(log10(3/4 2^q)) when the significand is the hidden bit alone and
-   the interval below is half as wide. *)
 let decimal_exponent_instructions =
   instructions [
     [ local_get significand; i64_const hidden_bit; num I64_ne ];
@@ -135,8 +102,6 @@ let decimal_exponent_instructions =
     [ num I32_wrap_i64; local_set decimal_exponent; Wasm_instr.End ];
   ]
 
-(* The JDK's toDecimal(q, c, 0): the decimal digits of significand *
-   2^binary_exponent, an integer, their exponent stored at [exponent]. *)
 let shortest_instructions ~high_product ~rounded_product ~exponent ~table =
   let starts = instructions [
     [ local_get significand; i64_const 1L; num I64_and; local_set odd ];
@@ -179,7 +144,6 @@ let shortest_instructions ~high_product ~rounded_product ~exponent ~table =
     tested_instructions digits digits_above;
     chosen_instructions digits digits_above;
   ] in
-  (* Both lie in it: the closer, and the even one on a tie. *)
   let closer = instructions [
     [ local_get scaled_middle; local_get digits; local_get digits_above; num I64_add ];
     [ i64_const 1L; num I64_shl; num I64_sub; local_set distance ];
@@ -192,7 +156,6 @@ let shortest_instructions ~high_product ~rounded_product ~exponent ~table =
 
 let i64s n = List.init n (fun _ -> Value_type.I64)
 
-(* The three routines' locals past their parameters and bodies. *)
 let high_product : Runtime_routine.t = {
   signature = { parameters = [ I64; I64 ]; results = [ I64 ] };
   locals = i64s 7;

@@ -1,20 +1,3 @@
-(* Gate 3's cut fuzz: each input under the
-   folders given (each file whose name ends in `.js`) is cut short at the
-   start of every [every]th token, or of its middle token when it has fewer
-   (so every input the lexer reads is cut at least once; End is never cut
-   at, which would be the whole text), and each cut text must give a tree or a
-   fault (Front_end.resolved_program with the core library, then the printer), never
-   an exception. A cut leaves a construct open in most places the parser
-   can be, so it reaches the fault paths and the invariant checks
-   (invalid_arg) that whole programs never do.
-
-     fuzz_cuts.exe <every> <folder>...
-
-   It prints one line, `cut fuzz: <cuts> cuts of <cut> inputs (one per
-   <every> tokens, at least one each; <skipped> lexer faults or empty texts
-   not cut): <trees> trees, <faults> faults, no exception`, or the first
-   cut that raised, with its file, byte and the exception, and exits 1. *)
-
 let () =
   match Array.to_list Sys.argv with
   | _ :: every :: (_ :: _ as folders) ->
@@ -33,7 +16,6 @@ let () =
         | Error _ -> incr skipped
         | Ok lexed ->
           let tokens = Array.of_list lexed in
-          (* The tokens before End, the ones a cut can start at. *)
           let cuttable = Array.length tokens - 1 in
           let every_nth = List.filter (fun index -> index mod every = every - 1) (List.init (max cuttable 0) Fun.id) in
           let indices = if every_nth = [] && cuttable > 0 then [ (cuttable - 1) / 2 ] else every_nth in

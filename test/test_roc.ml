@@ -1,5 +1,3 @@
-(* Tests for the support library: each builtin, with its edge cases. *)
-
 open Roc
 
 let failures = ref 0
@@ -27,9 +25,6 @@ let items t =
 
 let ints n = List.init n (fun i -> i)
 
-(* F64.shortest as first ported (a Printf per precision from 1, each with
-   up to three Printf-made read-backs): the reference the rounding rewrite
-   must match on every double. *)
 let reference_shortest x =
   let reads_back (mantissa, scale) =
     mantissa > 0L && float_of_string (Printf.sprintf "%Lde%d" mantissa scale) = x
@@ -50,23 +45,10 @@ let reference_shortest x =
   let count = String.length digits in
   (String.sub digits 0 (trimmed count), scale + count - 1)
 
-(* How a class's doubles are compared in the gate: every one, or a sample.
-   The reference's Printf per precision is the cost, nearly all of it on
-   doubles of 16 and 17 digits, which every path also takes often. *)
 type sampling =
   | Every_double
-  | Short_ones_and_every_tenth (* each that 15 digits read back, and every tenth of the rest *)
+  | Short_ones_and_every_tenth
 
-(* The doubles F64.shortest is held to the reference on, by class: each a
-   name, its sampling, and its values (positive, finite, not 0; signs and
-   zeros are F64.to_str's, checked apart). A fixed seed, so a failure
-   repeats. The sample keeps every path through F64.shortest these
-   doubles take (normal or subnormal, the precision found, the candidate
-   taken, a tie or a carry met): 85 of 85, where every tenth of each class
-   kept 77 (a traced copy of F64.shortest, 2026-12-14; the sample chosen
-   by `%.15g` reading back is the same 62,000 doubles as by the answer's
-   length).
-   `test_roc.exe full` compares every double (scripts/long_inputs_full.shale). *)
 let shortest_cases () =
   let state = Random.State.make [| 20261214 |] in
   let positive x = Float.abs x in
@@ -96,7 +78,6 @@ let shortest_cases () =
 
 let rlist_tests () =
   let eq = Int.equal in
-  (* Sizes around each boundary of the trie: the tail, one level, two. *)
   List.iter
     (fun n ->
       let t = Rlist.of_list (ints n) in
@@ -107,26 +88,21 @@ let rlist_tests () =
       check (Printf.sprintf "get at the end %d" n) (Rlist.get t n = Error Rlist.Out_of_bounds))
     [ 0; 1; 31; 32; 33; 64; 1055; 1056; 1057; 1088; 32800; 32801; 33000 ];
   check "get -1" (Rlist.get (Rlist.of_list [ 1 ]) (-1) = Error Rlist.Out_of_bounds);
-  (* Value semantics: appending to a list leaves it as it was. *)
   let base = Rlist.of_list (ints 1056) in
   let longer = Rlist.append base 99 in
   let other = Rlist.append base 77 in
   check "the old list is unchanged" (Rlist.len base = 1056 && Rlist.get base 1055 = Ok 1055);
   check "two appends to one list" (Rlist.get longer 1056 = Ok 99 && Rlist.get other 1056 = Ok 77);
-  (* List.join (Builtin.roc's examples). *)
   check "join's examples"
     (Rlist.join (Rlist.of_list [ Rlist.of_list [ 1; 2 ]; Rlist.of_list [ 3 ]; Rlist.empty; Rlist.of_list [ 4; 5 ] ]) = Rlist.of_list [ 1; 2; 3; 4; 5 ]
      && Rlist.join (Rlist.of_list [ Rlist.of_list [ "a"; "b" ]; Rlist.of_list [ "c" ] ]) = Rlist.of_list [ "a"; "b"; "c" ]
      && Rlist.join Rlist.empty = (Rlist.empty : int Rlist.t));
-  (* List.drop_at (Builtin.roc's examples: [10, 20, 30, 40].drop_at(1) is [10, 30, 40], [10, 20, 30].drop_at(5) unchanged). *)
   check "drop_at's examples"
     (Rlist.drop_at (Rlist.of_list [ 10; 20; 30; 40 ]) 1 = Rlist.of_list [ 10; 30; 40 ] && Rlist.drop_at (Rlist.of_list [ 10; 20; 30 ]) 5 = Rlist.of_list [ 10; 20; 30 ]);
   check "drop_at the first and the last" (Rlist.drop_at (Rlist.of_list [ 1; 2; 3 ]) 0 = Rlist.of_list [ 2; 3 ] && Rlist.drop_at (Rlist.of_list [ 1; 2; 3 ]) 2 = Rlist.of_list [ 1; 2 ]);
-  (* List.set (Builtin.roc's examples: [10, 20, 30].set(1, 99) is Ok([10, 99, 30]), .set(5, 99) Err(OutOfBounds)). *)
   check "set's examples"
     (Rlist.set (Rlist.of_list [ 10; 20; 30 ]) 1 99 = Ok (Rlist.of_list [ 10; 99; 30 ])
      && Rlist.set (Rlist.of_list [ 10; 20; 30 ]) 5 99 = Error Rlist.Out_of_bounds);
-  (* Builtin.roc: [10, 20, 30].replace(1, 99) == Ok({ list: [10, 99, 30], prev: 20 }); at the end, Err(OutOfBounds). *)
   check "Rlist.replace gives the list and the item it held; Out_of_bounds at the end and below 0"
     (Rlist.replace (Rlist.of_list [ 10; 20; 30 ]) 1 99 = Ok { Rlist.list = Rlist.of_list [ 10; 99; 30 ]; prev = 20 }
      && Rlist.replace (Rlist.of_list [ 10; 20; 30 ]) 2 7 = Ok { Rlist.list = Rlist.of_list [ 10; 20; 7 ]; prev = 30 }
@@ -146,16 +122,13 @@ let rlist_tests () =
            (ints n));
       check (Printf.sprintf "set leaves the old list of %d as it was" n) (n = 0 || (ignore (Rlist.set t (n - 1) (-1)); ignore (Rlist.set t 0 (-1)); items t = ints n)))
     [ 0; 1; 32; 33; 1056; 1057 ];
-  (* The canonical shape: equal items, equal structure. *)
   let built = Rlist.concat (Rlist.sublist base ~start:0 ~len:500) (Rlist.drop_first base 500) in
   check "the shape is canonical" (built = base);
-  (* `=` on a type holding lists leans on this. *)
   check "the shape is canonical: mapped, dropped, repeated"
     (Rlist.map base (fun x -> x) = base
      && Rlist.drop_if (Rlist.of_list (ints 70)) (fun x -> x >= 40) = Rlist.of_list (ints 40)
      && Rlist.repeat 7 33 = Rlist.of_list (List.init 33 (fun _ -> 7)));
   check "near miss: `=`, items differ" (longer <> other);
-  (* And F64 inside a value: `=` is IEEE there, as F64.is_eq is. *)
   check "`=` on a float inside a value is F64.is_eq: nan unequal, -0.0 equal"
     ((Some nan = Some nan) = F64.is_eq nan nan
      && (Some (-0.0) = Some 0.0) = F64.is_eq (-0.0) 0.0
@@ -164,7 +137,6 @@ let rlist_tests () =
   check "equal ~eq, lengths differ" (not (Rlist.equal ~eq base longer));
   check "equal ~eq, items differ" (not (Rlist.equal ~eq longer other));
   check "equal, both empty" (Rlist.equal ~eq Rlist.empty (Rlist.of_list []));
-  (* Roc's `==` on a pair: both items, each by its own equality. *)
   check "Rtuple.equal2, both items equal" (Rtuple.equal2 ~eq1:Rstr.is_eq ~eq2:U64.is_eq ("a", 1) ("a", 1));
   check "Rtuple.equal2 near miss: the second item differs" (not (Rtuple.equal2 ~eq1:Rstr.is_eq ~eq2:U64.is_eq ("a", 1) ("a", 2)));
   check "Rtuple.equal2 near miss: the first item differs" (not (Rtuple.equal2 ~eq1:Rstr.is_eq ~eq2:U64.is_eq ("a", 1) ("b", 1)));
@@ -184,31 +156,23 @@ let rlist_tests () =
   let calls = ref 0 in
   ignore (Rlist.any small (fun x -> incr calls; x = 2));
   check "any stops at the first" (!calls = 2);
-  (* Roc's Builtin.roc: [2, 4, 6].all(is_even) and ![1, 2, 3].all(is_even). *)
   check "all" (Rlist.all (Rlist.of_list [ 2; 4; 6 ]) (fun x -> x mod 2 = 0));
   check "all, one refused" (not (Rlist.all (Rlist.of_list [ 1; 2; 3 ]) (fun x -> x mod 2 = 0)));
   check "all, empty" (Rlist.all Rlist.empty (fun _ -> false));
   let calls = ref 0 in
   ignore (Rlist.all small (fun x -> incr calls; x < 2));
   check "all stops at the first refused" (!calls = 2);
-  (* take_first: the first n, clamped (sublist's rule). *)
   check "take_first" (Rlist.to_list (Rlist.take_first small 2) = [ 1; 2 ] && Rlist.to_list (Rlist.take_first small 9) = [ 1; 2; 3; 4; 5 ] && Rlist.to_list (Rlist.take_first small 0) = []);
-  (* Builtin.roc's keep_if: the items the predicate accepts, in order. *)
   check "keep_if" (Rlist.to_list (Rlist.keep_if small (fun x -> x mod 2 = 1)) = [ 1; 3; 5 ]);
   check "keep_if, none" (Rlist.to_list (Rlist.keep_if small (fun _ -> false)) = []);
-  (* sort_with: the module's own Before/Same/After; stable (Builtin.roc's sort_impl, as sort_by says). *)
   let by_first (a, _) (b, _) = if a < b then `Before else if a > b then `After else `Same in
   let sorted = Rlist.sort_with (Rlist.of_list [ (2, "a"); (1, "b"); (2, "c"); (1, "d") ]) by_first ~before:`Before ~same:`Same in
   check "sort_with orders by the comparator, ties in input order" (Rlist.to_list sorted = [ (1, "b"); (1, "d"); (2, "a"); (2, "c") ]);
   check "sort_with, empty" (Rlist.to_list (Rlist.sort_with Rlist.empty by_first ~before:`Before ~same:`Same) = []);
-  (* Builtin.roc's own examples: "1,2,3".split_on(",") and split_on(""); the
-     last two are the pinned Roc's repl's answers. *)
   check "split_on" (Rlist.to_list (Rstr.split_on "1,2,3" ",") = [ "1"; "2"; "3" ]);
   check "split_on, an empty separator" (Rlist.to_list (Rstr.split_on "1,2,3" "") = [ "1,2,3" ]);
   check "split_on keeps empty parts" (Rlist.to_list (Rstr.split_on ",a,,b," ",") = [ ""; "a"; ""; "b"; "" ]);
-  (* The pinned Roc's repl: "".split_on(",") is [""], one empty part. *)
   check "split_on, an empty text" (Rlist.to_list (Rstr.split_on "" ",") = [ "" ]);
-  (* The pinned Roc's repl: "abc".contains("bc"), ("") and ("ac"), "".contains(""). *)
   check "Str.contains" (Rstr.contains "abc" "bc" && Rstr.contains "abc" "" && Rstr.contains "" "" && not (Rstr.contains "abc" "ac"));
   check "split_on, a longer separator" (Rlist.to_list (Rstr.split_on "a::b" "::") = [ "a"; "b" ]);
   check "contains" (Rlist.contains ~eq small 3);
@@ -236,10 +200,6 @@ let rlist_tests () =
   check "drop_last" (items (Rlist.drop_last small 2) = [ 1; 2; 3 ]);
   check "drop_last, all" (items (Rlist.drop_last small 5) = []);
   check "drop_last, past" (items (Rlist.drop_last small 10) = []);
-  (* drop_last pops a stack's last items in place of copying the rest: the
-     list it gives is the one appends to that length build, shape and all
-     (structural `=` reads the trie), across the tail, the first level and
-     the root's growth at 1056 and 32800; then it is appended to again. *)
   List.iter
     (fun (n, dropped) ->
       let kept = n - dropped in
@@ -248,7 +208,6 @@ let rlist_tests () =
       check (Printf.sprintf "drop_last %d of %d, then an append" dropped n) (Rlist.append popped kept = Rlist.of_list (ints (kept + 1))))
     [ (1, 1); (2, 1); (32, 1); (33, 1); (34, 2); (64, 1); (65, 1); (65, 33); (1056, 1); (1057, 1); (1057, 2); (1089, 33); (1100, 100);
       (32800, 1); (32801, 1); (32801, 2); (33000, 300) ];
-  (* Pop one at a time from 1100 down to 0, each step the list built to its length. *)
   let shrinking = ref (Rlist.of_list (ints 1100)) in
   let every_pop_canonical = ref true in
   for kept = 1099 downto 0 do
@@ -268,7 +227,6 @@ let rlist_tests () =
   check "map, another type" (items (Rlist.map small string_of_int) = [ "1"; "2"; "3"; "4"; "5" ])
 
 let number_tests () =
-  (* U8 *)
   check "U8.plus" (U8.plus 250 5 = 255);
   crashes "U8.plus past 255" (fun () -> U8.plus 250 6);
   check "U8.minus" (U8.minus 5 5 = 0);
@@ -279,7 +237,6 @@ let number_tests () =
   crashes "U8.div_trunc_by 0" (fun () -> U8.div_trunc_by 7 0);
   check "U8.rem_by" (U8.rem_by 255 16 = 15 && U8.rem_by 16 16 = 0);
   crashes "U8.rem_by 0" (fun () -> U8.rem_by 7 0);
-  (* The VM's V1+V2 builtins; Builtin.roc's examples where it gives one. *)
   check "F64.rem_by (Builtin.roc: 7.5 by 2.0 is 1.5, -7.5 by 2.0 is -1.5)" (F64.rem_by 7.5 2.0 = 1.5 && F64.rem_by (-7.5) 2.0 = -1.5);
   check "F64.max (Builtin.roc: 5 and 3 is 5, -3 and -1 is -1); a NaN first gives the second"
     (F64.max 5.0 3.0 = 5.0 && F64.max (-3.0) (-1.0) = -1.0 && F64.max Float.nan 1.0 = 1.0);
@@ -289,9 +246,6 @@ let number_tests () =
     (F64.floor_to_i64_try 3.8 = Ok 3 && F64.floor_to_i64_try (-3.2) = Ok (-4) && F64.floor_to_i64_try Float.nan = Error F64.Out_of_range
      && F64.floor_to_i64_try 0x1p63 = Error F64.Out_of_range);
   check "F64.floor_to_u64_try (Builtin.roc: 3.8 is Ok(3)); -0.5 is out of range" (F64.floor_to_u64_try 3.8 = Ok 3 && F64.floor_to_u64_try (-0.5) = Error F64.Out_of_range);
-  (* Roc's transcendentals (roc_builtins/float_math.ml), held to the bits the pinned
-     Roc's own tests hold its float_math/f64.zig to; the near misses are
-     the C library's answers, which differ in the last bit. *)
   let bits_are x b = Int64.bits_of_float x = b in
   check "F64.sin, cos, tan, atan of 1 (f64.zig's deterministic trig bits)"
     (bits_are (F64.sin 1.0) 0x3fea_ed54_8f09_0ceeL && bits_are (F64.cos 1.0) 0x3fe1_4a28_0fb5_068cL
@@ -326,7 +280,6 @@ let number_tests () =
   check "F64.to_f32_wrap: 0.1 is 0.10000000149011612, 16777217 is 16777216, 1e39 is infinity (js/tests/64-fround.js)"
     (F32.to_f64 (F64.to_f32_wrap 0.1) = 0.10000000149011612 && F32.to_f64 (F64.to_f32_wrap 16777217.0) = 16777216.0
      && F32.to_f64 (F64.to_f32_wrap 1e39) = Float.infinity);
-  (* V3 and V4's builtins. *)
   check "List.count_if: the items the predicate accepts" (Rlist.count_if (Rlist.of_list [ 1; 2; 3; 4 ]) (fun x -> x mod 2 = 0) = 2);
   check "near miss: List.count_if of an empty list is 0" (Rlist.count_if (Rlist.of_list []) (fun _ -> true) = 0);
   check "List.with_capacity is empty, whatever the room" (Rlist.len (Rlist.with_capacity 10) = 0);
@@ -349,7 +302,6 @@ let number_tests () =
     (Rlist.fold l 0 (fun a x -> a - x) = -60 && Rlist.sum ~plus:U64.plus ~zero:0 l = 60
      && Rlist.to_list (Rlist.map_with_index l (fun x i -> x + i)) = [ 10; 21; 32 ]
      && Rlist.to_list (Rlist.join_map l (fun x -> Rlist.of_list [ x; x ])) = [ 10; 10; 20; 20; 30; 30 ]);
-  (* List.sum by its items' own plus (Builtin.roc: List.sum([1.I64, 2, 3, 4]) is 10). *)
   check "Rlist.sum of I64s is signed: [-1, 2] is 1" (Rlist.sum ~plus:I64.plus ~zero:0 (Rlist.of_list [ -1; 2 ]) = 1);
   crashes "near miss: Rlist.sum of U64s refuses -1 (a U64 holds none)" (fun () -> Rlist.sum ~plus:U64.plus ~zero:0 (Rlist.of_list [ -1; 2 ]));
   crashes "Rlist.sum of U8s crashes past 255, as Roc's: [200, 100]" (fun () -> Rlist.sum ~plus:U8.plus ~zero:0 (Rlist.of_list [ 200; 100 ]));
@@ -363,18 +315,15 @@ let number_tests () =
   check "Rstr.repeat" (Rstr.repeat "ab" 3 = "ababab" && Rstr.repeat "x" 0 = "");
   check "Rtry.map_err maps an Err" (Rtry.map_err (Error 1) (fun e -> e + 1) = (Error 2 : (unit, int) result));
   check "near miss: Rtry.map_err leaves an Ok" (Rtry.map_err (Ok "x") (fun e -> e + 1) = (Ok "x" : (string, int) result));
-  (* U64 *)
   check "U64.plus" (U64.plus 2 3 = 5);
   check "U64.minus to 0" (U64.minus 1 1 = 0);
   crashes "U64.minus 0 - 1" (fun () -> U64.minus 0 1);
-  (* ParserBasics.roc:341: `parser.tokens.len() - 1` on an empty list. *)
   crashes "U64.minus of an empty list's len - 1" (fun () -> U64.minus (Rlist.len Rlist.empty) 1);
   check "U64.min" (U64.min 5 3 = 3 && U64.min 3 5 = 3);
   check "U64.minus_saturated" (U64.minus_saturated 5 3 = 2 && U64.minus_saturated 0 1 = 0);
   check "U64.to_i64_wrap" (U64.to_i64_wrap 42 = 42);
   check "U64.to_str" (U64.to_str 0 = "0" && U64.to_str 631 = "631");
   check "U64 comparisons" (U64.is_lt 1 2 && U64.is_gte 2 2 && U64.is_eq 0 0);
-  (* I64 *)
   check "I64.plus" (I64.plus (-5) 3 = -2);
   check "I64.minus" (I64.minus 3 5 = -2);
   check "I64.negate" (I64.negate 3 = -3 && I64.negate (-3) = 3);
@@ -384,7 +333,6 @@ let number_tests () =
   check "I64.to_str" (I64.to_str (-42) = "-42" && I64.to_str 21 = "21");
   check "I64.to_f64: exact to 2^53, and 2^53 + 1 rounds to even" (I64.to_f64 (-7) = -7.0 && I64.to_f64 9007199254740992 = 9007199254740992.0 && I64.to_f64 9007199254740993 = 9007199254740992.0);
   check "I64 comparisons" (I64.is_lt (-6) 0 && I64.is_lte 21 21 && I64.is_gt 0 (-1));
-  (* I64.from_str, held to the pinned Roc's answers. *)
   List.iter
     (fun (text, expected) -> check ("I64.from_str " ^ text) (I64.from_str text = expected))
     [ ("21", Ok 21); ("-5", Ok (-5)); ("+5", Ok 5); ("-0", Ok 0); ("1_0", Ok 10); ("007", Ok 7);
@@ -398,9 +346,6 @@ let number_tests () =
   List.iter
     (fun text -> check ("I64.from_str " ^ text ^ " is Bad_num_str") (I64.from_str text = Error I64.Bad_num_str))
     [ "hello"; "0x"; "0xg"; "1e"; "1e+"; "e5"; "1e5x"; "0b2"; "1E"; "0x1_" ];
-  (* U64.from_str, held to the pinned Roc's answers (a throwaway probe app,
-     U64.from_str of each text, built by roc-js-interpreter's
-     tools/roc_build.shale at 0.1.0_RC1). *)
   List.iter
     (fun (text, expected) -> check ("U64.from_str " ^ text) (U64.from_str text = expected))
     [ ("21", Ok 21); ("+2", Ok 2); ("1_0", Ok 10); ("007", Ok 7); ("-0", Ok 0); ("0", Ok 0);
@@ -408,10 +353,8 @@ let number_tests () =
       ("", Error U64.Bad_num_str); (" 5", Error U64.Bad_num_str); ("5 ", Error U64.Bad_num_str); ("1__0", Error U64.Bad_num_str);
       ("_1", Error U64.Bad_num_str); ("1_", Error U64.Bad_num_str); ("+-5", Error U64.Bad_num_str); ("+", Error U64.Bad_num_str);
       ("0b2", Error U64.Bad_num_str); ("abc", Error U64.Bad_num_str); ("-1e2", Error U64.Bad_num_str) ];
-  (* Roc answers these; the port refuses them by design. *)
   crashes "U64.from_str 1e2 (unsupported; Roc: 100)" (fun () -> U64.from_str "1e2");
   crashes "U64.from_str 0x10 (unsupported; Roc: 16)" (fun () -> U64.from_str "0x10");
-  (* F64 *)
   check "F64 arithmetic" (F64.plus 0.5 0.25 = 0.75 && F64.times 16.0 3.0 = 48.0 && F64.negate 2.5 = -2.5);
   check "F64.is_eq nan" (not (F64.is_eq Float.nan Float.nan));
   check "F64.is_eq -0" (F64.is_eq (-0.0) 0.0);
@@ -426,12 +369,10 @@ let number_tests () =
     (U64.div_trunc_by 7 2 = 3 && U64.div_trunc_by 11 2 = 5 && U64.div_trunc_by 10 2 = 5);
   crashes "U64.div_trunc_by 0" (fun () -> U64.div_trunc_by 7 0);
   check "F64.div_trunc_by, toward zero (Builtin.roc's examples)" (F64.div_trunc_by 7.5 2.0 = 3.0 && F64.div_trunc_by (-7.5) 2.0 = -3.0 && F64.div_trunc_by 3.0 1.0 = 3.0);
-  (* F64.to_u64_try (Builtin.roc: 42.5 is Ok(42); numeric_conversions.zig's floatToIntTry for the edges). *)
   check "F64.to_u64_try's example and truncation" (F64.to_u64_try 42.5 = Ok 42 && F64.to_u64_try 0.0 = Ok 0 && F64.to_u64_try (-0.5) = Ok 0);
   check "F64.to_u64_try out of range: negative, NaN, the infinities, 2^64"
     (List.for_all (fun x -> F64.to_u64_try x = Error F64.Out_of_range) [ -1.0; Float.nan; Float.infinity; Float.neg_infinity; 0x1p64 ]);
   check "F64.div_floor_by" (F64.div_floor_by 7.5 2.0 = 3.0 && F64.div_floor_by (-7.5) 2.0 = -4.0 && F64.div_floor_by 3.0 1.0 = 3.0);
-  (* F64.to_str, held to the pinned Roc's answers. *)
   List.iter
     (fun (x, expected) ->
       let got = F64.to_str x in
@@ -447,8 +388,6 @@ let number_tests () =
       (Float.ldexp 1.0 (-24), "5.960464477539063e-8"); (Float.ldexp 1.0 (-44), "5.684341886080802e-14");
       (Float.ldexp 1.0 89, "6.189700196426902e26");
       (-2.5, "-2.5"); (Float.nan, "nan"); (Float.infinity, "inf"); (Float.neg_infinity, "-inf") ];
-  (* F64.from_str, held to the pinned Roc's answers, compared bit for bit
-     (any nan stands for every nan: Roc's nan bits are unobservable). *)
   let same_float x y =
     (Float.is_nan x && Float.is_nan y) || Int64.equal (Int64.bits_of_float x) (Int64.bits_of_float y)
   in
@@ -473,8 +412,6 @@ let number_tests () =
       ("1d", None); ("00012", Some 12.0); ("-0", Some (-0.0)); ("0", Some 0.0);
       ("0x1.fffffffffffff8p1023", None); ("1.7976931348623158e308", Some max_float);
       ("4.9e-324", Some 5e-324); ("2.4e-324", Some 0.0); ("0.1", Some 0.1); ("123.25", Some 123.25) ];
-  (* F64.to_str at every power of two: it reads back, and no shorter decimal
-     does (a shorter one would be within a unit of the correctly rounded one). *)
   let power_failures = ref 0 in
   for e = -1074 to 1023 do
     let x = Float.ldexp 1.0 e in
@@ -505,7 +442,6 @@ let number_tests () =
 let str_tests () =
   check "Str.to_utf8" (items (Rstr.to_utf8 "A\xe2\x82\xac") = [ 0x41; 0xE2; 0x82; 0xAC ]);
   check "Str.to_utf8 empty" (items (Rstr.to_utf8 "") = []);
-  (* Str.from_utf8, held to the pinned Roc's answers. *)
   List.iter
     (fun (bytes, expected) ->
       let got = Rstr.from_utf8 (Rlist.of_list bytes) in
@@ -530,7 +466,6 @@ let str_tests () =
   check "Rlist.first_items: n of them, or all when fewer" (Rlist.first_items five 3 = [ 1; 2; 3 ] && Rlist.first_items five 9 = [ 1; 2; 3; 4; 5 ] && Rlist.first_items Rlist.empty 2 = []);
   check "Str.is_empty" (Rstr.is_empty "" && not (Rstr.is_empty " "));
   check "Str.count_utf8_bytes" (Rstr.count_utf8_bytes "A\xe2\x82\xac" = 4 && Rstr.count_utf8_bytes "" = 0);
-  (* Str.split_first, held to the pinned Roc's answers. *)
   check "Str.split_first" (Rstr.split_first "a.b.c" "." = Ok { Rstr.before = "a"; after = "b.c" });
   check "Str.split_first, empty delimiter" (Rstr.split_first "abc" "" = Ok { Rstr.before = ""; after = "abc" });
   check "Str.split_first, the whole text" (Rstr.split_first "abc" "abc" = Ok { Rstr.before = ""; after = "" });
@@ -565,8 +500,6 @@ let collection_tests () =
   let s2 = Rset.insert s "c" in
   check "Set.insert" (Rset.contains s2 "c" && not (Rset.contains s "c"));
   check "Set.from_list, empty" (not (Rset.contains (Rset.from_list Rlist.empty) ""));
-  (* Whole numbers too (KavaReaderExpects' Set of token indices), and the
-     tree stays balanced however the items come. *)
   let ascending = List.fold_left Rset.insert Rset.empty (List.init 1000 Fun.id) in
   check "Set of U64: every item in, none other" (List.for_all (Rset.contains ascending) (List.init 1000 Fun.id) && not (Rset.contains ascending 1000));
   check "Set: 1000 ascending inserts, height at most 1.44 log2" (Rset.height ascending <= 15);
@@ -577,12 +510,6 @@ let () =
   number_tests ();
   str_tests ();
   collection_tests ();
-  (* F64.from_str's Crash.unsupported fallback never fires on what the lexer
-     hands it (front_end/lexer.ml, the number scan): digits, an optional `.`
-     and digits, an optional e/E, sign and digits, with "0" before a leading
-     `.`. Every such spelling reads, except one that rounds past the largest
-     finite float (1e999), which is Bad_num_str: the lexer's "a number that
-     does not read". None crashes. *)
   List.iter
     (fun spelled ->
       check ("F64.from_str reads the lexer's " ^ spelled)
@@ -595,7 +522,6 @@ let () =
   check "Rlist.to_array, empty" (Rlist.to_array Rlist.empty = [||]);
   check "Rlist.to_list, in order, past one tail" (Rlist.to_list (Rlist.of_list (ints 70)) = ints 70);
   check "Rlist.to_list, empty" (Rlist.to_list Rlist.empty = []);
-  (* Rbuilder: not a Roc builtin, but it must keep a Str's value meaning. *)
   let start = Rbuilder.of_string "kava-tree 1\n" in
   let one = Rbuilder.append start "n\t0\n" in
   let two = Rbuilder.append one "a\t1\n" in
@@ -611,7 +537,6 @@ let () =
   let many = ref (Rbuilder.of_string "") in
   for _ = 1 to 100_000 do many := Rbuilder.append !many "ab" done;
   check "Rbuilder, 100000 appends" (String.length (Rbuilder.contents !many) = 200_000);
-  (* Equal texts built differently: equal contents; polymorphic = refuses. *)
   let whole = Rbuilder.of_string "ab" and pieces = Rbuilder.append (Rbuilder.append (Rbuilder.of_string "") "a") "b" in
   check "Rbuilder, the same text built two ways reads the same" (Rbuilder.contents whole = Rbuilder.contents pieces);
   check "Rbuilder, polymorphic = raises" (match whole = pieces with _ -> false | exception Invalid_argument _ -> true);
@@ -622,8 +547,6 @@ let () =
      | _ -> false
      | exception Crash.Crash reason ->
        reason = "U64.plus: past 63 bits: not supported by the port yet");
-  (* The int's width, natively: 63 bits, so 2^62 is the first whole float past
-     max_int, and the float-to-int bounds stand there. *)
   check "Int_bound: 2^62 natively; min_int holds, 2^62 does not"
     (Int_bound.float_past_max = 0x1p62 && Int_bound.holds (-0x1p62) && Int_bound.holds (Float.pred 0x1p62) && not (Int_bound.holds 0x1p62));
   check "F64.to_u64_try just under 2^62 is an int" (F64.to_u64_try (Float.pred 0x1p62) = Ok (int_of_float (Float.pred 0x1p62)));
@@ -632,20 +555,14 @@ let () =
   check "F64.floor_to_i64_try at -2^62 is min_int" (F64.floor_to_i64_try (-0x1p62) = Ok min_int);
   check "I64.from_str at the int's ends" (I64.from_str (string_of_int max_int) = Ok max_int && I64.from_str (string_of_int min_int) = Ok min_int);
   crashes "I64.from_str one past max_int crashes" (fun () -> I64.from_str "4611686018427387904");
-  (* F64.to_str's mantissa past 31 bits (an Int64): 17 digits. *)
   check "F64.to_str of 0.1 + 0.2 (17 digits)" (F64.to_str (0.1 +. 0.2) = "0.30000000000000004");
   check "F64.to_str of 2^53 + 2 and of 1/3" (F64.to_str 9007199254740994.0 = "9007199254740994" && F64.to_str (1.0 /. 3.0) = "0.3333333333333333");
-  (* F64.shortest, rounding one 17-digit print, against the first port's
-     Printf per precision, class by class: the gate's sample, or with
-     `full` every double. *)
   let is_full = Array.length Sys.argv > 1 && Sys.argv.(1) = "full" in
   let compared_values sampling values =
     match sampling with
     | Every_double -> values
     | Short_ones_and_every_tenth when is_full -> values
     | Short_ones_and_every_tenth ->
-      (* Chosen by the double alone, never by F64.shortest's answer, so a
-         shortest that fails to shorten can't take a double out. *)
       List.filteri (fun i x -> i mod 10 = 0 || float_of_string (Printf.sprintf "%.15g" x) = x) values
   in
   let compared = ref 0 in

@@ -1,5 +1,3 @@
-(* The reader's vocabulary. Roc oracle: KavaReaderSyntax. *)
-
 module S = Reader_state
 
 type stop = Statement_end | Declarator_end | Element_end | Close | Colon | Clause_end | Where_end
@@ -17,8 +15,6 @@ let is_compound_assignment text : bool =
   | "+=" | "-=" | "*=" | "/=" | "%=" | "**=" | "<<=" | ">>=" | ">>>=" | "&=" | "|=" | "^=" | "&&=" | "||=" | "??=" -> true
   | _ -> false
 
-(* Whether an expression goes on past a line break between [previous] and
-   [next], where JavaScript inserts no `;`. *)
 let is_continued (previous : Lexer.token_kind) (next : Lexer.token_kind) : bool =
   match next with
   | Punct ("++" | "--" | "{" | "!" | "~") -> false

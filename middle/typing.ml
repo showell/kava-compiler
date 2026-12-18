@@ -1,12 +1,9 @@
-(* Typing's step. Roc oracle: KavaTyping.found_in. *)
-
 module State = Typing_state
 
 type proved = { typing : Typing_facts.t; traps : Trap.t list }
 
 let refusal why position : Refusal.t = { rule = Typing; why; position }
 
-(* A name the program binds that is one of kava's conversions'. *)
 let reserved_name_refusal (reader : Reader_facts.t) =
   List.find_map
     (fun (met : Reader_facts.use) ->
@@ -15,7 +12,6 @@ let reserved_name_refusal (reader : Reader_facts.t) =
       else None)
     reader.uses
 
-(* The first `**` or `**=` of a program the type rules don't judge. *)
 let unjudged_power_refusal (reader : Reader_facts.t) =
   let rec first (index : Tokens.index) =
     if (index :> int) >= Tokens.count reader.tokens then None
@@ -25,9 +21,6 @@ let unjudged_power_refusal (reader : Reader_facts.t) =
   in
   first Tokens.first
 
-(* Each `**`'s number literal operands as the source writes them, by the
-   operator's offset ("" for a side that is no number literal):
-   KavaTyping.power_literals. *)
 let power_literals (reader : Reader_facts.t) =
   let found = Hashtbl.create 4 in
   let count = Tokens.count reader.tokens in
@@ -51,8 +44,6 @@ let nothing_proved = { typing = Typing_facts.nothing_proved; traps = [] }
 
 type flat = { faults : Refusal.t list; coercion_faults : Refusal.t list; traps : Trap.t list }
 
-(* The walk's findings in written order, each body's spliced where the
-   function is written, a literal local's given numbers rendered now. *)
 let flattened (state : State.t) =
   let faults = ref [] and coercion_faults = ref [] and traps = ref [] in
   let rec each findings_newest_first =

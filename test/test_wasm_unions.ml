@@ -1,11 +1,3 @@
-(* Tagged unions on wasm (wasm/lowering/value_kind.ml's union records,
-   Node_kinds' tag reads, Lower's compared_side, Lower_refusals): each rule
-   beside its near miss. A union lives as its union record of scalars does,
-   a value record's slots (Value_records), so it holds no heap: no union
-   literal is an Escapes site. The runs themselves are oracles/wasm/extra's
-   unions-*.kava, held to node over the strip. Its line:
-   `WASM UNIONS: N of N cases`. *)
-
 open Wasm_lowering
 open Middle
 open Lowering_facts
@@ -35,7 +27,6 @@ let fit = "type Fit = { tag: \"NoRoom\" } | { tag: \"Prefix\", len: i64 };\n"
 let piece = "type Piece = { tag: \"Word\", start: i64, len: i64, width: number, last: boolean } | { tag: \"Break\", start: i64 };\n"
 
 let () =
-  (* The union record: `tag`, then each payload name once, in tag order. *)
   let piece_union : Kava_types.union =
     { name = "Piece";
       variants =
@@ -49,7 +40,6 @@ let () =
     (match Union_facts.record_union (Union_facts.record_fields piece_union) with Some u -> u.name | None -> "none") "Piece";
   check_text "near miss: a plain record of the same fields is no union"
     (match Union_facts.record_union [ ("tag", Whole I64); ("start", Whole I64) ] with Some u -> u.name | None -> "none") "none";
-  (* Which comparisons of a tag a lowering compiles: === and !== alone. *)
   let tag_union (e : Ast.expression) = match e with Name ("k", _, _) -> Some piece_union | _ -> None in
   let tag_written operator written =
     match Union_facts.compared_tag ~operator ~tag_union (Name ("k", Global 0, { line = 1; column = 1; offset = 0; origin = Written })) (Text written) with
@@ -60,8 +50,6 @@ let () =
   check_text "=== of a tag and a written tag compares their numbers" (tag_of Strict_equal) "Piece Word 1";
   check_text "near miss: < of a tag is no tag comparison" (tag_of Less) "none";
   check_text "near miss: a written tag no variant has is no tag comparison (tag_number is never asked of it)" (tag_written Strict_equal "Wurd") "none";
-  (* Which tag reads a lowering compiles (compared_tag_receiver): one side
-     of a tag comparison, read by its receiver; any other is refused. *)
   let at : Lexer.source_position = { line = 1; column = 1; offset = 0; origin = Written } in
   let k : Ast.expression = Name ("k", Global 0, at) in
   let read : Ast.expression = Member { receiver = k; key = "tag"; position = at; span = { start_offset = 0; end_offset = 5 } } in
@@ -81,7 +69,6 @@ let () =
     (string_of_bool (Kava_types.equal (List.assoc "tag" (Union_facts.record_fields piece_union)) Union_facts.tag_shape)) "true";
   check_text "a tag never meets an integer: a union's kind is no i64"
     (string_of_bool (Value_kind.equal (Option.get (Value_kind.of_shape (Union piece_union))) Value_kind.Integer)) "false";
-  (* A literal's parts: the tag's number, the written fields, then 0s. *)
   let parts = Union_facts.literal_parts (Union_facts.record_fields piece_union) [ Field { key = "tag"; value = Text "Break" }; Field { key = "start"; value = Number (3.0, Integer, { line = 1; column = 1; offset = 0; origin = Written }) } ] in
   check_text "a literal's parts as its union record's"
     (String.concat ", "
@@ -97,8 +84,6 @@ let () =
 let main_of body = "function main(): void {\n" ^ body ^ "}\nmain();\n"
 
 let () =
-  (* Value records hold every union of a program that passes them, keeps
-     them in arrays and records, and compares their tags. *)
   let text =
     piece ^ "type Pen = { x: number, last: Fit };\n" ^ fit
     ^ main_of
@@ -117,8 +102,6 @@ let () =
     "{len, tag} -> reference: a literal in a place the allow-list doesn't name (4:3) / compiled"
 
 let () =
-  (* Arrays of unions, and of records holding one, hold their items inline
-     (Value_records' rule 6), beside an array a method makes hold objects. *)
   let dump text =
     let read, facts, _ = analysed text in
     String.trim (Value_records.dump (Value_records.of_program read facts))
@@ -132,7 +115,6 @@ let () =
     "{len, tag} -> value; its arrays hold objects: a use of its array rule 6 doesn't name (5:3)"
 
 let () =
-  (* The lowering's refusals, each beside its near miss. *)
   let k = "const k: Fit = { tag: \"NoRoom\" };\n" in
   check_text "printing a union" (outcome (fit ^ k ^ "console.log(k);\n")) "printing an object";
   check_text "near miss: printing its tag compared" (outcome (fit ^ k ^ "console.log(k.tag === \"NoRoom\");\n")) "compiled";

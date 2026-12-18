@@ -1,12 +1,9 @@
-(* Roc's F64: an OCaml float, IEEE 754 in both. *)
-
 type t = float
 
 let plus (a : t) b = a +. b
 let times (a : t) b = a *. b
 let negate (a : t) = -.a
 
-(* IEEE comparison: nan equals nothing, -0.0 equals 0.0. *)
 let is_eq (a : t) b = a = b
 let is_lt (a : t) b = a < b
 let is_lte (a : t) b = a <= b
@@ -14,56 +11,30 @@ let is_gt (a : t) b = a > b
 let is_gte (a : t) b = a >= b
 let is_nan (a : t) = Float.is_nan a
 let is_infinite (a : t) = classify_float a = FP_infinite
-(* `/`: IEEE division, as OCaml's `/.` is: 0.0 / 0.0 is nan, 1.0 / 0.0 is
-   infinity, 1.0 / -0.0 is -infinity. *)
 let div_by (a : t) b = a /. b
 let div_floor_by (a : t) b = Float.floor (a /. b)
 let minus (a : t) b = a -. b
 
-(* Builtin.roc's F64.max: `if a > b then a else b`, so a NaN on either side
-   gives [b]. *)
 let max (a : t) b = if a > b then a else b
 
-(* Builtin.roc: a negative crashes (sqrt_try's SqrtOfNegative); -0.0, NaN
-   and infinity are IEEE's. *)
 let sqrt (a : t) = if a < 0.0 then Crash.crash "F64.sqrt of negative number" else Float.sqrt a
 
-(* Roc's pow (f64_pow_unsafe): its own fdlibm port (roc_builtins/float_math.ml), not
-   the C library's, which differs in the last bit. *)
 let pow (a : t) b = Float_math.pow a b
 
-(* Builtin.roc's abs (Zig's @abs): the sign bit cleared, so -0.0 is 0.0 and
-   NaN stays NaN. *)
 let abs (a : t) = Float.abs a
 
-(* Roc's sine, cosine, tangent and arctangent (f64_sin_unsafe and the rest),
-   which BuiltinRules and Canvas call: Roc's own fdlibm and musl ports
-   (roc_builtins/float_math.ml), not the C library's, which differ in the last bit
-   on some inputs. *)
 let sin (a : t) = Float_math.sin a
 let cos (a : t) = Float_math.cos a
 let tan (a : t) = Float_math.tan a
 let atan (a : t) = Float_math.atan a
 
-(* Builtin.roc's to_f32_wrap (Zig's @floatCast): the nearest single, ties to
-   even, past the singles' range an infinity; held as the double it is
-   (Roc.F32). *)
 let to_f32_wrap (a : t) : F32.t = Int32.float_of_bits (Int32.bits_of_float a)
 
-(* The remainder with the dividend's sign (Builtin.roc: 7.5 by 2.0 is 1.5,
-   -7.5 by 2.0 is -1.5), C's fmod. *)
 let rem_by (a : t) b = Float.rem a b
-(* `trunc(a / b)`: toward zero (Builtin.roc's examples: 7.5 by 2.0 is 3, -7.5 by 2.0 is -3). *)
 let div_trunc_by (a : t) b = Float.trunc (a /. b)
 
 type to_u64_try_error = Out_of_range
 
-(* Roc's F64.to_u64_try: truncated toward zero, `Err(OutOfRange)` for NaN,
-   the infinities, and a truncated value below 0 or at or past 2^64
-   (Builtin.roc's `to_u64_try`, numeric_conversions.zig's floatToIntTry: so
-   -0.5 is Ok(0)). The port's U64 is an int, so a value
-   from the int's top (Int_bound: 2^62 natively) up to 2^64 is refused,
-   Crash.past_63_bits, not wrapped. *)
 let to_u64_try (a : t) : (int, to_u64_try_error) result =
   if not (Float.is_finite a) then Error Out_of_range
   else
@@ -72,8 +43,6 @@ let to_u64_try (a : t) : (int, to_u64_try_error) result =
     else if not (Int_bound.holds truncated) then Crash.past_63_bits "F64.to_u64_try"
     else Ok (int_of_float truncated)
 
-(* Builtin.roc's to_u8_try: truncated toward zero, `Err(OutOfRange)` for
-   NaN, the infinities and a truncated value outside 0 to 255. *)
 type to_u8_try_error = to_u64_try_error
 
 let to_u8_try (a : t) : (int, to_u8_try_error) result =
@@ -82,15 +51,10 @@ let to_u8_try (a : t) : (int, to_u8_try_error) result =
     let truncated = Float.trunc a in
     if truncated < 0.0 || truncated > 255.0 then Error Out_of_range else Ok (int_of_float truncated)
 
-(* Builtin.roc's floor_to_u64_try: to_u64_try of the floor. *)
 let floor_to_u64_try (a : t) = to_u64_try (Float.floor a)
 
 type floor_to_i64_try_error = Out_of_range
 
-(* Builtin.roc's floor_to_i64_try: F64.to_i64_try of the floor,
-   `Err(OutOfRange)` for NaN, the infinities and a floor outside -2^63 to
-   2^63 - 1; past the int's range (Int_bound: ±2^62 natively) the port
-   crashes past 63 bits. *)
 let floor_to_i64_try (a : t) : (int, floor_to_i64_try_error) result =
   if not (Float.is_finite a) then Error Out_of_range
   else
@@ -99,37 +63,21 @@ let floor_to_i64_try (a : t) : (int, floor_to_i64_try_error) result =
     else if not (Int_bound.holds floored) then Crash.past_63_bits "F64.floor_to_i64_try"
     else Ok (int_of_float floored)
 
-(* The shortest digits that read back as [x] (positive, finite, not 0), with
-   no trailing zeros, and the exponent [e] of the first: x is d.ddd x 10^e. *)
-(* 10^0 to 10^18, made once, for shortest's digit rounding. *)
 let powers_of_ten =
   let powers = Array.make 19 1L in
   for n = 1 to 18 do powers.(n) <- Int64.mul 10L powers.(n - 1) done;
   powers
 
 let shortest x =
-  (* The p-digit decimals worth trying: the correctly rounded one, which is
-     the closest, then its neighbours a unit apart in the last digit. Beside a
-     power of two the gap below is half the gap above, so the closest can
-     miss while a neighbour reads back (2^-24 is 5.960464477539063e-8). Each
-     is an integer mantissa times 10 to a scale. The mantissa is an Int64:
-     17 digits pass a 31- or 32-bit int (wasm_of_ocaml, js_of_ocaml). *)
   let reads_back mantissa scale =
     mantissa > 0L && float_of_string (Int64.to_string mantissa ^ "e" ^ string_of_int scale) = x
   in
-  (* The correctly rounded p-digit decimal as printf writes it: p digits,
-     or 10^(p-1) a scale up when the rounding carries into a new digit. *)
   let printed p =
     let text = Printf.sprintf "%.*e" (p - 1) x in
     let at_e = String.index text 'e' in
     let mantissa = Int64.of_string (String.concat "" (String.split_on_char '.' (String.sub text 0 at_e))) in
     (mantissa, int_of_string (String.sub text (at_e + 1) (String.length text - at_e - 1)) - (p - 1))
   in
-  (* x printed once to 17 digits, the one Printf on the common path; each
-     shorter p rounds those digits instead. Their rounding is x's own (they
-     are within half a unit of the 17th digit of x) except when the dropped
-     digits are exactly 5 then zeros: x may lie on either side of that tie,
-     or on it, so printed answers there. *)
   let digits17, scale17 = printed 17 in
   let power_of_ten n = powers_of_ten.(n) in
   let rounded p =
@@ -145,12 +93,6 @@ let shortest x =
       else if Int64.equal (Int64.succ head) (power_of_ten p) then (power_of_ten (p - 1), scale + 1)
       else (Int64.succ head, scale)
   in
-  (* A candidate more than 100 units of the 17th digit from those digits
-     cannot read back, so strtod runs only near x: for a normal x every
-     double beside it is within 23 units (an ulp is at most 2^-52 of the
-     next power of ten), and the digits are within half a unit of x. A
-     subnormal's ulp can be x itself, so each of its candidates is read
-     back. *)
   let is_normal = x >= Float.min_float in
   let is_near mantissa scale =
     (not is_normal)
@@ -174,10 +116,6 @@ let shortest x =
   let count = String.length digits in
   (String.sub digits 0 (trimmed count), scale + count - 1)
 
-(* Roc's F64.to_str (src/builtins/compiler_rt_128.zig, formatFloatDecimal):
-   the shortest round-trip digits; nan, inf and -inf; 0 and -0; exponent form
-   (`1e21`, `1.5e-7`) when the point falls more than 16 places in or 4 or
-   more places out, else plain digits, with no trailing `.0`. *)
 let to_str x =
   if Float.is_nan x then "nan"
   else if x = Float.infinity then "inf"
@@ -211,10 +149,6 @@ let is_radix_digit radix c =
   in
   value < radix
 
-(* The length of the mantissa-and-exponent token at [off] (num.zig,
-   floatMantissaExponentPrefixLen): digits of [radix] with one `.` and `_`
-   only between two digits; then, after at least one digit, an optional
-   exponent letter, sign and decimal digits (again `_` between digits). *)
 let mantissa_exponent_length s off radix exponent_letter =
   let n = String.length s in
   let digit = is_radix_digit radix and decimal = is_radix_digit 10 in
@@ -248,9 +182,6 @@ let starts_with_ignoring_case s off word =
   let k = String.length word in
   String.length s - off >= k && String.lowercase_ascii (String.sub s off k) = word
 
-(* The float token at the start of [s] (num.zig, floatPrefixLen): a sign,
-   then a hexadecimal mantissa (`0x`, `p` exponent), a decimal one (`e`
-   exponent), or infinity, inf or nan in any case; 0 when none. *)
 let token_length s =
   let n = String.length s in
   let start = if n > 0 && (s.[0] = '-' || s.[0] = '+') then 1 else 0 in
@@ -268,8 +199,6 @@ let token_length s =
     else if starts_with_ignoring_case s start "nan" then start + 3
     else 0
 
-(* Roc's F64.from_str (num.zig, parseFloatSlice): the whole text must be one
-   float token, and a finite one that rounds to infinity is refused. *)
 type from_str_error = Bad_num_str
 
 let from_str s : (float, from_str_error) result =

@@ -1,5 +1,3 @@
-(* The x86 lowering's IR: see ir.mli. *)
-
 type integer = int
 type boolean = int
 type reference = int
@@ -24,9 +22,6 @@ type word_bitwise = Word_and | Word_or | Word_shift_left | Word_shift_right | Wo
 
 type double_arithmetic = Double_add | Double_subtract | Double_multiply | Double_divide
 
-(* An array's items as x86 lays them out (the X3 design's section 1): a
-   word each (an i64, or a string's or an array's address), or a byte (a
-   boolean, 0 or 1). *)
 type item_layout = Word | Byte
 
 let item_width = function Word -> 8 | Byte -> 1
@@ -125,17 +120,16 @@ type block = { label : label; depth : int; instructions : instruction list; term
 
 type graph = { blocks : block list; stubs : stub list; registers : int; doubles : double list }
 
-(* The block being placed: its label, depth and instructions, newest first. *)
 type open_block = { open_label : label; open_depth : int; mutable reversed : instruction list }
 
 type t = {
   mutable next_register : int;
   mutable next_label : int;
-  mutable placed : block list;  (* newest first *)
+  mutable placed : block list;
   mutable current : open_block option;
-  mutable stubs : stub list;  (* newest first *)
-  mutable next_stub : int;  (* the next stub's number: a count kept, never the list's length *)
-  mutable doubles : double list;  (* the double class's registers, newest first *)
+  mutable stubs : stub list;
+  mutable next_stub : int;
+  mutable doubles : double list;
 }
 
 let create () = { next_register = 0; next_label = 0; placed = []; current = None; stubs = []; next_stub = 0; doubles = [] }

@@ -1,10 +1,3 @@
-(* JavaScript's StringToNumber (string_to_number.mli). The text is UTF-8;
-   the grammar is checked here, byte by byte, and only a text that passes
-   it reaches float_of_string, which rounds to the nearest double (strtod's
-   rounding) but also takes what JavaScript doesn't (`1_0`, `nan`, `0x1p3`). *)
-
-(* The width in bytes of the white space or line terminator that starts at
-   byte [i], or 0 when none does. *)
 let is_ascii_space (byte : int) : bool = byte = 0x20 || (byte >= 0x09 && byte <= 0x0D)
 
 let space_width (s : string) (i : int) : int =
@@ -30,7 +23,6 @@ let trimmed_ends (s : string) ~(trim_start : bool) ~(trim_end : bool) : string =
   let stop = ref (String.length s) in
   stepping := trim_end;
   while !stepping do
-    (* The white space ending at [stop], if any: each is 1 to 3 bytes. *)
     let ending w = !stop - w >= !start && space_width s (!stop - w) = w in
     if ending 1 then stop := !stop - 1
     else if ending 2 then stop := !stop - 2
@@ -41,8 +33,6 @@ let trimmed_ends (s : string) ~(trim_start : bool) ~(trim_end : bool) : string =
 
 let is_digit (c : char) : bool = c >= '0' && c <= '9'
 
-(* Whether [s] from [from] is a run of at least one character [accepted]
-   takes. *)
 let all_from (accepted : char -> bool) (s : string) (from : int) : bool =
   let n = String.length s in
   let ok = ref (from < n) in
@@ -51,8 +41,6 @@ let all_from (accepted : char -> bool) (s : string) (from : int) : bool =
   done;
   !ok
 
-(* Whether [s] is an unsigned decimal: digits, an optional fraction (at
-   least one digit on one side of the point), an optional exponent. *)
 let is_unsigned_decimal (s : string) : bool =
   let n = String.length s in
   let i = ref 0 in
@@ -74,9 +62,6 @@ let is_unsigned_decimal (s : string) : bool =
 
 let is_hex_digit (c : char) : bool = is_digit c || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')
 
-(* The digits of an integer in base 2 or 8 written again in hex, so
-   float_of_string rounds it as it rounds any hex integer: each digit's
-   bits, the bits padded at the front to whole hex digits. *)
 let hex_of_digits ~(bits_a_digit : int) (digits : string) : string =
   let bits = Buffer.create (String.length digits * bits_a_digit) in
   String.iter
@@ -95,7 +80,6 @@ let hex_of_digits ~(bits_a_digit : int) (digits : string) : string =
       done;
       "0123456789abcdef".[!v])
 
-(* The number of a trimmed text with no sign. *)
 let of_unsigned (s : string) : float =
   let n = String.length s in
   let prefixed letter = n > 2 && s.[0] = '0' && Char.lowercase_ascii s.[1] = letter in
@@ -109,8 +93,6 @@ let of_unsigned (s : string) : float =
   else if is_unsigned_decimal s then float_of_string s
   else Float.nan
 
-(* A sign is taken before a decimal or Infinity, never before a hex, octal
-   or binary integer. *)
 let is_prefixed_integer (s : string) : bool =
   String.length s > 1 && s.[0] = '0' && (match s.[1] with 'x' | 'X' | 'o' | 'O' | 'b' | 'B' -> true | _ -> false)
 

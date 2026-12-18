@@ -1,18 +1,3 @@
-(* The wasm encoder's modules for node (scripts/wasm_validate.shale): writes
-   each module below into the folder it is given, as NAME.wasm, and a
-   manifest.txt that checks/wasm_validate.mjs reads: a line
-   `module NAME.wasm` for each module, which node validates and
-   instantiates, and a line `call NAME.wasm EXPORT ARGS EXPECTED` (tab
-   separated, ARGS comma separated) for each call node makes and holds to
-   EXPECTED, as String() prints the answer; a line `validate NAME.wasm`
-   for a module node only validates (the largest memory, 4 GiB). First it
-   holds the bad builds below refused, before any byte is written. The modules: an empty one; two
-   i32s added; a memory and a data segment; an import and an export; a loop
-   with br_if, built by Code's labels; a call through a table; globals; the
-   extensions (saturating truncation, memory.copy, memory.grow); every
-   numeric instruction, load and store once; a name section; locals in
-   groups. *)
-
 open Wasm_backend
 open Wasm_module
 
@@ -46,7 +31,6 @@ let memory_data_module = {
   data_segments = [ { data_offset = i32 16; bytes = "ok" } ];
 }
 
-(* quad calls the host's twice twice: function 0 is the import. *)
 let import_export_module = {
   empty with
   types = [ { parameters = [ I32 ]; results = [ I32 ] } ];
@@ -55,7 +39,6 @@ let import_export_module = {
   exports = [ export "quad" 1 ];
 }
 
-(* sum(n), 1 to n, its loop built by labels. *)
 let loop_module =
   let n = local 0 in
   let total = local 1 in
@@ -118,7 +101,6 @@ let extensions_module = {
   data_segments = [ { data_offset = i32 16; bytes = "ok" } ];
 }
 
-(* A numeric instruction's operands' types and its answer's. *)
 let numeric_signature (op : Numeric_op.t) : Value_type.t list * Value_type.t =
   match op with
   | I32_eqz | I32_clz | I32_ctz | I32_popcnt -> [ I32 ], I32
@@ -145,7 +127,6 @@ let numeric_signature (op : Numeric_op.t) : Value_type.t list * Value_type.t =
   | F32_demote_f64 -> [ F64 ], F32
   | F64_promote_f32 -> [ F32 ], F64
 
-(* Every numeric instruction, in Numeric_op's order. *)
 let every_numeric : Numeric_op.t list = [
   I32_eqz; I32_eq; I32_ne; I32_lt_s; I32_lt_u; I32_gt_s; I32_gt_u; I32_le_s; I32_le_u; I32_ge_s; I32_ge_u;
   I64_eqz; I64_eq; I64_ne; I64_lt_s; I64_lt_u; I64_gt_s; I64_gt_u; I64_le_s; I64_le_u; I64_ge_s; I64_ge_u;
@@ -162,7 +143,6 @@ let every_numeric : Numeric_op.t list = [
   I32_trunc_sat_f64_s; I32_trunc_sat_f64_u; I64_trunc_sat_f64_s; I64_trunc_sat_f64_u;
 ]
 
-(* A constant of [value_type]; an f32 is an f64 demoted. *)
 let push_constant body (value_type : Value_type.t) =
   match value_type with
   | I32 -> Queue.add (Wasm_instr.I32_const (i32 1)) body
@@ -172,10 +152,6 @@ let push_constant body (value_type : Value_type.t) =
 
 let queued body = Array.of_seq (Queue.to_seq body)
 
-(* One function of every numeric instruction (operands pushed, the answer
-   dropped), and one of every load, store, the rest of control and the
-   variables, with a block whose type is a function type's index (a value
-   in, a value out). Validated and instantiated, never called. *)
 let every_instruction_module =
   let numeric = Queue.create () in
   List.iter (fun op ->
@@ -226,8 +202,6 @@ let named_module = {
   exports = [ export "main" 2 ];
 }
 
-(* Locals in groups: i32 i32 f64 i32 past the parameter, three groups,
-   each local used. grouped(x) is trunc(f64(2x + 3)) + 1. *)
 let grouped_locals_module = {
   empty with
   types = [ { parameters = [ I32 ]; results = [ I32 ] } ];
@@ -240,11 +214,8 @@ let grouped_locals_module = {
   exports = [ export "grouped" 0 ];
 }
 
-(* The largest memory, 65536 pages (4 GiB): validated, never instantiated. *)
 let largest_memory_module = { empty with memories = [ Limits.memory ~min_pages:Limits.largest_pages ] }
 
-(* Each module, its file's name, and its calls: export, arguments,
-   expected answer. *)
 let modules = [
   "empty", empty_module, [];
   "add", add_module, [ "add", "2,3", "5"; "add", "2147483647,1", "-2147483648" ];
@@ -260,8 +231,6 @@ let modules = [
   "grouped_locals", grouped_locals_module, [ "grouped", "5", "14" ];
 ]
 
-(* The bad builds, each refused before any byte is written: what each
-   would have made, and the build. *)
 let bad_builds : (string * (unit -> unit)) list = [
   "an i32.load aligned to 8 bytes, which node refuses",
   (fun () -> ignore (Memory_access.load I32_load ~align:3 ~offset:0));
@@ -283,7 +252,6 @@ let bad_builds : (string * (unit -> unit)) list = [
   "a name that isn't UTF-8", (fun () -> Encode.write_name (Buffer.create 8) "\xff");
 ]
 
-(* [build] raises Invalid_argument. *)
 let is_refused build : bool = match build () with () -> false | exception Invalid_argument _ -> true
 
 let () =

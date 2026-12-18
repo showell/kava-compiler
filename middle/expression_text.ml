@@ -1,10 +1,3 @@
-(* An expression as a message names it. Roc oracle: KavaTypingSyntax.text_of. *)
-
-(* Roc's F64.to_str: the shortest digits that read back (Number_text's, the
-   one home of those), plain when the point falls 16 places in or 3 out at
-   most, else in exponent form; `nan`, `inf` and `-inf`. It is not
-   Number_text.number_text, which lays the digits out as JavaScript does
-   (`1e+21`, `NaN`), and the Roc's messages spell numbers this way. *)
 let roc_float_text value =
   if Float.is_nan value then "nan"
   else if value = Float.infinity then "inf"
@@ -28,7 +21,7 @@ let rec number_text value =
   let is_whole : bool = Float.trunc value = value && value > -.Kava_integers.u64_bound_as_float && value < Kava_integers.u64_bound_as_float in
   if not is_whole then roc_float_text value
   else if value < 0.0 then "-" ^ number_text (-.value)
-  else (* every digit of a whole double; -0 prints as 0, as the Roc's U64 does *)
+  else
     Printf.sprintf "%.0f" (Float.abs value)
 
 let operator_spelling : Ast.binary_operator -> string = function
@@ -51,13 +44,8 @@ let operator_spelling : Ast.binary_operator -> string = function
   | Shift_right -> ">>"
   | Shift_right_unsigned -> ">>>"
 
-(* What is left to spell, in order: text as written, an expression, an
-   expression inside a larger one (parenthesized when it is a binary,
-   logical, conditional or assignment expression), an argument list, an
-   assignment's target. *)
 type piece = Written of string | Whole of Ast.expression | Inner of Ast.expression | Listed of Ast.element list | Target of Ast.target
 
-(* An expression's pieces, one level down. *)
 let pieces (code : Ast.expression) : piece list =
   match code with
   | Number (value, _, _) -> [ Written (number_text value) ]
@@ -76,7 +64,6 @@ let pieces (code : Ast.expression) : piece list =
   | Logical (operator, left, right) -> [ Inner left; Written (match operator with And -> " && " | Or -> " || " | Nullish -> " ?? "); Inner right ]
   | Conditional (test, yes, no) -> [ Inner test; Written " ? "; Inner yes; Written " : "; Inner no ]
   | Assign { target; operator; value; _ } ->
-    (* The Roc spells every logical assignment `??=`, `&&=` and `||=` too. *)
     [ Target target;
       Written (match operator with Set -> " = " | Combine binary -> " " ^ operator_spelling binary ^ "= " | Logically _ -> " ??= ");
       Inner value ]
@@ -94,7 +81,6 @@ let pieces (code : Ast.expression) : piece list =
   | Function _ -> [ Written "a function" ]
   | Destructure _ | Instance _ | Instance_of _ -> [ Written "an expression" ]
 
-(* An argument list's pieces: `(a, ...b)`. *)
 let listed_pieces (items : Ast.element list) : piece list =
   let _, pieces_newest_first =
     List.fold_left
@@ -112,8 +98,6 @@ let target_pieces (target : Ast.target) : piece list =
   | To_member (value, key) -> [ Whole value; Written ("." ^ key) ]
   | To_index { receiver = value; key; _ } -> [ Whole value; Written "["; Whole key; Written "]" ]
 
-(* The pieces spelled by a loop over what is left, so a chain as long as
-   the program never deepens the stack. *)
 let spelled first =
   let out = Buffer.create 64 in
   let rec spell (left : piece list) =

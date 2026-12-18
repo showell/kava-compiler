@@ -1,5 +1,3 @@
-(* The ops Compile emits for one function, as a rope (emitted_ops.mli). *)
-
 open Roc
 
 type emitted = Do of Bytecode.op | Exit of int | Next of int | Short
@@ -52,24 +50,16 @@ let first_items rope n =
   done;
   List.rev !taken
 
-(* The jump from the op at [from] to the op at [to_]: forward a Jump, else a
-   Loop back. *)
 let jump_to (from : int) (to_ : int) : Bytecode.op =
   if U64.is_gt to_ from then Bytecode.Jump (U64.minus (U64.minus to_ from) 1) else Bytecode.Loop (U64.minus (U64.plus from 1) to_)
 
-(* Where a breakable's break and continue land, as positions in the
-   finished ops. *)
 type landing = { exit_at : int; next_at : int option }
 
-(* The walk's work: a rope to emit, or a wrapper's end to close. *)
 type step = Visit of t | Close_breakable of { target : int; outer : landing option } | Close_chain
 
 let finished rope =
   let out = ref Rlist.empty in
-  (* Each open breakable's landing by its target: the innermost of a target
-     wins, and closing it restores the one outside. *)
   let landings : (int, landing) Hashtbl.t = Hashtbl.create 8 in
-  (* The open chains' ends, innermost first. *)
   let chain_ends = ref [] in
   let pending = Stack.create () in
   Stack.push (Visit rope) pending;
@@ -100,8 +90,6 @@ let finished rope =
         Stack.push (Visit right) pending;
         Stack.push (Visit left) pending
     | Visit (Breakable { body; offset; exit; next; target; _ }) ->
-        (* The frame [offset], [exit] and [next] count in starts where the
-           body's first op lands, less [offset]. *)
         let origin = Rlist.len !out - offset in
         Stack.push (Close_breakable { target; outer = Hashtbl.find_opt landings target }) pending;
         Hashtbl.replace landings target { exit_at = origin + exit; next_at = Option.map (fun start -> origin + start) next };

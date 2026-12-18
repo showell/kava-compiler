@@ -1,7 +1,3 @@
-(* Tagged unions (docs/LANGUAGE.md, "Tagged unions"; the design is the
-   unions lane's): each rule beside its near miss, the refusal's step,
-   place and text whole. It prints `UNIONS: N of N cases`. *)
-
 open Middle
 
 let failures = ref 0
@@ -25,8 +21,6 @@ let accepted name text = same_text name (outcome text) "accepted"
 let refused name text expected = same_text name (outcome text) expected
 
 let program lines = String.concat "\n" lines ^ "\n"
-
-(* ---- Reading a union: the alias, its variants and their fields ---- *)
 
 let fit = "type Fit = { tag: \"NoRoom\" } | { tag: \"Prefix\", len: i64 };"
 
@@ -58,8 +52,6 @@ let () =
     "reader 2:6 not built yet: the union `T`'s variant \"a\" has the field `fit` of type `Fit`, and a union's fields are numbers, i32s, i64s or booleans for now: keep the Fit beside the union instead";
   refused "an array field" (program [ "type T = { tag: \"a\", xs: i64[] } | { tag: \"b\" };"; "console.log(1);" ]) 
     "reader 1:6 not built yet: the union `T`'s variant \"a\" has the field `xs` of type `i64[]`, and a union's fields are numbers, i32s, i64s or booleans for now: keep the i64[] beside the union instead"
-
-(* ---- Typing: literals, narrowing by names, its kills, and the refusals ---- *)
 
 let fit_type = fit ^ "\n"
 let piece_type = "type Piece = { tag: \"Word\", start: i64, len: i64, width: number } | { tag: \"Break\", start: i64 };\n"
@@ -119,15 +111,11 @@ let () =
     "typing 3:7 type: not built yet: a pattern taking a `Fit` apart isn't built: read its fields by name, after a test of its tag";
   accepted "untyped JavaScript's tagged objects stay JavaScript's" ("function f(k) {\n  return k.kind === \"A\" ? 1 : k.len;\n}\nconsole.log(f({ kind: \"B\", len: 2 }));\n")
 
-(* ---- Ownership: a union is a value, copied ---- *)
-
 let () =
   accepted "an owned array of unions, filled, returned and lent; its items walked" (piece_type ^ "function make(n: i64): own Piece[] {\n  own const ps: Piece[] = [];\n  for (let i: i64 = 0; i < n; i++) ps.push({ tag: \"Break\", start: i });\n  return ps;\n}\nfunction total(lent ps: Piece[]): i64 {\n  let s: i64 = 0;\n  for (const p of ps) s = s + p.start;\n  return s;\n}\nown const ps = make(3);\nconsole.log(total(lent ps));\n");
   accepted "an item kept, and one union pushed twice: a union is copied" (piece_type ^ "function f(ps: Piece[]): i64 {\n  const p = ps[0];\n  return p.tag === \"Break\" ? p.start : 0;\n}\nconst ps: Piece[] = [];\nconst p: Piece = { tag: \"Break\", start: 1 };\nps.push(p);\nps.push(p);\nconsole.log(f(ps), ps.length);\n");
   refused "own on a union" (fit_type ^ "own const k: Fit = { tag: \"NoRoom\" };\nconsole.log(k.tag);\n")
     "typing 2:11 wrong: `own` on `k`, a Fit, does nothing, since a union is copied: drop it, `const k`"
-
-(* ---- A tag ordered (the review's finding 1) ---- *)
 
 let () =
   refused "a tag ordered against a literal no variant has"
@@ -138,8 +126,6 @@ let () =
     "typing 3:19 type: wrong: `\"Prefix\" >= k.tag` orders a union's tag, which names a variant and has no order of its own: compare a tag with `===` or `!==`, not `>=`";
   accepted "near miss: the tag compared with ==="
     (fit_type ^ "function f(k: Fit): boolean {\n  return k.tag === \"Prefix\";\n}\nconsole.log(f({ tag: \"NoRoom\" }));\n")
-
-(* ---- break and continue leave the rest of a block (the review's finding 2) ---- *)
 
 let () =
   accepted "a continue leaves the loop's body: the rest narrowed"
@@ -158,8 +144,6 @@ let () =
     (fit_type ^ "function f(xs: Fit[], k: Fit): i64 {\n  let t: i64 = 0;\n  for (const x of xs) {\n    if (k.tag !== \"Prefix\") continue;\n    t = t + x.tag.length;\n  }\n  return t + k.len;\n}\nconsole.log(f([], { tag: \"NoRoom\" }));\n")
     "typing 8:14 type: fact left out: `k.len`: only the \"Prefix\" variant of `Fit` has `len`: test `k.tag === \"Prefix\"` first, and read `k.len` where the test holds"
 
-(* ---- An assignment reads its value under the fact (the review's finding 3) ---- *)
-
 let () =
   accepted "the assigned value reads the name's field under its fact"
     (fit_type ^ "function f(k: Fit): i64 {\n  if (k.tag === \"Prefix\") {\n    k = { tag: \"Prefix\", len: k.len + 1 };\n    return 1;\n  }\n  return 0;\n}\nconsole.log(f({ tag: \"Prefix\", len: 3 }));\n");
@@ -168,8 +152,6 @@ let () =
   refused "near miss: the field read after the assignment"
     (fit_type ^ "function f(k: Fit): i64 {\n  if (k.tag === \"Prefix\") {\n    k = { tag: \"Prefix\", len: 1 };\n    return k.len;\n  }\n  return 0;\n}\nconsole.log(f({ tag: \"Prefix\", len: 3 }));\n")
     "typing 5:12 type: fact left out: `k.len`: only the \"Prefix\" variant of `Fit` has `len`: test `k.tag === \"Prefix\"` first, and read `k.len` where the test holds"
-
-(* ---- Each refusal names a fix that works (the review's finding 5) ---- *)
 
 let () =
   refused "a union literal with no type, given to a union's place"
@@ -182,8 +164,6 @@ let () =
   refused "a class's field of a union type"
     (fit_type ^ "class C {\n  prev: Fit = { tag: \"Prefix\", len: 4 };\n}\nconsole.log(new C().prev.tag);\n")
     "typing 3:3 type: not built yet: `C`'s field `prev` is a `Fit`, and a class's field of a union type isn't built: keep the union outside the class, in a local or in a record of its own"
-
-(* ---- inout on a union, and a string literal type outside a tag (the review's finding 7) ---- *)
 
 let () =
   refused "inout on a union"
@@ -200,8 +180,6 @@ let () =
   accepted "near miss: the field a string"
     "type R = { mode: string, n: i64 };\nconsole.log(1);\n"
 
-(* ---- A field every variant has (Steve, 12-17: the review's finding 6) ---- *)
-
 let () =
   accepted "a field every variant has, at one type, read with no tag test"
     (piece_type ^ "function f(p: Piece): i64 {\n  return p.start;\n}\nconsole.log(f({ tag: \"Break\", start: 1 }));\n");
@@ -211,8 +189,6 @@ let () =
   refused "near miss: a field two variants give two types"
     ("type T = { tag: \"A\", n: i64 } | { tag: \"B\", n: number };\nfunction f(t: T): i64 {\n  return t.n;\n}\nconsole.log(f({ tag: \"A\", n: 1 }));\n")
     "typing 3:10 type: fact left out: `t.n`: the variants of `T` give `n` different types: test `t.tag` first, and read `t.n` where the variants left give it one type"
-
-(* ---- inout on a union the function gives a new value (ownership's message) ---- *)
 
 let () =
   refused "inout on a union the function gives a new value"

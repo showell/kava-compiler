@@ -1,18 +1,9 @@
-(* The typing leaves' unit cases (middle/: Typing_facts and Trap, Known,
-   Typing_shapes, Typing_texts, Class_table, Class_checks): each Roc test
-   block of the modules they answer for, the same input and the same
-   answer; refusal texts copied byte for byte from the corpus's strip
-   refusals (oracles/middle/programs/**/*.strip.refusal), which the Roc
-   wrote; and each refused case beside an accepted near miss. It prints
-   each module's count of cases, then `TYPING LEAVES: N of N cases`. *)
-
 open Middle
 
 let failures = ref 0
 let checks = ref 0
 let module_counts : (string * int ref) list ref = ref []
 
-(* The module the cases below count for. *)
 let counted = ref (ref 0)
 
 let section name =
@@ -40,8 +31,6 @@ let refuses name f = check name (match f () with _ -> false | exception Invalid_
 
 let written_at offset : Lexer.source_position = { line = 1; column = offset + 1; offset; origin = Written }
 let desugared_at offset : Lexer.source_position = { line = 1; column = offset + 1; offset; origin = Desugared }
-
-(* ---- Typing_facts and Trap ---- *)
 
 let () =
   section "typing_facts";
@@ -83,8 +72,6 @@ let () =
   check "near miss: a division, a power, a shift and a comparison make none" (List.filter_map Trap.compound_assignment [ Divide; Power; Shift_left; Less ] = []);
   check "near miss: an item read and an item store at one offset are two traps" (not (Trap.is_same_trap (trap (Item_trap Indexed) 2) (trap (Item_trap Stored) 2)))
 
-(* ---- Known ---- *)
-
 let name text : Ast.expression = Name (text, Unresolved, written_at 0)
 
 let () =
@@ -97,12 +84,8 @@ let () =
   check "unknown keeps its subject and reason"
     (match Known.unknown (Named "null") Is_undefined with Unknown { subject = Named "null"; why = Is_undefined } -> true | _ -> false)
 
-(* ---- Typing_shapes: KavaTypingShapes.roc's test block, then each rule
-   beside its near miss ---- *)
-
 let () =
   section "typing_shapes";
-  (* KavaTypingShapes.roc:183, "-0 is told from 0, which compares equal to it". *)
   check "-0 is told from 0, which compares equal to it" (Typing_shapes.is_negative_zero (-0.0) && not (Typing_shapes.is_negative_zero 0.0));
   let record = Kava_types.Record [ ("b", Whole I32); ("a", Text) ] in
   same_text "a record's name keeps its fields' written order" (Typing_shapes.written_name record) "{ b: i32, a: string }";
@@ -176,10 +159,6 @@ let () =
     (Typing_shapes.is_same_signature (signature (Typed_result (Record [ ("a", Text); ("b", Number) ])) []) (signature (Typed_result (Record [ ("b", Number); ("a", Text) ])) []));
   check "kava's conversions are reserved, `indexOfFrom` last" (List.nth Typing_shapes.reserved_names 7 = "indexOfFrom" && List.length Typing_shapes.reserved_names = 8)
 
-(* ---- Typing_texts: each refusal text is a corpus strip refusal's, copied
-   from oracles/middle/programs (the `kava: type: ` before it and the
-   `(line, column)` after it left out), which the Roc wrote ---- *)
-
 let no_span : Ast.span = { start_offset = 0; end_offset = 0 }
 let call callee arguments : Ast.expression = Call { callee; arguments = List.map (fun argument -> Ast.Single argument) arguments; position = written_at 0; span = no_span }
 let member receiver key : Ast.expression = Member { receiver; key; position = written_at 0; span = no_span }
@@ -187,8 +166,6 @@ let index receiver key : Ast.expression = Index { receiver; key; position = writ
 let binary operator left right : Ast.expression = Binary { operator; left; right; position = written_at 0; span = no_span }
 let integer value : Ast.expression = Number (value, Integer, written_at 0)
 
-(* The refusal of [known] held to [place], [shape], its text the
-   expression's spelling. *)
 let refusal ?(is_division = false) ~text known place shape =
   match Typing_texts.fit_refusal known { text; is_division; place; shape; is_key_place = false } with Some why -> why | None -> "fits"
 
@@ -306,12 +283,8 @@ let () =
   same_text "an operator's verb and compound" (Typing_texts.operator_verb Remainder ^ "|" ^ Typing_texts.operator_verb Less ^ "|" ^ Typing_texts.operator_verb Shift_left ^ "|" ^ Typing_texts.compound_text Shift_right_unsigned)
     "takes the remainder of|compares|combines|>>>="
 
-(* ---- Class_table: KavaClasses.roc's test block, then the table a program
-   gives ---- *)
-
 let owned text = match Kava_program.owned ~file:"t.kava" text with Ok owned -> owned | Error refusal -> failwith ("refused: " ^ refusal.why)
 
-(* The class checks' outcome on [text]: `ok`, or the refusal as kava prints it. *)
 let class_outcome text =
   match Kava_program.owned ~file:"t.kava" text with
   | Error refusal -> "before typing: " ^ refusal.why
@@ -326,8 +299,6 @@ let classes_read text =
 
 let () =
   section "class_table";
-  (* KavaClasses.roc:296-314, "A class extends its parent's parent too, and
-     no class extends a stranger". *)
   let class_named class_name parent_name : Class_table.class_facts =
     { class_name; parent_name; fields = []; methods = []; constructor_position = written_at 0; is_typed = true }
   in
@@ -362,8 +333,6 @@ let () =
   in
   let long = classes_read (chain 400) in
   check "a 400-class chain flattens: its last class reaches the first's method" (Class_table.inherited_method long ~class_name:"C399" "m0" <> None);
-  (* The class checks over a chain, the tree read beforehand: their words
-     grow with the chain, not with its square. *)
   let words length =
     let owned = owned (chain length) in
     let before = Gc.minor_words () in
@@ -373,11 +342,8 @@ let () =
   let ratio = words 2000 /. words 500 in
   check (Printf.sprintf "the class checks of a 500- against a 2000-class chain are linear: words ratio %.2f (bound 5.0)" ratio) (ratio <= 5.0)
 
-(* ---- Class_checks: the corpus's refusals, each beside a near miss ---- *)
-
 let read_file path = In_channel.with_open_bin path In_channel.input_all
 
-(* Whether [text] holds [word]. *)
 let contains text word =
   let length = String.length word in
   let rec from start = start + length <= String.length text && (String.sub text start length = word || from (start + 1)) in
@@ -406,7 +372,6 @@ let () =
     "ok";
   same_text "an i32 field past i32's range" (class_outcome "class C {\n  n: i32 = 2147483648;\n}\nconsole.log(new C());\n")
     "kava: type: `C`'s field `n` is given `2147483648`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = 2147483648` in the constructor (line 2, column 3)";
-  (* The Roc tested no range after a `-`, and accepted these; kava refuses them. *)
   let field_outcome written = class_outcome ("class C {\n  n: " ^ written ^ ";\n}\nconsole.log(new C());\n") in
   same_text "a negative i32 field past i32's range" (field_outcome "i32 = -3000000000")
     "kava: type: `C`'s field `n` is given `-3000000000`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = -3000000000` in the constructor (line 2, column 3)";
@@ -443,9 +408,6 @@ let () =
   same_text "a method shadowing a field"
     (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n(): i32 {\n    return 1;\n  }\n}\nconsole.log(new B().n());\n")
     "kava: type: `B.n` is a method, and `n` above it a field: a subclass's member keeps its parent's types: rename one (line 5, column 3)";
-  (* The front end refuses a subclass before its parent and two classes of
-     one name, so Class_table sees neither: a parent always comes first,
-     and Class_table.indexed's assertion holds. *)
   let parse_refused = "before typing: the program without its additions is not in the JavaScript subset: unsupported: " in
   same_text "a subclass before its parent is the front end's refusal" (class_outcome "class B extends A {}\nclass A {}\nconsole.log(new B());\n")
     (parse_refused ^ "`extends` of anything but a class declared above");
@@ -453,8 +415,6 @@ let () =
   same_text "two top-level classes of one name are the front end's refusal" (class_outcome "class A {}\nclass A {}\nconsole.log(new A());\n")
     (parse_refused ^ "two classes named `A`");
   same_text "near miss: two names" (class_outcome "class A {}\nclass B {}\nconsole.log(new A(), new B());\n") "ok";
-  (* The corpus: every program whose class checks refuse is refused by the
-     Roc with the same text, at the same place. *)
   let compared = ref 0 and differing = ref [] in
   List.iter
     (fun path ->
@@ -463,7 +423,6 @@ let () =
       | Ok owned -> (
         match Class_checks.checked_classes owned.reader owned.tree with
         | Ok _ ->
-          (* A Roc refusal of the class checks' own words is a miss. *)
           let roc = match read_file (path ^ ".strip.refusal") with text -> String.trim text | exception Sys_error _ -> "" in
           let words =
             [ "names no class of this program"; "is TypeScript's, and KavaScript has no such type"; "`void` is only a function's result";

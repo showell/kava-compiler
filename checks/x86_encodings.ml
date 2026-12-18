@@ -1,24 +1,3 @@
-(* The x86 encoder's check (scripts/x86_encodings.shale), both ways, with
-   GNU binutils as the oracle, never in the product: each case is an
-   instruction of X86_instr, the text GNU as assembles for it (Intel
-   syntax), and the text objdump gives for its bytes. Forward: as
-   assembles every case with an as text, and objdump's listing of that
-   object must hold our bytes for each, in order. Backward: objdump
-   disassembles our bytes for every case (the ones reaching a label too,
-   whose rel32 as would leave to a relocation), and each instruction's text
-   must be the case's. The cases sweep the encoding's corners: every
-   register in each form, bases needing a SIB (rsp, r12) or a disp8 of 0
-   (rbp, r13), displacements at the edges of 8 and 32 bits, every scale,
-   an index with no base, immediates at the edges of a byte, the
-   accumulator's short forms, and every condition.
-
-   Usage: x86_encodings write <folder> (cases.s, cases.bin, forward.txt),
-   then, with objdump's listings of as's object (as.dump) and of
-   cases.bin (ours.dump) in the folder, x86_encodings compare <folder>,
-   which prints `X86 ENCODINGS: f of F assembled by as to our bytes; b of
-   B disassembled by objdump to their text` and exits 1 on any
-   difference. *)
-
 open X86_backend
 open X86_instr
 
@@ -27,16 +6,13 @@ type case = { instruction : X86_instr.t; as_text : string option; objdump_text :
 let hex n = Printf.sprintf "0x%x" n
 let hex64 (n : int64) = Printf.sprintf "0x%Lx" n
 
-(* An immediate as objdump writes it for a 64-bit operation: sign-extended to 64 bits. *)
 let immediate64 (n : int32) = hex64 (Int64.of_int32 n)
 
-(* An immediate as objdump writes it for a 32-bit operation: its 32 bits, unsigned. *)
 let immediate32 (n : int32) = Printf.sprintf "0x%lx" n
 
 let r64 = Register.name64
 let r32 = Register.name32
 
-(* A memory operand's text: as's ([+8], [-8]) and objdump's ([+0x8], [-0x8], and [rbp+0x0]). *)
 let memory_texts ({ base; index; displacement } : memory) =
   let d = Int32.to_int displacement in
   let index_part = match index with Some (i, s) -> Printf.sprintf "%s*%d" (r64 i) s | None -> "" in
@@ -122,9 +98,6 @@ let cases : case list =
   in
   let multiplies = Long_lists.map (fun (d, s) -> both (Imul_rr (d, s)) (Printf.sprintf "imul %s, %s" (r64 d) (r64 s)) (Printf.sprintf "imul %s,%s" (r64 d) (r64 s))) pairs in
   let plain = [ both Ret "ret" "ret"; both Syscall "syscall" "syscall"; both Cqo "cqo" "cqo" ] in
-  (* X2's forms: each one-register form over all 16 registers; setcc and
-     movzx's byte register over all 16 (spl to dil need a REX prefix, or
-     they are ah to bh). *)
   let shifts = [ (Shl, "shl"); (Shr, "shr"); (Sar, "sar") ] in
   let one_register =
     Long_lists.concat_map
@@ -190,7 +163,6 @@ let cases : case list =
           both (Cmov (c, Register.R9, Register.Rdx)) ("cmov" ^ name ^ " r9, rdx") ("cmov" ^ name ^ " r9,rdx") ])
       conditions
   in
-  (* The review's edges: immediates at int32's edges and 0xffffffff. *)
   let bytes_moved =
     Long_lists.concat_map
       (fun r ->
@@ -215,10 +187,7 @@ let cases : case list =
       both (Movabs (Register.Rbx, Int64.max_int)) "movabs rbx, 0x7fffffffffffffff" "movabs rbx,0x7fffffffffffffff";
     ]
   in
-  (* Reaching the label check.there, the block's last byte: backward
-     only, THERE its offset. *)
   let forward = [ case (Jmp "check.there") "jmp THERE"; case (Jcc (Ne, "check.there")) "jne THERE"; case (Call "check.there") "call THERE" ] in
-  (* Reaching the label "check.here", the block's first byte: backward only. *)
   let labelled =
     Long_lists.concat_map Fun.id
       [
@@ -228,10 +197,6 @@ let cases : case list =
           case (Store (Rip_label "check.here", Register.Rax)) "mov QWORD PTR [rip+REL],rax" ];
       ]
   in
-  (* X3's float class: each SSE2 form over every xmm register (xmm8 to
-     xmm15 need REX.R or REX.B, after the mandatory prefix), movsd through
-     the memory operands' corners, and the moves between the classes over
-     every general register. *)
   let x = Register.xmm_name in
   let floats =
     let xmm_pairs = Long_lists.map (fun r -> (r, List.nth Register.xmms ((Register.number r + 5) mod 16))) Register.xmms in
@@ -263,7 +228,6 @@ let cases : case list =
               both (Movq_of_xmm (r, xr)) (Printf.sprintf "movq %s, %s" (r64 r) (x xr)) (Printf.sprintf "movq %s,%s" (r64 r) (x xr)) ])
           registers;
         [ case (Movsd_load (Register.Xmm12, Rip_label "check.here")) "movsd xmm12,QWORD PTR [rip+REL]" ];
-        (* rt.remainder's x87 forms. *)
         [ both Fstp_top "fstp st(0)" "fstp st(0)"; both Fprem "fprem" "fprem"; both Fnstsw_ax "fnstsw ax" "fnstsw ax" ];
         Long_lists.concat_map
           (fun m ->
@@ -275,7 +239,6 @@ let cases : case list =
   in
   Long_lists.concat_map Fun.id [ per_register; moves; memory_cases; alu_cases; multiplies; plain; one_register; two_register; alu32_cases; per_condition; bytes_moved; edges; labelled; forward; floats ]
 
-(* Where [needle] first starts in [s], or None. *)
 let substring_at s needle =
   let n = String.length needle and m = String.length s in
   let rec look i = if i + n > m then None else if String.sub s i n = needle then Some i else look (i + 1) in
@@ -283,12 +246,10 @@ let substring_at s needle =
 
 let to_hex s = String.concat " " (List.init (String.length s) (fun i -> Printf.sprintf "%02x" (Char.code s.[i])))
 
-(* Whitespace run to one space, objdump's comment (# ...) left out. *)
 let normalized text =
   let text = match String.index_opt text '#' with Some i -> String.sub text 0 i | None -> text in
   String.concat " " (List.filter (( <> ) "") (String.split_on_char ' ' (String.map (fun c -> if c = '\t' then ' ' else c) text)))
 
-(* objdump -d's instruction lines: (bytes as hex, text). *)
 let listing path =
   In_channel.with_open_bin path In_channel.input_all |> String.split_on_char '\n'
   |> List.filter_map (fun line ->
@@ -334,7 +295,6 @@ let () =
           | Some (bytes, _), Some ours -> incr failures; Printf.printf "DIFFER as %s: as %s, ours %s\n" (Option.get c.as_text) bytes ours
           | _ -> ())
         forward_cases;
-      (* Backward: our block's listing, after the label at 0; a rip case's REL is its rel32, as objdump writes it. *)
       let ours_listing = listing (Filename.concat folder "ours.dump") in
       let backward_matched = ref 0 in
       if List.length ours_listing <> List.length cases then begin
@@ -353,11 +313,9 @@ let () =
             match substring_at c.objdump_text marker with
             | Some at ->
                 let rel = -ends in
-                (* objdump writes a rip displacement as its 64 bits, a negative one as two's complement. *)
                 let shown = Printf.sprintf "+0x%Lx]" (Int64.of_int rel) in
                 String.sub c.objdump_text 0 at ^ shown ^ String.sub c.objdump_text (at + String.length marker) (String.length c.objdump_text - at - String.length marker)
             | None -> (
-                (* A forward case's THERE is the block's end, check.there. *)
                 match substring_at c.objdump_text "THERE" with
                 | Some at -> String.sub c.objdump_text 0 at ^ hex block_size
                 | None -> c.objdump_text)
@@ -367,7 +325,6 @@ let () =
           | Some (bytes, text) -> incr failures; Printf.printf "DIFFER objdump of %s: %s, expected %s\n" bytes text expected
           | None -> ())
         cases;
-      (* The refused forms: Encode refuses each (rsp is no index). *)
       List.iter
         (fun (what, i) ->
           match Encode.instruction i with

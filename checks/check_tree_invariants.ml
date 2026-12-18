@@ -1,9 +1,3 @@
-(* Gate 3's tree check: its rules are
-   tree_invariants.ml's (a library, so the unit tests plant faults in them),
-   and this driver runs them on every input of the folders given.
-
-     check_tree_invariants.exe <folder>... *)
-
 open Tree_invariants
 
 let () =

@@ -1,27 +1,12 @@
-(* The typing walk: expressions, declarations, statements and function
-   bodies, one recursive knot. Roc oracles: KavaTypingExpressions,
-   KavaTypingDeclarations, KavaTypingStatements and KavaTypingFunctions.
-
-   One walk (C7): a want known before an expression is walked is passed
-   down; an integer literal whose type its sibling decides is typed by
-   [settle], which visits only its literal part, once. [here] is the place
-   a literal's refusal names, set where the Roc sets it and never restored
-   but at a function's end. *)
-
 open Known
 module State = Typing_state
 
 let spelling = Expression_text.spelling
 
-(* The nodes [first_place] has stepped down, for the growth tests: a walk
-   that finds a place at every level of a spine is quadratic in time and
-   allocates nothing, so only a count shows it. *)
 let place_steps = ref 0
 
 let place_steps_taken () = !place_steps
 
-(* Where an expression starts, if the tree places it: down its left spine
-   by a loop, each node's own place the fallback for what is under it. *)
 let first_place (code : Ast.expression) : Lexer.source_position option =
   let rec down (code : Ast.expression) fallback =
     incr place_steps;
@@ -39,11 +24,6 @@ let first_place (code : Ast.expression) : Lexer.source_position option =
 
 let start_place code fallback = match first_place code with Some place -> place | None -> fallback
 
-(* A void call's value where a value is used: refused by name, since a
-   void gives none (the x22 review's M1, the x23 review's F4). The one
-   check, run by [expression] at every call it walks, but the call whose
-   value is discarded ([State.discarded_call]: a statement of its own, a
-   loop's update, a result a function with no result type passes on). *)
 let void_value_refused (state : State.t) (code : Ast.expression) (known : known) =
   match known with
   | Unknown { why = Call_void { callee; is_said }; _ } -> State.refused state (start_place code state.here) (Typing_texts.void_value_refusal ~callee ~is_said)
@@ -57,7 +37,6 @@ let is_comparison (operator : Ast.binary_operator) : bool =
 let is_bitwise (operator : Ast.binary_operator) : bool =
   match operator with Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> true | _ -> false
 
-(* An optional chain's plain form, at the same places. *)
 let rec plain_chain (code : Ast.expression) : Ast.expression =
   match code with
   | Optional_member { receiver; key; position; span } | Member { receiver; key; position; span } -> Member { receiver = plain_chain receiver; key; position; span }
@@ -68,18 +47,8 @@ let rec plain_chain (code : Ast.expression) : Ast.expression =
 let method_receiver (code : Ast.expression) =
   match code with Call { callee = Member { receiver = Name (name, _, _); _ }; _ } -> Some name | _ -> None
 
-(* The type of a value that is text by construction (a string or template
-   literal, `String(n)`'s answer, `typeof`'s answer): in typed code it is a
-   `string`, as a typed string is, so a local it starts infers `string`, a
-   comparison with a number is refused, and its methods' answers are typed;
-   in untyped code it stays JavaScript's own. *)
 let made_text (state : State.t) : known = if State.is_typed_code state then Declared Text else Plain Text
 
-(* The answer of a method of an array written with no typed place whose
-   items agree on one scalar type kava proves (Typing_reads.agreed_item):
-   the type it answers for an array of that item, as a typed array's
-   (array_method). Narrow on purpose: the literal itself stays untyped in
-   comparisons and local inference. *)
 let literal_array_answer method_name : Kava_types.shape option =
   match method_name with
   | "join" -> Some Text
@@ -87,8 +56,6 @@ let literal_array_answer method_name : Kava_types.shape option =
   | "indexOf" | "lastIndexOf" -> Some (Whole I64)
   | _ -> None
 
-(* Whether [code] is such a method's answer: classified in typed code as a
-   typed array's answer is. *)
 let is_literal_array_answer (code : Ast.expression) : bool =
   match code with Call { callee = Member { receiver = Array_lit _; key; _ }; _ } -> literal_array_answer key <> None | _ -> false
 
@@ -102,7 +69,6 @@ let pattern_leaves (pattern : Ast.pattern) =
   and add_rest leaves rest = match rest with Some inner -> add leaves inner | None -> leaves in
   List.rev (add [] pattern)
 
-(* Whether no way reaches the end of the statements. *)
 let rec ends (codes : Ast.statement list) =
   match List.rev (List.filter (fun (code : Ast.statement) -> match code with Function_declaration _ -> false | _ -> true) codes) with
   | last :: _ -> statement_ends last
@@ -177,10 +143,6 @@ let class_part_name local =
   let drop prefix text = if String.starts_with ~prefix text then Some (String.sub text (String.length prefix) (String.length text - String.length prefix)) else None in
   match drop "#methods " local with Some class_name -> Some class_name | None -> drop "#construct " local
 
-(* A function, named: how many parameters it declares, when they are
-   plain names (no rest, pattern or default); and, with no result type,
-   whether it makes closures, and its body, which says whether it returns
-   a value ([is_valueless]). *)
 let named_function_noted (state : State.t) variable (signature : Typing_shapes.function_types) (definition : _ Ast.function_shape) =
   (match definition.parameters.binding with
    | Plain -> Hashtbl.replace state.parameter_counts variable (List.length definition.parameters.names)
@@ -190,8 +152,6 @@ let named_function_noted (state : State.t) variable (signature : Typing_shapes.f
     Hashtbl.replace state.untyped_bodies variable definition.statements
   end
 
-(* Whether every value a body's `return`s give meets [gives], its nested
-   functions' aside. *)
 let rec returns_only (gives : Ast.expression -> bool) codes : bool = List.for_all (statement_returns_only gives) codes
 
 and statement_returns_only gives (code : Ast.statement) : bool =
@@ -209,21 +169,7 @@ and statement_returns_only gives (code : Ast.statement) : bool =
   | Labelled (_, body) -> statement_returns_only gives body
   | _ -> true
 
-(* Whether a named function with no result type returns no value: each of
-   its `return`s gives none (`return;`) or passes on a call of a function
-   that returns none, its `: void` written or found here. A function met
-   again inside its own question returns what its other returns give. So
-   the answer is whether no `return` giving a value is reachable through
-   the calls passed on, and each function's is settled once
-   (state.valueless_settled, the x25 review's G1: asked again at each link,
-   a chain of N functions passing a call on cost N^2): a No at once (what
-   it reached stays reachable), a Yes once its question closed having met
-   no question opened before its own (an open one's answer was assumed). *)
 let valueless_asked (state : State.t) (asked : [ `Function of Binding.t | `Body of Ast.statement list ]) : bool =
-  (* The functions whose question is open, a table (the scan-in-walk lint),
-     each by its depth: added while its returns are asked, removed after;
-     [earliest], the shallowest open question the walk has met since it was
-     last reset. *)
   let visiting = Hashtbl.create 8 in
   let earliest = ref max_int in
   let rec valueless variable =
@@ -259,22 +205,15 @@ let valueless_asked (state : State.t) (asked : [ `Function of Binding.t | `Body 
 
 let is_valueless state variable : bool = valueless_asked state (`Function variable)
 
-(* Whether a body with no result type returns no value, as [is_valueless]
-   asks of a named function's: the walk's answer for an unnamed one too
-   (a function's own call inside it is met as any other); each call it
-   passes on is answered once (state.valueless_settled). *)
 let is_body_valueless state statements : bool = valueless_asked state (`Body statements)
 
 let edits_span (span : Ast.span) : Edits.span = { start = span.start_offset; stop = span.end_offset }
 
-(* An operator's operand: written code; a place a write has already
-   walked, read again (its text, its first place, its read and where its
-   walk left [here]); or a step's 1, an integer literal. *)
 type operand =
   | Code of Ast.expression
   | Walked of { text : string Lazy.t; place : Lexer.source_position; read : want -> known; walk_end : Lexer.source_position option }
   | Step_one
-  | Code_walked of { code : Ast.expression; known : known; walk_end : Lexer.source_position option }  (* code walked already, down a spine *)
+  | Code_walked of { code : Ast.expression; known : known; walk_end : Lexer.source_position option }
 
 let operand_text = function Code code | Code_walked { code; _ } -> spelling code | Walked { text; _ } -> Lazy.force text | Step_one -> "1"
 
@@ -283,17 +222,11 @@ let operand_place operand fallback =
 
 let operand_code = function Code code | Code_walked { code; _ } -> Some code | Walked _ | Step_one -> None
 
-(* A local a write reads: its name read where the operation reads it. *)
 let name_operand (state : Typing_state.t) ~local ~slot ~name_at =
   Walked { text = lazy local; place = name_at; read = (fun want -> Typing_reads.name_read state ~local ~slot ~at:name_at ~want); walk_end = None }
 
-(* A field a write reads: where its object starts, and where the object's
-   walk left [here]. *)
 type field_read = { place : Lexer.source_position; walk_end : Lexer.source_position option }
 
-(* Whether a call's callee is a method of its receiver's value, which the
-   walk reads after the receiver: not `Math`'s, `Array.isArray` or the
-   builtins that read their arguments alone. *)
 let is_method_callee (receiver : Ast.expression) key : bool =
   match receiver with
   | Name ("Math", Global _, _) -> false
@@ -305,19 +238,12 @@ let site_kept state operation position known = State.add_operation_shape state o
 
 let numeric_want (want : want) = match want with Want shape when Typing_shapes.is_numeric shape -> Some shape | _ -> None
 
-(* ---- settle: a literal operand typed once its sibling decides ---- *)
-
-(* A literal part's bucket in settle's table: an operator's own offset, a
-   ternary's test's start (-1 for a test the tree doesn't place). *)
 let literal_bucket (code : Ast.expression) =
   match code with
   | Binary { position; _ } | Unary { position; _ } -> position.offset
   | Conditional (test, _, _) -> ( match first_place test with Some place -> place.offset | None -> -1)
   | _ -> invalid_arg "Typing_walk.literal_bucket: no literal part of settle's table"
 
-(* Where an operand's free walk left [here]: an operator's, as recorded
-   when it was walked; a ternary's or a logical's, from its parts; None
-   when the walk entered no node that sets it. *)
 let rec free_end (state : State.t) (code : Ast.expression) =
   match code with
   | Binary _ | Unary _ -> State.literal_end state ~bucket:(literal_bucket code) code
@@ -330,20 +256,14 @@ let rec free_end (state : State.t) (code : Ast.expression) =
 
 let here_replayed (state : State.t) = function Some place -> State.move_here state place | None -> ()
 
-(* ---- the walk ---- *)
-
 let rec place_held ?(is_consumed = false) ~is_key_place (state : State.t) ~code ~place ~shape =
   let at = start_place code state.here in
   let known = if is_consumed then consumed state code (Want shape) else expression state code (Want shape) in
   fit_checked ~is_key_place state ~code ~place ~shape ~at known
 
-(* An array a place reads the items of and keeps no array of (a spread's):
-   written out, no ArrayLit site is kept for it; any other value is walked
-   as an expression. *)
 and consumed state code want =
   match code with Array_lit (items, at) -> array_type state ~items ~at ~want ~is_kept:false | _ -> expression state code want
 
-(* A value walked with its place's want, held to the place's type. *)
 and fit_checked ~is_key_place (state : State.t) ~code ~place ~shape ~at (known : known) =
   let fitted =
     match (known, shape) with
@@ -356,8 +276,6 @@ and fit_checked ~is_key_place (state : State.t) ~code ~place ~shape ~at (known :
 and argument_held state ~code ~place ~shape ~is_rest =
   if not is_rest then place_held ~is_key_place:false state ~code ~place ~shape
   else
-    (* An array passed whole to a rest is refused with the rest's fix; any
-       other value is held as at any typed place. One walk either way. *)
     let at = start_place code state.here in
     match expression state code (Want shape) with
     | Declared (Array_of item) -> State.refused state at (Typing_texts.rest_array_refusal ~text:(spelling code) ~array:(Array_of item) ~place shape)
@@ -380,7 +298,6 @@ and untyped_reached state ~values ~place = ignore (untyped_read state ~values ~p
 and elements_walked state (items : Ast.element list) =
   List.iter (fun (item : Ast.element) -> match item with Single value | Spread (value, _) -> ignore (free state value)) items
 
-(* A value whose walk discards it: a call's value is read by nothing. *)
 and discarded (state : State.t) (code : Ast.expression) =
   let outer = state.discarded_call in
   state.discarded_call <- (match plain_chain (match code with Chain inner -> inner | _ -> code) with Call { position; _ } -> Some position.offset | _ -> None);
@@ -421,8 +338,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
     array_filled state ~code ~name_at ~length ~value ~position ~span ~want
   | Call { callee = Member { receiver; key; _ }; _ } when is_method_callee receiver key -> spine state code want
   | Conditional (test, yes, no) ->
-    (* Where the test's walk left [here], if it moved it: settle replays
-       it, and replays nothing for a test that moves nothing. *)
     let _, test_end = walked_end state (fun () -> free state test) in
     let before = state.narrowed in
     let proof = Typing_narrowing.proves state test in
@@ -468,9 +383,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
     let signature = State.constructor_types state class_name in
     ignore (direct_call state ~function_name:class_name ~signature ~arguments ~at:name_at);
     Declared (Instance class_name)
-  (* A Map or a Set made: as its type argument says, `new Map<K, V>(...)`,
-     kept at its `new` for the backends where no typed place gives it; else
-     as its place wants. *)
   | New (Name (("Map" | "Set"), Global _, name_at), _, new_at) -> (
     match Hashtbl.find_opt state.typed_makes name_at.offset with
     | Some made ->
@@ -478,10 +390,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
       site_kept state Call new_at known;
       known
     | None -> collection_made state code want)
-  (* `new Array(n)` not filled (array_filled reads the filled one): its
-     items are holes. With its item type written, it is refused where it is
-     made; without, it has no type, and a typed place it reaches names the
-     filled form. *)
   | New (Name ("Array", Global _, name_at), arguments, _) -> (
     elements_walked state arguments;
     match Hashtbl.find_opt state.typed_makes name_at.offset with
@@ -497,12 +405,6 @@ and expression_walked (state : State.t) (code : Ast.expression) (want : want) : 
     ignore (free state value);
     Plain Boolean
 
-(* A left spine walked by a loop, never by the stack: a chain of operators,
-   members, items and method calls is walked down to its foot, then each
-   node's work after its left part is done on the way back up, in the
-   order the recursive walk does it. A node records what the recursive
-   walk reads before its left part: [here], and the moves so far, so the
-   operation knows where its left part's walk left [here]. *)
 and spine (state : State.t) (code : Ast.expression) (want : want) : known =
   let rec descend (code : Ast.expression) want frames =
     match code with
@@ -553,10 +455,7 @@ and spine (state : State.t) (code : Ast.expression) (want : want) : known =
       | _ -> invalid_arg "Typing_walk.spine: a frame of no spine node")
     foot_known frames
 
-(* An item read, its array walked. *)
 and index_known (state : State.t) ~code ~receiver ~key ~at ~span ~here (object_known : known) =
-  (* An item read inside an accepted loan is lent, not shared (B): the
-     ownership rules' one predicate, Ownership_loans. *)
   let is_loan : bool = Hashtbl.mem state.loans at.offset in
   (match object_known with
    | Declared (Array_of item) when (not is_loan) && not (Typing_shapes.is_read_by_index item) ->
@@ -567,11 +466,6 @@ and index_known (state : State.t) ~code ~receiver ~key ~at ~span ~here (object_k
   Typing_arguments.operands_coerced state ~site:Key ~operands:[ (key, key_known) ] ~at;
   Typing_reads.item_read state ~code ~object_known ~key ~key_known ~at ~span:(edits_span span) ~is_loan
 
-(* A pattern that takes a typed value apart: refused when a part could
-   change in place; its names unknown, but a top-level rest of an array (a
-   fresh copy of the array's type, a Rest site at its name) and, in a
-   loop's head, an item named with a literal default of the item type; a
-   typed instance's method taken out is refused. *)
 and take_apart (state : State.t) ~(pattern : Ast.pattern) ~shape ~at ~is_loop_head =
   let has_changeable_part : bool =
     match shape with
@@ -614,8 +508,6 @@ and take_apart (state : State.t) ~(pattern : Ast.pattern) ~shape ~at ~is_loop_he
       | None -> pattern_unknown state pattern Taken_apart)
     | _ -> pattern_unknown state pattern Taken_apart
 
-(* A pattern writes no place of a typed value: its object's walk, and a
-   refusal when the object is typed. *)
 and pattern_place_held (state : State.t) ~target ~receiver ~key =
   let here = state.here in
   let known = free state receiver in
@@ -624,8 +516,6 @@ and pattern_place_held (state : State.t) ~target ~receiver ~key =
   | Declared shape -> State.refused state (start_place receiver here) (Typing_texts.pattern_place_refusal ~written:(Expression_text.target_spelling target) ~target shape)
   | _ -> ()
 
-(* A record update's spread, `{ ...a, f: v }`: exactly the record type the
-   place wants, no field of it changeable. Gives the fields it wrote. *)
 and record_updated (state : State.t) ~spread ~fields ~at =
   let known = free state spread in
   let record = Kava_types.Record fields in
@@ -688,8 +578,6 @@ and member_known (state : State.t) ~code ~receiver ~key ~here (known : known) =
       | Unknown { why = Item_of_untyped_array array; _ } -> unknown (Written code) (Field_of_untyped_item array)
       | _ -> unknown (Written code) Untyped_property))
 
-(* A union's field `u.k` past its tag: read only through a name a test
-   narrowed to variants that all have `k` at one type (Typing_narrowing). *)
 and union_field (state : State.t) ~code ~receiver ~key ~here (union : Kava_types.union) =
   let at = start_place receiver here in
   let refuse why =
@@ -711,10 +599,6 @@ and union_field (state : State.t) ~code ~receiver ~key ~here (union : Kava_types
     | Name (local, _, _) -> refuse (Typing_texts.union_closure_written_refusal ~text:(spelling code) ~local)
     | _ -> refuse (Typing_texts.union_path_refusal ~text:(spelling code) ~receiver_text:(spelling receiver) ~key)
 
-(* A typed instance's member, read or called; a refusal's place is the
-   receiver's, or, for one the tree doesn't place, where the receiver's
-   walk left [here], as the Roc's (KavaTypingExpressions.instance_member
-   is given the walk after the receiver). *)
 and instance_member (state : State.t) ~receiver ~class_name ~key ~called ~text =
   let here = state.here in
   let at = start_place receiver here in
@@ -752,8 +636,6 @@ and array_type (state : State.t) ~items ~at ~want ~is_kept =
     | Literals_alone -> unknown Unnamed Integer_literals_alone
     | Disagreed -> unknown Unnamed Untyped_array_literal)
 
-(* An array literal's items, each held to [item] at [place]; a spread's
-   whole array held to [item]'s array. *)
 and items_held (state : State.t) ~(items : Ast.element list) ~item ~place ~is_key_place =
   List.iter
     (fun (element : Ast.element) ->
@@ -762,9 +644,6 @@ and items_held (state : State.t) ~(items : Ast.element list) ~item ~place ~is_ke
       | Spread (value, _) -> place_held ~is_consumed:true ~is_key_place:false state ~code:value ~place:"this spread" ~shape:(Array_of item))
     items
 
-(* A typed Map's source pairs, each `[key, value]` written out: the key
-   held to [key] at a key place, the value to [value]. Any other item is
-   refused, since its parts' types aren't known. *)
 and pairs_held (state : State.t) ~(pairs : Ast.element list) ~key ~value =
   let map = Kava_types.Map_of (key, value) in
   let map_name = Typing_shapes.written_name map in
@@ -809,9 +688,6 @@ and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
   | Want (Record fields as record) ->
     let here = state.here in
     let written = Hashtbl.create 8 in
-    (* The record's fields by name, the first of a name kept as
-       List.assoc_opt would find it, and its name spelled once: a literal
-       of n fields costs n, where a scan and a spelling a field cost n^2. *)
     let by_name = Hashtbl.create (List.length fields) in
     List.iter (fun (name, field) -> if not (Hashtbl.mem by_name name) then Hashtbl.replace by_name name field) fields;
     let record_name = Typing_shapes.written_name record in
@@ -844,7 +720,6 @@ and object_type (state : State.t) ~(parts : Ast.object_part list) ~want =
       parts;
     unknown Unnamed Untyped_object_literal
 
-(* The type two values agree on, of `&&`, `||`, `??` or `?:`. *)
 and either (state : State.t) ~left ~left_known ~right ~right_known ~want ~operator =
   match (left_known, right_known) with
   | Literal, Literal -> (
@@ -873,9 +748,6 @@ and either (state : State.t) ~left ~left_known ~right ~right_known ~want ~operat
       | _ -> unknown Unnamed Sides_differ)
     | agreed -> agreed)
 
-(* A literal operand typed [shape] once its sibling decides, as the Roc's
-   second walk types it (the U4/U5 design's 4.2): each node of the literal
-   part visited once, [here] set where that walk sets it. *)
 and settle (state : State.t) (code : Ast.expression) shape : known =
   let want = Want shape in
   match code with
@@ -897,9 +769,6 @@ and settle (state : State.t) (code : Ast.expression) shape : known =
     site_kept state Unary_operation position known;
     known
   | Binary _ ->
-    (* A left-deep chain by a loop: down the spine, each operator's place
-       and its operands' free ends; then back up, each right operand
-       settled and the operator's answer made. *)
     let rec descend (code : Ast.expression) frames =
       match code with
       | Binary { left; right; position; _ } ->
@@ -972,8 +841,6 @@ and unary (state : State.t) ~(operator : Ast.unary_operator) ~operand ~at ~span 
     Typing_arguments.operands_coerced state ~site:Signed ~operands:[ (operand, known) ] ~at;
     match known with Declared Number | Plain Number -> known | _ -> unknown Unnamed Own_number_conversion)
 
-(* A binary operation, its type kept at its node: an operator's and a
-   compound assignment's as a Binary, a step's as a Step. *)
 and binary (state : State.t) ~operator ~left ~right ~at ~span ~want ~trap =
   let known = operation state ~operator ~left ~right ~at ~span ~want ~trap in
   (match trap with
@@ -982,9 +849,6 @@ and binary (state : State.t) ~operator ~left ~right ~at ~span ~want ~trap =
    | `Untrapped -> ());
   known
 
-(* An operand walked where the operation walks it: written code walked
-   free, a place a write already walked read again ([here] moved where its
-   walk moved it), or a step's 1, an integer literal. *)
 and operand_walked (state : State.t) (operand : operand) : known =
   match operand with
   | Code code -> free state code
@@ -996,21 +860,14 @@ and operand_walked (state : State.t) (operand : operand) : known =
     here_replayed state walk_end;
     known
 
-(* A literal operand typed [shape] once its sibling decides. *)
 and operand_settled (state : State.t) ~at (operand : operand) shape =
   match operand with
   | Code code | Code_walked { code; _ } -> ignore (settle state code shape)
-  (* A step's 1, kept at its Update's position (the step's [at]). *)
   | Step_one -> ignore (Typing_reads.literal state ~at ~value:1.0 ~spelling:Integer ~want:(Want shape))
-  (* A local that starts as a literal, read again as the literal it holds. *)
   | Walked { read; _ } -> ignore (read (Want shape))
 
 and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~at ~span ~want ~trap =
   State.move_here state at;
-  (* An agreed array literal's method's integer answer is classified as
-     declared here, with the operands, so every rule after (mixed types,
-     integer division, the trap) treats it as a typed array's answer
-     (is_literal_array_answer). *)
   let classified operand (known : known) : known =
     match known with
     | Plain shape
@@ -1090,8 +947,6 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
     | None -> (
       let shaped (known : known) = match known with Declared shape -> `Shaped (shape, true) | Plain shape -> `Shaped (shape, false) | Literal -> `Literally | _ -> `Shapeless in
       let left_shape = shaped left_known and right_shape = shaped right_known in
-      (* The operands' one type, each literal side given it (settled where
-         the Roc's second walk types it: after both operands' walks). *)
       let operands =
         match (left_shape, right_shape) with
         | `Shaped (one, one_declared), `Shaped (other, other_declared) -> (
@@ -1180,7 +1035,6 @@ and operation (state : State.t) ~operator ~(left : operand) ~(right : operand) ~
           let is_declared : bool = loosely_declared || want = Want shape in
           settled state ~operator ~left ~right ~at ~span ~shape ~is_declared ~trap)
 
-(* The result of an operation whose operands met in [shape]. *)
 and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declared ~trap : known =
   let text () = operand_text left ^ " " ^ Expression_text.operator_spelling operator ^ " " ^ operand_text right in
   let place () = operand_place left at in
@@ -1215,8 +1069,6 @@ and settled (state : State.t) ~operator ~left ~right ~at ~span ~shape ~is_declar
       (match trap with
        | `Operator -> State.add_trap state ~at ~span:(edits_span span) ~operator:at ~operation:(Integer_trap (kind, integer_type))
        | `Compound (combined, assigned_at, operator_at, assigned_span) -> (
-         (* Only `+=`, `-=`, `*=` and `%=` reach an integer's trap: a bitwise
-            operator's answer is made above, and `/=` and `**=` refused. *)
          match Trap.compound_assignment combined with
          | Some compound -> State.add_trap state ~at:assigned_at ~span:assigned_span ~operator:operator_at ~operation:(Integer_trap (Compound compound, integer_type))
          | None -> invalid_arg "Typing_walk.settled: a compound operator with no trap")
@@ -1230,8 +1082,6 @@ and assignment_type (state : State.t) ~(target : Ast.target) ~(operator : Ast.as
   State.move_here state at;
   match target with
   | To_name (local, (Local { binding = variable; _ } as slot), name_at) -> (
-    (* The value is typed first, under the name's fact (JavaScript reads it
-       before it assigns), then the fact dies. *)
     let assigned = (
     let binding = State.variable_binding state variable in
     let combined = match operator with Combine combined -> Some combined | Logically _ | Set -> None in
@@ -1302,17 +1152,11 @@ and update (state : State.t) ~(target : Ast.target) ~step ~fixity ~at ~operator_
   | To_member (receiver, key) -> member_written state ~receiver ~key ~change:(`Step (step, fixity)) ~at ~operator_at ~span
   | To_index { receiver; key; position = bracket_at; span = target_span } -> item_written state ~receiver ~key ~bracket_at ~target_span ~change:(`Step (step, fixity)) ~at
 
-(* A walk's end: where it left [here], if it moved it. *)
 and walked_end (state : State.t) walk =
   let moves = state.here_moves in
   let known = walk () in
   (known, if state.here_moves > moves then Some state.here else None)
 
-(* An instance made of no class or type kava proves: the callee and the
-   arguments walked, the instance unproved. *)
-(* `new Map(...)` or `new Set(...)` as [want] has it: the one home of what a
-   made collection is, whether its type is written on it or wanted by its
-   place. *)
 and collection_made (state : State.t) (code : Ast.expression) (want : want) : known =
   match code with
   | New (Name (("Map" | "Set") as made, Global _, _), [], _) -> (
@@ -1322,8 +1166,6 @@ and collection_made (state : State.t) (code : Ast.expression) (want : want) : kn
     | _ -> unknown (Written code) (Made_untyped (if made = "Map" then Made_map else Made_set)))
   | New ((Name ("Map", Global _, _) as callee), ([ Single source ] as arguments), _) -> (
     match (want, source) with
-    (* A typed Map's source is its pairs written in place: each key held as
-       the Map's key (a key place), each value as its value. *)
     | Want (Map_of (key, value)), Array_lit (pairs, _) ->
       pairs_held state ~pairs ~key ~value;
       Declared (Map_of (key, value))
@@ -1337,15 +1179,10 @@ and collection_made (state : State.t) (code : Ast.expression) (want : want) : kn
     match want with
     | Want (Set_of item) -> (
       match source with
-      (* An array literal's items are the Set's items, each held as one (a key
-         place), not as an array's item. *)
       | Array_lit (items, _) ->
         items_held state ~items ~item ~place:("the " ^ Typing_shapes.written_name (Set_of item) ^ "'s item") ~is_key_place:true;
         Declared (Set_of item)
       | _ ->
-        (* Any other source is typed by its own declared type: an array or
-           a Set of the item, or a typed Map's keys() or values() written in
-           place (iterator_items). *)
         let at = start_place source state.here in
         let source_known =
           match source with
@@ -1366,12 +1203,6 @@ and collection_made (state : State.t) (code : Ast.expression) (want : want) : kn
   | New (callee, arguments, _) -> untyped_new state ~code ~callee ~arguments
   | _ -> invalid_arg "Typing_walk.collection_made: not a `new`"
 
-(* `new Array(n).fill(v)`: a `T[]` of n items, each v. T is the `new`'s
-   type argument, `new Array<T>(n)`, or else the place's want; with
-   neither, an array made with no item type. n is a whole number, and a
-   trap at `Array` stops a length no array has (outside 0 to 2^32 - 1),
-   where JavaScript throws its RangeError. The array is kept at the call
-   for the backends. *)
 and array_filled (state : State.t) ~code ~(name_at : Lexer.source_position) ~length ~value ~(position : Lexer.source_position) ~span ~want : known =
   let item =
     match (Hashtbl.find_opt state.typed_makes name_at.offset, want) with
@@ -1401,12 +1232,6 @@ and untyped_new (state : State.t) ~code ~callee ~arguments =
   elements_walked state arguments;
   unknown (Written code) Unproved_instance
 
-(* The items an iterator call written in place gives, `x.keys()`,
-   `x.values()` or `x.entries()`: a typed Map's keys or values as an array
-   of them, its entries as the Map itself; any other receiver's call read
-   as the call it is, a Set's or a string's as an array of its items. The
-   receiver is walked once. The one home of what a Map's iterator holds,
-   for a loop's head and a Set's source. *)
 and iterator_items (state : State.t) ~(iterable : Ast.expression) ~receiver ~part ~position ~span : known =
   let object_known, object_end = walked_end state (fun () -> free state receiver) in
   match (object_known, part) with
@@ -1420,10 +1245,6 @@ and iterator_items (state : State.t) ~(iterable : Ast.expression) ~receiver ~par
     site_kept state Call position known;
     match known with Declared (Set_of item) -> Declared (Array_of item) | Declared Text | Plain Text -> Declared (Array_of Text) | found -> found)
 
-(* A property written: a typed record's or instance's field held to its
-   type; a property of a value of no known type takes no typed value. The
-   object is walked once, and a compound write's or a step's read of the
-   field is its implied read, kept at the write's own place (C1). *)
 and member_written (state : State.t) ~receiver ~key ~change ~at ~operator_at ~span =
   let object_known, object_end = walked_end state (fun () -> free state receiver) in
   let written = spelling receiver ^ "." ^ key in
@@ -1455,8 +1276,6 @@ and member_written (state : State.t) ~receiver ~key ~change ~at ~operator_at ~sp
       unknown (Named written) Property_written
     | _, `Step _ -> unknown (Named written) Property_written)
 
-(* A typed field changed: assigned (held to its type), combined or stepped
-   (its arithmetic and trap a typed name's). *)
 and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change ~at ~operator_at ~span =
   let field_operand = Walked { text = lazy written; place = read.place; read = (fun _ -> Declared field); walk_end = read.walk_end } in
   let place = "`" ^ written ^ "`" in
@@ -1483,9 +1302,6 @@ and typed_change (state : State.t) ~(read : field_read) ~written ~field ~change 
     else State.refused state at (Typing_texts.stepped_field_refusal ~written field);
     Declared field
 
-(* An item written: a typed array's held to its item type, a store trap
-   where it lands; a step or a combining write reads the item first, which
-   may be `undefined`. *)
 and item_written (state : State.t) ~receiver ~key ~bracket_at ~target_span ~change ~at =
   let object_known = free state receiver in
   let key_known = free state key in
@@ -1511,7 +1327,6 @@ and builtin_read ?(skip = 0) (state : State.t) ~(builtin : Builtin_table.builtin
   let count = List.length arguments in
   let held = if not (State.is_held_code state) then `Unheld else match Coercions.parameters builtin count with Ok parameters -> `Listed parameters | Error why -> `Unlisted why in
   let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
-  (* The canvas host's rows hold typed code alone. *)
   let is_arity_held : bool = skip = 0 && (State.is_held_code state || not (Builtin_table.is_canvas_host builtin)) in
   if is_arity_held then (match Coercions.arity_fault builtin { argument_count = count; has_spread; receiver } with Ok () -> () | Error why -> State.said_refused state at why);
   let given =
@@ -1634,8 +1449,6 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
       match known with
       | Declared Text | Plain Text -> Typing_shapes.text_method_answer method_name
       | Plain (Array_of item) -> (
-        (* An agreed array literal's: its `[` keeps the array's shape, as a
-           typed place's does (array_type), so a backend lowers it. *)
         match (receiver, literal_array_answer method_name) with
         | Array_lit (_, bracket_at), (Some _ as answer) ->
           site_kept state Array_literal bracket_at (Plain (Array_of item));
@@ -1653,12 +1466,6 @@ and method_call ?receiver_known (state : State.t) ~code ~receiver ~method_name ~
     | None, Unknown _ when Typing_shapes.text_method_answer method_name <> None -> unknown (Written code) (Unknown_receiver receiver)
     | _ -> unknown (Written code) (Unlisted_method method_name))
 
-(* A call of `Math`'s: of numbers, a `number`; `min`, `max`, `abs` and the
-   roundings of integers keep their type, the operands met as an
-   operator's are, each literal settled to it; an i32's `abs` traps.
-   `imul` takes i32s and gives an i32, its literals settled to i32; a
-   declared operand of another numeric type is refused as a bitwise
-   operator's is, since JavaScript would cut its bits to 32. *)
 and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element list) ~at ~dot_at ~span =
   let has_spread : bool = List.exists (fun (argument : Ast.element) -> match argument with Spread _ -> true | Single _ -> false) arguments in
   (match Coercions.arity_fault (Of_math method_name) { argument_count = List.length arguments; has_spread; receiver = Unspelled } with
@@ -1708,19 +1515,13 @@ and math_call (state : State.t) ~code ~method_name ~(arguments : Ast.element lis
     else unknown (Written code) Own_bitwise
   | None, Some (Whole integer_type as shape) when keeps ->
     List.iter (fun literal -> ignore (settle state literal shape)) (List.rev !literals);
-    (* Placed at the token before the `.`, as the Roc's checked builds place
-       it: `Math`, or the `)` of `(Math).abs`. *)
     if method_name = "abs" && integer_type = I32 then State.add_trap state ~at ~span ~operator:(State.token_before state dot_at) ~operation:(Integer_trap (Absolute, I32));
     made shape
   | None, Some (Whole I64) -> unknown (Written code) (Math_on_i64 method_name)
   | None, _ ->
-    (* Number-valued: its literal arguments settled to number, as the
-       integer branch above settles them to its type. *)
     List.iter (fun literal -> ignore (settle state literal Number)) (List.rev !literals);
     made Number
 
-(* Each argument held to one type; [is_key_place] for a Map's key or a
-   Set's item. *)
 and each_held ~is_key_place (state : State.t) ~(arguments : Ast.element list) ~shape ~place =
   List.iter
     (fun (argument : Ast.element) ->
@@ -1732,15 +1533,11 @@ and each_held ~is_key_place (state : State.t) ~(arguments : Ast.element list) ~s
         State.refused state at (Typing_texts.spread_place_refusal shape))
     arguments
 
-(* A Map's or a Set's method the rules don't know: its arguments read. *)
 and unknown_collection_method (state : State.t) ~code ~method_name ~arguments ~at ~owner ~known =
   elements_walked state arguments;
   State.refused state at (Typing_texts.unknown_collection_method_refusal ~text:(spelling code) ~method_name ~owner ~known);
   unknown (Written code) Refused
 
-(* A typed Map's method: each key and value held to its type; `get` and
-   `take` trap on a key the Map doesn't hold. The method and the count
-   are read before any argument is walked. *)
 and map_method (state : State.t) ~code ~key ~value ~method_name ~(arguments : Ast.element list) ~at ~span =
   let map = Kava_types.Map_of (key, value) in
   let map_name = Typing_shapes.written_name map in
@@ -1760,7 +1557,6 @@ and map_method (state : State.t) ~code ~key ~value ~method_name ~(arguments : As
   | ("keys" | "values"), 0 -> unknown (Written code) (Map_iterator (map, code))
   | _ -> unknown_collection_method state ~code ~method_name ~arguments ~at ~owner:map ~known:Typing_texts.map_methods_known
 
-(* A typed Set's method: each item held to its type. *)
 and set_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.element list) ~at =
   let set = Kava_types.Set_of item in
   match (method_name, List.length arguments) with
@@ -1769,9 +1565,6 @@ and set_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.elem
     if method_name = "add" then Declared set else Declared Boolean
   | _ -> unknown_collection_method state ~code ~method_name ~arguments ~at ~owner:set ~known:Typing_texts.set_methods_known
 
-(* kava's conversions: `toI32`, `toI64`, `toNumber`, `divTrunc`,
-   `divFloor`, `wrapI32`, `wrapI64` and `indexOfFrom`, at the name's
-   place. *)
 and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.element list) ~at ~span =
   let refuse_arguments why (known : known) =
     elements_walked state arguments;
@@ -1831,11 +1624,6 @@ and conversion_type (state : State.t) ~code ~conversion ~(arguments : Ast.elemen
         Declared target)
     | _ -> refuse_arguments (Typing_texts.one_value_refusal conversion) (Declared target))
 
-(* A method of a typed array: a store's values held to its item type, the
-   answers the rules know, and a refusal wherever the items would reach
-   untyped code. Which arguments' walk is kept is chosen by the method
-   before any is walked (the design's 4.2: `push`, `unshift` and `fill`
-   hold their stores, every other method reads its arguments). *)
 and array_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.element list) ~at ~receiver =
   comparator_placed state ~method_name ~arguments ~item;
   let array = Kava_types.Array_of item in
@@ -1898,8 +1686,6 @@ and array_method (state : State.t) ~code ~item ~method_name ~(arguments : Ast.el
 and hold_stores (state : State.t) ~item ~(arguments : Ast.element list) =
   items_held state ~items:arguments ~item ~place:("the " ^ Typing_shapes.written_name (Array_of item) ^ "'s item") ~is_key_place:false
 
-(* A sort's comparator typed by its place: its two parameters the items,
-   its answer a number (an integer array's own integer type). *)
 and comparator_placed (state : State.t) ~method_name ~(arguments : Ast.element list) ~item =
   match (method_name, arguments) with
   | "sort", [ Single (Function definition) ] ->
@@ -1911,8 +1697,6 @@ and comparator_placed (state : State.t) ~method_name ~(arguments : Ast.element l
       Hashtbl.replace state.placed definition.position.offset { name = None; parameters; result }
   | _ -> ()
 
-(* A typed array's callback, held: written at the call, never given the
-   array itself; `reduce`'s initial value is its untyped accumulator. *)
 and callbacks_held (state : State.t) ~method_name ~(arguments : Ast.element list) ~(given : known list) ~array ~at =
   let walking = [ "forEach"; "map"; "filter"; "some"; "every"; "find"; "findIndex"; "flatMap" ] in
   let array_slot = if List.mem method_name walking then Some 2 else if method_name = "reduce" then Some 3 else None in
@@ -1933,10 +1717,6 @@ and callbacks_held (state : State.t) ~method_name ~(arguments : Ast.element list
     Typing_locals.kept_typed state ~known ~text:(fun () -> spelling initial) ~place:Accumulated ~at:(fun () -> start_place initial at)
   | _ -> ()
 
-(* Every call passes exactly its function's parameters (LANGUAGE.md,
-   "Exactly N parameters"; the x23 review's F1): an argument past them is
-   refused, at the first. A function whose parameters aren't plain names
-   (a rest) isn't counted here. *)
 and arity_held (state : State.t) ~function_name ~variable ~(arguments : Ast.element list) ~at =
   match Hashtbl.find_opt state.parameter_counts variable with
   | Some parameters -> (
@@ -1946,22 +1726,7 @@ and arity_held (state : State.t) ~function_name ~variable ~(arguments : Ast.elem
     | None -> ())
   | None -> ()
 
-(* A call of a function the program declares. *)
-(* No two arguments of a call give its typed parameters one array (Steve
-   12-17, the x86 X3 design's Q2: "There's almost never a reason to pass the
-   same array twice"): one argument's places (Ownership_freeze.reached) a
-   path that starts another's, the same array or a value holding it. Only
-   an argument that names a place (a name, a field, an item) is judged: a
-   fresh value, `[...xs]` or a call's answer, is a new array. And only
-   one whose type is an array or may hold one (a record's field, a
-   Map's value, at any depth) is judged, so `dot(v, v)` of a record of
-   numbers stays; one whose places are Undecided is passed by. Two items
-   (`xs[i]`, `xs[j]`) are never judged one place, as their keys aren't
-   known; an array and an item of it are. A backend
-   may then treat two array parameters as two arrays. *)
 and shared_arguments_held (state : State.t) ~function_name ~(arguments : Ast.element list) ~filled ~at =
-  (* An argument that names a place: a name, a field or an item of one. A
-     fresh value (a literal, a copy, a call's answer) is a new array. *)
   let rec is_place (code : Ast.expression) : bool =
     match code with
     | Name _ -> true
@@ -1993,7 +1758,6 @@ and shared_arguments_held (state : State.t) ~function_name ~(arguments : Ast.ele
            | _ -> found)
          [] arguments filled)
   in
-  (* The earlier arguments' places, by their root's binding. *)
   let by_root = Hashtbl.create 8 in
   let rec check = function
     | [] -> ()
@@ -2050,8 +1814,6 @@ and direct_call (state : State.t) ~function_name ~(signature : Typing_shapes.fun
   | Typed_result shape -> Declared shape
   | Void_result -> unknown Unnamed (Call_void { callee = function_name; is_said = true })
   | Untyped_result -> unknown Unnamed (Call_untyped function_name)
-
-(* ---- declarations and statements ---- *)
 
 let expect_held (state : State.t) code (known : known) =
   if Array.length state.expect_spans > 0 && state.frames = [] then
@@ -2136,7 +1898,6 @@ let check_return (state : State.t) value =
 let iterated_item (state : State.t) (iterable : Ast.expression) : known =
   let is_written_here : bool = match iterable with Array_lit _ -> true | _ -> false in
   match iterable with
-  (* A Map's iterator walks the Map in place. *)
   | Call { callee = Member { receiver; key = ("entries" | "keys" | "values") as part; _ }; arguments = []; position; span } ->
     iterator_items state ~iterable ~receiver ~part ~position ~span
   | _ -> (
@@ -2146,12 +1907,6 @@ let iterated_item (state : State.t) (iterable : Ast.expression) : known =
     | Declared Text | Plain Text -> Declared (Array_of Text)
     | found -> found)
 
-(* Whether a statement leaves the rest of its block on every path, for
-   narrowing: it ends (return, a throw, statement_ends' compounds), or it
-   jumps out by an unlabelled `break` or `continue`, alone or as each arm
-   of an if or the last of a block. Sound because the loop or switch such a
-   jump leaves puts its head's facts back after its body. A labelled break
-   is left out: a labelled block keeps no head's facts. *)
 let rec leaves (code : Ast.statement) : bool =
   statement_ends code
   ||
@@ -2166,9 +1921,6 @@ and leaves_last (codes : Ast.statement list) : bool =
   | last :: _ -> leaves last
   | [] -> false
 
-(* A loop's (or a switch's or a try's) facts at its head: those in force
-   less every name it gives a value anywhere, so a write in a later
-   iteration kills a read earlier in the text. *)
 let loop_entered (state : State.t) (assigned : Binding.t list) =
   state.narrowed <- List.fold_left Typing_narrowing.killed state.narrowed assigned;
   state.narrowed
@@ -2240,8 +1992,6 @@ and statement (state : State.t) (code : Ast.statement) =
     Option.iter (fun test -> ignore (free state test)) loop.test;
     (match loop.test with Some test -> state.narrowed <- Typing_narrowing.refined state.narrowed (Typing_narrowing.proves state test).when_true | None -> ());
     let in_body = state.narrowed in
-    (* The update runs after the body, which may have given a name a new
-       value: it is read under the loop's head facts alone. *)
     state.narrowed <- entry;
     Option.iter (fun update -> ignore (discarded state update)) loop.update;
     state.narrowed <- in_body;
@@ -2309,8 +2059,6 @@ and statement (state : State.t) (code : Ast.statement) =
   | Labelled (_, body) -> statement state body
   | Break _ | Continue _ | Empty -> ()
 
-(* ---- function bodies ---- *)
-
 let first_index name names =
   let rec find index = function [] -> 0 | each :: rest -> if each = name then index else find (index + 1) rest in
   find 0 names
@@ -2354,7 +2102,6 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
   in
   state.facts <- Typing_facts.signature_added state.facts definition.number { name = definition.name; position = definition.position; parameters = proofs; result };
   state.frames <- { function_name; role = (match placed with Some _ -> Comparator_role | None -> Written_role); result = signature.result } :: state.frames;
-  (* No fact enters a function: it may run after the name is given a new value. *)
   let outer_narrowed = state.narrowed in
   state.narrowed <- Typing_narrowing.B.empty;
   statements state definition.statements;
@@ -2367,8 +2114,6 @@ let function_walked (state : State.t) (definition : Ast.function_definition) =
   state.in_class <- owner;
   state.pending <- outer_pending
 
-(* Each body met in the body just walked, walked in the order met, with
-   what the walk held where it was written; its own bodies at its end. *)
 let rec deferred_walked (state : State.t) =
   let queue = List.rev state.deferred in
   state.deferred <- [];

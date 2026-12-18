@@ -1,15 +1,3 @@
-(* Scalar replacement's decisions: scalar_sites.mli says the rule. One walk
-   of each function (and of `_start`'s top-level code) gathers, for every
-   binding of an object kind, its sources (a literal bound to it as a whole
-   statement, another such binding copied into it, or anything else) and
-   whether any use of it falls outside the allow-list, with the keys its
-   uses name; and, for every object literal, whether it is met anywhere but
-   as a whole statement's bound value. Then the bindings joined by copies
-   are grouped (a union-find), and each group with exactly one source, a
-   literal, is decided against the rule. Linear: each node is met once,
-   each union near-constant, each group read once. Escapes' Local is read
-   as the first condition, never derived here. *)
-
 open Ast
 
 module B = Program_facts.Binding_table
@@ -22,30 +10,27 @@ end)
 
 type source = From_site of expression | From_name of Binding.t | From_other
 
-(* An object literal as the walk met it. *)
 type literal = { owner : string; mutable bound : int; mutable is_elsewhere : bool; in_loop : bool }
 
 type walk = {
   facts : Program_facts.t;
   mutable owner : string;
-  mutable depth : int;  (* the loops around the walk's place *)
-  mutable nested : int;  (* the function values around the walk's place, inside its function *)
+  mutable depth : int;
+  mutable nested : int;
   sources : source list B.t;
   refused : unit B.t;
-  keys_used : (string, unit) Hashtbl.t B.t;  (* each binding's keys its uses name, each once *)
+  keys_used : (string, unit) Hashtbl.t B.t;
   seen : unit B.t;
-  mutable order : Binding.t list;  (* every object binding met, newest first *)
+  mutable order : Binding.t list;
   literals : literal Physical.t;
-  mutable literal_order : expression list;  (* newest first *)
-  field_values : (string * expression) list B.t;  (* each named object's field stores: the key and the value given *)
+  mutable literal_order : expression list;
+  field_values : (string * expression) list B.t;
 }
 
 let is_object (facts : Program_facts.t) binding : bool =
   match Program_facts.binding_kind facts binding with Some (Value_kind.Object _) -> true | _ -> false
 
 let noted w b = if not (B.mem w.seen b) then begin B.replace w.seen b (); w.order <- b :: w.order end
-(* Inside a nested function every object binding met is refused: a closure
-   may keep it, and its uses there are no longer the function's own. *)
 let refused_if_nested w b = if w.nested > 0 then B.replace w.refused b ()
 let add_source w b s = noted w b; refused_if_nested w b; B.replace w.sources b (s :: Option.value ~default:[] (B.find_opt w.sources b))
 let refuse w b = noted w b; B.replace w.refused b ()
@@ -68,7 +53,6 @@ let literal_met w (e : expression) ~(is_bound : bool) =
   in
   if is_bound && w.nested = 0 then l.bound <- l.bound + 1 else l.is_elsewhere <- true
 
-(* Every expression directly inside [e]. *)
 let children (e : expression) : expression list =
   let elements items = Long_lists.map (function Single x | Spread (x, _) -> x) items in
   match e with
@@ -96,17 +80,12 @@ let children (e : expression) : expression list =
 let object_local w (e : expression) =
   match e with Name (_, Local { binding; _ }, _) when is_object w.facts binding -> Some binding | _ -> None
 
-(* An expression in any place but a whole statement's bound value: each
-   object binding it names is refused, unless as the receiver of a key. *)
 let rec expression w (e : expression) =
   match e with
   | Name (_, Local { binding; _ }, _) -> if is_object w.facts binding then refuse w binding
   | Object_lit _ -> literal_met w e ~is_bound:false; List.iter (expression w) (children e)
   | Member { receiver; key; _ } -> received w receiver key
   | Assign { target = To_member (receiver, key); value; operator; _ } ->
-      (* A value given to a field of a named object (Set), or changed in
-         place (`b.k += x`, never a constant), kept for the string fields'
-         rule below. *)
       (match receiver with
        | Name (_, Local { binding; _ }, _) ->
            let given = match operator with Set -> value | Combine _ | Logically _ -> e in
@@ -116,7 +95,6 @@ let rec expression w (e : expression) =
       expression w value
   | Update { target = To_member (receiver, key); _ } -> received w receiver key
   | Assign { target = To_name (_, Local { binding; _ }, _); value; _ } ->
-      (* An assignment used as a value: its object is a value here. *)
       if is_object w.facts binding then add_source w binding From_other;
       expression w value
   | Function f -> nested_walk w f.statements
@@ -125,7 +103,6 @@ let rec expression w (e : expression) =
 and received w receiver key =
   match object_local w receiver with Some b -> key_used w b key | None -> expression w receiver
 
-(* `b = v` or `const b = v`, a whole statement, b of an object kind. *)
 and bound w b (v : expression) =
   match v with
   | Object_lit _ -> add_source w b (From_site v); literal_met w v ~is_bound:true; List.iter (expression w) (children v)
@@ -153,7 +130,6 @@ and statement w (s : statement) =
   | While { test; body; _ } -> looped (fun () -> expression w test; statement w body)
   | For { init; test; update; body; _ } ->
       statement w init;
-      (* The update is lowered as a statement (Lower's loop). *)
       looped (fun () -> Option.iter (expression w) test; Option.iter (fun u -> statement w (Expression u)) update; statement w body)
   | For_of { pattern; iterable; body; _ } ->
       expression w iterable;
@@ -172,8 +148,6 @@ and statement w (s : statement) =
       List.iter (fun (c : case) -> Option.iter (expression w) c.test; List.iter (statement w) c.statements) cases
   | Labelled (_, inner) -> statement w inner
 
-(* A function value's or a nested declaration's body: walked, each object
-   binding it names refused (refused_if_nested, and `expression`'s names). *)
 and nested_walk w statements =
   w.nested <- w.nested + 1;
   List.iter (statement w) statements;
@@ -183,7 +157,7 @@ type t = {
   replaced : unit Physical.t;
   replaced_sites : (int, unit) Hashtbl.t;
   of_binding : int B.t;
-  decided : (string * string list) list;  (* in written order, for the dump *)
+  decided : (string * string list) list;
 }
 
 let literal_keys (e : expression) =
@@ -193,7 +167,6 @@ let literal_keys (e : expression) =
       else Some (List.filter_map (function Field { key; _ } -> Some key | Object_spread _ -> None) parts)
   | _ -> None
 
-(* Whether [e] names one of [group]'s bindings anywhere inside it. *)
 let rec names_any group (e : expression) : bool =
   match e with
   | Name (_, Local { binding; _ }, _) -> B.mem group binding
@@ -213,9 +186,7 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
       List.iter (statement w) d.statements)
     facts.function_order;
   w.owner <- "_start";
-  (* `_start`'s top-level declarations were walked above, each its own. *)
   List.iter (fun (s : statement) -> match s with Function_declaration _ -> () | _ -> statement w s) read.compilers_tree.statements;
-  (* The groups: bindings joined by copies. *)
   let parent = B.create 32 in
   let rec root b =
     match B.find_opt parent b with
@@ -242,12 +213,6 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
       let sources = List.concat_map (fun b -> Option.value ~default:[] (B.find_opt w.sources b)) group_list in
       let sites = List.filter_map (function From_site e -> Some e | From_name _ | From_other -> None) sources in
       let is_other : bool = List.exists (function From_other -> true | From_site _ | From_name _ -> false) sources in
-      (* An owner's literal is never replaced (Owned_frees): its release walks
-         the record's fields, which a replaced literal keeps in locals. *)
-      (* In a module that counts strings (String_counts), a record whose
-         string field is given anything but a constant is never replaced:
-         its field would be a local holding a counted string no scope drops.
-         A constant needs no count (the code review's finding 3). *)
       let text_keys b =
         match Program_facts.binding_kind facts b with
         | Some (Value_kind.Object fields) -> List.filter_map (fun (k, shape) -> if shape = Kava_types.Text then Some k else None) fields
@@ -285,12 +250,6 @@ let of_program ?(is_owner = fun (_ : Binding.t) -> false) ?(counted = false) (re
               List.iter (fun b -> B.replace t.of_binding b n) group_list;
               let group = B.create 4 in
               List.iter (fun b -> B.replace group b ()) group_list;
-              (* A literal can't read its own group: one group's one source is S,
-                 so its binding is declared `const b = S` (where kava refuses
-                 a read of b before it is set) or declared as a copy of a
-                 binding that is itself set from S first, so S's values never
-                 meet a value of S's. Its fields are set in place; a read here
-                 would see a half-set object. *)
               if List.exists (names_any group) (children s) then invalid_arg "Scalar_sites: a replaced literal reads its own group";
               decided := (n, (l.owner, (let met = Hashtbl.create 8 in List.filter (fun k -> if Hashtbl.mem met k then false else (Hashtbl.replace met k (); true)) keys))) :: !decided
           | _ -> ())

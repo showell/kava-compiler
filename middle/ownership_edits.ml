@@ -1,6 +1,3 @@
-(* The edits the ownership rules' findings make. Roc oracle:
-   KavaOutput.roc:540-571, taken_edits. *)
-
 let take_edit tokens (take : Ownership_facts.take) =
   let dot =
     match Tokens.index_at_offset tokens take.dot.offset with

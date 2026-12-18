@@ -1,10 +1,5 @@
-(* A program's tokens as the reader reads them. Roc oracle: KavaTokens,
-   with KavaState's token_at and past_closing. *)
-
 type index = int
 
-(* [past_closing_table.(i)] is the index past the closer of the opener at
-   [i]; for a token that opens nothing it is unused ([i + 1] is the answer). *)
 type t = { tokens : Lexer.token array; past_closing_table : index array }
 
 type bracket = Opens | Closes | Neither
@@ -15,10 +10,6 @@ let bracket_role (kind : Lexer.token_kind) =
   | Punct (")" | "]" | "}") | Template_tail _ -> Closes
   | _ -> Neither
 
-(* One pass with a stack of open indices. Counting depth from an opener at
-   [i] first returns to 0 at the closer that pops [i] from this stack, so
-   the two agree on every index; a closer with nothing open pops nothing,
-   as the Roc's depth saturates at 0. *)
 let built_past_closing_table (tokens : Lexer.token array) =
   let count = Array.length tokens in
   let table = Array.init count (fun i -> i + 1) in

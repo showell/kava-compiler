@@ -1,23 +1,13 @@
-(* Each variable's receiver kind, worked out once. Roc oracle:
-   KavaBindings.receiver_kind and variable_kind. The Roc re-reads a
-   variable's writes at every receiver, with a list of the variables seen;
-   here a depth-first walk with three colours keeps each answer. A
-   variable met again while its own walk is open is on a cycle, which the
-   Roc's `seen` makes Unknown, and so is every variable that reaches it. *)
-
 open Bindings_facts
 
 type receiver_kind = Of_arrays | Of_texts | Unknown
 
-(* A variable's colour: unvisited, its walk open, or its kind kept. *)
 type colour = Unvisited | Open | Known of receiver_kind
 
 type t = { facts : Bindings_facts.t; colours : colour array }
 
 let table (facts : Bindings_facts.t) = { facts; colours = Array.make (binding_count facts.variables) Unvisited }
 
-(* An open variable's walk: its writes left to read, and the kind so far
-   (None before its first write), or Unknown once one disagrees. *)
 type frame = { variable : Binding.t; mutable left : assigned list; mutable kind : receiver_kind option }
 
 let variable_kind kinds start =
@@ -25,8 +15,6 @@ let variable_kind kinds start =
   | Known kind -> kind
   | Open | Unvisited ->
     let frames = Stack.create () in
-    (* A new walk, or Unknown at once for a variable that is no local or is
-       never written. *)
     let opened variable =
       let writes = variable_writes kinds.facts.variables variable in
       if variable_origin kinds.facts.variables variable <> Some Local || writes = [] then Some Unknown
@@ -36,8 +24,6 @@ let variable_kind kinds start =
         None
       end
     in
-    (* A write's kind given to its frame: one that disagrees, or Unknown,
-       makes the frame Unknown, which stops its walk. *)
     let given frame kind =
       match (frame.kind, kind) with
       | _, Unknown -> frame.kind <- Some Unknown

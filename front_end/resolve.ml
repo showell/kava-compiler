@@ -1,30 +1,11 @@
-(* Resolve: the parsed tree with each name's slot placed. A name is local
-   (how many scopes out it was declared, and its index among that scope's
-   names), global (one of the library's names) or undeclared. ScopeLayout
-   gave every scope its names as the parser read them; this pass looks
-   them up, and gives each scope it enters a base and each local slot its
-   binding. It is pure and total: it raises
-   nothing, and its one counter, the next scope's base, lives in one call
-   of [program]. *)
-
 module Places = Map.Make (String)
 
-(* A tree with every name's slot placed, the parser's class table beside
-   it (F8), and the count its binding ids lie below (F7). resolve.mli makes
-   it private, so [program] alone makes one, and the printer takes nothing
-   else. *)
 type resolved_program = { tree : Ast.program; classes : Class_desugaring.class_table; binding_count : int; statement_starts : int list; function_count : int }
 
-(* A scope Resolve entered: its names' indexes, and its base (F7). *)
 type frame = { places : int Places.t; base : Binding.t }
 
-(* The scopes around a node: the frames, innermost first, and outside them
-   all the library's names; and the next scope's base, one counter for the
-   program, so each scope's bindings follow the last one's. *)
 type scopes = { frames : frame list; globals : int Places.t; next_base : Binding.t ref }
 
-(* A scope's names, each with its index; a name listed twice keeps its
-   first index. *)
 let frame (names : string list) : int Places.t =
   let places, _ =
     List.fold_left
@@ -33,16 +14,11 @@ let frame (names : string list) : int Places.t =
   in
   places
 
-(* The scopes inside a new scope of these names, and its base: the next
-   one, past which the counter moves by the names' count. *)
 let enter (scopes : scopes) (names : string list) : scopes * Binding.t =
   let base = !(scopes.next_base) in
   scopes.next_base := Binding.nth base (List.length names);
   ({ scopes with frames = { places = frame names; base } :: scopes.frames }, base)
 
-(* The scopes inside a scope that may be absent (a block's, a switch's,
-   a catch clause's), and the scope with its base minted; an absent one
-   has none. *)
 let entered_scope (scopes : scopes) (scope : Ast.scope option) : scopes * Ast.scope option =
   match scope with
   | Some declared ->
@@ -65,7 +41,6 @@ let rec block (scopes : scopes) (block : Ast.block) : Ast.block =
   let inner, scope = entered_scope scopes block.scope in
   { block with scope; statements = Long_lists.map (statement inner) block.statements }
 
-(* One case for each statement form: long, as a dispatcher is. *)
 and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   match source with
   | Expression tree -> Expression (expression scopes tree)
@@ -87,7 +62,6 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
       }
   | For_of loop ->
     let inner, base = enter scopes loop.names in
-    (* The iterable is read outside the loop's scope. *)
     For_of
       {
         loop with
@@ -107,7 +81,6 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
         statements = Long_lists.map (statement inner) each.statements;
       }
     in
-    (* The discriminant is read outside the cases' scope. *)
     Switch { switch with scope; discriminant = expression scopes switch.discriminant; cases = Long_lists.map case switch.cases }
   | Try { block = tried; handler; finalizer } ->
     let handler =
@@ -135,15 +108,6 @@ and declarator (scopes : scopes) (given : Ast.declarator) : Ast.declarator =
     pattern = pattern scopes given.pattern;
   }
 
-(* One case for each expression form: long, as a dispatcher is. The left
-   spine (a binary or logical chain's left operands, a member, index or call
-   chain's receivers, a Chain's inside) is walked as the parser builds it,
-   by a loop: [down] goes to the spine's foot, keeping each node above as
-   the function that rebuilds it around its resolved left side, innermost
-   first, and the foot's resolved tree is rebuilt up through them. So a
-   chain as long as the program (200,000 `+`s) never deepens the stack;
-   every other child is resolved by recursion, its depth the parser's
-   nesting, which the parser bounds. *)
 and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
   let each = expression scopes in
   let rec down (tree : Ast.expression) (above : (Ast.expression -> Ast.expression) list) : Ast.expression =
@@ -186,7 +150,6 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
 and element (scopes : scopes) (given : Ast.element) : Ast.element =
   match given with Single tree -> Single (expression scopes tree) | Spread (tree, site) -> Spread (expression scopes tree, site)
 
-(* A function's parameters and body are read inside its own scope. *)
 and function_definition : 'name. scopes -> 'name Ast.function_shape -> 'name Ast.function_shape =
  fun scopes definition ->
   let inner, base = enter scopes definition.locals in

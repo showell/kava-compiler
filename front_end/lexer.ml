@@ -1,42 +1,25 @@
-(* The lexer: a source's text to its tokens, or the first fault. Byte
-   indices, lines, columns and depths are native ints: they count bytes of a text in memory. *)
-
 open Roc
 
 type spelling = Integer | Decimal
 
 type break = Same_line | New_line
 
-(* Where something starts in the source: its line and its column, each
-   counted from 1. *)
 type origin = Written | Desugared
 
 type source_position = { line : int; column : int; offset : int; origin : origin }
 
-(* A template's head or middle holds its text and where its `${` is (the
-   place of the substitution it opens); a whole or a tail, its text. *)
 type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string * source_position | Template_middle of string * source_position | Template_tail of string | End
 
-(* [end_offset] is the byte offset just past the token's last byte, where
-   the scan went on from: for a template head or middle, past its `${`. *)
 type token = { kind : token_kind; position : source_position; before : break; end_offset : int }
 
 type fault = { why : string; position : source_position }
 
-(* The scan so far: the byte index [at], the current line's number and the
-   index of its first byte, how many `{` are open, the `{` depth at which
-   each template substitution still open was opened (innermost first), the
-   tokens (newest first), and the break before the next token. *)
 type scan = { at : int; line : int; line_start : int; depth : int; open_templates : int list; tokens : token list; before : break }
 
 type piece = Head | Middle
 
-(* The source's byte at [index], or '\000' past its end: the scans stop on
-   it, and [tokens] refuses a source that holds one. *)
 let byte_at (src : string) (index : int) : char = if index < String.length src then src.[index] else '\000'
 
-(* The position of byte [at] on the line that starts at byte [line_start]:
-   the one home of the column rule. *)
 let position_at ~(line : int) ~(line_start : int) (at : int) : source_position = { line; column = at - line_start + 1; offset = at; origin = Written }
 
 let fault_at (scanner : scan) (why : string) : fault =
@@ -48,12 +31,8 @@ let is_name_start (c : char) : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '_'
 
 let is_name_part (c : char) : bool = is_name_start c || is_digit c
 
-(* The index of the newline that ends the line [from] is on, or the
-   source's length. *)
 let rec line_end (src : string) (from : int) : int = if from < String.length src && src.[from] <> '\n' then line_end src (from + 1) else from
 
-(* The scan past a block comment that starts at [scanner.at], its newlines
-   counted. *)
 let past_block_comment (src : string) (scanner : scan) : (scan, fault) result =
   let rec scan i line line_start before =
     if i >= String.length src then Error (fault_at scanner "a comment that never ends")
@@ -70,10 +49,6 @@ let hex_value (c : char) : int option =
   | 'A' .. 'F' -> Some (Char.code c - Char.code 'A' + 10)
   | _ -> None
 
-(* The escape whose backslash is at [at], its bytes added to [out]: the
-   index just past it, or its fault. A \x or \u escape adds its character's
-   UTF-8 bytes; any other byte after the backslash stands for itself, so
-   what [out] holds is always whole characters. *)
 let add_escape (out : Buffer.t) (src : string) (scanner : scan) (at : int) : (int, fault) result =
   let add_char c = Buffer.add_char out c; Ok (at + 2) in
   let add_character code next = Buffer.add_utf_8_uchar out (Uchar.of_int code); Ok next in
@@ -100,15 +75,10 @@ let add_escape (out : Buffer.t) (src : string) (scanner : scan) (at : int) : (in
   | '\000' -> Error (fault_at scanner "a string that never ends")
   | c -> add_char c
 
-(* The scan with one more token, which ends at byte [stop]: the scan goes
-   on from there, so a token's end and the scan's next byte are one number. *)
 let with_placed_token (scanner : scan) ~(kind : token_kind) ~(position : source_position) ~(stop : int) : scan =
   let token = { kind; position; before = scanner.before; end_offset = stop } in
   { scanner with at = stop; tokens = token :: scanner.tokens; before = Same_line }
 
-(* A template's piece, from [scanner.at] (just past its backquote or its
-   `}`) to its closing backquote or its next `${`. [start] is where the
-   piece's token starts, and where a template that never ends is faulted. *)
 let scan_template (src : string) (scanner : scan) (start : scan) (piece : piece) : (scan, fault) result =
   let out = Buffer.create 16 in
   let rec scan i line line_start =
@@ -142,8 +112,6 @@ let with_token (scanner : scan) (kind : token_kind) ~(from : int) ~(stop : int) 
   let position = position_at ~line:scanner.line ~line_start:scanner.line_start from in
   with_placed_token scanner ~kind ~position ~stop
 
-(* A `}`: the close of the innermost template substitution when it opened
-   at this depth (the template's next piece follows), else a punctuator. *)
 let scan_close_brace (src : string) (scanner : scan) : (scan, fault) result =
   match scanner.open_templates with
   | open_depth :: outer when open_depth = scanner.depth ->
@@ -153,8 +121,6 @@ let scan_close_brace (src : string) (scanner : scan) : (scan, fault) result =
     let made = with_token scanner (Punct "}") ~from:scanner.at ~stop:(scanner.at + 1) in
     Ok { made with depth = max 0 (made.depth - 1) }
 
-(* The source's text from [from] up to [stop]: names, numbers and single
-   ASCII characters, so never a cut inside a character. *)
 let text_between (src : string) (from : int) (stop : int) : string = String.sub src from (stop - from)
 
 let scan_name (src : string) (scanner : scan) : scan =
@@ -162,7 +128,6 @@ let scan_name (src : string) (scanner : scan) : scan =
   let stop = past_name scanner.at in
   with_token scanner (Name (text_between src scanner.at stop)) ~from:scanner.at ~stop
 
-(* A hexadecimal number after its `0x`. *)
 let scan_hex (src : string) (scanner : scan) : (scan, fault) result =
   let digits_start = scanner.at + 2 in
   let rec read i value = match hex_value (byte_at src i) with Some digit -> read (i + 1) ((value *. 16.0) +. float_of_int digit) | None -> (i, value) in
@@ -170,9 +135,6 @@ let scan_hex (src : string) (scanner : scan) : (scan, fault) result =
   if stop = digits_start then Error (fault_at scanner "a hexadecimal number with no digits")
   else Ok (with_token scanner (Number (value, Integer)) ~from:scanner.at ~stop)
 
-(* A number: digits, then a fraction and an exponent, each if present;
-   hexadecimal by scan_hex. Octal and binary numbers, separators, BigInts
-   and a name straight after a number are refused. *)
 let scan_number (src : string) (scanner : scan) : (scan, fault) result =
   let first = byte_at src scanner.at in
   let next = byte_at src (scanner.at + 1) in
@@ -232,8 +194,6 @@ let scan_string (src : string) (scanner : scan) (quote : char) : (scan, fault) r
   | Error fault -> Error fault
   | Ok i -> Ok (with_token scanner (Text (Buffer.contents out)) ~from:scanner.at ~stop:(i + 1))
 
-(* One step of the scan, chosen by the byte at [scanner.at] and the one
-   after it: a blank or a comment skipped, or one token. *)
 let scan_one (src : string) (scanner : scan) : (scan, fault) result =
   let at = scanner.at in
   match (byte_at src at, byte_at src (at + 1)) with
@@ -249,8 +209,6 @@ let scan_one (src : string) (scanner : scan) : (scan, fault) result =
   | c, _ when Char.code c >= 128 -> Error (fault_at scanner "unsupported: a non-ASCII character outside a string")
   | _ -> scan_punct src scanner
 
-(* A source of whole UTF-8 characters, with no NUL (byte_at's end): so
-   every text cut from it, or built by add_escape, is whole characters. *)
 let source_fault (text : string) : fault option =
   if String.contains text '\000' then Some { why = "a NUL byte in the source"; position = { line = 1; column = 1; offset = 0; origin = Written } }
   else if not (String.is_valid_utf_8 text) then Some { why = "a source that is not UTF-8"; position = { line = 1; column = 1; offset = 0; origin = Written } }
@@ -258,7 +216,6 @@ let source_fault (text : string) : fault option =
 
 let start_scan : scan = { at = 0; line = 1; line_start = 0; depth = 0; open_templates = []; tokens = []; before = New_line }
 
-(* The text's tokens, in order, the last always End; or the first fault. *)
 let tokens (text : string) : (token list, fault) result =
   let rec scan (s : scan) =
     if s.at >= String.length text then

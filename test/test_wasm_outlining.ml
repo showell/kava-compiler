@@ -1,11 +1,3 @@
-(* Outlining (wasm/lowering/outlining.ml): each rule beside its near miss,
-   held exactly. First hand-made bodies, through Outlining.outlined itself:
-   the fresh rule's edges, the branches a region may hold, the value-typed
-   block, the names, which functions run once. Then compiled plants (the
-   runs are oracles/wasm/extra's outlining-*.kava): which functions were
-   added, with their parameters and results. Its line:
-   `WASM OUTLINING: N of N cases`. *)
-
 open Wasm_backend
 open Wasm_lowering
 
@@ -23,11 +15,8 @@ let get x = Wasm_instr.Local_get (Local_index.of_int x)
 let set x = Wasm_instr.Local_set (Local_index.of_int x)
 let call f = Wasm_instr.Call (Func_index.of_int f)
 
-(* A function of [locals] i64 locals and no parameters. *)
 let lowered ?(locals = 4) body : Lower.lowered = { parameters = []; results = []; locals = List.init locals (fun _ -> Value_type.I64); body = Array.of_list body }
 
-(* What outlined made of [program] (`_start` first, at index 10; added from
-   100): each added function, `name: P in, R out`, then each line. *)
 let outlined ?(taken = []) program =
   let named = List.mapi (fun i l -> (l, if i = 0 then "_start" else Printf.sprintf "f%d" i)) program in
   let o = Outlining.outlined ~start_index:10 ~first_added:100 ~taken named in
@@ -35,7 +24,6 @@ let outlined ?(taken = []) program =
     (List.map (fun ((l : Lower.lowered), name) -> Printf.sprintf "%s: %d in, %d out" name (List.length l.parameters) (List.length l.results)) o.added
     @ o.lines)
 
-(* Each added function of [program] and the loops its body holds. *)
 let deepest_shape program =
   let named = List.mapi (fun i l -> (l, if i = 0 then "_start" else Printf.sprintf "f%d" i)) program in
   let o = Outlining.outlined ~start_index:10 ~first_added:100 ~taken:[] named in
@@ -46,14 +34,11 @@ let deepest_shape program =
          Printf.sprintf "%s: %d loop%s" name n (if n = 1 then "" else "s"))
        o.added)
 
-(* An outer loop around [region]. *)
 let around region = (Wasm_instr.Loop Empty :: region) @ [ Wasm_instr.Br 0; Wasm_instr.End ]
 
-(* A block holding a loop that holds [inside]. *)
 let nest inside = [ Wasm_instr.Block Empty; Wasm_instr.Loop Empty ] @ inside @ [ Wasm_instr.End; Wasm_instr.End ]
 
 let () =
-  (* The fresh rule. *)
   check "a set first, its get after: the local is the added function's own"
     (outlined [ lowered (around (nest [ Wasm_instr.I64_const 1L; set 0; get 0; Wasm_instr.Drop ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
@@ -87,7 +72,6 @@ let () =
   check "only read in the region: a parameter, no result"
     (outlined [ lowered (around (nest [ get 1; Wasm_instr.Drop ]) @ [ Wasm_instr.I64_const 1L; set 1 ]) ])
     "_start_outlined_1: 1 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 1 in, 0 out";
-  (* The branches. *)
   check "a branch to the region's own label: inside it"
     (outlined [ lowered (around (nest [ Wasm_instr.Br 1 ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
@@ -109,15 +93,12 @@ let () =
   check "a value-typed block holding a loop is not taken, its empty block inside it is"
     (outlined [ lowered (around ([ Wasm_instr.Block (Value I64) ] @ nest [] @ [ Wasm_instr.I64_const 1L; Wasm_instr.End; Wasm_instr.Drop ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 2 outlined as _start_outlined_1, 0 in, 0 out";
-  (* Again inside an added function. *)
   check "a three-deep nest: the round moves, and its middle loop again"
     (outlined [ lowered (around (nest (nest []))) ])
     "_start_outlined_1: 0 in, 0 out; _start_outlined_2: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out; _start_outlined_1: the block at 2 outlined as _start_outlined_2, 0 in, 0 out";
-  (* Names. *)
   check "a name taken by another code is stepped around"
     (outlined ~taken:[ "_start_outlined_1" ] [ lowered (around (nest [])) ])
     "_start_outlined_2: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_2, 0 in, 0 out";
-  (* Runs once. *)
   let nested = lowered (around (nest [])) in
   check "called once from _start, outside a loop: moved"
     (outlined [ lowered [ call 11 ]; nested ])
@@ -140,7 +121,6 @@ let () =
   check "the near miss, f2 called once by f1 alone: moved"
     (outlined [ lowered [ call 11 ]; lowered [ call 12 ]; lowered (around (nest [])) ])
     "f2_outlined_1: 0 in, 0 out; f2: the block at 1 outlined as f2_outlined_1, 0 in, 0 out";
-  (* A region in an if's arm. *)
   let one = Wasm_instr.I32_const (Wasm_i32.of_int32 1l) in
   check "a region in an if's else arm: moved"
     (outlined [ lowered (around ([ one; Wasm_instr.If Empty; Wasm_instr.Else ] @ nest [] @ [ Wasm_instr.End ])) ])
@@ -148,14 +128,12 @@ let () =
   check "a region in an if's then arm whose branch leaves the if: refused"
     (outlined [ lowered (around ([ one; Wasm_instr.If Empty ] @ nest [ Wasm_instr.Br 2 ] @ [ Wasm_instr.Else; Wasm_instr.End ])) ])
     "_start: the block at 3 refused: a branch leaves it; _start: the block at 4 refused: a branch leaves it";
-  (* A br_table's other targets. *)
   check "a br_table whose non-default target leaves the region: refused"
     (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_table ([| 2 |], 0) ])) ])
     "_start: the block at 1 refused: a branch leaves it; _start: the block at 2 refused: a branch leaves it";
   check "a br_table whose non-default target is the region's own label: moved"
     (outlined [ lowered (around (nest [ Wasm_instr.I32_const (Wasm_i32.of_int32 0l); Wasm_instr.Br_table ([| 1 |], 0) ])) ])
     "_start_outlined_1: 0 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 0 in, 0 out";
-  (* most_crossing: a block reading locals 0 to n - 1 around a nest. *)
   let reading n = List.concat (List.init n (fun x -> [ get x; Wasm_instr.Drop ])) in
   check "a region of 33 parameters: refused, its inner block moved"
     (outlined [ lowered ~locals:40 (around ([ Wasm_instr.Block Empty ] @ reading 33 @ nest [] @ [ Wasm_instr.End ])) ])
@@ -163,7 +141,6 @@ let () =
   check "a region of 32 parameters: moved"
     (outlined [ lowered ~locals:40 (around ([ Wasm_instr.Block Empty ] @ reading 32 @ nest [] @ [ Wasm_instr.End ])) ])
     "_start_outlined_1: 32 in, 0 out; _start: the block at 1 outlined as _start_outlined_1, 32 in, 0 out";
-  (* deepest: each added function searched again, to 3 levels. *)
   let rec nests k = if k = 0 then [] else nest (nests (k - 1)) in
   check "a nest 5 deep: 3 levels of added functions, the third not searched again (its 3 loops kept)"
     (deepest_shape [ lowered (around (nests 5)) ])
@@ -172,8 +149,6 @@ let () =
     (deepest_shape [ lowered (around (nests 3)) ])
     "_start_outlined_1: 1 loop; _start_outlined_2: 1 loop; _start_outlined_3: 1 loop"
 
-(* The added functions of a compiled plant, `name (P in, R out)`, in index
-   order. *)
 let added path =
   let text = In_channel.with_open_bin path In_channel.input_all in
   match Program_module.compiled ~file:(Filename.basename path) ~exports:[] ~keep:[] ~free_body:Listing text with
@@ -194,11 +169,6 @@ let added path =
 let plant name = "../test_programs/wasm/plants/" ^ name
 
 let () =
-  (* Since Unrolled_loops writes f's for-of over places once per item, the
-     bits loop's round holds no loop, so only main's round moves. *)
-  (* Site inlining (Inlining) copies count_squares into race_line at its
-     loop site, so race_line's nests move; rocco's frame runs many times
-     and moves nothing. *)
   check "squares: race_line's two nests, count_squares copied in"
     (added "../benchmark_kava_programs/squares_race.kava") "race_line_outlined_1 (5 in, 1 out), race_line_outlined_2 (5 in, 1 out)";
   check "rocco: nothing moved" (added "../benchmark_kava_programs/rocco.kava") "";

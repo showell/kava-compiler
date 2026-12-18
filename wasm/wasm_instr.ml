@@ -1,16 +1,4 @@
-(* Exactly the binary's instructions, with their immediates: branches by
-   depth (0 the innermost enclosing block, loop or if), indices raw. The
-   encoder's only input. The runtime's routines are to be written in it
-   directly; the lowering writes through Code, whose branches are by label.
-
-   A body is a flat sequence whose block, loop and if are each closed by an
-   explicit End; the End that closes the body itself is the encoder's.
-   Memory_size, Memory_grow, Memory_copy, the loads and the stores are on
-   memory 0; a load or store is a Memory_access, whose alignment can't
-   pass its operation's natural one. *)
-
 type t =
-  (* Control. *)
   | Unreachable
   | Nop
   | Block of Block_type.t
@@ -20,28 +8,22 @@ type t =
   | End
   | Br of int
   | Br_if of int
-  (* The depth for each index, and the depth for an index past them. *)
   | Br_table of int array * int
   | Return
   | Call of Func_index.t
   | Call_indirect of Type_index.t * Table_index.t
-  (* Parametric. *)
   | Drop
   | Select
-  (* Variables. *)
   | Local_get of Local_index.t
   | Local_set of Local_index.t
   | Local_tee of Local_index.t
   | Global_get of Global_index.t
   | Global_set of Global_index.t
-  (* Memory 0. Memory_copy (bulk memory) takes the destination, the source
-     and the count of bytes, on the stack in that order. *)
   | Load of Memory_access.load
   | Store of Memory_access.store
   | Memory_size
   | Memory_grow
   | Memory_copy
-  (* Constants. *)
   | I32_const of Wasm_i32.t
   | I64_const of Wasm_i64.t
   | F64_const of Wasm_f64.t

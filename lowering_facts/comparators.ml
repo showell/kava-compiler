@@ -1,30 +1,10 @@
-(* Sort comparators lifted (city's F4): each comparator written at a sort
-   called as a statement of its own, `xs.sort((a, b) => ...);`, becomes a
-   top-level function declaration of the compilers' tree, after the
-   program's statements, under a binding no other name has, and the call's
-   argument becomes that function's name. Every walk of the lowering then
-   meets a comparator as the top-level function it is: a unit of its own
-   (Call_graph, Inlining, Escapes, Liveness, Range_facts, the trap census),
-   its parameters declared, walked once and never inside the function
-   around its sort, so a comparator's locals and traps are its own. A
-   function that held only comparators no longer captures anything.
-
-   A sort anywhere else (its answer used as a value) keeps its function
-   node, which Lower_refusals refuses. One entry, lifted; the pattern of a
-   sort it lifts is the middle's Sort_comparators.written (Global_uses
-   walks the same comparators); one pattern of a lifted sort,
-   sort_comparator, which Program_facts reads. *)
-
 open Ast
 
-(* The binding of the comparator a lifted sort statement names. *)
 let sort_comparator (s : statement) =
   match s with
   | Expression (Call { callee = Member { key = "sort"; _ }; arguments = [ Single (Name (_, Local { binding; _ }, _)) ]; _ }) -> Some binding
   | _ -> None
 
-(* The highest binding past every scope of the tree: a scope's base plus
-   its count of names, a function's base plus its count of locals. *)
 let binding_bound (program : program) =
   let highest = ref 0 in
   let met base count = if Binding.to_int base >= 0 then highest := max !highest (Binding.to_int base + count) in
@@ -51,8 +31,6 @@ let holds_function statements : bool =
     statements;
   !found
 
-(* The tree with each comparator of a sort statement lifted, and the
-   comparators' declarations after its statements, in written order. *)
 let lifted (read : Kava_program.read) : Kava_program.read =
   let program = read.compilers_tree in
   let next = ref (binding_bound program) in

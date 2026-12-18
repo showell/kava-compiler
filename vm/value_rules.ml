@@ -17,33 +17,26 @@ type kind = Object_kind | Array_kind of int | Function_kind | Builtin_kind | Err
 type collection = Is_map | Is_set
 
 type uncaught_ending_result = 
-(* port-suspect 2 anonymous-union-type: named for the union uncaught_ending takes as result (Roc line 68) *)
 Uncaught of Rstr.t | Faulted of Rstr.t
 
 type builtin_constructor_error = 
-(* port-suspect 2 anonymous-union-type: named for the union builtin_constructor takes as error (Roc line 371) *)
 Not_builtin
 
 type numbered_places_error = 
-(* port-suspect 2 anonymous-union-type: named for the union numbered_places takes as error (Roc line 508) *)
 Unnumbered
 
 type at_index_error = 
-(* port-suspect 2 anonymous-union-type: named for the union at_index takes as error (Roc line 569) *)
 Out_of_range
 
 type missing_property_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record missing_property takes as argument (Roc line 895) *)
 { key : Rstr.t; site : Lexer.source_position }
 
 let max_depth : int = 10000
 
-(* The note naming line [line], " (line N)": its one home. *)
 let numbered_line_note (line : int) : Rstr.t = " (line " ^ U64.to_str line ^ ")"
 
 let line_note (site : Lexer.source_position) : Rstr.t = numbered_line_note site.line
 
-(* An instance's property: its own, else its class's method. *)
 let instance_property (store : Heap_store.t) (({ class_; properties; key } : Heap.instance_read) : Heap.instance_read) : (Heap.value, Heap.entry_value_error) result =
 (match (Heap.found_property (properties) (key)) with
 | Some (found) -> (Ok (found))
@@ -75,7 +68,6 @@ let held = (match subject with
 | Some (found) -> (Ok (found))
 | None -> (Error (Heap.Missing))))
 | Heap.Instance (
-(* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 328) *)
 class_, properties) -> (begin
 let read = ({ class_ = class_; properties = properties; key = key } : Heap.instance_read) in
 (instance_property (store) (read))
@@ -93,14 +85,8 @@ let conversion_unsupported (key : Rstr.t) : Rstr.t =
 
 let primitive_unsupported : Rstr.t = (Rstr.concat ("unsupported: an object whose `toString` and `valueOf` give no primitive,") (" where node throws \"TypeError: Cannot convert object to primitive value\""))
 
-(* The deepest an array nests inside arrays that text_of turns into text:
-   one past it is refused, not recursed into. *)
 let text_nesting_limit : int = 1000
 
-(* The arrays text_of_seen is inside of, outermost to innermost: their ids,
-   for a cycle check in O(1), and how many there are. The table is made
-   when the first array is met, so turning a number or a text into text
-   allocates none. *)
 type arrays_open = { mutable ids : (int, unit) Hashtbl.t option; mutable depth : int }
 
 let is_open (seen : arrays_open) (id : int) : bool =
@@ -117,7 +103,6 @@ let opened (seen : arrays_open) (id : int) : unit =
 let closed (seen : arrays_open) (id : int) : unit =
   match seen.ids with Some ids -> Hashtbl.remove ids id | None -> ()
 
-(* port-suspect 4 long-function: 49 lines (Roc line 259) *)
 let rec text_of_seen (store : Heap_store.t) (subject : Heap.value) (seen : arrays_open) : Rstr.t =
 (match subject with
 | Heap.Number (number) -> ((Number_text.number_text (number)))
@@ -149,7 +134,6 @@ let part = (match item with
 | Heap.Undefined -> ("")
 | _ -> ((text_of_seen (store) (item) (seen)))) in
 parts := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 283) *)
 (Rlist.append (!parts) (part));
 ()
 end);
@@ -188,7 +172,6 @@ let shown = (match value with
 (match shown with
 | Ok (text) -> (begin
 let first = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 79) *)
 (match (Rlist.first ((Rstr.split_on (text) ("\n")))) with Ok value -> value | Error _ -> (Crash.crash "ValueRules.uncaught_ending: a split has a first piece")) in
 Uncaught (("Uncaught " ^ (first) ^ ((numbered_line_note place.line))))
 end)
@@ -224,10 +207,6 @@ end))
 let error_got (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Lexer.source_position) : got =
 ({ machine = (with_error (machine) (name) (message) (site)); value = Heap.Undefined } : got)
 
-(* The callee or value as node's messages write it: the spine of names,
-   members, indexes and calls, a literal, or `(intermediate value)`; a
-   call's arguments and a function's body are never walked. Built in one
-   buffer, so a spine of k links costs O(k), not O(k^2). *)
 let rec add_source_text (buffer : Buffer.t) (expression : Ast.expression) : unit =
   let add = Buffer.add_string buffer in
   match expression with
@@ -316,9 +295,6 @@ else (begin
 (text_of (store) (subject))
 end))
 
-(* An operand of `+` as a text value: a text is itself, so appending to it
-   can write in place (Text_value.appended); anything else is
-   [added_text]'s string, with its faults. *)
 let added_text_value (store : Heap_store.t) (subject : Heap.value) : (Text_value.t, Run_status.refusal) result =
   match subject with
   | Heap.Text text -> Ok text
@@ -360,7 +336,6 @@ end)
 | Heap.Text (text) -> ((Inspect.index_of_key ((Text_value.to_string (text)))))
 | _ -> (Error (Inspect.Not_index)))
 
-(* The ordering a comparison's sign gives: negative Before, positive After. *)
 let ordering_of_sign (sign : int) : Inspect.properties_in_key_order_after_before_same =
   if sign < 0 then Inspect.Before else if sign > 0 then Inspect.After else Inspect.Same
 
@@ -368,7 +343,6 @@ let shown_value (store : Heap_store.t) (subject : Heap.value) : Rstr.t =
 (match subject with
 | Heap.Text (text) -> ((Inspect.escaped_text ((Text_value.to_string (text)))))
 | _ -> (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 451) *)
 (match (Inspect.inspect (store) (subject)) with Ok value -> value | Error _ -> (type_of (store) (subject)))))
 
 let is_nullish (subject : Heap.value) : bool =
@@ -396,8 +370,6 @@ end))
 end)
 | _ -> (Ok (Rlist.empty)))
 
-(* A copy of an array's items, O(its count): for a rule that reads them
-   all; one that reads a few reads the cell's Heap.Items. *)
 let items_of (store : Heap_store.t) (id : int) : Heap.value Rlist.t =
 (match (Heap_store.cell (store) (id)) with
 | Heap.Array (items) -> (Heap.Items.listed items)
@@ -411,7 +383,6 @@ let is_numbered (arguments : Builtin_arguments.t) (numbered : int Rlist.t) : boo
 
 let numbered_places (arguments : Builtin_arguments.t) (numbered : int Rlist.t) : Builtin_arguments.t option =
 
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 509) *)
 let exception Early_return of Builtin_arguments.t option in
 try
 begin
@@ -433,7 +404,6 @@ else (begin
 given
 end)) in
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 528) *)
 (Rlist.append (!out) (made));
 place := ((!place) + (1));
 ()
@@ -464,7 +434,6 @@ let from_end = (F64.plus ((U64.to_f64 (length))) (truncated)) in
 end)
 else (begin
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 557) *)
 (match (F64.to_u64_try (from_end)) with Ok value -> value | Error _ -> 0)
 end))
 end)
@@ -473,7 +442,6 @@ length
 end)
 else (begin
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 562) *)
 (match (F64.to_u64_try (truncated)) with Ok value -> value | Error _ -> 0)
 end))))
 end)
@@ -598,7 +566,6 @@ let arithmetic (operator : Ast.binary_operator) (x : float) (y : float) : Heap.v
 | Ast.Add -> (Heap.Number ((F64.plus (x) (y))))
 | Ast.Strict_equal -> (Heap.Boolean ((F64.is_eq (x) (y))))
 | Ast.Strict_not_equal -> (Heap.Boolean (not (F64.is_eq (x) (y))))
-(* The bitwise operators: JavaScript's 32-bit word (vm/js_word.ml). *)
 | Ast.Bit_and -> (Heap.Number ((Js_word.bit_and (x) (y))))
 | Ast.Bit_or -> (Heap.Number ((Js_word.bit_or (x) (y))))
 | Ast.Bit_exclusive_or -> (Heap.Number ((Js_word.bit_xor (x) (y))))
@@ -606,7 +573,6 @@ let arithmetic (operator : Ast.binary_operator) (x : float) (y : float) : Heap.v
 | Ast.Shift_right -> (Heap.Number ((Js_word.shift_right (x) (y))))
 | Ast.Shift_right_unsigned -> (Heap.Number ((Js_word.shift_right_unsigned (x) (y)))))
 
-(* port-suspect 4 long-function: 44 lines (Roc line 646) *)
 let binary (machine : machine) (operator : Ast.binary_operator) (left : Heap.value) (right : Heap.value) (site : Lexer.source_position) : got =
 (match operator with
 | Ast.Strict_equal -> (({ machine = machine; value = Heap.Boolean ((is_strictly_equal (left) (right))) } : got))
@@ -705,12 +671,8 @@ else (begin
 ({ machine = machine; value = Heap.Undefined } : got)
 end))
 
-(* Why a unit of a character past U+FFFF can't be read or cut alone: its
-   half would be a lone surrogate, which the VM's UTF-8 texts can't hold. *)
 let lone_surrogate_why : Rstr.t = "unsupported: half of a character past U+FFFF (a lone surrogate)"
 
-(* The text from UTF-16 unit [first] up to [last], or a refusal when either
-   cut falls between a pair's halves; [first] <= [last], both in range. *)
 let units_sliced (text : Text_value.t) ~(first : int) ~(last : int) : (Heap.value, Rstr.t) result =
   match (Text_value.byte_of_unit text first, Text_value.byte_of_unit text last) with
   | Some start_byte, Some end_byte ->
@@ -718,8 +680,6 @@ let units_sliced (text : Text_value.t) ~(first : int) ~(last : int) : (Heap.valu
     else Ok (Heap.Text (Text_value.sub text ~start_byte ~length_in_bytes:(end_byte - start_byte)))
   | _ -> Error lone_surrogate_why
 
-(* The one-unit text at a UTF-16 position, or undefined past its end; half
-   of a character past U+FFFF is refused. *)
 let char_at (machine : machine) (text : Text_value.t) (position : int) (site : Lexer.source_position) : got =
 if position >= Text_value.length_in_utf16_units text then { machine; value = Heap.Undefined }
 else
@@ -743,9 +703,7 @@ else (begin
 ({ machine = machine; value = Heap.Undefined } : got)
 end))))
 
-(* port-suspect 4 long-function: 116 lines (Roc line 907) *)
 let property (machine : machine) (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 907) *)
 object_ : Heap.value) (key : Rstr.t) (site : Lexer.source_position) : got =
 (match object_ with
 | Heap.Reference (id) -> ((match (Heap_store.cell ((machine).store) (id)) with
@@ -753,7 +711,6 @@ object_ : Heap.value) (key : Rstr.t) (site : Lexer.source_position) : got =
 | Some (found) -> ({ machine = machine; value = found } : got)
 | None -> (missing_property (machine) ~key:(key) ~site:(site))))
 | Heap.Instance (
-(* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 916) *)
 class_, properties) -> ((match (instance_property ((machine).store) (({ class_ = class_; properties = properties; key = key } : Heap.instance_read))) with
 | Ok (found) -> (({ machine = machine; value = found } : got))
 | Error (Heap.Missing) -> ((missing_property (machine) ~key:(key) ~site:(site)))))
@@ -796,7 +753,6 @@ end))
 end)))))
 | Heap.Text (text) -> (begin
 (if (Rstr.is_eq (key) ("length")) then (begin
-(* JavaScript's length, in UTF-16 code units, kept beside the text. *)
 ({ machine = machine; value = Heap.Number ((float_of_int ((Text_value.length_in_utf16_units (text))))) } : got)
 end)
 else (begin
@@ -812,14 +768,12 @@ let evaluated_3 = ((line_note (site))) in
 ("unsupported: the property `" ^ (key) ^ "` of a " ^ evaluated_2 ^ evaluated_3))))))
 
 let property_by_value (machine : machine) (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1083) *)
 object_ : Heap.value) (key : Heap.value) (site : Lexer.source_position) : got =
 (match (key_of (key)) with
 | Ok (key_value) -> ((property (machine) (object_) (key_value) (site)))
 | Error (Run_status.Unsupported (why)) -> ((fault_got (machine) (((why) ^ ((line_note (site))))))))
 
 let indexed_value (machine : machine) (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1072) *)
 object_ : Heap.value) (key : Heap.value) (site : Lexer.source_position) : got =
 (match (object_, (index_of (key))) with
 | (Heap.Reference (id), Ok (position)) -> ((match (Heap_store.cell ((machine).store) (id)) with
@@ -828,9 +782,7 @@ object_ : Heap.value) (key : Heap.value) (site : Lexer.source_position) : got =
 | (Heap.Text (text), Ok (position)) -> ((char_at (machine) (text) (position) (site)))
 | _ -> ((property_by_value (machine) (object_) (key) (site))))
 
-(* port-suspect 4 long-function: 74 lines (Roc line 1126) *)
 let with_stored (machine : machine) (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1126) *)
 object_ : Heap.value) (key : Heap.value) (value : Heap.value) (site : Lexer.source_position) : got =
 (if (not ((is_running (machine)))) then (begin
 ({ machine = machine; value = value } : got)
@@ -839,9 +791,6 @@ else (begin
 (match object_ with
 | Heap.Reference (id) -> ((match (kind_of ((machine).store) (id)) with
 | Object_kind -> ((match (key_of (key)) with
-(* Written, `__proto__` sets the object's prototype in node; the VM's
-   objects have none to set, so it refuses rather than make a plain
-   property node wouldn't. *)
 | Ok ("__proto__") -> ((fault_got (machine) (("unsupported: writing `__proto__`, which sets an object's prototype" ^ ((line_note (site)))))))
 | Ok (key_value) -> (({ machine = ({ (machine) with store = (Heap_store.with_property ((machine).store) (id) (key_value) (value)) } : machine); value = value } : got))
 | Error (Run_status.Unsupported (why)) -> ((fault_got (machine) (((why) ^ ((line_note (site)))))))))

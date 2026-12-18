@@ -1,20 +1,9 @@
-(* A module's description, plain data, which Encode writes. The imports are
-   functions alone, a table holds function references, a data segment is
-   active in memory 0 and an element segment in table 0: what a module that
-   prints from its memory and calls through a table needs. Function indices
-   count the imports first, so a module's first own function is the index
-   after its last import. A table's and a memory's limits are Limits'. *)
-
-(* A function's parameters and results, in order. *)
 type function_type = { parameters : Value_type.t list; results : Value_type.t list }
 
-(* A function the host supplies as [module_name].[name]. *)
 type function_import = { module_name : string; name : string; type_index : Type_index.t }
 
 type mutability = Constant | Mutable
 
-(* A global's initial value, a constant; its value type is the
-   constant's. *)
 type initial_value = Initial_i32 of Wasm_i32.t | Initial_i64 of Wasm_i64.t | Initial_f64 of Wasm_f64.t
 
 type global = { mutability : mutability; initial_value : initial_value }
@@ -26,12 +15,8 @@ type export_target =
 
 type export = { export_name : string; target : export_target }
 
-(* Function indices table 0 holds from [offset] when the module starts. *)
 type element_segment = { element_offset : Wasm_i32.t; functions : Func_index.t list }
 
-(* A function of the module's own: its type, its locals past its
-   parameters, its body (closed blocks; the body's own end is the
-   encoder's), and the name the name section gives it, if any. *)
 type code = {
   code_type_index : Type_index.t;
   locals : Value_type.t list;
@@ -39,7 +24,6 @@ type code = {
   code_name : string option;
 }
 
-(* Bytes memory 0 holds at [data_offset] when the module starts. *)
 type data_segment = { data_offset : Wasm_i32.t; bytes : string }
 
 type t = {
@@ -54,7 +38,6 @@ type t = {
   data_segments : data_segment list;
 }
 
-(* A module with no sections. *)
 let empty = {
   types = [];
   function_imports = [];

@@ -1,14 +1,8 @@
-(* An untyped local: its first value's type, the writes held to it, and a
-   typed value kept in an untyped place refused. Roc oracle:
-   KavaTypingLocals. *)
-
 open Known
 module State = Typing_state
 
 let numeric_shape (known : known) = match known with (Declared shape | Plain shape) when Typing_shapes.is_numeric shape -> Some shape | _ -> None
 
-(* A write's value typed for a local that starts as an integer literal:
-   [typed] walks it with the local as the literal's target. *)
 let literal_written (state : State.t) ~variable ~local ~text ~at typed =
   let outer_target = state.literal_target in
   state.literal_target <- Some variable;
@@ -37,7 +31,6 @@ let own_local_refusal state ~local ~variable ~typed ~(known : known) ~text =
 
 type written_as = Writes of string | Itself
 
-(* A value written to a local held to its type. *)
 let local_held (state : State.t) ~local ~variable ~shape ~(known : known) ~text ~written_as ~is_division ~at =
   let is_subclass : bool =
     match (known, shape) with Declared (Instance child), Kava_types.Instance ancestor -> Class_table.descends state.classes ~child ~ancestor | _ -> false
@@ -66,7 +59,6 @@ let inferred_written (state : State.t) ~local ~variable ~shape ~(known : known) 
     let typed = "is an array written with no type (" ^ Typing_shapes.written_name shape ^ ")" in
     State.refused state at (own_local_refusal state ~local ~variable ~typed ~known ~text)
 
-(* The type two values of one local agree on. *)
 let join (one : known) (other : known) : known =
   match (one, other) with
   | Unassigned, _ -> other
@@ -100,7 +92,6 @@ let kept_in_local (state : State.t) ~variable ~local ~(known : known) ~at =
       State.refused state at (Typing_texts.kept_in_local_refusal ~local ~untyped shape))
   | _ -> ()
 
-(* A typed array, record, instance, Map or Set reaching an untyped place. *)
 let kept_typed (state : State.t) ~(known : known) ~text ~place ~at =
   match known with
   | Declared shape when Typing_shapes.is_changeable shape -> State.refused state (at ()) (Typing_texts.kept_typed_refusal ~text:(text ()) shape place)

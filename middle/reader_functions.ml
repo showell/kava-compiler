@@ -1,5 +1,3 @@
-(* What a function's reading carries. Roc oracle: KavaReaderFunctions. *)
-
 module S = Reader_state
 
 type member = Plain_function | Class_constructor | Class_method
@@ -101,9 +99,6 @@ let close_body st ~(stretch : Reader_facts.stretch) (contract : Check_texts.cont
       });
   returns
 
-(* A checked body's ways out: each `return`'s value held as `result` and
-   the [exits] checks run on it, and, when the body doesn't end in a
-   `return`, the checks before its `}` at [close_offset]. *)
 let exit_edits st (returns : S.return_site list) ~exits ~close_offset ~past =
   let tokens = S.tokens st in
   let each (site : S.return_site) =
@@ -129,8 +124,6 @@ let close_block_body st (costing : costing) ~open_offset ~close_offset ~(stretch
     | None -> contract
     | Some name ->
       S.record st (fun b -> { b with declared_functions = { name; body = stretch } :: b.declared_functions });
-      (* A declared function's parameters are guarded at each call from
-         untyped code, never at its entry. *)
       (match Check_texts.edge_guards contract with
        | [] -> ()
        | guards -> S.record st (fun b -> { b with edge_guards = { function_name = name; guards } :: b.edge_guards }));
@@ -140,7 +133,6 @@ let close_block_body st (costing : costing) ~open_offset ~close_offset ~(stretch
   let exits = Check_texts.exit_checks (S.file st) contract in
   let entered = if entry = "" then [] else [ Edits.insertion open_offset (" " ^ entry) ] in
   if exits = "" then begin
-    (* A proved `ensures` names `result` too. *)
     if costing.proves_result then check_result_kept_apart st ~results_mark stretch;
     S.add_edits st ~strip_cuts:[] ~checked_edits:entered
   end

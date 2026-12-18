@@ -1,57 +1,19 @@
-(* The rules of gate 3's tree check (its driver is check_tree_invariants.ml), which needs no oracle:
-   every input under the folders given (each file whose name ends in `.js`)
-   is parsed, and the facts the front end adds for the middle
-   must hold on its tree.
-
-     check_tree_invariants.exe <folder>...
-
-   The rules, for a text the parser accepts:
-
-   - F2, function numbers: every function in the tree has a number, and
-     the numbers are distinct and run 0 to n-1, n the tree's functions;
-     and every function inside another has a lower number.
-   - F3, operator positions: the token at each Assign's and Update's
-     operator position is its operator, spelled as this check's own table
-     spells it (`+=` for Combine Add, `++` for Increment, ...).
-   - F1, origins: as check_origins below says.
-   - C1, operation keys: as check_operation_keys below says.
-   - F6, node spans: as check_spans below says.
-   - F7, binding ids: as check_bindings below says.
-   - F8, the class table: as check_classes below says.
-
-   It prints one line, `tree invariants: <inputs> inputs (<faults> parse
-   faults), <functions> functions, <operators> operators, <positions>
-   positions, <keys> operation keys, <spans> spans, <bindings> bindings, <classes> classes hold`, or the first input that breaks a
-   rule, with the rule, and exits 1. *)
-
 let read path = In_channel.with_open_bin path In_channel.input_all
 
 exception Broken of string
 
 let broken fmt = Printf.ksprintf (fun why -> raise (Broken why)) fmt
 
-(* Every node of a tree, once each, in written order: [on_expression] on
-   each expression, [on_function_start] as each function begins (its
-   parameters' defaults and body come before its [on_function]), and
-   [on_function] on each function's number. *)
 type visitor = {
   on_expression : Ast.expression -> unit;
   on_function_start : unit -> unit;
   on_function : Ast.function_number -> unit;
-  (* Every position the tree holds, with the name bound or read there, if
-     any (a Name's, a To_name's, a parameter's). *)
   on_position : string option -> Lexer.source_position -> unit;
-  (* Every parameter name, beside its position given to [on_position]. *)
   on_parameter : Ast.parameter_name -> unit;
-  (* Every pattern, before its parts. *)
   on_pattern : Ast.pattern -> unit;
-  (* Every statement, before its parts. *)
   on_statement : Ast.statement -> unit;
 }
 
-(* A visit's work, as steps: each does its node's own callbacks and gives
-   the steps of its parts, in order; [run] does them by a loop, so a chain
-   as long as the program never deepens the stack. *)
 type step = Work of (unit -> step list)
 
 let rec run (steps : step list) = match steps with [] -> () | Work work :: rest -> run (List.rev_append (List.rev (work ())) rest)
@@ -67,8 +29,6 @@ let rec expression (v : visitor) (e : Ast.expression) =
       match e with
       | Number _ | Text _ | Boolean _ | Null | Undefined -> []
       | Name (name, _, position) -> v.on_position (Some name) position; []
-      (* A template's substitution places lie inside its pieces' tokens: the
-         token invariants hold them. *)
       | Template (_, parts, _) -> Long_lists.map each parts
       | Array_lit (elements, position) -> at position; Long_lists.map (element v) elements
       | Object_lit (parts, _) ->
@@ -164,7 +124,6 @@ and statement v (s : Ast.statement) =
 
 let block v (b : Ast.block) = run (Long_lists.map (statement v) b.statements)
 
-(* This check's own spellings, so a change to the parser's shows here. *)
 let binary_spelling (operator : Ast.binary_operator) =
   match operator with
   | Add -> "+" | Subtract -> "-" | Multiply -> "*" | Divide -> "/" | Remainder -> "%" | Power -> "**"
@@ -177,8 +136,6 @@ let assignment_spelling (operator : Ast.assignment_operator) =
   | Combine binary -> binary_spelling binary ^ "="
   | Logically And -> "&&=" | Logically Or -> "||=" | Logically Nullish -> "??="
 
-(* F3: the token at each Assign's and Update's operator position is its
-   operator. Gives how many operators were checked. *)
 let check_operator_positions (tokens : Lexer.token list) (tree : Ast.program) =
   let at = Hashtbl.create 256 in
   List.iter (fun (token : Lexer.token) -> Hashtbl.replace at (token.position.line, token.position.column) token.kind) tokens;
@@ -198,7 +155,6 @@ let check_operator_positions (tokens : Lexer.token list) (tree : Ast.program) =
   block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore; on_statement = ignore } tree;
   !checked
 
-(* C1's operation kinds, this check's own. *)
 type operation = Binary_operation | Unary_operation | Step | Call | Member_read | Index_read | Array_literal | Rest_copy
 
 let operation_name operation =
@@ -206,18 +162,8 @@ let operation_name operation =
   | Binary_operation -> "a binary operation" | Unary_operation -> "a unary operation" | Step -> "a step" | Call -> "a call"
   | Member_read -> "a member read" | Index_read -> "an index read" | Array_literal -> "an array literal" | Rest_copy -> "a rest copy"
 
-(* C1: an operation's fact is keyed by (operation, offset), so no two
-   Written nodes of one operation kind share an offset. Each node's key is
-   its own position, as C1 places it: a compound assignment's or a step's
-   read of a member or an index target at that Assign's or Update's
-   position, besides its own operation. And a Desugared node is never
-   keyed: no Desugared node of an operation sits at a key a Written node of
-   that operation holds, so a lookup by key never meets a node the parser
-   made with no text of its own (F1). Gives how many keys were held. *)
 let check_operation_keys (tree : Ast.program) =
   let keys = Hashtbl.create 1024 in
-  (* The Desugared nodes' would-be keys, held to [keys] once every Written
-     node is keyed. *)
   let desugared = ref [] in
   let key operation (position : Lexer.source_position) =
     match position.origin with
@@ -257,12 +203,8 @@ let check_operation_keys (tree : Ast.program) =
     !desugared;
   Hashtbl.length keys
 
-(* F2: the numbers of [tree]'s functions are distinct and run 0 to n-1.
-   Gives n. *)
 let check_function_numbers (tree : Ast.program) =
   let numbers = ref [] in
-  (* Per function begun and not yet ended, innermost first: the numbers of
-     the functions inside it so far. *)
   let open_functions = ref [] in
   let on_function_start () = open_functions := [] :: !open_functions in
   let on_function n =
@@ -278,14 +220,6 @@ let check_function_numbers (tree : Ast.program) =
   List.iteri (fun expected n -> if n <> expected then broken "F2: the function numbers, sorted, hold %d where %d belongs (%d functions)" n expected (List.length sorted)) sorted;
   List.length sorted
 
-(* F1: where each position comes from. Every Written position starts a
-   token (by its offset); a Written parameter's token is its name; a
-   Desugared position sits at a `class`, a `super` or a `function` token
-   (the class keyword's place, a `super.m` member's or a `super(...)`
-   call's parts, or a named function expression's own name and return);
-   and a name or member key only the desugaring spells (one starting with
-   `#` or with `þ`) is Desugared. That no Desugared node is a C1 key is
-   check_operation_keys'. Gives how many positions were checked. *)
 let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
   let at = Hashtbl.create 1024 in
   List.iter (fun (token : Lexer.token) -> Hashtbl.replace at token.position.offset token.kind) tokens;
@@ -313,31 +247,14 @@ let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
   block { on_expression = (fun _ -> ()); on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position; on_parameter; on_pattern = ignore; on_statement = ignore } tree;
   !checked
 
-(* A run of tokens by their indexes, both ends counted. *)
 type token_run = { first : int; last : int }
 
-(* An expression's tokens as F6 counts a span's: [Placed] its first and
-   last token's indexes, the parentheses that wrap the node itself left out
-   (a Binary's left operand's own `(` is the Binary's first token);
-   [Unplaced] a node no position places, a literal, an object literal, or
-   a `&&`, `||`, `??` or `?:` of only such, whose tokens its parent finds
-   from the token beside it; [Unwritten] a node the class desugaring
-   built, or one holding such an operand, with no text to find. *)
 type extent = Placed of token_run | Unplaced | Unwritten
 
-(* The walk check_operand_extents makes, by a loop: [Evaluate] pushes an
-   expression's extent once its operands' are pushed, [Combine] pops its
-   operands' and pushes its own, [Drop] pops a statement's expression's,
-   and [Walk_statement] and [Walk_pattern] reach the expressions under a
-   statement or a pattern that are no operand. *)
 type extent_work = Evaluate of Ast.expression | Combine of Ast.expression | Drop | Walk_statement of Ast.statement | Walk_pattern of Ast.pattern
 
-(* A scan's items, in the order the scan meets them. *)
 type scan_item = Scan_expression of Ast.expression | Scan_operator of string
 
-(* The expressions an expression's extent is found from, in written order:
-   the extent walk evaluates exactly these before it combines them. A
-   function's body is one only when the function is a lone `return`. *)
 let operands (e : Ast.expression) : Ast.expression list =
   let target_operands (t : Ast.target) = match t with To_name _ -> [] | To_member (receiver, _) -> [ receiver ] | To_index { receiver; key; _ } -> [ receiver; key ] in
   let element_values elements = Long_lists.map (fun (element : Ast.element) -> match element with Single inner | Spread (inner, _) -> inner) elements in
@@ -360,22 +277,8 @@ let operands (e : Ast.expression) : Ast.expression list =
 
 let logical_spelling (operator : Ast.logical_operator) = match operator with And -> "&&" | Or -> "||" | Nullish -> "??"
 
-(* F6, from the operands up: every expression's extent is found from its
-   operands' extents, its own positions and the tokens alone, never from a
-   span, and each Written spanned node's span must be it: its first and
-   last operand's, wrapping parentheses included, or its own first or
-   closing token where it has one (a prefix operator, `new`, a call's `)`,
-   an index's `]`, a member's key, a postfix `++`). Each operand found from
-   a neighbour must lie against it: a Binary's left operand ends just
-   before its operator and its right starts just after. Linear: each node
-   is combined once, from its operands' extents, and each wrapping pair of
-   parentheses is taken by the one node it wraps; a loop, not the stack,
-   walks the tree. *)
 let check_operand_extents (tokens : Lexer.token array) index_starting (tree : Ast.program) =
   let count = Array.length tokens in
-  (* The bracket each bracket closes or opens (`(`, `[`, `{` and a
-     template's head against `)`, `]`, `}` and its tail), -1 for any other
-     token. *)
   let partner = Array.make count (-1) in
   let open_brackets = ref [] in
   Array.iteri
@@ -388,7 +291,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
         | [] -> ())
       | _ -> ())
     tokens;
-  (* A template's head or middle token by the substitution place it holds. *)
   let token_of_place = Hashtbl.create 64 in
   Array.iteri
     (fun i (token : Lexer.token) ->
@@ -405,9 +307,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     if i < 0 || i >= count || partner.(i) < 0 then broken "F6: %s: the token at byte %d is no bracket the tokens close" what (byte i) else partner.(i)
   in
   let expect what i kind = if not (is_at i kind) then broken "F6: %s: the token at byte %d is not the one its tree places there" what (byte i) in
-  (* A Placed run grown by the parentheses that wrap exactly it, but for
-     [own_paren], a `(` of the node holding it (a call's, around its lone
-     argument). *)
   let rec wrapped ~own_paren (run : token_run) =
     let before = run.first - 1 in
     if before >= 0 && before <> own_paren && run.last + 1 < count && tokens.(before).kind = Punct "(" && partner.(before) = run.last + 1 then
@@ -422,10 +321,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     | Boolean true, Name "true" | Boolean false, Name "false" | Null, Name "null" | Undefined, Name "undefined" -> true
     | _ -> false
   in
-  (* An Unplaced node's tokens, wrapping parentheses included, scanned from
-     [from], its first token ([forward]) or its last: each literal one
-     token, each object literal its braces, each operator its token, and
-     each parenthesis opened in the scan closed in it. *)
   let unplaced_run what (e : Ast.expression) ~from ~forward : token_run =
     let step = if forward then 1 else -1 in
     let opening = Lexer.Punct (if forward then "(" else ")") and closing = Lexer.Punct (if forward then ")" else "(") in
@@ -461,8 +356,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     if !pending <> [] then broken "F6: %s: a parenthesis at byte %d opens around a literal and never closes" what (byte (List.hd !pending));
     if forward then { first = from; last = !cursor - 1 } else { first = !cursor + 1; last = from }
   in
-  (* An operand's run, wrapping parentheses included, that must start at
-     [first] or end at [last]; None for an Unwritten one. *)
   let starting_at what (e : Ast.expression) extent ~own_paren first =
     match extent with
     | Unwritten -> None
@@ -483,20 +376,11 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
   in
   let placed first last = Placed { first; last } in
   let both one other make = match (one, other) with Some one, Some other -> make one other | _ -> Unwritten in
-  (* A target's tokens, its own parentheses left out, found from its
-     receiver's; None when the receiver has no extent of its own. *)
-  (* An index's key: the tokens between its brackets exactly. *)
   let key_between what key extent ~opening ~closing =
     match starting_at what key extent ~own_paren:(-1) (opening + 1) with
     | Some run when run.last <> closing - 1 -> broken "F6: %s: its key ends at byte %d, not just before its `]`" what (byte run.last)
     | _ -> ()
   in
-  (* A target's tokens, its own parentheses left out, found from its
-     receiver's (its operands' first). The target's written text starts at
-     [target_first] (its wrapping parentheses included) and, when known,
-     ends at [target_last]: a receiver no position places (`({}).x`) is
-     scanned from there, the pairs wrapping the whole target left out.
-     None for an Unwritten receiver. *)
   let target_run what (t : Ast.target) (operands : Ast.expression array) (extents : extent array) ~target_first ~target_last =
     let receiver_run () =
       match extents.(0) with
@@ -524,8 +408,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
           { first = receiver.first; last = closing })
         (receiver_run ())
   in
-  (* A call's arguments: none between its brackets, or the last ending just
-     before its `)` (or its trailing comma). *)
   let last_argument_held what (operands : Ast.expression array) (extents : extent array) ~opening ~closing =
     let n = Array.length operands in
     if n = 1 then (if closing <> opening + 1 then broken "F6: %s: no argument, but its `(` and `)` are bytes %d and %d" what (byte opening) (byte closing))
@@ -533,9 +415,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let last = if is_at (closing - 1) (Punct ",") then closing - 2 else closing - 1 in
       ignore (ending_at what operands.(n - 1) extents.(n - 1) ~own_paren:opening last)
   in
-  (* `?:` and a logical operator: the pieces lie in order, one operator
-     token between each two; a piece no position places is found from the
-     one beside it. *)
   let sequence what (operands : Ast.expression array) (extents : extent array) (operators : string array) =
     let k = Array.length operands in
     if Array.exists (fun extent -> extent = Unwritten) extents then Unwritten
@@ -560,9 +439,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       placed (run 0).first (run (k - 1)).last
     end
   in
-  (* A Written function's tokens from its position: `function`, its name if
-     any, its parameters and its braced body; an arrow's parameters, `=>`
-     and its body; or a method's key, parameters and body. *)
   let function_extent what position (body : (Ast.expression * extent) option) =
     let p = token_index what position in
     let parameters_close =
@@ -584,7 +460,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       | None -> broken "F6: %s at %d:%d has no body after its parameters" what position.line position.column
   in
   let where what (position : Lexer.source_position) = Printf.sprintf "%s at %d:%d" what position.line position.column in
-  (* A Written spanned node's span against its extent. *)
   let held what (position : Lexer.source_position) (span : Ast.span) extent =
     match extent with
     | Placed run ->
@@ -645,7 +520,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let p = token_index what position in
       ignore (starting 1 what ~own_paren:(-1) (p + 1));
       (match ending 0 what ~own_paren:(-1) (p - 1) with Some left -> placed left.first (p + 1) | None -> Unwritten)
-    (* `super.m`, desugared: its written text is `super`, `.` and the key. *)
     | Member { position; _ } when position.origin = Desugared && (match Hashtbl.find_opt index_starting position.offset with Some p -> is_at p (Name "super") && is_at (p + 1) (Punct ".") | None -> false) ->
       let p = token_index "a `super` member" position in
       placed p (p + 2)
@@ -823,19 +697,6 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
         values := combined_extent e operands extents :: !values)
   done
 
-(* F6: the spans of the ten nodes a trap may wrap. A Written node's span
-   starts at a token's first byte and ends at a token's end, its own
-   position inside it; the tokens between hold their brackets balanced
-   (`(`, `[`, `{` and a template's head against `)`, `]`, `}` and its
-   tail); a call's or an index's last token is its `)` or `]` (a named
-   function expression's wrapper call, its function's `}`; `new C` of a
-   class, any), a member's
-   its key, a postfix update's its `++` or `--`; and no two spans of the
-   tree cross (each pair is nested or apart). A Written node's span is
-   besides the extent check_operand_extents finds for it from its operands
-   and the tokens alone. A Desugared node's span is its position's token
-   (the class keyword, or `super`) exactly. Gives how many spans were
-   checked. *)
 let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
   let tokens = Array.of_list tokens in
   let index_starting = Hashtbl.create 1024 and index_ending = Hashtbl.create 1024 in
@@ -844,10 +705,6 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
       Hashtbl.replace index_starting token.position.offset i;
       Hashtbl.replace index_ending token.end_offset i)
     tokens;
-  (* The bracket depth after each token, [depths.(i + 1)] after token i
-     ([depths.(0)] is 0), and a table of the shallowest index over each
-     power-of-two run of them, so a span's brackets are checked in
-     constant time, not by a walk of its tokens. *)
   let count = Array.length tokens in
   let depths = Array.make (count + 1) 0 in
   Array.iteri
@@ -864,8 +721,6 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
     width := 2 * half
   done;
   let levels = Array.of_list (List.rev !levels) in
-  (* The index of the shallowest depth from [first] to [last], both counted
-     in [depths]. *)
   let shallowest first last =
     let rec level k = if 1 lsl (k + 1) <= last - first + 1 then level (k + 1) else k in
     let k = level 0 in
@@ -903,9 +758,7 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
     | Assign { position; span; _ } -> check "an Assign" position span any
     | Update { fixity = Prefix; position; span; _ } -> check "an Update" position span any
     | Update { fixity = Postfix; position; span; _ } -> check "an Update" position span (fun kind -> kind = Punct "++" || kind = Punct "--")
-    (* A named function expression's wrapper ends at the function's `}`. *)
     | Call { callee = Function _; arguments = []; position; span } -> check "a named function's wrapper" position span (closes "}")
-    (* `new C` of a class is a Call at `new`, its `()` optional. *)
     | Call { position; span; _ } when (match Hashtbl.find_opt index_starting position.offset with Some i -> tokens.(i).kind = Name "new" | None -> false) ->
       check "a class's `new`" position span any
     | Call { position; span; _ } | Optional_call { position; span; _ } -> check "a Call" position span (closes ")")
@@ -914,9 +767,6 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
     | _ -> ()
   in
   block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore; on_statement = ignore } tree;
-  (* No two cross: by start, the longer first, each must lie inside the
-     innermost span still open at its start. The open spans are a stack,
-     each inside the one below, so the closed ones leave from its top. *)
   let sorted = List.sort (fun (s1, e1, _) (s2, e2, _) -> if s1 <> s2 then compare s1 s2 else compare e2 e1) !spans in
   let rec closed_dropped open_spans start = match open_spans with (_, open_stop) :: below when open_stop <= start -> closed_dropped below start | _ -> open_spans in
   let _ =
@@ -933,18 +783,6 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
   check_operand_extents tokens index_starting tree;
   List.length sorted
 
-(* F7: binding ids. A scope stack of this check's own, beside Resolve's
-   and sharing nothing with it, walks the resolved tree: each scope it
-   opens gets a serial, and a declaration or a Local slot names a place,
-   (serial, index). The places and the binding ids must partition the
-   declarations and slots alike: one binding per place and one place per
-   binding. Besides, every id is below the program's binding_count; a
-   scope opened has a minted base (a node that opens none has no base, by
-   its type); a catch clause's scope holds its pattern's names; a slot's index names its own name in the scope
-   [hops] out; and nothing is left Unresolved. Gives the bindings held.
-   The scopes are the language's: a block's or a switch's cases' when they
-   declare a name, a function's locals, a for loop's names, a for-of's
-   (its iterable read outside), and a catch clause's when it binds. *)
 type opened_scope = { serial : int; names : string array }
 
 let check_bindings (resolved : Resolve.resolved_program) =
@@ -1097,24 +935,6 @@ let check_bindings (resolved : Resolve.resolved_program) =
   run [ block [] resolved.tree ];
   Hashtbl.length place_of_binding
 
-(* F8: the class table beside the tree. A class in the tree is a
-   declaration holding a maker (a Function of form Makes_instances); its
-   key is the maker's position's offset, the class keyword's. Every class
-   has exactly one entry there, and every entry belongs to a class. The
-   entry's name is the maker's; its maker number is the maker's; its
-   declarator positions are the declaration's, in order, each Desugared
-   at the key (the desugaring gives every declarator the keyword's
-   position, so this proves their count and origin, not which is which);
-   its constructor number names a declarator's Ordinary function taking
-   `this` first; its own methods and the class's own functions match one
-   to one: each Method function taking `this` first under a key of a
-   methods table the declaration holds is exactly one instance entry of
-   that name and number, each declarator's Ordinary function not taking
-   `this` (a static) is exactly one static entry whose desugared name is
-   the declarator's and whose number is the function's, and no entry is
-   left over; and its parent is the second class of the lineage the
-   maker's instance is made with, an entry keyed before it. Gives the
-   classes held. *)
 let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) =
   let met = Hashtbl.create 16 in
   let key_of_class_name = Hashtbl.create 16 in
@@ -1138,9 +958,6 @@ let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) 
       (fun (position : Lexer.source_position) ->
         if position.origin <> Desugared || position.offset <> key then broken "F8: %s has a declarator position at %d:%d that is not Desugared at its keyword" where position.line position.column)
       entry.declarator_positions;
-    (* The declarators' functions by number; and the class's own methods
-       as the tree has them, each by (static, name, number), a static by
-       its declarator's name: true once an entry has matched it. *)
     let declared_functions = Hashtbl.create 8 and own_in_tree = Hashtbl.create 8 in
     let own_met (static : bool) name (f : Ast.function_definition) = Hashtbl.replace own_in_tree (static, name, f.number) (ref false) in
     List.iter
@@ -1168,7 +985,6 @@ let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) 
         | Some _ -> broken "F8: %s's %s `%s` (function %d) has two entries" where what own.method_name own.method_number
         | None -> broken "F8: %s's %s `%s` (function %d) is none of the class's own %ss in the tree" where what own.method_name own.method_number what)
       entry.own_methods;
-    (* The unmatched one of least number, so the report is the same on every run. *)
     let unmatched =
       Hashtbl.fold
         (fun ((_, _, number) as own) matched least ->

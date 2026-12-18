@@ -1,9 +1,3 @@
-(* Erasing a program's `expect` statements. Roc oracle:
-   KavaOutput.roc:63-74 (`is_inside`, `erased`). *)
-
-(* Whether [edit] is inside one of [spans] (the expects' deletions, in
-   written order, apart): a binary search for the last span starting at or
-   before it. *)
 let is_inside (spans : Edits.span array) edit : bool =
   let taken = Edits.edit_span edit in
   let rec last_starting low high found =
@@ -19,9 +13,6 @@ let is_inside (spans : Edits.span array) edit : bool =
     let is_edge : bool = taken.stop = taken.start && (taken.start = span.start || taken.start = span.stop) in
     is_within && not is_edge
 
-(* Each edit is tested against the deletion's span, the expect's bytes
-   with the spaces it takes, not the expect's own: an edit in those spaces
-   would overlap the deletion. (The Roc tests the expect's own span.) *)
 let erased (facts : Reader_facts.t) edits =
   let deletions = Long_lists.map (fun expected -> Edits.deletion facts.text (Reader_facts.expect_span facts expected) Edits.Spaces_after) facts.expects in
   let deletion_table = Array.of_list deletions in

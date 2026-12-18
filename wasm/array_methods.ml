@@ -1,20 +1,6 @@
-(* The runtime's array methods city uses (city's F3): slice, a spread's
-   copy, unshift's move and a boolean[]'s lastIndexOf. Ours, not a port: no
-   Roc oracle holds their bytes; node over the strip holds what they answer
-   (test_programs/wasm/plants/array-methods.kava). A group a module gets after
-   String_methods' (Program_module), only where a code calls one; a module
-   that calls one gets String_reads' and String_methods' groups too, so each
-   routine's index is one fixed fact.
-
-   Every routine takes the array's layout as Item_layout gives it (the shift
-   of an index to its item's place, and the block's kind code), so one body
-   serves every layout; items are copied as bytes, so a string[]'s or a
-   record[]'s copy shares its items with the source, as JavaScript's does. *)
-
 open Runtime_instr
 open Numeric_op
 
-(* The routines' order in their group, and their names. *)
 let slice_routine = 0
 let extended_routine = 1
 let rotated_routine = 2
@@ -29,15 +15,10 @@ let load_length = Arrays_runtime.load_length
 let load_low_word = Arrays_runtime.load_low_word
 let store_length = store Memory_access.I64_store ~align:3 ~offset:Memory_layout.record_length_offset
 
-(* The record's address of the boxed array in local [array], into [record]. *)
 let unboxed ~array ~record = [ local_get array; num I32_wrap_i64; local_set record ]
 
-(* The low 32 bits of the record's length. *)
 let record_length record = [ local_get record; load_low_word Memory_layout.record_length_offset ]
 
-(* An f64 index made a place in 0 to [length] (an i32 local) as
-   JavaScript's slice makes it: NaN 0, truncated, a negative counted from the
-   end and held at 0, a past one held at the length; into [into]. *)
 let slice_place ~index ~length ~into =
   [ local_get index; num F64_trunc; f64_const 0.0; local_get index; local_get index; num F64_eq;
     Wasm_instr.Select; local_set index;
@@ -45,9 +26,6 @@ let slice_place ~index ~length ~into =
     local_get index; local_get length; num F64_convert_i32_u; num F64_min;
     local_get index; f64_const 0.0; num F64_lt; Wasm_instr.Select; num I32_trunc_f64_u; local_set into ]
 
-(* slice(a, start, end, shift, code): a new array of a's items from start to
-   end (each made a place as slice_place makes it; none when end is at or before
-   start), its block of the kind code, the items copied. *)
 let slice_instructions ~new_array =
   let array = 0 and start = 1 and end_local = 2 and shift = 3 and code = 4 in
   let record = 5 and length = 6 and from = 7 and to_ = 8 and made = 9 in
@@ -64,9 +42,6 @@ let slice_instructions ~new_array =
     [ local_get made ];
   ]
 
-(* extended(a, b, shift): b's items appended to a's (a spread's copy): a's
-   room reserved for them (Arrays' reserve), the items copied, a's length
-   raised. a is never b (a is the literal's new array). *)
 let extended_instructions ~reserve =
   let array = 0 and other = 1 and shift = 2 and record = 3 and other_record = 4 and length = 5 and added = 6 in
   instructions [
@@ -82,8 +57,6 @@ let extended_instructions ~reserve =
     [ local_get record; local_get length; local_get added; num I32_add; num I64_extend_i32_u; store_length ];
   ]
 
-(* rotated(a, shift): a's last item moved to its front and every other up
-   one: unshift's second half, after a push of the new item. *)
 let rotated_instructions =
   let array = 0 and shift = 1 and record = 2 and length = 3 and items = 4 and last = 5 in
   let size = 6 and word = 7 in
@@ -94,7 +67,6 @@ let rotated_instructions =
     [ local_get record; load_items; local_set items; i32_const 1; local_get shift; num I32_shl; local_set size;
       local_get items; local_get length; i32_const 1; num I32_sub; local_get shift; num I32_shl; num I32_add;
       local_set last ];
-    (* The last item kept: 8 bytes, or 1 for a byte's layout. *)
     [ local_get shift; if_; local_get last; load Memory_access.I64_load ~align:3 ~offset:0; local_set word;
       Wasm_instr.Else; local_get last; load Memory_access.I32_load8_u ~align:0 ~offset:0; num I64_extend_i32_u;
       local_set word; Wasm_instr.End ];
@@ -105,8 +77,6 @@ let rotated_instructions =
       Wasm_instr.End ];
   ]
 
-(* byte_last_index(a, x): the last place of a boolean[]'s items whose byte
-   is x (0 or 1, JavaScript's === of booleans), else -1. *)
 let byte_last_index_instructions =
   let array = 0 and sought = 1 and record = 2 and place = 3 and items = 4 in
   instructions [
@@ -120,7 +90,6 @@ let byte_last_index_instructions =
       Wasm_instr.End; Wasm_instr.End; i64_const (-1L) ];
   ]
 
-(* The group, in its order, given Arrays' new and reserve's function indexes. *)
 let routines ~new_array ~reserve : Runtime_routine.t array =
   let i32s n = List.init n (fun _ -> Value_type.I32) in
   let routine parameters results locals body : Runtime_routine.t = { signature = { parameters; results }; locals; body } in

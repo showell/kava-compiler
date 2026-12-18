@@ -1,10 +1,3 @@
-(* Hand-written. The `kava-proved 1` oracle's printer for a program the
-   hand middle reads (this printer is the format's home): whether typing judges it, then what typing proved, its traps in
-   met order and its tables sorted by line, column and node word. The one
-   place the hand types are bent back into the Roc's text: a site's
-   operation prints as the bytecode's node word, a signature with no name
-   as "", a result or parameter with no type as `Unknown`. *)
-
 open Middle
 
 let place (position : Lexer.source_position) = Printf.sprintf "%d\t%d" position.line position.column
@@ -21,7 +14,6 @@ let compound_text : Trap.compound_operator -> string = function
   | Multiply_assign -> "*="
   | Remainder_assign -> "%="
 
-(* A trap's kind and its last field, its integer type or `-`. *)
 let trap_text (trap : Trap.t) =
   let kind, last =
     match trap.operation with
@@ -70,7 +62,6 @@ let signature_text (signature : Typing_facts.signature) =
 
 let by_place (one : Lexer.source_position) (other : Lexer.source_position) = compare (one.line, one.column) (other.line, other.column)
 
-(* A section: its heading and count, then each item numbered. *)
 let section out heading item items =
   Printf.bprintf out "%s\t%d\n" heading (List.length items);
   List.iteri (fun index text -> Printf.bprintf out "%s\t%d\t%s\n" item index text) items
@@ -80,8 +71,6 @@ let lines ~is_judged ~(declared_fields : Lexer.source_position list) (proved : T
   let out = Buffer.create 1024 in
   Printf.bprintf out "judged\t%s\n" (Reader_lines.bool_text is_judged);
   section out "traps" "trap" (Long_lists.map trap_text proved.traps);
-  (* Every declared field, as the oracle lists them: the reader's, since
-     typing keeps only the first, its one reader's (D7). *)
   (match (declared_fields, facts.first_declared_field) with
    | first :: _, Some kept when first.offset <> kept.offset -> invalid_arg "proved_lines: typing's first declared field is not the reader's"
    | _ -> ());

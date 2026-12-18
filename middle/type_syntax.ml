@@ -1,6 +1,3 @@
-(* Reading a written type from the tokens. Roc oracle: KavaTypes.shape_at
-   and the readers under it. *)
-
 open Kava_types
 
 type reading = { shape : shape; next : Tokens.index }
@@ -24,7 +21,6 @@ let named_shape = function
   | "bigint" -> Big
   | word -> Instance word
 
-(* A string literal's text at [at]: a type only as a union variant's tag. *)
 let tag_literal_at tokens at = match kind_at tokens at with Lexer.Text text -> Some text | _ -> None
 
 let literal_type_refusal =
@@ -32,12 +28,6 @@ let literal_type_refusal =
     [ "a string literal is a type only as a union variant's `tag`, written first, in a type alias:";
       "`type Fit = { tag: \"NoRoom\" } | { tag: \"Prefix\", len: i64 };`" ]
 
-(* A type and how many `>` of the token at its [next] its own closes took:
-   a `>>` (or `>>>`) closes two (or three) type lists at once, the
-   innermost taking the first `>`, so a list it closes only in part owes
-   the rest to the lists around it (Steve 12-17: printed types paste back,
-   and TypeScript's `Map<K, Set<T>>` reads). Only a Map's value or a Set's
-   item can end owing; shape_at refuses one left owing. *)
 let rec owing_at tokens at =
   let after_word = match kind_at tokens at with Lexer.Name ("own" | "lent") -> Tokens.next at | _ -> at in
   let* primary, owed = primary_at tokens after_word in
@@ -73,9 +63,6 @@ and primary_at tokens at =
   | Lexer.Text _ -> refused at literal_type_refusal
   | _ -> refused at "expected a type"
 
-(* A Map's key type or a Set's item type: a string or an integer, written
-   out. A name is refused as it is read, before the aliases resolve, so its
-   text fits both an alias of a string and a class. *)
 and key_at tokens at =
   let* read = shape_at tokens at in
   match read.shape with
@@ -91,16 +78,12 @@ and key_at tokens at =
          [ "a Map's key or a Set's item is a string, an i32 or an i64,"; "not " ^ spelling other ^ ":";
            "a number may be NaN or -0, and an object is keyed by its identity:"; "key by a string or an integer id" ])
 
-(* A Map's or a Set's close, at the token [at], of which the lists inside
-   took [owed] `>`: past it when this takes its last `>`, else still at it,
-   owing one more. *)
 and closed_at tokens at ~owed =
   match kind_at tokens at with
   | Lexer.Punct (">" | ">>" | ">>>" as closers) ->
     if owed + 1 = String.length closers then Ok (Tokens.next at, 0) else Ok (at, owed + 1)
   | _ -> refused at "expected `>` to close a Map's or a Set's type"
 
-(* A record's fields, from the token after its `{`, in written order. *)
 and record_at tokens at =
   let rec fields written at =
     if is_punct tokens at "}" then Ok { shape = Record (List.rev written); next = Tokens.next at }
@@ -119,20 +102,13 @@ and record_at tokens at =
   in
   fields [] at
 
-
-(* Whether a union variant starts at [at]: `{ tag: "..."`. *)
 let is_variant_start tokens at : bool =
   is_punct tokens at "{"
   && (match kind_at tokens (Tokens.next at) with Lexer.Name "tag" -> true | _ -> false)
   && is_punct tokens (Tokens.plus at 2) ":"
   && tag_literal_at tokens (Tokens.plus at 3) <> None
 
-(* A union's variants from the `{` of its first, each `{ tag: "t", f: T, ... }`,
-   joined by `|`; the payload's types are read as written and resolved by
-   Type_aliases, which holds them to scalars. *)
 let union_at tokens at ~name =
-  (* The tags written so far, in a table: not a scan of the variants at
-     each variant. *)
   let tags = Hashtbl.create 8 in
   let rec variants written_newest_first at =
     let tag = match tag_literal_at tokens (Tokens.plus at 3) with Some tag -> tag | None -> "" in

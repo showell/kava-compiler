@@ -1,35 +1,23 @@
 open Roc
 
 type cell_environment = 
-(* port-suspect 2 anonymous-record-type: named for the record Cell's Environment holds (Roc line 167) *)
 { code : int; boxes : int Rlist.t }
 
 type value = Number of float | Text of Text_value.t | Boolean of bool | Null | Undefined | Reference of int
 
 type held_standing = 
-(* port-suspect 2 anonymous-record-type: named for the record Held's Standing holds (Roc line 244) *)
 { key : value; value : value }
 
 type property = { key : Rstr.t; value : value }
 
-(* An object's own properties, in the order each key was first written
-   (Inspect.properties_in_key_order puts the integer keys first at
-   enumeration), with an index from key to slot once there are more than
-   [scan_limit], so a read, a write or a key test is O(1) at any size.
-   Mutable and owned by one cell: written in place, and never shared
-   between cells, since every maker below builds a new one. *)
 module Properties : sig
   type t
   val created : unit -> t
   val of_list : property Rlist.t -> t
-  (* Each property written in order, so a later key's value wins and keeps
-     the first one's place. *)
   val found : t -> Rstr.t -> value option
   val written : t -> Rstr.t -> value -> unit
-  (* The key's value replaced in its place, or the key added last. *)
   val is_empty : t -> bool
   val listed : t -> property Rlist.t
-  (* In the order the keys were first written: a copy, O(the count). *)
   val fold_values : t -> 'a -> ('a -> value -> 'a) -> 'a
 end = struct
   module Slots = Hashtbl.Make (struct
@@ -40,18 +28,13 @@ end = struct
 
   type t = { mutable keys : string array; mutable values : value array; mutable count : int; mutable index : int Slots.t option }
 
-  (* A scan of this many keys costs about what a hash costs, so a small
-     object keeps no index. *)
   let scan_limit = 8
 
   let created () : t = { keys = [||]; values = [||]; count = 0; index = None }
 
-  (* The key's slot in keys.(at .. count - 1), or -1: a function of its
-     own, not a closure, so a scan allocates nothing. *)
   let rec scanned (keys : string array) (count : int) (key : string) (at : int) : int =
     if at = count then -1 else if String.equal keys.(at) key then at else scanned keys count key (at + 1)
 
-  (* The key's slot, or -1. *)
   let slot_of (properties : t) (key : string) : int =
     match properties.index with
     | Some index -> (match Slots.find_opt index key with Some slot -> slot | None -> -1)
@@ -108,31 +91,17 @@ end = struct
     from 0 init
 end
 
-(* An array's items: a growable array written in place, so a write, a
-   push or a pop is O(1) amortized and a read allocates nothing. Owned by
-   one cell and never shared between cells: every maker copies (of_list),
-   and every reader that keeps items past a write or a callback takes a
-   copy (listed), so no one sees another's later writes by accident. *)
 module Items : sig
   type t
   val of_list : value Rlist.t -> t
-  (* A copy of the list's values. *)
   val count : t -> int
   val value_at : t -> int -> value
-  (* The item at a position, Undefined outside [0, count). *)
   val listed : t -> value Rlist.t
-  (* A copy of every item, in order: O(the count). *)
   val listed_range : t -> start:int -> len:int -> value Rlist.t
-  (* A copy of the items from start, at most len of them (Rlist.sublist's
-     clipping): O(what it gives). *)
   val written : t -> int -> value -> unit
-  (* The item at a position in [0, count] replaced, or appended at count;
-     crashes past count. *)
   val pushed : t -> value Rlist.t -> unit
   val last_dropped : t -> unit
-  (* The last item dropped; none on an empty array. *)
   val replaced : t -> value Rlist.t -> unit
-  (* Every item replaced by the list's, in place. *)
   val iter : t -> (value -> unit) -> unit
 end = struct
   type t = { mutable values : value array; mutable count : int }
@@ -224,17 +193,14 @@ type table = { entries : entry Rlist.t; places : (Rstr.t, int) Rdict.t; size : i
 
 type cell = Object of Properties.t | Instance of class_ * Properties.t | Array of Items.t | Fun of closure | Builtin of native * Properties.t | Namespace of Rstr.t * Properties.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
 
-(* An array cell holding a copy of the values. *)
 let array_of (values : value Rlist.t) : cell = Array (Items.of_list values)
 
 type instance_read = { class_ : class_; properties : Properties.t; key : Rstr.t }
 
 type entry_value_error = 
-(* port-suspect 2 anonymous-union-type: named for the union entry_value takes as error (Roc line 288) *)
 Missing
 
 type entry_from_result = 
-(* port-suspect 2 anonymous-union-type: named for the union entry_from takes as result (Roc line 383) *)
 Met of entry | None_left
 
 let error_name_text (name : error_name) : Rstr.t =
@@ -258,8 +224,6 @@ end)
 else (begin
 ("n" ^ ((Number_text.number_text (number))))
 end)))))
-(* A key's identity is a string the table compares and keeps, so a stored
-   text is copied here: O(the key), the order of the key's own compare. *)
 | Text (text) -> (("s" ^ (Text_value.to_string (text))))
 | Boolean (truth) -> ((if truth then (begin
 "t"
@@ -293,7 +257,6 @@ begin
 let identity = (identity_of (key)) in
 (match (Rdict.get (places) (identity)) with
 | Ok (place) -> (({ entries = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 306) *)
 (match (Rlist.update (entries) (place) ((fun entry ->
 (entry_with_value (entry) (value))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.table_with: a place names an entry")); places = places; size = size; next_ordinal = next_ordinal } : table))
 | Error (Key_not_found) -> (begin
@@ -313,12 +276,10 @@ let moved' = ref (Rlist.empty) in
 Rlist.iter (entries) (fun entry ->
 begin
 moved' := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 362) *)
 (Rlist.append (!moved') ((Rlist.len (!kept))));
 (match (entry).held with
 | Standing (_) -> (begin
 kept := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 365) *)
 (Rlist.append (!kept) (entry));
 ()
 end)
@@ -327,7 +288,6 @@ end);
 let moved = !moved' in
 ({ entries = !kept; places = (Rdict.map (places) ((fun _ place ->
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 373) *)
 (match (Rlist.get (moved) (place)) with Ok value -> value | Error _ -> (Crash.crash "Heap.compacted: a place names an entry"))))); size = size; next_ordinal = next_ordinal } : table)
 end
 
@@ -337,15 +297,12 @@ let identity = (identity_of (key)) in
 (match (Rdict.get (places) (identity)) with
 | Ok (place) -> (begin
 let marked = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 342) *)
 (match (Rlist.update (entries) (place) ((fun ({ ordinal = ordinal; held = _; _ } : entry) ->
 ({ ordinal = ordinal; held = Gone } : entry)))) with Ok value -> value | Error _ -> (Crash.crash "Heap.table_without: a place names an entry")) in
 let left = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 343) *)
 (U64.minus (size) (1)) in
 let remaining = (Rdict.remove (places) (identity)) in
 (if (U64.is_gt (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 345) *)
 (U64.minus ((Rlist.len (marked))) (left))) (left)) then (begin
 (compacted ~entries:(marked) ~places:(remaining) ~size:(left) ~next_ordinal:(next_ordinal))
 end)
@@ -392,7 +349,6 @@ let cell_with_table (cell : cell) (write : (table -> table)) : cell =
 | Set_of table -> Set_of (write table)
 | _ -> ((Crash.crash "Heap.cell_with_table: the interpreter writes entries only to a Map or a Set")))
 
-(* port-suspect 4 long-function: 64 lines (Roc line 458) *)
 let native_name (native : native) : Rstr.t =
 (match native with
 | Log -> ("log")
@@ -456,11 +412,7 @@ let native_name (native : native) : Rstr.t =
 | Make_map -> ("Map")
 | Make_set -> ("Set"))
 
-(* The value under [key], or None when no property has it: one lookup in
-   the properties' index (Properties.found). *)
 let found_property (properties : Properties.t) (key : Rstr.t) : value option = Properties.found properties key
 
 let property_value (properties : Properties.t) (key : Rstr.t) : value =
 (match (found_property (properties) (key)) with Some value -> value | None -> Undefined)
-
-

@@ -1,27 +1,3 @@
-(* A read kava program to a wasm module's bytes (the wasm design's 3.1):
-   Lower_refusals' check, then Lower over `_start` (the top-level program)
-   and each top-level function, then the runtime block after them, as
-   Runtime numbers it.
-
-   The module: imports wasi_snapshot_preview1's functions as
-   Module_imports gives them (fd_write and proc_exit, then args_sizes_get
-   and args_get in a module with no exports), so every index is one fixed
-   fact of whether the module has exports (no pre-pass, no renumbering; an
-   unused import costs a few bytes); `_start` is the function just past
-   them, the top-level functions follow in written order (a sort's
-   comparator, lifted by Comparators, after them), then each comparator's
-   two sort routines (Sort_runtime), then Runtime.count routines from the
-   block's first, then Arguments' two
-   (each a stub where unused), then the frees' group (Frees_runtime, each
-   a stub where unused), then String_reads' group where a code calls one,
-   then Lower_exports' wrappers. Memory 0 holds the text constants
-   from Memory_layout.data_start, then the runtime's area, 8-aligned.
-   Global 0 is the heap's next address (the runtime's), global 1
-   process.argv's array once made, the program's top-level bindings from
-   2. Exports: `main` and `_start` (one function), `memory`, then each
-   name the caller gave (Lower_exports) and `heap` (global 0), as the
-   Roc's js-to-wasm exports them. *)
-
 open Wasm_module
 
 let aligned_8 n = (n + 7) land lnot 7
@@ -32,8 +8,6 @@ let zero_of_kind (kind : Value_kind.t) =
   | Integer | Text | Array _ | Object _ | Map _ | Set _ -> Initial_i64 0L
   | Boolean -> Initial_i32 (Wasm_i32.of_int32 0l)
 
-(* The module, with its trap census's counts (Lower_traps) and the exports
-   whose integer answer crosses as an f64 (Lower_exports' wrappers). *)
 let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : (Wasm_module.t * Trap_census.counts * string list, Lower_refusals.refusal) result =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports ~keep read in
@@ -45,8 +19,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
   with
   | Error refusal -> Error refusal
   | Ok trapped_appends ->
-      (* The escape facts only where values are freed: a module with exports
-         frees nothing (below). *)
       let values = Value_records.of_program read facts in
       let frees : Lower.frees option =
         if exported then None
@@ -65,8 +37,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
         Wasm_inlining.decided facts read.compilers_tree ~values ~frees:(Option.map (fun (f : Lower.frees) -> (f.escapes, f.passes, f.scalars)) frees)
           ~owner_functions:(match frees with Some f -> Owned_frees.owner_functions f.owned | None -> [])
       in
-      (* The checks' facts (Proved_checks, every backend's one entry), over
-         the program's one call graph, Inlining's. *)
       let { Proved_checks.arrays; ranges; products = _; census } = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
       let unrolled =
         Unrolled_loops.of_program ~arrays ~inlining
@@ -77,9 +47,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
       let shared = Lower.shared_of_facts facts ~census ~frees ~inlining ~unrolled ~values ~wrapped ~trapped_appends in
       let start = Lower.start shared read.compilers_tree in
       let functions = Long_lists.mapi (fun order f -> Lower.top_function shared ~order f) facts.function_order in
-      (* Each comparator's two sort routines (Sort_runtime), just past the
-         functions, among the program's codes, so Outlining reads their
-         calls of the comparators. *)
       let sort_codes =
         Long_lists.concat_map
           (fun binding ->
@@ -89,7 +56,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
               | Some kind :: _ -> Kind_value_type.of_kind kind
               | _ -> invalid_arg "Program_module: a comparator with no item kind"
             in
-            (* The items as the array holds them (Item_layout). *)
             let stored =
               match Option.bind (Program_facts.Binding_table.find_opt facts.comparator_parameters (Binding.nth f.definition.base 0)) Item_layout.of_item with
               | Some (Doubles | Integer_doubles) -> Value_type.F64
@@ -118,13 +84,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
       let names =
         Lower_exports.start_name :: Long_lists.map (fun (f : Program_facts.top_function) -> f.definition.name) facts.function_order
       in
-      (* The boundary's wrappers, after every other code: lowered here,
-         before the constants and the runtime's calls are read, since an i32
-         parameter's check adds its text and calls the trap routine. *)
-      (* A module calling a Maps routine carries the groups before it,
-         String_reads', String_methods' and Array_methods' (each routine a
-         stub where none calls it), so the Maps group's index is fixed while
-         the codes are lowered (Lower.maps_first). *)
       let maps_present : bool = Array.exists Fun.id shared.maps_called in
       let array_methods_present : bool = shared.array_methods_called || maps_present in
       let methods_present : bool = shared.methods_called || array_methods_present in
@@ -139,9 +98,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
       let boundary = Lower_exports.boundary shared ~file facts ~start_index:shared.start_index ~functions ~first_wrapper in
       let counts = Trap_census.counted census in
       let first = shared.runtime_first in
-      (* The owned plans' table (Owned_release's header says its words), among
-         the constants, 4-aligned: each plan's descriptor address, then the
-         descriptors, every plan the lowering met. *)
       let plan_table =
         if not shared.owned_release then 0
         else begin
@@ -161,23 +117,9 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
       in
       let area = aligned_8 (Memory_layout.data_start + Buffer.length shared.constants) in
       let calls = Hashtbl.fold (fun index () calls -> index :: calls) shared.runtime_calls [] in
-      (* A module that calls a string, array or object routine has the
-         heap: Strings' routines, the free lists and the scratch string in
-         the area, the heap's global from the area's end. In a module with
-         no exports, an array's or an object's growth frees the block it
-         leaves, as the Roc's does (the W6 plan's Q1), and the program's
-         values are released where Lower proves them dead (Escapes, the
-         design's 3.7). A module with exports frees nothing (the Roc's
-         Lower.roc:454): the free lists live in the runtime's area, below
-         the heap mark the page sets back to before each call, so a block
-         freed during a call would sit on a list above the mark, the next
-         call's bump would hand out its bytes, and the list would hand them
-         out again: two live values in one block. The page also keeps a
-         view of its buffer's items across calls. *)
       let uses : Arguments_runtime.uses = { arguments = shared.arguments_called; numbers = shared.number_text_at <> None } in
       let heap = uses.arguments || shared.reads_called || List.exists (fun index -> index >= first && index < first + Runtime.own_offset) calls in
       let block = Runtime.block ~first ~area ~heap ~frees:(not exported) ~free_body ~calls:(List.sort compare calls) in
-      (* Each function type interned once, in first-met order. *)
       let type_indexes = Hashtbl.create 16 in
       let types = ref [] in
       let type_index (signature : function_type) =
@@ -207,8 +149,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
             { code_type_index = type_index routine.signature; locals = routine.locals;
               body = Array.of_list routine.body; code_name = Some Runtime.routine_names.(offset) })
       in
-      (* Arguments' two, after the block, in every module: each its body
-         where the program uses it, else its stub. *)
       let arguments_codes =
         Long_lists.mapi
           (fun index chosen ->
@@ -220,10 +160,7 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
           (Runtime.arguments ~first ~uses:{ arguments = true; numbers = true } ~sizes_import:Module_imports.sizes_import ~values_import:Module_imports.values_import
              ~global:Lower.arguments_global ~number_text_at:(Option.value ~default:0 shared.number_text_at))
       in
-      (* Owned_release drops counted strings through text_dropped. *)
       if shared.owned_release then shared.frees_called.(Frees_runtime.text_dropped_routine) <- true;
-      (* The frees' group (Frees_runtime), after Arguments', in every
-         module: each its body where a code calls it, else its stub. *)
       let frees_codes =
         Array.to_list
           (Array.mapi
@@ -236,8 +173,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
                 ~table:(area + Memory_layout.free_lists_offset ~table_kept:block.flags.number_text_kept)
                 ~heap:Runtime.heap_global ~heap_start:(area + block.area_length) ~free_body))
       in
-      (* Owned_release's group, after the frees', in a module with an owner
-         or a slot's block that holds counted strings; it drops strings. *)
       let release_codes =
         if not shared.owned_release then []
         else
@@ -250,8 +185,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
                   ~text_dropped:(Lower.frees_first shared + Frees_runtime.text_dropped_routine) ~table:plan_table))
       in
       let frees_codes = Long_lists.append frees_codes release_codes in
-      (* String_reads' group, after the frees', where a code calls one or a
-         later group's routine (then each a stub unless a code calls a read). *)
       let read_codes =
         if not reads_present then []
         else
@@ -263,8 +196,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
                    body = Array.of_list routine.body; code_name = Some String_reads.names.(index) })
                (Runtime.reads ~first))
       in
-      (* String_methods' group, after String_reads' (which a module calling
-         one gets too), where a code calls one or a later group's routine (then each a stub). *)
       let method_codes =
         if not methods_present then []
         else
@@ -279,8 +210,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
                   ~new_array:(first + Runtime.arrays_offset + Runtime.new_array_routine)
                   ~value_push:(first + Runtime.arrays_offset + Runtime.value_push_routine)))
       in
-      (* Array_methods' group, after String_methods' (which a module calling
-         one gets too), where a code calls one or a Maps routine (then each a stub). *)
       let array_method_codes =
         if not array_methods_present then []
         else
@@ -293,9 +222,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
                (Array_methods.routines ~new_array:(first + Runtime.arrays_offset + Runtime.new_array_routine)
                   ~reserve:(first + Runtime.arrays_offset + Runtime.reserve_routine)))
       in
-      (* The Maps group, after Array_methods', where a code calls one: each
-         routine its body where a code or another of the group calls it
-         (Maps_runtime.reached), else its stub. *)
       let map_codes =
         if not maps_present then []
         else
@@ -324,9 +250,6 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
               locals = lowered.locals; body = lowered.body; code_name = Some (name ^ "_exported") })
           boundary.wrappers
       in
-      (* Outlining (q198), in a module with no exports: each loop nest of a
-         function that runs once moved into a function of its own, after
-         every other code, so no index moves. *)
       let lowered_codes, added_codes =
         if exported then (lowered_codes, [])
         else
@@ -363,21 +286,13 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
                   bytes = Runtime.area_bytes ~heap ~table_kept:block.flags.number_text_kept } ];
         }, counts, boundary.integer_answers)
 
-(* What compiling a program's text gives: the module's bytes with its
-   census and the count of the traps inside its expects (which the census
-   doesn't hold: expects aren't compiled), with the module itself (the
-   compare reads its export section), kava's refusal (its text), or
-   the lowering's "not compiled yet". [free_body] is the one place a
-   module's free is chosen: Listing for every module a user gets, Poisoning
-   for the compare's second build of the corpus, which must print the same
-   (the wasm design's F7: a use after a free reads 0xFF bytes there). *)
 type compiled_module = {
   wasm : Wasm_module.t;
   bytes : string;
   census : Trap_census.counts;
   expect_traps : int;
-  integer_answers : string list;  (* the exports whose integer answer crosses as an f64 *)
-  read : Kava_program.read;  (* kava's read of the text, for a second build of it (Poisoning) *)
+  integer_answers : string list;
+  read : Kava_program.read;
 }
 
 type outcome = Compiled of compiled_module | Kava_refused of string | Lowering_refused of Lower_refusals.refusal
@@ -392,12 +307,6 @@ let compiled ~file ~exports ~keep ~free_body text =
           Compiled { wasm = m; bytes = Encode.module_bytes m; census; expect_traps = List.length read.expect_traps; integer_answers; read }
       | Error refusal -> Lowering_refused refusal)
 
-(* The analyses' facts of a program the lowering accepts (its refusals and
-   the export boundary's checks passed), for the review dump and the unit
-   plants: the program read, its facts and its escape facts; or the text
-   of what stopped it. The page contract (Lower_exports.page_checked,
-   which module_of_read holds a module with exports to) is left out, so a
-   plant can read its verdict apart. *)
 let analysed ~file ~exports ~keep text =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) -> Error ("kava refused: " ^ refusal.why)

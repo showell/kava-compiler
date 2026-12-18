@@ -1,12 +1,6 @@
-(* The typing walk's leaves: a literal, a name read, an item read, and an
-   array written out of integer literals. Roc oracle: KavaTypingReads. *)
-
 open Known
 module State = Typing_state
 
-(* An item read `xs[i]`: a typed array of scalars read at an integer gives
-   its item, with a bounds trap, and so does one inside an item loan
-   ([is_loan]), whatever its items. *)
 let item_read (state : State.t) ~code ~(object_known : known) ~key ~(key_known : known) ~at ~span ~is_loan =
   let key_type =
     match key_known with
@@ -30,8 +24,6 @@ let item_read (state : State.t) ~code ~(object_known : known) ~key ~(key_known :
 
 type agreed = Agreed of Kava_types.shape | Literals_alone | Disagreed
 
-(* The scalar type the items of an array written with no typed place agree
-   on, given what the walk found each to be. *)
 let agreed_item (items : Ast.element list) (given : known list) =
   let rec agree agreed literals items given =
     match (items, given) with
@@ -53,8 +45,6 @@ let agreed_item (items : Ast.element list) (given : known list) =
   in
   agree None [] items given
 
-(* A number literal with the type its place wants, kept at [at], the
-   literal's token (State.add_literal_shape). *)
 let rec literal (state : State.t) ~at ~value ~(spelling : Lexer.spelling) ~(want : want) =
   let known = literal_known state ~value ~spelling ~want in
   State.add_literal_shape state at known;
@@ -112,6 +102,4 @@ let name_read (state : State.t) ~local ~(slot : Ast.slot) ~at ~want =
   | Global _ -> unknown (Named local) Builtin
   | Unresolved | Undeclared -> unknown (Named local) Declared_nowhere
 
-(* A side of `&&`, `||`, `??` or `?:` that is unknown, named by its text
-   when its reason names none. *)
 let side_unknown code ~subject ~why = match subject with Unnamed -> unknown (Written code) why | _ -> unknown subject why

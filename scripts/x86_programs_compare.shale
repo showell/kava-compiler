@@ -19,11 +19,11 @@
 -- run names no signal's number). It prints
 -- `X86 RUNS: r of T run and match; k refused not compiled yet; d differ`
 -- and fails on any difference (each program is compiled with a 1 GiB heap
--- as the poison check build, compare_x86_programs.ml's header, so a run
+-- as the poison check build, so a run
 -- that stops at the heap's cap, or meets a freed string, differs). The
 -- compiling half also holds each
 -- compiled program's trap census to wasm's build of it and counts its
--- stubs' branches (`X86 CENSUS: ...`, compare_x86_programs.ml's header),
+-- stubs' branches (`X86 CENSUS: ...`),
 -- and the script fails on any census difference.
 
 const WHO = "scripts/x86_programs_compare.shale"

@@ -1,11 +1,3 @@
-(* kava_escapes: the review dump of a kava program's escape facts (the
-   wasm design's 3.7; W8's L2), not held by any check. Usage:
-   kava_escapes <file.kava> [exports=a,b]. Prints one line a site
-   (Escapes.dump), then the owners, their handovers and the sites an owner
-   may hold (Owned_frees.dump), then each site's live bindings (Liveness.dump), then
-   the page contract's verdict for those exports
-   (Lower_exports.page_checked); or what stopped the program, exit 1. *)
-
 let () =
   match Sys.argv with
   | ([| _; source |] | [| _; source; _ |]) as argv -> (

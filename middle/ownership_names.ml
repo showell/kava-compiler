@@ -1,6 +1,3 @@
-(* The ownership rules on a name: ownership_names.mli says what each part
-   is. Roc oracle: KavaOwnershipNames. *)
-
 open Ownership_paths
 
 type handling = Kept | Lent | Moved of Ownership_facts.into | Handed of Ownership_facts.into | Lent_for_change | Test
@@ -33,8 +30,6 @@ let name_used ~name ~slot ~(at : Lexer.source_position) ~handling (flow : flow) 
     when match handling with
          | Moved into | Handed into -> (loan_hooks walk).handed_inside binding ~name ~at ~into
          | _ -> false ->
-    (* A loaned variable handed over in a top-level function: noted there,
-       refused after the walk, whatever the order of the lines. *)
     flow
   | Some binding -> (
     match tracked flow.path binding with
@@ -86,18 +81,9 @@ let name_assigned ~name ~slot ~at (flow : flow) : flow =
     let named = "`" ^ name ^ "`" in
     match tracked flow.path binding with
     | Some { mode = Owned_const; _ } -> refuse at (named ^ " is an owned `const`: it can't be given a new value")
-    (* A scalar, a union or a string can't change in place, so `inout` on
-       one is wrong whatever the body does: typing refuses it with its one
-       message (Typing_hold_words, part C), which names the fix. Ownership
-       says nothing here, so that message speaks. *)
     | Some { mode = In_out; shape; _ } when Ownership_facts.is_unchanging shape -> { flow with path = renew flow.path binding }
     | Some { mode = In_out; _ } ->
       refuse at (named ^ " is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place")
-    (* A function changes nothing it didn't create (Steve's style, "pure
-       from the outside"; the orchestrator's decision of 2026-12-17, which
-       Steve may reverse: LANGUAGE.md 2.10): an owned name of the code
-       around it gets no new value there, unless it holds a value (a
-       string, a number), which nothing frees and anything may share. *)
     | Some { mode = Owned; owner; shape; _ } when owner <> flow.walk.function_scope && not (is_value shape) ->
       refuse at
         (Refusal_kinds.said Wrong

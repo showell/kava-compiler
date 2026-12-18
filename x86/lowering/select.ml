@@ -1,91 +1,45 @@
-(* Instruction selection (the X2 design's section 3): the IR's graph to
-   machine instructions over virtual registers, which Allocate colours.
-   Two-address forms, each led by a move the allocator coalesces when it
-   can (Allocate's hint); a compare feeding only its block's branch fused
-   into cmp and jcc; a select a cmov; a multiply by a constant
-   `imul r, r, imm`, a compare with one `cmp r, imm`. Fixed registers
-   (idiv's rax and rdx, a variable shift's cl, a runtime routine's
-   argument) are written by a move that names them clobbered, so no value
-   live across it is given them. Each check is its branch to its stub
-   (`<part>.trap<n>`), whose code the stubs list holds.
-
-   The runtime routines X2 calls (rt.print_i64, rt.print_boolean,
-   rt.write_text, rt.exit) preserve every register (Runtime), so a call
-   clobbers only the argument registers the moves before it name.
-
-   A kava function follows SysV (the design's calling convention): its
-   arguments in rdi, rsi, rdx, rcx, r8 and r9, then the stack (stored at
-   [rsp + 8k] in the caller's outgoing words, read at [rbp + 16 + 8k]), its
-   result in rax. A call is marked [is_call]: Allocate keeps a value live
-   across it in a callee-saved register, or saves its caller-saved one
-   around the call. A parameter is defined at the entry by a move from its
-   register (Ir.Parameter), and a `return` moves its value to rax and
-   jumps to the part's epilogue, `<part>.return`, which Program_executable
-   writes with the frame. *)
-
 open X86_instr
 
-(* A machine instruction: the virtual registers it reads and writes, the
-   fixed registers it writes, the move it is (the allocator's coalescing
-   hint), and its instruction once each virtual register has its machine
-   register. At most two virtual registers each, so two scratch
-   registers carry any spilled ones. *)
 type machine = {
   uses : int list;
   defs : int list;
-  clobbers : Register.t list;  (* fixed registers it writes, or reads (a parameter's, a call's result): no other value is in them across it *)
-  move : (int * int) option;  (* destination, source *)
-  fixed_source : (int * Register.t) option;  (* destination, the fixed register it is moved from: a hint as [move] is *)
-  moves_into : (Register.t * int) option;  (* a move into a fixed register from a virtual one, its source free to sit there already *)
-  is_call : bool;  (* a kava function's call: every caller-saved register spoilt *)
+  clobbers : Register.t list;
+  move : (int * int) option;
+  fixed_source : (int * Register.t) option;
+  moves_into : (Register.t * int) option;
+  is_call : bool;
   emit : (int -> Register.t) -> X86_instr.t;
 }
 
 type machine_block = { label : string; depth : int; code : machine list; successors : string list }
 
-(* A part's selection: its blocks in order, its stubs' items (cold, after
-   the blocks), its texts (read-only data), its register count, and the
-   words its calls' stack arguments take at the bottom of its frame. *)
 type selected = {
   blocks : machine_block list;
   stubs : Assembly.item list;
   texts : Assembly.item list;
   registers : int;
   outgoing : int;
-  stub_traps : (string * Ir.stub) list;  (* each stub's label and the stub (its trap: the check that branches to it) *)
-  doubles : (int, unit) Hashtbl.t;  (* the virtual registers of the double class (Ir's and Select's own), which Allocate colours from the SSE registers *)
-  unplaced_stubs : Ir.stub list;  (* the stubs a check in a block the entry doesn't reach (not placed) branches to *)
+  stub_traps : (string * Ir.stub) list;
+  doubles : (int, unit) Hashtbl.t;
+  unplaced_stubs : Ir.stub list;
 }
 
 let instruction ?(uses = []) ?(defs = []) ?(clobbers = []) ?move ?fixed_source ?moves_into ?(is_call = false) emit =
   { uses; defs; clobbers; move; fixed_source; moves_into; is_call; emit }
 
-(* [r] = [v], a move into a fixed register (an argument's, rax for a
-   result or a dividend, rcx for a shift's count): [r] clobbered for every
-   other value live across it, while [v], when this is its last read, may
-   sit in [r] already, so the move is no instruction (Allocate's
-   moves_into rule, the x22 review's Q1). *)
 let into_fixed r v = instruction ~uses:[ v ] ~clobbers:[ r ] ~moves_into:(r, v) (fun m -> Mov_rr (r, m v))
 let fixed i = instruction (fun _ -> i)
 
-(* A call of a runtime routine that follows SysV (the string routines,
-   which allocate or loop: Runtime), its arguments moved into rdi, rsi, ...,
-   its result from rax: marked a call, so Allocate saves what is live
-   across it, as around a kava function's. *)
 let runtime_call emit name (arguments : int list) result =
   List.iteri (fun k v -> emit (into_fixed (List.nth [ Register.Rdi; Register.Rsi; Register.Rdx ] k) v)) arguments;
   emit (instruction ~is_call:true (fun _ -> Call name));
   emit (instruction ~defs:[ result ] ~clobbers:[ Register.Rax ] ~fixed_source:(result, Register.Rax) (fun m -> Mov_rr (m result, Register.Rax)))
 
-(* The pinned range-test constants (docs/X86.md's overflow check): r14 =
-   2^53 - 1, r15 = 2^54 - 2, set once at the program's entry. *)
 let range_offset = Register.R14
 let range_span = Register.R15
 
-(* SysV's integer argument registers, in order. *)
 let argument_registers = Register.[ Rdi; Rsi; Rdx; Rcx; R8; R9 ]
 
-(* A part's epilogue, the label every `return` jumps to. *)
 let return_label part = part ^ ".return"
 
 let jump_condition (c : Ir.comparison) : condition =
@@ -98,8 +52,6 @@ let inverted (c : condition) : condition =
   | E -> Ne | Ne -> E | L -> Ge | Ge -> L | Le -> G | G -> Le | B -> Ae | Ae -> B | Be -> A | A -> Be
   | O -> No | No -> O | S -> Ns | Ns -> S | P -> Np | Np -> P
 
-(* A UTF-8 text's length in UTF-16 units, JavaScript's `.length`: one a
-   code point, two for one past U+FFFF (a 4-byte sequence's lead byte). *)
 let utf16_units (s : string) : int =
   let units = ref 0 in
   String.iter (fun c -> let b = Char.code c in if b land 0xC0 <> 0x80 then incr units; if b >= 0xF0 then incr units) s;
@@ -112,12 +64,10 @@ let constant_instruction r (n : int64) : X86_instr.t =
 
 let move d s = instruction ~uses:[ s ] ~defs:[ d ] ~move:(d, s) (fun m -> Mov_rr (m d, m s))
 
-(* An instruction's second operand, by its virtual register's number. *)
 type operand = Virtual of int | Immediate of int32
 
 let operand (s : Ir.source) : operand = match s with Register r -> Virtual (Ir.integer_number r) | Immediate n -> Immediate n
 
-(* d op= b, two-address, 64 bits. *)
 let alu op d (b : operand) =
   match b with
   | Virtual r -> instruction ~uses:[ d; r ] ~defs:[ d ] (fun m -> Alu_rr (op, m d, m r))
@@ -140,9 +90,6 @@ let compare_instruction a (b : operand) =
 
 let sign_extended d = instruction ~uses:[ d ] ~defs:[ d ] (fun m -> Movsxd (m d, m d))
 
-(* d = a op b, two-address: `mov d, a; op d, b`. When b is d itself (and a
-   isn't), a commutative op is `op d, a`; another goes through a
-   temporary, so the move doesn't overwrite b first. *)
 let two_address emit ~temporary ~commutative d a (b : operand) operated =
   match b with
   | Virtual r when r = d && a <> d ->
@@ -163,10 +110,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
   List.iter (fun d -> Hashtbl.replace doubles (Ir.double_number d) ()) graph.doubles;
   let double_temporary () = let r = temporary () in Hashtbl.replace doubles r (); r in
   let is_double r : bool = Hashtbl.mem doubles r in
-  (* A word between a virtual register and a fixed general one (an
-     argument's, a parameter's, a result's) or memory: a double crosses a
-     call as its 64 bits in a general register (x86's own convention, the
-     X3 design's step 7: one argument sequence for every class). *)
   let into_fixed_word r v = if is_double v then instruction ~uses:[ v ] ~clobbers:[ r ] (fun m -> Movq_of_xmm (r, m v)) else into_fixed r v in
   let of_fixed_word d r =
     if is_double d then instruction ~defs:[ d ] ~clobbers:[ r ] (fun m -> Movq_to_xmm (m d, r))
@@ -177,7 +120,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
   let block_label l = Printf.sprintf "%s.b%d" part l in
   let stub_label (s : Ir.stub) = Printf.sprintf "%s.trap%d" part s.stub in
   let texts = ref [] and text_count = ref 0 in
-  (* A double's constant in the read-only data, one label for its bits. *)
   let double_labels = Hashtbl.create 8 in
   let double_label (bits : int64) =
     match Hashtbl.find_opt double_labels bits with
@@ -196,9 +138,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
     texts := Assembly.Data s :: Assembly.Label l :: !texts;
     l
   in
-  (* A string constant's place (the X3 design's section 1): 8-aligned, its
-     UTF-16 units and its bytes (an i64 each), then its UTF-8 bytes; each
-     text once a part. *)
   let strings = Hashtbl.create 8 in
   let string_label s =
     match Hashtbl.find_opt strings s with
@@ -212,8 +151,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
         texts := Assembly.Data (Bytes.to_string words ^ s) :: Assembly.Label l :: Assembly.Align 8 :: !texts;
         l
   in
-  (* How many times each boolean is read: a compare read only by its
-     block's branch is fused. *)
   let reads = Hashtbl.create 64 in
   let read r = Hashtbl.replace reads r (1 + Option.value ~default:0 (Hashtbl.find_opt reads r)) in
   List.iter
@@ -235,15 +172,8 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
       | Branch (t, _, _) | Return (Some (Boolean_register t)) -> read (Ir.boolean_number t)
       | Jump _ | Exit | Return _ -> ())
     graph.blocks;
-  (* Jumps threaded past empty blocks that only jump on (an `if` with no
-     else, a loop's continue point with no update), which are then not
-     placed; the entry block always is. A chain that comes back to a block
-     it has visited (`for (;;) {}`: empty blocks jumping round a cycle)
-     ends at that block, so every block of the cycle is its own chain's end
-     and is placed (a `jmp` round the loop). *)
   let by_label = Hashtbl.create 64 in
   List.iter (fun (b : Ir.block) -> Hashtbl.replace by_label b.label b) graph.blocks;
-  (* The chain's labels visited, in a table, not a list scanned at each step. *)
   let rec target l visited =
     if Hashtbl.mem visited l then l
     else
@@ -258,9 +188,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
     | Branch (t, yes, no) -> { b with terminator = Branch (t, target yes, target no) }
     | Exit | Return _ -> b
   in
-  (* The blocks the entry reaches through the threaded jumps: a passed
-     block is never a target, and the block the walk opens after a
-     `return` or a `break`, which nothing jumps to, is not placed. *)
   let reached = Hashtbl.create 64 in
   let pending = ref (match graph.blocks with entry :: _ -> [ entry.label ] | [] -> []) in
   while !pending <> [] do
@@ -314,7 +241,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
             | Bitwise (op, d, a, b) -> (
                 let d = Ir.integer_number d in
                 let b =
-                  (* d = a op d: b kept in a temporary before d is written. *)
                   match operand b with
                   | Virtual r when r = d && Ir.integer_number a <> d ->
                       let t = temporary () in
@@ -352,11 +278,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (instruction ~uses:[ b ] ~clobbers:[ Register.Rax; Register.Rdx ] (fun m -> Idiv (m b)));
                 emit (instruction ~defs:[ d ] ~fixed_source:(d, Register.Rdx) (fun m -> Mov_rr (m d, Register.Rdx)))
             | Quotient { destination; dividend; divisor; floored } ->
-                (* A 64-bit cqo; idiv on the sign-extended operands (an i32's
-                   -2^31 / -1 can't fault; its overflow is the check after).
-                   divFloor: a nonzero remainder of the divisor's other sign
-                   takes 1 from the quotient, branch-free: t = (r ^ b) >> 63,
-                   0 when r is (cmovz), added. *)
                 let d = Ir.integer_number destination and a = Ir.integer_number dividend and b = Ir.integer_number divisor in
                 emit (into_fixed Register.Rax a);
                 emit (instruction ~clobbers:[ Register.Rdx ] (fun _ -> Cqo));
@@ -373,7 +294,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 end;
                 emit (instruction ~defs:[ d ] ~fixed_source:(d, Register.Rax) (fun m -> Mov_rr (m d, Register.Rax)))
             | Absolute (d, a) ->
-                (* d = -a, then a where -a is negative (a positive): cmovl. *)
                 let d = Ir.integer_number d and a = Ir.integer_number a in
                 if d = a then failwith "x86 bug: an absolute value written over its operand";
                 emit (move d a);
@@ -425,8 +345,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 in
                 match check with
                 | Converted_outside { value; integer_type } ->
-                    (* The range test, then the value into rdi for the stub to
-                       print (a mov leaves the flags), then the branch. *)
                     let v = Ir.integer_number value and t = temporary () in
                     (match integer_type with
                      | I32 ->
@@ -440,11 +358,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                          emit (into_fixed Register.Rdi v);
                          emit (fixed (Jcc (A, target))))
                 | Converted_number_outside { value; truncated; integer_type } ->
-                    (* The truncated integer's double against the number (a
-                       fraction unequal), then the range, which NaN and the
-                       infinities fail too (cvttsd2si gives them 2^63's
-                       bits); each branch with the number's bits in rdi (a
-                       movq leaves the flags) for the stub to write. *)
                     let v = Ir.double_number value and n = Ir.integer_number truncated in
                     let back = double_temporary () and t = temporary () in
                     emit (instruction ~uses:[ n ] ~defs:[ back ] (fun m -> Cvtsi2sd (m back, m n)));
@@ -532,8 +445,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                  | Byte -> emit (instruction ~uses:[ items; i ] ~defs:[ d ] (fun m -> Load_byte (m d, Memory { base = Some (m items); index = Some (m i, 1); displacement = 0l }))))
             | Item_store { items; index; value; layout } ->
                 let items = Ir.integer_number items and i = Ir.integer_number index and v = Ir.register_number value in
-                (* At most two virtual registers an instruction (the header): the
-                   item's address first, then the store through it. *)
                 let address = temporary () in
                 emit
                   (instruction ~uses:[ items; i ] ~defs:[ address ] (fun m ->
@@ -594,9 +505,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                   emit (instruction ~defs:[ d ] (fun m -> Movsd_load (m d, Rip_label l)))
             | Double_move (d, s) -> let d = Ir.double_number d and s = Ir.double_number s in emit (instruction ~uses:[ s ] ~defs:[ d ] ~move:(d, s) (fun m -> Movapd_rr (m d, m s)))
             | Double_arithmetic (op, d, a, b) ->
-                (* Two-address, as an integer's: movapd d, a; op d, b (b in a
-                   temporary first when it is d and a isn't, unless the op
-                   commutes). *)
                 let d = Ir.double_number d and a = Ir.double_number a and b = Ir.double_number b in
                 let sse = match op with Double_add -> Addsd | Double_subtract -> Subsd | Double_multiply -> Mulsd | Double_divide -> Divsd in
                 let commutative = (match op with Double_add | Double_multiply -> true | Double_subtract | Double_divide -> false) in
@@ -616,7 +524,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                   emit (operated d b)
                 end
             | Double_negated (d, a) ->
-                (* The sign bit flipped by xorpd with -0's bits, so 0 gives -0. *)
                 let d = Ir.double_number d and a = Ir.double_number a in
                 if d = a then failwith "x86 bug: a negation written over its operand";
                 let mask = double_temporary () and l = double_label Int64.min_int in
@@ -624,10 +531,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (instruction ~uses:[ a ] ~defs:[ d ] ~move:(d, a) (fun m -> Movapd_rr (m d, m a)));
                 emit (instruction ~uses:[ d; mask ] ~defs:[ d ] (fun m -> Float_rr (Xorpd, m d, m mask)))
             | Double_compare (d, c, a, b) -> (
-                (* ucomisd: an unordered pair (a NaN) sets ZF, PF and CF, so
-                   a < b is seta after ucomisd b, a (CF and ZF clear) and <=
-                   setae; both false for NaN. === is sete and setnp; !== setne
-                   or setp. *)
                 let d = Ir.boolean_number d and a = Ir.double_number a and b = Ir.double_number b in
                 let ucomisd x y = instruction ~uses:[ x; y ] (fun m -> Float_rr (Ucomisd, m x, m y)) in
                 let set c r = emit (instruction ~defs:[ r ] (fun m -> Setcc (c, m r))); emit (instruction ~uses:[ r ] ~defs:[ r ] (fun m -> Movzx_r32_r8 (m r, m r))) in
@@ -641,7 +544,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 | Unequal -> both Ne P Or
                 | Below | Below_or_equal | Above | Above_or_equal -> failwith "x86 bug: an unsigned comparison of doubles")
             | Double_truth (d, a) ->
-                (* a against 0: ZF set for 0, -0 and NaN (unordered), so setne. *)
                 let d = Ir.boolean_number d and a = Ir.double_number a and zero = double_temporary () in
                 emit (instruction ~defs:[ zero ] (fun m -> Float_rr (Xorpd, m zero, m zero)));
                 emit (instruction ~uses:[ a; zero ] (fun m -> Float_rr (Ucomisd, m a, m zero)));
@@ -653,7 +555,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
             | Word_bitwise (op, d, a, b) -> (
                 let d = Ir.integer_number d in
                 let b =
-                  (* d = a op d: b kept in a temporary before d is written. *)
                   match operand b with
                   | Virtual r when r = d && Ir.integer_number a <> d ->
                       let t = temporary () in
@@ -678,14 +579,11 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 | Word_shift_right -> shift Shr
                 | Word_shift_right_signed -> shift Sar)
             | High_product (d, a, b) ->
-                (* mul: rdx:rax = rax * b, unsigned; the high half in rdx. *)
                 let d = Ir.integer_number d and a = Ir.integer_number a and b = Ir.integer_number b in
                 emit (into_fixed Register.Rax a);
                 emit (instruction ~uses:[ b ] ~clobbers:[ Register.Rax; Register.Rdx ] (fun m -> Mul (m b)));
                 emit (instruction ~defs:[ d ] ~fixed_source:(d, Register.Rdx) (fun m -> Mov_rr (m d, Register.Rdx)))
             | Table_word { destination; label; index; word } ->
-                (* At most two virtual registers an instruction: the table's
-                   address, 2 index, then the entry's address, then the word. *)
                 let d = Ir.integer_number destination and i = Ir.integer_number index in
                 let base = temporary () and at = temporary () in
                 emit (instruction ~defs:[ base ] (fun m -> Lea (m base, Rip_label label)));
@@ -711,7 +609,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (into_fixed Register.Rdi (Ir.reference_number s));
                 emit (fixed (Call "rt.text_dropped"))
             | Double_remainder (d, a, b) ->
-                (* rt.remainder, its doubles' bits in rdi and rsi, its answer's in rax. *)
                 emit (into_fixed_word Register.Rdi (Ir.double_number a));
                 emit (into_fixed_word Register.Rsi (Ir.double_number b));
                 emit (instruction ~is_call:true (fun _ -> Call "rt.remainder"));
@@ -758,9 +655,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 Instruction (Jmp "rt.trap");
               ]
         | Some after when s.prints_number ->
-            (* A number's conversion: its bits in rdi (its check moved them
-               there), its text made by rt.number_text, then written between
-               the message's two parts by rt.trap_string. *)
             let before = text_label s.message and after_label = text_label (after ^ "\n") in
             Assembly.
               [
@@ -774,8 +668,6 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 Instruction (Jmp "rt.trap_string");
               ]
         | Some after ->
-            (* A conversion's stub: the value is in rdi (its check moved it
-               there), printed between the message's two parts. *)
             let before = text_label s.message and after_label = text_label (after ^ "\n") in
             Assembly.
               [

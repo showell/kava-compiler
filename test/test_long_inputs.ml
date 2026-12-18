@@ -1,34 +1,3 @@
-(* The front end and the middle on big flat inputs a generated program can
-   reach: each comes through the parser and the resolver (Front_end), the
-   tree printer (Ast_lines), the reader (Kava_reader), the ownership walk,
-   the bindings walk and the span check (Tree_invariants), never as a
-   Stack_overflow or a SIGSEGV.
-
-   What is held is that no walk's stack grows with the input. The gate runs
-   every input at 40,000 and holds the stack's high-water mark (VmStk in
-   /proc/self/status: the kernel grows the stack's mapping as it is touched
-   and never shrinks it) to its mark before the first input: no growth at
-   all, [stack_growth_bound]. Every walk here grows it by 0, at 40,000 and
-   at the audit's sizes.
-
-   The mark hides some depth: Linux maps about 128 kB of stack below argv
-   and the environment at exec, and VmStk grows only once a recursion
-   leaves that mapping. A recursion of 16-byte frames (OCaml's least, a
-   return address and a saved word) grows it by 0 at 4,000 deep, 68 kB at
-   12,000 and 192 kB at 20,000, so the bound catches one deeper than about
-   8,000: at 40,000 items, a recursion once per 4 items or more often. The
-   plant of a 16-byte recursion once per 4 items in Long_lists.map grew it
-   by 32 kB and failed every input; once per 5 items (8,000 deep) it hid
-   (2026-12-14). The plants of Long_lists.map and the ownership walk's
-   to_foot made recursive per item grew it by 500 kB. Don't touch the stack
-   ahead of the inputs: that would widen the hidden mapping, not shrink it.
-   The mark is the process's, and it never falls, so these inputs are this
-   suite's only work.
-
-   `test_long_inputs.exe full` runs each input at the stack audit's first
-   failing size instead, under the system's 8 MB stack as well as the bound
-   (scripts/long_inputs_full.shale). *)
-
 open Middle
 
 let failures = ref 0
@@ -48,41 +17,32 @@ let same_text name actual expected =
     Printf.printf "FAIL %s\n  got:      %S\n  expected: %S\n" name actual expected
   end
 
-(* The stack's high-water mark, in kB. With no VmStk line (no Linux /proc)
-   the suite can't hold the stack, so it fails loud. *)
 let stack_mark_kb () =
   let status = In_channel.with_open_bin "/proc/self/status" In_channel.input_all in
   match List.find_opt (fun line -> String.starts_with ~prefix:"VmStk:" line) (String.split_on_char '\n' status) with
   | Some line -> Scanf.sscanf line "VmStk: %d kB" Fun.id
   | None -> failwith "test_long_inputs: /proc/self/status has no VmStk line, so the stack can't be held"
 
-(* The growth the walks may add, in kB: none; the mark moves a 4 kB page
-   at a time, and no walk here moves it. *)
 let stack_growth_bound = 0
 
 let is_full = Array.length Sys.argv > 1 && Sys.argv.(1) = "full"
 
-(* An input's size: 40,000 in the gate, the audit's size in full. *)
 let size_of audit_size = if is_full then audit_size else 40_000
 
 let start_mark = stack_mark_kb ()
 
-(* The stack held to its bound after the input [name]. *)
 let stack_held_after name =
   let grown = stack_mark_kb () - start_mark in
   check (Printf.sprintf "the stack grew %d kB by the end of: %s (bound %d kB)" grown name stack_growth_bound) (grown <= stack_growth_bound)
 
-(* [name]'s check, then the stack held after it. *)
 let held name ok =
   check name ok;
   stack_held_after name
 
-(* [name]'s text beside [expected], then the stack held after it. *)
 let held_text name actual expected =
   same_text name actual expected;
   stack_held_after name
 
-(* [count] copies of [piece i], i from 1, joined by [between]. *)
 let repeated count ~between piece =
   let text = Buffer.create (count * 16) in
   for i = 1 to count do
@@ -91,11 +51,8 @@ let repeated count ~between piece =
   done;
   Buffer.contents text
 
-(* A program of [links] links after [start], each [link], ending [finish]. *)
 let linked ~start ~link ~finish links = start ^ repeated links ~between:"" (fun _ -> link) ^ finish
 
-(* How many nodes stand on [tree]'s left spine above its foot: a binary
-   chain's operators, a member or call chain's links. *)
 let spine_length (tree : Ast.expression) =
   let rec down (tree : Ast.expression) links =
     match tree with
@@ -105,18 +62,14 @@ let spine_length (tree : Ast.expression) =
   in
   down tree 0
 
-(* The value of [program]'s only statement, a declaration, or none. *)
 let declared_value program : Ast.expression option =
   match program with Ok [ Ast.Declare (_, [ { init; _ } ]) ] -> init | _ -> None
 
-(* Whether the tree printer prints [program]'s tree, not a fault: its
-   lines after the header start with a node's. *)
 let is_printed program : bool =
   let lines = Ast_lines.resolved_lines program in
   let start = Ast_lines.header ^ "\nn\t0\t" in
   String.length lines > String.length start && String.sub lines 0 (String.length start) = start
 
-(* The program's top-level statements, or its fault's text. *)
 let resolved text : (Ast.statement list, string) result =
   match Front_end.resolved_program text Ast.Core with
   | Ok resolved -> Ok resolved.tree.statements
@@ -124,8 +77,6 @@ let resolved text : (Ast.statement list, string) result =
 
 let place (p : Lexer.source_position) = Printf.sprintf "%d:%d" p.line p.column
 
-(* The ownership rules' outcome on a program, as test_middle reads it: its
-   refusal, or what it found. *)
 let ownership_outcome text =
   match Kava_reader.read ~file:"t.kava" text with
   | Error refusal -> "reader: " ^ refusal.why
@@ -145,21 +96,17 @@ let ownership_outcome text =
             (String.concat "," (List.map (fun (a : Ownership_facts.append) -> place a.name ^ "+" ^ place a.operator) found.appends))
             (String.concat "," (List.map (fun (t : Ownership_facts.take) -> place t.dot ^ "/" ^ place t.call) found.takes)))))
 
-(* A program's found_of, as test_middle reads it: its refusal, or `found`. *)
 let found_of_outcome text =
   match Kava_program.owned ~file:"t.kava" text with
   | Ok _ -> "found"
   | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
 
-(* F6's span check on [text]'s tree: "holds" or the fault's text. *)
 let spans_outcome text =
   match (Parser.unresolved_program text, Lexer.tokens text) with
   | Ok tree, Ok tokens -> (match Tree_invariants.check_spans tokens tree with _ -> "holds" | exception Tree_invariants.Broken why -> why)
   | _ -> "no parse"
 
 let nothing_found = "moves [] appends [] takes []"
-
-(* ---- The front end ---- *)
 
 let () =
   let lines = size_of 400_000 in
@@ -184,8 +131,6 @@ let () =
      | Ok [ _; Ast.Declare (_, [ { init = Some value; _ } ]) ] -> spine_length value = 2 * links
      | _ -> false)
 
-(* ---- The reader: every list as long as the program walked without the stack ---- *)
-
 let () =
   let count = size_of 60_000 in
   let text = repeated count ~between:"" (fun n -> Printf.sprintf "let a%d: i32 = %d;\n" n n) in
@@ -195,8 +140,6 @@ let () =
     held name (Tokens.count facts.tokens = (7 * count) + 1 && List.length facts.typed_names = count && List.length facts.checked_edits = 2 * count)
   | Error refusal -> check (name ^ ", not refused: " ^ refusal.why) false
   | exception Kava_reader.Crashed why -> check (name ^ ", not crashed: " ^ why) false
-
-(* ---- The ownership walk, which follows a left spine by a loop ---- *)
 
 let () =
   let terms = size_of 200_000 in
@@ -226,8 +169,6 @@ let () =
   held (Printf.sprintf "a %d-link argument that can't be lent for change is spelled whole in its refusal" links)
     (String.length refused > 6 * links && String.sub refused 0 (String.length says) = says)
 
-(* ---- The bindings walk and the receiver kinds, each walked by a loop ---- *)
-
 let () =
   let terms = size_of 100_000 in
   let sum = linked ~start:"let a = 1;\nlet x = a" ~link:" + a" ~finish:" + Math.pow(a, 2);\nconsole.log(x);\n" terms in
@@ -237,9 +178,6 @@ let () =
   held_text (Printf.sprintf "a builtin written over at the end of a %d-variable chain is refused" links) (found_of_outcome chain)
     (Printf.sprintf "builtins %d:1 builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead" (links + 2))
 
-(* ---- The rules after the ownership rules, up to the type rules ---- *)
-
-(* A program's ruled steps and its arity step: its refusal, or `read`. *)
 let ruled_outcome text =
   match Kava_program.ruled ~file:"t.kava" text with
   | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
@@ -250,8 +188,6 @@ let ruled_outcome text =
 
 let () =
   let links = size_of 100_000 in
-  (* A chain of calls, f1 calling f2 ... the last reading a `const` written
-     after the first call: the early calls rule follows it to its end. *)
   let chain = repeated links ~between:"" (fun i -> if i < links then Printf.sprintf "function f%d() { return f%d(); }\n" i (i + 1) else Printf.sprintf "function f%d() { return K; }\n" i) in
   held_text (Printf.sprintf "a top-level call reaching a later `const` through a %d-function chain is refused" links)
     (ruled_outcome (chain ^ "console.log(f1());\nconst K = 1;\n"))
@@ -264,9 +200,6 @@ let () =
     (ruled_outcome (repeated calls ~between:"" (fun _ -> "console.log(Math.floor(1));\n") ^ "console.log(Math.floor());\n"))
     (Printf.sprintf "arity %d:23 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those" (calls + 1))
 
-(* ---- The type rules' walk ---- *)
-
-(* A program read through the type rules: its refusal, or `typed`. *)
 let typed_outcome text =
   match Kava_program.typed ~file:"t.kava" text with
   | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
@@ -289,8 +222,6 @@ let () =
   let lines = size_of 60_000 in
   held_text (Printf.sprintf "%d typed declarations are typed whole" lines)
     (typed_outcome (repeated lines ~between:"" (fun n -> Printf.sprintf "let a%d: i32 = %d;\n" n n))) "typed"
-
-(* ---- F6's span check, on chains of literals no position places ---- *)
 
 let () =
   let n = size_of 100_000 in

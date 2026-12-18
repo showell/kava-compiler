@@ -1,5 +1,3 @@
-(* Kava's integer types and their ranges. Roc oracle: KavaTypes' ranges. *)
-
 type integer_type = I32 | I64
 
 type bounds = { low : float; high : float }

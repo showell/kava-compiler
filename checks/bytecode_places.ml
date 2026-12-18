@@ -1,19 +1,3 @@
-(* The places the compiler's bytecode carries,
-   printed in the `.places` oracles' format (this printer is its home), for the places
-   compare (checks/compare_places.ml): each code's form, its declarations'
-   places, each instruction's OWN place where it carries one (MakeClosure's
-   is its function's), then the program's frame. Places nested in a
-   payload are NOT printed: Construct's callee, Iter_start's and
-   Append_spread's source, the `Written expr` origins (Destructure_items,
-   Check_destructurable) and Check_destructurable's property patterns:
-
-     code <n>[ (main)]: form <Ordinary|MakesInstances|Method>
-     declaration <slot> <line>:<column>
-     <pc>  <Tag> <line>:<column>
-     frame Slot <n> | frame Boxed <n> | frame none
-
-   This is what holds the bytecode's places. *)
-
 open Roc
 
 let form_text : Ast.form -> string = function
@@ -23,8 +7,6 @@ let form_text : Ast.form -> string = function
 
 let where_text (at : Lexer.source_position) = Printf.sprintf "%d:%d" at.line at.column
 
-(* An instruction's tag and place, or None for one that carries none. Every
-   tag is named, so a new instruction is a decision here. *)
 let instruction_place (op : Bytecode.op) : (string * Lexer.source_position) option =
   match op with
   | Push_number _ | Push_text _ | Push_boolean _ | Push_null | Push_undefined | Pop | Duplicate | Duplicate_pair | Nip | Swap | Rotate
@@ -91,8 +73,6 @@ let program_text (program : Bytecode.program) : string =
    | None -> Buffer.add_string out "frame none\n");
   Buffer.contents out
 
-(* The program's places, or, as Error, the refusal's line, as js-vm
-   prints it. *)
 let program_places (text : string) (library : Ast.library) : (string, string) result =
   match Front_end.resolved_program text library with
   | Error (fault : Lexer.fault) ->

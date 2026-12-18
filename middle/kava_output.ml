@@ -1,5 +1,3 @@
-(* kava's own modes. Roc oracle: KavaOutput.roc:31-84 (strip). *)
-
 let strip (typed : Kava_program.typed) =
   let owned = typed.ruled.owned in
   let reader = owned.reader in

@@ -1,7 +1,3 @@
-(* Js_word (vm/js_word.ml), JavaScript's 32-bit word: each case states a
-   rule of ECMAScript's ToInt32 and the bitwise operators beside its near
-   miss, the answers written by hand (what node prints). *)
-
 let failures = ref 0
 let checks = ref 0
 

@@ -1,16 +1,11 @@
-(* C: no ownership words on numbers:
-   typing_hold_words.mli says what it judges. *)
-
 module State = Typing_state
 
-(* What a copied value is called in a message: a union, or a scalar. *)
 let copied (shape : Kava_types.shape option) = match shape with Some (Union _) -> "a union" | _ -> "a scalar"
 
 let wrong at why : Refusal.t = { rule = Typing; why = Refusal_kinds.said Wrong why; position = at }
 
 let spelled (shape : Kava_types.shape option) = match shape with Some known -> Kava_types.spelling known | None -> "?"
 
-(* A variable's type as typing proved it, if it did. *)
 let variable_shape (state : State.t) binding : Kava_types.shape option =
   match Hashtbl.find_opt state.bindings binding with
   | Some (Typed shape) | Some (Local (Declared shape)) | Some (Local (Plain shape)) -> Some shape
@@ -45,7 +40,6 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
     resolved.tree.statements;
   let signatures = Hashtbl.create 32 in
   List.iter (fun (signed : Reader_facts.signature) -> Hashtbl.replace signatures signed.function_offset signed) reader.signatures;
-  (* D1, D3 and D5 on a parameter. *)
   List.iter
     (fun (held : Reader_facts.parameter_holds) ->
       match Hashtbl.find_opt functions held.function_offset with
@@ -67,7 +61,6 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
               add
                 (wrong named.position
                    (if shape = Some Text then
-                      (* A string's wording, which Steve saw (12-17). *)
                       Printf.sprintf
                         "a string can't be changed in place, and a new value wouldn't reach the caller: drop `inout` and return the new string: `%s(%s: string): string`"
                         function_name named.name
@@ -82,7 +75,6 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
             | _ -> ())
           held.holds)
     reader.parameter_holds;
-  (* D5 on an owned declaration, its type declared or proved. *)
   let declared_at = Hashtbl.create 32 in
   List.iter (fun ((at : Lexer.source_position), binding) -> Hashtbl.replace declared_at at.offset (at, binding)) state.declared;
   let typed_names = Hashtbl.create 32 in
@@ -91,8 +83,6 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
     (fun (owned : Reader_facts.owned_declaration) ->
       match Hashtbl.find_opt declared_at owned.name_offset with
       | Some (at, binding) ->
-        (* A literal with a fraction is a number already; a bare integer
-           literal has no type yet (it may be an i32, an i64 or a number). *)
         let literal_shape : Kava_types.shape option =
           match Hashtbl.find_opt initializers owned.name_offset with
           | Some (Number (value, _, _)) when not (Float.is_integer value) -> Some Number
@@ -111,8 +101,6 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
                   (Typing_shapes.articled_name (Option.get shape)) (copied shape) (if owned.is_fixed then "const" else "let") name))
       | None -> ())
     reader.owned_declared;
-  (* An argument's type as typing proved it: a name's, or the read's or the
-     call's the walk kept (Typing_facts' operations by C1's sites). *)
   let operation operation (position : Lexer.source_position) =
     Typing_facts.Site_map.find_opt { operation; position } state.facts.operation_shapes
   in
@@ -132,7 +120,6 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
     | Chain inner -> expression_shape inner
     | _ -> None
   in
-  (* D5 on a result: `): own T` of a scalar type. *)
   List.iter
     (fun offset ->
       match Hashtbl.find_opt signatures offset with
@@ -147,7 +134,6 @@ let refusal (reader : Reader_facts.t) (resolved : Resolve.resolved_program) (sta
         | None -> ())
       | _ -> ())
     reader.owned_results;
-  (* D2, D2s, D4 and D4c at a call. *)
   let holds = Hashtbl.create 32 in
   List.iter (fun (held : Reader_facts.argument_hold) -> Hashtbl.replace holds held.argument_offset held.hold) reader.argument_holds;
   let constants = Hashtbl.create 32 in

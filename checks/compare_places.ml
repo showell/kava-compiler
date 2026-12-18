@@ -1,25 +1,7 @@
-(* The places compare: every
-   console input under oracles/vm/programs with a `.places` beside it
-   compiled by the port on the core library, and every canvas input with a
-   `.canvas-places` on the canvas library, its places printed by the hand
-   printer (checks/bytecode_places.ml), then an `[exit 0]` line, against
-   that oracle byte for byte. Each input that compiles has one (the VM
-   oracles' gate holds that), so a refusal here differs. A run that raises differs too.
-
-     compare_places.exe <oracles/vm/programs>
-
-   It prints `vm places: N of M match`, then each differing input with its
-   first differing line (ten at most), and exits 1 when any differs or none
-   was compared. *)
-
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* Every input of [folder] with a `<suffix>` oracle, by its outputs'
-   stem (its text the program's one source, Corpus), sorted. *)
 let inputs ~suffix folder = Oracle_compare.inputs ~suffix folder
 
-(* What the oracle holds of a run: the places and `[exit 0]`, or the refusal
-   and `[exit 1]`. *)
 let port_places library text = Oracle_texts.places_text (Oracle_texts.places_outcome library text)
 
 let () =

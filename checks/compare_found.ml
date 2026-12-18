@@ -1,71 +1,18 @@
-(* The middle's compare for its unit U3, the
-   ownership rules: every program under
-   oracles/middle/programs, read by the hand middle's steps of
-   KavaProgram.read up to the ownership rules' found (Middle.Kava_program,
-   the one home of their order), printed in the `kava-found 1` format, and compared byte for byte with its
-   `<program>.found` oracle.
-
-     compare_found.exe <oracles/middle/programs> <steps>
-
-   <steps> is the format's steps in KavaProgram.read's order, comma
-   separated: gates.shale passes scripts/found_format.shale's FOUND_STEPS,
-   their one home (the middle oracles gate holds FoundLines.roc's Step to
-   it). The steps the port runs are [ported_steps] below: since U4, every
-   step of the format, so no program is a later layer's, and the summary
-   line drops the later layer's step names. So, first, a run that breaks (an exception: a
-   Crash, a Fault escaping, an Invalid_argument) differs, whatever the
-   oracle says. Then every program falls in one kind, every one counted:
-
-   - match: the port's lines are the oracle's (a Found, or a refusal by a
-     step the port has: tokens, reader, tree, expects, found). An oracle
-     Found means no U4 step refused, so the port's skipping them changes
-     nothing; a refusal at tree, expects or found means the U4 steps
-     before it passed;
-   - later layer: the oracle refuses at one of U4's steps, which the port
-     doesn't run, and the port's own answer agrees with that as far as it
-     can: a Found, or a refusal at a step after the oracle's. Its lines
-     are not compared;
-   - differs: anything else, each named with its first differing line; a
-     later-layer oracle the port refuses at a step before the oracle's
-     (kava passed that step) differs too, named with both steps.
-
-   It prints the counts and the first differences, and exits 1 when any
-   program differs.
-
-   Then the handover census, over every program the port finds (no
-   oracle prints these, so it holds them to what the reader and the oracle
-   do say): U3's proved holds and owned handovers (Ownership_facts' held
-   and handovers, which W8's escapes read), held by checks/handover_census.ml's
-   rules to sources the recording code doesn't use: the holds to the
-   resolver's variables, the handovers to the walk's own spends and to the
-   tree's destinations. A program breaking one differs, named. The line
-   counts the handovers by where they go, so a drop in one kind shows:
-   `handovers: H in P programs (r returned, t thrown, b bound, u unpacked,
-   s stored, o own arguments, p printed, c captured); holds K (o owned, c
-   owned const, i inout, l lent); S owned spends, each a handover's; D
-   differ`. *)
-
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* Each program by its outputs' stem: every program of the middle has a
-   `.proved`; its source is the corpus's (Corpus). *)
 let programs folder = Corpus.programs folder ~marker:".proved"
 
-(* The steps port_found_lines runs, each a step of the format; the others,
-   U4's, the port doesn't run yet. *)
 let ported_steps = [ "tokens"; "reader"; "claims"; "ghosts"; "tree"; "expects"; "defaults"; "math"; "searches"; "builtins"; "found" ]
 
-(* [step]'s place in [order], the format's steps in KavaProgram.read's order. *)
 let rank order step =
   let rec go i = function [] -> None | s :: rest -> if s = step then Some i else go (i + 1) rest in
   go 0 order
 
-(* The handover census's running counts (the header's last part). *)
 type census = {
   mutable programs : int;
-  into_counts : int array;  (* by [into_index] *)
-  hold_counts : int array;  (* by [hold_index] *)
-  mutable spends : int;  (* distinct (variable, line) spends of owned variables *)
+  into_counts : int array;
+  hold_counts : int array;
+  mutable spends : int;
   mutable census_differ : (string * string) list;
 }
 
@@ -81,9 +28,6 @@ let census = {
   programs = 0; into_counts = Array.make (Array.length into_names) 0; hold_counts = Array.make (Array.length hold_names) 0;
   spends = 0; census_differ = [] }
 
-(* One found program's holds and handovers counted and held to
-   Handover_census's rules, its spends from a second walk
-   (Ownership.found_with_spends), which must find what the first did. *)
 let census_taken path (owned : Middle.Kava_program.owned) =
   let found = owned.found and reader = owned.reader in
   census.programs <- census.programs + 1;
@@ -97,9 +41,6 @@ let census_taken path (owned : Middle.Kava_program.owned) =
     census.spends <- census.spends + List.length (List.sort_uniq compare (Long_lists.map (fun (b, line) -> (Binding.to_int b, line)) spends));
     List.iter differ (Handover_census.differences ~reader ~tree:owned.tree.tree ~found ~spends)
 
-(* The hand middle's `kava-found 1` lines of [text] (Oracle_texts), as
-   FoundLines.roc's found_of runs its steps, U4's left out, a Found taken
-   into the census; or how the run broke. *)
 let port_found_lines ~path ~file text : (string, string) result =
   try
     let owned = Middle.Kava_program.owned ~file text in
@@ -107,7 +48,6 @@ let port_found_lines ~path ~file text : (string, string) result =
     Ok (Oracle_texts.found_of_owned owned)
   with e -> Error (Printexc.to_string e)
 
-(* The step a refusal oracle names, if it is one. *)
 let oracle_step oracle =
   match String.split_on_char '\n' oracle with
   | _ :: refusal :: _ -> (match String.split_on_char '\t' refusal with "refused" :: step :: _ -> Some step | _ -> None)
@@ -132,9 +72,6 @@ let () =
         match port_found_lines ~path ~file:(Filename.basename path) (Corpus.read_source path) with
         | Error why -> differing := (path, "the run broke: " ^ why) :: !differing
         | Ok got when (match step with Some s -> List.mem s later_steps | None -> false) -> (
-          (* kava passed every step before the oracle's, so a port refusing
-             at one of those differs; a Found, or a refusal after the
-             oracle's step, is what a port without U4's steps gives. *)
           let oracle_at = Option.get step in
           match oracle_step got with
           | Some port_at when rank order port_at < rank order oracle_at ->
@@ -151,8 +88,6 @@ let () =
           | None -> differing := (path, "differs, but no line does (a line break)") :: !differing))
       all;
     let differing = List.rev !differing in
-    (* Every step ported, no oracle can be a later layer's, and the line
-       says so plainly. *)
     let later_said = if later_steps = [] then "" else " (U4's steps), not compared" in
     Printf.printf "found: %d of %d match (%d Founds, %d refusals); %d refused by a later layer%s; %d differ\n"
       (!found_matched + !refusals_matched) (List.length all) !found_matched !refusals_matched !later_layer later_said

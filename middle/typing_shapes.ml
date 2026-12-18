@@ -1,11 +1,7 @@
-(* Typing's facts of a type and a number. Roc oracle: KavaTypingShapes. *)
-
 open Kava_types
 
 let reserved_names = [ "toI32"; "toI64"; "toNumber"; "divTrunc"; "divFloor"; "wrapI32"; "wrapI64"; "indexOfFrom" ]
 
-(* A scalar's name is Kava_types.spelling's, its one home; a record keeps
-   its fields in the order written, where spelling sorts them. *)
 let rec written_name = function
   | (Number | Whole _ | Text | Boolean | Big) as scalar -> Kava_types.spelling scalar
   | Array_of inner -> written_name inner ^ "[]"
@@ -84,7 +80,7 @@ let evidence (known : Known.known) : Coercions.evidence =
 
 let text_method_answer = function
   | "slice" | "charAt" | "toUpperCase" | "toLowerCase" | "trim" | "replaceAll" | "padStart" | "padEnd" | "repeat" | "toString" -> Some Text
-  | "split" -> Some (Array_of Text) (* a fresh array of the pieces, which nothing else holds *)
+  | "split" -> Some (Array_of Text)
   | "indexOf" | "lastIndexOf" -> Some (Whole I64)
   | "charCodeAt" -> Some Number
   | "startsWith" | "endsWith" | "includes" -> Some Boolean
@@ -96,7 +92,6 @@ type result_type = Typed_result of Kava_types.shape | Void_result | Untyped_resu
 
 type function_types = { name : string option; parameters : parameter_types list; result : result_type }
 
-(* A rest parameter as one argument sees it: its item's type. *)
 let argument_parameter (parameter : parameter_types) =
   match parameter with { is_rest = true; shape = Some (Array_of item); _ } -> { parameter with shape = Some item } | _ -> parameter
 

@@ -1,21 +1,5 @@
-(* The VM's V1 compare against `vm-numbers 1`: every line of oracles/vm/numbers/<group>.txt,
-   a call a line (the function's name, its arguments, `=>`, the answer),
-   has its call made again here, on the inputs read back from the line, and
-   its line written again, byte for byte. ValueRules' functions are V1's
-   (vm/value_rules.ml); the Math functions are BuiltinRules.native_called's
-   (V3), and the turtle's heading and direction Canvas's (V4).
-
-     compare_numbers.exe <oracles/vm/numbers>
-
-   It prints `numbers: N of M match`, then each group's count and every
-   differing function with its count, then the first differing lines (20 at
-   most), and exits 1 when any differs or none was compared. *)
-
 let read path = In_channel.with_open_bin path In_channel.input_all
 let groups = [ "arithmetic"; "values"; "math"; "turtle" ]
-(* Roc's F64.to_bits, as NumberDump.roc prints: every NaN is the canonical
-   quiet NaN's bits (Builtin.roc), whatever the hardware's sign and payload
-   (x86's `0.0 /. 0.0` is fff8...); JavaScript can't tell NaNs apart. *)
 let hex x = if Float.is_nan x then "7ff8000000000000" else Printf.sprintf "%016Lx" (Int64.bits_of_float x)
 
 let float_of_arg arg =
@@ -26,7 +10,6 @@ let int_of_arg arg =
   if String.length arg > 2 && String.sub arg 0 2 = "u:" then int_of_string (String.sub arg 2 (String.length arg - 2))
   else failwith ("not a whole argument: " ^ arg)
 
-(* NumberDump.roc's `escaped`: `\`, a line break and a tab. *)
 let escaped text =
   let b = Buffer.create (String.length text) in
   String.iter
@@ -63,8 +46,6 @@ let operator = function
   | "ShiftRightUnsigned" -> Shift_right_unsigned
   | other -> failwith ("no operator " ^ other)
 
-(* ---- BuiltinRules' Math natives and Canvas's heading, transpiled (V3, V4) *)
-
 let empty_heap : Heap_store.t = Heap_store.created ()
 let machine : Value_rules.machine = { store = empty_heap; status = Run_status.running }
 let site : Lexer.source_position = { line = 1; column = 1; offset = 0; origin = Written }
@@ -84,13 +65,10 @@ let native = function
   | "atan" -> Heap.Atan
   | other -> failwith ("no function " ^ other)
 
-(* Math.<name>(x) as the transpiled BuiltinRules.native_called answers it. *)
 let math name x =
   match (Builtin_rules.native_called machine (native name) (Builtin_arguments.of_values (Roc.Rlist.of_list [ Heap.Number x ])) site).value with
   | Heap.Number answer -> answer
   | _ -> failwith ("Math." ^ name ^ " answered no number")
-
-(* ---- one line's answer, from its name and its arguments *)
 
 let answer name args =
   let f i = float_of_arg (List.nth args i) in
@@ -129,7 +107,6 @@ let answer name args =
     number_text d.sin ^ "\t" ^ number_text d.cos
   | name -> number_text (math name (f 0))
 
-(* The line written again from its own name and arguments. *)
 let again line =
   match String.split_on_char '\t' line with
   | name :: rest ->
@@ -168,9 +145,6 @@ let () =
     Hashtbl.fold (fun name n acc -> (name, n) :: acc) by_function []
     |> List.sort compare
     |> List.iter (fun (name, n) -> Printf.printf "  %s: %d differ\n" name n);
-    (* At most 50 shown: enough for every line a browser target is known to
-       differ on (browser/numbers_differ.*.txt, which
-       scripts/browser_targets.shale checks line by line). *)
     List.iteri (fun i (group, line, got) -> if i < 50 then Printf.printf "  %s:\n    oracle: %s\n    port:   %s\n" group line got) differing;
     if differing <> [] || !total = 0 then exit 1
   | _ ->

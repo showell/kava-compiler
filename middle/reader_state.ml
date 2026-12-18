@@ -1,5 +1,3 @@
-(* The reader's working state. Roc oracle: KavaState, its working half. *)
-
 type returned = Valued | Bare
 type ending = Written_semicolon of { end_offset : int } | Inserted_semicolon of { end_offset : int }
 type return_site = { keyword : Tokens.index; returned : returned; ending : ending; next_token : Tokens.index }
@@ -47,8 +45,6 @@ let nothing_built =
     typed_fields = []; tree_cuts = []; expects = [];
   }
 
-(* [frames] holds the functions being read, innermost first, each one's
-   returns newest first. *)
 type t = {
   file : string;
   text : string;
@@ -61,8 +57,6 @@ type t = {
   mutable building : building;
 }
 
-(* Raised by [refuse] and [refuse_at] alone; caught by [speculating] and
-   [read_whole] alone. *)
 exception Refused of Refusal.t
 
 let create ~file ~text tokens aliases =
@@ -72,8 +66,6 @@ let file st = st.file
 let text st = st.text
 let tokens st = st.tokens
 let aliases st = st.aliases
-
-(* ---- the place ---- *)
 
 let at st = st.at
 let set_place st index = st.at <- index
@@ -94,12 +86,8 @@ let is_next_on_line st : bool =
   let next = next_token st in
   next.before = Lexer.Same_line && match next.kind with Lexer.End -> false | _ -> true
 
-(* ---- refusals ---- *)
-
 let refuse_at st index why = raise (Refused { Refusal.rule = Reader; why; position = (token_at st index).position })
 let refuse st why = refuse_at st st.at why
-
-(* ---- text ---- *)
 
 let one_line st (stretch : Reader_facts.stretch) = Tokens.one_line st.tokens st.text ~first:stretch.first ~past:stretch.past
 
@@ -111,16 +99,12 @@ let spelling st index =
 let expect_punct st text =
   if is_punct st text then advance st else refuse st ("expected `" ^ text ^ "`, found " ^ spelling st st.at)
 
-(* ---- the code ---- *)
-
 let code st = st.code
 
 let with_code st code read =
   let before = st.code in
   st.code <- code;
   Fun.protect ~finally:(fun () -> st.code <- before) read
-
-(* ---- recording ---- *)
 
 let building st = st.building
 let record st change = st.building <- change st.building
@@ -160,8 +144,6 @@ let add_use st ~index ~name ~role =
 let add_loop_body st ~(code : Reader_facts.code) body =
   match code with Ordinary -> record st (fun b -> { b with loop_bodies = body :: b.loop_bodies }) | Ghostly | Clausal -> ()
 
-(* ---- functions being read ---- *)
-
 let open_frame st = st.frames <- [] :: st.frames
 
 let add_return st site =
@@ -180,8 +162,6 @@ let close_frame st =
 
 let olds_count st = st.olds_count
 let set_olds_count st count = st.olds_count <- count
-
-(* ---- control ---- *)
 
 let speculating st read =
   let at = st.at and code = st.code and frames = st.frames and olds_count = st.olds_count and building = st.building in

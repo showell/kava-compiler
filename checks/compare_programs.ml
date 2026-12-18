@@ -1,44 +1,8 @@
-(* The programs compare: the
-   real programs, whole, end to end. For each program
-   oracles/programs-extra/PROGRAMS lists (its header says the fields), in
-   its order:
-
-   - the middle (Middle.Kava_program.typed) accepts it, or refuses it at
-     the step the list names with the refusal line its expected file holds;
-   - an accepted program's strip text (Middle.Kava_output.strip) runs on the
-     VM, as js-vm (console) or as js-canvas at oracles/vm/goldens.txt's
-     frames, keys and clicks (canvas), and what it printed, then
-     `[exit <code>]`, must be the expected file byte for byte: node's output
-     for a console program, the js-canvas log for a canvas one (oracles/vm's,
-     or oracles/programs-extra/expected's for a `.program` composition).
-
-     compare_programs.exe <PROGRAMS> <fast|slow> <composition inputs> <goldens.txt> <out folder>
-
-   It runs the programs of the tier named (PROGRAMS' second field).
-
-   A `.program` source is put together from its pieces, keys under
-   <composition inputs> (test_programs/, the corpus's one copy). Node is scripts/programs_compare.shale's to run:
-   for each console program the middle accepts, this writes the strip text
-   to <out folder>/<n>.js and prints a `node` line naming it, its expected
-   file and its arguments. For each canvas `.program` the middle accepts,
-   it writes the strip text to <out folder>/<n>.canvas.js and prints a
-   `canvas-node` line naming it, its expected log, goldens.txt's frames,
-   and `keys` when goldens.txt gives keys or clicks (which the node host,
-   checks/canvas_node_host.mjs, can't press).
-
-   It prints, tab separated, one `program` line a program, with its kind,
-   its listed verdict, its outcome (`match`, `refused <step>` or
-   `fail <why>`), the CPU milliseconds it took and the middle's share of
-   them, and the `node` lines. It exits 0 whatever the outcomes, which the
-   script counts; 2 when the list or its arguments can't be read. *)
-
 let read path = In_channel.with_open_bin path In_channel.input_all
 let write path text = Out_channel.with_open_bin path (fun oc -> Out_channel.output_string oc text)
 
-(* [text] on one line, for an outcome. *)
 let one_line text = String.concat " " (String.split_on_char '\n' (String.trim text))
 
-(* Every place [part] starts in [text], first to last. *)
 let places_found text part =
   let n = String.length part in
   let rec walk i found =
@@ -48,20 +12,17 @@ let places_found text part =
   in
   walk 0 []
 
-(* One line of the list. *)
 type listed = {
   source : string;
-  tier : string; (* `fast` or `slow` *)
+  tier : string;
   kind : [ `Console | `Canvas ];
-  refused_at : string option; (* the step that refuses it, or none when accepted *)
-  is_load_only : bool; (* accepted, and prints nothing: its expected file is `[exit 0]` alone *)
+  refused_at : string option;
+  is_load_only : bool;
   expected : string;
-  arguments : string option; (* the JSON array's text *)
+  arguments : string option;
 }
 
 let listed_programs text =
-  (* The line's first five fields, apart by spaces, then the rest of the
-     line as it is written (its spaces kept), trimmed. *)
   let fields line =
     let n = String.length line in
     let rec skip_spaces i = if i < n && line.[i] = ' ' then skip_spaces (i + 1) else i in
@@ -94,11 +55,6 @@ let listed_programs text =
   |> List.filter (fun l -> String.trim l <> "" && not (String.starts_with ~prefix:"#" (String.trim l)))
   |> Long_lists.map parsed
 
-(* A `.program` composition's text, put together as the old repository's
-   program_pieces does (its .shale/prelude.shale, the format's one home): a
-   path a line, `#` lines and blank ones skipped, each piece ending at a
-   line's end; a path followed by ` until <literal>` is that file's text up
-   to the one line that starts with the literal. *)
 let composed_text ~inputs manifest =
   let piece line =
     let path, literal =
@@ -121,11 +77,6 @@ let composed_text ~inputs manifest =
   if lines = [] then failwith (manifest ^ " names no file");
   String.concat "" (Long_lists.map piece lines)
 
-(* [text] with every `process.argv` replaced by an array literal: `node`
-   and the program's name, as node's own argv starts, then [arguments] (a JSON array's text, which is a
-   JavaScript array literal's too). The VM has no process arguments (vm/
-   defines no `process`), so this is how it runs a program that reads
-   them; node is given them as its own. The one place the text is changed. *)
 let with_arguments ~name arguments text =
   let inner =
     let t = String.trim arguments in
@@ -138,8 +89,6 @@ let with_arguments ~name arguments text =
   let literal = "([\"node\", \"" ^ name ^ "\"" ^ (if inner = "" then "" else ", " ^ inner) ^ "])" in
   let key = "process.argv" in
   let is_name_char c : bool = match c with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '$' -> true | _ -> false in
-  (* `process.argv` as a whole name: no name character after it, and no
-     name character or `.` before it (`o.process.argv` is another object's). *)
   let is_whole at : bool =
     let after = at + String.length key in
     (after >= String.length text || not (is_name_char text.[after])) && (at = 0 || not (is_name_char text.[at - 1] || text.[at - 1] = '.'))
@@ -158,14 +107,6 @@ let with_arguments ~name arguments text =
   Buffer.add_string out (String.sub text last (String.length text - last));
   Buffer.contents out
 
-(* The canvas oracle a program's source names, as a path whose `.log` is
-   js-canvas's log and whose base name, less its extension, goldens.txt's
-   line is under. A `.kava` source's (test_programs/<key>, the corpus's
-   one copy) is the VM oracles' input of the same key,
-   `oracles/vm/programs/<key>`. A `.program` composition's is its
-   expected file less `.log` (oracles/programs-extra/expected/), since the
-   VM oracles hold no compositions; that file's name must be the source's
-   with `.log` added, so goldens.txt's line is the source's name. *)
 let canvas_oracle_path source ~expected =
   let tested = "test_programs/" in
   if Filename.check_suffix source ".program" then (
@@ -176,24 +117,19 @@ let canvas_oracle_path source ~expected =
     "oracles/vm/programs/" ^ String.sub source (String.length tested) (String.length source - String.length tested)
   else failwith ("a canvas program's source is under test_programs/, or is a `.program`, not " ^ source)
 
-(* What a run printed, then `[exit <code>]`. *)
 let printed_with_exit run =
   let buffer = Buffer.create 4096 in
   let code = run (Buffer.add_string buffer) in
   Buffer.add_string buffer (Printf.sprintf "[exit %d]\n" code);
   Buffer.contents buffer
 
-(* Why [got] isn't [expected], at their first differing line. *)
 let difference ~what expected got =
   match Oracle_compare.first_difference expected got with
   | Some (line, e, g) -> Printf.sprintf "%s: line %d: expected `%s`, got `%s`" what line e g
   | None -> what ^ ": the bytes differ, no line does"
 
-(* The CPU milliseconds the middle took on the last program read. *)
 let middle_ms = ref 0
 
-(* One program's outcome; [node] is called with its strip's path when
-   node is to run it. *)
 let outcome ~inputs ~goldens ~out_folder ~index ~node ~canvas_node (p : listed) =
   middle_ms := 0;
   let name = Filename.basename p.source in
@@ -236,8 +172,6 @@ let outcome ~inputs ~goldens ~out_folder ~index ~node ~canvas_node (p : listed) 
       match p.kind with
       | `Console -> "fail no expected file " ^ p.expected
       | `Canvas ->
-        (* The VM's log and the strip text it ran, left to be checked by
-           hand (no node run holds a canvas log) before one is copied in. *)
         let kept = Filename.concat out_folder (Printf.sprintf "%02d.canvas" index) in
         write (kept ^ ".js") vm_text;
         write (kept ^ ".log") (canvas_log ());

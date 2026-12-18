@@ -1,12 +1,3 @@
-(* The typing walk's plants (the U4/U5 design's section 7, U5-2): each
-   case beside its near miss, run through the hand middle's steps up to
-   and including typing (Kava_program.typed). A refusal's expected text is
-   the Roc's, byte for byte, as roc-js-interpreter's `kava strip` printed it
-   for the same program, or, for a rule kava made its own, kava's own text.
-   The growth cases hold the walk's allocation at
-   500 and 2000 terms, linear 4, quadratic 16, failing past 8. It prints
-   `TYPING WALK: N of N cases`. *)
-
 open Middle
 
 let failures = ref 0
@@ -28,7 +19,6 @@ let same_text name actual expected =
 
 let typed text = Kava_program.typed ~file:"plant.kava" text
 
-(* A program's outcome as `kava strip` prints a refusal, or `ok`. *)
 let outcome text =
   match typed text with
   | Error (refusal : Refusal.t) -> Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column
@@ -42,7 +32,6 @@ let i32_past = "`3000000000` is out of i32's range, from -2147483648 to 21474836
 
 let functions names = String.concat "" (List.map (fun name -> Printf.sprintf "function %s(n: i32): i32 {\n  return n;\n}\n" name) names)
 
-(* ---- Refusal order under C7: an object's fields in written order. ---- *)
 let () =
   let program fields = functions [ "g" ] ^ "const p: { x: i32 } = { " ^ fields ^ " };\nconsole.log(p.x);\n" in
   same_text "a field the record lacks refuses before a later field's argument" (outcome (program "y: 1, x: g(\"s\")"))
@@ -51,7 +40,6 @@ let () =
     (outcome (program "x: g(\"s\")"))
     "kava: type: `\"s\"` is string, and `g`'s parameter `n` is i32: type `g`'s parameter `n` as `string` (line 4, column 29)"
 
-(* ---- `here`: a literal refused inside a call names the call's `(`. ---- *)
 let () =
   let program literal = functions [ "g" ] ^ "const x: i32 = g(" ^ literal ^ ");\nconsole.log(x);\n" in
   same_text "a literal in a call in a declarator is refused at the call" (outcome (program "3000000000")) ("kava: type: " ^ i32_past ^ " (line 4, column 17)");
@@ -59,7 +47,6 @@ let () =
   same_text "near miss: the literal out of the call is refused at its declarator"
     (outcome (functions [ "g" ] ^ "const x: i32 = 3000000000;\nconsole.log(g(x));\n")) ("kava: type: " ^ i32_past ^ " (line 4, column 7)")
 
-(* ---- settle's `here`: a literal settled after its sibling's walk. ---- *)
 let () =
   let left literal = functions [ "f"; "g" ] ^ "const n: i32 = 1;\nconst x: i32 = " ^ literal ^ " + f(g(n));\nconsole.log(x);\n" in
   same_text "a left literal is refused where the right operand's last call left `here`" (outcome (left "3000000000")) ("kava: type: " ^ i32_past ^ " (line 8, column 32)");
@@ -72,7 +59,6 @@ let () =
   same_text "near miss: the literal out of the call, settled after it, is refused at the call's `(`"
     (outcome (functions [ "h" ] ^ "const n: i32 = 1;\nconst y: i32 = h(n) + 3000000000;\nconsole.log(y);\n")) ("kava: type: " ^ i32_past ^ " (line 5, column 17)")
 
-(* ---- settle's `here` in a ternary: its test's walk replayed, or none. ---- *)
 let () =
   let program sum = functions [ "f" ] ^ "const n: i32 = 1;\nconst c: boolean = true;\nconst x: i32 = " ^ sum ^ ";\nconsole.log(x);\n" in
   same_text "a ternary whose test moves nothing: its literal is refused where its other arm's walk left `here`"
@@ -82,7 +68,6 @@ let () =
   same_text "near miss: a test that moves `here` is replayed: the literal is refused at its `>`"
     (outcome (program "f(n) + (n > 0 ? 3000000000 : -1)")) ("kava: type: " ^ i32_past ^ " (line 6, column 26)")
 
-(* ---- An instance's member: placed where its receiver's walk left `here`. ---- *)
 let () =
   let program tail = "class C {\n  v: i32 = 0;\n}\nfunction mk(n: i32): C {\n  return new C();\n}\nconst a: C = new C();\n" ^ tail in
   let missing text column = Printf.sprintf "kava: type: `%s`: class `C` has no method `nosuch`: declare it among its members (line 8, column %d)" text column in
@@ -99,7 +84,6 @@ let () =
     (outcome (program "console.log((true ? a : mk(1)).w);\n"))
     "kava: type: `(true ? a : mk(1)).w`: class `C` declares no field `w`: declare it among `C`'s members: `w: <its type> = <a literal>;` (line 8, column 27)"
 
-(* ---- member_written: a plain `=` keeps its object's walk. ---- *)
 let () =
   let program write = "const rs: { f: i32 }[] = [{ f: 1 }];\nlet i: i32 = 3;\n" ^ write ^ ";\nconsole.log(rs.length);\n" in
   check "`rs[i].f = 2` keeps its item read's trap" (List.exists (trap_at 3 3 (Item_trap Indexed)) (traps (program "rs[i].f = 2")));
@@ -114,14 +98,12 @@ let () =
     "kava: type: `s` is string, and `at`'s parameter `i` is i32: type `at`'s parameter `i` as `string` (line 6, column 10)";
   same_text "near miss: an i32 index, read" (outcome (object_program "const s: i32 = 0;")) "ok"
 
-(* ---- settle: a trap inside a literal sum is met once. ---- *)
 let () =
   let program sum = "function f(i: i32): i32 {\n  return " ^ sum ^ ";\n}\nconsole.log(f(3));\n" in
   let met = traps (program "1 + (i % 2 === 0 ? 1 : 0)") in
   check "a remainder in a ternary's test beside a literal traps once" (List.length (List.filter (trap_at 2 17 (Integer_trap (Remainder, I32))) met) = 1);
   check "near miss: the sum's own overflow trap is there too" (List.exists (fun (trap : Trap.t) -> trap.operation = Integer_trap (Overflow, I32)) met)
 
-(* ---- Growth: the walk's words at 500 and 2000 terms. ---- *)
 let words text =
   Gc.full_major ();
   let before = Gc.allocated_bytes () in
@@ -142,11 +124,6 @@ let () =
   let near count = "const x: i32 = " ^ String.concat " + " (List.init count (fun _ -> "1")) ^ ";\n" in
   check "near miss: a sum's words grow with its terms" (words (near 2000) > words (near 500))
 
-(* ---- Growth: typing's own words on a wide record. ---- *)
-(* A record of n fields, written out once as a literal and passed n times:
-   typing spelled the record at each field of the literal and at each
-   argument held to it (Kava_types.equal), n^2 words. Typing's words
-   alone, at n and 4n, the steps before it run outside the count. *)
 let typing_words text =
   let ok = function Ok v -> v | Error (refusal : Refusal.t) -> failwith ("a growth program refused: " ^ refusal.why) in
   let ruled = ok (Kava_program.ruled ~file:"plant.kava" text) in
@@ -168,7 +145,6 @@ let () =
   Printf.printf "a wide record: typing's words at 400 fields / at 100: %.2f\n" ratio;
   check (Printf.sprintf "a wide record is typed in linear words (at 400 fields / at 100: %.2f; linear 4, quadratic 16, bound 8)" ratio) (ratio < 8.0)
 
-(* ---- Growth in time alone: the steps taken to find places. ---- *)
 let place_steps text =
   let before = Typing_walk.place_steps_taken () in
   (match typed text with Ok _ -> () | Error refusal -> failwith ("a growth program refused: " ^ refusal.why));
@@ -176,27 +152,20 @@ let place_steps text =
 
 let () =
   let joined count =
-    (* `s` and `b` untyped, so each `||` joins two plain booleans and holds
-       both sides (Typing_locals.joined_kept), whose place is the side's,
-       the whole chain below on the left. *)
     "const k: i32 = 1;\nconst s = \"a\";\nconst b = " ^ String.concat " || " (List.init count (fun _ -> "s.length < 2")) ^ ";\nconsole.log(b, k);\n"
   in
   let small = place_steps (joined 500) and large = place_steps (joined 2000) in
   Printf.printf "an `||` chain: place steps at 2000 terms / at 500: %d / %d\n" large small;
   check "an `||` chain finds no place per level (place steps at 2000 terms at most 8 times those at 500)" (large <= 8 * max 1 small);
-  (* Near miss: each argument held to a parameter finds its own place, a
-     step or two each, so the count grows with the program, linearly. *)
   let held count = "function f(n: i32): i32 {\n  return n;\n}\nconst n: i32 = 1;\nconsole.log(" ^ String.concat ", " (List.init count (fun _ -> "f(n)")) ^ ");\n" in
   let small = place_steps (held 500) and large = place_steps (held 2000) in
   check (Printf.sprintf "near miss: arguments held find their places, linearly (%d at 500, %d at 2000)" small large) (small > 0 && large > small && large <= 8 * small)
 
-(* ---- `Math.imul`: two i32s, an i32, its literals settled to i32. ---- *)
 let () =
   let program declared call = declared ^ "const p: i32 = " ^ call ^ ";\nconsole.log(p);\n" in
   let i32s = "const a: i32 = 65536;\nconst b: i32 = 32768;\n" in
   same_text "two i32s give an i32" (outcome (program i32s "Math.imul(a, b)")) "ok";
   same_text "integer literals settle to i32" (outcome (program i32s "Math.imul(a, -3)")) "ok";
-  (* A refusal in the call is placed at its `(`, as any call's argument is. *)
   same_text "a literal past i32's range is refused" (outcome (program i32s "Math.imul(a, 3000000000)")) ("kava: type: " ^ i32_past ^ " (line 3, column 25)");
   same_text "near miss: a number argument converted"
     (outcome (program (i32s ^ "const x: number = 2;\n") "Math.imul(toI32(x), b)")) "ok";
@@ -212,8 +181,6 @@ let () =
     "kava: arity: `Math.imul` takes exactly 2 arguments, and is given 1: pass exactly those (line 3, column 25)";
   same_text "near miss: untyped, Math.imul stays JavaScript's" (outcome "const x = 2.5;\nconsole.log(Math.imul(x, 3));\n") "ok"
 
-(* ---- Read before its declaration, inside a function's body: the body's
-   straight line, a block of it included (Typing_reads.name_read). ---- *)
 let () =
   let body first second = "function f(): i32 {\n  " ^ first ^ "\n  " ^ second ^ "\n  return a;\n}\nconsole.log(f());\n" in
   same_text "a body's read of a const declared below it is refused"
@@ -226,8 +193,6 @@ let () =
   same_text "near miss: a body may read a top-level const declared below the function"
     (outcome "function f(): i32 {\n  return b + 1;\n}\nconst b: i32 = 2;\nconsole.log(f());\n") "ok"
 
-(* ---- `>>>`: on an i32 it gives an i64; on a number or an i64 it is
-   refused as the other bitwise operators are, naming toI32. ---- *)
 let () =
   same_text "`>>>` of a number is refused, naming toI32" (outcome "const a: number = 1.5;\nconsole.log(a >>> 0);\n")
     "kava: type: `a >>> 0` takes i32s, and its operands are number: JavaScript would cut their bits to 32: convert them, `toI32(...)` (line 2, column 13)";
@@ -240,8 +205,6 @@ let () =
     "kava: type: `a >>> 0` is i64, and `u` is i32: an i64 may be past an i32's range: write `toI32(a >>> 0)`, which traps when it is (line 2, column 16)";
   same_text "near miss: untyped, `>>>` stays JavaScript's" (outcome "const a = 1.5;\nconsole.log(a >>> 0);\n") "ok"
 
-(* ---- A class's declared field typed with an alias: the reader resolves
-   it (Type_aliases.resolved), so the field is exactly the alias's type. ---- *)
 let () =
   let program tail = "type Count = i32;\nclass C {\n  n: Count = 0;\n}\nconst c: C = new C();\n" ^ tail in
   same_text "an aliased field is written and read as its type" (outcome (program "c.n = 5;\nconst k: i32 = c.n;\nconsole.log(k);\n")) "ok";
@@ -255,17 +218,12 @@ let () =
     (outcome "type Count = i32;\nclass C {\n  n: Count = \"s\";\n}\nconst c: C = new C();\nconsole.log(c.n);\n")
     "kava: type: `C`'s field `n` is given `\"s\"`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = \"s\"` in the constructor (line 3, column 3)"
 
-(* ---- A Map's key or a Set's item named by an alias: Type_syntax refuses
-   the name as it reads the type, before the aliases resolve, and says to
-   write the key type out. ---- *)
 let () =
   let program key = "type Name = string;\nconst s: Set<" ^ key ^ "> = new Set();\ns.add(\"a\");\nconsole.log(s.has(\"a\"));\n" in
   same_text "an alias as a Set's item is refused: write the key type out" (outcome (program "Name"))
     "kava: a Map's key or a Set's item is `string`, `i32` or `i64` written out, not a name (`Name`), even one that aliases a string: write the type itself, or key an object by a string or an integer id (line 2, column 14)";
   same_text "near miss: the key type written out is read" (outcome (program "string")) "ok"
 
-(* ---- A number at a Map's key or a Set's item: the fix converts the value,
-   since the key's type can't become a number; each fix is the near miss. ---- *)
 let () =
   let set_of item added = "const s: Set<" ^ item ^ "> = new Set();\ns.add(" ^ added ^ ");\nconsole.log(s.has(" ^ added ^ "));\n" in
   same_text "a number literal in a Set<string> is refused: convert it" (outcome (set_of "string" "3.5"))
@@ -291,9 +249,6 @@ let () =
     (outcome "const xs: string[] = [];\nxs.push(1);\nconsole.log(xs.length);\n")
     "kava: type: `1` is a number, and the string[]'s item is string: type the string[]'s item as `number` (line 2, column 8)"
 
-(* ---- A typed Map's source: its pairs written in place, each key held as
-   the Map's key (a key place), each value as its value; any other source
-   or pair is refused, beside the near miss its fix writes. ---- *)
 let () =
   let map_made map pairs = "const m: " ^ map ^ " = new Map([" ^ pairs ^ "]);\nconsole.log(m.size);\n" in
   same_text "a Map<string, i64> made from its pairs is read" (outcome (map_made "Map<string, i64>" "[\"a\", 1], [\"b\", 2]")) "ok";
@@ -332,10 +287,6 @@ let () =
     (outcome "function f(m: Map<string, i64>): i64 {\n  return m.size;\n}\nconsole.log(f(new Map([[1, 2]])));\n")
     "kava: type: `1` is a number, and the Map<string, i64>'s key is string: a Map's key or a Set's item can't be a number: convert it: `String(1)` (line 4, column 14)";
   same_text "near miss: an untyped Map's source is untouched" (outcome "const m = new Map([[1, 2]]);\nconsole.log(m.size);\n") "ok";
-  (* A Map or a Set made with no type and read through its local, where a
-     typed one goes: the fix types the local, and the fix, written into
-     the program, compiles (q174: it said to annotate the `new`, which
-     kava can't read). *)
   let suggested_declaration refusal =
     let marker = "where it is declared: `" in
     let rec find at =
@@ -368,9 +319,6 @@ let () =
   same_text "near miss: a Map typed where it is declared is read"
     (outcome "function f(m: Map<i64, i64>): i64 {\n  return m.size;\n}\nconst m: Map<i64, i64> = new Map([[1, 2]]);\nconsole.log(f(m));\n") "ok"
 
-(* ---- A typed Set's source not written in place: typed by its own type
-   (an array or a Set of the item, a Map's keys() or values()), else
-   refused beside the near miss its fix writes. ---- *)
 let () =
   let set_from declared source = declared ^ "const s: Set<string> = new Set(" ^ source ^ ");\nconsole.log(s.size);\n" in
   let refusal text column =
@@ -397,10 +345,6 @@ let () =
     (outcome "const xs: i64[] = [1];\nconst s: Set<string> = new Set();\nfor (const x of xs) {\n  s.add(String(x));\n}\nconsole.log(s.size);\n") "ok";
   same_text "near miss: an untyped Set's source is untouched" (outcome "const m = new Map();\nconst s = new Set(m.keys());\nconsole.log(s.size);\n") "ok"
 
-(* ---- A Set's source is typed only by a type declared for it, never by a
-   diagnostic: an iterator taken through a local, a branch or a
-   reassignment is refused, though one branch is a Map<string, i64>'s
-   keys(). ---- *)
 let () =
   let maps = "const m: Map<string, i64> = new Map();\nconst n: Map<i64, i64> = new Map();\nconst c: boolean = true;\n" in
   let set_from lines source = maps ^ lines ^ "const s: Set<string> = new Set(" ^ source ^ ");\nconsole.log(s.size);\n" in
@@ -427,11 +371,6 @@ let () =
   same_text "near miss: the Set made empty, each item converted and added, is read"
     (outcome "const xs: i32[] = [1];\nconst s: Set<i64> = new Set();\nfor (const x of xs) {\n  s.add(toI64(x));\n}\nconsole.log(s.size);\n") "ok"
 
-(* ---- A type argument on `new` (Steve 12-17: kava matches TypeScript
-   here): `new Map<K, V>(...)` and `new Set<T>(...)` are made as the type
-   written, at a typed place or none; a class's `new` takes none; the
-   parser's own refusal, for plain JavaScript, is planted in
-   test_compiler.ml. ---- *)
 let () =
   same_text "the parser's refusal names JavaScript's reading" (Shared_refusal.refusal_text New_type_arguments)
     "a type argument on `new` is kava's, read in a .kava file; JavaScript reads `new Set<i64>(xs)` as the comparisons `(new Set < i64) > (xs)`";
@@ -458,9 +397,6 @@ let () =
   same_text "near miss: at a typed place, the comparison is typing's to refuse" (outcome "const b: boolean = (new Set()) < 3;\nconsole.log(b);\n")
     "kava: type: `new Set()` and `3` are compared, but `new Set()` has no proved type: annotate where it comes from with its type (line 1, column 32)"
 
-(* ---- An operator's two record types are one type in any field order
-   (Kava_types.equal), as at every typed place; two other types it
-   refuses, naming no conversion, since kava has none between them. ---- *)
 let () =
   let program q_type q_value = "const p: { x: i64, y: i64 } = { x: 1, y: 2 };\nconst q: " ^ q_type ^ " = " ^ q_value ^ ";\nconsole.log(p === q);\n" in
   same_text "a record compared with its fields in another order is one type" (outcome (program "{ y: i64, x: i64 }" "{ y: 2, x: 1 }")) "ok";
@@ -470,7 +406,6 @@ let () =
   same_text "near miss: two numbers are still told their conversion"
     (outcome "const a: i64 = 1;\nconst b: number = 2;\nconsole.log(a < b);\n")
     "kava: type: `a < b` compares i64 and number, and an i64 becomes a number only by `toNumber`, so the switch to floating-point arithmetic shows in the code: convert one (`toNumber(a)`) (line 3, column 13)";
-  (* A boolean beside a number: its suggested fix, a choice of 1 or 0, compiles. *)
   let coerced value = "function f(b: boolean): i64 {\n  const z = " ^ value ^ ";\n  return 1;\n}\nconsole.log(f(true));\n" in
   same_text "a boolean times a number is told the choice that makes it one" (outcome (coerced "b * 2"))
     "kava: type: `b * 2` multiplies boolean and number, and a boolean is no number: write `(b ? 1 : 0)` (line 2, column 13)";
@@ -478,10 +413,6 @@ let () =
     "kava: type: `2 * b` multiplies number and boolean, and a boolean is no number: write `(b ? 1 : 0)` (line 2, column 15)";
   same_text "near miss: the suggested fix compiles" (outcome (coerced "(b ? 1 : 0) * 2")) "ok"
 
-(* ---- A string or template literal in typed code is a `string`: a local
-   it starts infers string, and a comparison with a number is refused,
-   beside the fix that converts one side; in untyped code it stays
-   JavaScript's. ---- *)
 let () =
   let typed body = "function f(n: i64): i64 {\n" ^ body ^ "  return n;\n}\nconsole.log(f(1));\n" in
   same_text "a local a string literal starts infers string" (outcome (typed "  let t = \"\";\n  t = 1;\n"))

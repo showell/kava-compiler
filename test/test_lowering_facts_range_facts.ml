@@ -1,11 +1,3 @@
-(* Range_facts (lowering_facts/range_facts.ml): each fact beside its near
-   miss, by which of a plant's traps Range_facts proves can't fire
-   (is_safe, the question Trap_census.is_written asks), each named by its
-   kind and place, so a case proves the traps it means; then a compiled
-   plant's census. The runs at the edges of i64's range (a step of 2, <=
-   and >= at the type's ends, a limit the body lowers) are oracles/wasm/extra's
-   range-step plants. Its line: `LOWERING FACTS RANGE FACTS: N of N cases`. *)
-
 open Middle
 open Wasm_lowering
 open Lowering_facts
@@ -20,10 +12,6 @@ let check what got expected =
     Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
   end
 
-(* Which of [text]'s traps Range_facts proves, each by its kind and its
-   place (line:column; the plant's body starts on line 3), or "none"; read past the lowering's
-   refusals (a function inside a function, an assignment used as a value),
-   so its own guards are held even where a refusal stands in front today. *)
 let proved text =
   match Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
@@ -39,9 +27,6 @@ let proved text =
       let proved = List.sort (fun (a : Trap.t) (b : Trap.t) -> compare a.position.offset b.position.offset) proved in
       match proved with [] -> "none" | _ -> String.concat ", " (List.map named proved)
 
-(* Identity by node: Range_facts over [text]'s statements, with a twin of
-   its first `+` added when [twin] (a node at the sum's very offset, as a
-   future desugaring could build it). *)
 let twin_sum text ~twin =
   match Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
@@ -64,7 +49,6 @@ let census text =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
-(* A function f(xs, n, m, k) holding [body], called once. *)
 let plant ?(before = "") body =
   before ^ "function f(xs: i64[], n: i64, m: i64, k: i32): i64 {\nlet t: i64 = 0;\n" ^ body
   ^ "\nreturn t;\n}\nfunction main(): void { console.log(f([1, 9, 4], 3, -2, 5)); }\nmain();"
@@ -185,8 +169,6 @@ let () =
     (census (plant "for (let i: i64 = 0; i < n; i++) { t = t + xs[0]; }")) "3 traps, 2 checked, 0 kept, 1 elided";
   check "identity: a twin sum at one offset stops loudly" (twin_sum (plant "t = t + 1;") ~twin:true) "stopped, naming the sum's byte";
   check "near miss: no twin" (twin_sum (plant "t = t + 1;") ~twin:false) "sites found";
-  (* An i64's negation never overflows (its range is symmetric): its check
-     elided (Trap_census.is_written); an i32's can (-(-2^31)). *)
   check "an i64's negation: its check elided" (census (plant "t = -n;")) "1 traps, 0 checked, 0 kept, 1 elided";
   check "near miss: an i32's negation is checked" (census (plant "const j: i32 = -k;\nt = toI64(j);")) "2 traps, 1 checked, 1 kept, 0 elided";
   Printf.printf "LOWERING FACTS RANGE FACTS: %d of %d cases\n" (!checks - !failures) !checks;

@@ -1,5 +1,3 @@
-(* The rules of a top-level `expect e;`. Roc oracle: KavaReaderExpects. *)
-
 module S = Reader_state
 
 let expect_named = "`expect` is kava's: it states an example at the top level (`expect e;`), so a name can't be `expect`: rename it"

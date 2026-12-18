@@ -1,34 +1,21 @@
-(* The early calls rule. Roc oracle: KavaRules.early_calls_held, made
-   sound (early_calls.mli says how). *)
-
 type position = Lexer.source_position
 
-(* Where code is: a top-level step's own code, or a function's body. *)
 type region = Step of int | Body of Ast.function_number
 
-(* What code does that the rule reads: a name read (or written), a call of
-   a function written in place, a call by a name, and a call of anything
-   else. *)
 type event =
   | Read_met of { binding : Binding.t; name : string; position : position }
   | Function_called of { number : Ast.function_number; position : position }
   | Name_called of { binding : Binding.t; name : string; position : position }
   | Unknown_called of position
 
-(* A top-level binding a step declares: the step, its name's place and
-   its name. *)
 type declared = { step : int; position : position; name : string }
 
-(* What one reached function found: the earliest declaration at the step
-   or after it, and the function that reads it. *)
 type found = { declaration : declared; reader : Ast.function_number }
 
 let event_offset (met : event) =
   match met with
   | Read_met { position; _ } | Function_called { position; _ } | Name_called { position; _ } | Unknown_called position -> position.offset
 
-(* A global whose members, and a global function, that run no function of
-   the program. *)
 let is_inert (callee : Ast.expression) : bool =
   match callee with
   | Name (_, (Global _ | Undeclared), _) -> true
@@ -48,12 +35,8 @@ let early_calls_held (resolved : Resolve.resolved_program) =
   let met region event = match Hashtbl.find_opt events region with Some listed -> listed := event :: !listed | None -> Hashtbl.add events region (ref [ event ]) in
   let function_bindings : (Binding.t, Ast.function_number) Hashtbl.t = Hashtbl.create 16 in
   let top_bindings : (Binding.t, declared) Hashtbl.t = Hashtbl.create 16 in
-  (* The step from which each function's value may exist, and its name in
-     a refusal. *)
   let existing : (Ast.function_number, int) Hashtbl.t = Hashtbl.create 64 in
   let names : (Ast.function_number, string) Hashtbl.t = Hashtbl.create 64 in
-  (* Each use of a function's value, by the step from which it may run;
-     each name read as a value, the same. *)
   let used_values = ref [] and named_values = ref [] in
   let existence region = match region with Step step -> step | Body number -> Hashtbl.find existing number in
   let tasks = Stack.create () in
@@ -61,8 +44,6 @@ let early_calls_held (resolved : Resolve.resolved_program) =
   let value region e = `Expression (region, e) in
   let statement region s = `Statement (region, s) in
   let elements region (listed : Ast.element list) = Long_lists.map (fun (element : Ast.element) -> match element with Single e | Spread (e, _) -> value region e) listed in
-  (* A pattern that declares its names (a declarator's, a parameter's, a
-     loop's, a catch's), or one that writes them. *)
   let rec pattern_tasks region ~is_written (bound : Ast.pattern) =
     match bound with
     | Leaf (To_name (name, Local { binding; _ }, position)) -> if is_written then met region (Read_met { binding; name; position }); []
@@ -80,8 +61,6 @@ let early_calls_held (resolved : Resolve.resolved_program) =
   and defaulted_tasks region ~is_written (item : Ast.defaulted_pattern) =
     Long_lists.append (pattern_tasks region ~is_written item.pattern) (match item.default with Some d -> [ value region d ] | None -> [])
   in
-  (* A function made in [region]: its value exists from [from], and its
-     body is a region of its own. *)
   let made ~from (definition : _ Ast.function_shape) display =
     let number = definition.number in
     Hashtbl.replace existing number from;
@@ -137,8 +116,6 @@ let early_calls_held (resolved : Resolve.resolved_program) =
     | Destructure (bound, given, _) -> next (value region given :: pattern_tasks region ~is_written:true bound)
     | Instance (_, table) -> next [ value region table ]
   in
-  (* A declarator: a `const` (or a function's own name) given a function
-     written in place binds that function; anything else is a value. *)
   let declarator region (kind : Ast.binding) (d : Ast.declarator) =
     match (d.pattern, d.init, kind) with
     | Leaf (To_name (name, Local { binding; _ }, _)), Some (Function definition), (Const | Self_name) ->
@@ -182,9 +159,6 @@ let early_calls_held (resolved : Resolve.resolved_program) =
       match Stack.pop tasks with `Expression (region, e) -> expression region e | `Statement (region, s) -> statement_walked region s
     done
   in
-  (* The top-level steps, in order: each declarator a step of its own, its
-     names the program's bindings it declares; a declared function is
-     hoisted, its value there from the first step. *)
   let steps = ref 0 in
   List.iter
     (fun (s : Ast.statement) ->
@@ -218,9 +192,6 @@ let early_calls_held (resolved : Resolve.resolved_program) =
         drain ();
         incr steps)
     resolved.tree.statements;
-  (* Each function region's direct callees, reads, and whether it calls
-     something unknown itself; then whether it may, through its callees
-     (each caller of such a function may too: one walk back). *)
   let region_events region = match Hashtbl.find_opt events region with Some listed -> List.rev !listed | None -> [] in
   let callees number =
     List.filter_map
@@ -253,8 +224,6 @@ let early_calls_held (resolved : Resolve.resolved_program) =
       (fun caller -> if not (Hashtbl.mem reaches_unknown caller) then begin Hashtbl.replace reaches_unknown caller (); Stack.push caller pending end)
       (Hashtbl.find_all callers number)
   done;
-  (* Each function a call of the unknown may run, by the step from which
-     it may: its value exists, and a use of it may have run. *)
   let first_use = Hashtbl.create 16 in
   let used number from = match Hashtbl.find_opt first_use number with Some kept when kept <= from -> () | _ -> Hashtbl.replace first_use number from in
   List.iter (fun (number, from) -> used number from) !used_values;
@@ -263,16 +232,11 @@ let early_calls_held (resolved : Resolve.resolved_program) =
     Array.of_list
       (List.stable_sort compare (Hashtbl.fold (fun number from listed -> (max from (Hashtbl.find existing number), number) :: listed) first_use []))
   in
-  (* The steps in order, each function walked once in all: a function
-     walked before, at an earlier step, found nothing declared at that
-     step or after, so nothing at a later one. *)
   let visited = Hashtbl.create 64 and pooled = ref 0 in
   let refusal = ref None and step = ref 0 in
   while !refusal = None && !step < !steps do
     let here = !step in
     let later binding = match Hashtbl.find_opt top_bindings binding with Some named when named.step >= here -> Some named | _ -> None in
-    (* The earliest declaration at this step or after that the functions
-       [starts] may read, and one function that reads it. *)
     let reached starts ~is_unknown =
       let earliest = ref None and walk = Stack.create () and is_open = ref is_unknown in
       let touch number =
@@ -331,19 +295,6 @@ let early_calls_held (resolved : Resolve.resolved_program) =
   done;
   match !refusal with Some refused -> Error refused | None -> Ok ()
 
-
-(* The case rule (Steve, 12-17): a `let` or `const` declared in a switch's
-   case is that case's own. JavaScript scopes it to the whole switch, so
-   another case may name it, but a case the dispatch enters past the
-   declaration reads it before it has run, and JavaScript throws there;
-   kava has no not-yet-declared state, so the read would see 0. So a read
-   or a write of one case's declaration from another case (its test, its
-   statements, a function written there) is refused, naming the line that
-   declares it. A declaration in a block of its own case's is that block's
-   already, and a read in its own case is after it in that case, or, in a
-   typed program, the early read typing refuses (Typing_reads.name_read's
-   read-before-declaration refusal); an untyped program's early read in
-   its own case is not refused here. *)
 let case_declarations_held (resolved : Resolve.resolved_program) : (unit, Refusal.t) result =
   let refusal = ref None in
   let refuse (position : position) why =
@@ -352,8 +303,6 @@ let case_declarations_held (resolved : Resolve.resolved_program) : (unit, Refusa
     | _ -> refusal := Some ({ Refusal.rule = Early_calls; position; why } : Refusal.t)
   in
   let switch_held (cases : Ast.case list) =
-    (* Each case's declared bindings, by Binding.to_int: its case's index,
-       and where it is declared. *)
     let owners = Hashtbl.create 8 in
     List.iteri
       (fun index (case : Ast.case) ->

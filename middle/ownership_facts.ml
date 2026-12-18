@@ -1,6 +1,3 @@
-(* The ownership rules' input and output: ownership_facts.mli says what
-   each is. Roc oracle: KavaOwnership.Found and KavaOwnershipTypes.Facts. *)
-
 type append = { name : Lexer.source_position; operator : Lexer.source_position }
 type take = { dot : Lexer.source_position; call : Lexer.source_position }
 type held_mode = Owned | Owned_const | In_out | Lent
@@ -49,14 +46,10 @@ type facts = {
 
 let parameter_name_text (name : Check_texts.parameter_name) = match name with Named text -> text | Patterned -> ""
 
-(* [item] added to [table] at the offset [key], which must be new: two facts
-   at one offset are two nodes sharing it, a fault of kava's own, never
-   one overwriting or hiding the other (what names the table). *)
 let added what table key item =
   if Hashtbl.mem table key then invalid_arg (Printf.sprintf "Ownership_facts: two %s at byte %d, a fault of kava's own" what key);
   Hashtbl.add table key item
 
-(* A table of [items] by the offset [key] gives, each key new. *)
 let by_offset what key items =
   let table = Hashtbl.create 64 in
   List.iter (fun item -> added what table (key item) item) items;

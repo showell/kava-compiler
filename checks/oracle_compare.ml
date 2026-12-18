@@ -1,14 +1,3 @@
-(* Gate 3's compare, one for every oracle kind:
-   each input of the oracle folder (each `<stem><suffix>` oracle there, its
-   text the program's one source, Corpus) is printed by the port and
-   compared byte for byte with that oracle. It stops at the first file that
-   differs, naming its first differing line, and says how many matched.
-   First, it refuses a folder holding any other file (orphans). compare_resolved_trees gives it what to print. *)
-
-(* Every input of a layer's folder of outputs, by its outputs' stem: one for
-   each oracle named <stem><suffix> (`.tree` for the front end), sorted. Its
-   text is [text]'s: the program's one source (Corpus), or the text itself
-   where the front end keeps one of a middle program's. *)
 let inputs ~suffix folder =
   let rec walk folder =
     Sys.readdir folder |> Array.to_list |> List.sort compare
@@ -20,16 +9,10 @@ let inputs ~suffix folder =
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* The text of the input whose outputs' stem is [stem]. *)
 let text stem = read (Corpus.source stem)
 
-(* A text the front end keeps of a middle program, an input itself. *)
 let is_kept_text path : bool = Filename.check_suffix path ".ExpectsAsCode.js" || Filename.check_suffix path ".ExpectsCut.js"
 
-(* Every file under [folder] that is neither an input's oracle
-   (`<stem><suffix>`, its stem's text found) nor a kept text with its
-   oracle beside it: an orphan, left by an input taken away or a name
-   mistyped. *)
 let orphans folder ~suffix =
   let rec all folder =
     Sys.readdir folder |> Array.to_list |> List.sort compare
@@ -44,7 +27,6 @@ let orphans folder ~suffix =
         || (is_kept_text path && Sys.file_exists (path ^ suffix))))
     (all folder)
 
-(* The first line where two texts differ, 1-based, with each side's line. *)
 let first_difference expected got =
   let expected = String.split_on_char '\n' expected and got = String.split_on_char '\n' got in
   let rec walk n e g =
@@ -57,9 +39,6 @@ let first_difference expected got =
   in
   walk 1 expected got
 
-(* oracles/vm/goldens.txt's lines, its one reading: each sample's name,
-   frames, keys and clicks (`-` for no keys), as the VM refresh reads them.
-   checks/compare_vm.ml and checks/compare_programs.ml share it. *)
 let parsed_goldens text =
   String.split_on_char '\n' text
   |> List.filter (fun l -> String.trim l <> "")
@@ -72,10 +51,6 @@ let parsed_goldens text =
          | _ -> failwith ("goldens.txt: `" ^ l ^ "` is not `<name> <frames> [<keys>|-] [<clicks>]`"))
   |> List.rev
 
-(* js-canvas's arguments for the canvas input at [path], whose text is
-   [src], as the refresh gave them: a sample's from [goldens] (the keys
-   when keys or clicks are given, the clicks when they are), a rail's
-   (js/tests/canvas_rails) 3 frames alone. *)
 let canvas_arguments goldens ~path src =
   let name = Filename.remove_extension (Filename.basename path) in
   if Filename.basename (Filename.dirname path) = "canvas_rails" then [ "3"; src ]
@@ -86,8 +61,6 @@ let canvas_arguments goldens ~path src =
     | Some (frames, keys, clicks) -> [ frames; src; keys; clicks ]
     | None -> failwith (path ^ " is named in no line of goldens.txt")
 
-(* [what] names the kind in the report (`trees`), [suffix] the oracle's
-   (`.tree`), [print] the port's output for a text. *)
 let main ~what ~suffix ~print =
   match Sys.argv with
   | [| _; folder |] ->
@@ -102,8 +75,6 @@ let main ~what ~suffix ~print =
       | [] -> Printf.printf "%s: %d of %d match\n" what matched total
       | path :: rest -> (
         let oracle = path ^ suffix in
-        (* A crash or a failed invariant prints as a line, so the compare
-           names the input it came from. *)
         let got =
           try print (text path) with
           | Roc.Crash.Crash why -> "crash: " ^ why ^ "\n"
@@ -121,17 +92,8 @@ let main ~what ~suffix ~print =
     Printf.eprintf "usage: %s <oracle folder>\n" Sys.argv.(0);
     exit 2
 
-(* Each program's outcome held one line a program, `<path>\t<outcome>`, in
-   [held]: the kind a compare sorted it into (read, refused at typing, a
-   later layer's, ...). Steve 12-18: "Each test should just pass or fail.
-   It should assert a fact or facts about the world", so a compare holds
-   each program's own outcome, never a tally of them: a program that moves
-   is named. Gives a line for each program whose outcome is not the held one
-   (new, moved or gone) and the path of a file holding this run's list, to
-   see or to take as [held]. *)
 let outcomes_moved ?(take = false) ~held (outcomes : (string * string) list) : string list * string =
   let now = List.sort compare outcomes in
-  (* [take]: this run's list written as [held], the deliberate move. *)
   let written = if take then held else Filename.temp_file "outcomes" ".txt" in
   Out_channel.with_open_bin written (fun channel -> List.iter (fun (path, outcome) -> output_string channel (path ^ "\t" ^ outcome ^ "\n")) now);
   let table = Hashtbl.create 2048 in

@@ -1,6 +1,3 @@
-(* The implicit conversions typed code may make, and each builtin's one
-   arity. Roc oracle: KavaCoercions. *)
-
 open Builtin_table
 
 type conversion = Concatenated | Arithmetic | Signed | Argument of argument_rule | Slot | Compared | Key | Joined
@@ -15,11 +12,8 @@ type call_given = { argument_count : int; has_spread : bool; receiver : spelling
 
 let is_number (shape : Kava_types.shape) : bool = match shape with Number | Whole _ -> true | _ -> false
 
-(* The scalars whose text is short: numbers, booleans and strings; a bigint's
-   text grows with its digits. *)
 let has_short_text (shape : Kava_types.shape) : bool = match shape with Number | Whole _ | Boolean | Text -> true | _ -> false
 
-(* Whether a site takes a value. The allow-list: anything unnamed is refused. *)
 let takes site value =
   match (site, value) with
   | (Concatenated | Slot), Literal -> true
@@ -61,7 +55,6 @@ let builtin_text builtin =
 
 let other_text found = Printf.sprintf "but it is %s, not a number, a boolean or a string: write the field or the text you mean" (Kava_types.spelling found)
 
-(* What to write instead, by the value's type. *)
 let fix site value =
   match (site, value) with
   | Joined, Shaped (Array_of _) -> "but its items are arrays: join each row in a loop, then join the rows' texts"
@@ -99,8 +92,6 @@ type operand_kind = Numeric | Textual | Large | Other
 
 let evidence_kind value : operand_kind = match value with Literal | Shaped (Number | Whole _) -> Numeric | Shaped Text -> Textual | Shaped Big -> Large | _ -> Other
 
-(* The sites of two sides, each pair they take: a comparison two numbers or
-   two strings; arithmetic two numbers or two bigints. *)
 let check_pair site operands =
   let kinds = Long_lists.map (fun operand -> evidence_kind operand.evidence) operands in
   let is_taken : bool =
@@ -140,8 +131,6 @@ let check_operands site operands =
     | Some refused -> Error (refusal site refused)
     | None -> Ok ())
 
-(* A plain string literal: printable ASCII with no double quote and no
-   backslash. *)
 let is_plain text : bool = String.for_all (fun c -> c >= ' ' && c < '\127' && c <> '"' && c <> '\\') text
 
 let receiver_spelled (receiver : Ast.expression) =
@@ -153,13 +142,11 @@ let receiver_spelled (receiver : Ast.expression) =
 
 let spelled_or receiver neutral = match receiver with Spelled spelled -> spelled | Unspelled -> neutral
 
-(* The timers, which typed code may not call: they are async. *)
 let is_timer builtin : bool = match builtin with Of_global ("setTimeout" | "setInterval" | "clearTimeout" | "clearInterval") -> true | _ -> false
 
 let locale_compare_why =
   "`localeCompare` orders by the locale's collation, which the compiled backends don't have: compare the strings' code units, `a < b ? -1 : a > b ? 1 : 0`"
 
-(* Why a call of a constant is refused: it is a number. *)
 let constant_called builtin = Printf.sprintf "arity: `%s` is a number, not a function: read it as `%s`, with no call" (builtin_text builtin) (builtin_text builtin)
 
 let parameters builtin argument_count =
@@ -175,8 +162,6 @@ let parameters builtin argument_count =
   | None -> Error (Printf.sprintf "kava doesn't know `%s`'s types yet: write what it does with the built-ins it knows, or out of typed code" named)
   | Some fixed -> Ok (List.filteri (fun i _ -> i < argument_count) fixed)
 
-(* What to write instead of a call of another count, naming its receiver as
-   the call spells it (`xs` for an array, `s` for a string where it can't). *)
 let arity_fix builtin receiver =
   let neutral = match builtin with Of_array _ -> "xs" | Of_text _ -> "s" | _ -> "v" in
   let name = spelled_or receiver neutral in
@@ -213,8 +198,6 @@ let arity_fix builtin receiver =
   | Of_text "includes" -> Printf.sprintf "search from a position with `indexOfFrom(%s, t, start) >= 0`" name
   | _ -> ( match signature builtin with Some [] -> "call it with none" | _ -> "pass exactly those")
 
-(* What to write instead, for a method of a receiver of no proved kind,
-   held by a name an array and a string share: a fix right for both. *)
 let shared_fix method_name receiver =
   let name = spelled_or receiver "v" in
   match method_name with
@@ -226,8 +209,6 @@ let shared_fix method_name receiver =
     let of_array = arity_fix (Of_array method_name) receiver and of_text = arity_fix (Of_text method_name) receiver in
     if of_array = of_text then of_array else Printf.sprintf "for an array, %s; for a string, %s" of_array of_text
 
-(* Why a call doesn't pass the [wanted] count of the built-in [named], or
-   nothing; the refusal's kind, `arity:`, is said here. *)
 let count_fault ?(optional = 0) ~named ~wanted ~instead given =
   let noun = if wanted = 1 then "argument" else "arguments" in
   let fewest = wanted - optional in

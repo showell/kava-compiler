@@ -1,12 +1,3 @@
-(* Wrapped_remainders (wasm/lowering/wrapped_remainders.ml): which `i % n`
-   a loop keeps as a wrapping counter, each rule beside its near miss, by
-   the places of a plant's kept remainders; then what a compiled plant
-   writes (the loop's `%` gone, the entry's one remainder) and its census.
-   The runs (every start, sign and size of n, a zero n reached after a
-   `continue`, a while's `continue` skipping the step, inlined copies, a
-   proved loop's two copies) are oracles/wasm/extra's wrapped-remainders
-   plants. Its line: `WASM WRAPPED REMAINDERS: N of N cases`. *)
-
 open Middle
 open Wasm_backend
 open Wasm_lowering
@@ -22,10 +13,6 @@ let check what got expected =
     Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
   end
 
-(* The kept remainders of [text], each by its place (line:column; the
-   plant's body starts on line 3), or "none"; read past the lowering's
-   refusals (a function inside a function), so the module's own rules are
-   held where a refusal stands in front today. *)
 let kept text =
   match Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why
@@ -46,7 +33,6 @@ let kept text =
 
 let count instructions wanted = Array.fold_left (fun n i -> if i = wanted then n + 1 else n) 0 instructions
 
-(* A compiled plant's remainders, by kind, over every function. *)
 let remainders text =
   match Program_module.compiled ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
   | Compiled c ->
@@ -61,7 +47,6 @@ let census text =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
-(* A function f(xs, n, m, k) holding [body], called once. *)
 let plant ?(before = "") body =
   before ^ "function f(xs: i64[], n: i64, m: i64, k: i32): i64 {\nlet t: i64 = 0;\n" ^ body
   ^ "\nreturn t;\n}\nfunction main(): void { console.log(f([1, 9, 4], 3, -2, 5)); }\nmain();"

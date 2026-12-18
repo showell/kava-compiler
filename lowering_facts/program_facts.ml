@@ -1,10 +1,3 @@
-(* What a lowering reads of a program, gathered once before it: typing's
-   tables, each binding's declaring position, the program's top-level
-   bindings, and its top-level function declarations in written order (each
-   a function of the target's, by its binding); and the names the program
-   exports to a page (wasm's Lower_exports), none for a command, and the
-   ones among them the page calls in its keep frame. *)
-
 open Ast
 
 module Binding_table = Hashtbl.Make (struct
@@ -13,21 +6,12 @@ module Binding_table = Hashtbl.Make (struct
   let hash b = Hashtbl.hash (Binding.to_int b)
 end)
 
-(* One more for [binding] in a table of counts: the one home of counting
-   namings per binding (Call_graph, Constant_arrays). *)
 let count_one (counts : int Binding_table.t) binding = Binding_table.replace counts binding (1 + Option.value ~default:0 (Binding_table.find_opt counts binding))
 
-(* A table keyed by node identity (physical equality), hashed by the
-   node's place where it has one (constant work a node, where a whole
-   node's hash would read only its first few levels and collide down a
-   chain); Node_kinds' memo of each node's kind. *)
 module Node_table = Hashtbl.Make (struct
   type t = Ast.expression
   let equal = ( == )
 
-  (* A node's own place, or for a record literal or a conditional (which
-     carry none) the place of the first part that has one, a few levels
-     down: hashed by shape, every `{ x: 1 }` would share one bucket. *)
   let rec place depth (e : Ast.expression) : Lexer.source_position option =
     match e with
     | Number (_, _, position) | Name (_, _, position) | Array_lit (_, position) | Binary { position; _ } | Unary { position; _ } | Member { position; _ }
@@ -50,35 +34,27 @@ end)
 
 type top_function = { definition : Ast.declared_function; signature : Typing_facts.signature option }
 
-(* Where a number literal stands that no want reaches in typing's walk,
-   by the place kava's rule reads its kind from (Node_kinds.literal, the
-   rule's one home): an operand of a bitwise operator (`1 << 31`, `~0`), an
-   index key, a case's test (by its switch's discriminant), a comparator's
-   answer (by its function). A literal under a negation or in a
-   conditional's arm stands where they do. *)
 type wantless = Bitwise_operand | Index_key | Case_of of Ast.expression | Answer_of of Binding.t
 
 type t = {
   typing : Typing_facts.t;
   is_judged : bool;
-  declarations : Lexer.source_position Binding_table.t;  (* every local and parameter, by its binding *)
-  top_level : unit Binding_table.t;  (* the program's top-level variables (Global_uses.top_level_variables) *)
-  global_uses : Global_uses.t;  (* what each top-level function names and writes of the top-level variables (the one home, made once by Kava_program.owned) *)
-  functions : (int * top_function) Binding_table.t;  (* a top-level function: its order and itself *)
+  declarations : Lexer.source_position Binding_table.t;
+  top_level : unit Binding_table.t;
+  global_uses : Global_uses.t;
+  functions : (int * top_function) Binding_table.t;
   function_order : top_function list;
-  comparators : int Binding_table.t;  (* a lifted sort comparator (Comparators): its order among them *)
-  comparator_order : Binding.t list;  (* the lifted comparators, in written order *)
-  comparator_parameters : Kava_types.shape Binding_table.t;  (* a comparator's parameter, by its binding: its shape, the sort's items' (typing places it; it has no written type) *)
-  records : Record_layout.t;  (* each record's entry order *)
-  exports : string list;  (* the top-level functions the module exports, in the order given *)
-  keep : string list;  (* the exports the page calls in its keep frame, the frame whose memory it keeps (Lower_exports' contract) *)
-  kinds : Value_kind.t option Node_table.t;  (* each node's kind, found once (Node_kinds.natural) *)
-  constant_bindings : Constant_bindings.t;  (* the top-level constants every read sees as their literal *)
-  wantless : (int, wantless) Hashtbl.t;  (* each wantless literal's place, by its token's offset *)
+  comparators : int Binding_table.t;
+  comparator_order : Binding.t list;
+  comparator_parameters : Kava_types.shape Binding_table.t;
+  records : Record_layout.t;
+  exports : string list;
+  keep : string list;
+  kinds : Value_kind.t option Node_table.t;
+  constant_bindings : Constant_bindings.t;
+  wantless : (int, wantless) Hashtbl.t;
 }
 
-(* The program's wantless literals, by their places: one walk of the tree,
-   and of each comparator's returns. *)
 let wantless_places (statements : statement list) (comparators : (Binding.t * declared_function) list) =
   let places = Hashtbl.create 16 in
   let rec leaves place (e : expression) =
@@ -115,8 +91,6 @@ let wantless_places (statements : statement list) (comparators : (Binding.t * de
     comparators;
   places
 
-(* A declaration's or a for-of's names: a plain name, or a Map's entry
-   `[key, value]` (Map_forms.pattern_bindings). *)
 let add_pattern table (pattern : pattern) =
   List.iter (fun (binding, _, position) -> Binding_table.replace table binding position) (Map_forms.pattern_bindings pattern)
 
@@ -159,7 +133,6 @@ let of_read ~exports ~keep (read : Kava_program.read) : t =
           order := f :: !order
       | _ -> ())
     program.statements;
-  (* The comparators the sorts name (Comparators.sort_comparator), each once. *)
   let comparators = Binding_table.create 4 in
   let comparator_order = ref [] in
   Tree_nodes.iter
@@ -196,8 +169,6 @@ let is_exported facts : bool = facts.exports <> []
 
 let is_comparator facts binding : bool = Binding_table.mem facts.comparators binding
 
-(* A binding's kind: its declaring name's shape. A binding with no shape
-   in a judged program has none (Lower_refusals names it). *)
 let binding_kind facts binding =
   match Binding_table.find_opt facts.declarations binding with
   | None -> None
@@ -206,14 +177,11 @@ let binding_kind facts binding =
       | Some shape -> Value_kind.of_shape shape
       | None -> Option.bind (Binding_table.find_opt facts.comparator_parameters binding) Value_kind.of_shape)
 
-(* A parameter's kind, from its function's signature. *)
 let parameter_kinds (f : top_function) =
   match f.signature with
   | None -> []
   | Some s -> Long_lists.map (fun (p : Typing_facts.parameter) -> Option.bind p.shape Value_kind.of_shape) s.parameters
 
-(* A top-level function's result kind; None for Void and Untyped, or for
-   a binding that is no function. *)
 let result_kind facts binding =
   match Binding_table.find_opt facts.functions binding with
   | Some (_, { signature = Some { result = Value shape; _ }; _ }) -> Value_kind.of_shape shape

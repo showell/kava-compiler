@@ -1,5 +1,3 @@
-(* `own`, `lent` and `inout`. Roc oracle: KavaReaderHolds. *)
-
 module S = Reader_state
 
 let is_held_opener st word : bool =
@@ -29,10 +27,6 @@ let held_opener_fault word (opener : Lexer.token_kind) =
   | _ -> if word = "inout" then "`inout` " ^ does else "`" ^ word ^ "` " ^ does ^ "; " ^ bare
 
 let loan_outside_call_fault st =
-  (* A named loan: `lent` right after `=`, and back from there, past a
-     type (`: V`) and earlier declarators (`let a = 0, w = ...`), the
-     statement's `const`, `let` or `var`, before any `;`, brace or
-     parenthesis. *)
   let is_named_loan : bool =
     (S.at st :> int) > 0
     && (S.previous_token st).kind = Punct "="
@@ -60,7 +54,6 @@ let add_argument_hold st index (hold : Kava_types.hold) =
   let held = { Reader_facts.argument_offset = Tokens.start_offset (S.tokens st) index; hold } in
   S.record st (fun b -> { b with argument_holds = held :: b.argument_holds })
 
-(* `own a` from `own`, its name whole when [is_whole], else the fault [fix]. *)
 let handed_name st ~is_whole ~fix =
   let from = S.at st in
   let named = Tokens.next from in

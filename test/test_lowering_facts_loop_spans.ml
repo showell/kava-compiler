@@ -1,11 +1,3 @@
-(* Loop_spans (lowering_facts/loop_spans.ml): each verdict beside its near
-   miss, held exactly, by the loops of a plant's tree; then the census of a
-   versioned loop, whose proved traps stay Checked (the checked copy writes
-   them). The runs (a break and a continue inside a fast copy, a span past
-   an array trapping at the same item, two bindings naming one array) are
-   oracles/wasm/extra's loop-spans plants. Its line:
-   `LOWERING FACTS LOOP SPANS: N of N cases`. *)
-
 open Middle
 open Wasm_lowering
 open Lowering_facts
@@ -20,7 +12,6 @@ let check what got expected =
     Printf.printf "FAIL %s\n  got      %s\n  expected %s\n" what got expected
   end
 
-(* Each loop's verdict in [text], sorted, joined by "; ". *)
 let verdicts text =
   match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
@@ -39,7 +30,6 @@ let verdicts text =
         read.compilers_tree.statements;
       String.concat "; " (List.sort compare !found)
 
-(* A function f(a, b) holding [body], called once on two arrays. *)
 let plant body =
   "function f(a: i64[], b: i64[]): i64 {\n" ^ body ^ "\n}\nfunction main(): void { console.log(f([1, 2, 3], [4, 5, 6, 7])); }\nmain();"
 
@@ -49,11 +39,6 @@ let census text =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 
-(* Identity by node: [text]'s first for loop, with a twin of its first read
-   a[i] added to its body, the twin at the read's very offset but reading b
-   (as a future desugaring could build it). Each proved access's array as
-   Lower's table (keyed physically) gives it back: "read a, twin b" when
-   the two are kept apart. *)
 let twin_reads text =
   match Program_module.analysed ~file:"plant.kava" ~exports:[] ~keep:[] text with
   | Error why -> "stopped: " ^ why
@@ -84,14 +69,6 @@ let twin_reads text =
            in
            "read " ^ named a_read ^ ", twin " ^ named twin)
 
-(* Through Lower itself: f's trap checks (calls of the trap routine) when
-   its first for loop is lowered, with [twin] a read b[0] whose Index node
-   sits at a[i]'s very offset (as a future desugaring could build it) added
-   to the loop's body. Loop_spans proves a[i], not b[0] (its key is no
-   index), so the twin must be checked in both copies: a proved table keyed
-   by offset would take it for a[i] and read it unchecked in the fast copy.
-   The census is held in copying mode, so the twin may meet a[i]'s trap
-   again (a real program's census would stop on that, a trap met twice). *)
 let lowered_checks text ~twin =
   match Kava_program.read ~file:"plant.kava" text with
   | Error (refusal : Refusal.t) -> "kava refused: " ^ refusal.why

@@ -7,51 +7,39 @@ type happening = Timed of { timer : int; callback : Heap.value; every : repeat }
 type event = { due : float; order : int; site : Lexer.source_position; happening : happening }
 
 type queue_firing = 
-(* port-suspect 2 anonymous-union-type: named for the union in Queue's field firing (Roc line 61) *)
 Firing of int | Cleared | Idle
 
 type with_click_handler_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record with_click_handler takes as argument (Roc line 232) *)
 { handler : Heap.value; site : Lexer.source_position }
 
 type queue_on_click = 
-(* port-suspect 2 anonymous-union-type: named for the union in Queue's field on_click (Roc line 62) *)
 Handler of with_click_handler_argument | No_handler
 
 type queue = { clock : float; pending_events : event Rlist.t; made : int; firing : queue_firing; on_click : queue_on_click; on_collect : queue_on_click }
 
 type with_event_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record with_event takes as argument (Roc line 94) *)
 { due : float; site : Lexer.source_position; happening : happening }
 
 type earliest_result = 
-(* port-suspect 2 anonymous-union-type: named for the union earliest takes as result (Roc line 136) *)
 int option
 
 type is_sooner_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record is_sooner takes as argument (Roc line 160) *)
 { due : float; order : int }
 
 type timer_requested_queued = 
-(* port-suspect 2 anonymous-union-type: named for the union timer_requested takes as queued (Roc line 285) *)
 with_event_argument option
 
 type timer_requested_result = 
-(* port-suspect 2 anonymous-record-type: named for the record timer_requested takes as result (Roc line 285) *)
 { machine : Value_rules.machine; value : Heap.value; queued : timer_requested_queued }
 
 type timer_requested_repeats = 
-(* port-suspect 2 anonymous-union-type: named for the union timer_requested takes as repeats (Roc line 280) *)
 Once | Repeating
 
 type timer_requested_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record timer_requested takes as argument (Roc line 279) *)
 { repeats : timer_requested_repeats; arguments : Builtin_arguments.t; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 282) *)
 at : Lexer.source_position; timer : int; clock : float }
 
 type timer_named_result = 
-(* port-suspect 2 anonymous-union-type: named for the union timer_named takes as result (Roc line 330) *)
 int option
 
 let rec queue_on_click_is_eq (a : queue_on_click) (b : queue_on_click) =
@@ -62,8 +50,6 @@ match (a, b) with
 
 and with_click_handler_argument_is_eq (a : with_click_handler_argument) (b : with_click_handler_argument) =
 Value_rules.is_strictly_equal a.handler b.handler
-(* Two sites are equal at the same line and column, as Roc's derived
-   equality on a token place reads them (the offset is not compared). *)
 && U64.is_eq (a.site : Lexer.source_position).line (b.site : Lexer.source_position).line
 && U64.is_eq (a.site : Lexer.source_position).column (b.site : Lexer.source_position).column
 
@@ -79,7 +65,6 @@ let evaluated_2 = (U64.to_f64 (Canvas.frames_per_second)) in
 let frame_due (number : int) : float =
 (F64.times ((frame_time (number))) (1000.0))
 
-(* port-suspect 2 record-as-named-arguments: 6 callers, not all literals; reads every field; suggested: with_event events ~due ~site ~happening (Roc line 99) *)
 let with_event (events : queue) (({ due = due; site = site; happening = happening; _ } : with_event_argument) : with_event_argument) : queue =
 begin
 let ({ clock = clock; pending_events = pending_events; made = made; firing = firing; on_click = on_click; on_collect = on_collect; _ } : queue) = events in
@@ -171,12 +156,10 @@ let ({ clock = clock; pending_events = pending_events; made = made; firing = fir
 end
 
 let timer_refused (machine : Value_rules.machine) (why : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 342) *)
 at : Lexer.source_position) : timer_requested_result =
 ({ machine = (Value_rules.with_fault (machine) (("unsupported: " ^ (why) ^ ((Value_rules.line_note (at)))))); value = Heap.Undefined; queued = None } : timer_requested_result)
 
 let timer_requested (machine : Value_rules.machine) (({ repeats = repeats; arguments = arguments; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 286) *)
 at; timer = timer; clock = clock; _ } : timer_requested_argument) : timer_requested_argument) : timer_requested_result =
 begin
 let name = (match repeats with

@@ -1,34 +1,9 @@
-(* A tripwire for Compile (vm/compile.ml) work that grows faster than the
-   program. Compile alone is measured: the front end runs once per program,
-   outside the measure, and nothing is printed.
-
-   Each shape is held by the words one Compile run allocates at N and at
-   4N, which are the same on every run, so one pair decides and a busy box
-   moves nothing (the chain was timed until 12-17, the median of five CPU
-   time ratios; words see its hazard as well, since it allocated). Linear
-   work gives about 4 and quadratic about 16.
-
-   A chain of `.map(function ...)` links (each call once stored its
-   callee's whole spine as text), N 1600. Four nesting shapes, each to 960
-   of the parser's levels at 4N (the parser refuses past
-   Parser_basics.nesting_limit, 1000): functions nested (Rlist.drop_last
-   once copied the functions and scopes stacks at every pop), ifs nested, a
-   ternary chain and calls nested (each once copied its ops at every
-   enclosing level, a words ratio near 16; the ops rope, vm/emitted_ops.ml,
-   holds them near 4). Their time is not held either: at these depths the
-   garbage collector's work grows faster than the compiler's (each minor
-   collection scans a stack as deep as the nesting, and there are more of
-   them at 4N), so the time ratio of nested functions sat at 5 to 8 while
-   Compile's own work was linear; with a minor heap large enough that no
-   collection runs (OCAMLRUNPARAM=s=8M) it is about 4. *)
-
 let chain links =
   let link = ".map(function (x) { let y = x * 2; let z = [y, y + 1, `${y}`]; return z.length + y; })" in
   "let a = [1, 2, 3];\nlet b = a" ^ String.concat "" (List.init links (fun _ -> link)) ^ ";\nconsole.log(b.length);\n"
 
 let nested depth =
   let opening = List.init depth (fun i -> Printf.sprintf "function f%d(x) { let y = x + %d; " i i) in
-  (* f(k)'s body ends calling f(k + 1), innermost first. *)
   let closing = List.init (depth - 1) (fun i -> Printf.sprintf "return f%d(y); }\n" (depth - 1 - i)) in
   String.concat "" opening ^ "return y; }\n" ^ String.concat "" closing ^ "console.log(f0(1));\n"
 
@@ -41,17 +16,12 @@ let failures = ref 0
 
 let repeated piece n = String.concat "" (List.init n (fun _ -> piece))
 
-(* Ifs nested N deep (each `if {` is two of the parser's levels). *)
 let nested_ifs depth = "let x = 1;\n" ^ repeated "if (x) { " depth ^ "x = x + 1;" ^ repeated " }" depth ^ "\nconsole.log(x);\n"
 
-(* A ternary chain N long, each one the else of the last. *)
 let ternary_chain length = "let x = 1;\nlet y = " ^ repeated "x ? 1 : " length ^ "0;\nconsole.log(y);\n"
 
-(* Calls nested N deep, each the argument of the next. *)
 let nested_calls depth = "function f(a) { return a + 1; }\nconsole.log(" ^ repeated "f(" depth ^ "1" ^ repeated ")" depth ^ ");\n"
 
-(* The words one Compile run on [tree] allocates: the same on every run, so
-   one pair decides. *)
 let compile_words tree =
   let before = Gc.minor_words () in
   (match Compile.program tree with
@@ -59,8 +29,6 @@ let compile_words tree =
    | Error (Compile.Unsupported why) -> failwith ("the compiler refused a growth program: " ^ why));
   Gc.minor_words () -. before
 
-(* Linear words grow 4 times from N to 4N and quadratic ones 16: the bound
-   of 5 is the linear-time tripwires' (scripts/linear_time_tripwires.shale). *)
 let words_ratio_bound = 5.0
 
 let held_words what (make : int -> string) n =

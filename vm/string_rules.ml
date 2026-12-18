@@ -3,15 +3,11 @@ open Roc
 type side = Pad_start | Pad_end
 
 type trimmed_at_argument = 
-(* port-suspect 2 anonymous-union-type: named for the union trimmed_at takes as argument (Roc line 338) *)
 Start | End | Both
 
 type text_method_of_limited_unlimited = 
-(* port-suspect 2 anonymous-union-type: named for the union text_method_of builds (Roc line 214) *)
 int option
 
-(* The methods the VM runs on ASCII text alone: JavaScript's case mapping
-   of other text is Unicode's, which the VM doesn't have. *)
 let ascii_only_methods : Rstr.t Rlist.t = (Rlist.of_list [ "toUpperCase"; "toLowerCase" ])
 
 let is_empty_text_first (arguments : Builtin_arguments.t) : bool =
@@ -26,8 +22,6 @@ let numbered_arguments (name : Rstr.t) : int Rlist.t =
 | ("indexOf" | "includes") -> ((Rlist.of_list [ 1 ]))
 | _ -> (Rlist.empty))
 
-(* The text with its white space taken off the ends asked for: ASCII text's
-   in place; other text's by JavaScript's set (vm/string_to_number.mli). *)
 let trimmed_at (text : Text_value.t) (ends : trimmed_at_argument) : Text_value.t =
   if not (Text_value.is_ascii text) then
     Text_value.of_string (String_to_number.trimmed_ends (Text_value.to_string text) ~trim_start:(ends <> End) ~trim_end:(ends <> Start))
@@ -49,20 +43,16 @@ count
 end)
 else (begin
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 313) *)
 (match (F64.to_u64_try ((F64.div_trunc_by (x) (1.0)))) with Ok value -> value | Error _ -> 0)
 end)))))
 | _ -> (0))
 
-(* A byte index found, as JavaScript's number: its UTF-16 index, or -1. *)
 let index_number (text : Text_value.t) (found : int option) : float =
   match found with Some byte_index -> float_of_int (Text_value.unit_of_byte text byte_index) | None -> -1.0
 
 let text_padded (machine : Value_rules.machine) (text_value : Text_value.t) (arguments : Builtin_arguments.t) (side : side) (site : Lexer.source_position) : Value_rules.got =
 begin
-(* A fill left out pads with a space; an undefined one is refused, as
-   the Roc refuses it. *)
-let fill_given = (if not (Builtin_arguments.is_given arguments 1) then Some ((Text_value.of_ascii_byte (32 (* ' ' *))))
+let fill_given = (if not (Builtin_arguments.is_given arguments 1) then Some ((Text_value.of_ascii_byte (32)))
 else Builtin_arguments.text_at arguments 1) in
 (match ((Builtin_arguments.at arguments 0), fill_given) with
 | (Heap.Number (wanted), Some (pad_value)) when (((Text_value.is_ascii (text_value))) && ((((Text_value.is_ascii (pad_value))) && ((((F64.is_eq ((F64.div_trunc_by (wanted) (1.0))) (wanted))) && ((F64.is_lt (wanted) (100000000.0)))))))) -> (begin
@@ -74,7 +64,6 @@ let target = (if (F64.is_lt (wanted) (0.0)) then (begin
 end)
 else (begin
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 400) *)
 (match (F64.to_u64_try (wanted)) with Ok value -> value | Error _ -> 0)
 end)) in
 (if (((U64.is_lte (target) (count))) || ((Rstr.is_empty (pad_text)))) then (begin
@@ -82,12 +71,10 @@ end)) in
 end)
 else (begin
 let need = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 405) *)
 (U64.minus (target) (count)) in
 let fill_bytes = (Rstr.to_utf8 (pad_text)) in
 let copies = (U64.plus ((U64.div_trunc_by (need) ((Rlist.len (fill_bytes))))) (1)) in
 let pad = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 408) *)
 (match (Rstr.from_utf8 ((Rlist.sublist ((Rstr.to_utf8 ((Rstr.repeat (pad_text) (copies))))) ~start:(0) ~len:(need)))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.text_padded: an ASCII cut")) in
 (match side with
 | Pad_start -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((Rstr.concat (pad) (text))))) } : Value_rules.got))
@@ -97,7 +84,6 @@ end)
 | _ -> ((Value_rules.fault_got (machine) (("unsupported: `padStart` or `padEnd` other than to a whole length with ASCII text" ^ ((Value_rules.line_note (site))))))))
 end
 
-(* The text with the first occurrence of [phrase] replaced. *)
 let text_replaced_once (text : Rstr.t) (phrase : Rstr.t) (replacement : Rstr.t) : Rstr.t =
   match Rstr.find text phrase 0 with
   | None -> text
@@ -105,14 +91,9 @@ let text_replaced_once (text : Rstr.t) (phrase : Rstr.t) (replacement : Rstr.t) 
     let after = at + String.length phrase in
     String.sub text 0 at ^ replacement ^ String.sub text after (String.length text - after)
 
-(* A string method called on [text]. Reads, slices, searches and trims work
-   on the value's bytes in place (Text_value); the methods that make a new
-   text from the whole (replace, case, repeat, split by a phrase) take its
-   string, the method's own order of cost. *)
 let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
   let text_argument position = Builtin_arguments.text_at arguments position in
   let argument position = Builtin_arguments.at arguments position in
-  (* Positions are UTF-16 units, JavaScript's (Text_value's unit index). *)
   let count = Text_value.length_in_utf16_units text in
   let place_of given =
     match given with
@@ -159,8 +140,6 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     match text_argument 0 with
     | Some phrase ->
       let from = clamped_index (argument 1) count in
-      (* The empty phrase is found where the search starts, a pair's low
-         half too. *)
       if Text_value.is_empty phrase then got (Heap.Number (float_of_int from))
       else
         let from_byte = Text_value.byte_at_or_after_unit text from in
@@ -211,9 +190,6 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     let limit =
       match Builtin_arguments.at arguments 1 with
       | Heap.Number most ->
-        (* JavaScript reads the limit as ToUint32 (2^32 is 0, -1 is 2^32 - 1,
-           1.5 is 1); the count of pieces is under every int, so a limit past
-           the target's int stands for all of them. *)
         Some (Some (Inspect.position_of_index (Js_word.unsigned_of_word (Js_word.word_of most))))
       | Heap.Undefined -> Some None
       | _ -> None
@@ -232,8 +208,6 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
   | "padStart" -> text_padded machine text arguments Pad_start site
   | "padEnd" -> text_padded machine text arguments Pad_end site
   | "concat" ->
-    (* Each argument's text appended in turn; the last refusal, if any, is
-       the fault, as the Roc's loop keeps it. *)
     let out = ref text in
     let why' = ref "" in
     Rlist.iter (Builtin_arguments.to_values arguments) (fun argument ->
@@ -247,7 +221,6 @@ let text_method (machine : Value_rules.machine) (text : Text_value.t) (name : Rs
   if Rlist.contains ~eq:Rstr.is_eq ascii_only_methods name && not (Text_value.is_ascii text) then
     Value_rules.fault_got machine ("unsupported: `" ^ name ^ "` on a string with non-ASCII text" ^ Value_rules.line_note site)
   else if Rstr.is_eq name "split" && is_empty_text_first arguments && Text_value.has_pairs text then
-    (* Into units, JavaScript would split a pair into its two halves. *)
     Value_rules.fault_got machine ("unsupported: `split` into characters of a string with a character past U+FFFF" ^ Value_rules.line_note site)
   else
     match Value_rules.numbered_places arguments (numbered_arguments name) with

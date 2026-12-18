@@ -1,5 +1,3 @@
-(* Kava's types. Roc oracle: KavaTypes. *)
-
 type shape =
   | Number
   | Whole of Kava_integers.integer_type
@@ -13,10 +11,6 @@ type shape =
   | Set_of of shape
   | Union of union
 
-(* A tagged union (LANGUAGE.md, "Tagged unions"): declared only as a type
-   alias's whole definition, so it carries that alias's name for messages.
-   Each variant is its tag and its payload, the fields after `tag`, in
-   written order; every payload field is a scalar (Type_aliases holds it). *)
 and union = { name : string; variants : variant list }
 
 and variant = { tag : string; payload : (string * shape) list }
@@ -27,8 +21,6 @@ let is_value (shape : shape) : bool = match shape with Number | Whole _ | Text |
 
 let is_key (shape : shape) : bool = match shape with Text | Whole _ -> true | _ -> false
 
-(* String.compare is the order of the bytes, a text before every longer
-   one it begins: KavaTypes.byte_order. *)
 let rec spelling = function
   | Number -> "number"
   | Whole I32 -> "i32"
@@ -45,16 +37,10 @@ let rec spelling = function
   | Set_of item -> "Set<" ^ spelling item ^ ">"
   | Union union -> union.name
 
-(* A union's tags, in the order of their bytes: the one order every reader
-   of a union's tags uses (a variant's index among them is its tag's number
-   on the compiled targets). *)
 let tags (union : union) : string list = List.sort String.compare (Long_lists.map (fun (v : variant) -> v.tag) union.variants)
 
-(* The variant of [union] whose tag is [tag]. *)
 let tagged_variant (union : union) tag : variant option = List.find_opt (fun (v : variant) -> String.equal v.tag tag) union.variants
 
-(* A type's spelling with a class's name marked, so no class spells like a
-   scalar: a class a program names `number` is a class. *)
 let rec identity = function
   | Instance class_name -> "class " ^ class_name
   | Array_of inner -> identity inner ^ "[]"
@@ -68,10 +54,6 @@ let rec identity = function
     "union " ^ String.concat " | " (List.sort String.compare (Long_lists.map variant union.variants))
   | (Number | Whole _ | Text | Boolean | Big) as scalar -> spelling scalar
 
-(* A scalar by its constructor; any other type by its identity, a record's
-   fields in any order. A type is equal to itself at no cost: typing hands
-   a named type's one value to its every use, and spelling it there cost
-   the type's width at each use. *)
 let equal one other =
   one == other
   ||
@@ -79,8 +61,6 @@ let equal one other =
   | (Number | Whole _ | Text | Boolean | Big), _ | _, (Number | Whole _ | Text | Boolean | Big) -> one = other
   | _ -> String.equal (identity one) (identity other)
 
-(* The check of a value [depth] arrays deep, its items named apart from
-   those of the arrays around it: KavaTypes.check_at_depth. *)
 let rec check_at_depth shape subject depth =
   let numbered word = word ^ string_of_int depth in
   match shape with

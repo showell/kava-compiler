@@ -1,13 +1,3 @@
-(* The front end's speed on its corpus
-   (scripts/speeds.shale): every input of a folder of outputs (each `.tree`
-   oracle's stem, as gate 3's compare finds them, its text the program's one
-   source) parsed and resolved on the core library, in
-   one process, with no compare and nothing printed per input. It prints
-   how many it resolved and how many the front end refused (a lexer or
-   parser fault), so a run that did less work shows.
-
-     resolve_corpus.exe <folder> *)
-
 let () =
   match Sys.argv with
   | [| _; folder |] ->

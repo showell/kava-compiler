@@ -1,14 +1,9 @@
-(* What the ownership rules know of a program's classes, for A1's
-   allow-list:
-   ownership_classes.mli says what each part is. *)
-
 module String_set = Set.Make (String)
 
 type made = { statements : Ast.statement list; position : Lexer.source_position }
 
 type t = { makes_new : String_set.t; classes : String_set.t; owned_methods : String_set.t; program_methods : String_set.t; changing_methods : String_set.t }
 
-(* Every function the tree writes, by its number. *)
 let functions_by_number (tree : Ast.program) ~literal_methods =
   let found = Hashtbl.create 64 in
   Tree_nodes.iter
@@ -32,15 +27,9 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
   let literal_methods = ref [] in
   let functions = functions_by_number resolved.tree ~literal_methods in
   let entries = Class_desugaring.Offset_map.fold (fun _ (entry : Class_desugaring.class_entry) all -> entry :: all) resolved.classes [] in
-  (* Each class by its name, the first in [entries] as find_opt reads them:
-     a table, not a scan of the classes at each step of a lineage. *)
   let by_name = Hashtbl.create 16 in
   List.iter (fun (entry : Class_desugaring.class_entry) -> if not (Hashtbl.mem by_name entry.class_name) then Hashtbl.replace by_name entry.class_name entry) entries;
   let entry_named name = Hashtbl.find_opt by_name name in
-  (* The class and its ancestors, nearest first; a parent the program
-     doesn't declare ends the list, and the class is then never new. *)
-  (* The names seen up the chain, in a table, not a list scanned at each
-     step. *)
   let rec lineage name seen =
     if Hashtbl.mem seen name then None
     else
@@ -56,8 +45,6 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
       (fun (field : Reader_facts.typed_field) -> if field.class_name = Some name then Some field.shape else None)
       reader.typed_fields
   in
-  (* A field of a type that can change, given a value where it is declared:
-     the constructor stores it, and nothing here judges it new. *)
   let has_kept_initializer name : bool =
     List.exists
       (fun (field : Reader_facts.typed_field) ->
@@ -99,8 +86,6 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
           (owned, plain) (instance_methods entry))
       (String_set.empty, String_set.empty) entries
   in
-  (* A class's methods are object literal fields once desugared: the
-     literal methods are the others. *)
   let class_numbers =
     List.concat_map (fun (entry : Class_desugaring.class_entry) -> Long_lists.map (fun (each : Class_desugaring.class_method) -> each.method_number) entry.own_methods) entries
   in
@@ -108,8 +93,6 @@ let of_program (resolved : Resolve.resolved_program) (reader : Reader_facts.t) ~
     String_set.of_list (List.filter_map (fun (key, number) -> if List.mem number class_numbers then None else Some key) !literal_methods)
   in
   let class_methods = String_set.union owned plain in
-  (* A method that stores into `this` at any depth, or calls a builtin's
-     changing method on it or a part of it. *)
   let rec is_this (code : Ast.expression) : bool =
     match code with
     | Name ("this", _, _) -> true

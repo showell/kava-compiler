@@ -1,19 +1,3 @@
-(* The no-crashes sweep (scripts/wasm_no_crashes.shale): every `.kava`
-   under the folders given (test_programs/, the corpus; oracles/, its
-   plants; benchmark_kava_programs/: typed and untyped, with or without an
-   oracle) compiled by Program_module as
-   commands/kava_to_wasm compiles it, with no exports. Each program kava
-   accepts must compile or be refused by name ("not compiled yet: ...");
-   the lowering stopping on kava's bug (a Failure or an Invalid_argument,
-   kava_to_wasm's exit 3) or any other exception is a crash, listed one a
-   line with its program and grouped by its text (digits read as N, so one
-   cause is one group). Prints
-   `NO CRASHES: n of n programs kava accepts compile or are refused by name`
-   and exits 0, or the crashes, their groups and
-   `CRASHES: c of n programs kava accepts crash the wasm compiler` and
-   exits 1. *)
-
-(* The `.kava` files under [folder], in reverse sorted order. *)
 let rec kava_files found folder =
   let names = Sys.readdir folder in
   Array.sort compare names;
@@ -25,7 +9,6 @@ let rec kava_files found folder =
       else found)
     found names
 
-(* A crash's text with its digits read as N: its cause, not its place. *)
 let cause text =
   let first = match String.index_opt text '\n' with Some i -> String.sub text 0 i | None -> text in
   let out = Buffer.create (String.length first) in

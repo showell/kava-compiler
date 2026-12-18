@@ -1,16 +1,3 @@
-(* kava_to_wasm: a kava program to a wasm module (the wasm design's
-   driver). Usage: kava_to_wasm <file.kava> <out.wasm> [exports=a,b]
-   [keep=a,b]: the exports a page calls (Lower_exports), none for a WASI
-   command, and the keep set, the exports among them the page calls in the
-   frame whose memory it keeps (its buffer's; Lower_exports' contract). A
-   keep export may grow the array it is handed, so the page may hand it
-   one only in the keep frame.
-   Writes the module and exits 0; or prints kava's refusal or the
-   lowering's "not compiled yet" to stderr and exits 1; on kava's bug (the
-   lowering's Failure, every text of which starts `kava bug:`, or its
-   Invalid_argument, a form its refusals let through), prints it and exits
-   3. *)
-
 let usage () = prerr_endline "usage: kava_to_wasm <file.kava> <out.wasm> [exports=a,b] [keep=a,b]"; exit 2
 
 let () =

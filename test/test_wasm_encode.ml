@@ -1,10 +1,3 @@
-(* The wasm backend's encoder (wasm/): every expect of roc-js-interpreter's
-   wasm/roc/Wasm.roc ported as a case, the same input and the same bytes
-   (the specification's encodings: each opcode, LEB128 at its edges, small
-   modules section by section), and Names.roc's two expects of the name
-   section. Then the encoder's and Code's own rules, each beside a near
-   miss. Its line: `ENCODE: N of N cases`. *)
-
 open Wasm_backend
 
 let failures = ref 0
@@ -17,7 +10,6 @@ let check what truth =
     Printf.printf "FAIL %s\n" what
   end
 
-(* Bytes as hex, two lowercase digits a byte, a space between bytes. *)
 let hex_text bytes =
   let out = Buffer.create (3 * String.length bytes) in
   String.iteri (fun i c ->
@@ -40,7 +32,6 @@ let written write value =
 
 let instruction_hex instruction = hex_text (written Encode.write_instruction instruction)
 
-(* The module's bytes past the magic and the version. *)
 let sections_hex wasm =
   let bytes = Encode.module_bytes wasm in
   hex_text (String.sub bytes 8 (String.length bytes - 8))
@@ -53,7 +44,6 @@ let i32 value = Wasm_i32.of_int32 (Int32.of_int value)
 let code ?(locals = []) ?name body : Wasm_module.code =
   { code_type_index = type_index 0; locals; body = Array.of_list body; code_name = name }
 
-(* Wasm.roc's expects of whole modules and of a code entry. *)
 let modules () =
   let open Wasm_module in
   check_hex "a module with nothing in it is the magic and the version" (hex_text (Encode.module_bytes empty))
@@ -88,10 +78,6 @@ let modules () =
                     globals = [ { mutability = Mutable; initial_value = Initial_i64 (-1L) };
                                 { mutability = Constant; initial_value = Initial_f64 1.5 } ] })
     (String.concat " " [ "06 12 02"; "7e 01 42 7f 0b"; "7c 00 44 00 00 00 00 00 00 f8 3f 0b" ]);
-  (* Wasm.roc wrote one group a local, so its bytes were
-     "28 02 01 7f 01 7f ...": 40 bytes, two groups of one i32. The encoder
-     groups runs of one type, so the two i32s are one group, "01 02 7f",
-     and the entry is 38 bytes. *)
   check_hex "a body with a block, a loop and an if, each closed by End (its i32s one group)"
     (hex_text (written Encode.write_code_entry
                  (code ~locals:[ I32; I32 ]
@@ -110,23 +96,16 @@ let modules () =
   check_hex "a name is its UTF-8 bytes after their count, which is not its letters'"
     (hex_text (written Encode.write_name "\xc3\xa9")) "02 c3 a9"
 
-(* Wasm.roc's expects of each instruction's bytes, the specification's
-   5.4. *)
 let instructions () =
   let cases : (Wasm_instr.t * string) list = [
-    (* Control, 5.4.1. A type index as a block type is a signed 33-bit
-       LEB128, so 64 takes two bytes. *)
     Unreachable, "00"; Nop, "01"; Block Empty, "02 40"; Loop (Value F64), "03 7c"; If (Value I32), "04 7f";
     Block (Type_index (type_index 3)), "02 03"; Block (Type_index (type_index 64)), "02 c0 00";
     Else, "05"; End, "0b"; Br 0, "0c 00"; Br_if 2, "0d 02";
     Br_table ([| 0; 2 |], 1), "0e 02 00 02 01"; Br_table ([||], 0), "0e 00 00";
     Return, "0f"; Call (func 300), "10 ac 02"; Call_indirect (type_index 5, Table_index.of_int 0), "11 05 00";
-    (* Parametric, 5.4.2. *)
     Drop, "1a"; Select, "1b";
-    (* Variables, 5.4.3. *)
     Local_get (local 1), "20 01"; Local_set (local 2), "21 02"; Local_tee (local 3), "22 03";
     Global_get (Global_index.of_int 0), "23 00"; Global_set (Global_index.of_int 129), "24 81 01";
-    (* Memory, 5.4.6: the alignment's exponent, then the offset. *)
     Load (Memory_access.load I32_load ~align:2 ~offset:200), "28 02 c8 01";
     Load (Memory_access.load I64_load ~align:3 ~offset:8), "29 03 08";
     Load (Memory_access.load F64_load ~align:3 ~offset:0), "2b 03 00";
@@ -137,13 +116,10 @@ let instructions () =
     Store (Memory_access.store F64_store ~align:3 ~offset:24), "39 03 18";
     Store (Memory_access.store I32_store8 ~align:0 ~offset:0), "3a 00 00";
     Memory_size, "3f 00"; Memory_grow, "40 00";
-    (* Constants, 5.4.7: integers in signed LEB128, a double's bits least
-       significant byte first (0.1 is 0x3FB999999999999A). *)
     I32_const (i32 0), "41 00"; I32_const (i32 (-1)), "41 7f"; I32_const (i32 64), "41 c0 00";
     I32_const (Wasm_i32.of_int32 Int32.min_int), "41 80 80 80 80 78"; I64_const (-65L), "42 bf 7f";
     F64_const 1.0, "44 00 00 00 00 00 00 f0 3f"; F64_const 0.1, "44 9a 99 99 99 99 99 b9 3f";
     F64_const (-2.0), "44 00 00 00 00 00 00 00 c0";
-    (* Numeric, 5.4.7: one opcode each, no immediate. *)
     Numeric I32_eqz, "45"; Numeric I32_eq, "46"; Numeric I32_ne, "47"; Numeric I32_lt_s, "48";
     Numeric I32_lt_u, "49"; Numeric I32_gt_s, "4a"; Numeric I32_gt_u, "4b"; Numeric I32_le_s, "4c";
     Numeric I32_le_u, "4d"; Numeric I32_ge_s, "4e"; Numeric I32_ge_u, "4f";
@@ -171,12 +147,8 @@ let instructions () =
     Numeric I64_trunc_f64_u, "b1"; Numeric F64_convert_i32_s, "b7"; Numeric F64_convert_i32_u, "b8";
     Numeric F64_convert_i64_s, "b9"; Numeric F64_convert_i64_u, "ba"; Numeric I64_reinterpret_f64, "bd";
     Numeric F64_reinterpret_i64, "bf"; Numeric F32_demote_f64, "b6"; Numeric F64_promote_f32, "bb";
-    (* The saturating truncations: the prefix 0xFC, then the operation's
-       number as an unsigned LEB128. *)
     Numeric I32_trunc_sat_f64_s, "fc 02"; Numeric I32_trunc_sat_f64_u, "fc 03";
     Numeric I64_trunc_sat_f64_s, "fc 06"; Numeric I64_trunc_sat_f64_u, "fc 07";
-    (* memory.copy is the prefix's operation 10, then the two memories'
-       indices, both memory 0. *)
     Memory_copy, "fc 0a 00 00";
   ] in
   List.iter (fun (instruction, expected) ->
@@ -186,9 +158,6 @@ let instructions () =
 let bytes_hex list = hex_text (String.concat "" (List.rev (List.rev_map (fun b -> String.make 1 (Char.chr b)) list)))
 let repeated count byte = String.concat " " (List.init count (fun _ -> Printf.sprintf "%02x" byte))
 
-(* Wasm.roc's LEB128 expects: unsigned and signed at the edges of each
-   byte count, either sign, the specification's example, and the 64-bit
-   limits. *)
 let leb128 () =
   let unsigned value = hex_text (written Leb.write_unsigned value) in
   let signed value = hex_text (written Leb.write_signed value) in
@@ -215,10 +184,6 @@ let leb128 () =
   check_hex "signed 2^63 - 1" (signed Int64.max_int) (repeated 9 0xFF ^ " 00");
   check_hex "signed -2^63" (signed Int64.min_int) (repeated 9 0x80 ^ " 7f")
 
-(* Names.roc's two expects: a program of one function f after two
-   imports, f function 2 and the program's own code function 3, main; then
-   a runtime routine after them, function 4, runtime.r. Here the codes
-   carry their names, so the input is two imports and the named codes. *)
 let name_section () =
   let open Wasm_module in
   let imports = [ { module_name = "m"; name = "a"; type_index = type_index 0 };
@@ -244,10 +209,8 @@ let name_section () =
 
 let ported = ref 0
 
-(* [f] raises Invalid_argument. *)
 let is_refused f : bool = match f () with _ -> false | exception Invalid_argument _ -> true
 
-(* The encoder's and Code's own rules, each beside its near miss. *)
 let own_rules () =
   check "a name that isn't UTF-8 is refused" (is_refused (fun () -> written Encode.write_name "\xff"));
   check "a body with a block left open is refused"
@@ -259,7 +222,6 @@ let own_rules () =
   check "a branch past the body is refused" (is_refused (fun () -> written Encode.write_code_entry (code [ Br 1 ])));
   check "near miss: a branch to the body itself (depth 0, nothing open) is written"
     (hex_text (written Encode.write_code_entry (code [ Br 0 ])) = "04 00 0c 00 0b");
-  (* Locals: each run of one type is a group. *)
   check_hex "locals i32 i32 f64 i32 are three groups: 2 i32, 1 f64, 1 i32"
     (hex_text (written Encode.write_code_entry (code ~locals:[ I32; I32; F64; I32 ] [])))
     "08 03 02 7f 01 7c 01 7f 0b";
@@ -267,11 +229,9 @@ let own_rules () =
   check_hex "a run of 200 i64s is one group, its length a two-byte LEB128"
     (hex_text (written Encode.write_code_entry (code ~locals:(List.init 200 (fun _ -> Value_type.I64)) [])))
     "05 01 c8 01 7e 0b";
-  (* Indices are u32s. *)
   check "a negative index is refused" (is_refused (fun () -> Func_index.of_int (-1)));
   check "an index past 2^32 - 1 is refused" (is_refused (fun () -> Func_index.of_int (1 lsl 32)));
   check "near miss: the index 2^32 - 1 is made" (not (is_refused (fun () -> Type_index.of_int 0xFFFF_FFFF)));
-  (* A load's or store's alignment is at most its operation's natural one. *)
   check "an i32.load aligned to 8 bytes (3) is refused"
     (is_refused (fun () -> Memory_access.load I32_load ~align:3 ~offset:0));
   check "near miss: an i32.load at its natural 2 is made" (not (is_refused (fun () -> Memory_access.load I32_load ~align:2 ~offset:0)));
@@ -282,19 +242,16 @@ let own_rules () =
   check "a negative alignment is refused" (is_refused (fun () -> Memory_access.load I32_load8_u ~align:(-1) ~offset:0));
   check "a memory offset past a u32 is refused" (is_refused (fun () -> Memory_access.load I32_load ~align:0 ~offset:0x1_0000_0000));
   check "near miss: the largest u32 offset is made" (not (is_refused (fun () -> Memory_access.load I32_load ~align:0 ~offset:0xFFFF_FFFF)));
-  (* Limits: a table's entries a u32, a memory's pages at most 65536. *)
   check "a table of 2^33 entries is refused" (is_refused (fun () -> Limits.table ~min_size:(1 lsl 33)));
   check "near miss: a table of 2^32 - 1 entries is made" (not (is_refused (fun () -> Limits.table ~min_size:0xFFFF_FFFF)));
   check "a memory of 65537 pages is refused" (is_refused (fun () -> Limits.memory ~min_pages:65537));
   check "near miss: a memory of 65536 pages is made" (not (is_refused (fun () -> Limits.memory ~min_pages:65536)));
   check "a memory of -1 pages is refused" (is_refused (fun () -> Limits.memory ~min_pages:(-1)));
-  (* The u32 writer: five bytes at most. *)
   check_hex "Leb.write_u32 at 2^32 - 1 is five bytes, as write_unsigned's"
     (hex_text (written Leb.write_u32 0xFFFF_FFFF)) (hex_text (written Leb.write_unsigned 0xFFFF_FFFFL));
   check_hex "near miss: Leb.write_u32 at 2^32 - 1 is ff ff ff ff 0f" (hex_text (written Leb.write_u32 0xFFFF_FFFF)) "ff ff ff ff 0f";
   check "Leb.write_u32 past 2^32 - 1 is refused" (is_refused (fun () -> written Leb.write_u32 (1 lsl 32)));
   check "Leb.write_u32 of a negative is refused" (is_refused (fun () -> written Leb.write_u32 (-1)));
-  (* Code: depths from labels. The Wasm.roc body above, built by label. *)
   let built = Code.create () in
   Code.add built (I32_const (i32 3));
   Code.add built (Local_set (local 0));
@@ -339,8 +296,6 @@ let own_rules () =
   check_hex "br_table's depths from labels, inner 0 and outer 1"
     (hex_text (String.concat "" (Array.to_list (Array.map (fun i -> written Encode.write_instruction i) (Code.instructions closed)))))
     "02 40 0b 02 40 0c 00 03 40 0e 02 00 01 01 0b 0b";
-  (* A label is good only in the builder that made it: two fresh builders
-     give their first labels the same serial and level. *)
   let first = Code.create () in
   let second = Code.create () in
   let first_label = Code.block first Empty in

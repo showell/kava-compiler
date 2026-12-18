@@ -1,20 +1,13 @@
 module Label = struct
-  (* [builder] is its builder's own token, compared physically, so a label
-     is good only in the builder that made it; [serial] tells it from every
-     other label that builder made; [level] is how many blocks were open
-     outside it. *)
   type t = { builder : unit ref; serial : int; level : int }
 end
 
 type opened = Opened_block | Opened_loop | Opened_if | Opened_else
 
 type t = {
-  (* This builder's token, a fresh allocation each, which its labels
-     carry. *)
   token : unit ref;
   mutable instructions : Wasm_instr.t array;
   mutable count : int;
-  (* The open blocks, outermost first: each one's label serial and kind. *)
   mutable serials : int array;
   mutable kinds : opened array;
   mutable depth : int;
@@ -70,7 +63,6 @@ let if_ code block_type = open_label code Opened_if (Wasm_instr.If block_type)
 let is_open code (label : Label.t) : bool =
   label.builder == code.token && label.level < code.depth && code.serials.(label.level) = label.serial
 
-(* The depth a branch to [label] has now: 0 for the innermost open block. *)
 let branch_depth code what (label : Label.t) =
   if not (is_open code label) then
     invalid_arg (Printf.sprintf "Code.%s: the label's block is closed, or the label is another builder's" what);
@@ -96,8 +88,6 @@ let br_table code labels default =
   let depths = Array.map (branch_depth code "br_table") labels in
   push code (Wasm_instr.Br_table (depths, branch_depth code "br_table" default))
 
-(* Spans (code.mli). A rewind may not drop a block's opening or closing:
-   the open blocks' records would no longer match the code. *)
 let length code = code.count
 
 let span code ~start ~stop =

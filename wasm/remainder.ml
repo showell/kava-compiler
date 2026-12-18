@@ -1,17 +1,9 @@
-(* The runtime's `%` of two doubles, JavaScript's remainder, which is C's
-   fmod: exact, the dividend's sign, NaN for a zero divisor, an infinite
-   dividend or a NaN, and the dividend itself for an infinite divisor. It
-   follows musl's fmod (src/math/fmod.c) line for line, as
-   roc-js-interpreter's wasm/roc/Remainder.roc does, which this ports line
-   for line and runtime.txt holds byte for byte. *)
-
 open Runtime_instr
 open Numeric_op
 
 let sign_bit = Int64.min_int
 let hidden_bit = 0x10000000000000L
 
-(* The parameters, the dividend x and the divisor y, and the locals. *)
 let dividend = 0
 let divisor = 1
 let dividend_bits = 2
@@ -21,16 +13,12 @@ let divisor_exponent = 5
 let sign = 6
 let difference = 7
 
-(* The biased exponent of the double whose bits are in [from], into [into]. *)
 let exponent_instructions from into =
   instructions [
     [ local_get from; i64_const 52L; num I64_shr_u; num I32_wrap_i64 ];
     [ i32_const 0x7FF; num I32_and; local_set into ];
   ]
 
-(* The bits in [bits], of biased exponent [exponent], made a whole
-   significand: a subnormal's shifted up to its leading bit, the exponent
-   counted down for each place; a normal's hidden bit set. *)
 let normalized_instructions bits exponent =
   let subnormal = instructions [
     [ local_get bits; i64_const 12L; num I64_shl; local_set difference ];
@@ -50,12 +38,9 @@ let normalized_instructions bits exponent =
     [ Wasm_instr.End ];
   ]
 
-(* The dividend's signed zero, returned. *)
 let zero_returned_instructions =
   [ f64_const 0.0; local_get dividend; num F64_mul; Wasm_instr.Return ]
 
-(* The divisor taken from the dividend when it fits; an exact zero returns
-   the dividend's signed zero. *)
 let taken_instructions =
   instructions [
     [ local_get dividend_bits; local_get divisor_bits; num I64_sub; local_tee difference ];
@@ -64,8 +49,6 @@ let taken_instructions =
     [ Wasm_instr.End; local_get difference; local_set dividend_bits; Wasm_instr.End ];
   ]
 
-(* The cases fmod answers before it divides: NaN, and a dividend smaller
-   than the divisor or the same size. *)
 let answered_instructions =
   let product = [ local_get dividend; local_get divisor; num F64_mul ] in
   let nan_answered = instructions [
@@ -129,8 +112,6 @@ let remainder_instructions =
     [ local_get dividend_bits; local_get sign; num I64_or; num F64_reinterpret_i64 ];
   ]
 
-(* remainder(x : f64, y : f64) -> f64: its two bit patterns, two
-   exponents, the sign and a scratch word. *)
 let routine : Runtime_routine.t = {
   signature = { parameters = [ F64; F64 ]; results = [ F64 ] };
   locals = [ I64; I64; I32; I32; I64; I64 ];

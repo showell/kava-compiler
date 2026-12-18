@@ -1,10 +1,3 @@
-(* The machine's number slots (vm/machine.ml): numbers the value stack holds
-   unboxed. A random walk of pushes, moves, slot copies, number operations
-   and reads, held to a model stack of plain Heap.values: every read gives
-   the model's value, a number to the bit (-0 and NaN included), and each
-   number operation answers as the value rules do (Value_rules.arithmetic,
-   is_strictly_equal, index_of), or declines and leaves the stack alone. *)
-
 open Roc
 
 let failures = ref 0
@@ -17,7 +10,6 @@ let check what truth =
     Printf.printf "FAIL %s\n" what
   end
 
-(* The same value, a number to the bit. *)
 let is_same (a : Heap.value) (b : Heap.value) : bool =
   match (a, b) with
   | Heap.Number x, Heap.Number y -> Int64.equal (Int64.bits_of_float x) (Int64.bits_of_float y)
@@ -50,7 +42,6 @@ let operators =
 
 let position : Lexer.source_position = { line = 1; column = 1; offset = 0; origin = Lexer.Written }
 
-(* The model's answer for numbers_combined: Some answer when it applies. *)
 let combined_answer (operator : Ast.binary_operator) (left : Heap.value) (right : Heap.value) : Heap.value option =
   match (operator, left, right) with
   | (Ast.Strict_equal, Heap.Number _, Heap.Number _) -> Some (Heap.Boolean (Value_rules.is_strictly_equal left right))
@@ -63,7 +54,6 @@ let combined_answer (operator : Ast.binary_operator) (left : Heap.value) (right 
 let () =
   Random.init 2026;
   let machine = started () in
-  (* The model stack, its top last. *)
   let model = ref [||] in
   let size () = Array.length !model in
   let get i = !model.(i) in

@@ -3,8 +3,9 @@
 `gates.shale`, at the repository's root, runs every gate: `shale
 gates.shale`. It is the one entry a merge runs; `scripts/` holds what runs
 on demand. The whole set targets about a minute. Each check's comment
-beside its call in gates.shale, and its script's or check's own header,
-say what it holds; this page holds the rules and the shape.
+beside its call in gates.shale, and its script's header, say what it
+holds; an OCaml check says it in its types and names. This page holds the
+rules and the shape.
 
 ## The rules
 
@@ -34,7 +35,7 @@ say what it holds; this page holds the rules and the shape.
    front end and the middle (docs/ARCHITECTURE.md).
 2. **Tests**: `dune test` (the support library, the compiler, the middle,
    the VM, the backends' plants), then the lints: names, stack safety,
-   scans in walks, product purity.
+   scans in walks, product purity, and no comments in OCaml.
 3. **Oracle compares**: every layer held to its oracles (oracles/README.md),
    byte for byte: the front end's trees, tokens and tree invariants, the cut
    fuzz and the fault texts; the middle's reader, strips, Found, proved

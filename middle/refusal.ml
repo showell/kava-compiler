@@ -1,6 +1,3 @@
-(* Why a program is refused, and where (docs/ARCHITECTURE.md, the middle's record).
-   Roc oracle: Lexer.Fault and KavaProgram.Step. *)
-
 type rule =
   | Tokens | Reader | Claims | Ghosts | Parse | Expects
   | Defaults | Math | Searches | Builtins | Ownership

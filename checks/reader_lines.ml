@@ -1,12 +1,3 @@
-(* Hand-written. The `kava-reader 1` oracle's printer, on the hand reader
-   (middle/kava_reader.ml): a program's reader facts, or its refusal, in the
-   oracle's grammar, whose home this printer is. This is the one
-   place the hand types are bent back into the Roc's text: a missing name
-   prints as "", a fact keyed by offset prints its token's index, a line
-   and a column come from the token, `contracts` prints `Proved` (the hand
-   reader reads that mode alone), and an uninitialized field prints the
-   Roc's empty stretch at the token after its type. *)
-
 open Middle
 
 let quoted text =
@@ -34,7 +25,6 @@ let int_text = string_of_int
 let index_text (index : Tokens.index) = string_of_int (index :> int)
 let name_text = function Some name -> quoted name | None -> quoted ""
 
-(* The token at a byte offset a fact is keyed by, as its index. *)
 let offset_index_text tokens offset =
   match Tokens.index_at_offset tokens offset with
   | Some index -> index_text index
@@ -286,7 +276,6 @@ let facts_lines (facts : Reader_facts.t) =
        facts.expects);
   Buffer.contents out
 
-(* The `kava-reader 1` oracle of the program [text] from [file]. *)
 let lines ~file text =
   let body =
     match Kava_reader.read ~file text with

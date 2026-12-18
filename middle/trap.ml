@@ -1,5 +1,3 @@
-(* The middle's one trap type. Roc oracle: KavaTypingProved.Trap. *)
-
 type position = Lexer.source_position
 
 type compound_operator = Add_assign | Subtract_assign | Multiply_assign | Remainder_assign

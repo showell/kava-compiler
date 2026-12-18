@@ -16,31 +16,22 @@ let data_section_id = '\x0B'
 
 let function_type_form = '\x60'
 
-(* The reference type of a table of functions. *)
 let function_reference_type = '\x70'
 
-(* The block type of a block that takes and leaves nothing. *)
 let empty_block_type = '\x40'
 
-(* A memory's or table's limits flag when only the minimum is given. *)
 let minimum_only_flag = '\x00'
 
-(* The flag of a data segment active in memory 0, and of an element
-   segment active in table 0 holding function indices. *)
 let active_in_index_zero = '\x00'
 
-(* The kind byte of a function import, and of an export's target. *)
 let function_kind = '\x00'
 let memory_kind = '\x02'
 let global_kind = '\x03'
 
-(* The prefix of the saturating truncations and the bulk memory
-   instructions, added after version 1.0 of the specification. *)
 let extension_prefix = '\xFC'
 
 let end_opcode = '\x0B'
 
-(* The custom section of names, and its subsection of function names. *)
 let name_section_name = "name"
 let function_names_subsection = '\x01'
 
@@ -56,8 +47,6 @@ let value_type_byte (value_type : Value_type.t) =
 let write_func_index buffer (index : Func_index.t) = Leb.write_u32 buffer (index :> int)
 let write_type_index buffer (index : Type_index.t) = Leb.write_u32 buffer (index :> int)
 
-(* A block type: 0x40 for none, a value type's byte, or a type's index as
-   a signed 33-bit LEB128, which is never negative. *)
 let write_block_type buffer (block_type : Block_type.t) =
   match block_type with
   | Empty -> Buffer.add_char buffer empty_block_type
@@ -84,8 +73,6 @@ let store_opcode (store : Memory_access.store_op) =
   | F64_store -> 0x39
   | I32_store8 -> 0x3A
 
-(* A numeric instruction's opcode; under the extension prefix, its
-   operation's number. *)
 type numeric_opcode = Single of int | Extended of int
 
 let numeric_opcode (op : Numeric_op.t) =
@@ -126,7 +113,6 @@ let numeric_opcode (op : Numeric_op.t) =
   | I32_trunc_sat_f64_s -> Extended 2 | I32_trunc_sat_f64_u -> Extended 3
   | I64_trunc_sat_f64_s -> Extended 6 | I64_trunc_sat_f64_u -> Extended 7
 
-(* memory.copy's operation number under the extension prefix. *)
 let memory_copy_operation = 10
 
 let write_instruction buffer (instruction : Wasm_instr.t) =
@@ -160,7 +146,6 @@ let write_instruction buffer (instruction : Wasm_instr.t) =
   | Global_set index -> add_byte buffer 0x24; Leb.write_u32 buffer (index :> int)
   | Load { load_op; align; offset } -> write_memory_instruction buffer (load_opcode load_op) ~align ~offset
   | Store { store_op; align; offset } -> write_memory_instruction buffer (store_opcode store_op) ~align ~offset
-  (* The memory's index, 0, follows each memory instruction. *)
   | Memory_size -> add_byte buffer 0x3F; add_byte buffer 0x00
   | Memory_grow -> add_byte buffer 0x40; add_byte buffer 0x00
   | Memory_copy ->
@@ -183,9 +168,6 @@ let write_name buffer name =
   Leb.write_u32 buffer (String.length name);
   Buffer.add_string buffer name
 
-(* A body's instructions, checked as they are written: each block, loop or
-   if closed, an else directly inside an if, a branch's depth inside the
-   body (the body itself is depth [open count]). *)
 type opened = Opened_if | Opened_other
 
 let write_body buffer (body : Wasm_instr.t array) =
@@ -216,9 +198,6 @@ let write_body buffer (body : Wasm_instr.t array) =
   if !depth > 0 then invalid_arg (Printf.sprintf "Encode: a body ends with %d blocks open" !depth);
   Buffer.add_char buffer end_opcode
 
-(* A body's locals as the format groups them: the count of groups, then
-   each run of one type as its length and the type's byte. Two walks of the
-   list, one to count the runs and one to write them. *)
 let write_local_groups buffer (locals : Value_type.t list) =
   let groups = ref 0 in
   let previous = ref None in
@@ -246,8 +225,6 @@ let write_local_groups buffer (locals : Value_type.t list) =
     locals;
   close_run ()
 
-(* [code]'s entry, written into [scratch] (cleared first) and then
-   appended to [buffer] after its size. *)
 let write_staged_code_entry scratch buffer (code : code) =
   Buffer.clear scratch;
   write_local_groups scratch code.locals;
@@ -281,8 +258,6 @@ let write_memory buffer (memory : Limits.memory) =
   Buffer.add_char buffer minimum_only_flag;
   Leb.write_u32 buffer memory.min_pages
 
-(* A global: its value type, 0x00 for a constant or 0x01 for a mutable
-   one, then its initial value as a constant expression. *)
 let write_global buffer global =
   let value_type : Value_type.t =
     match global.initial_value with
@@ -305,7 +280,6 @@ let write_export buffer export =
   | Memory index -> Buffer.add_char buffer memory_kind; Leb.write_u32 buffer (index :> int)
   | Global index -> Buffer.add_char buffer global_kind; Leb.write_u32 buffer (index :> int)
 
-(* An offset as a constant expression: i32.const, then end. *)
 let write_offset buffer offset =
   write_instruction buffer (I32_const offset);
   Buffer.add_char buffer end_opcode
@@ -322,12 +296,8 @@ let write_data_segment buffer segment =
   Leb.write_u32 buffer (String.length segment.bytes);
   Buffer.add_string buffer segment.bytes
 
-(* The buffers a module is written through: the module, a section's
-   contents, and a code entry's or a subsection's. *)
 type buffers = { out : Buffer.t; section : Buffer.t; entry : Buffer.t }
 
-(* The section [id] holding [entries], each written by [write_entry];
-   nothing when there are none, as the format allows. *)
 let write_section buffers id entries write_entry =
   match entries with
   | [] -> ()
@@ -340,9 +310,6 @@ let write_section buffers id entries write_entry =
     Leb.write_u32 buffers.out (Buffer.length section);
     Buffer.add_buffer buffers.out section
 
-(* The custom section `name`: its name, then the subsection of function
-   names, each named code's index (after the imports) and name, in index
-   order. Nothing when no code is named. *)
 let write_name_section buffers wasm =
   let entries = buffers.entry in
   Buffer.clear entries;

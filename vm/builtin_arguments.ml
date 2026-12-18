@@ -1,5 +1,3 @@
-(* The arguments a builtin was called with (builtin_arguments.mli). *)
-
 open Roc
 
 type t = Heap.value Rlist.t

@@ -1,9 +1,3 @@
-(* The memory facts' escapes and liveness (lowering_facts/escapes.ml,
-   liveness.ml; W8's L2): a plant for each escape rule beside its near
-   miss, kava's ownership facts read, the refusals that come before the
-   analysis, the page contract's check, and the two analyses' growth held
-   by words. Its line: `WASM ESCAPES: N of N cases`. *)
-
 open Wasm_lowering
 open Lowering_facts
 
@@ -31,7 +25,6 @@ let analysed ?(exports = []) ?(keep = []) text =
   | Ok r -> r
   | Error why -> raise (Stopped ("a plant stopped: " ^ why ^ "\n" ^ text))
 
-(* A plant's check, a stopped plant its failure. *)
 let guarded what f =
   match f () with
   | () -> ()
@@ -44,7 +37,6 @@ let outcome_text (o : Escapes.outcome) =
   | Passed_down -> "passed down"
   | Escapes reasons -> String.concat ", " (List.map Escapes.reason_text reasons)
 
-(* The outcomes of [owner]'s sites of [form], in written order. *)
 let outcomes ?exports text ~owner form =
   let _, _, e = analysed ?exports text in
   String.concat "; "
@@ -52,9 +44,6 @@ let outcomes ?exports text ~owner form =
 
 let plant what text ~owner form expected = guarded what (fun () -> check_text what (outcomes text ~owner form) expected)
 
-(* ---- Value_records. ---- *)
-
-(* A dump's lines with each reason's place (` (line:column)`) cut. *)
 let without_places text =
   let b = Buffer.create (String.length text) in
   let n = String.length text in
@@ -81,8 +70,6 @@ let values_dump text =
 
 let values what text expected = guarded what (fun () -> check_text what (values_dump text) expected)
 
-(* The rule read before Lower_refusals: a use the lowering refuses for an
-   object (console.log) still makes the set a reference. *)
 let values_unrefused what text expected =
   guarded what (fun () ->
       match Middle.Kava_program.read ~file:"plant.kava" text with
@@ -98,7 +85,6 @@ let kept text name number =
   let _, _, e = analysed text in
   Escapes.kept e name number
 
-(* The live bindings after [owner]'s first site of [form], by binding. *)
 let live_names ?(nth = 0) text ~owner form =
   let read, facts, e = analysed text in
   let l = Liveness.of_program read facts e in
@@ -135,7 +121,6 @@ let live_names ?(nth = 0) text ~owner form =
   match !found with
   | None -> "no site"
   | Some holders ->
-      (* Each binding's name, through its declaration's place and text. *)
       let names =
         List.map
           (fun (h : Escapes.holder) ->
@@ -153,8 +138,6 @@ let live_names ?(nth = 0) text ~owner form =
       in
       String.concat " " (List.sort compare names)
 
-(* The names of the holders that may reach [owner]'s [nth] site of [form]
-   (Escapes.holders), sorted. *)
 let holder_names ?(nth = 0) text ~owner form =
   let read, facts, e = analysed text in
   let seen = ref 0 and found = ref None in
@@ -199,8 +182,6 @@ let holder_names ?(nth = 0) text ~owner form =
       in
       String.concat " " (List.sort_uniq compare (List.map name holders))
 
-(* Liveness.freeable_after's answer for [owner]'s [nth] site of [form],
-   asked of each expression and declaration statement in turn. *)
 let freeable ?(nth = 0) text ~owner form =
   let read, facts, e = analysed text in
   let l = Liveness.of_program read facts e in
@@ -227,8 +208,6 @@ let refusal_of text =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
-(* The whole text a refused page prints (Lower_refusals.text), its lead-in
-   up to the first colon. *)
 let page_lead_in text ~exports =
   match Program_module.compiled ~file:"plant.kava" ~exports ~keep:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
@@ -241,8 +220,6 @@ let lowered_page ?(keep = []) text ~exports =
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused refusal -> refusal.what
 
-(* A page's item stores whose append traps (page_checked's answer), each
-   by its owner, the line its store is on. *)
 let trapped_appends ?(keep = []) text ~exports =
   let read, facts, _ = analysed ~exports ~keep text in
   match Lower_exports.page_checked read facts with
@@ -253,9 +230,6 @@ let page ?(keep = []) text ~exports =
   let read, facts, _ = analysed ~exports ~keep text in
   match Lower_exports.page_checked read facts with Ok _ -> "kept" | Error r -> r.what
 
-(* ---- Pass_reset: which loops' passes hand their heap back. ---- *)
-
-(* Each loop of [owner]'s, in written order: "proved" or "kept". *)
 let passes text ~owner =
   let read, facts, e = analysed text in
   let p = Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e) in
@@ -282,9 +256,6 @@ let passes text ~owner =
 
 let reset what text ~owner expected = guarded what (fun () -> check_text what (passes text ~owner) expected)
 
-(* A site Liveness.freeable_after lets its statement free (it would get an
-   O2 free or an append), and whether it is inside a proved loop (so it gets
-   neither): the statement `w = w + "b"` in [owner]. *)
 let freeable_in_proved text =
   let read, facts, e = analysed text in
   let p = Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e) in
@@ -303,16 +274,12 @@ let freeable_in_proved text =
   List.iter (fun (f : Program_facts.top_function) -> List.iter walk f.definition.statements) facts.function_order;
   !found
 
-(* ---- Scalar_sites: which object literals are scalar replaced. ---- *)
-
-(* The replaced literals, one `owner {keys}` a line (Scalar_sites.dump). *)
 let replaced text =
   let read, facts, e = analysed text in
   String.trim (Scalar_sites.dump (Scalar_sites.of_program read facts e))
 
 let scalar what text expected = guarded what (fun () -> check_text what (replaced text) expected)
 
-(* ---- Growth: the analyses' words at 1x and 8x. ---- *)
 let words text =
   let read, facts, _ = analysed text in
   Gc.full_major ();
@@ -322,20 +289,11 @@ let words text =
   ignore (Pass_reset.proved_loops read facts e (Scalar_sites.of_program read facts e));
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
-(* Growth: words, here; the analyses' and Lower_refusals' instructions,
-   whose hazards include scans that allocate nothing, are held by
-   scripts/compiler_growth.shale (test/growth_counted.ml's `escapes:` and
-   `refusals:` probes), counted, so load on the box cannot move them. *)
 let grows name make n =
   let small = words (make n) and large = words (make (8 * n)) in
   let ratio = large /. small in
   check (Printf.sprintf "%s grows linearly (words at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0)
 
-(* The lowering's words after kava's read (Program_facts, its refusals and
-   the module), at 1x and 8x: a record's layout read once per fields list
-   (Record_layout) and its kind compared by identity (Value_kind.equal),
-   where each use of a wide record had cost its width, or its width
-   squared. *)
 let lowering_words text =
   let read, _, _ = analysed text in
   Gc.full_major ();
@@ -343,7 +301,6 @@ let lowering_words text =
   ignore (Program_module.module_of_read ~file:"plant.kava" ~exports:[] ~keep:[] ~free_body:Listing read);
   (Gc.allocated_bytes () -. before) /. float_of_int (Sys.word_size / 8)
 
-(* Words from n to 8n, at an n past the runtime block's fixed words. *)
 let lowering_grows name make ~n =
   let ratio = lowering_words (make (8 * n)) /. lowering_words (make n) in
   check (Printf.sprintf "%s is lowered in linear words (at 8x / at 1x: %.2f; linear 8, quadratic 64, bound 14)" name ratio) (ratio < 14.0)
@@ -351,7 +308,6 @@ let lowering_grows name make ~n =
 open Growth_shapes
 
 let () =
-  (* Local, and its near miss, returned. *)
   plant "an array used only here is local" "function f(): number { const a: number[] = [1, 2]; return a[0]; }\nconsole.log(f());" ~owner:"f" Array_literal "local";
   plant "near miss: returned" "function f(): number[] { const a: number[] = [1, 2]; return a; }\nconsole.log(f().length);" ~owner:"f" Array_literal "returned";
   plant "String(n)'s text used only here is local" "function f(n: number): i64 { const t: string = String(n); return t.length; }\nconsole.log(f(1));" ~owner:"f" Stringified "local";
@@ -364,14 +320,12 @@ let () =
   plant "a spread literal used only here is local" "function f(xs: number[]): i64 { const t: number[] = [...xs, 1]; return t.length; }\nconsole.log(f([1, 2]));" ~owner:"f" Array_literal "local";
   plant "near miss: a spread literal returned" "function f(xs: number[]): number[] { return [...xs, 1]; }\nconsole.log(f([1, 2]).length);" ~owner:"f" Array_literal "returned";
   plant "near miss: a split's array returned" "function f(s: string): string[] { const t: string[] = s.split(\",\"); return t; }\nconsole.log(f(\"a,b\").length);" ~owner:"f" Split "returned";
-  (* A value read back out of a field is the value stored there. *)
   plant "`o.k = s; return o.k` returns s"
     "type B = { s: string };\nfunction f(t: string): string { const o: B = { s: \"\" }; const s: string = t + \"!\"; o.s = s; return o.s; }\nconsole.log(f(\"a\"));"
     ~owner:"f" Text_joined "returned";
   plant "near miss: stored and never read back out, it is local"
     "type B = { s: string };\nfunction f(t: string): i64 { const o: B = { s: \"\" }; const s: string = t + \"!\"; o.s = s; return o.s.length; }\nconsole.log(f(\"a\"));"
     ~owner:"f" Text_joined "local";
-  (* Stored into a parameter's array: into the heap, the parameter not kept. *)
   let pushed = "function f(xs: string[], t: string): void { xs.push(t + \"!\"); }\nconst ys: string[] = [];\nf(ys, \"a\");\nconsole.log(ys.length);" in
   plant "pushed onto a parameter's array: into the heap" pushed ~owner:"f" Text_joined "into the heap";
   plant "its growth is the caller's block: into the heap" pushed ~owner:"f" Grown "into the heap";
@@ -380,7 +334,6 @@ let () =
     (kept "function f(xs: string[], t: string): void { xs.push(t); }\nconst ys: string[] = [];\nf(ys, \"a\");\nconsole.log(ys.length);" "f" 1);
   plant "near miss: pushed onto a local array, local"
     "function f(t: string): i64 { const ys: string[] = []; ys.push(t + \"!\"); return ys.length; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "local";
-  (* Written to a top-level binding a function reads. *)
   plant "written to a top-level binding: into a global"
     "let g: string = \"\";\nfunction f(t: string): void { g = t + \"!\"; }\nf(\"a\");\nconsole.log(g);" ~owner:"f" Text_joined "into a global";
   plant "near miss: a local binding" "function f(t: string): i64 { const h: string = t + \"!\"; return h.length; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "local";
@@ -388,7 +341,6 @@ let () =
     "const G: string[] = [];\nfunction f(t: string): void { G.push(t + \"!\"); }\nf(\"a\");\nconsole.log(G.length);" ~owner:"f" Text_joined "into a global";
   plant "a top-level binding no function reads is `_start`'s own: local"
     "let s: string = \"a\";\ns = s + \"b\";\nconsole.log(s);" ~owner:"_start" Text_joined "local";
-  (* Passed down, and kept by a callee. *)
   plant "passed to a parameter its callee keeps nothing of"
     "function n(s: string): i64 { return s.length; }\nfunction f(t: string): i64 { return n(t + \"!\"); }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "passed down";
   plant "near miss: the callee returns it"
@@ -396,7 +348,6 @@ let () =
   plant "passed to a callee that pushes it onto a global's array: the link puts it in the global"
     "const G: string[] = [];\nfunction keep(xs: string[], s: string): void { xs.push(s); }\nfunction f(t: string): void { keep(G, t + \"!\"); }\nf(\"a\");\nconsole.log(G.length);"
     ~owner:"f" Text_joined "into a global";
-  (* A recursive pair, iterated inside its component. *)
   let ring_text keep =
     Printf.sprintf
       "function a(s: string, n: number): %s { if (n <= 0) return %s; return b(s, n - 1); }\nfunction b(s: string, n: number): %s { return a(s, n); }\nfunction f(t: string): i64 { return %s; }\nconsole.log(f(\"x\"));"
@@ -405,14 +356,9 @@ let () =
   plant "a recursive pair that returns its parameter hands it back to f, which drops it" (ring_text true) ~owner:"f" Text_joined "passed down";
   check "both of the pair keep it" (kept (ring_text true) "a" 0 && kept (ring_text true) "b" 0);
   plant "near miss: a recursive pair that only reads it" (ring_text false) ~owner:"f" Text_joined "passed down";
-  (* Printing keeps nothing (the plan's Q2). *)
   plant "printed: local" "function f(t: string): void { console.log(t + \"!\"); }\nf(\"a\");" ~owner:"f" Text_joined "local";
-  (* A conditional joins its arms' classes. *)
   plant "a conditional's arms share a fate"
     "function f(b: boolean): number[] { const x: number[] = [1]; const y: number[] = [2]; return b ? x : y; }\nconsole.log(f(true).length);" ~owner:"f" Array_literal "returned; returned";
-  (* kava's facts: a lent parameter is never kept, even when its class is
-     a returned site's (the flow-insensitive case escapes.ml's comment
-     names), and an owned value's handover is met. *)
   check_text "kava refuses `t = p` for a lent p, so the flow-insensitive alarm has no route through it today"
     (refusal_of "function k(lent p: string): string { let t: string = p; t = t + \"x\"; return t; }\nconst v: string = \"a\";\nconsole.log(k(lent v));")
     "kava refused: `p` is lent: it can't be handed over (line 1, column 54)";
@@ -422,23 +368,16 @@ let () =
   plant "an argument to a lent parameter is passed down" lent ~owner:"f" Text_joined "passed down";
   plant "an owned value returned: its handover"
     "function f(t: string): string { own let s: string = t + \"!\"; return s; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "returned";
-  (* The refusals that come before escapes: each handover escapes.ml calls
-     a form Lower_refusals refuses is refused by Lower_refusals first. *)
   check_text "a thrown owned value is refused before escapes runs" (refusal_of "own let s: number[] = [1];\nthrow s;\n")
     "kava refused: type: `throw` is refused in typed KavaScript, since a typed program catches nothing: return a value that says what went wrong, or let a trap stop the program (line 2, column 1)";
   check_text "an unpacked owned value is refused before escapes runs"
     (refusal_of "own let s: number[] = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n") "a destructuring";
   check_text "a captured owned value is refused before escapes runs"
     (refusal_of "own let s: number[] = [1];\nconst g = (): i64 => s.length;\nconsole.log(g());\n") "a function value (closures come later)";
-  (* q223: a top-level function reading an owned top-level binding is, to
-     kava, a capture (Captured, at the function's place); the lowering reads
-     the global in place, so the handover is met at the function. The
-     class's plant is test_programs/wasm/plants/owned-global-read-by-function.kava. *)
   check_text "an owned top-level array read by a top-level function compiles (its Captured handover met at the function)"
     (refusal_of "own const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
   check_text "near miss: a plain top-level array read by a top-level function compiles, with no handover"
     (refusal_of "const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
-  (* Liveness: after a loop's site, what the back edge still reads. *)
   let carried = "function f(n: number): number {\n  let prev: number[] = [0];\n  let cur: number[] = [0];\n  for (let i: number = 0; i < n; i++) {\n    prev = cur;\n    cur = [i];\n  }\n  return prev[0] + cur[0];\n}\nconsole.log(f(3));" in
   check_text "after `cur = [i]` in its loop, prev is live (read past the loop) and cur is not (written)" (live_names ~nth:2 carried ~owner:"f" Array_literal) "prev";
   let scratch = "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const a: number[] = [i];\n    t = t + a[0];\n  }\n  return t;\n}\nconsole.log(f(3));" in
@@ -447,8 +386,6 @@ let () =
   check_text "an inner loop's site sees what the outer loop's next pass reads first" (live_names outer ~owner:"f" Text_joined) "held";
   let outer_written = "function f(n: number): i64 {\n  let held: string = \"h\";\n  let t: i64 = 0;\n  for (let i: number = 0; i < n; i++) {\n    held = \"g\";\n    t = t + held.length;\n    for (let j: number = 0; j < 2; j++) {\n      const s: string = \"x\" + j;\n      t = t + s.length;\n    }\n  }\n  return t;\n}\nconsole.log(f(3));" in
   check_text "near miss: written before it is read on the next pass, it is not live" (live_names outer_written ~owner:"f" Text_joined) "";
-  (* The page contract (Lower_exports.page_checked, which the lowering
-     holds every module with exports to). *)
   check_text "a frame's push onto a `_start` array is refused"
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
@@ -456,10 +393,6 @@ let () =
     (page ~exports:[ "draw" ] "function draw(t: number): number { const xs: number[] = []; xs.push(t); return toNumber(xs.length); }\nconsole.log(draw(1));") "kept";
   check_text "near miss: `_start`'s own push is kept"
     (page ~exports:[ "draw" ] "const HELD: number[] = [];\nHELD.push(1);\nfunction draw(t: number): number { return HELD[0] + t; }\nconsole.log(draw(1));") "kept";
-  (* Two contexts: `_start` and the frames. A function `_start` calls to
-     build a global and a frame calls for its own value is read as the
-     frame calls it; the whole program's one unification joined its result
-     with the global (campfire's vec3, queens' beat_event). *)
   let shared_maker frame_body =
     Printf.sprintf "type V = { x: number };\nfunction vec(x: number): V { return { x: x }; }\nconst ORIGIN: V = vec(0);\nlet LAST: V = ORIGIN;\nfunction draw(t: number): number { %s }\nconsole.log(draw(1));" frame_body
   in
@@ -476,11 +409,6 @@ let () =
     (page ~exports:[ "draw" ]
        "const HELD: number[] = [];\nfunction keep(t: number): void { HELD.push(t); }\nkeep(1);\nfunction draw(t: number): number { return HELD[0] + t; }\nconsole.log(draw(1));")
     "kept";
-  (* The frames' walk's stores: a value a frame stores into a block that
-     may be `_start`'s is kept there; a block the frame's call made itself
-     (a literal, or a function's answer that is always new) is not
-     `_start`'s, whatever class it shares; a top-level binding's own value
-     stored moves nothing a frame made. *)
   check_text "a frame storing its own value into a field of a `_start` object is refused"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction draw(t: number): number { G.v = { x: t }; return G.v.x; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
@@ -517,10 +445,6 @@ let () =
   check_text "near miss: a maker that may answer the global, its answer written, is refused"
     (page ~exports:[ "draw" ] "type V = { x: number };\ntype H = { v: V };\nconst G: H = { v: { x: 0 } };\nfunction pick(a: H, b: H, k: number): H { if (k > 0) return a; return b; }\nfunction make(t: number): H { if (t > 5) return G; return { v: { x: t } }; }\nfunction draw(t: number): number { const m: H = make(t); const h: H = pick(G, m, t); m.v = { x: t }; return h.v.x; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a object literal in `make`: returned, into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
-  (* A parameter every call in the frames gives a new block (greatest
-     fixed point, so a recursive helper's own pass-through stays new), its
-     class one with a global's through another helper: corner's
-     codes_digits. *)
   check_text "a recursive helper growing its parameter, which the frames give only a new array: kept"
     (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction fill(out: number[], n: number): void { if (n > 0) fill(out, n - 1); out.push(n); }\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(t: number): number { const mine: number[] = []; fill(mine, 2); return len(mine) + len(G) + t; }\nconsole.log(draw(1));")
     "kept";
@@ -530,11 +454,6 @@ let () =
   check_text "near miss: an export's own parameter is the page's, never new"
     (page ~exports:[ "draw" ] "const G: number[] = [1];\nfunction len(xs: number[]): number { return toNumber(xs.length); }\nfunction draw(xs: number[]): number { xs.push(1); return len(xs) + len(G); }\nconsole.log(draw([2]));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global, into an array the page passed, into the heap); the page's heap reset would hand its bytes out again, so make it in `_start`, or grow it in a keep export";
-  (* The keep set (Lower_exports' contract): an array a page passes an
-     export lives below its mark, so only a keep export, called in the
-     frame whose memory the page keeps, may grow one; another frame's
-     growth of it is refused (test_programs/wasm/plants/exports-arrays.kava runs
-     the kept one). *)
   let made_and = Printf.sprintf "function made(n: i64): number[] { const a: number[] = []; for (let i: i64 = 0; i < n; i++) a.push(1); return a; }\n%s\nconsole.log(made(1).length);" in
   let extend = made_and "function extend(a: number[]): number { a.push(2); return toNumber(a.length); }" in
   check_text "a later frame growing the array the page passed it is refused"
@@ -564,10 +483,6 @@ let () =
     "the keep export `draw`, which is not among the exports (keep names the exports the page calls in the frame whose memory it keeps)";
   check_text "near miss: a keep set naming an export compiles"
     (lowered_page ~keep:[ "made" ] ~exports:[ "made" ] (made_and "")) "compiled";
-  (* The contract's runtime half: an item store appends at the length, which
-     no fact bounds, so a page's store into an array a frame can't show it
-     made keeps its in-place write and traps at its append
-     (test_programs/wasm/plants/exports-page-append.kava runs both). *)
   let idx = "const G: number[] = [1, 2, 3];\nfunction grow(t: number): number { G[G.length] = t; return toNumber(G.length); }\nfunction clobber(t: number): number { const xs: number[] = []; for (let i: number = 0; i < 512; i++) xs.push(t); return toNumber(xs.length); }\nfunction sum(t: number): number { let s: number = 0; for (const v of G) s += v; return s + t; }\nconsole.log(sum(0));" in
   check_text "the review's idx_page compiles, its store at G's length trapping at the append"
     (lowered_page ~exports:[ "grow"; "clobber"; "sum" ] idx ^ "; " ^ trapped_appends ~exports:[ "grow"; "clobber"; "sum" ] idx) "compiled; line 2";
@@ -575,23 +490,15 @@ let () =
     (trapped_appends ~exports:[ "appended" ] "function appended(t: number): number { const xs: number[] = []; for (let i: number = 0; i < t; i++) xs[xs.length] = t; return toNumber(xs.length); }\nconsole.log(appended(2));") "";
   check_text "near miss: a store `_start` makes is `_start`'s own, never trapped"
     (trapped_appends ~exports:[ "draw" ] "const G: number[] = [];\nfor (let i: number = 0; i < 3; i++) G[G.length] = i;\nfunction draw(t: number): number { return G[0] + t; }\nconsole.log(draw(1));") "";
-  (* Receiver_writes, the one home of what a method writes into its
-     receiver, answers every method the lowering compiles, so Escapes' one
-     array-method arm and its collection methods never meet a compiled
-     method it can't judge. *)
   check_text "every method Lower_refusals compiles has a Receiver_writes answer"
     (String.concat " " (List.filter (fun key -> Receiver_writes.of_method key = None) Lower_refusals.compiled_methods)) "";
   check "near miss: a name the lowering doesn't compile has none" (Receiver_writes.of_method "copyWithin" = None);
-  (* The lowering holds a module with exports to the contract. *)
   check_text "the lowering refuses a page breaking the contract"
     (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [];\nfunction draw(t: number): number { HELD.push(t); return 1; }\nconsole.log(draw(1));")
     "a value made during a page's call and kept where `_start`'s values live (a push growth in `draw`: into a global); the page's heap reset would hand its bytes out again, so make it in `_start`";
   check_text "near miss: the lowering compiles a page keeping it"
     (lowered_page ~exports:[ "draw" ] "const HELD: number[] = [1];\nfunction draw(t: number): number { const xs: number[] = []; xs.push(t); return HELD[0] + toNumber(xs.length); }\nconsole.log(draw(1));")
     "compiled";
-  (* The corpus's pages: each one's frames keep the contract (corner's
-     fonts built in `_start`; its codes_digits grows a parameter the
-     frames give only new arrays, one class with REPLAY_CODES). *)
   let corpus_page name = page (read_text ("../test_programs/canvas/" ^ name ^ ".kava")) in
   check_text "campfire_page keeps the page contract" (corpus_page "campfire_page" ~exports:[ "buffer"; "draw" ]) "kept";
   check_text "queens_page keeps the page contract" (corpus_page "queens_page" ~exports:[ "state_numbers"; "plan_numbers" ]) "kept";
@@ -600,8 +507,6 @@ let () =
     (page ~exports:[ "draw" ]
        "type W = { xs: number[] };\nconst G: number[] = [1];\nfunction draw(t: number): number { const w: W = { xs: G }; return w.xs[0] + t; }\nconsole.log(draw(1));")
     "kept";
-  (* The review's holes. (a)-(d): a callee's use of a parameter's contents
-     comes back to the caller's argument's contents. *)
   let callee_contents callee use =
     Printf.sprintf "%s\nfunction f(t: string): i64 { const s: string = t + \"!\"; return %s; }\nconsole.log(f(\"a\"));" callee use
   in
@@ -630,8 +535,6 @@ let () =
     "kava refused: `xs` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place (line 1, column 44)";
   plant "near miss: a value only read into an inout parameter's item is local"
     "function reset(inout xs: number[]): void { const ys: number[] = [7, 8]; xs[0] = ys[0]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());" ~owner:"reset" Array_literal "local";
-  (* A callee linking two parameters links its caller's arguments: o,
-     pushed into l by put, reaches G through l's items. *)
   let via to_global =
     Printf.sprintf
       "type B = { k: string };\nconst G: B[] = [];\nfunction put(c: B[], o: B): void { c.push(o); }\nfunction f(t: string): i64 { const o: B = { k: t + \"!\" }; const l: B[] = []; put(l, o); for (const x of l) { %s } return l.length; }\nf(\"a\");\nconsole.log(G.length);"
@@ -640,9 +543,6 @@ let () =
   plant "a value a callee links into another argument reaches a global through it" (via true) ~owner:"f" Object_literal "into a global";
   plant "near miss: the other argument's items never reach a global" (via false) ~owner:"f" Object_literal "passed down";
   plant "the linked value's own contents reach the global too" (via true) ~owner:"f" Text_joined "into a global";
-  (* The second review's programs: a path through a forwarder, a
-     parameter aliasing two of its own fields, recursive rotations, and
-     liveness past break, switch and an inner loop. *)
   let deep forwarded = Printf.sprintf "type B = { k: string };\nconst G: string[] = [];\nfunction keep(xs: B[]): void { for (const b of xs) { G.push(b.k); } }\nfunction g(xs: B[]): void { keep(xs); }\nfunction h(): void { const t: string = \"a\" + G.length; const o: B = { k: t }; const xs: B[] = [o]; %s(xs); }\nh();\nconsole.log(G[0]);" (if forwarded then "g" else "keep") in
   plant "q/a: a field of an item, through a forwarder, into a global" (deep true) ~owner:"h" Text_joined "into a global";
   plant "q/b: the same, called directly" (deep false) ~owner:"h" Text_joined "into a global";
@@ -683,8 +583,6 @@ let () =
   check_text "s/c: `t ||= s` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nconsole.log(f(1));") "this compound assignment";
   check_text "s/e: toString is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nconsole.log(f(1));")
     "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)";
-  (* The third review: O2's question answered at the end of the statement,
-     with "never escapes" inside it. *)
   let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; i++) {\n    %s\n    console.log(cur);\n  }\n  return 0;\n}\nconsole.log(f(3));"
       (if operand then "const row: string[] = [cur, \"c\" + i];\n    cur = row[1];\n    console.log(row[0]);" else "const c: string = \"c\" + i;\n    cur = c;")
   in
@@ -701,16 +599,10 @@ let () =
   check_text "b8: a global a callee reads holds it, which liveness can't see: kept" (freeable (b8 true) ~owner:"_start" Text_joined) "kept";
   check_text "b8 near miss: no global holds it: freeable" (freeable (b8 false) ~owner:"_start" Text_joined) "freeable";
   check_text "a push's growth is never asked to free" (freeable "function f(n: number): i64 {\n  const keep: string[] = [];\n  for (let i: number = 0; i < n; i++) {\n    keep.push(\"x\" + i);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" ~owner:"f" Grown) "kept";
-  (* A literal whose every part the statement makes: its nested sites go
-     at the statement's end too (fresh_parts), inside a loop; beside one
-     part that names the binding's older block, and the same nested site
-     in a declaration outside a loop. *)
   let reassigned b = Printf.sprintf "type V = { x: number, y: number };\ntype P = { a: V, b: V };\nfunction written(v: V): void { v.x = 0; }\nfunction f(n: number): number {\n  let g: P = { a: { x: 0, y: 0 }, b: { x: 0, y: 0 } };\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    g = { a: { x: i, y: 1 }, b: %s };\n    t = t + g.a.x + g.b.y;\n  }\n  return t + g.b.x;\n}\nconsole.log(f(3));" b in
   check_text "a nested literal of a value made whole by its statement, in a loop: freeable" (freeable ~nth:4 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "freeable";
   check_text "near miss: a field reads the binding's older block (`b: g.b`): kept" (freeable ~nth:4 (reassigned "g.b") ~owner:"f" Object_literal) "kept";
   check_text "near miss: the same nested literal in a declaration outside a loop: kept" (freeable ~nth:1 (reassigned "{ x: 2, y: i }") ~owner:"f" Object_literal) "kept";
-  (* (e)-(h): what may hold a site's value includes its containers and a
-     for-of's hidden iterable. *)
   let kept_in_loop pushed = Printf.sprintf "function f(n: number): i64 {\n  const keep: %s = [];\n  for (let i: number = 0; i < n; i++) {\n    const s: string = \"x\" + i;\n    keep.push(%s);\n  }\n  return keep.length;\n}\nconsole.log(f(3));" (if pushed then "string[]" else "i64[]") (if pushed then "s" else "s.length") in
   check_text "(e) `keep.push(s)` in a loop: keep holds s's site" (holder_names (kept_in_loop true) ~owner:"f" Text_joined) "keep s";
   check_text "(e) near miss: `keep.push(s.length)`: s alone" (holder_names (kept_in_loop false) ~owner:"f" Text_joined) "s";
@@ -724,7 +616,6 @@ let () =
   check_text "(h) a for-of whose iterable is reassigned inside it: its hidden iterable is live (xs, the target, is not)" (live_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of)";
   check_text "(h) near miss: a counted loop has no hidden iterable" (live_names ~nth:1 (for_of false) ~owner:"f" Array_literal) "";
   check_text "(h) the hidden iterable may hold the site's value" (holder_names ~nth:1 (for_of true) ~owner:"f" Array_literal) "(for-of) xs";
-  (* Pass_reset. *)
   let fn body = "function f(n: i32): number {\n  let t: number = 0;\n" ^ body ^ "  return t;\n}\nconsole.log(f(3));\n" in
   reset "dropped each pass: an array, a string, an object" ~owner:"f"
     (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [1, 2];\n    const s: string = \"x\" + i;\n    const o: { k: number } = { k: 1 };\n    t = t + a[0] + toNumber(s.length) + o.k;\n  }\n")
@@ -742,8 +633,6 @@ let () =
     (fn "  for (let i: i32 = 0; i < n; i++) {\n    const a: number[] = [i];\n    if (i === 1) continue;\n    if (i === 5) break;\n    if (i === 7) return a[0];\n    t = t + a[0];\n  }\n")
     "proved";
   reset "a callee's returned value dropped in the pass" ~owner:"_start"
-    (* w writes a field, so { x } is no value record (Value_records), whose
-     calls would answer slots and allocate nothing. *)
     "function p(i: i32): { x: i32 } {\n  return { x: i };\n}\nfunction w(o: { x: i32 }): void {\n  o.x = 0;\n}\nlet t: i32 = 0;\nfor (let i: i32 = 0; i < 9; i++) {\n  const q: { x: i32 } = p(i);\n  t = t + q.x;\n}\nconsole.log(t);\n"
     "proved";
   reset "near miss: a callee keeping its argument in a global" ~owner:"_start"
@@ -758,11 +647,7 @@ let () =
         (String.concat "," (List.map (fun (ok, inside) -> Printf.sprintf "%b/%b" ok inside)
            (freeable_in_proved (fn "  for (let i: i32 = 0; i < n; i++) {\n    let w: string = \"a\";\n    w = w + \"b\";\n    t = t + toNumber(w.length);\n  }\n"))))
         "true/true");
-  (* Scalar_sites: a site that qualifies beside a near miss for each condition. *)
   let sf body = "function f(n: i32): i32 {\n" ^ body ^ "}\nconsole.log(f(3));\n" in
-  (* A function that writes { x }'s and { in, k }'s fields, never called: so
-     neither is a value record (Value_records), and a plant that keeps no
-     write of its own still tests Scalar_sites, not the slots. *)
   let written = "function written(o: { x: i32 }, p: { in: { x: i32 }, k: i32 }): void {\n  o.x = 0;\n  p.k = 0;\n}\n" in
   scalar "read, set, stepped, `+=` and copied through a plain name: replaced"
     (sf "  const o: { x: i32, y: i32 } = { x: n, y: 2 };\n  const q: { x: i32, y: i32 } = o;\n  q.x = q.x + 1;\n  o.y++;\n  o.x += 3;\n  return o.x + q.y;\n")
@@ -795,9 +680,6 @@ let () =
     (sf "  let t: i32 = 0;\n  for (let i: i32 = 0; i < n; i++) {\n    const p: { x: i32 } = { x: i };\n    const q: { x: i32 } = p;\n    t = t + q.x;\n  }\n  return t;\n" ^ written) "";
   scalar "near miss: the same two bindings outside a loop: replaced"
     (sf "  const p: { x: i32 } = { x: n };\n  const q: { x: i32 } = p;\n  return q.x;\n" ^ written) "f {x} replaced";
-  (* Closures don't compile yet (Lower_refusals and Escapes refuse them),
-     so these build the arrow into an analysed tree by hand: Escapes' facts
-     are the closure-free program's, and the arrow holds its own nodes. *)
   guarded "an arrow reading `o.x` keeps o allocated; a literal inside an arrow is never replaced" (fun () ->
       let read, facts, e = analysed "const o: { x: i32 } = { x: 1 };\nconsole.log(o.x);\n" in
       let arrow position statements : Ast.expression =
@@ -825,8 +707,6 @@ let () =
   reset "a pass whose only allocation is a replaced literal: nothing to hand back" ~owner:"f"
     (fn "  for (let i: i32 = 0; i < n; i++) {\n    const o: { k: number } = { k: 1 };\n    t = t + o.k;\n  }\n")
     "kept";
-  (* Value_records: which record types are values, each rule beside its
-     near miss; rocco's records held as values (the race's gate). *)
   let v1 = "type V = { x: number, y: number };\n" in
   let adder = "function add(a: V, b: V): V {\n  return { x: a.x + b.x, y: a.y + b.y };\n}\n" in
   let main_of body = "function main(): void {\n" ^ body ^ "}\nmain();\n" in
@@ -860,8 +740,6 @@ let () =
   values "near miss: a field written only in a function never called"
     (v1 ^ adder ^ "function never(v: V): void {\n  v.x = 0;\n}\n" ^ main_of "  const a: V = { x: 1, y: 2 };\n  console.log(add(a, a).x);\n")
     "{x, y} -> reference: a field written";
-  (* The lowering refuses a comparator that writes, so this reads the rule
-     before Lower_refusals. *)
   values_unrefused "near miss: a field written in a sort's comparator"
     (v1 ^ main_of "  const vs: V[] = [{ x: 2, y: 1 }, { x: 1, y: 2 }];\n  vs.sort((l, r) => {\n    l.y = 0;\n    return l.x - r.x;\n  });\n  console.log(vs[0].x);\n")
     "{x, y} -> reference: a field written";
@@ -884,8 +762,6 @@ let () =
   values "rocco: Vector, Rotation and Pose are values"
     (read_text "../benchmark_kava_programs/rocco.kava")
     "{axes, locals, points, spins} -> reference: its field locals is no scalar\n{numbers, seed} -> reference: its field numbers is no scalar\n{position, rotation} -> value\n{w, x, y, z} -> value\n{x, y, z} -> value";
-  (* Where a place holds an object: a flat form boxed (a site of its own),
-     an item moved as the object it is (no site). *)
   plant "a call's answer in a reference record's field: boxed, a site of its own" ~owner:"main"
     (v1 ^ adder ^ main_of "  const a: V = { x: 1, y: 2 };\n  const t: { v: V, s: string } = { v: add(a, a), s: \"t\" };\n  console.log(t.v.x, t.s);\n") Boxed "local";
   plant "near miss: a call's answer pushed onto an inline array: its slots stored, no box" ~owner:"main"
@@ -913,8 +789,6 @@ let () =
     "{x, y} -> value";
   plant "near miss: an item moved into another array: no box" ~owner:"main"
     (v1 ^ main_of "  const vs: V[] = [{ x: 1, y: 2 }];\n  const ws: V[] = [];\n  ws.push(vs[0]);\n  console.log(ws[0].x);\n") Boxed "";
-  (* ---- Owned_frees: the owners, their handovers, and the block sites an
-     owner may hold, left out of Escapes' frees; a string's site keeps them. *)
   let owned text = guarded text (fun () -> ()) ; let read, facts, e = analysed text in Owned_frees.dump (Owned_frees.of_program read facts e) e in
   let owned_plant what text expected = guarded what (fun () -> check_text what (owned text) expected) in
   let rows = "type R = { n: i32, s: string };\n" in
@@ -927,16 +801,12 @@ let () =
   owned_plant "an own parameter and an own result: handed over, held"
     (rows ^ "function made(i: i32): own R[] {\n  own const rs: R[] = [{ n: i, s: \"a\" }];\n  return rs;\n}\nfunction used(own rs: R[]): i64 {\n  return rs.length;\n}\nfunction main(): void {\n  own const got = made(1);\n  console.log(used(own got));\n}\nmain();\n")
     "owner made own const rs\nowner used own rs\nowner main own const got\nhandover rs 4:10 -> returned\nhandover got 11:24 -> an own argument\nowner-held made array literal\nowner-held made object literal\n";
-  (* The review's finding 5: one helper lent an owned array and a Plain
-     temporary joins their classes in Escapes; the temporary's site is read
-     by the program's words, so it keeps Escapes' free. *)
   owned_plant "near miss: a Plain temporary lent to the owned array's helper stays Escapes'"
     "function sum(lent xs: i32[]): i64 {\n  return xs.length;\n}\nfunction main(): void {\n  own const os: i32[] = [1, 2];\n  const ps: i32[] = [3];\n  console.log(sum(lent os) + sum(lent ps));\n}\nmain();\n"
     "owner main own const os\nowner-held main array literal\n";
   owned_plant "an owned Map's value and an owned record's field, stored after"
     (rows ^ "function main(): void {\n  own const m: Map<string, R[]> = new Map();\n  m.set(\"a\", [{ n: 1, s: \"x\" }]);\n  own let r: R = { n: 0, s: \"y\" };\n  r = { n: 2, s: \"z\" };\n  console.log(m.size, r.n);\n}\nmain();\n")
     "owner main own const m\nowner main own r\nowner-held main Map or Set\nowner-held main array literal\nowner-held main object literal\nowner-held main object literal\nowner-held main object literal\n";
-  (* Growth. *)
   grows "a loop in each function of a call chain" loop_chain 40;
   grows "a call chain" call_chain 40;
   grows "a recursive ring" ring 40;
@@ -947,8 +817,6 @@ let () =
   grows "linked parameters round a ring" linked_ring 40;
   grows "a wide record shared by many functions" wide 5;
   lowering_grows "a wide record shared by many functions" wide ~n:40;
-  (* Each node's kind found once (Node_kinds' memo): asked again at each
-     `+` of the chain it cost 3^n, and walked again n^2 / 2. *)
   lowering_grows "a callee of many string[] parameters, summed back" many_params ~n:8;
   Printf.printf "WASM ESCAPES: %d of %d cases\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

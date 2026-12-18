@@ -1,41 +1,3 @@
-(* The runtime's compare (the wasm design's tier R): holds wasm/runtime.ml
-   and its routines to oracles/wasm/runtime/oracle/runtime.txt, the
-   `wasm-runtime 2` oracle (its lines are read below, kind by kind), and
-   writes the modules node validates and runs
-   (scripts/wasm_runtime_compare.shale):
-
-     compare_wasm_runtime <runtime.txt> <folder>
-
-   Every oracle line is accounted for:
-   - `area-bytes`: held to Memory_layout's bytes; its `numbers=1` is a
-     module that keeps NumberText, so the area holds the table
-     (Runtime's number_text_kept);
-   - `body`: held to the routine at its offset, at its point (`first`,
-     `area`) and variant, as Runtime.block gives it: a body or a stub, by
-     Runtime.wanted; its `numbers=1` is a module that makes every deciding
-     call (so number_text_kept), `numbers=0` one that calls only the
-     remainder and boolean_print;
-   - `kept`: Runtime.block's choice of body or stub for its calls, and the
-     area's length;
-   - `arguments` and `reads`: their routines, a body or a stub as
-     Arguments' uses choose (Runtime_routine.chosen);
-   - `constant`: Arguments' text, and the address its routines read.
-   Every line the printer writes is expected (expected_keys, from its
-   points, variants, calls, uses and offsets): one missing fails by name.
-   It prints each difference and each missing line, then
-
-     RUNTIME: b of B bodies and s of S stubs byte-identical; kept m of M; areas a of A; constants c of C
-
-   and exits 1 on any. Into the folder it writes the modules node runs,
-   each the four WASI imports, the 42 routines, its memory, the heap's and
-   process.argv's globals and the area, each body exported by its name: the
-   four body variants at the first point (Strings' reads after the block);
-   the allocator's sequence's; the use-after-free plant's two (one
-   listing its frees, one poisoning them); a heap module that frees and one that keeps
-   (the arrays' and objects' scenarios); and an arguments module
-   (Arguments' routines after the block, Number's text a constant). And
-   manifest.txt for checks/wasm_runtime.mjs, whose header lists its kinds. *)
-
 open Wasm_backend
 open Wasm_module
 
@@ -55,8 +17,6 @@ let write_file path text =
   output_string oc text;
   close_out oc
 
-(* Bytes as the oracle writes them: two lowercase hex digits a byte, `-`
-   for none. *)
 let oracle_hex s =
   if s = "" then "-"
   else begin
@@ -70,7 +30,6 @@ let type_text : Value_type.t -> string = function
 
 let types_text types = String.concat "," (Long_lists.map type_text types)
 
-(* A routine as the oracle writes it: signature, locals, the body's hex. *)
 let routine_text (routine : Runtime_routine.t) =
   let b = Buffer.create 256 in
   List.iter (Encode.write_instruction b) routine.body;
@@ -84,7 +43,6 @@ let bit = function
   | "1" -> true | "0" -> false
   | text -> failwith ("compare_wasm_runtime: a bit `" ^ text ^ "`")
 
-(* `name=value` to value. *)
 let field name text =
   let prefix = name ^ "=" in
   let n = String.length prefix in
@@ -94,20 +52,15 @@ let field name text =
 
 let int_field name text = int_of_string (field name text)
 
-(* An arguments line's `uses=<argv><number>`, two bits. *)
 let read_uses text : Arguments_runtime.uses =
   if String.length text = 2 then { arguments = bit (String.sub text 0 1); numbers = bit (String.sub text 1 1) }
   else failwith ("compare_wasm_runtime: `uses=` is two bits, read `" ^ text ^ "`")
 
-(* The places the printer prints at (WasmRuntime.roc's points), the first
-   the one its kept lines use. *)
 let printer_points = [ (4, 128); (7, 4096) ]
 
 let body_key ~first ~area ~every_call ~frees offset =
   Printf.sprintf "body first=%d area=%d numbers=%b frees=%b %d" first area every_call frees offset
 
-(* Every line the printer writes, by the key the compare marks it seen
-   with: so an entry missing from the oracle fails by name. *)
 let expected_keys =
   let keys = ref [] in
   let add key = keys := key :: !keys in
@@ -155,8 +108,6 @@ let differ counts what =
   counts.differences <- counts.differences + 1;
   if counts.differences <= 20 then print_endline ("DIFFER " ^ what)
 
-(* The deciding calls, in the kept lines' bit order (WasmRuntime.roc's
-   deciding_calls). *)
 let deciding_calls ~first =
   let own = first + Runtime.own_offset in
   [ own + Runtime.print_number_routine; own + Runtime.write_number_routine;
@@ -167,27 +118,12 @@ let deciding_calls ~first =
 let chosen_calls ~first mask_text =
   List.filteri (fun k _ -> mask_text.[k] = '1') (deciding_calls ~first)
 
-(* The calls a body variant is built under: every deciding call, or the
-   remainder and boolean_print alone (WasmRuntime.roc's body lines). *)
 let variant_calls ~first ~every_call =
   if every_call then deciding_calls ~first
   else
     let own = first + Runtime.own_offset in
     [ own + Runtime.remainder_routine; own + Runtime.print_boolean_routine ]
 
-(* The module node validates for one body variant: the oracle's signature
-   for each offset, this port's routine where it has one; then [after],
-   named, each exported (Strings' reads by default, where Arguments'
-   routines would be in a module that has none), and [constants]' data. *)
-(* A Map's hashes (Maps_runtime's hash_text and hash_whole) held to Roc's
-   own: each answer is what Roc's src/builtins/hash.zig at the pin
-   (15177e9) gives, hasher_finish of hasher_write_bytes (domain 0x10) of a
-   text or of hasher_write_u64 (domain 0x0a, 8 bytes) of an integer, from
-   the seed Maps_runtime.seed, run once by Zig 0.17 over a copy of that
-   file. The texts are checks/wasm_runtime.mjs's TEXTS from 25 on: 0 to 40
-   bytes (a zero byte among them from 4 bytes on, every length through the
-   rounds and every case of wyhash's final), then past ASCII, two keys city
-   makes, and 100 bytes (three rounds). *)
 let map_hash_texts_first = 25
 let map_hash_text_answers = [ "1851953479792705235"; "-856263486281859080"; "361272922866898106"; "-4998680791510180000"; "2020262028519599928"; "2540710255731506290"; "-804779167581732848"; "292259147152677785"; "-3427336360426162928"; "-6635811915828611712"; "-1451335732915884792"; "8413496010710457988"; "8897100540567464510"; "2957932567248111574"; "298207157307686434"; "2193477230753263832"; "9040605587010589459"; "2306076491195330902"; "-3175720972299766975"; "-673285858144699503"; "5689379226144695908"; "6640165694617685128"; "2555821460030321187"; "-2416239969591496946"; "-7767977383517610056"; "-4469596397108008908"; "1681025336139983611"; "2905752304674859888"; "752468194947154917"; "8277603772586252041"; "3586700044020967711"; "7643971679930262415"; "-4092420581280033816"; "9203373497139695289"; "7927135238347528551"; "-4184005887121688314"; "3179055505106072281"; "5896016571707967794"; "8379931792756359662"; "8143985728973314607"; "-5002720548877504121"; "-1434019152937042041"; "4982208441650136222"; "3705458412099875099"; "-5169065443155300305"; "-2271693721862648391" ]
 let map_hash_whole_answers = [ ("0", "-1822419192767409710"); ("1", "-2205552015755518868"); ("-1", "-6564700826885854872"); ("1000003", "8445744773255351300"); ("-5000015", "3626848977893459144"); ("9007199254740991", "3827696392801442696"); ("-9007199254740991", "-6200397825941988575"); ("-9223372036854775808", "-3923564463554893661") ]
@@ -252,14 +188,12 @@ let variant_module ?after ?(constants = []) ~first ~area ~(block : Runtime.t) ()
     function_imports = imports;
     codes = Long_lists.append codes read_codes;
     memories = [ Limits.memory ~min_pages:1 ];
-    (* The heap starts past the area, as a module's does. *)
     globals = [ { mutability = Mutable;
                   initial_value = Initial_i32 (Wasm_i32.of_int32 (Int32.of_int (area + block.area_length))) };
                 { mutability = Mutable; initial_value = Initial_i64 0L } ];
     exports =
       { export_name = "memory"; target = Memory (Memory_index.of_int 0) }
       :: Long_lists.append exports read_exports;
-    (* The area as a module with a heap has it. *)
     data_segments =
       Long_lists.append
         (Long_lists.map (fun (at, bytes) -> { data_offset = Wasm_i32.of_int32 (Int32.of_int at); bytes }) constants)
@@ -267,10 +201,6 @@ let variant_module ?after ?(constants = []) ~first ~area ~(block : Runtime.t) ()
             bytes = Runtime.area_bytes ~heap:true ~table_kept:block.flags.number_text_kept } ];
   }
 
-(* The numbers the hand-picked edges name: the zeros, NaN, the infinities,
-   the least and the largest doubles, the exponent form's edges (1e21,
-   1e-7) and their neighbours, 0.1 + 0.2, the integers around 2^53, and
-   numbers of 17 digits. *)
 let number_edges = [
   "0"; "-0"; "NaN"; "Infinity"; "-Infinity"; "5e-324"; "-5e-324"; "1e-323";
   "2.225073858507201e-308"; "2.2250738585072014e-308"; "1.7976931348623157e308";
@@ -283,8 +213,6 @@ let number_edges = [
   "100"; "1"; "-1"; "0.5"; "-1.5"; "1e300"; "1e-300"; "2.5e-310"; "1e15"; "123456789012345680";
 ]
 
-(* Every double the vm numbers oracle's groups name, as f<bits>, once each:
-   their inputs and their answers. *)
 let oracle_numbers folder =
   let seen = Hashtbl.create 4096 in
   let out = ref [] in
@@ -304,13 +232,6 @@ let oracle_numbers folder =
     [ "values"; "math"; "arithmetic"; "turtle" ];
   List.rev !out
 
-(* The unit cases node runs (checks/wasm_runtime.mjs): the remainder held
-   to node's own %, over small cases and the edges (zeros of both signs,
-   infinities, NaN, subnormals, the largest double, cancellation); the
-   writing routines held to what they write (fd_write writes at most 3
-   bytes a call there, so write_all's loop over a short write runs) and
-   how they end; the strings', the numbers' and the allocator's cases; and
-   the number sweep node generates itself. *)
 let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
   let remainders = [
     "5.5,2"; "-5.5,2"; "5.5,-2"; "7,7"; "-7,7"; "1,3"; "0,3"; "-0,3"; "3,0"; "3,-0";
@@ -325,12 +246,7 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
   ] in
   let texts = area + Memory_layout.booleans_offset in
   let call f name args out err exit = Printf.sprintf "call\t%s\t%s\t%s\t%s\t%s\t%d" f name args out err exit in
-  (* A case node holds to JavaScript's own answer on the same texts
-     (checks/wasm_runtime.mjs computes it from the export's operation): sK
-     is that file's text K boxed, iN an i64. *)
   let js f name args = Printf.sprintf "js\t%s\t%s\t%s" f name args in
-  (* A call held to an answer written here: the allocator's addresses, a
-     runtime fact JavaScript has no counterpart of. *)
   let answer f name args result = Printf.sprintf "call\t%s\t%s\t%s\t\t\t0\t%s" f name args result in
   let each name args_list = Long_lists.map (fun args -> js file name args) args_list in
   let sliced args_list = Long_lists.map (fun args -> js every_call_file "string_slice" args) args_list in
@@ -354,9 +270,6 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
                              "s7,s9,Infinity"; "s7,s9,-Infinity"; "s2,s0,99"; "s2,s8,-Infinity" ];
     each "string_character" [ "s2,0"; "s2,2"; "s2,6" ];
   ] in
-  (* Numbers written, each held to JavaScript's String(x) (console.log's
-     -0 aside): the edges by hand, and every double the vm numbers oracle's
-     groups name (numbers), as f<bits>. *)
   let printed = Long_lists.concat_map Fun.id [
     Long_lists.map (fun x -> js every_call_file "number_print" x) number_edges;
     Long_lists.map (fun x -> js every_call_file "number_write" x) [ "-0"; "1e21"; "0.1" ];
@@ -365,9 +278,6 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
     Long_lists.map (fun x -> js every_call_file "number_text" x)
       (Long_lists.append number_edges numbers);
   ] in
-  (* The allocator in order, on its own module, so each address is known:
-     the heap starts past the area (at 632 with the out-of-memory text, 552
-     in the seed's layout without it), each address counted from there. *)
   let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
   let at k = string_of_int (heap_start + k) in
   let sequence = [
@@ -408,17 +318,6 @@ let unit_cases ~area ~file ~every_call_file ~sequence_file ~numbers =
     ];
   ]
 
-(* The use after a free that the poisoned free catches (the wasm design's
-   F7), a plant on a fresh module of each free body: "abcabc" made at the
-   heap's start (its 22 bytes a 32-byte block), freed, then read. Listing's
-   free writes only its list's link into the block's first word, so the
-   read of the units word still answers 6, the silent stale read; the
-   poisoned free filled the block with 0xFF, so the read answers 2^64 - 1
-   units. The next 32-byte allocation takes the listed block again, and
-   under poison never does. Then the block is freed a second time: Listing
-   takes it back (the allocation just handed it out again), and the
-   poisoned free, finding its first 8 bytes already 0xFF, traps, so the
-   poisoned compare catches a double free. *)
 let use_after_free_cases ~area ~file ~(free_body : Strings_runtime.free_body) =
   let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
   let answer name args result = Printf.sprintf "call\t%s\t%s\t%s\t\t\t0\t%s" file name args result in
@@ -438,14 +337,9 @@ let () =
   let counts = { bodies = 0; same_bodies = 0; stubs = 0; same_stubs = 0;
                  kept = 0; same_kept = 0; areas = 0; same_areas = 0; constants = 0; same_constants = 0;
                  differences = 0 } in
-  (* The oracle as the port prints it: each line with the port's fields in
-     place of the oracle's, written to the folder as runtime.ocaml.txt, so a
-     deliberate change to the runtime is taken into the oracle by hand. *)
   let ported = Buffer.create 65536 in
   let port_line fields = Buffer.add_string ported (String.concat "\t" fields); Buffer.add_char ported '\n' in
   let points = ref [] in
-  (* Number's text's address, from the constant line, which comes before
-     the arguments lines. *)
   let number_text_at = ref None in
   let constant_address () =
     match !number_text_at with
@@ -553,8 +447,6 @@ let () =
           Buffer.add_string ported (String.concat "\t" (List.filteri (fun i _ -> i < 6) (String.split_on_char '\t' line)) ^ "\t");
           if Arguments_runtime.names.(index) <> name then
             differ counts (Printf.sprintf "argument routine %d is %s here, %s in the oracle" index Arguments_runtime.names.(index) name);
-          (* The places the printer gives (WasmRuntime.roc): the WASI imports 2
-             and 3, process.argv's global 1. *)
           let routines =
             Array.of_list (Runtime.arguments ~first ~uses ~sizes_import:2 ~values_import:3 ~global:1
                              ~number_text_at:(constant_address ()))
@@ -584,15 +476,12 @@ let () =
         (Encode.module_bytes (variant_module ~first ~area ~block ()));
       Buffer.add_string manifest ("module\t" ^ file ^ "\n"))
     [ (false, false); (false, true); (true, false); (true, true) ];
-  (* The allocator's sequence runs on a module of its own, its heap fresh. *)
   let sequence_file = "runtime-sequence.wasm" in
   let sequence_block =
     Runtime.block ~first ~area ~heap:true ~frees:true ~free_body:Strings_runtime.Listing ~calls:(variant_calls ~first ~every_call:false) in
   write_file (Filename.concat folder sequence_file)
     (Encode.module_bytes (variant_module ~first ~area ~block:sequence_block ()));
   Buffer.add_string manifest ("module\t" ^ sequence_file ^ "\n");
-  (* The use-after-free plant's two modules, each fresh: the free a module
-     ships with, and the poisoned one. *)
   List.iter
     (fun (free_body : Strings_runtime.free_body) ->
       let file = match free_body with Listing -> "runtime-freed-listing.wasm" | Poisoning -> "runtime-freed-poisoning.wasm" in
@@ -602,19 +491,12 @@ let () =
       Buffer.add_string manifest ("module\t" ^ file ^ "\n");
       List.iter (fun l -> Buffer.add_string manifest (l ^ "\n")) (use_after_free_cases ~area ~file ~free_body))
     [ Listing; Poisoning ];
-  (* The pass reset's plant (Frees_runtime's pass routines after the
-     block), a fresh module of each free body: a mark, a 32-byte block made
-     in the pass, the pass ended. Listing hands the span back, so the next
-     block lands on it again and its free is a plain one; poisoning fills
-     the span and never hands it out, so the next block is past it, and a
-     free of the block made in the pass traps (the double-free check). *)
   List.iter
     (fun (free_body : Strings_runtime.free_body) ->
       let file = match free_body with Listing -> "runtime-pass-listing.wasm" | Poisoning -> "runtime-pass-poisoning.wasm" in
       let block =
         Runtime.block ~first ~area ~heap:true ~frees:true ~free_body ~calls:(variant_calls ~first ~every_call:false) in
       let heap_start = area + Memory_layout.area_length ~heap:true ~table_kept:false in
-      (* The group just past the block (variant_module's [after]). *)
       let routines =
         Frees_runtime.routines ~first:(first + Runtime.count) ~allocate:(first + Runtime.allocate_routine) ~free:(first + Runtime.free_routine)
           ~lists_reset:(first + Runtime.lists_reset_routine)
@@ -635,10 +517,6 @@ let () =
            | Poisoning -> Printf.sprintf "call\t%s\tfree\t%d,32\t\t\ttrap" file heap_start);
           Printf.sprintf "call\t%s\tpass_exit\ti%d\t\t\t0" file heap_start ])
     [ Listing; Poisoning ];
-  (* The string counts' scenario (Frees_runtime's text_shared, text_dropped,
-     texts_shared and append's count test), on a fresh module of each free
-     body, the frees' group after the block (checks/wasm_runtime.mjs's
-     countsScenario). *)
   List.iter
     (fun (free_body : Strings_runtime.free_body) ->
       let file = match free_body with Listing -> "runtime-counts-listing.wasm" | Poisoning -> "runtime-counts-poisoning.wasm" in
@@ -656,8 +534,6 @@ let () =
         (Printf.sprintf "module\t%s\ncounts\t%s\t%d,%d,%d\n" file file (match free_body with Listing -> 0 | Poisoning -> 1) heap_start
            (area + Memory_layout.scratch_offset ~table_kept:block.flags.number_text_kept)))
     [ Listing; Poisoning ];
-  (* The arrays' and objects' scenarios, on modules that free and that
-     keep, each fresh, so a freed block's reuse is known. *)
   List.iter
     (fun frees ->
       let file = Printf.sprintf "runtime-heap-frees%d.wasm" (Bool.to_int frees) in
@@ -667,9 +543,6 @@ let () =
         (Encode.module_bytes (variant_module ~first ~area ~block ()));
       Buffer.add_string manifest (Printf.sprintf "module\t%s\nheap\t%s\t%d\n" file file (Bool.to_int frees)))
     [ false; true ];
-  (* Arguments' routines after the block, as a module whose program reads
-     process.argv and calls Number has them: the WASI imports 2 and 3, the
-     array's global 1, Number's text a constant at data_start. *)
   let arguments_file = "runtime-arguments.wasm" in
   let number_text_at = Memory_layout.data_start in
   let arguments_block =
@@ -685,8 +558,6 @@ let () =
           ~after:(Long_lists.mapi (fun index routine -> (Arguments_runtime.names.(index), Runtime_routine.module_routine routine)) arguments)
           ~constants:[ (number_text_at, constant) ] ()));
   Buffer.add_string manifest (Printf.sprintf "module\t%s\narguments\t%s\n" arguments_file arguments_file);
-  (* The Maps group after the block (Maps_runtime), its hashes held to
-     Roc's: map_hash_cases. *)
   let maps_file = "runtime-maps.wasm" in
   let maps_block =
     Runtime.block ~first ~area ~heap:true ~frees:true ~free_body:Strings_runtime.Listing ~calls:(variant_calls ~first ~every_call:true) in
@@ -694,8 +565,6 @@ let () =
     Maps_runtime.routines
       { first = first + Runtime.count; allocate = first + Runtime.allocate_routine; free = Arrays_runtime.Freeing (first + Runtime.free_routine);
         equal = first + Runtime.equal_routine; high_product = first + Runtime.own_offset + Runtime.high_product_routine;
-        (* No string here is counted (no Map's texts word is set), so its
-           release never calls it: an index of its signature, i32 to nothing. *)
         text_dropped = first + Runtime.floor_routine }
   in
   write_file (Filename.concat folder maps_file)
@@ -707,8 +576,6 @@ let () =
     (unit_cases ~area ~file:(variant_file false true) ~every_call_file:(variant_file true true)
        ~sequence_file ~numbers:(oracle_numbers "oracles/vm/numbers"));
   write_file (Filename.concat folder "manifest.txt") (Buffer.contents manifest);
-  (* kava's stop texts for checks/wasm_runtime.mjs to hold the runs to,
-     from their one home (Stop_texts), never a copy of its own. *)
   write_file (Filename.concat folder "out_of_memory.txt") Stop_texts.out_of_memory;
   write_file (Filename.concat folder "number_of_text.txt") Stop_texts.number_of_text;
   Printf.printf

@@ -1,13 +1,11 @@
 open Roc
 
 type breakable_kind = 
-(* port-suspect 2 anonymous-union-type: named for the union in Breakable's field kind (Roc line 104) *)
 Loop | Switch | Labelled
 
 type breakable = { kind : breakable_kind; labels : int Rlist.t; tries : int }
 
 type capture = { scope : int; index : int; slot : int; 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 131) *)
 from : int }
 
 type function_ = { slots : int; captures : capture Rlist.t; entry : Bytecode.entry Rlist.t; declarations : Bytecode.declaration Rlist.t }
@@ -15,7 +13,6 @@ type function_ = { slots : int; captures : capture Rlist.t; entry : Bytecode.ent
 type scope = { level : int; places : Bytecode.program_frame_declared Rlist.t; kinds : Bytecode.kind Rlist.t; ready : bool Rlist.t }
 
 type try_region_handler = 
-(* port-suspect 2 anonymous-union-type: named for the union in TryRegion's field handler (Roc line 109) *)
 Waiting | Gone
 
 type try_region = { handler : try_region_handler; finally : Ast.block option; scopes : int }
@@ -23,11 +20,9 @@ type try_region = { handler : try_region_handler; finally : Ast.block option; sc
 type state = { codes : Bytecode.code Rlist.t; functions : function_ Rlist.t; scopes : scope Rlist.t; breakables : breakable Rlist.t; tries : try_region Rlist.t }
 
 type pattern_binding_how = 
-(* port-suspect 2 anonymous-union-type: named for the union in PatternBinding's field how (Roc line 114) *)
 Declaring | Assigning
 
 type pattern_binding = { how : pattern_binding_how; origin : Value_rules.origin; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 114) *)
 at : Lexer.source_position }
 
 type emitted = Emitted_ops.emitted = Do of Bytecode.op | Exit of int | Next of int | Short
@@ -37,132 +32,98 @@ type compiled = { state : state; ops : Emitted_ops.t }
 type reached = Own of { place : Bytecode.program_frame_declared; kind : Bytecode.kind; ready : bool } | Captured of { slot : int; kind : Bytecode.kind } | Builtin of int | Undeclared
 
 type layout_boxes = 
-(* port-suspect 2 anonymous-union-type: named for the union in Layout's field boxes (Roc line 171) *)
 At_call | At_entry
 
 type layout = { names : Rstr.t Rlist.t; kinds : Bytecode.kind Rlist.t; parameters : int; capture : bool; boxes : layout_boxes }
 
 type assignment = { target : Ast.target; operator : Ast.assignment_operator; value : Ast.expression; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1465) *)
 at : Lexer.source_position }
 
 type program_error = 
-(* port-suspect 2 anonymous-union-type: named for the union program takes as error (Roc line 46) *)
 Unsupported of Rstr.t
 
 type finished_code_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record finished_code takes as argument (Roc line 201) *)
 { ops : Emitted_ops.t; arguments : Bytecode.arguments; form : Ast.form }
 
 type with_hidden_slots_result = 
-(* port-suspect 2 anonymous-record-type: named for the record with_hidden_slots takes as result (Roc line 306) *)
 { state : state; slot : int }
 
 type reached_of_result = 
-(* port-suspect 2 anonymous-record-type: named for the record reached_of takes as result (Roc line 333) *)
 { state : state; reached : reached }
 
 type capture_slot_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record capture_slot takes as argument (Roc line 358) *)
 { level : int; scope : int; index : int }
 
 type resolved_next = 
-(* port-suspect 2 anonymous-union-type: named for the union resolved takes as next (Roc line 404) *)
 int option
 
 type resolved_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record resolved takes as argument (Roc line 404) *)
 { offset : int; exit : int; next : resolved_next; target : int }
 
 type breakable_entered_result = 
-(* port-suspect 2 anonymous-record-type: named for the record breakable_entered takes as result (Roc line 418) *)
 { state : state; target : int }
 
 type breakable_entered_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record breakable_entered takes as argument (Roc line 418) *)
 { kind : breakable_kind; labels : int Rlist.t }
 
 type exit_target_leaving = 
-(* port-suspect 2 anonymous-union-type: named for the union exit_target takes as leaving (Roc line 431) *)
 Breaking | Continuing
 
 type exit_target_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record exit_target takes as argument (Roc line 431) *)
 { leaving : exit_target_leaving; label : Ast.label option }
 
 type name_declared_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record name_declared takes as argument (Roc line 513) *)
 { slot : Ast.slot; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 513) *)
 at : Lexer.source_position }
 
 type function_made_result = 
-(* port-suspect 2 anonymous-record-type: named for the record function_made takes as result (Roc line 1104) *)
 { state : state; op : Bytecode.op }
 
 type name_read_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record name_read takes as argument (Roc line 1386) *)
 { name : Rstr.t; slot : Ast.slot; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1386) *)
 at : Lexer.source_position }
 
 type name_write_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record name_write takes as argument (Roc line 1414) *)
 { name : Rstr.t; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1414) *)
 at : Lexer.source_position }
 
 type write_refusal_error = 
-(* port-suspect 2 anonymous-union-type: named for the union write_refusal takes as error (Roc line 1449) *)
 Writable
 
 type update_compiled_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record update_compiled takes as argument (Roc line 1593) *)
 { target : Ast.target; update : Bytecode.update }
 
 type call_compiled_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record call_compiled takes as argument (Roc line 1628) *)
 { callee : Ast.expression; arguments : Ast.element list; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1628) *)
 at : Lexer.source_position }
 
 type chain_call_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record chain_call takes as argument (Roc line 1744) *)
 { callee : Ast.expression; arguments : Ast.element list; optional : bool; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1744) *)
 at : Lexer.source_position }
 
 type exit_target_found_not_found = 
-(* port-suspect 2 anonymous-union-type: named for the union exit_target builds (Roc line 433) *)
 int option
 
 type for_loop_always_tested = 
-(* port-suspect 2 anonymous-union-type: named for the union for_loop builds (Roc line 709) *)
 compiled option
 
 type for_loop_not_boxed = 
-(* port-suspect 2 anonymous-union-type: named for the union for_loop builds (Roc line 727) *)
 Not_boxed
 
 type try_compiled_caught_uncaught = 
-(* port-suspect 2 anonymous-union-type: named for the union try_compiled builds (Roc line 828) *)
 Caught of compiled | Uncaught
 
 type switch_compiled_default_tested = 
-(* port-suspect 2 anonymous-union-type: named for the union switch_compiled builds (Roc line 941) *)
 Emitted_ops.t option
 
 type switch_compiled_default_at_no_default = 
-(* port-suspect 2 anonymous-union-type: named for the union switch_compiled builds (Roc line 970) *)
 int option
 
 type function_made_arguments_ops_state = 
-(* port-suspect 2 anonymous-record-type: named for the record function_made builds (Roc line 1123) *)
 { arguments : Bytecode.arguments; ops : Emitted_ops.t; state : state }
 
 exception Fault of program_error
 
-(* A result's value, or its Err raised as Fault. *)
 let or_fault = function Ok value -> value | Error error -> raise (Fault error)
 
 let compiled (state : state) (ops : Emitted_ops.t) : compiled =
@@ -171,7 +132,6 @@ let compiled (state : state) (ops : Emitted_ops.t) : compiled =
 let rec capture_slot (state : state) ~level:(level) ~scope:(scope) ~index:(index) : with_hidden_slots_result =
 begin
 let declared = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 360) *)
 (match (Rlist.get ((state : state).scopes) (scope)) with Ok value -> value | Error _ -> (Crash.crash "Compile.capture_slot: a scope the compiler has")) in
 (if (U64.is_eq ((declared : scope).level) (level)) then (begin
 (match (Rlist.get ((declared).places) (index)) with
@@ -180,27 +140,21 @@ let declared =
 end)
 else (begin
 
-(* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 367) *)
 let function_ = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 367) *)
 (match (Rlist.get ((state).functions) (level)) with Ok value -> value | Error _ -> (Crash.crash "Compile.capture_slot: a function being compiled")) in
 (match (Rlist.find_first ((function_).captures) ((fun c ->
 (((U64.is_eq ((c : capture).scope) (scope))) && ((U64.is_eq ((c : capture).index) (index))))))) with
 | Ok (found) -> (({ state = state; slot = (found : capture).slot } : with_hidden_slots_result))
 | Error (No_match) -> (begin
 let ({ state = outer; slot = 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 371) *)
 from; _ } : with_hidden_slots_result) = (capture_slot (state) ~level:(
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 371) *)
 (U64.minus (level) (1))) ~scope:(scope) ~index:(index)) in
 let known = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 372) *)
 (match (Rlist.get ((outer).functions) (level)) with Ok value -> value | Error _ -> (Crash.crash "Compile.capture_slot: a function being compiled")) in
 let slot = (known).slots in
 let capture = ({ scope = scope; index = index; slot = slot; from = from } : capture) in
 let grown = ({ (known) with slots = (U64.plus (slot) (1)); captures = (Rlist.append ((known).captures) (capture)); entry = (Rlist.append ((known).entry) ((Bytecode.Captured_box { slot = slot; capture = (Rlist.len ((known).captures)) }))) } : function_) in
 ({ state = ({ (outer) with functions = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 382) *)
 (match (Rlist.set ((outer).functions) (level) (grown)) with Ok value -> value | Error _ -> (Crash.crash "Compile.capture_slot: a function being compiled")) } : state); slot = slot } : with_hidden_slots_result)
 end))
 end))
@@ -210,33 +164,24 @@ let reached_of (state : state) (slot : Ast.slot) : reached_of_result =
 (match slot with
 | Ast.Local { hops = hops; index = index; _ } -> (begin
 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 337) *)
 let at = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 337) *)
 (U64.minus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 337) *)
 (U64.minus ((Rlist.len ((state : state).scopes))) (1))) (hops)) in
 let scope = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 338) *)
 (match (Rlist.get ((state : state).scopes) (at)) with Ok value -> value | Error _ -> (Crash.crash "Compile.reached_of: Resolve counts no more scopes out than there are")) in
 let place = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 339) *)
 (match (Rlist.get ((scope).places) (index)) with Ok value -> value | Error _ -> (Crash.crash "Compile.reached_of: a variable its scope's layout names")) in
 let kind = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 340) *)
 (match (Rlist.get ((scope : scope).kinds) (index)) with Ok value -> value | Error _ -> (Crash.crash "Compile.reached_of: a variable its scope's layout names")) in
 let level = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 341) *)
 (U64.minus ((Rlist.len ((state).functions))) (1)) in
 (if (U64.is_eq ((scope : scope).level) (level)) then (begin
 let ready = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 343) *)
 (match (Rlist.get ((scope).ready) (index)) with Ok value -> value | Error _ -> (Crash.crash "Compile.reached_of: a variable its scope's layout names")) in
 ({ state = state; reached = (Own { place = place; kind = kind; ready = ready }) } : reached_of_result)
 end)
 else (begin
 let ({ state = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 346) *)
 after; slot = box; _ } : with_hidden_slots_result) = (capture_slot (state) ~level:(level) ~scope:(at) ~index:(index)) in
 ({ state = after; reached = (Captured { slot = box; kind = kind }) } : reached_of_result)
 end))
@@ -248,14 +193,11 @@ end)
 let declaration_ops (state : state) (slot : Ast.slot) : compiled =
 begin
 let ({ state = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 530) *)
 after; reached = reached; _ } : reached_of_result) = (reached_of (state) (slot)) in
 let op = (match reached with
 | Own { place = Bytecode.Slot (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 532) *)
 at); kind = _; ready = _; _ } -> (Bytecode.Set_local (at))
 | Own { place = Bytecode.Boxed (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 533) *)
 at); kind = _; ready = _; _ } -> (Bytecode.Set_boxed (at))
 | _ -> ((Crash.crash "Compile.declaration_ops: Resolve places a declaration in its own scope"))) in
 ({ state = after; ops = (Emitted_ops.of_list [ Do (op) ]) } : compiled)
@@ -264,20 +206,15 @@ end
 let with_function (state : state) (change : (function_ -> function_)) : state =
 begin
 let level = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 248) *)
 (U64.minus ((Rlist.len ((state).functions))) (1)) in
 ({ (state) with functions = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 251) *)
 (match (Rlist.update ((state).functions) (level) (change)) with Ok value -> value | Error _ -> (Crash.crash "Compile.with_function: a function is being compiled")) } : state)
 end
 
-(* port-suspect 4 long-function: 43 lines (Roc line 258) *)
 let entered_scope (state : state) (layout : layout) : compiled =
 begin
 
-(* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 259) *)
 let function_ = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 259) *)
 (match (Rlist.last ((state).functions)) with Ok value -> value | Error _ -> (Crash.crash "Compile.entered_scope: a function is being compiled")) in
 let first = (function_).slots in
 let count = (Rlist.len ((layout).names)) in
@@ -311,7 +248,6 @@ end)) in
 let grown = (with_function (state) ((fun f ->
 ({ (f) with slots = (U64.plus ((f).slots) (count)); entry = (Rlist.concat ((f).entry) (entries)) } : function_)))) in
 let scope = (let evaluated_1 = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 294) *)
 (U64.minus ((Rlist.len ((grown).functions))) (1)) in
 let evaluated_4 = (Rlist.map ((Rlist.from_iter ((U64.until (0) (count))))) ((fun index ->
 (U64.is_lt (index) ((layout).parameters))))) in
@@ -322,9 +258,7 @@ end
 let finished_code (state : state) ~ops:(ops) ~arguments:(arguments) ~form:(form) : Bytecode.code =
 begin
 
-(* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 207) *)
 let function_ = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 207) *)
 (match (Rlist.last ((state).functions)) with Ok value -> value | Error _ -> (Crash.crash "Compile.finished_code: a function is being compiled")) in
 ({ ops = Rlist.to_array (Emitted_ops.finished (ops)); frame_size = (function_).slots; arguments = arguments; entry = Rlist.to_array (function_).entry; form = form; declarations = (function_).declarations } : Bytecode.code)
 end
@@ -358,7 +292,6 @@ end) statements;
 let kinds = !kinds' in
 (Rlist.map (names) ((fun name ->
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 236) *)
 (match (Rdict.get (kinds) (name)) with Ok value -> value | Error _ -> Bytecode.Mutable))))
 end
 
@@ -417,11 +350,9 @@ let name_peek (reached : reached) : Bytecode.op =
 | Undeclared -> ((Crash.crash "Compile.name_peek: an assignment to an undeclared name is refused before it reads")))
 
 let name_read (state : state) ~name:(name) ~slot:(slot) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1387) *)
 at) : compiled =
 begin
 let ({ state = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1388) *)
 after; reached = reached; _ } : reached_of_result) = (reached_of (state) (slot)) in
 let op = (match reached with
 | Own { place = _; kind = _; ready = false; _ } -> ((Bytecode.Throw_unready { name = name; at = at }))
@@ -434,7 +365,6 @@ let op = (match reached with
 end
 
 let name_write (reached : reached) ~name:(name) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1415) *)
 at) : Bytecode.op =
 (match reached with
 | Own { place = _; kind = _; ready = false; _ } -> ((Bytecode.Throw_unready { name = name; at = at }))
@@ -459,7 +389,6 @@ let skip_for (operator : Ast.logical_operator) (count : int) : Bytecode.op =
 | Ast.Nullish -> (Bytecode.Skip_if_defined (count)))
 
 let self_name_refusal (name : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1442) *)
 at : Lexer.source_position) : Bytecode.op =
 begin
 let why = "a function expression's own name, which node ignores" in
@@ -467,12 +396,10 @@ Bytecode.Refuse (("unsupported: assigning to `" ^ (name) ^ "`, " ^ (why) ^ ((Val
 end
 
 let undeclared_refusal (name : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1459) *)
 at : Lexer.source_position) : Bytecode.op =
 Bytecode.Refuse (("unsupported: assigning to `" ^ (name) ^ "`, which is not declared" ^ ((Value_rules.line_note (at)))))
 
 let write_refusal (reached : reached) ~name:(name) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1450) *)
 at) : Bytecode.op option =
 (match reached with
 | Undeclared -> (Some ((undeclared_refusal (name) (at))))
@@ -515,7 +442,6 @@ let ops_of (ops : Bytecode.op Rlist.t) : Emitted_ops.t =
 (Rlist.fold_left (fun emitted op -> Emitted_ops.append emitted (Do (op))) Emitted_ops.empty ops)
 
 let name_declared (state : state) ~slot:(slot) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 514) *)
 at) : compiled =
 begin
 let declared = (declaration_ops (state) (slot)) in
@@ -535,22 +461,17 @@ let with_ready (state : state) (slot : Ast.slot) : state =
 begin
 let index = (own_index (slot)) in
 let last = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 317) *)
 (U64.minus ((Rlist.len ((state : state).scopes))) (1)) in
 ({ (state) with scopes = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 320) *)
 (match (Rlist.update ((state : state).scopes) (last) ((fun scope ->
 ({ (scope) with ready = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 322) *)
 (match (Rlist.set ((scope).ready) (index) (true)) with Ok value -> value | Error _ -> (Crash.crash "Compile.with_ready: a variable its scope's layout names")) } : scope)))) with Ok value -> value | Error _ -> (Crash.crash "Compile.with_ready: a scope is open")) } : state)
 end
 
 let with_hidden_slots (state : state) (count : int) : with_hidden_slots_result =
 begin
 
-(* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 308) *)
 let function_ = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 308) *)
 (match (Rlist.last ((state).functions)) with Ok value -> value | Error _ -> (Crash.crash "Compile.with_hidden_slots: a function is being compiled")) in
 ({ state = (with_function (state) ((fun f ->
 ({ (f) with slots = (U64.plus ((f).slots) (count)) } : function_)))); slot = (function_).slots } : with_hidden_slots_result)
@@ -574,9 +495,6 @@ let breakable_left (state : state) : state =
 
 let exit_target (state : state) ~leaving:(leaving) ~label:(label) : int =
 begin
-(* The innermost breakable that fits: the walk goes outward from the
-   innermost and stops at the first fit, so a plain break costs one look
-   however deep the loops nest. *)
 let found = ref (None) in
 let place' = ref ((Rlist.len ((state).breakables)) - 1) in
 while !found = None && !place' >= 0 do
@@ -596,8 +514,6 @@ done;
 | None -> ((Crash.crash "Compile.exit_target: Parser.statement refuses a break or a continue with nothing to leave")))
 end
 
-(* The breakable at [target] closed over [ops]: Emitted_ops resolves its
-   breaks and continues when the function is finished. *)
 let resolved (ops : Emitted_ops.t) ~offset:(offset) ~exit:(exit) ~next:(next) ~target:(target) : Emitted_ops.t =
 (Emitted_ops.resolved_breakable ops ~offset ~exit ~next ~target)
 
@@ -616,15 +532,11 @@ List.iter (fun statement ->
 begin
 (match statement with
 | Ast.Function_declaration { definition; slot } -> (begin
-(* A declaration's name is required; the closure holds it as an
-   expression's would, named. *)
 let made = (function_made (!state') ({ definition with Ast.name = Some definition.name })) in
 let declared = (declaration_ops ((made : function_made_result).state) (slot)) in
 state' := (with_ready ((declared : compiled).state) (slot));
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 503) *)
 (Emitted_ops.concat (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 503) *)
 (Emitted_ops.append (!ops) (Do ((made).op)))) ((declared : compiled).ops));
 ()
 end)
@@ -633,7 +545,6 @@ end) statements;
 (compiled (!state') (!ops))
 end
 
-(* port-suspect 4 long-function: 47 lines (Roc line 1105) *)
 and function_made (state : state) (definition : Ast.function_definition) : function_made_result =
 begin
 let ready = (match definition.parameters.binding with
@@ -651,13 +562,10 @@ let bound = (parameters_bound (placed) ~items:(items) ~rest:(rest) ~packed:(pack
 end)) in
 let body = (block_body ((taken : function_made_arguments_ops_state).state) (definition.statements)) in
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1131) *)
 let done_ = (body : compiled).state in
 let code = (finished_code (done_) ~ops:((Emitted_ops.append ((Emitted_ops.append ((Emitted_ops.concat ((taken : function_made_arguments_ops_state).ops) ((body : compiled).ops))) (Do (Bytecode.Push_undefined)))) (Do (Bytecode.Return)))) ~arguments:((taken : function_made_arguments_ops_state).arguments) ~form:(definition.form)) in
 
-(* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 1140) *)
 let function_ = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1140) *)
 (match (Rlist.last ((done_).functions)) with Ok value -> value | Error _ -> (Crash.crash "Compile.function_made: the function is being compiled")) in
 ({ state = (let evaluated_2 = (Rlist.drop_last ((done_).functions) (1)) in
 let evaluated_3 = (Rlist.drop_last ((done_ : state).scopes) (1)) in
@@ -666,7 +574,6 @@ let evaluated_3 = (Rlist.drop_last ((done_ : state).scopes) (1)) in
 end
 
 and parameters_bound (state : state) ~items:(items : Ast.defaulted_pattern list) ~rest:(rest : Ast.pattern option) ~packed:(packed) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1159) *)
 at) : compiled =
 begin
 let state' = ref (state) in
@@ -678,11 +585,8 @@ let given = (defaulted (!state') (item.default)) in
 let bound = (pattern_bound ((given : compiled).state) (item.pattern) (({ how = Declaring; origin = Value_rules.Argument; at = at } : pattern_binding))) in
 state' := (bound : compiled).state;
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1167) *)
 (Emitted_ops.concat (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1167) *)
 (Emitted_ops.concat (!ops) ((ops_of ((Rlist.of_list [ Bytecode.Load_local (packed); Bytecode.Item_of (!i) ])))))) (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1167) *)
 (Emitted_ops.concat ((given : compiled).ops) ((bound : compiled).ops))));
 i := ((!i) + (1));
 ()
@@ -700,12 +604,10 @@ and defaulted (state : state) (default : Ast.expression option) : compiled =
 | None -> ((compiled (state) (Emitted_ops.empty)))
 | Some (tree) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1066) *)
 let done_ = (expression_compiled (state) (tree)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.concat ((Emitted_ops.of_list [ Do (Bytecode.Skip_if_not_undefined ((Emitted_ops.len ((done_ : compiled).ops)))) ])) ((done_ : compiled).ops))))
 end))
 
-(* port-suspect 4 long-function: 150 lines (Roc line 1182) *)
 and expression_compiled (state : state) (tree : Ast.expression) : compiled =
 (match tree with
 | Ast.Number (number, _, _) -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_number (number)) ]))))
@@ -714,11 +616,6 @@ and expression_compiled (state : state) (tree : Ast.expression) : compiled =
 | Ast.Null -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_null) ]))))
 | Ast.Undefined -> ((compiled (state) ((Emitted_ops.of_list [ Do (Bytecode.Push_undefined) ]))))
 | Ast.Template (texts, parts, places) -> (begin
-(* One walk over the three lists together: each substitution, the text
-   piece after it and its place. The parser gives a template one more text
-   piece than substitutions and one place per substitution, so the two
-   crashes below never fire; which of them would fire first, and whether
-   before or after the substitution compiles, is therefore no behaviour. *)
 let rec pieces state ops (parts : Ast.expression list) (texts : Rstr.t list) (places : Lexer.source_position list) : compiled =
 (match (parts, texts, places) with
 | ([], _, _) -> (compiled state ops)
@@ -734,14 +631,12 @@ end)
 end)
 | Ast.Name (name, slot, site) -> ((name_read (state) ~name:(name) ~slot:(slot) ~at:(site)))
 | Ast.Array_lit (items, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1205) *)
 at) -> (begin
 (if (List.exists is_spread items) then (begin
 (elements_array (state) (items))
 end)
 else (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1209) *)
 let done_ = (singles (state) (items)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do ((Bytecode.Make_array { count = (List.length (items)); at = at }))))))
 end))
@@ -754,25 +649,19 @@ begin
 (match part with
 | Ast.Field (written) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1219) *)
 let done_ = (expression_compiled (!state') ((written : Ast.property).value)) in
 state' := (done_ : compiled).state;
 ops' := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1221) *)
 (Emitted_ops.append (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1221) *)
 (Emitted_ops.concat (!ops') ((done_ : compiled).ops))) (Do (Bytecode.Set_field ((written : Ast.property).key))));
 ()
 end)
 | Ast.Object_spread (spread, site) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1224) *)
 let done_ = (expression_compiled (!state') (spread)) in
 state' := (done_ : compiled).state;
 ops' := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1226) *)
 (Emitted_ops.append (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1226) *)
 (Emitted_ops.concat (!ops') ((done_ : compiled).ops))) (Do (Bytecode.Spread_fields (site))));
 ()
 end))
@@ -782,7 +671,6 @@ end)
 | Ast.Unary { operator = Ast.Type_of; operand; position = site; _ } when (is_undeclared_outside_node (state) (operand)) -> ((compiled (state) ((ops_of ((Rlist.of_list [ Bytecode.Push_undefined; Bytecode.Unary (Ast.Type_of, site) ]))))))
 | Ast.Unary { operator; operand; position = site; _ } -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1239) *)
 let done_ = (expression_compiled (state) (operand)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Unary (operator, site))))))
 end)
@@ -799,7 +687,6 @@ end)
 | Ast.Conditional (test, yes, no) -> (begin
 let tested = (expression_compiled (state) (test)) in
 
-(* port-suspect 1 keyword-rename: then is an OCaml keyword (Roc line 1254) *)
 let then_ = (expression_compiled ((tested : compiled).state) (yes)) in
 let otherwise = (expression_compiled ((then_ : compiled).state) (no)) in
 (compiled ((otherwise : compiled).state) ((Emitted_ops.concat ((Emitted_ops.concat ((Emitted_ops.append ((tested : compiled).ops) (Do (Bytecode.Jump_if_false ((U64.plus ((Emitted_ops.len ((then_ : compiled).ops))) (1))))))) ((Emitted_ops.append ((then_ : compiled).ops) (Do (Bytecode.Jump ((Emitted_ops.len ((otherwise : compiled).ops))))))))) ((otherwise : compiled).ops))))
@@ -813,7 +700,6 @@ let update = ({ delta = (match step with
 end)
 | Ast.Member { receiver = object_; key; position = site; _ } -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1280) *)
 let done_ = (expression_compiled (state) (object_)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Get_property (key, site))))))
 end)
@@ -842,7 +728,6 @@ let table = (expression_compiled (state) (methods)) in
 (compiled ((table : compiled).state) ((Emitted_ops.append ((table : compiled).ops) (Do (Bytecode.New_instance ((Rlist.of_list classes)))))))
 end)
 | Ast.Instance_of (value, 
-(* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 1309) *)
 class_, name, _) -> (begin
 let first = (expression_compiled (state) (value)) in
 let second = (expression_compiled ((first : compiled).state) (class_)) in
@@ -850,10 +735,7 @@ let second = (expression_compiled ((first : compiled).state) (class_)) in
 end)
 | Ast.Chain (chain) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1315) *)
 let done_ = (link_compiled (state) (chain)) in
-(* Each Short of the chain jumps to its end, resolved when the function
-   is finished. *)
 (compiled ((done_ : compiled).state) ((Emitted_ops.resolved_chain ((done_ : compiled).ops))))
 end)
 | (Ast.Optional_member _ | Ast.Optional_index _ | Ast.Optional_call _) -> ((Crash.crash "Compile.expression_compiled: Parser.call_or_member puts an optional link inside a Chain"))
@@ -863,11 +745,9 @@ let bound = (pattern_bound ((made : compiled).state) (pattern) (({ how = Assigni
 (compiled ((bound : compiled).state) ((Emitted_ops.concat ((Emitted_ops.append ((made : compiled).ops) (Do (Bytecode.Duplicate)))) ((bound : compiled).ops))))
 end))
 
-(* port-suspect 4 long-function: 64 lines (Roc line 1469) *)
 and assignment (state : state) ~target:(target) ~operator:(operator) ~value:(value) ~at:(site) : compiled =
 (match target with
 | Ast.To_name (name, slot, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1471) *)
 at) -> (begin
 let ({ state = placed; reached = reached; _ } : reached_of_result) = (reached_of (state) (slot)) in
 (match (write_refusal (reached) ~name:(name) ~at:(at)) with
@@ -888,7 +768,6 @@ end)) in
 end))
 end)
 | Ast.To_member (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1492) *)
 object_, key) -> (begin
 let holder = (expression_compiled (state) (object_)) in
 let made = (expression_compiled ((holder : compiled).state) (value)) in
@@ -902,7 +781,6 @@ end)) in
 (compiled ((made : compiled).state) (ops))
 end)
 | Ast.To_index {
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1511) *)
 receiver = object_; key; _ } -> (begin
 let holder = (expression_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
@@ -918,21 +796,13 @@ end)) in
 (compiled ((made : compiled).state) (ops))
 end))
 
-(* port-suspect 4 long-function: 72 lines (Roc line 1629) *)
-
-(* port-suspect 2 record-as-named-arguments: 2 callers, not all literals; reads every field; suggested: call_compiled state ~callee ~arguments ~at (Roc line 1629) *)
 and call_compiled (state : state) (({ callee = callee; arguments = arguments; at = 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1629) *)
 at; _ } : call_compiled_argument) : call_compiled_argument) : compiled =
 begin
 let spreads = (List.exists is_spread arguments) in
 (match callee with
 | Ast.Member { receiver = object_; key = name; _ } -> (begin
 let holder = (match object_ with
-(* `new Array(n).fill(v)`: n, then Array_of_length, n items or node's
-   RangeError before v is walked; then the array's own fill. `new Array(n)`
-   anywhere else is Construct's, which the VM refuses: its items would be
-   holes. *)
 | Ast.New ((Ast.Name ("Array", (Ast.Global _ | Ast.Undeclared | Ast.Unresolved), _)), [Ast.Single (length)], made_at) when ((name = "fill")) -> (begin
 let sized = (expression_compiled (state) (length)) in
 (compiled ((sized : compiled).state) ((Emitted_ops.append ((sized : compiled).ops) (Do (Bytecode.Array_of_length (made_at))))))
@@ -962,9 +832,7 @@ let site = ({ count = (List.length (arguments)); callee = callee; at = at } : By
 end)
 | Ast.Name ("indexOfFrom", slot, name_at) when (((not (spreads))) && ((is_undeclared (state) (slot)))) -> ((match arguments with
 | [Ast.Single (receiver); target; 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 1668) *)
 from] -> (begin
-(* The Member made here spans the `indexOfFrom` name it stands for. *)
 let searched = ({ callee = Ast.Member { receiver; key = "indexOf"; position = name_at; span = { start_offset = name_at.offset; end_offset = name_at.offset + String.length "indexOfFrom" } }; arguments = [ target; from ]; at = at } : call_compiled_argument) in
 (call_compiled (state) (searched))
 end)
@@ -978,7 +846,6 @@ let refused = "unsupported: a call by a computed key with a spread" in
 end)
 | _ -> (begin
 
-(* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 1686) *)
 let function_ = (expression_compiled (state) (callee)) in
 let given = (if spreads then (begin
 (elements_array ((function_ : compiled).state) (arguments))
@@ -1005,25 +872,19 @@ begin
 (match element with
 | Ast.Single (tree) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1372) *)
 let done_ = (expression_compiled (!state') (tree)) in
 state' := (done_ : compiled).state;
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1374) *)
 (Emitted_ops.append (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1374) *)
 (Emitted_ops.concat (!ops) ((done_ : compiled).ops))) (Do (Bytecode.Append_item)));
 ()
 end)
 | Ast.Spread (tree, site) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1377) *)
 let done_ = (expression_compiled (!state') (tree)) in
 state' := (done_ : compiled).state;
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1379) *)
 (Emitted_ops.append (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1379) *)
 (Emitted_ops.concat (!ops) ((done_ : compiled).ops))) (Do ((Bytecode.Append_spread { source = tree; at = site }))));
 ()
 end))
@@ -1040,11 +901,9 @@ begin
 (match element with
 | Ast.Single (tree) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1354) *)
 let done_ = (expression_compiled (!state') (tree)) in
 state' := (done_ : compiled).state;
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1356) *)
 (Emitted_ops.concat (!ops) ((done_ : compiled).ops));
 ()
 end)
@@ -1067,9 +926,7 @@ end)
 | (Ast.Call { callee; arguments; position = site; _ } | Ast.Optional_call { callee; arguments; position = site; _ }) -> ((chain_call (state) ~callee:(callee) ~arguments:(arguments) ~optional:((is_optional_link (tree))) ~at:(site)))
 | _ -> ((expression_compiled (state) (tree))))
 
-(* port-suspect 4 long-function: 45 lines (Roc line 1745) *)
 and chain_call (state : state) ~callee:(callee) ~arguments:(arguments) ~optional:(optional) ~at:(
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1745) *)
 at) : compiled =
 begin
 let spreads = (List.exists is_spread arguments) in
@@ -1091,7 +948,6 @@ else (begin
 end)) in
 (if optional then (begin
 
-(* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 1763) *)
 let function_ = (Emitted_ops.append ((Emitted_ops.append (reached) (Do (Bytecode.Get_property (name, at))))) (Short)) in
 (compiled ((given : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat (function_) ((given : compiled).ops))) (Do (plain_call)))))
 end)
@@ -1107,7 +963,6 @@ end))
 end)
 | _ -> (begin
 
-(* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 1775) *)
 let function_ = (link_compiled (state) (callee)) in
 let given = (if spreads then (begin
 (elements_array ((function_ : compiled).state) (arguments))
@@ -1125,7 +980,6 @@ end)) in
 end))
 end
 
-(* port-suspect 4 long-function: 51 lines (Roc line 1006) *)
 and pattern_bound (state : state) (pattern : Ast.pattern) (binding : pattern_binding) : compiled =
 (match pattern with
 | Ast.Leaf (target) -> ((leaf_bound (state) (target) (binding)))
@@ -1143,11 +997,8 @@ let given = (defaulted (!state') (default)) in
 let bound = (pattern_bound ((given : compiled).state) (inner) (({ (binding) with origin = Value_rules.Nested } : pattern_binding))) in
 state' := (bound : compiled).state;
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1021) *)
 (Emitted_ops.concat (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1021) *)
 (Emitted_ops.concat (!ops) ((ops_of ((Rlist.of_list [ Bytecode.Load_local (walked); Bytecode.Item_of (!i) ])))))) (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1021) *)
 (Emitted_ops.concat ((given : compiled).ops) ((bound : compiled).ops))));
 ()
 end));
@@ -1171,11 +1022,8 @@ let given = (defaulted (!state') (part.value.default)) in
 let bound = (pattern_bound ((given : compiled).state) (part.value.pattern) (({ (binding) with origin = Value_rules.Nested } : pattern_binding))) in
 state' := (bound : compiled).state;
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1045) *)
 (Emitted_ops.concat (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1045) *)
 (Emitted_ops.concat (!ops) ((ops_of ((Rlist.of_list [ Bytecode.Load_local (held); Bytecode.Get_property (part.key, (binding : pattern_binding).at) ])))))) (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1045) *)
 (Emitted_ops.concat ((given : compiled).ops) ((bound : compiled).ops))));
 ()
 end) properties;
@@ -1191,14 +1039,12 @@ end))
 and leaf_bound (state : state) (target : Ast.target) (binding : pattern_binding) : compiled =
 (match ((binding).how, target) with
 | (Declaring, Ast.To_name (_, slot, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1074) *)
 at)) -> (begin
 let declared = (name_declared (state) ~slot:(slot) ~at:(at)) in
 (compiled ((with_ready ((declared : compiled).state) (slot))) ((declared : compiled).ops))
 end)
 | (Declaring, _) -> ((Crash.crash "Compile.leaf_bound: Parser.pattern declares names alone"))
 | (Assigning, Ast.To_name (name, slot, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1079) *)
 at)) -> (begin
 let ({ state = placed; reached = reached; _ } : reached_of_result) = (reached_of (state) (slot)) in
 (match (write_refusal (reached) ~name:(name) ~at:(at)) with
@@ -1209,13 +1055,11 @@ let write = (name_write (reached) ~name:(name) ~at:(at)) in
 end))
 end)
 | (Assigning, Ast.To_member (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1089) *)
 object_, key)) -> (begin
 let holder = (expression_compiled (state) (object_)) in
 (compiled ((holder : compiled).state) ((Emitted_ops.concat ((holder : compiled).ops) ((ops_of ((Rlist.of_list [ Bytecode.Swap; Bytecode.Set_property (key, (binding : pattern_binding).at); Bytecode.Pop ])))))))
 end)
 | (Assigning, Ast.To_index {
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1093) *)
 receiver = object_; key; _ }) -> (begin
 let holder = (expression_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
@@ -1225,7 +1069,6 @@ end))
 and update_compiled (state : state) ~target:(target) ~update:(update) : compiled =
 (match target with
 | Ast.To_name (name, slot, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1596) *)
 at) -> (begin
 let ({ state = placed; reached = reached; _ } : reached_of_result) = (reached_of (state) (slot)) in
 let ops = (match reached with
@@ -1241,13 +1084,11 @@ let ops = (match reached with
 (compiled (placed) ((ops_of (ops))))
 end)
 | Ast.To_member (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1611) *)
 object_, key) -> (begin
 let holder = (expression_compiled (state) (object_)) in
 (compiled ((holder : compiled).state) ((Emitted_ops.append ((holder : compiled).ops) (Do ((Bytecode.Update_property { key = key; step = update }))))))
 end)
 | Ast.To_index {
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1615) *)
 receiver = object_; key; _ } -> (begin
 let holder = (expression_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
@@ -1261,23 +1102,19 @@ let ops = ref (Emitted_ops.empty) in
 List.iter (fun statement ->
 begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 544) *)
 let done_ = (statement_compiled (!state') (statement)) in
 state' := (done_ : compiled).state;
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 546) *)
 (Emitted_ops.concat (!ops) ((done_ : compiled).ops));
 ()
 end) statements;
 (compiled (!state') (!ops))
 end
 
-(* port-suspect 4 long-function: 50 lines (Roc line 552) *)
 and statement_compiled (state : state) (statement : Ast.statement) : compiled =
 (match statement with
 | Ast.Expression (tree) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 555) *)
 let done_ = (expression_compiled (state) (tree)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Pop)))))
 end)
@@ -1286,7 +1123,6 @@ end)
 | Ast.If (test, yes, no) -> (begin
 let tested = (expression_compiled (state) (test)) in
 
-(* port-suspect 1 keyword-rename: then is an OCaml keyword (Roc line 562) *)
 let then_ = (statement_compiled ((tested : compiled).state) (yes)) in
 let otherwise = (statement_compiled ((then_ : compiled).state) (no)) in
 let ops = (if (Emitted_ops.is_empty ((otherwise : compiled).ops)) then (begin
@@ -1303,14 +1139,12 @@ end)
 | Ast.Block_statement (tree_block) -> ((block (state) (tree_block)))
 | Ast.Return (tree) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 582) *)
 let done_ = (expression_compiled (state) (tree)) in
 let leaving = (tries_left ((done_ : compiled).state) (0)) in
 (compiled ((leaving : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((done_ : compiled).ops) ((leaving : compiled).ops))) (Do (Bytecode.Return)))))
 end)
 | Ast.Throw (tree, site) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 587) *)
 let done_ = (expression_compiled (state) (tree)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Throw (site))))))
 end)
@@ -1321,7 +1155,6 @@ end)
 | Ast.Labelled (label, inner) -> (begin
 let ({ state = inside; target = target; _ } : breakable_entered_result) = (breakable_entered (state) ~kind:(Labelled) ~labels:((Rlist.of_list [ label ]))) in
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 596) *)
 let done_ = (statement_compiled (inside) (inner)) in
 let ops = (resolved ((done_ : compiled).ops) ~offset:(0) ~exit:((Emitted_ops.len ((done_ : compiled).ops))) ~next:(None) ~target:(target)) in
 (compiled ((breakable_left ((done_ : compiled).state))) (ops))
@@ -1346,7 +1179,6 @@ List.iter (fun (declarator : Ast.declarator) ->
 begin
 (match (declarator.pattern, declarator.init) with
 | (Ast.Leaf (Ast.To_name (_, slot, 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 629) *)
 at)), init) -> (begin
 let value = (match init with
 | Some (tree) -> ((expression_compiled (!state') (tree)))
@@ -1354,9 +1186,7 @@ let value = (match init with
 let declared = (name_declared ((value : compiled).state) ~slot:(slot) ~at:(at)) in
 state' := (with_ready ((declared : compiled).state) (slot));
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 636) *)
 (Emitted_ops.concat (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 636) *)
 (Emitted_ops.concat (!ops) ((value : compiled).ops))) ((declared : compiled).ops));
 ()
 end)
@@ -1365,9 +1195,7 @@ let value = (expression_compiled (!state') (tree)) in
 let bound = (pattern_bound ((value : compiled).state) (pattern) (({ how = Declaring; origin = Value_rules.Written (tree); at = declarator.position } : pattern_binding))) in
 state' := (bound : compiled).state;
 ops := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 642) *)
 (Emitted_ops.concat (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 642) *)
 (Emitted_ops.concat (!ops) ((value : compiled).ops))) ((bound : compiled).ops));
 ()
 end)
@@ -1380,7 +1208,6 @@ and exit_compiled (state : state) ~leaving:(leaving) ~label:(label) : compiled =
 begin
 let target = (exit_target (state) ~leaving:(leaving) ~label:(label)) in
 let breakable = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 655) *)
 (match (Rlist.get ((state).breakables) (target)) with Ok value -> value | Error _ -> (Crash.crash "Compile.exit_compiled: a breakable the compiler has")) in
 let left = (tries_left (state) ((breakable : breakable).tries)) in
 let jump = (match leaving with
@@ -1398,10 +1225,8 @@ let at = ((Rlist.len (tries))) in
 let rec loop_1 at =
 (if (U64.is_gt (at) (down_to)) then (begin
 let at = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 463) *)
 (U64.minus (at) (1)) in
 let region = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 464) *)
 (match (Rlist.get (tries) (at)) with Ok value -> value | Error _ -> (Crash.crash "Compile.tries_left: a try around the code")) in
 let leave = (match (region).handler with
 | Waiting -> ((Emitted_ops.of_list [ Do (Bytecode.Leave_try) ]))
@@ -1411,7 +1236,6 @@ ops := (Emitted_ops.concat (!ops) (leave));
 | Some (final_block) -> (begin
 let scopes = (!state' : state).scopes in
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 473) *)
 let done_ = (block ((let evaluated_2 = (Rlist.take_first (tries) (at)) in
 let evaluated_3 = (Rlist.take_first (scopes) ((region : try_region).scopes)) in
 ({ (!state') with tries = evaluated_2; scopes = evaluated_3 } : state))) (final_block)) in
@@ -1427,7 +1251,6 @@ in
 loop_1 at
 end
 
-(* port-suspect 4 long-function: 68 lines (Roc line 694) *)
 and for_loop (state : state) (loop : Ast.for_loop) : compiled =
 begin
 let names = Rlist.of_list loop.names in
@@ -1436,21 +1259,18 @@ let begun = (statement_compiled ((entered : compiled).state) (loop.init)) in
 let tested = (match loop.test with
 | Some (tree) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 708) *)
 let done_ = (expression_compiled ((begun : compiled).state) (tree)) in
 (Some (done_) : for_loop_always_tested)
 end)
 | None -> (None)) in
 let tested_state = (match tested with
 | Some (
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 714) *)
 done_) -> ((done_ : compiled).state)
 | None -> ((begun : compiled).state)) in
 let ({ state = inside; target = target; _ } : breakable_entered_result) = (breakable_entered (tested_state) ~kind:(Loop) ~labels:((Rlist.of_list loop.labels))) in
 let body_done = (statement_compiled (inside) (loop.body)) in
 let passed = ({ (body_done) with state = (breakable_left ((body_done : compiled).state)) } : compiled) in
 let scope = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 723) *)
 (match (Rlist.last (((passed : compiled).state : state).scopes)) with Ok value -> value | Error _ -> (Crash.crash "Compile.for_loop: the loop's scope is open")) in
 let copies = (Rlist.keep_oks ((scope).places) ((fun place ->
 (match place with
@@ -1459,7 +1279,6 @@ let copies = (Rlist.keep_oks ((scope).places) ((fun place ->
 let updated = (match loop.update with
 | Some (tree) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 732) *)
 let done_ = (expression_compiled ((passed : compiled).state) (tree)) in
 ({ state = (done_ : compiled).state; ops = (Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Pop))) } : compiled)
 end)
@@ -1467,7 +1286,6 @@ end)
 let head = (Emitted_ops.concat ((entered : compiled).ops) ((begun : compiled).ops)) in
 let test_ops = (match tested with
 | Some (
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 739) *)
 done_) -> ((done_ : compiled).ops)
 | None -> (Emitted_ops.empty)) in
 let b = (Emitted_ops.len ((passed : compiled).ops)) in
@@ -1508,7 +1326,6 @@ let evaluated_2 = (resolved (pass) ~offset:(1) ~exit:(total) ~next:(Some (0)) ~t
 (compiled ((left_scope ((breakable_left ((passed : compiled).state))))) ((Emitted_ops.concat (head) ((Emitted_ops.append (start) (Do (Bytecode.Loop (total))))))))
 end
 
-(* port-suspect 4 long-function: 85 lines (Roc line 915) *)
 and switch_compiled (state : state) (switch : Ast.switch_statement) : compiled =
 begin
 let subject = (expression_compiled (state) (switch.discriminant)) in
@@ -1529,17 +1346,14 @@ begin
 (match each.test with
 | Some (tree) -> (begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 939) *)
 let done_ = (expression_compiled (!state') (tree)) in
 state' := (done_ : compiled).state;
 tests' := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 941) *)
 (Rlist.append (!tests') ((Some ((done_ : compiled).ops) : switch_compiled_default_tested)));
 ()
 end)
 | None -> (begin
 tests' := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 944) *)
 (Rlist.append (!tests') (None));
 ()
 end))
@@ -1548,11 +1362,9 @@ let bodies' = ref (Rlist.empty) in
 List.iter (fun (each : Ast.case) ->
 begin
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 950) *)
 let done_ = (statement_list (!state') (each.statements)) in
 state' := (done_ : compiled).state;
 bodies' := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 952) *)
 (Rlist.append (!bodies') ((done_ : compiled).ops));
 ()
 end) switch.cases;
@@ -1563,8 +1375,6 @@ let test_lengths = (Rlist.map (tests) ((fun test ->
 | Some (ops) -> ((U64.plus ((Emitted_ops.len (ops))) (2)))
 | None -> (0))))) in
 let tests_length = (U64.plus ((Rlist.sum ~plus:U64.plus ~zero:0 (test_lengths))) (1)) in
-(* Each body's start: the lengths of the bodies before it, summed as
-   they go. *)
 let body_starts = (let start = ref 0 in
 Rlist.map bodies (fun ops ->
 let here = !start in
@@ -1582,22 +1392,16 @@ begin
 | Some (ops) -> (begin
 at := (U64.plus ((U64.plus (!at) ((Emitted_ops.len (ops))))) (2));
 let start = (U64.plus (tests_length) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 976) *)
 (match (Rlist.get (body_starts) (!index')) with Ok value -> value | Error _ -> (Crash.crash "Compile.switch_compiled: a case's statements")))) in
 test_ops' := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 977) *)
 (Emitted_ops.append (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 977) *)
 (Emitted_ops.concat (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 977) *)
 (Emitted_ops.concat (!test_ops') ((Emitted_ops.of_list [ Do (Bytecode.Load_local (held)) ])))) (ops))) (Do (Bytecode.Jump_if_same (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 977) *)
 (U64.minus (start) (!at))))));
 ()
 end)
 | None -> (begin
 default := Some (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 980) *)
 (match (Rlist.get (body_starts) (!index')) with Ok value -> value | Error _ -> (Crash.crash "Compile.switch_compiled: a case's statements")));
 ()
 end));
@@ -1617,7 +1421,6 @@ let head = (Emitted_ops.concat ((Emitted_ops.concat ((subject : compiled).ops) (
 (compiled (left) ((Emitted_ops.concat ((Emitted_ops.concat (head) (test_ops))) (body_ops))))
 end
 
-(* port-suspect 4 long-function: 66 lines (Roc line 811) *)
 and try_compiled (state : state) (({ block = tried; handler = handler; finalizer = finalizer } : Ast.try_statement) : Ast.try_statement) : compiled =
 begin
 let outer = (state : state).tries in
@@ -1636,20 +1439,17 @@ else (begin
 Gone
 end)) in
 
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 827) *)
 let done_ = (catch_compiled (({ (after_tried) with tries = (Rlist.append (outer) (({ handler = waiting; finally = finalizer; scopes = level } : try_region))) } : state)) (clause)) in
 (Caught { state = ({ ((done_ : compiled).state) with tries = outer } : state); ops = (done_ : compiled).ops })
 end)
 | None -> (Uncaught)) in
 let after_caught = (match caught with
 | Caught (
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 833) *)
 done_) -> ((done_ : compiled).state)
 | Uncaught -> (after_tried)) in
 (match finalizer with
 | None -> ((match caught with
 | Caught (
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 838) *)
 done_) -> (begin
 let a = (tried_done : compiled).ops in
 let b = (done_ : compiled).ops in
@@ -1671,7 +1471,6 @@ let evaluated_2 = Do (Bytecode.Load_local ((U64.plus (held) (2)))) in
 let a = (tried_done : compiled).ops in
 let caught_ops = (match caught with
 | Caught (
-(* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 859) *)
 done_) -> (begin
 let b = (done_ : compiled).ops in
 (Emitted_ops.append ((Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.of_list [ Do ((Bytecode.Enter_try { handler = (U64.plus ((Emitted_ops.len (b))) (2)); kind = Bytecode.Finishing })) ])) (b))) (Do (Bytecode.Leave_try)))) (Do (Bytecode.Jump ((Emitted_ops.len (thrown))))))
@@ -1735,10 +1534,8 @@ let frame = (match (Rlist.find_first_index (names) ((fun name ->
 (Rstr.is_eq (name) ("frame"))))) with
 | Ok (index) -> (begin
 let scope = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 71) *)
 (match (Rlist.last (((entered : compiled).state : state).scopes)) with Ok value -> value | Error _ -> (Crash.crash "Compile.program: the program's scope was just entered")) in
 Some (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 72) *)
 (match (Rlist.get ((scope).places) (index)) with Ok value -> value | Error _ -> (Crash.crash "Compile.program: a scope has a place for each of its names")))
 end)
 | Error (No_match) -> (None)) in

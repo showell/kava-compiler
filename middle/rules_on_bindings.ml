@@ -1,7 +1,3 @@
-(* The static rules on the bindings walk's facts. Roc oracle: KavaRules'
-   defaults_held, math_held, searches_held, builtins_kept, search_calls,
-   arity_held and block_functions_held. *)
-
 open Bindings_facts
 
 let refused rule (position : Lexer.source_position) why : (unit, Refusal.t) result = Error { Refusal.rule; why; position }
@@ -18,10 +14,6 @@ let defaults_held (facts : Bindings_facts.t) =
     refused Defaults position
       "defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`"
 
-(* The `Math` functions kava's own library, lib/math.kava, gives in kava,
-   each with its name there: the one home of the pairs. A program that
-   reads one of these is told to call the library's (docs/LANGUAGE.md,
-   section 2.19). *)
 let math_library_names =
   [ ("sin", "math_sin"); ("cos", "math_cos"); ("tan", "math_tan"); ("atan", "math_atan"); ("atan2", "math_atan2"); ("exp", "math_exp"); ("log", "math_log"); ("pow", "math_pow") ]
 
@@ -85,8 +77,6 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
       let said = match List.rev listed with last :: (_ :: _ as before) -> String.concat ", " (List.rev before) ^ " and " ^ last | _ -> String.concat ", " listed in
       Printf.sprintf "builtins: `Object.%s` isn't one of kava's `Object` members, which are %s: anything else reaches past the rules that hold the builtins" name said
   in
-  (* Every refusal the rule could make, the first written reported: the
-     least place, a tie kept in the walk's order. *)
   let reached = Long_lists.map (fun (found : reflective_use) -> (found.position, reached_why found.reached)) facts.reflective_uses in
   let writes =
     List.filter_map

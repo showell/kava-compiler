@@ -1,43 +1,27 @@
-(* The bindings walk. Roc oracle: KavaBindings.of and its walk. Its working
-   state is one mutable record; its order is the Roc's, task by task: a
-   node's own records are made where the Roc's are, before or after the
-   walks of its parts. *)
-
 open Bindings_facts
 
-(* A write as the walk is given it: a value's; one write a value, each in
-   order (a `for ... of` item over an array written out, given each of its
-   items); or none (a declaration with no value, a parameter, a `catch`'s
-   binding: Bare in the Roc). *)
 type write = Writes of assigned | Each of assigned list | Bare
 
 type state = {
   origins : origin option array;
-  writes : assigned list array;  (* each newest first, until the end *)
+  writes : assigned list array;
   scopes : scope_kind option array;
   names : (int, Binding.t) Hashtbl.t;
   mutable declared_functions : function_declared list;
-  mutable defaults : defaulted list;  (* newest first, as each list below *)
+  mutable defaults : defaulted list;
   mutable math_uses : math_use list;
   mutable builtin_calls : builtin_call list;
   mutable member_writes : member_write list;
   mutable search_names : position list;
   mutable written_methods : Names.t;
   mutable reflective_uses : reflective_use list;
-  (* The place of the pattern the walk is in: a declarator's, a function's,
-     a loop's, a `catch`'s or a destructuring's, where a refused default or
-     a written member with no place of its own is placed. Set where the
-     Roc sets it; only a function's end restores it. *)
   mutable pattern_position : position;
 }
 
-(* A step of the walk: a node, or an action at its place in the order. *)
 type task = Expression of Ast.expression | Statement of Ast.statement | Action of (unit -> unit)
 
 let binding_index (slot : Ast.slot) = match slot with Local { binding; _ } -> Some (Binding.to_int binding) | Unresolved | Global _ | Undeclared -> None
 
-(* A Written name occurrence placed at its binding, as the Roc's
-   place_name places it; a global's, and a Desugared one, are not. *)
 let name_placed st (slot : Ast.slot) (position : position) =
   match (slot, position.origin) with
   | Local { binding; _ }, Written -> Hashtbl.replace st.names position.offset binding
@@ -49,8 +33,6 @@ let record_write st (slot : Ast.slot) (write : write) =
   | Some index, Each listed -> st.writes.(index) <- List.rev_append listed st.writes.(index)
   | Some _, Bare | None, _ -> ()
 
-(* The names a scope of [kind] declares are its locals, each at [base]
-   plus its index; a parameter or a declared function is marked so after. *)
 let locals_declared st kind base (names : string list) =
   List.iteri
     (fun index _ ->
@@ -61,7 +43,6 @@ let locals_declared st kind base (names : string list) =
 
 let scope_declared st kind (scope : Ast.scope option) = match scope with Some declared -> locals_declared st kind declared.base declared.names | None -> ()
 
-(* A method call's receiver, by what is written. *)
 let method_receiver (receiver : Ast.expression) =
   match receiver with
   | Array_lit _ -> Array_written
@@ -71,7 +52,6 @@ let method_receiver (receiver : Ast.expression) =
 
 let is_global (slot : Ast.slot) : bool = match slot with Global _ | Undeclared -> true | Local _ | Unresolved -> false
 
-(* The place of the first name a pattern binds or writes, if any. *)
 let rec first_place (pattern : Ast.pattern) : position option =
   let rest_place rest = match rest with Some inner -> first_place inner | None -> None in
   match pattern with
@@ -86,18 +66,13 @@ let rec first_place (pattern : Ast.pattern) : position option =
     | Some position -> Some position
     | None -> rest_place rest)
 
-(* Whether a pattern's default is one kava takes: nothing, or a literal. *)
 let is_literal_default (default : Ast.expression option) : bool =
   match default with
   | None | Some (Number _ | Text _ | Boolean _ | Null | Undefined | Unary { operator = Negate; operand = Number _; _ }) -> true
   | Some _ -> false
 
-(* A key known before the run: a string, or a template with no
-   substitutions. *)
 let constant_key (key : Ast.expression) : string option = match key with Text named | Template ([ named ], [], _) -> Some named | _ -> None
 
-(* Each class's name by its constructor's function number, from the class
-   table (F8), built once. *)
 let class_names_by_constructor (classes : Class_desugaring.class_table) : (Ast.function_number, string) Hashtbl.t =
   let named = Hashtbl.create (max 1 (Class_desugaring.Offset_map.cardinal classes)) in
   Class_desugaring.Offset_map.iter (fun _ (entry : Class_desugaring.class_entry) -> Hashtbl.replace named entry.constructor_number entry.class_name) classes;
@@ -113,25 +88,16 @@ let facts (resolved : Resolve.resolved_program) =
       pattern_position = start }
   in
   let tasks = Stack.create () in
-  (* [listed] to be walked next, in order. *)
   let next listed = List.iter (fun task -> Stack.push task tasks) (List.rev listed) in
   let expressions listed = Long_lists.map (fun e -> Expression e) listed in
   let elements (listed : Ast.element list) = Long_lists.map (fun (element : Ast.element) -> match element with Single e | Spread (e, _) -> Expression e) listed in
   let statements listed = Long_lists.map (fun s -> Statement s) listed in
-  (* A use of a global a rule judges: `Math` used other than as a member
-     read, and every use of `indexOfFrom`. *)
   let globals_met name (slot : Ast.slot) position =
     match (name, slot) with
     | "Math", Global _ -> st.math_uses <- { position; reading = Other } :: st.math_uses
     | "indexOfFrom", (Global _ | Undeclared) -> st.search_names <- position :: st.search_names
     | _ -> ()
   in
-  (* The spellings past the builtins' rules: a member key `__proto__` on
-     any receiver; a member of the global `Object` its allow-list doesn't
-     hold, read, written or destructured; and the names `globalThis`,
-     `Reflect` and `Function`, read, written or declared, global or local
-     alike, since a reader can't tell a local `globalThis.Array` from the
-     global. *)
   let reflective position reached = st.reflective_uses <- { position; reached } :: st.reflective_uses in
   let object_key key position =
     if key = "assign" then reflective position Object_assign
@@ -148,7 +114,6 @@ let facts (resolved : Resolve.resolved_program) =
     | "Function" -> reflective position Function_maker
     | _ -> ()
   in
-  (* A destructuring of the global `Object` reads each key it names. *)
   let object_destructured (bound : Ast.pattern) (value : Ast.expression) =
     match (bound, value) with
     | Object_pattern (properties, _), Name ("Object", slot, _) when is_global slot ->
@@ -174,10 +139,6 @@ let facts (resolved : Resolve.resolved_program) =
       st.builtin_calls <- { position; callee_position; callee; argument_count = List.length arguments; has_spread } :: st.builtin_calls
     | None -> ()
   in
-  (* A property write recorded, when it is one: to a global's prototype, to
-     a member of a global whose members are builtins (a local of its name
-     is no global), or to a named property of a receiver whose kind may be
-     known. *)
   let member_written (aimed : Ast.target) position =
     let key, receiver =
       match aimed with
@@ -195,7 +156,6 @@ let facts (resolved : Resolve.resolved_program) =
     in
     match written with Some written -> st.member_writes <- { position; written } :: st.member_writes | None -> ()
   in
-  (* A target an assignment or an update writes, at [position]. *)
   let target (aimed : Ast.target) (write : write) position =
     match aimed with
     | To_name (name, slot, name_position) -> name_met name name_position; name_placed st slot name_position; record_write st slot write
@@ -210,7 +170,6 @@ let facts (resolved : Resolve.resolved_program) =
       let position = match first_place pattern with Some position -> position | None -> st.pattern_position in
       st.defaults <- { position; owner = Pattern_default } :: st.defaults
   in
-  (* A pattern's walk, each name it binds or writes given [write]. *)
   let rec pattern (bound : Ast.pattern) (write : write) =
     match bound with
     | Leaf (To_name (name, slot, name_position)) -> name_met name name_position; name_placed st slot name_position; record_write st slot write
@@ -234,19 +193,12 @@ let facts (resolved : Resolve.resolved_program) =
       let parts = Long_lists.concat_map (fun (property : Ast.property_pattern) -> defaulted_tasks property.value write) properties in
       next (Long_lists.append parts (rest_tasks rest write))
   and rest_tasks rest write = match rest with Some inner -> [ Action (fun () -> pattern inner write) ] | None -> []
-  (* An item's pattern, then its default recorded, then the default walked. *)
   and defaulted_tasks (item : Ast.defaulted_pattern) write =
     let walked = match item.default with Some default -> [ Expression default ] | None -> [] in
     Action (fun () -> pattern item.pattern write) :: Action (fun () -> pattern_default item.pattern item.default) :: walked
   in
-  (* A function's walk; [constructed] names the class whose constructor it
-     is, so its own parameters' unnamed defaults are the constructor's. *)
   let function_walk ~(name : string option) ?(constructed : string option) (definition : _ Ast.function_shape) =
     let outer_position = st.pattern_position in
-    (* A function's own name is no binding here: a method's is a property
-       key, and a named function expression's self-name is declared by the
-       parser's wrapper, walked as a declarator. A declaration's is met at
-       the statement. *)
     (match definition.parameters.binding with
      | Plain -> List.iter (fun (bound : Ast.parameter_name) -> name_met bound.name bound.position) definition.parameters.names
      | Patterned _ -> ());
@@ -291,9 +243,6 @@ let facts (resolved : Resolve.resolved_program) =
                 | Field { key; value } ->
                   Action
                     (fun () ->
-                      (* A field has no place of its own: a shorthand's is its
-                         name's, a method's its function's (the parser refuses
-                         `__proto__:` itself). *)
                       (if key = "__proto__" then
                          match value with
                          | Name (_, _, position) -> reflective position Prototype_key
@@ -335,12 +284,6 @@ let facts (resolved : Resolve.resolved_program) =
                 Action
                   (fun () ->
                     st.pattern_position <- declarator.position;
-                    (* A class's constructor, the function the class table
-                       names by its number: its own parameters' defaults are
-                       named for the class, and no function's written inside
-                       it (the Roc names every unnamed default met in the
-                       declarator, KavaBindings.constructor_named, a
-                       callback's too). *)
                     let value_walked value =
                       match value with
                       | Ast.Function definition -> (
@@ -373,11 +316,6 @@ let facts (resolved : Resolve.resolved_program) =
       next (Statement loop.init :: Long_lists.append (optional (fun e -> Expression e) loop.test) (Long_lists.append (optional (fun e -> Expression e) loop.update) [ Statement loop.body ]))
     | For_of loop ->
       locals_declared st Block_scope loop.base loop.names;
-      (* An item of an array written out is given each of its items in
-         turn, so its kind is theirs, not the array's (the Roc gives it the
-         array itself, KavaBindings.roc:1698, so an item of `[1, 2]` was an
-         array); a spread's items are unread. Any other item is an item of
-         the array walked. *)
       let write =
         match (loop.pattern, loop.iterable) with
         | Leaf _, Array_lit (items, _) ->

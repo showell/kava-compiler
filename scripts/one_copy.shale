@@ -4,8 +4,9 @@
 --
 --   shale scripts/one_copy.shale
 --
--- It builds and runs checks/one_copy.exe, whose header names the facts it
--- holds, prints what broke (the last 300 lines of it), `ONE COPY: holds` or `ONE COPY: broken`, and
+-- It builds and runs checks/one_copy.exe, which holds each program's file
+-- once in the repository, the oracles' folders outputs only, every
+-- output's program found and every path the repository names a file; prints what broke (the last 300 lines of it), `ONE COPY: holds` or `ONE COPY: broken`, and
 -- fails when broken.
 
 const WHO = "scripts/one_copy.shale"

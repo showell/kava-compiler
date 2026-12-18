@@ -1,43 +1,12 @@
-(* The middle's strip compare (the U6-U9
-   design's step U9-1): for every program under oracles/middle/programs,
-   the middle's read (Middle.Kava_program.typed) and strip mode's text
-   (Middle.Kava_output.strip), compared byte for byte with kava's own
-   `strip` output, `<program>.strip.js`, or its refusal line,
-   `<program>.strip.refusal`.
-
-     compare_strips.exe <oracles/middle/programs>
-
-   A middle that breaks (an exception, two of its edits overlapping)
-   differs, whatever the oracle says. Every other program is in one kind:
-
-   - a strip text matched: the middle reads the program and its strip text
-     is the oracle's bytes;
-   - a refusal matched: the oracle is a refusal its `.proved` oracle places
-     at a step the middle has, and the middle's first refusal is the same
-     line (Strip_refusals.verdict);
-   - later layer: the oracle is a refusal of kava's cost step (U6) or of
-     the contracts (U7), steps the middle doesn't have yet, never compared
-     (strip_refusals.ml states the rule and why it is sound);
-   - beyond the Roc: the oracle is a strip text, and the middle refuses it
-     by a rule of kava's own the Roc lacks, as checks/beyond_roc.ml lists;
-   - differs: anything else, each named with its first differing line.
-
-   It prints one line of counts and the first differences, and exits 1
-   when any program differs. *)
-
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* Each program by its outputs' stem: every program of the middle has a
-   `.proved`; its source is the corpus's (Corpus). *)
 let programs folder = Corpus.programs folder ~marker:".proved"
 
-(* What the middle made of a program. *)
 type output =
-  | Strip of string (* strip mode's text *)
-  | Refusal of string (* its refusal line *)
-  | Broke of string (* an exception: a failed invariant, overlapping edits *)
+  | Strip of string
+  | Refusal of string
+  | Broke of string
 
-(* The middle's strip text or kava's refusal line (Oracle_texts.strip). *)
 let middle_strip ~file text =
   try
     match Oracle_texts.strip ~file text with
@@ -45,8 +14,6 @@ let middle_strip ~file text =
     | Strip_text js -> Strip js
   with e -> Broke (Printexc.to_string e)
 
-(* Whether the middle's refusal line ("kava: <why> (line l, column c)") is
-   one Beyond_roc lists for [path], by its text (the line names no step). *)
 let is_beyond ~path line : bool =
   let why = if String.starts_with ~prefix:"kava: " line then String.sub line 6 (String.length line - 6) else line in
   Beyond_roc.is_beyond_text ~path ~why
@@ -94,7 +61,6 @@ let () =
           | Oracles_apart -> differs path (Printf.sprintf "the oracles part: the strip refusal is no cost step's, and .proved doesn't make it:\n    strip:   %s" oracle)
           | Differs -> first_difference path oracle (Option.value ~default:"(the middle reads the program)\n" middle)))
       all;
-    (* Each program's outcome, held in oracles/middle/strip_outcomes.txt. *)
     let moved, written = Oracle_compare.outcomes_moved ~take ~held:(Filename.concat (Filename.dirname folder) "strip_outcomes.txt") !outcomes in
     List.iter (fun line -> differs line ("its outcome moved; this run's outcomes: " ^ written)) moved;
     let differing = List.rev !differing in

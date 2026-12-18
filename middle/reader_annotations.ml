@@ -1,8 +1,5 @@
-(* Types as a program writes them. Roc oracle: KavaReaderAnnotations. *)
-
 module S = Reader_state
 
-(* A type argument on `new C` for a class: refused at its `<`. *)
 let class_type_argument_refusal made =
   "a type argument on `new` is read for `Map`, `Set` and `Array`; an instance of `" ^ made ^ "` has its class's type, so write `new " ^ made ^ "(...)`"
 
@@ -18,12 +15,6 @@ let annotation st ~is_proved : Check_texts.typed =
   S.set_place st read.next;
   { shape; written }
 
-(* `new Map<K, V>(...)`, `new Set<T>(...)` or `new Array<T>(n)`, the reader
-   at the `Map`, `Set` or `Array`: the type it is made as, read as the type
-   `Map<K, V>` written there is (Type_syntax), an Array's as `T[]`, its type argument deleted in both modes, and the
-   reader past it. In ordinary code it is a fact for the typing pass; in a
-   ghost's or a clause's code it is drafted, as an annotation there is. Any
-   other class takes no type argument: its instance's type is its class. *)
 let made_type st ~made =
   let at = S.at st in
   let tokens = S.tokens st in
@@ -33,8 +24,6 @@ let made_type st ~made =
       let read = match Type_syntax.shape_at tokens at with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
       (match read.shape with Map_of _ | Set_of _ -> () | _ -> S.refuse_at st read.next ("expected `(` after `new " ^ made ^ "`'s type argument"));
       Some read
-    (* `new Array<T>`: its item type, `T` written as any type is; the array
-       is a `T[]`. `Array<T>` is read here alone: a type is written `T[]`. *)
     | "Array" ->
       let item = match Type_syntax.shape_at tokens (Tokens.plus at 2) with Ok read -> read | Error fault -> S.refuse_at st fault.at fault.why in
       if (Tokens.get tokens item.next).kind <> Punct ">" then S.refuse_at st item.next "expected `>` to close `new Array`'s item type: `new Array<i64>(n).fill(0)`";
@@ -92,9 +81,6 @@ let result_type st : Check_texts.result_type =
     Typed_result { typed; line }
   else Untyped_result
 
-(* Whether the body that opens at the `{` here returns a closure: a `return`
-   in the body's own braces of a function, or of an object written with
-   one. Only the refusal's wording reads it. *)
 let body_returns_closure st : bool =
   if not (S.is_punct st "{") then false
   else begin

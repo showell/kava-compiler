@@ -1,22 +1,14 @@
-(* The check that an `expect` only reads: expects_read_only.mli says what it
-   refuses. Roc oracle: KavaOwnershipExpects, which reads a method call from
-   its tokens alone (`.` or `?.`, a name, `(`); here a method call is read
-   from the tree, so every form of it is caught. *)
-
 let is_writing_operator operator : bool =
   match operator with
   | "=" | "+=" | "-=" | "*=" | "/=" | "%=" | "**=" | "<<=" | ">>=" | ">>>=" | "&=" | "|=" | "^=" | "&&=" | "||=" | "??=" | "++" | "--" -> true
   | _ -> false
 
-(* What the token at [at] writes, worded for the refusal, if it writes. *)
 let written (tokens : Tokens.t) at =
   match (Tokens.get tokens at).kind with
   | Punct operator when is_writing_operator operator -> Some ("`" ^ operator ^ "`")
   | Name ("own" | "inout" as word) -> Some ("`" ^ word ^ "`")
   | _ -> None
 
-(* What a call of [callee] may change, worded for the refusal, and the
-   offset of the token that names its method (a `.`, a `?.` or a `[`). *)
 let method_called (callee : Ast.expression) =
   let changing method_name (at : Lexer.source_position) =
     if Ownership_holds.is_changing_method method_name then Some (at.offset, "`." ^ method_name ^ "(...)`, which changes what it is called on")
@@ -35,9 +27,6 @@ let method_called (callee : Ast.expression) =
   in
   read callee
 
-(* Every method call in the program's top-level statements, functions
-   written in them included, by the offset of the token that names its
-   method: what it may change. *)
 let method_calls (program : Ast.program) =
   let found = Hashtbl.create 16 in
   Tree_nodes.iter
@@ -48,7 +37,6 @@ let method_calls (program : Ast.program) =
       | An_expression _ | A_statement _ | A_pattern _ -> ())
     program.statements;
   found
-
 
 let expects_read_only (reader : Reader_facts.t) (program : Ast.program) =
   let tokens = reader.tokens in

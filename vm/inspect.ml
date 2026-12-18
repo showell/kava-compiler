@@ -8,22 +8,17 @@ type shown = (formatted, Run_status.refusal) result
 
 type collection = { id : int; name : Rstr.t; table : Heap.table; pairs : bool }
 
-(* An array's kind carries its first 101 items at most: enough to tell a
-   longer array, and every item a line of entries shows. *)
 type kind = Array_kind of Heap.value Rlist.t | Object_kind
 
 type entries = { pieces : Rstr.t Rlist.t; open_ : Rstr.t; close : Rstr.t; kind : kind }
 
 type index_of_key_error = 
-(* port-suspect 2 anonymous-union-type: named for the union index_of_key takes as error (Roc line 385) *)
 Not_index
 
 type properties_in_key_order_index_prop = 
-(* port-suspect 2 anonymous-record-type: named for the record properties_in_key_order builds (Roc line 364) *)
 { index : float; prop : Heap.property }
 
 type properties_in_key_order_after_before_same = 
-(* port-suspect 2 anonymous-union-type: named for the union properties_in_key_order builds (Roc line 373) *)
 After | Before | Same
 
 let break_length : int = 80
@@ -36,9 +31,7 @@ let found = ref (false) in
 let rec loop_1 i =
 (if (U64.is_lt (((i) + (1))) ((Rlist.len (bytes)))) then (begin
 (if (((U8.is_eq (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 60) *)
-(match (Rlist.get (bytes) (i)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.has_format_directive: inside the text"))) (37 (* '%' *)))) && ((Rlist.contains ~eq:U8.is_eq ((Rlist.of_list [ 115 (* 's' *); 100 (* 'd' *); 105 (* 'i' *); 102 (* 'f' *); 106 (* 'j' *); 111 (* 'o' *); 79 (* 'O' *); 99 (* 'c' *); 37 (* '%' *) ])) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 70) *)
+(match (Rlist.get (bytes) (i)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.has_format_directive: inside the text"))) (37))) && ((Rlist.contains ~eq:U8.is_eq ((Rlist.of_list [ 115; 100; 105; 102; 106; 111; 79; 99; 37 ])) (
 (match (Rlist.get (bytes) (((i) + (1)))) with Ok value -> value | Error _ -> (Crash.crash "Inspect.has_format_directive: inside the text")))))) then (begin
 found := true;
 ()
@@ -71,17 +64,14 @@ text
 end)
 else ((if at_start then (begin
 (Rstr.concat ((Rstr.repeat (" ") (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 680) *)
 (U64.minus (wanted_width) (shown_width))))) (text))
 end)
 else (begin
 (Rstr.concat (text) ((Rstr.repeat (" ") (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 682) *)
 (U64.minus (wanted_width) (shown_width))))))
 end))))
 end
 
-(* port-suspect 4 long-function: 57 lines (Roc line 615) *)
 let grouped_columns (pieces : Rstr.t Rlist.t) (data_lengths : int Rlist.t) (items : Heap.value Rlist.t) (columns : int) (has_more : bool) : Rstr.t Rlist.t =
 begin
 let output_length = (Rlist.len (data_lengths)) in
@@ -94,7 +84,6 @@ let j = (column) in
 let rec loop_2 j longest =
 (if (U64.is_lt (j) (output_length)) then (begin
 let longest = (U64.max (longest) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 625) *)
 (match (Rlist.get (data_lengths) (j)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.grouped_columns: inside the entries")))) in
 let j = (U64.plus (j) (columns)) in
 (loop_2 (j) (longest))
@@ -118,30 +107,22 @@ let line = ("") in
 let j = (i) in
 let rec loop_4 j line =
 (if (U64.is_lt (j) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 644) *)
 (U64.minus (last) (1)))) then (begin
 let cell = ((
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 645) *)
 (match (Rlist.get (pieces) (j)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.grouped_columns: inside the entries"))) ^ ", ") in
 let pad = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 646) *)
 (match (Rlist.get (max_line_lengths) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 646) *)
 (U64.minus (j) (i)))) with Ok value -> value | Error _ -> (Crash.crash "Inspect.grouped_columns: a column the line has")) in
 let line = (Rstr.concat (line) ((padded_text (cell) (pad) (numbers_only)))) in
 let j = (U64.plus (j) (1)) in
 (loop_4 (j) (line))
 end)
 else (let final = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 650) *)
 (match (Rlist.get (pieces) (j)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.grouped_columns: inside the entries")) in
 let line = (if numbers_only then (begin
 (Rstr.concat (line) ((padded_text (final) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 656) *)
 (U64.minus (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 656) *)
 (match (Rlist.get (max_line_lengths) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 656) *)
 (U64.minus (j) (i)))) with Ok value -> value | Error _ -> (Crash.crash "Inspect.grouped_columns: a column the line has"))) (2))) (true))))
 end)
 else (begin
@@ -155,7 +136,6 @@ loop_4 j line
 end)
 else ((if has_more then (begin
 (Rlist.append (lines) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 667) *)
 (match (Rlist.last (pieces)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.grouped_columns: the more-items entry is last"))))
 end)
 else (begin
@@ -169,7 +149,6 @@ end
 
 let js_round (x : float) : int =
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 612) *)
 (match (F64.floor_to_u64_try ((F64.plus (x) (0.5)))) with Ok value -> value | Error _ -> 0)
 
 let group_array_elements (context : context) (pieces : Rstr.t Rlist.t) (items : Heap.value Rlist.t) : Rstr.t Rlist.t =
@@ -177,7 +156,6 @@ begin
 let has_more = (U64.is_gt ((Rlist.len (items))) (100)) in
 let output_length = (if has_more then (begin
 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 583) *)
 (U64.minus ((Rlist.len (pieces))) (1))
 end)
 else (begin
@@ -202,7 +180,6 @@ let by_area = (js_round ((F64.div_by ((F64.sqrt ((let evaluated_1 = (F64.times (
 let evaluated_2 = (U64.to_f64 (output_length)) in
 (F64.times (evaluated_1) (evaluated_2)))))) (biased_max)))) in
 let by_width = (U64.div_trunc_by (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 595) *)
 (U64.minus (break_length) ((context).indent))) (actual_max)) in
 let columns = (Rlist.fold ((Rlist.of_list [ by_area; by_width; 12; 15 ])) (15) ((fun least candidate ->
 (U64.min (least) (candidate))))) in
@@ -245,7 +222,6 @@ let pieces = (match (formatted_entries).kind with
 let joined = (Rstr.join_with (pieces) (", ")) in
 let start = (U64.plus ((U64.plus ((U64.plus ((Rlist.len (pieces))) ((context).indent))) ((Rstr.count_utf8_bytes ((formatted_entries).open_))))) (10)) in
 let fits = (((U64.is_lt (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 552) *)
 (U64.minus ((context : context).depth_now) (recurse))) (3))) && ((((U64.is_eq (entries) ((Rlist.len (pieces))))) && ((((is_below_break_length (pieces) (start))) && ((not ((Rstr.contains (joined) ("\n")))))))))) in
 (if fits then (begin
 (((formatted_entries).open_) ^ " " ^ (joined) ^ " " ^ ((formatted_entries).close))
@@ -260,28 +236,25 @@ let hex_escape (byte : int) : int Rlist.t =
 begin
 let digits = (Rstr.to_utf8 ("0123456789ABCDEF")) in
 (let evaluated_3 = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 506) *)
 (match (Rlist.get (digits) ((U8.to_u64 ((U8.div_trunc_by (byte) (16)))))) with Ok value -> value | Error _ -> (Crash.crash "Inspect.hex_escape: a digit below 16")) in
 let evaluated_4 = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 507) *)
 (match (Rlist.get (digits) ((U8.to_u64 ((U8.rem_by (byte) (16)))))) with Ok value -> value | Error _ -> (Crash.crash "Inspect.hex_escape: a digit below 16")) in
-(Rlist.of_list [ 92 (* '\\' *); 120 (* 'x' *); evaluated_3; evaluated_4 ]))
+(Rlist.of_list [ 92; 120; evaluated_3; evaluated_4 ]))
 end
 
-(* port-suspect 4 long-function: 44 lines (Roc line 455) *)
 let escaped_text (text : Rstr.t) : Rstr.t =
 begin
 let quote = (if (not ((Rstr.contains (text) ("'")))) then (begin
-39 (* '\'' *)
+39
 end)
 else ((if (not ((Rstr.contains (text) ("\"")))) then (begin
-34 (* '"' *)
+34
 end)
 else ((if (((not ((Rstr.contains (text) ("`"))))) && ((not ((Rstr.contains (text) ("${")))))) then (begin
-96 (* '`' *)
+96
 end)
 else (begin
-39 (* '\'' *)
+39
 end)))))) in
 let bytes = (Rstr.to_utf8 (text)) in
 let out = ref ((Rlist.of_list [ quote ])) in
@@ -289,62 +262,50 @@ let i = ref (0) in
 while (U64.is_lt (!i) ((Rlist.len (bytes)))) do
 begin
 let byte = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 469) *)
 (match (Rlist.get (bytes) (!i)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.escaped_text: inside the text")) in
 let next = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 470) *)
 (match (Rlist.get (bytes) ((U64.plus (!i) (1)))) with Ok value -> value | Error _ -> 0) in
 (if (((U8.is_eq (byte) (0xC2))) && ((((U8.is_gte (next) (0x80))) && ((U8.is_lte (next) (0x9F)))))) then (begin
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 472) *)
 (Rlist.concat (!out) ((hex_escape (next))));
 i := (U64.plus (!i) (2));
 ()
 end)
 else (begin
-out := (if (((U8.is_eq (byte) (quote))) && ((U8.is_eq (byte) (39 (* '\'' *))))) then (begin
+out := (if (((U8.is_eq (byte) (quote))) && ((U8.is_eq (byte) (39)))) then (begin
 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 476) *)
-(Rlist.concat (!out) ((Rlist.of_list [ 92 (* '\\' *); 39 (* '\'' *) ])))
+(Rlist.concat (!out) ((Rlist.of_list [ 92; 39 ])))
 end)
-else ((if (U8.is_eq (byte) (92 (* '\\' *))) then (begin
+else ((if (U8.is_eq (byte) (92)) then (begin
 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 478) *)
-(Rlist.concat (!out) ((Rlist.of_list [ 92 (* '\\' *); 92 (* '\\' *) ])))
+(Rlist.concat (!out) ((Rlist.of_list [ 92; 92 ])))
 end)
 else ((if (U8.is_eq (byte) (8)) then (begin
 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 480) *)
-(Rlist.concat (!out) ((Rlist.of_list [ 92 (* '\\' *); 98 (* 'b' *) ])))
+(Rlist.concat (!out) ((Rlist.of_list [ 92; 98 ])))
 end)
-else ((if (U8.is_eq (byte) (9 (* '\t' *))) then (begin
+else ((if (U8.is_eq (byte) (9)) then (begin
 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 482) *)
-(Rlist.concat (!out) ((Rlist.of_list [ 92 (* '\\' *); 116 (* 't' *) ])))
+(Rlist.concat (!out) ((Rlist.of_list [ 92; 116 ])))
 end)
-else ((if (U8.is_eq (byte) (10 (* '\n' *))) then (begin
+else ((if (U8.is_eq (byte) (10)) then (begin
 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 484) *)
-(Rlist.concat (!out) ((Rlist.of_list [ 92 (* '\\' *); 110 (* 'n' *) ])))
+(Rlist.concat (!out) ((Rlist.of_list [ 92; 110 ])))
 end)
 else ((if (U8.is_eq (byte) (12)) then (begin
 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 486) *)
-(Rlist.concat (!out) ((Rlist.of_list [ 92 (* '\\' *); 102 (* 'f' *) ])))
+(Rlist.concat (!out) ((Rlist.of_list [ 92; 102 ])))
 end)
-else ((if (U8.is_eq (byte) (13 (* '\r' *))) then (begin
+else ((if (U8.is_eq (byte) (13)) then (begin
 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 488) *)
-(Rlist.concat (!out) ((Rlist.of_list [ 92 (* '\\' *); 114 (* 'r' *) ])))
+(Rlist.concat (!out) ((Rlist.of_list [ 92; 114 ])))
 end)
 else ((if (((U8.is_lt (byte) (32))) || ((U8.is_eq (byte) (127)))) then (begin
 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 490) *)
 (Rlist.concat (!out) ((hex_escape (byte))))
 end)
 else (begin
 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 492) *)
 (Rlist.append (!out) (byte))
 end))))))))))))))));
 i := (U64.plus (!i) (1));
@@ -353,12 +314,11 @@ end))
 end
 done;
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 497) *)
 (match (Rstr.from_utf8 ((Rlist.append (!out) (quote)))) with Ok value -> value | Error _ -> (Crash.crash "Inspect.escaped_text: whole characters are copied"))
 end
 
 let is_key_start (byte : int) : bool =
-(((((U8.is_gte (byte) (97 (* 'a' *)))) && ((U8.is_lte (byte) (122 (* 'z' *)))))) || ((((((U8.is_gte (byte) (65 (* 'A' *)))) && ((U8.is_lte (byte) (90 (* 'Z' *)))))) || ((U8.is_eq (byte) (95 (* '_' *)))))))
+(((((U8.is_gte (byte) (97))) && ((U8.is_lte (byte) (122))))) || ((((((U8.is_gte (byte) (65))) && ((U8.is_lte (byte) (90))))) || ((U8.is_eq (byte) (95))))))
 
 let key_text (key : Rstr.t) : Rstr.t =
 begin
@@ -367,7 +327,7 @@ let starts_well = (match (Rlist.first (bytes)) with
 | Ok (byte) -> ((is_key_start (byte)))
 | Error (List_was_empty) -> (false)) in
 let is_bare = ((starts_well) && ((Rlist.all (bytes) ((fun byte ->
-(((is_key_start (byte))) || ((((U8.is_gte (byte) (48 (* '0' *)))) && ((U8.is_lte (byte) (57 (* '9' *)))))))))))) in
+(((is_key_start (byte))) || ((((U8.is_gte (byte) (48))) && ((U8.is_lte (byte) (57))))))))))) in
 (if is_bare then (begin
 key
 end)
@@ -376,32 +336,20 @@ else (begin
 end))
 end
 
-(* An array index's position in a list: the index itself while the
-   target's int holds it (Int_bound). Past that, only in the browser (2^30
-   under wasm_of_ocaml, 2^31 under js_of_ocaml, where JavaScript's indices
-   go to 2^32 - 2), no list is as long, so max_int stands for it: every
-   length compares with it as with the index itself, and a read, a write or
-   `in` gives native's answer. A caller that needs the index's value reads
-   the float (index_number_of_key). *)
 let position_of_index (index : float) : int = if Int_bound.holds index then int_of_float index else max_int
 
-(* The array index a key spells, exactly, as a float: canonical decimal
-   digits below 2^32 - 1. *)
 let index_number_of_key (key : Rstr.t) : (float, index_of_key_error) result =
 begin
 let bytes = (Rstr.to_utf8 (key)) in
 (if (((Rlist.is_empty (bytes))) || ((((U64.is_gt ((Rlist.len (bytes))) (10))) || ((((U64.is_gt ((Rlist.len (bytes))) (1))) && ((U8.is_eq (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 388) *)
-(match (Rlist.get (bytes) (0)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.index_of_key: a key of two bytes or more"))) (48 (* '0' *))))))))) then (begin
+(match (Rlist.get (bytes) (0)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.index_of_key: a key of two bytes or more"))) (48)))))))) then (begin
 Error (Not_index)
 end)
 else ((if (Rlist.all (bytes) ((fun byte ->
-(((U8.is_gte (byte) (48 (* '0' *)))) && ((U8.is_lte (byte) (57 (* '9' *)))))))) then (begin
-(* Read as a float, exact to ten digits: 2^32 - 1 passes a 31- or 32-bit
-   int (wasm_of_ocaml, js_of_ocaml). *)
+(((U8.is_gte (byte) (48))) && ((U8.is_lte (byte) (57))))))) then (begin
 let parsed = (Rlist.fold (bytes) (0.0) ((fun accumulated byte ->
 (let evaluated_1 = (F64.times (accumulated) (10.0)) in
-let evaluated_2 = (U8.to_f64 ((U8.minus (byte) (48 (* '0' *))))) in
+let evaluated_2 = (U8.to_f64 ((U8.minus (byte) (48)))) in
 (F64.plus (evaluated_1) (evaluated_2)))))) in
 (if (F64.is_lt (parsed) (4294967295.0)) then (begin
 Ok (parsed)
@@ -415,7 +363,6 @@ Error (Not_index)
 end))))
 end
 
-(* The position in a list of the index a key spells (position_of_index). *)
 let index_of_key (key : Rstr.t) : (int, index_of_key_error) result = Result.map position_of_index (index_number_of_key key)
 
 let properties_in_key_order (properties : Heap.Properties.t) : Heap.property Rlist.t =
@@ -427,13 +374,11 @@ begin
 (match (index_number_of_key ((p : Heap.property).key)) with
 | Ok (index) -> (begin
 indexed := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 364) *)
 (Rlist.append (!indexed) (({ index = index; prop = p } : properties_in_key_order_index_prop)));
 ()
 end)
 | Error (Not_index) -> (begin
 named := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 367) *)
 (Rlist.append (!named) (p));
 ()
 end))
@@ -469,7 +414,6 @@ let pieces_after_newlines (text : Rstr.t) : Rstr.t Rlist.t =
 begin
 let parts = (Rstr.split_on (text) ("\n")) in
 let last = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 437) *)
 (U64.minus ((Rlist.len (parts))) (1)) in
 let out = ref (Rlist.empty) in
 let i = ref (0) in
@@ -477,13 +421,11 @@ Rlist.iter (parts) (fun part ->
 begin
 (if (U64.is_lt (!i) (last)) then (begin
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 442) *)
 (Rlist.append (!out) (((part) ^ "\n")));
 ()
 end)
 else ((if (not ((Rstr.is_empty (part)))) then (begin
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 444) *)
 (Rlist.append (!out) (part));
 ()
 end))));
@@ -521,7 +463,6 @@ end)))))
 | Heap.Undefined -> ((plain (context) ("undefined")))
 | Heap.Reference (id) -> ((format_cell (context) (id) (recurse))))
 
-(* port-suspect 4 long-function: 73 lines (Roc line 132) *)
 and format_cell (context : context) (id : int) (recurse : int) : formatted =
 (match (Heap_store.cell ((context).store) (id)) with
 | Heap.Fun (closure) -> (begin
@@ -530,8 +471,6 @@ let ({ name; form; _ } : Ast.function_definition) = (closure : Heap.closure).fun
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a class"))))
 end)
 else ((match name with
-(* An empty name is anonymous, as node prints it: a `"": function () {}`
-   key or a `""() {}` method names its function "". *)
 | None | Some "" -> (plain (context) ("[Function (anonymous)]"))
 | Some (name) -> (plain (context) (("[Function: " ^ (name) ^ "]"))))))
 end)
@@ -577,7 +516,6 @@ let evaluated_3 = (U64.plus (recurse) (1)) in
 end))))))
 end))
 
-(* port-suspect 4 long-function: 42 lines (Roc line 207) *)
 and format_array (context : context) (items : Heap.Items.t) (recurse : int) : formatted =
 begin
 let shown = (Heap.Items.listed_range items ~start:(0) ~len:(100)) in
@@ -588,12 +526,10 @@ begin
 let formatted = (format_value (({ (context) with indent = (U64.plus ((context).indent) (2)); depth_now = !depth_now } : context)) (item) (recurse)) in
 depth_now := (formatted : formatted).depth_now;
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 222) *)
 (Rlist.append (!out) ((formatted).text));
 ()
 end);
 let more = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 224) *)
 (U64.minus ((Heap.Items.count items)) ((Rlist.len (shown)))) in
 let pieces = (if (U64.is_gt (more) (0)) then (begin
 let plural = (if (U64.is_gt (more) (1)) then (begin
@@ -619,14 +555,12 @@ begin
 let formatted = (format_value (({ (context) with indent = (U64.plus ((context).indent) (2)); depth_now = !depth_now } : context)) ((p : Heap.property).value) (recurse)) in
 depth_now := (formatted : formatted).depth_now;
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 265) *)
 (Rlist.append (!out) ((((key_text ((p : Heap.property).key))) ^ ": " ^ ((formatted).text))));
 ()
 end);
 ({ text = (reduce_to_single_string (({ (context) with depth_now = !depth_now } : context)) (({ pieces = !out; open_ = "{"; close = "}"; kind = Object_kind } : entries)) (recurse)); depth_now = !depth_now } : formatted)
 end
 
-(* port-suspect 4 long-function: 57 lines (Roc line 297) *)
 and format_table (context : context) ~id:(id) ~name:(name) ~table:(table) ~pairs:(pairs) (recurse : int) : formatted =
 (if (Rlist.contains ~eq:U64.is_eq ((context).seen) (id)) then (begin
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a circular structure"))))
@@ -653,13 +587,11 @@ depth_now := (shown_key : formatted).depth_now;
 let shown_value = (format_value (({ (inner) with depth_now = !depth_now } : context)) (value) ((U64.plus (recurse) (1)))) in
 depth_now := (shown_value : formatted).depth_now;
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 321) *)
 (Rlist.append (!out) ((((shown_key).text) ^ " => " ^ ((shown_value).text))));
 ()
 end)
 else (begin
 out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 323) *)
 (Rlist.append (!out) ((shown_key).text));
 ()
 end))
@@ -667,7 +599,6 @@ end)
 | _ -> (()))
 end);
 let more = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 329) *)
 (U64.minus ((table : Heap.table).size) ((Rlist.len (!out)))) in
 let pieces = (if (U64.is_gt (more) (0)) then (begin
 let plural = (if (U64.is_gt (more) (1)) then (begin
@@ -694,7 +625,6 @@ end) with value -> Ok value | exception Run_status.Refused error -> Error error)
 
 let line_of (store : Heap_store.t) (values : Heap.value Rlist.t) : (Rstr.t, Run_status.refusal) result =
 
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 36) *)
 let exception Early_return of (Rstr.t, Run_status.refusal) result in
 try
 begin
@@ -710,7 +640,6 @@ let shown = (match subject with
 | Heap.Text (text) -> ((Text_value.to_string (text)))
 | _ -> ((match (inspect (store) (subject)) with Ok value -> value | Error error -> raise (Early_return (Error error))))) in
 parts := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 49) *)
 (Rlist.append (!parts) (shown));
 ()
 end);

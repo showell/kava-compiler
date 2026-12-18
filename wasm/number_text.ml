@@ -1,14 +1,3 @@
-(* The runtime's number-to-text: a double written exactly as JavaScript's
-   Number::toString (radix 10) writes it, the shortest digits that read
-   back as the same double (Number_shortest's Schubfach, or the integer's
-   own digits below 2^53), then the language's layout (ECMA-262, "Number::
-   toString"): an integer's digits and zeros up to 21 digits, a point
-   inside them, "0.000..." down to 1e-6, past those the exponent form
-   (`1e+21`, `1.5e-7`). NaN, `Infinity` and `-Infinity` are their own
-   texts, and -0 is "0". NumberText.roc's number_text and layout, ported
-   line for line from roc-js-interpreter's wasm/roc/NumberText.roc and held
-   byte for byte by runtime.txt. *)
-
 open Runtime_instr
 open Numeric_op
 
@@ -18,28 +7,21 @@ let load_word = load Memory_access.I32_load ~align:2 ~offset:0
 let low_63 = Int64.max_int
 let hidden_bit = Number_shortest.hidden_bit
 
-(* The bits of Infinity and of -Infinity. *)
 let infinity_bits = 0x7FF0000000000000L
 let negative_infinity_bits = 0xFFF0000000000000L
 
-(* An integer's layout keeps its digits and zeros up to this many digits;
-   a point at or above the exponent form's least is written 0.000... *)
 let integer_digits_most = 21
 let point_least = -6
 
-(* A double's exponent bias and its significand's bits, 1075 = 1023 + 52. *)
 let exponent_bias_and_bits = 1075
 let significand_bits = 52
 
 let char_code c = Char.code c
 
-(* The code that writes [byte] at the local [position] and moves it past. *)
 let put_byte_instructions position byte =
   [ local_get position; i32_const (char_code byte); store_byte;
     local_get position; i32_const 1; num I32_add; local_set position ]
 
-(* The code that writes the digit [digit_instructions] leave (0 to 9) at
-   [position] and moves it past. *)
 let put_digit_instructions position digit_instructions =
   instructions [
     [ local_get position ];
@@ -48,8 +30,6 @@ let put_digit_instructions position digit_instructions =
     [ local_get position; i32_const 1; num I32_add; local_set position ];
   ]
 
-(* The code that copies the count [count_instructions] leave from where
-   [source_instructions] leave to [position], and moves it past. *)
 let put_copy_instructions ~position ~source_instructions ~count_instructions =
   instructions [
     [ local_get position ];
@@ -60,8 +40,6 @@ let put_copy_instructions ~position ~source_instructions ~count_instructions =
     [ num I32_add; local_set position ];
   ]
 
-(* The code that writes as many zeros as [count_instructions] leave at
-   [position], counting down [left]. *)
 let put_zeros_instructions ~position ~left count_instructions =
   instructions [
     count_instructions;
@@ -72,8 +50,6 @@ let put_zeros_instructions ~position ~left count_instructions =
       Wasm_instr.End; Wasm_instr.End ];
   ]
 
-(* The locals of layout, past its parameters digits (0), exponent (1) and
-   start (2). *)
 let layout_position = 3
 let first_digit = 4
 let digit_count = 5
@@ -81,9 +57,6 @@ let point = 6
 let zeros_left = 7
 let shown_exponent = 8
 
-(* The digits and the point's place: the trailing zeros taken into the
-   exponent, the digits written last first, ending at [digits_end], and the
-   point's place after the first digit counted from the exponent. *)
 let layout_digits_instructions ~digits_end =
   let layout_digits = 0 and exponent = 1 and start = 2 in
   let trimmed = instructions [
@@ -110,8 +83,6 @@ let layout_digits_instructions ~digits_end =
     [ local_get start; local_set layout_position ];
   ]
 
-(* The exponent form: the first digit, the rest after a point, then `e`,
-   the sign and the exponent's digits. *)
 let exponent_form_instructions =
   let position = layout_position in
   let rest = instructions [
@@ -152,9 +123,6 @@ let exponent_form_instructions =
     put_digit_instructions position [ local_get shown_exponent; i32_const 10; num I32_rem_u ];
   ]
 
-(* layout(digits, exponent, start): digits * 10^exponent written at start
-   by the language's rules, its count of bytes the answer. The digits are
-   not 0. *)
 let layout_instructions ~digits_end =
   let position = layout_position and start = 2 in
   let zeros = put_zeros_instructions ~position ~left:zeros_left in
@@ -197,17 +165,13 @@ let layout_instructions ~digits_end =
     [ local_get position; local_get start; num I32_sub ];
   ]
 
-(* number_text's parameters: the number and where its text starts. *)
 let number = 0
 let start = 1
 
-(* The text at [offset] in the special texts, of [count] bytes, written at
-   start and returned when the test the code leaves is nonzero. *)
 let special_instructions ~texts ~offset ~count =
   [ if_; local_get start; i32_const (texts + offset); i32_const count; Wasm_instr.Memory_copy;
     i32_const count; Wasm_instr.Return; Wasm_instr.End ]
 
-(* The locals of number_text, past its parameters x (0) and start (1). *)
 let bits = 2
 let text_position = 3
 let fraction = 4
@@ -217,13 +181,9 @@ let text_significand = 7
 let text_digits = 8
 let text_exponent = 9
 
-(* The digits by shortest, of the binary exponent and significand the code
-   leaves, and the decimal exponent it stored at [exponent]. *)
 let shortest_called_instructions ~shortest ~exponent =
   [ call shortest; local_set text_digits; i32_const exponent; load_word; local_set text_exponent ]
 
-(* The digits of a normal double: by the fast path for an integer below
-   2^53, else by shortest. *)
 let normal_digits_instructions ~shortest ~exponent =
   instructions [
     [ i32_const exponent_bias_and_bits; local_get biased; num I32_sub; local_set right_shift ];
@@ -239,15 +199,11 @@ let normal_digits_instructions ~shortest ~exponent =
     [ Wasm_instr.End ];
   ]
 
-(* The special texts' places in "NaN-Infinity-0": NaN at 0, -Infinity at
-   3 (Infinity at 4), 0 at 13. *)
 let nan_text = (0, 3)
 let infinity_text = (4, 8)
 let negative_infinity_text = (3, 9)
 let zero_text = (13, 1)
 
-(* number_text(x, start): the special numbers by their texts, a sign, then
-   the digits by the fast path or shortest, laid out by layout. *)
 let number_text_instructions ~shortest ~layout ~exponent ~texts =
   let x = number in
   let special (offset, count) = special_instructions ~texts ~offset ~count in
@@ -302,8 +258,6 @@ let layout ~digits_end : Runtime_routine.t = {
   body = layout_instructions ~digits_end;
 }
 
-(* The table's bytes as memory holds them: each entry's high word then its
-   low word, eight bytes each, least significant first. *)
 let table_bytes =
   let b = Buffer.create Memory_layout.table_bytes_count in
   Array.iter

@@ -1,6 +1,3 @@
-(* Every node of a list of statements, by a worklist: tree_nodes.mli says
-   what [iter] visits. *)
-
 type node = An_expression of Ast.expression | A_statement of Ast.statement | A_pattern of Ast.pattern
 
 let iter visit (statements_given : Ast.statement list) =

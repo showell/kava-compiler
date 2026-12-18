@@ -1,5 +1,3 @@
-(* The typing walk's state and its operations. Roc oracle: KavaTypingSweep. *)
-
 type position = Lexer.source_position
 
 type binding = Typed of Kava_types.shape | Local of Known.known | Parameter | Callable of Typing_shapes.function_types
@@ -26,9 +24,9 @@ type t = {
   tokens : Tokens.t;
   classes : Class_table.t;
   typed_names : (int, Kava_types.shape) Hashtbl.t;
-  typed_makes : (int, Kava_types.shape) Hashtbl.t;  (* each `new Map<K, V>` or `new Set<T>`'s type, by its `Map`'s or `Set`'s offset *)
+  typed_makes : (int, Kava_types.shape) Hashtbl.t;
   signatures : (int, Typing_shapes.function_types) Hashtbl.t;
-  expect_spans : Edits.span array;  (* sorted by start; the spans never overlap *)
+  expect_spans : Edits.span array;
   is_typed_program : bool;
   written_methods : Bindings_facts.Names.t;
   power_literals : (int, string * string) Hashtbl.t;
@@ -38,29 +36,29 @@ type t = {
   bodies : (int, finding list) Hashtbl.t;
   literal_given : (Binding.t, literal_given) Hashtbl.t;
   closure_makers : (Binding.t, unit) Hashtbl.t;
-  untyped_bodies : (Binding.t, Ast.statement list) Hashtbl.t;  (* the body of each function with no result type, by its name: whether it returns a value *)
-  valueless_settled : (Binding.t, bool) Hashtbl.t;  (* each such function's answer, once settled (Typing_walk.is_valueless) *)
-  parameter_counts : (Binding.t, int) Hashtbl.t;  (* how many parameters each named function declares, when they are plain names *)
-  mutable discarded_call : int option;  (* the offset of the call whose value the walk is discarding (a statement of its own): no value is read *)
+  untyped_bodies : (Binding.t, Ast.statement list) Hashtbl.t;
+  valueless_settled : (Binding.t, bool) Hashtbl.t;
+  parameter_counts : (Binding.t, int) Hashtbl.t;
+  mutable discarded_call : int option;
   expects_met : (int, unit) Hashtbl.t;
   mutable frames : frame list;
-  mutable findings : finding list;  (* newest first *)
+  mutable findings : finding list;
   mutable here : position;
-  mutable here_moves : int;  (* how often the walk has moved [here]: whether a walk moved it *)
+  mutable here_moves : int;
   mutable in_class : string option;
-  mutable declared : (position * Binding.t) list;  (* newest first *)
+  mutable declared : (position * Binding.t) list;
   mutable facts : Typing_facts.t;
   mutable pending : position Bindings.t;
-  mutable deferred : deferred list;  (* newest first *)
+  mutable deferred : deferred list;
   mutable bodies_met : int;
   mutable literal_target : Binding.t option;
   literal_ends : (int, (Ast.expression * position) list) Hashtbl.t;
-  loans : (int, unit) Hashtbl.t;  (* B's accepted item loans' reads, by their `[`'s offset (Ownership_facts.found) *)
-  bare_items : (int, unit) Hashtbl.t;  (* item reads passed bare to a `lent` parameter *)
-  mutable narrowed : string list Bindings.t;  (* a union-typed name's tags where a test narrowed it (Typing_narrowing) *)
-  closure_written : (Binding.t, unit) Hashtbl.t;  (* names a function assigns that doesn't declare them: never narrowed *)
-  tag_reads : (int, Kava_types.union) Hashtbl.t;  (* each `.tag` read of a union, by its Member's offset *)
-  mutable has_unions : bool;  (* the program writes a union type: narrowing reads no test otherwise *)
+  loans : (int, unit) Hashtbl.t;
+  bare_items : (int, unit) Hashtbl.t;
+  mutable narrowed : string list Bindings.t;
+  closure_written : (Binding.t, unit) Hashtbl.t;
+  tag_reads : (int, Kava_types.union) Hashtbl.t;
+  mutable has_unions : bool;
 }
 
 let start ~tokens ~classes ~typed_names ~typed_makes ~signatures ~expect_spans ~is_typed_program ~written_methods ~power_literals ~loans ~bare_items =
@@ -79,13 +77,9 @@ let start ~tokens ~classes ~typed_names ~typed_makes ~signatures ~expect_spans ~
     literal_ends = Hashtbl.create 16; loans = table loans; bare_items = table bare_items; narrowed = Bindings.empty;
     closure_written = Hashtbl.create 8; tag_reads = Hashtbl.create 8; has_unions = false }
 
-(* The expect whose span holds a byte, by binary search: the spans are
-   sorted and never overlap, so the one starting last at or before the
-   byte is the only one that can hold it. *)
 let expect_span_at state offset : Edits.span option =
   let spans = state.expect_spans in
   let rec search low high =
-    (* spans.(low - 1) starts at or before [offset]; spans.(high) after it *)
     if low >= high then low - 1
     else
       let middle = (low + high) / 2 in
@@ -96,8 +90,6 @@ let expect_span_at state offset : Edits.span option =
 
 let variable_binding state variable = match Hashtbl.find_opt state.bindings variable with Some binding -> binding | None -> Local Unassigned
 
-(* A variable's binding, set where its declaration is met (working state:
-   an untyped local's type is its initializer's for its whole life). *)
 let bound state variable binding = Hashtbl.replace state.bindings variable binding
 
 let with_declared state at variable =
@@ -119,17 +111,11 @@ let token_before state (position : position) =
   | Some index -> (Tokens.get state.tokens (Tokens.previous index)).position
   | None -> invalid_arg (Printf.sprintf "Typing_state.token_before: no token starts at line %d, column %d" position.line position.column)
 
-(* An operation's type kept, when it is proved (Declared or Plain): the
-   table is insert-only, so a site met twice is kava's bug. *)
 let add_operation_shape state operation position (known : Known.known) =
   match known with
   | Declared shape | Plain shape -> state.facts <- Typing_facts.operation_added state.facts { operation; position } shape
   | Literal | Unassigned | Unknown _ -> ()
 
-(* A number literal's type kept at [position], when a want or a sibling
-   settled one (Declared); a literal no want reached (Plain, a fraction's
-   number by default, or Literal) keeps none, and kava's rule by its place
-   gives its kind (Node_kinds.literal). *)
 let add_literal_shape state position (known : Known.known) =
   match known with
   | Declared shape -> state.facts <- Typing_facts.literal_added state.facts position shape
@@ -161,23 +147,15 @@ let write_rule = function
   | Local _ -> `Free
   | Parameter | Callable _ -> `Unwritable
 
-(* A function met: its body is walked at the end of the body it is written
-   in; its findings stand here. *)
 let function_met state (definition : Ast.function_definition) =
   let number = state.bodies_met in
   state.bodies_met <- number + 1;
   state.deferred <- { number; definition; frames = state.frames; here = state.here; in_class = state.in_class } :: state.deferred;
   state.findings <- Body number :: state.findings
-(* The walk moves [here] to a node that places what it refuses. *)
 let move_here state position =
   state.here <- position;
   state.here_moves <- state.here_moves + 1
 
-(* Settle's one table: where a literal part's free walk left [here] (an
-   operator's walk, a ternary's test's), by the node itself, compared
-   physically, so two nodes are never one entry. The bucket is an offset
-   the caller gives (an operator's own, a ternary's test's start), so a
-   bucket holds only nodes that start at one byte: a spine's nested ones. *)
 let literal_end_kept state ~bucket node position =
   let entries = match Hashtbl.find_opt state.literal_ends bucket with Some entries -> entries | None -> [] in
   Hashtbl.replace state.literal_ends bucket ((node, position) :: entries)

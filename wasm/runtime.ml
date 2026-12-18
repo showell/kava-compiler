@@ -1,31 +1,12 @@
-(* The runtime block (the wasm design's 3.2 and tier R): the routines every
-   compiled kava module gets after its codes, at the places
-   roc-js-interpreter's wasm/roc fixes (Printing.roc's runtime), so each
-   routine's bytes are the Roc's and runtime.txt holds them. One entry,
-   [block]; the one home of each routine's offset and of which routines a
-   module gets.
-
-   The block, from [first]: Strings.roc's thirteen (0 to 12), Arrays.roc's
-   fifteen (13 to 27), Objects.roc's two (28, 29), then Printing.roc's own
-   twelve (30 to 41). **A module carries only what its codes can call**: a
-   routine no path reaches is a stub (Runtime_routine.stub), its type kept,
-   so the places stay fixed. The heap's routines come with a heap; write_all
-   always; the remainder and the booleans' two with their calls; the trap
-   with its call or a slice's; NumberText's and the numbers' printing with a
-   number printed, a string's `+` of one, or a trap. *)
-
-(* The groups' sizes. *)
 let strings_count = 13
 let arrays_count = 15
 let objects_count = 2
 let own_count = 12
 
-(* Where Printing's own routines start, counted from the strings' first. *)
 let own_offset = strings_count + arrays_count + objects_count
 
 let count = own_offset + own_count
 
-(* Strings.roc's routines, by offset from the block's first. *)
 let allocate_routine = 0
 let concat_routine = 1
 let equal_routine = 2
@@ -40,11 +21,8 @@ let floor_routine = 10
 let lists_reset_routine = 11
 let slice_routine = 12
 
-(* The global holding the heap's next free address. *)
 let heap_global = 0
 
-(* Arrays.roc's routines, by offset from arrays_offset; then Objects.roc's,
-   by offset from objects_offset. *)
 let arrays_offset = strings_count
 let new_array_routine = 0
 let item_routine = 1
@@ -65,7 +43,6 @@ let objects_offset = arrays_offset + arrays_count
 let new_object_routine = 0
 let grow_routine = 1
 
-(* Printing.roc's own routines, by offset from own_offset. *)
 let write_all_routine = 0
 let print_number_routine = 1
 let write_number_routine = 2
@@ -79,7 +56,6 @@ let print_boolean_routine = 9
 let write_boolean_routine = 10
 let trap_routine = 11
 
-(* Each routine's name, in the block's order, for the name section. *)
 let routine_names = [|
   "allocate"; "string_concat"; "string_equal"; "string_length"; "string_number_joined";
   "string_print"; "string_write"; "string_compare"; "string_concat3"; "free"; "floor";
@@ -94,20 +70,11 @@ let routine_names = [|
   "trap";
 |]
 
-(* What a module's calls decide (Printing.runtime's flags), each a name for
-   one thing. *)
 type flags = {
   remainder_called : bool;
-  (* boolean_print or boolean_write is called. *)
   booleans_printed : bool;
-  (* The trap routine is called, or a slice, which stops by it. *)
   trap_reached : bool;
-  (* NumberText's routines, the numbers' printing and the table in the
-     area are kept: a number is printed or joined to a string, or a trap is
-     reached (it prints its value). *)
   number_text_kept : bool;
-  (* high_product is called by a Map's hash (Maps_runtime), which a
-     module with no printed number may still call. *)
   high_product_called : bool;
 }
 
@@ -128,7 +95,6 @@ let decided_flags ~first ~heap ~calls =
     high_product_called = called (own + high_product_routine);
   }
 
-(* Whether the routine at [offset] gets its body (else a stub). *)
 let wanted ~heap flags offset =
   if offset < own_offset then heap
   else
@@ -140,14 +106,8 @@ let wanted ~heap flags offset =
     else if index = high_product_routine then flags.number_text_kept || flags.high_product_called
     else flags.number_text_kept
 
-(* The block's routines, each as wanted chose it. *)
 type t = { routines : Runtime_routine.chosen array; flags : flags; area_length : int }
 
-(* The block for a module whose first routine is [first], whose area is at
-   [area], with a heap or not, its growths freeing or not ([frees], which
-   Arrays' and Objects' bodies read), free's body listing or poisoning
-   ([free_body], Strings_runtime's; tier R holds Listing), calling [calls].
-   Each routine is placed by its named offset. *)
 let block ~first ~area ~heap ~frees ~free_body ~calls =
   let flags = decided_flags ~first ~heap ~calls in
   let own = first + own_offset in
@@ -247,18 +207,11 @@ let block ~first ~area ~heap ~frees ~free_body ~calls =
   in
   { routines; flags; area_length = Memory_layout.area_length ~heap ~table_kept:flags.number_text_kept }
 
-(* Strings.roc's reads, the group a module gets last (after Arguments'
-   routines), only where its codes call one, given the block's first. *)
 let reads ~first = String_reads.routines ~allocate:(first + allocate_routine)
 
-(* The area's bytes (Printing.runtime's area_bytes), with NumberText's table
-   when [table_kept]. *)
 let area_bytes ~heap ~table_kept =
   Memory_layout.area_bytes ~heap ~table_kept ~table:Number_text.table_bytes
 
-(* Arguments.roc's routines, the group after the block, for what the
-   program uses, given the block's first, the two WASI imports' function
-   indexes, process.argv's global and Number's text's address. *)
 let arguments ~first ~uses ~sizes_import ~values_import ~global ~number_text_at =
   let arrays_first = first + arrays_offset in
   Arguments_runtime.routines ~uses ~allocate:(first + allocate_routine)

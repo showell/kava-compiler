@@ -47,9 +47,10 @@ facts to hold. The last obligation is the code itself. A layer that can't
 meet an obligation, for lack of a fact, refuses the program by name and
 never guesses.
 
-**An obligation is stated once, beside the facts it protects, and may
-have several encodings.** The statement lives in one place, so every
-layer that must meet it reads the same words. How it is met belongs to
+**An obligation is stated once, as a type beside the facts it protects,
+and may have several encodings.** OCaml holds no comments (Steve, 12-18:
+"A module's contract is its types"), so the statement is a type every
+layer that must meet it matches. How it is met belongs to
 each layer, so two backends may meet one obligation two different ways.
 That is not duplication. Backend independence (the middle holds intent,
 each backend chooses its encodings) depends on it.

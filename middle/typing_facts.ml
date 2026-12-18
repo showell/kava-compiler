@@ -1,5 +1,3 @@
-(* What typing hands the backends. Roc oracle: KavaTypingProved.Proved. *)
-
 type position = Lexer.source_position
 
 type operation = Binary_operation | Unary_operation | Step | Call | Member_read | Index_read | Array_literal | Rest_copy

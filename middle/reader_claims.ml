@@ -1,5 +1,3 @@
-(* A `cost` claim's words. Roc oracle: KavaReaderClaims. *)
-
 module S = Reader_state
 
 type class_named = Constant_class | Sized of Reader_facts.sized_class

@@ -1,8 +1,3 @@
-(* Heap.Items (vm/heap.ml), an array's items written in place: a random
-   walk of writes, pushes, pops and replacements held to a model (a plain
-   OCaml array copied at each step), with listed_range held to
-   Rlist.sublist's clipping, and the copies' independence. *)
-
 module I = Heap.Items
 
 let failures = ref 0
@@ -20,8 +15,6 @@ let numbers (listed : Heap.value Roc.Rlist.t) : float list =
 
 let rlist_of (model : float list) : Heap.value Roc.Rlist.t = Roc.Rlist.of_list (List.rev (List.rev_map (fun n -> Heap.Number n) model))
 
-(* Copies are independent: of_list copies the list, listed copies the
-   items, so a later write shows in neither. *)
 let () =
   let source = rlist_of [ 1.0; 2.0 ] in
   let items = I.of_list source in
