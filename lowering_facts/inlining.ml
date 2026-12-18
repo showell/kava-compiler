@@ -89,16 +89,21 @@ let exit_shape (f : Program_facts.top_function) =
 let body_sites (facts : Program_facts.t) (graph : Call_graph.t) (statements : statement list) =
   let nested = Nodes.create 8 and depth = Nodes.create 16 in
   let inside (f : _ function_shape) = Tree_nodes.iter (function Tree_nodes.An_expression e -> Nodes.replace nested e () | _ -> ()) f.statements in
+  let repeated parts =
+    Tree_nodes.iter
+      (function Tree_nodes.An_expression (Call _ as c) -> Nodes.replace depth c (1 + Option.value ~default:0 (Nodes.find_opt depth c)) | _ -> ())
+      parts
+  in
   Tree_nodes.iter
     (function
       | Tree_nodes.A_statement (Function_declaration { definition; _ }) -> inside definition
       | Tree_nodes.An_expression (Function g) -> inside g
-      | Tree_nodes.A_statement ((For _ | While _ | For_of _) as loop) ->
-          Tree_nodes.iter
-            (function
-              | Tree_nodes.An_expression (Call _ as c) -> Nodes.replace depth c (1 + Option.value ~default:0 (Nodes.find_opt depth c))
-              | _ -> ())
-            [ loop ]
+      | Tree_nodes.A_statement (For { test; update; body; _ }) ->
+          repeated [ body ];
+          Option.iter (fun e -> repeated [ Expression e ]) test;
+          Option.iter (fun e -> repeated [ Expression e ]) update
+      | Tree_nodes.A_statement (While { test; body; _ }) -> repeated [ Expression test; body ]
+      | Tree_nodes.A_statement (For_of { body; _ }) -> repeated [ body ]
       | _ -> ())
     statements;
   let found = ref [] in
