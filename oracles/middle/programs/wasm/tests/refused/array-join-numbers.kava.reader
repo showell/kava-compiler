@@ -1,10 +1,10 @@
 kava-reader 1
 file	"array-join-numbers.kava"
 strip_edits	1
-strip_edits	0	{start=153, end=160, text=""}
+strip_edits	0	{start=220, end=227, text=""}
 checked_edits	2
-checked_edits	0	{start=153, end=160, text=""}
-checked_edits	1	{start=173, end=173, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (array-join-numbers.kava, line 2)\");"}
+checked_edits	0	{start=220, end=227, text=""}
+checked_edits	1	{start=240, end=240, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (array-join-numbers.kava, line 2)\");"}
 body_wraps	0
 uses	5
 uses	0	{name="a", index=1, line=2, column=7, role=Bound, code=Ordinary}

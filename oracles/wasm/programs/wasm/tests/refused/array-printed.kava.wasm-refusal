@@ -1,2 +1,0 @@
-js-to-wasm: refused: `console.log` of an array (code 0, instruction 5)
-[exit 1]

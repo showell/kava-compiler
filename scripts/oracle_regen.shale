@@ -18,8 +18,8 @@
 -- and its `.tree` are both kinds), each `none` file that exists is
 -- deleted (but a `.places` or `.canvas-places`, below), and each
 -- `unprinted` one that exists is listed to edit by hand (its count is in
--- files=, like any changed path), as is its line in oracles/wasm/census.txt
--- or refusals.txt. It refuses, changing nothing:
+-- files=, like any changed path), as is its line in oracles/wasm/census.txt.
+-- It refuses, changing nothing:
 --
 -- - anything under oracles/ that differs from the last commit but the
 --   files to edit by hand;
@@ -78,7 +78,6 @@ if files < 0 then fail(WHO .. ": give files=<n>, the exact count of paths under 
 must(run({dune_exe(), "build", "--root", "."}, {timeout_ms = 1200000, tail = 40}))
 
 local census = read(oracles_wasm_census())
-local wasm_refusals = read(oracles_wasm_refusals())
 
 local writes = {}  -- {path, bytes}
 local deletes = {}
@@ -116,7 +115,6 @@ for p in programs do
     if exists(vm_input .. ".out") then push(refusals, p .. ": its strip is a VM input too, " .. vm_input .. ", whose outputs this script doesn't write yet") end
   end
   if contains(census, p .. "\t") then push(by_hand, oracles_wasm_census() .. " (" .. p .. "'s line)") end
-  if contains(wasm_refusals, p .. "\t") then push(by_hand, oracles_wasm_refusals() .. " (" .. p .. "'s line)") end
 end
 
 -- What may differ before it starts: the files to edit by hand (each by its

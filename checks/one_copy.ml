@@ -60,7 +60,7 @@ let programs_run all =
     (fun path ->
       if starts_with path "test_programs/wasm/tests/" && Filename.check_suffix path ".kava" then begin
         let key = String.sub path 14 (String.length path - 14) in
-        let held = [ "oracles/wasm/programs/" ^ key ^ ".wasm-run"; "oracles/wasm/programs/" ^ key ^ ".wasm-refusal"; "oracles/middle/programs/" ^ key ^ ".proved" ] in
+        let held = [ "oracles/wasm/programs/" ^ key ^ ".wasm-run"; "oracles/middle/programs/" ^ key ^ ".proved" ] in
         if not (List.exists Sys.file_exists held) then break "programs run" (path ^ " is held by no layer: none of " ^ String.concat ", " held)
       end
       else if starts_with path "benchmark_kava_programs/" && Filename.check_suffix path ".kava" then

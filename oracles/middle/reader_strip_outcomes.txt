@@ -1105,8 +1105,6 @@ oracles/middle/programs/kava/tests/wasm/boolean-locals.kava	strip text
 oracles/middle/programs/kava/tests/wasm/boolean-printing.kava	strip text
 oracles/middle/programs/kava/tests/wasm/branch-free.kava	strip text
 oracles/middle/programs/kava/tests/wasm/calls.kava	strip text
-oracles/middle/programs/kava/tests/wasm/class-fields.kava	strip text
-oracles/middle/programs/kava/tests/wasm/classes.kava	strip text
 oracles/middle/programs/kava/tests/wasm/constant-divisors.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/div-rem-pairs.kava	strip text but for lines calling a later layer's edits
 oracles/middle/programs/kava/tests/wasm/fib-iterative.kava	strip text
@@ -1241,6 +1239,7 @@ oracles/middle/programs/wasm/tests/integer-wrap.kava	strip text
 oracles/middle/programs/wasm/tests/loop-invariant.kava	strip text
 oracles/middle/programs/wasm/tests/math-edges.kava	strip text
 oracles/middle/programs/wasm/tests/nested-loops.kava	strip text
+oracles/middle/programs/wasm/tests/new-map.kava	strip text
 oracles/middle/programs/wasm/tests/number-sweep.kava	strip text
 oracles/middle/programs/wasm/tests/number-text-joined.kava	strip text
 oracles/middle/programs/wasm/tests/number-text.kava	strip text
@@ -1273,13 +1272,14 @@ oracles/middle/programs/wasm/tests/refused/array-store-mixed.kava	strip text
 oracles/middle/programs/wasm/tests/refused/bitwise-string.kava	strip text
 oracles/middle/programs/wasm/tests/refused/boolean-mixed.kava	strip text
 oracles/middle/programs/wasm/tests/refused/class-extends.kava	strip text
+oracles/middle/programs/wasm/tests/refused/class-fields.kava	strip text
+oracles/middle/programs/wasm/tests/refused/classes.kava	strip text
 oracles/middle/programs/wasm/tests/refused/closure.kava	strip text
 oracles/middle/programs/wasm/tests/refused/constant-before-set.kava	strip text
 oracles/middle/programs/wasm/tests/refused/constant-changed.kava	strip text
 oracles/middle/programs/wasm/tests/refused/loop-bound-number-length.kava	refused at typing
 oracles/middle/programs/wasm/tests/refused/math-random.kava	strip text
 oracles/middle/programs/wasm/tests/refused/named-function-expression.kava	refused at typing
-oracles/middle/programs/wasm/tests/refused/new-map.kava	strip text
 oracles/middle/programs/wasm/tests/refused/object-computed-key.kava	strip text
 oracles/middle/programs/wasm/tests/refused/object-field-mixed.kava	strip text
 oracles/middle/programs/wasm/tests/refused/object-key-added.kava	strip text

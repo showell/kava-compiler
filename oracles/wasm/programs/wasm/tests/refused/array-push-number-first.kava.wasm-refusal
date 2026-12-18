@@ -1,2 +1,0 @@
-js-to-wasm: refused: a `push`: a number put in an array that another push or store puts strings in, and an array's items are of one kind (code 0, instruction 5)
-[exit 1]

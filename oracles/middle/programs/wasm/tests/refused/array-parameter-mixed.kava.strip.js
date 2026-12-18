@@ -1,4 +1,4 @@
-// refused: refused: `first`'s parameters have no type: type each (`n: number`, or the type it holds) (line 2, column 1)
+// refused: not compiled yet: a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set (line 2, column 16)
 function first(x) {
   return 1;
 }

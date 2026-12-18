@@ -1,20 +1,20 @@
 kava-reader 1
 file	"array-pop-proved-loop.kava"
 strip_edits	5
-strip_edits	0	{start=538, end=545, text=""}
-strip_edits	1	{start=548, end=553, text=""}
-strip_edits	2	{start=554, end=559, text=""}
-strip_edits	3	{start=574, end=579, text=""}
-strip_edits	4	{start=658, end=665, text=""}
+strip_edits	0	{start=675, end=682, text=""}
+strip_edits	1	{start=685, end=690, text=""}
+strip_edits	2	{start=691, end=696, text=""}
+strip_edits	3	{start=711, end=716, text=""}
+strip_edits	4	{start=795, end=802, text=""}
 checked_edits	8
-checked_edits	0	{start=538, end=545, text=""}
-checked_edits	1	{start=548, end=553, text=""}
-checked_edits	2	{start=554, end=559, text=""}
-checked_edits	3	{start=574, end=579, text=""}
-checked_edits	4	{start=632, end=638, text="{ const result ="}
-checked_edits	5	{start=648, end=648, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (array-pop-proved-loop.kava, line 8)\"); return result; }"}
-checked_edits	6	{start=658, end=665, text=""}
-checked_edits	7	{start=681, end=681, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (array-pop-proved-loop.kava, line 15)\");"}
+checked_edits	0	{start=675, end=682, text=""}
+checked_edits	1	{start=685, end=690, text=""}
+checked_edits	2	{start=691, end=696, text=""}
+checked_edits	3	{start=711, end=716, text=""}
+checked_edits	4	{start=769, end=775, text="{ const result ="}
+checked_edits	5	{start=785, end=785, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (array-pop-proved-loop.kava, line 8)\"); return result; }"}
+checked_edits	6	{start=795, end=802, text=""}
+checked_edits	7	{start=818, end=818, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (array-pop-proved-loop.kava, line 15)\");"}
 body_wraps	0
 uses	18
 uses	0	{name="shrink", index=1, line=8, column=10, role=Bound, code=Ordinary}

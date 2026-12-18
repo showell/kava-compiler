@@ -1,2 +1,2 @@
-// refused: refused: `console.log` of an array (code 0, instruction 5)
+// refused: not compiled yet: an array written with no typed place (line 2, column 13)
 console.log([1, 2]);

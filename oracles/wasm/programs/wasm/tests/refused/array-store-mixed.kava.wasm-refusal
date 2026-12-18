@@ -1,2 +1,0 @@
-js-to-wasm: refused: `names` has no type kava proves: type it (`names: number[]`, or the type it holds) (line 2, column 7)
-[exit 1]

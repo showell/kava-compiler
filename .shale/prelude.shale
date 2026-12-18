@@ -67,7 +67,6 @@ function oracles_wasm() return "oracles/wasm" end
 function oracles_wasm_manifest() return "oracles/wasm/MANIFEST" end
 function oracles_wasm_census() return "oracles/wasm/census.txt" end
 function oracles_wasm_programs() return "oracles/wasm/programs" end
-function oracles_wasm_refusals() return "oracles/wasm/refusals.txt" end
 function oracles_wasm_runtime() return "oracles/wasm/runtime" end
 function oracles_wasm_runtime_oracle() return "oracles/wasm/runtime/oracle" end
 function oracles_wasm_runtime_text() return "oracles/wasm/runtime/oracle/runtime.txt" end

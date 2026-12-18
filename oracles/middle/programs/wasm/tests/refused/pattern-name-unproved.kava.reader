@@ -1,10 +1,10 @@
 kava-reader 1
 file	"pattern-name-unproved.kava"
 strip_edits	1
-strip_edits	0	{start=429, end=441, text=""}
+strip_edits	0	{start=190, end=202, text=""}
 checked_edits	2
-checked_edits	0	{start=429, end=441, text=""}
-checked_edits	1	{start=472, end=472, text=" if (!((Array.isArray(rows) && rows.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type rows: number[][] failed (pattern-name-unproved.kava, line 3)\");"}
+checked_edits	0	{start=190, end=202, text=""}
+checked_edits	1	{start=233, end=233, text=" if (!((Array.isArray(rows) && rows.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type rows: number[][] failed (pattern-name-unproved.kava, line 3)\");"}
 body_wraps	0
 uses	8
 uses	0	{name="rows", index=1, line=3, column=7, role=Bound, code=Ordinary}

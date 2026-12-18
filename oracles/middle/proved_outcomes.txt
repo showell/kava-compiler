@@ -1105,8 +1105,6 @@ oracles/middle/programs/kava/tests/wasm/boolean-locals.kava	reads
 oracles/middle/programs/kava/tests/wasm/boolean-printing.kava	reads
 oracles/middle/programs/kava/tests/wasm/branch-free.kava	reads
 oracles/middle/programs/kava/tests/wasm/calls.kava	reads
-oracles/middle/programs/kava/tests/wasm/class-fields.kava	reads
-oracles/middle/programs/kava/tests/wasm/classes.kava	reads
 oracles/middle/programs/kava/tests/wasm/constant-divisors.kava	reads
 oracles/middle/programs/kava/tests/wasm/div-rem-pairs.kava	reads
 oracles/middle/programs/kava/tests/wasm/fib-iterative.kava	reads
@@ -1241,6 +1239,7 @@ oracles/middle/programs/wasm/tests/integer-wrap.kava	reads
 oracles/middle/programs/wasm/tests/loop-invariant.kava	reads
 oracles/middle/programs/wasm/tests/math-edges.kava	reads
 oracles/middle/programs/wasm/tests/nested-loops.kava	reads
+oracles/middle/programs/wasm/tests/new-map.kava	reads
 oracles/middle/programs/wasm/tests/number-sweep.kava	reads
 oracles/middle/programs/wasm/tests/number-text-joined.kava	reads
 oracles/middle/programs/wasm/tests/number-text.kava	reads
@@ -1273,13 +1272,14 @@ oracles/middle/programs/wasm/tests/refused/array-store-mixed.kava	reads
 oracles/middle/programs/wasm/tests/refused/bitwise-string.kava	reads
 oracles/middle/programs/wasm/tests/refused/boolean-mixed.kava	reads
 oracles/middle/programs/wasm/tests/refused/class-extends.kava	reads
+oracles/middle/programs/wasm/tests/refused/class-fields.kava	reads
+oracles/middle/programs/wasm/tests/refused/classes.kava	reads
 oracles/middle/programs/wasm/tests/refused/closure.kava	reads
 oracles/middle/programs/wasm/tests/refused/constant-before-set.kava	reads
 oracles/middle/programs/wasm/tests/refused/constant-changed.kava	reads
 oracles/middle/programs/wasm/tests/refused/loop-bound-number-length.kava	refused alike
 oracles/middle/programs/wasm/tests/refused/math-random.kava	reads
 oracles/middle/programs/wasm/tests/refused/named-function-expression.kava	refused alike
-oracles/middle/programs/wasm/tests/refused/new-map.kava	reads
 oracles/middle/programs/wasm/tests/refused/object-computed-key.kava	reads
 oracles/middle/programs/wasm/tests/refused/object-field-mixed.kava	reads
 oracles/middle/programs/wasm/tests/refused/object-key-added.kava	reads

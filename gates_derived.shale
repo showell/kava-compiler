@@ -9,8 +9,7 @@
 -- program, where a new pin adds its own line:
 --
 -- - the programs run: the `.wasm-run` files under oracles/wasm/programs
---   (checks/one_copy.ml holds that every wasm test has its .wasm-run or
---   its .wasm-refusal);
+--   (checks/one_copy.ml holds that every wasm test is held by some layer);
 -- - the programs wasm refuses "not compiled yet": oracles/wasm/lowering_refused.txt;
 -- - the programs x86 compiles: oracles/wasm/x86_compiled.txt;
 -- - each program's traps: oracles/wasm/census.txt.

@@ -35,7 +35,7 @@ printers the compares use), and `oracle_print files <program>` lists the
 kinds: `write`, `none` (no such file for this program), and `unprinted`,
 a kind with no printer, edited by hand: `.checked.js` and
 `.checked.refusal` (no checked mode yet), the VM's runs, a `.wasm-run`
-(node's, over the program's strip), a `.wasm-refusal`, and a
+(node's, over the program's strip), and a
 `.wasm-counted` (from the counted compare's DIFFER line). A strip or
 `.proved` refusal at the cost check or the contracts (U6, U7), which the
 compiler doesn't have yet, is held as a later layer's.
@@ -95,8 +95,8 @@ by both backends' compares.
 
 - `wasm/programs/`: the programs (each typed one beside its untyped
   original, kept for its `// arguments:` line), the trap programs, the
-  refused ones, the races at small sizes, and the canvas modules. Beside
-  each: `.wasm-refusal`; `.wasm-run`, what it printed, then `[exit <n>]` (a
+  races at small sizes, and the canvas modules. Beside each: `.wasm-run`,
+  what it printed, then `[exit <n>]` (a
   run of `wasm/tests/` is node's lines running its strip, `commands/kava_strip`,
   with its arguments: `// arguments: a b`, or `// arguments-json: [...]`; a
   trap's message follows them, checks/trap_texts_in_checked.ml holds it);
@@ -106,6 +106,10 @@ by both backends' compares.
   (`// export-calls-json:`), which checks/wasm_pages.mjs drives against node.
   A `.wasm-pages` beside a program holds its memory's pages after the run at
   or below it.
+- A program wasm refuses lives in `test_programs/wasm/tests/refused/` and
+  has no wasm output: its first line states kava's outcome (`// refused: not
+  compiled yet: <what> (line <n>, column <n>)`, or `// refused: kava:
+  <why>`), which checks/compare_wasm_programs.ml holds.
 - `wasm/MANIFEST`: each race and canvas module, with its keep set.
 - `wasm/runtime/oracle/runtime.txt` (`wasm-runtime 2`): the runtime block
   every module links in (scripts/wasm_runtime_compare.shale). Every block
@@ -119,8 +123,8 @@ by both backends' compares.
   trap count, so a trap the lowering drops can't pass as a faster module.
   Checked: a check that can fire, written at its operation; kept: a trap
   that can't fire on its proved kind.
-- `wasm/lowering_refused.txt`, `wasm/x86_compiled.txt`, `wasm/refusals.txt`:
-  each program's outcome (refused by wasm's lowering, compiled by x86's,
-  a refused program's outcome), held byte for byte; gates_derived.shale
+- `wasm/lowering_refused.txt`, `wasm/x86_compiled.txt`: each program's
+  outcome (refused by wasm's lowering, compiled by x86's), held byte for
+  byte; gates_derived.shale
   counts the RUNS and CENSUS lines from them. A deliberate change takes the
   compare's new file.

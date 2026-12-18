@@ -163,6 +163,7 @@ oracles/wasm/programs/wasm/tests/math-constants-division.kava	13784 bytes, md5 d
 oracles/wasm/programs/wasm/tests/math-integers.kava	14701 bytes, md5 d25708c067c3831b6e674fcd79de3ea3
 oracles/wasm/programs/wasm/tests/math-round-edges.kava	14270 bytes, md5 8eea7034fb3ebaa194b87bf9f92feb16
 oracles/wasm/programs/wasm/tests/math-round-sweep.kava	26968 bytes, md5 53b7c02e5125ecc3797f4adae925c8a0
+oracles/wasm/programs/wasm/tests/new-map.kava	20517 bytes, md5 0ade1713bbc229411af37240aee71c99
 oracles/wasm/programs/wasm/tests/number-edges.kava	19710 bytes, md5 0325392446919cef6d69dd0e40e9abde
 oracles/wasm/programs/wasm/tests/number-stop-digits.kava	13806 bytes, md5 56c937467eac6f3fc6f009abb10ef950
 oracles/wasm/programs/wasm/tests/number-stop-exponent.kava	13790 bytes, md5 9daf27b6957d0e4f210024665f700419

@@ -1,4 +1,4 @@
-// refused: refused: `K` has no type kava proves: type it (`K: number`, or the type it holds) (line 5, column 7)
+// refused: not compiled yet: a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set (line 3, column 10)
 function f() {
   return K;
 }

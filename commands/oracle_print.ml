@@ -27,8 +27,7 @@ let wasm =
   { name = "wasm"; folders = [ "oracles/wasm/programs/" ]; program_suffix = ".kava"; printed = [ ".wasm-exports" ];
     unprinted =
       [ (".wasm-run", "node's run of the program (oracles/README.md), not the port's");
-        (".wasm-counted", "our module's count of instructions run, a golden held exactly (checks/wasm_counted.mjs); edited by hand from the compare's DIFFER line");
-        (".wasm-refusal", "the Roc's refusal, whose words are not ours; the port's outcome is a line of oracles/wasm/refusals.txt") ] }
+        (".wasm-counted", "our module's count of instructions run, a golden held exactly (checks/wasm_counted.mjs); edited by hand from the compare's DIFFER line") ] }
 
 let layer_kinds layer = Long_lists.append layer.printed (Long_lists.map fst layer.unprinted)
 
@@ -39,7 +38,7 @@ let accepted_paths =
 
 let is_program_stem path : bool =
   if String.starts_with ~prefix:"oracles/middle/programs/" path then Sys.file_exists (path ^ ".proved")
-  else if String.starts_with ~prefix:"oracles/wasm/" path then List.exists (fun suffix -> Sys.file_exists (path ^ suffix)) [ ".wasm-run"; ".wasm-refusal"; ".wasm-exports" ]
+  else if String.starts_with ~prefix:"oracles/wasm/" path then List.exists (fun suffix -> Sys.file_exists (path ^ suffix)) [ ".wasm-run"; ".wasm-exports" ]
   else if String.starts_with ~prefix:"oracles/front_end/inputs/" path then Sys.file_exists (path ^ ".tree")
   else if String.starts_with ~prefix:"oracles/vm/programs/" path then Sys.file_exists (path ^ ".out") || Sys.file_exists (path ^ ".log")
   else false

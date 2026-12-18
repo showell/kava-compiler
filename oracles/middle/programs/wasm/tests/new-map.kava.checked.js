@@ -1,12 +1,7 @@
-// A class with no methods: its instance's one field, set by its
-// constructor and read.
-class P {
-  x = 0;
-  constructor(x) { if (!($kava_is_i32(x))) $kava_fail("kava: type x: i32 failed (class-fields.kava, line 5)");
-    this.x = x;
-  }
-}
-console.log(new P(1).x);
+// A Map made by `new Map()`, typed by its declaration, set and sized.
+const m = new Map(); if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === "string" && typeof $kava_value_1 === "number")))) $kava_fail("kava: type m: Map<string, number> failed (new-map.kava, line 2)");
+m.set("a", 1);
+console.log(m.size);
 function $kava_fail(message) {
   throw new Error(message);
 }

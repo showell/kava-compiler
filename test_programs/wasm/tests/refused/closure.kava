@@ -1,4 +1,4 @@
-// refused: refused: `count` has no type kava proves: type it (`count: number`, or the type it holds) (line 2, column 5)
+// refused: not compiled yet: a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set (line 2, column 5)
 let count = 0;
 function bump() {
   count += 1;

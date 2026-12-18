@@ -1,2 +1,0 @@
-js-to-wasm: refused: `new Map`: a Map isn't compiled yet (line 2, column 32)
-[exit 1]

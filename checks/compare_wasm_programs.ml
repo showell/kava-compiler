@@ -282,38 +282,29 @@ let () =
         incr census_differ;
         Printf.printf "DIFFER oracles/wasm/modules.txt: this run's modules (%s) are not the held ones\n" (Filename.concat output "modules.txt")
       end;
-      let refusal_lines = Buffer.create 4096 in
-      let lowering_refused = ref 0 and kava_refused_too = ref 0 and compiled_too = ref 0 in
+      let refused_folder = Filename.concat (Filename.dirname (Filename.dirname oracles)) "test_programs/wasm/tests/refused" in
+      let refused_programs = if Sys.file_exists refused_folder then Corpus.files_under ~suffix:".kava" refused_folder else [] in
+      let as_stated = ref 0 in
       List.iter
-        (fun oracle ->
-          let source = Filename.chop_suffix oracle ".wasm-refusal" in
-          let text = Corpus.read_source source in
+        (fun source ->
+          let text = In_channel.with_open_bin source In_channel.input_all in
+          let stated = match String.index_opt text '\n' with Some i -> String.sub text 0 i | None -> text in
           let outcome =
             match Wasm_lowering.Program_module.compiled ~file:(Filename.basename source) ~exports:[] ~keep:[] ~free_body:Listing text with
-            | exception (Failure why | Invalid_argument why) ->
-                incr kava_bugs;
-                Printf.printf "DIFFER %s: %s\n" source why;
-                "crashed: " ^ why
-            | Compiled _ -> incr compiled_too; "compiled"
-            | Kava_refused why -> incr kava_refused_too; "kava refused: " ^ why
-            | Lowering_refused refusal -> incr lowering_refused; Wasm_lowering.Lower_refusals.text refusal
+            | exception (Failure why | Invalid_argument why) -> incr kava_bugs; "crashed: " ^ why
+            | Compiled _ -> "compiled"
+            | Kava_refused why -> "kava: " ^ why
+            | Lowering_refused r ->
+                let place = match r.position with Some p -> Printf.sprintf " (line %d, column %d)" p.line p.column | None -> "" in
+                (match r.kind with Lowering_gap -> "not compiled yet: " | Page_contract -> "breaks the page contract: ") ^ r.what ^ place
           in
-          Buffer.add_string refusal_lines (Printf.sprintf "%s\t%s\n" source outcome))
-        (Corpus.files_under ~suffix:".wasm-refusal" (Filename.concat oracles "programs"));
-      let refusals_text = Buffer.contents refusal_lines in
-      Out_channel.with_open_bin (Filename.concat output "refusals.txt") (fun c -> output_string c refusals_text);
-      let held_refusals = Filename.concat oracles "refusals.txt" in
-      let held_text = if Sys.file_exists held_refusals then In_channel.with_open_bin held_refusals In_channel.input_all else "" in
-      if held_text <> refusals_text then begin
-        incr census_differ;
-        Printf.printf "DIFFER oracles/wasm/refusals.txt: this run's (%s) is not the held one\n" (Filename.concat output "refusals.txt")
-      end;
-      let nonblank t = List.filter (fun l -> l <> "") (String.split_on_char '\n' t) in
-      let held_lines = nonblank held_text in
-      let now_lines = nonblank refusals_text in
-      let as_held = List.length (List.filter (fun l -> List.mem l held_lines) now_lines) in
-      Printf.printf "REFUSALS: %d of %d programs the Roc refuses have their held outcome (%d refused not compiled yet, %d refused by kava, %d compiled)\n"
-        as_held (List.length now_lines) !lowering_refused !kava_refused_too !compiled_too;
+          if String.equal stated ("// refused: " ^ outcome) then incr as_stated
+          else begin
+            incr census_differ;
+            Printf.printf "DIFFER %s: its first line states %S, and kava's outcome is %S\n" source stated outcome
+          end)
+        refused_programs;
+      Printf.printf "REFUSALS: %d of %d programs refused as their first line states\n" !as_stated (List.length refused_programs);
       Printf.printf "TRAPS: %d of %d recorded; %d checked, %d kept; 0 moved, %d elided\n" (!total.checked + !total.kept + !total.elided)
         !expected_traps !total.checked !total.kept !total.elided;
       let exports_equal = ref 0 in

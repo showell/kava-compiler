@@ -1,18 +1,18 @@
-// Classes: instances of a known shape, a constructor setting fields from
-// its parameters and literals, methods called directly, `this` read and
+// refused: not compiled yet: a function value (closures come later) (line 24, column 3)
+// Classes: instances of a known shape, a constructor setting fields from its parameters and literals, methods called directly, `this` read and
 // written, a method's boolean and number results, instances through
 // functions and in variables, and more fields than an object's first
 // entries hold.
 
 class Account {
-                    
-                   
-                    
-                       
-                    
-                        
+  name = "";
+  balance = 0;
+  deposits = 0;
+  withdrawals = 0;
+  declined = 0;
+  open = false;
 
-  constructor(name        , balance     ) {
+  constructor(name, balance) {
     this.name = name;
     this.balance = balance;
     this.deposits = 0;
@@ -21,12 +21,12 @@ class Account {
     this.open = true;
   }
 
-  deposit(amount     )       {
+  deposit(amount) {
     this.balance += amount;
     this.deposits += 1;
   }
 
-  withdraw(amount     )          {
+  withdraw(amount) {
     if (amount > this.balance) {
       this.declined += 1;
       return false;
@@ -36,25 +36,25 @@ class Account {
     return true;
   }
 
-  label()         {
+  label() {
     return this.name + ": " + this.balance;
   }
 }
 
 class Counter {
-                 
+  count = 0;
 
-  constructor(start     ) {
+  constructor(start) {
     this.count = start;
   }
 
-  next()      {
+  next() {
     this.count = (this.count * 48271) % 2147483647;
     return this.count;
   }
 }
 
-function moved(from         , to         , amount     )          {
+function moved(from, to, amount) {
   if (from !== to && from.withdraw(amount)) {
     to.deposit(amount);
     return true;
@@ -63,15 +63,15 @@ function moved(from         , to         , amount     )          {
 }
 
 function main() {
-  const a          = new Account("alice", 100);
-  const b          = new Account("bob", 5);
+  const a = new Account("alice", 100);
+  const b = new Account("bob", 5);
   console.log(a.label(), b.label());
   console.log(moved(a, b, 30), moved(b, a, 500), moved(a, a, 1));
   console.log(a.label(), b.label());
   console.log(a.deposits, a.withdrawals, a.declined, b.deposits, b.declined, a.open);
-  const c          = new Counter(7);
-  let total      = 0;
-  for (let i      = 0; i < 5; i++) total = (total + c.next()) % 1000003;
+  const c = new Counter(7);
+  let total = 0;
+  for (let i = 0; i < 5; i++) total = (total + c.next()) % 1000003;
   console.log(c.count, total);
   console.log(a === b, a === a);
 }

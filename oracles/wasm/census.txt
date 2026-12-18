@@ -163,6 +163,7 @@ oracles/wasm/programs/wasm/tests/math-constants-division.kava	3 traps: 1 checked
 oracles/wasm/programs/wasm/tests/math-integers.kava	7 traps: 5 checked, 1 kept, 1 elided
 oracles/wasm/programs/wasm/tests/math-round-edges.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/math-round-sweep.kava	0 traps: 0 checked, 0 kept, 0 elided
+oracles/wasm/programs/wasm/tests/new-map.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/number-edges.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/number-stop-digits.kava	0 traps: 0 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/number-stop-exponent.kava	0 traps: 0 checked, 0 kept, 0 elided

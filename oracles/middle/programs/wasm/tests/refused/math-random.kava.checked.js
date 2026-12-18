@@ -1,2 +1,2 @@
-// refused: refused: the method `Math.random` (code 0, instruction 3)
+// refused: not compiled yet: `Math.random` (line 2, column 24)
 console.log(Math.random());

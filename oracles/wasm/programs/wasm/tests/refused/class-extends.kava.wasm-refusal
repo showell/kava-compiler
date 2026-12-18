@@ -1,2 +1,0 @@
-js-to-wasm: refused: `P`'s parameters have no type: type each (`n: number`, or the type it holds) (line 2, column 1)
-[exit 1]

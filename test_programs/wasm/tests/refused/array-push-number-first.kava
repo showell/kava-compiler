@@ -1,4 +1,4 @@
-// refused: refused: a `push`: a number put in an array that another push or store puts strings in, and an array's items are of one kind (code 0, instruction 5)
+// refused: not compiled yet: `mixed` has no type kava proves: type it (`mixed: T[]`, T the type its items hold) (line 4, column 7)
 // An untyped empty array given a number and then a string: the refusal
 // names both kinds and claims no order.
 const mixed = [];

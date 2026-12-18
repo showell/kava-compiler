@@ -1,3 +1,3 @@
-// refused: refused: `a` has no type kava proves: type it (`a: number[]`, or the type it holds) (line 2, column 7)
+// refused: not compiled yet: an array written with no typed place (line 2, column 11)
 const a = [1, 2];
 console.log(`${a}`);

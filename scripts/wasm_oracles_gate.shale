@@ -10,13 +10,13 @@
 -- one `ok   3 wasm ...` line a check:
 --
 -- - outputs: every `.kava` input under it (a program with a wasm output)
---   has exactly one of `.wasm-run` and `.wasm-refusal`, but a canvas
---   module, which has its `.wasm-exports` and a `.wasm-run` when it is run;
+--   has its `.wasm-run`, but a canvas module, which has its `.wasm-exports`
+--   and a `.wasm-run` when it is run;
 --   a `.wasm-counted` is beside a run that exits 0, never another, and a
 --   `.wasm-pages` beside a run; nothing else is there;
--- - refusals and traps: each wasm/tests/refused program's `.wasm-refusal`
---   ends `js-to-wasm: ` and its first line's `// refused: <text>`, exit 1;
---   each trap program's `.wasm-run` holds its `// trap: <text>`, exit 1;
+-- - traps: each trap program's `.wasm-run` holds its `// trap: <text>`,
+--   exit 1 (a refused program's first line states kava's outcome, which
+--   checks/compare_wasm_programs.ml holds);
 -- - races and canvas: each MANIFEST `race-input` and `canvas-module` line names an input
 --   with its oracles, and they are all there are; a canvas module is run
 --   (a digest) or not (its boundary alone) as its line says;
@@ -52,12 +52,12 @@ function exit_of(path)
 end
 
 -- Each program of the layer by its outputs' stem: a `.kava` path with a
--- .wasm-run, a .wasm-refusal or a .wasm-exports beside it (its source is the
+-- .wasm-run or a .wasm-exports beside it (its source is the
 -- corpus's one copy, corpus_source).
 function wasm_stems(files)
   local stems = {}
   for p in keys(files) do
-    for suffix in {".wasm-run", ".wasm-refusal", ".wasm-exports"} do
+    for suffix in {".wasm-run", ".wasm-exports"} do
       if ends_with(p, ".kava" .. suffix) then stems[sub(p, 1, #p - #suffix)] = true end
     end
   end
@@ -74,20 +74,13 @@ function check_counts()
       owned[p] = true
       inputs = inputs + 1
       local run_at = p .. ".wasm-run"
-      local refusal_at = p .. ".wasm-refusal"
       local exports_at = p .. ".wasm-exports"
-      local there = 0
-      for o in {run_at, refusal_at} do if has_key(files, o) then there = there + 1 end end
       local is_canvas = starts_with(p, PROGRAMS .. "/canvas/")
       if is_canvas ~= has_key(files, exports_at) then fail(WHO .. ": 3 wasm counts: " .. p .. ": a canvas module has its .wasm-exports, and only a canvas module") end
-      if is_canvas and has_key(files, refusal_at) then fail(WHO .. ": 3 wasm counts: the canvas module " .. p .. " has a .wasm-refusal") end
-      if not is_canvas and there ~= 1 then fail(WHO .. ": 3 wasm counts: " .. p .. " has " .. there .. " of .wasm-run and .wasm-refusal, not one") end
       if is_canvas then
         owned[exports_at] = true
       end
-      if has_key(files, refusal_at) then
-        owned[refusal_at] = true
-      elseif has_key(files, run_at) then
+      if has_key(files, run_at) then
         owned[run_at] = true
         if has_key(files, p .. ".wasm-pages") then owned[p .. ".wasm-pages"] = true end
         local counted_at = p .. ".wasm-counted"
@@ -114,19 +107,8 @@ function stated(path, mark)
   return sub(first, #mark + 1)
 end
 
-function check_refusals()
+function check_traps()
   local wrong = {}
-  local refused = {}
-  for o in sort(glob(PROGRAMS .. "/wasm/tests/refused/*.kava.wasm-refusal")) do push(refused, sub(o, 1, #o - #".wasm-refusal")) end
-  for p in refused do
-    local why = stated(corpus_source(SOURCES, p), "// refused: ")
-    local said = read_or(p .. ".wasm-refusal", "")
-    if why == nil then
-      push(wrong, p .. ": its first line states no refusal")
-    elseif not ends_with(said, "js-to-wasm: " .. why .. "\n[exit 1]\n") then
-      push(wrong, p .. ".wasm-refusal is not `js-to-wasm: " .. why .. "` and exit 1")
-    end
-  end
   local traps = {}
   for o in sort(glob(PROGRAMS .. "/wasm/tests/traps/*.kava.wasm-run")) do push(traps, sub(o, 1, #o - #".wasm-run")) end
   for p in traps do
@@ -138,12 +120,12 @@ function check_refusals()
       push(wrong, p .. ".wasm-run does not hold `" .. why .. "` with exit 1")
     end
   end
-  if #refused == 0 or #traps == 0 then fail(WHO .. ": 3 wasm refusals: no refused program or no trap program under " .. PROGRAMS) end
+  if #traps == 0 then fail(WHO .. ": 3 wasm traps: no trap program under " .. PROGRAMS) end
   if #wrong > 0 then
     for w in take(wrong, 10) do print(w) end
-    fail(WHO .. ": 3 wasm refusals: " .. #wrong .. " oracles are not their program's stated refusal or trap")
+    fail(WHO .. ": 3 wasm traps: " .. #wrong .. " oracles are not their program's stated trap")
   end
-  print("ok   3 wasm refusals: " .. #refused .. " refused programs and " .. #traps .. " traps, each oracle its first line's refusal or trap")
+  print("ok   3 wasm traps: " .. #traps .. " trap programs, each run its first line's trap")
   return nil
 end
 
@@ -202,6 +184,6 @@ function check_golden()
 end
 
 check_counts()
-check_refusals()
+check_traps()
 check_races_and_canvas()
 check_golden()

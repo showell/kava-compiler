@@ -1,4 +1,4 @@
-// refused: refused: `flag` has no type kava proves: type it (`flag: number`, or the type it holds) (line 2, column 5)
+// refused: not compiled yet: a value that is not a number, an integer, a boolean, a string, an array, an object, a Map or a Set (line 2, column 5)
 let flag = true;
 flag = 1;
 console.log(flag);

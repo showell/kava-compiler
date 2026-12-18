@@ -1,7 +1,82 @@
-// refused: refused: `new Map`: a Map isn't compiled yet (line 2, column 32)
-const m = new Map(); if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === "string" && typeof $kava_value_1 === "number")))) $kava_fail("kava: type m: Map<string, number> failed (new-map.kava, line 2)");
-m.set("a", 1);
-console.log(m.size);
+// refused: not compiled yet: a function value (closures come later) (line 24, column 3)
+// Classes: instances of a known shape, a constructor setting fields from its parameters and literals, methods called directly, `this` read and
+// written, a method's boolean and number results, instances through
+// functions and in variables, and more fields than an object's first
+// entries hold.
+
+class Account {
+  name = "";
+  balance = 0;
+  deposits = 0;
+  withdrawals = 0;
+  declined = 0;
+  open = false;
+
+  constructor(name, balance) { if (!(typeof name === "string")) $kava_fail("kava: type name: string failed (classes.kava, line 15)"); if (!($kava_is_i32(balance))) $kava_fail("kava: type balance: i32 failed (classes.kava, line 15)");
+    this.name = name;
+    this.balance = balance;
+    this.deposits = 0;
+    this.withdrawals = 0;
+    this.declined = 0;
+    this.open = true;
+  }
+
+  deposit(amount) { if (!($kava_is_i32(amount))) $kava_fail("kava: type amount: i32 failed (classes.kava, line 24)");
+    this.balance = $kava_i32(this.balance + ( amount), "`+=`", "classes.kava, line 25, column 18");
+    this.deposits = $kava_i32(this.deposits + ( 1), "`+=`", "classes.kava, line 26, column 19");
+  }
+
+  withdraw(amount) { if (!($kava_is_i32(amount))) $kava_fail("kava: type amount: i32 failed (classes.kava, line 29)");
+    if (amount > this.balance) {
+      this.declined = $kava_i32(this.declined + ( 1), "`+=`", "classes.kava, line 31, column 21");
+      { const result = false; if (!(typeof result === "boolean")) $kava_fail("kava: type result: boolean failed (classes.kava, line 29)"); return result; }
+    }
+    this.balance = $kava_i32(this.balance - ( amount), "`-=`", "classes.kava, line 34, column 18");
+    this.withdrawals = $kava_i32(this.withdrawals + ( 1), "`+=`", "classes.kava, line 35, column 22");
+    { const result = true; if (!(typeof result === "boolean")) $kava_fail("kava: type result: boolean failed (classes.kava, line 29)"); return result; }
+  }
+
+  label() {
+    { const result = this.name + ": " + this.balance; if (!(typeof result === "string")) $kava_fail("kava: type result: string failed (classes.kava, line 39)"); return result; }
+  }
+}
+
+class Counter {
+  count = 0;
+
+  constructor(start) { if (!($kava_is_i64(start))) $kava_fail("kava: type start: i64 failed (classes.kava, line 47)");
+    this.count = start;
+  }
+
+  next() {
+    this.count = $kava_rem_i64(($kava_i64(this.count * 48271, "`*`", "classes.kava, line 52, column 30")) , 2147483647, "`%`", "classes.kava, line 52, column 39");
+    { const result = this.count; if (!($kava_is_i64(result))) $kava_fail("kava: type result: i64 failed (classes.kava, line 51)"); return result; }
+  }
+}
+
+function moved(from, to, amount) {
+  if (from !== to && from.withdraw(amount)) {
+    to.deposit(amount);
+    { const result = true; if (!(typeof result === "boolean")) $kava_fail("kava: type result: boolean failed (classes.kava, line 57)"); return result; }
+  }
+  { const result = false; if (!(typeof result === "boolean")) $kava_fail("kava: type result: boolean failed (classes.kava, line 57)"); return result; }
+}
+
+function main() {
+  const a = new Account("alice", 100); if (!(a instanceof Account)) $kava_fail("kava: type a: Account failed (classes.kava, line 66)");
+  const b = new Account("bob", 5); if (!(b instanceof Account)) $kava_fail("kava: type b: Account failed (classes.kava, line 67)");
+  console.log(a.label(), b.label());
+  console.log($kava_edge_moved(moved)(a, b, 30), $kava_edge_moved(moved)(b, a, 500), $kava_edge_moved(moved)(a, a, 1));
+  console.log(a.label(), b.label());
+  console.log(a.deposits, a.withdrawals, a.declined, b.deposits, b.declined, a.open);
+  const c = new Counter(7); if (!(c instanceof Counter)) $kava_fail("kava: type c: Counter failed (classes.kava, line 72)");
+  let total = 0; if (!($kava_is_i64(total))) $kava_fail("kava: type total: i64 failed (classes.kava, line 73)");
+  for (let i = 0; i < 5; (i = $kava_i32(i + 1, "`++`", "classes.kava, line 74, column 32"), i - 1)) total = $kava_rem_i64(($kava_i64(total + c.next(), "`+`", "classes.kava, line 74, column 51")) , 1000003, "`%`", "classes.kava, line 74, column 63");
+  console.log(c.count, total);
+  console.log(a === b, a === a);
+}
+
+main();
 function $kava_fail(message) {
   throw new Error(message);
 }
@@ -148,4 +223,7 @@ function $kava_held(v, what, place) {
 function $kava_to_i64(v, place) {
   if (Number.isSafeInteger(v)) return v + 0;
   $kava_trap("toI64 of " + v + " traps: no i64 holds it", place);
+}
+function $kava_edge_moved(f) {
+  return (...$kava_a) => { if (!($kava_a[0] instanceof Account)) $kava_fail("kava: type from: Account failed (classes.kava, line 57)"); if (!($kava_a[1] instanceof Account)) $kava_fail("kava: type to: Account failed (classes.kava, line 57)"); if (!($kava_is_i32($kava_a[2]))) $kava_fail("kava: type amount: i32 failed (classes.kava, line 57)"); return f(...$kava_a); };
 }
