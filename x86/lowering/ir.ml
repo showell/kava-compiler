@@ -33,14 +33,16 @@ let item_width = function Word -> 8 | Byte -> 1
 
 type check =
   | Converted_outside of { value : integer; integer_type : Kava_integers.integer_type }
+  | Converted_number_outside of { value : double; truncated : integer; integer_type : Kava_integers.integer_type }
   | Item_outside of { index : integer; array : reference; stored : bool }
   | Outside of integer * Kava_integers.integer_type
   | Product_outside of { product : integer; left : integer; right : source }
   | Zero of integer
 
-type stub = { stub : int; message : string; value_after : string option; trap : Trap.t; writes : int }
+type stub = { stub : int; message : string; value_after : string option; prints_number : bool; trap : Trap.t; writes : int }
 
-let check_writes (check : check) : int = match check with Product_outside _ -> 2 | Outside _ | Zero _ | Item_outside _ | Converted_outside _ -> 1
+let check_writes (check : check) : int =
+  match check with Product_outside _ | Converted_number_outside _ -> 2 | Outside _ | Zero _ | Item_outside _ | Converted_outside _ -> 1
 
 type register_class = Integer_class | Boolean_class | Reference_class | Double_class
 
@@ -184,7 +186,8 @@ let boolean_equal t a b = let d = fresh t in add t (Boolean_equal (d, a, b)); d
 let boolean_select t test ~yes ~no = let d = fresh t in add t (Boolean_select { destination = d; test; yes; no }); d
 
 let stub_made ?value_after t trap message check =
-  let stub = { stub = t.next_stub; message; value_after; trap; writes = check_writes check } in
+  let prints_number = (match check with Converted_number_outside _ -> true | _ -> false) in
+  let stub = { stub = t.next_stub; message; value_after; prints_number; trap; writes = check_writes check } in
   t.next_stub <- t.next_stub + 1;
   t.stubs <- stub :: t.stubs;
   stub
@@ -199,6 +202,15 @@ let converted_branch t census trap ~before ~after value integer_type =
   let check = Converted_outside { value; integer_type } in
   let stub = stub_made ~value_after:after t trap before check in
   add t (Trap_if (check, stub))
+
+let converted_number t census trap ~before ~after value integer_type =
+  Trap_census.recorded census trap Trap_census.Checked;
+  let truncated = fresh t in
+  add t (Integer_of_double (truncated, value));
+  let check = Converted_number_outside { value; truncated; integer_type } in
+  let stub = stub_made ~value_after:after t trap before check in
+  add t (Trap_if (check, stub));
+  truncated
 
 let quotient ?into t ~floored a b = let d = destination t into in add t (Quotient { destination = d; dividend = a; divisor = b; floored }); d
 

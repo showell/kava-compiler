@@ -237,6 +237,32 @@ let trap_value =
       exited 1l;
     ]
 
+(* rt.trap_string: a number's conversion trap, its value's text printed
+   (Trap_texts' Conversion_message; the stub made the text by
+   rt.number_text): the buffer flushed, then to file 2 the rdx bytes at rsi,
+   the string at rdi's bytes, the r9 bytes at r8; exit 1. *)
+let trap_string =
+  List.concat_map Fun.id
+    [
+      Assembly.
+        [
+          Function "rt.trap_string";
+          i (Mov_rr (R10, Rdi));
+          i (Call "rt.flush");
+          i (Mov_r32_imm (Rdi, 2l));
+          i (Call "rt.write_all");
+          i (Lea (Rsi, at ~displacement:16l R10));
+          i (Load (Rdx, at ~displacement:8l R10));
+          i (Mov_r32_imm (Rdi, 2l));
+          i (Call "rt.write_all");
+          i (Mov_rr (Rsi, R8));
+          i (Mov_rr (Rdx, R9));
+          i (Mov_r32_imm (Rdi, 2l));
+          i (Call "rt.write_all");
+        ];
+      exited 1l;
+    ]
+
 (* rt.number_of_text: Number(s) of the string at rdi by the scoped grammar
    both backends read (wasm's Arguments_runtime): JavaScript's whitespace
    (a space, a tab to a carriage return) around; empty, 0; a sign; then 1
@@ -1191,7 +1217,7 @@ let routines ?(heap_cap = heap_cap) () =
     [
       write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
       copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; utf8_step; c_string; arguments;
-      trap_value; number_of_text; slice;
+      trap_value; trap_string; number_of_text; slice;
       out_of_memory;
     ]
 

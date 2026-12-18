@@ -75,6 +75,7 @@ val item_width : item_layout -> int
 (* A check's condition, true when the trap fires. *)
 type check =
   | Converted_outside of { value : integer; integer_type : Kava_integers.integer_type }  (* toI32's or toI64's value past its type's range; its stub prints the value *)
+  | Converted_number_outside of { value : double; truncated : integer; integer_type : Kava_integers.integer_type }  (* toI32's or toI64's number: not the truncated integer's double (a fraction), or that integer past the type's range (NaN and the infinities too); its stub prints the number's text *)
   | Item_outside of { index : integer; array : reference; stored : bool }  (* the index unsigned at or past the array's length (a read's), or past it (a store's: at it appends) *)
   | Outside of integer * Kava_integers.integer_type  (* the value past its type's range *)
   | Product_outside of { product : integer; left : integer; right : source }  (* product = left * right (i64): the machine's overflow or the range *)
@@ -87,7 +88,7 @@ type check =
    exactly its branches (the x23 review's F5, the x24 review's F3): a
    copy's or a second test's check that loses its branch, or a product's
    that loses one of its two, leaves its stub short. *)
-type stub = { stub : int; message : string; value_after : string option; trap : Trap.t; writes : int }  (* value_after: a conversion's stub prints [message], the value, then this *)
+type stub = { stub : int; message : string; value_after : string option; prints_number : bool; trap : Trap.t; writes : int }  (* value_after: a conversion's stub prints [message], the value, then this; prints_number: the value a number (its text by rt.number_text), else an integer *)
 
 (* The branches a check writes to its stub, Select's to emit: a product's
    two (the machine's overflow, `jo`, and the range test), every other
@@ -246,6 +247,13 @@ val low_word : t -> integer -> integer
 (* [check]'s branch to [trap]'s stub printing [message], the trap recorded
    Checked: the one place a check is recorded (the header). *)
 val trap_branch : t -> Trap_census.census -> Trap.t -> message:string -> check -> unit
+
+(* toI32's or toI64's check of the number [value]: truncated, the check's
+   two branches (its double is not the value's: a fraction; the integer
+   past [integer_type]'s range: NaN and the infinities truncate to 2^63's
+   bits, past both), its trap recorded Checked; its
+   stub prints [before], the number's text, [after]. The truncated integer. *)
+val converted_number : t -> Trap_census.census -> Trap.t -> before:string -> after:string -> double -> Kava_integers.integer_type -> integer
 
 (* toI32's or toI64's check of [value] against [integer_type]'s range, its
    trap recorded Checked; its stub prints [before], the value, [after]

@@ -140,6 +140,28 @@ let () =
     (ran "let g: number = 0.5;\nfunction bump(x: number): number { g = g + x; return g; }\nfunction many(a: number, b: number, c: number, d: number, e: number, f: number, h: number, i: number): number {\n  return a + 2 * b + 3 * c + 4 * d + 5 * e + 6 * f + 7 * h + 8 * i;\n}\nfunction fact(n: number): number { return n <= 1 ? 1 : n * fact(n - 1); }\nlet v0: number = 1.5; let v1: number = 2.5; let v2: number = 3.5; let v3: number = 4.5;\nlet v4: number = 5.5; let v5: number = 6.5; let v6: number = 7.5; let v7: number = 8.5;\nlet v8: number = 9.5; let v9: number = 10.5; let v10: number = 11.5; let v11: number = 12.5;\nlet v12: number = 13.5; let v13: number = 14.5; let v14: number = 15.5; let v15: number = 16.5;\nlet v16: number = 17.5;\nconst before: number = bump(1);\nconst total: number = v0 + v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 + v9 + v10 + v11 + v12 + v13 + v14 + v15 + v16;\nconsole.log(total === 161.5, before === 1.5, g === 1.5);\nlet acc: number = 0;\nfor (let i: i32 = 0; i < 10; i++) {\n  acc = acc + bump(0.25) * v16 - v0;\n}\nconsole.log(acc > 0, g === 4, acc === 10 * 0 + 0 || acc > 0);\nconsole.log(many(1, 2, 3, 4, 5, 6, 7, 8) === 204, many(v0, v1, v2, v3, v4, v5, v6, v7) === 1 * 1.5 + 2 * 2.5 + 3 * 3.5 + 4 * 4.5 + 5 * 5.5 + 6 * 6.5 + 7 * 7.5 + 8 * 8.5);\nconsole.log(fact(20) === 2432902008176640000, fact(171) === Infinity);\n")
     "true true true\ntrue true true\ntrue true\ntrue true\n[exit 0]"
 
+
+(* toI32 and toI64 of a number (X3 step 7): truncated and checked, two
+   branches to one stub (its double unequal: a fraction; past the type's
+   range, which NaN and the infinities are too, truncated to 2^63's bits),
+   the stub writing the number's text (rt.number_text, then
+   rt.trap_string); -0 gives 0. *)
+let () =
+  check "toI32 and toI64 of numbers that fit, -0 as 0"
+    (ran "const a: number = 3;\nconst b: number = -0;\nconst c: number = 2147483647;\nconst big: number = 9007199254740991;\nconsole.log(toI32(a), toI32(b), toI32(c), toI64(big), toI64(-big), toI32(a * 0.5 + 0.5));\n")
+    "3 0 2147483647 9007199254740991 -9007199254740991 2\n[exit 0]";
+  let trapped name x = ran (Printf.sprintf "const x: number = %s;\nconsole.log(%s(x));\n" x name) in
+  check "toI32 and toI64 of numbers no integer type holds: each trap writes the number's text"
+    (String.concat "|" [ trapped "toI32" "1.5"; trapped "toI32" "NaN"; trapped "toI32" "-2147483649"; trapped "toI32" "Infinity"; trapped "toI64" "9007199254740992"; trapped "toI64" "-1e300"; trapped "toI32" "2147483647.5" ])
+    (String.concat "|"
+       [ "kava: toI32 of 1.5 traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI32 of NaN traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI32 of -2147483649 traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI32 of Infinity traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI64 of 9007199254740992 traps: no i64 holds it (plant.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI64 of -1e+300 traps: no i64 holds it (plant.kava, line 2, column 13)\n[exit 1]";
+         "kava: toI32 of 2147483647.5 traps: no i32 holds it (plant.kava, line 2, column 13)\n[exit 1]" ])
+
 let () =
   check "every boolean producer, through === with true and false"
     (ran

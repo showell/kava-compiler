@@ -81,6 +81,10 @@ oracles/wasm/extra/trap-item-store-negative.kava
 oracles/wasm/extra/trap-item-store-strings.kava
 oracles/wasm/extra/trap-loop-span-past.kava
 oracles/wasm/extra/trap-math-abs-i32.kava
+oracles/wasm/extra/trap-to-i32-low.kava
+oracles/wasm/extra/trap-to-i32.kava
+oracles/wasm/extra/trap-to-i64-low.kava
+oracles/wasm/extra/trap-to-i64.kava
 oracles/wasm/extra/trap-unroll-zero-item.kava
 oracles/wasm/extra/widen-binary.kava
 oracles/wasm/extra/widen-declared-argument.kava
@@ -106,6 +110,7 @@ oracles/wasm/programs/kava/tests/wasm/fib-iterative.kava
 oracles/wasm/programs/kava/tests/wasm/fib-recursive.kava
 oracles/wasm/programs/kava/tests/wasm/header-reads.kava
 oracles/wasm/programs/kava/tests/wasm/hoisted-product-fits.kava
+oracles/wasm/programs/kava/tests/wasm/integer-checked.kava
 oracles/wasm/programs/kava/tests/wasm/integer-under-conversion.kava
 oracles/wasm/programs/kava/tests/wasm/loop-invariant.kava
 oracles/wasm/programs/kava/tests/wasm/nested-loops.kava
@@ -151,4 +156,5 @@ oracles/wasm/programs/wasm/tests/traps/store-literal.kava
 oracles/wasm/programs/wasm/tests/traps/store-outside.kava
 oracles/wasm/programs/wasm/tests/traps/store-ternary.kava
 oracles/wasm/programs/wasm/tests/traps/sum-under-conversion.kava
+oracles/wasm/programs/wasm/tests/traps/to-i32.kava
 oracles/wasm/programs/wasm/tests/traps/words-read-outside.kava

@@ -439,6 +439,29 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                          emit (instruction ~uses:[ t ] (fun m -> Alu_rr (Cmp, m t, range_span)));
                          emit (into_fixed Register.Rdi v);
                          emit (fixed (Jcc (A, target))))
+                | Converted_number_outside { value; truncated; integer_type } ->
+                    (* The truncated integer's double against the number (a
+                       fraction unequal), then the range, which NaN and the
+                       infinities fail too (cvttsd2si gives them 2^63's
+                       bits); each branch with the number's bits in rdi (a
+                       movq leaves the flags) for the stub to write. *)
+                    let v = Ir.double_number value and n = Ir.integer_number truncated in
+                    let back = double_temporary () and t = temporary () in
+                    emit (instruction ~uses:[ n ] ~defs:[ back ] (fun m -> Cvtsi2sd (m back, m n)));
+                    emit (instruction ~uses:[ back; v ] (fun m -> Float_rr (Ucomisd, m back, m v)));
+                    emit (into_fixed_word Register.Rdi v);
+                    emit (fixed (Jcc (Ne, target)));
+                    (match integer_type with
+                     | I32 ->
+                         emit (instruction ~uses:[ n ] ~defs:[ t ] (fun m -> Movsxd (m t, m n)));
+                         emit (instruction ~uses:[ t; n ] (fun m -> Alu_rr (Cmp, m t, m n)));
+                         emit (into_fixed_word Register.Rdi v);
+                         emit (fixed (Jcc (Ne, target)))
+                     | I64 ->
+                         emit (instruction ~uses:[ n ] ~defs:[ t ] (fun m -> Lea (m t, Memory { base = Some (m n); index = Some (range_offset, 1); displacement = 0l })));
+                         emit (instruction ~uses:[ t ] (fun m -> Alu_rr (Cmp, m t, range_span)));
+                         emit (into_fixed_word Register.Rdi v);
+                         emit (fixed (Jcc (A, target))))
                 | Item_outside { index; array; stored } ->
                     let i = Ir.integer_number index and a = Ir.reference_number array and t = temporary () in
                     emit (instruction ~uses:[ a ] ~defs:[ t ] (fun m -> Load (m t, X86_instr.at ~displacement:8l (m a))));
@@ -714,6 +737,22 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 Instruction (Lea (Register.Rsi, Rip_label message));
                 Instruction (Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s.message + 1)));
                 Instruction (Jmp "rt.trap");
+              ]
+        | Some after when s.prints_number ->
+            (* A number's conversion: its bits in rdi (its check moved them
+               there), its text made by rt.number_text, then written between
+               the message's two parts by rt.trap_string. *)
+            let before = text_label s.message and after_label = text_label (after ^ "\n") in
+            Assembly.
+              [
+                Label (stub_label s);
+                Instruction (Call Number_text.name);
+                Instruction (Mov_rr (Register.Rdi, Register.Rax));
+                Instruction (Lea (Register.Rsi, Rip_label before));
+                Instruction (Mov_r32_imm (Register.Rdx, Int32.of_int (String.length s.message)));
+                Instruction (Lea (Register.R8, Rip_label after_label));
+                Instruction (Mov_r32_imm (Register.R9, Int32.of_int (String.length after + 1)));
+                Instruction (Jmp "rt.trap_string");
               ]
         | Some after ->
             (* A conversion's stub: the value is in rdi (its check moved it

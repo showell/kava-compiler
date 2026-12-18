@@ -115,6 +115,7 @@ let executable ?heap_cap (program : Walk.program) ~(census : Trap_census.census)
   (* rt.number_text (Number_text's graph) and its table, when a part calls it. *)
   let calls_number_text (g : Ir.graph) : bool =
     List.exists (fun (b : Ir.block) -> List.exists (function Ir.Call { callee; _ } -> callee = Number_text.name | _ -> false) b.instructions) g.blocks
+    || List.exists (fun (s : Ir.stub) -> s.prints_number) g.stubs
   in
   let numbers_written : bool = calls_number_text program.entry || List.exists (fun (_, g) -> calls_number_text g) program.functions in
   let routine_graphs = if numbers_written then [ (Number_text.name, Number_text.graph ()) ] else [] in

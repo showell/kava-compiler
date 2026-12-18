@@ -593,7 +593,18 @@ let rec expression ctx (e : expression) : value =
               in
               Ir.converted_branch ctx.ir ctx.census trap ~before ~after v (if name = "toI32" then I32 else I64);
               Int v
-          | _ -> refuse ("a " ^ name ^ " of a number other than Number(s) (X3)") (Some at))
+          | _ when is_number facts a ->
+              (* A number: truncated, its check's branches (a fraction, NaN,
+                 an infinity, or past the type's range) to a stub printing
+                 its text. *)
+              let v = as_double ctx (expression ctx a) in
+              let before, after =
+                match ctx.census.messages trap with
+                | Trap_texts.Conversion_message { before; after } -> (before, after)
+                | _ -> kava_bug "a conversion trap with no conversion message"
+              in
+              Int (Ir.converted_number ctx.ir ctx.census trap ~before ~after v (if name = "toI32" then I32 else I64))
+          | _ -> refuse ("a " ^ name ^ " of something other than a number or an integer") (Some at))
       | None ->
           (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
            | Some trap -> Trap_census.kept ctx.census trap
