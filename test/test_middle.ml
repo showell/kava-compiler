@@ -2226,7 +2226,7 @@ let () =
     ("kava: type: `a + b` adds i64 and number, and " ^ Typing_texts.i64_to_number_why ^ ": convert one (`toNumber(a)`)");
   check "Beyond_roc: a listed program's oracle without the Roc's text fails as a stale entry"
     (match Beyond_roc.as_held ~path "kava: type: something else" with _ -> false | exception Failure _ -> true);
-  same_text "near miss: Beyond_roc: a program not listed keeps its oracle's text" (Beyond_roc.as_held ~path:"oracles/other.kava" roc) roc
+  same_text "near miss: Beyond_roc: a program not listed keeps its oracle's text" (Beyond_roc.as_held ~path:"kava/tests/not-listed.kava" roc) roc
 
 (* ---- Global loans (Steve, 2026-12-17): a top-level function's read of a top-level owned variable is a loan for the program's whole run; a handover of it is refused in every order of the lines, and reads, changes and a new value stay ---- *)
 

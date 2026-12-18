@@ -433,7 +433,7 @@ let () =
   (* q223: a top-level function reading an owned top-level binding is, to
      kava, a capture (Captured, at the function's place); the lowering reads
      the global in place, so the handover is met at the function. The
-     class's plant is oracles/wasm/extra/owned-global-read-by-function.kava. *)
+     class's plant is test_programs/wasm/plants/owned-global-read-by-function.kava. *)
   check_text "an owned top-level array read by a top-level function compiles (its Captured handover met at the function)"
     (refusal_of "own const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
   check_text "near miss: a plain top-level array read by a top-level function compiles, with no handover"
@@ -533,7 +533,7 @@ let () =
   (* The keep set (Lower_exports' contract): an array a page passes an
      export lives below its mark, so only a keep export, called in the
      frame whose memory the page keeps, may grow one; another frame's
-     growth of it is refused (oracles/wasm/extra/exports-arrays.kava runs
+     growth of it is refused (test_programs/wasm/plants/exports-arrays.kava runs
      the kept one). *)
   let made_and = Printf.sprintf "function made(n: i64): number[] { const a: number[] = []; for (let i: i64 = 0; i < n; i++) a.push(1); return a; }\n%s\nconsole.log(made(1).length);" in
   let extend = made_and "function extend(a: number[]): number { a.push(2); return toNumber(a.length); }" in
@@ -567,7 +567,7 @@ let () =
   (* The contract's runtime half: an item store appends at the length, which
      no fact bounds, so a page's store into an array a frame can't show it
      made keeps its in-place write and traps at its append
-     (oracles/wasm/extra/exports-page-append.kava runs both). *)
+     (test_programs/wasm/plants/exports-page-append.kava runs both). *)
   let idx = "const G: number[] = [1, 2, 3];\nfunction grow(t: number): number { G[G.length] = t; return toNumber(G.length); }\nfunction clobber(t: number): number { const xs: number[] = []; for (let i: number = 0; i < 512; i++) xs.push(t); return toNumber(xs.length); }\nfunction sum(t: number): number { let s: number = 0; for (const v of G) s += v; return s + t; }\nconsole.log(sum(0));" in
   check_text "the review's idx_page compiles, its store at G's length trapping at the append"
     (lowered_page ~exports:[ "grow"; "clobber"; "sum" ] idx ^ "; " ^ trapped_appends ~exports:[ "grow"; "clobber"; "sum" ] idx) "compiled; line 2";

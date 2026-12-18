@@ -27,9 +27,8 @@
 --
 -- `race` is one of RACES' names: nibble, fib, squares, city, bank or rocco. Each race is
 --   - `kava-wasm`: benchmark_kava_programs/<race>.kava, compiled by
---     commands/kava_to_wasm.exe (the real free, Listing), its copy held
---     byte for byte to the corpus's (`corpus`), so an edit to one can't
---     skew the race silently;
+--     commands/kava_to_wasm.exe (the real free, Listing), the program's one
+--     copy (the wasm corpus reads the same file);
 --   - `roc-wasm`: benchmark_roc_programs/<app>, built by the pinned Roc (ROC_PIN,
 --     `--opt=speed --target=wasm32`) on benchmark_roc_programs/wasm_platform/, whose
 --     host.c clang compiles first.

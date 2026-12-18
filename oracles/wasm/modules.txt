@@ -1,5 +1,6 @@
 oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava	24590 bytes, md5 20efc1565e5d424b8520c61f1876ca8d
 oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava	22992 bytes, md5 64b09bac465df64eed2d52f58d5203fb
+oracles/wasm/programs/benchmark_kava_programs/squares_race.kava	23678 bytes, md5 57058f0bc630d9406bb5907b2cc95726
 oracles/wasm/programs/canvas/campfire_digest.kava	172481 bytes, md5 a0b6672ddceea140309247ffaeedc43f
 oracles/wasm/programs/canvas/corner_digest.kava	303895 bytes, md5 bd6b4488a99179e1d11396079c97da4e
 oracles/wasm/programs/canvas/queens_digest.kava	80076 bytes, md5 1f60f4a759539251aada884218611af3
@@ -78,7 +79,6 @@ oracles/wasm/programs/kava/tests/wasm/top-level-constants.kava	19537 bytes, md5 
 oracles/wasm/programs/kava/tests/wasm/walks-counted.kava	21087 bytes, md5 422c62088fece1de1288a35d23cf8178
 oracles/wasm/programs/kava/tests/wasm/words-nested.kava	18812 bytes, md5 997319d4b63ee2597e37c5a9a98517d0
 oracles/wasm/programs/kava/tests/wasm/words.kava	22191 bytes, md5 52e52da3c7a94a383373c63bb3c83719
-oracles/wasm/programs/races/squares_race.kava	23678 bytes, md5 57058f0bc630d9406bb5907b2cc95726
 oracles/wasm/programs/wasm/tests/traps/branch-free-outside.kava	19267 bytes, md5 8ef768b244c8096c3fb2e0388e064f19
 oracles/wasm/programs/wasm/tests/traps/bytes-outside.kava	17917 bytes, md5 442b21456653358bb9fb80e82456c82a
 oracles/wasm/programs/wasm/tests/traps/div-floor-i32.kava	13991 bytes, md5 bbf5d0876db7722a3aed26b309314439

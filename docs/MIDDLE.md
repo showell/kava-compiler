@@ -154,7 +154,7 @@ take-calls <TAB> <n>        then n lines   take-call <TAB> <i> <TAB> <line> <TAB
 An append's operator place is the `+` for `s = s + x` (its name the
 right side's `s`), but for `s += x` it is the assignment's start, the
 target's place, so both places are the target's; it is never the `+=`
-token (oracles/found-extra/append-places.kava pins both).
+token (test_programs/found-extra/append-places.kava pins both).
 
 `<step>` names the call that refused, `KavaProgram.Step`'s tag, in
 `KavaProgram.read`'s order:

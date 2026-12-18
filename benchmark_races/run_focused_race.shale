@@ -185,7 +185,6 @@ function main()
     local r = races()[race]
     program = r.kava
     given = race_given(race, size)
-    if read(r.kava) ~= read(r.corpus) then fail(WHO_FOCUSED .. ": " .. r.kava .. " is not " .. r.corpus .. " byte for byte") end
     if not exists(base .. "/" .. program) then fail(WHO_FOCUSED .. ": the base " .. base .. " has no " .. program) end
     if read(base .. "/" .. program) ~= read(program) then fail(WHO_FOCUSED .. ": the base " .. base .. "'s " .. program .. " differs from this checkout's: a base from before the program changed would race a different program") end
     oracled = oracle(race, given)

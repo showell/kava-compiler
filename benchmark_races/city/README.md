@@ -10,7 +10,7 @@ the wasm race's own record.
 
 | here | what |
 |---|---|
-| `benchmark_kava_programs/city.kava` | the kava contestant, a copy of its corpus program `oracles/wasm/extra/city.kava` (held to it byte for byte by run_wasm_race.shale) |
+| `benchmark_kava_programs/city.kava` | the kava contestant, and the wasm plant of the same name (its outputs under `oracles/wasm/extra/`) |
 | `benchmark_roc_programs/CityRace.roc`, `city_wasm.roc` | the Roc contestant (benchmark_races/README.md, "What is where") |
 | `benchmark_races/wasm_race_contestants.shale` | the RACES entry (`30 10`, `300 10`, `15000 10`) and `CITY_HASHES`, the oracle |
 

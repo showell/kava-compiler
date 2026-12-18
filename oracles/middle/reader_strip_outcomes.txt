@@ -1214,7 +1214,6 @@ oracles/middle/programs/wasm/tests/array-walk.kava	strip text
 oracles/middle/programs/wasm/tests/bitwise.kava	strip text
 oracles/middle/programs/wasm/tests/boolean-functions.kava	strip text
 oracles/middle/programs/wasm/tests/boolean-locals.kava	strip text
-oracles/middle/programs/wasm/tests/boolean-printing.kava	strip text
 oracles/middle/programs/wasm/tests/branch-free.kava	strip text
 oracles/middle/programs/wasm/tests/calls.kava	strip text
 oracles/middle/programs/wasm/tests/class-fields.kava	strip text
@@ -1245,7 +1244,6 @@ oracles/middle/programs/wasm/tests/object-fields.kava	strip text
 oracles/middle/programs/wasm/tests/object-functions.kava	strip text
 oracles/middle/programs/wasm/tests/object-heap.kava	strip text
 oracles/middle/programs/wasm/tests/object-literal.kava	strip text
-oracles/middle/programs/wasm/tests/object-sat-push.kava	strip text
 oracles/middle/programs/wasm/tests/object-scalar-branch.kava	strip text
 oracles/middle/programs/wasm/tests/object-scalar-identity.kava	strip text
 oracles/middle/programs/wasm/tests/object-scalar-written.kava	strip text
@@ -1254,7 +1252,6 @@ oracles/middle/programs/wasm/tests/owned-again.kava	strip text
 oracles/middle/programs/wasm/tests/owned-free.kava	strip text
 oracles/middle/programs/wasm/tests/pass-reset.kava	strip text
 oracles/middle/programs/wasm/tests/pattern-item-read.kava	strip text
-oracles/middle/programs/wasm/tests/printing.kava	strip text
 oracles/middle/programs/wasm/tests/process-argv.kava	strip text
 oracles/middle/programs/wasm/tests/quotient-edges.kava	strip text
 oracles/middle/programs/wasm/tests/quotient-remainder.kava	strip text
@@ -1309,7 +1306,6 @@ oracles/middle/programs/wasm/tests/string-slice-beside-pair.kava	strip text
 oracles/middle/programs/wasm/tests/string-slice.kava	strip text
 oracles/middle/programs/wasm/tests/string-utf16.kava	strip text
 oracles/middle/programs/wasm/tests/string-walk.kava	strip text
-oracles/middle/programs/wasm/tests/string.kava	strip text
 oracles/middle/programs/wasm/tests/template-literals.kava	strip text
 oracles/middle/programs/wasm/tests/top-level-constants.kava	strip text
 oracles/middle/programs/wasm/tests/traps/branch-free-outside.kava	strip text

@@ -148,7 +148,7 @@ let () =
     (census (plant "for (const p of ps) t = t + divTrunc(100, p) + p;"))
     (census (plant ~items:"[1, 2, 3, 4, 5, 6, 7, 8, 9]" "for (const p of ps) t = t + divTrunc(100, p) + p;"));
   (* The unroll plant's loops: each one its header says is unrolled is. *)
-  check "oracles/wasm/extra/unroll-items.kava, each for-of in Tree_nodes' order"
+  check "test_programs/wasm/plants/unroll-items.kava, each for-of in Tree_nodes' order"
     (decided (In_channel.with_open_bin "../test_programs/wasm/plants/unroll-items.kava" In_channel.input_all))
     "kept; kept; kept; kept; kept; 3 items; 3 items; 3 items; 3 items; 6 items; 6 items";
   (* Call_graph's rule, read before the lowering's refusals. *)

@@ -22,7 +22,7 @@ const WANT_ROC = "race: the pinned Roc builds a race's Roc contestant for wasm32
 function roc_platform()
   return benchmark_roc_programs_dir() .. "/wasm_platform"
 end
--- The races: the kava contestant's copy and its corpus original, the Roc
+-- The races: the kava contestant (its one copy), the Roc
 -- app, and the arguments at each size: small, a check under a second or a
 -- few; middle, a few seconds a run at kava-wasm's speed (nibble 4.0 s, fib
 -- 6.7 s, squares 3.1 s, unpinned, 2026-12-16; city 2.8 s at 1,000 rounds
@@ -44,12 +44,12 @@ end
 -- 60,000 rounds, so its full size runs.
 function races()
   return {
-    nibble = {kava = benchmark_kava_programs_dir() .. "/nibble_machine.kava", corpus = benchmark_kava_programs_dir() .. "/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, middle = {"2500"}, small = {"300"}},
-    fib = {kava = benchmark_kava_programs_dir() .. "/fibonacci_bignum.kava", corpus = benchmark_kava_programs_dir() .. "/fibonacci_bignum.kava", roc = "fibonacci_bignum_wasm.roc", full = {"740000"}, middle = {"140000"}, small = {"100000"}},
-    city = {kava = benchmark_kava_programs_dir() .. "/city.kava", corpus = oracles_wasm() .. "/extra/city.kava", roc = "city_wasm.roc", full = {"15000", "10"}, middle = {"1000", "10"}, small = {"30", "10"}},
-    rocco = {kava = benchmark_kava_programs_dir() .. "/rocco.kava", corpus = oracles_wasm() .. "/extra/rocco.kava", roc = "rocco_wasm.roc", full = {"60000", "63", "1000"}, middle = {"3000", "63", "1000"}, small = {"40", "63", "1000"}},
-    bank = {kava = benchmark_kava_programs_dir() .. "/bank.kava", corpus = oracles_wasm() .. "/extra/bank.kava", roc = "bank_race_wasm.roc", full = {"110000000"}, middle = {"5000000"}, small = {"1000000"}},
-    squares = {kava = benchmark_kava_programs_dir() .. "/squares_race.kava", corpus = oracles_wasm_programs() .. "/races/squares_race.kava", roc = "squares_race_wasm.roc", full = {"400", "200", "40", "20261203"}, middle = {"100", "200", "40", "20261203"}, small = {"20", "200", "40", "20261203"}},
+    nibble = {kava = benchmark_kava_programs_dir() .. "/nibble_machine.kava", roc = "nibble_machine_wasm.roc", full = {"21000"}, middle = {"2500"}, small = {"300"}},
+    fib = {kava = benchmark_kava_programs_dir() .. "/fibonacci_bignum.kava", roc = "fibonacci_bignum_wasm.roc", full = {"740000"}, middle = {"140000"}, small = {"100000"}},
+    city = {kava = benchmark_kava_programs_dir() .. "/city.kava", roc = "city_wasm.roc", full = {"15000", "10"}, middle = {"1000", "10"}, small = {"30", "10"}},
+    rocco = {kava = benchmark_kava_programs_dir() .. "/rocco.kava", roc = "rocco_wasm.roc", full = {"60000", "63", "1000"}, middle = {"3000", "63", "1000"}, small = {"40", "63", "1000"}},
+    bank = {kava = benchmark_kava_programs_dir() .. "/bank.kava", roc = "bank_race_wasm.roc", full = {"110000000"}, middle = {"5000000"}, small = {"1000000"}},
+    squares = {kava = benchmark_kava_programs_dir() .. "/squares_race.kava", roc = "squares_race_wasm.roc", full = {"400", "200", "40", "20261203"}, middle = {"100", "200", "40", "20261203"}, small = {"20", "200", "40", "20261203"}},
   }
 end
 const SIZES = {"small", "middle", "full"}
@@ -140,10 +140,9 @@ function roc_module(race, dir)
 end
 
 -- Our contestant's module, compiled by commands/kava_to_wasm.exe from the
--- race's copy, which must be its corpus original byte for byte. Its path.
+-- race's program. Its path.
 function kava_module(race, dir)
   local r = races()[race]
-  if read(r.kava) ~= read(r.corpus) then fail(WHO .. ": " .. r.kava .. " is not " .. r.corpus .. " byte for byte: copy the corpus's over the race's, in a commit that says why") end
   must(run({"dune", "build", "--root", ".", "./" .. commands_dir() .. "/kava_to_wasm.exe"}, {timeout_ms = 600000, tail = 30, nice = 19}))
   local out = dir .. "/kava-" .. race .. ".wasm"
   if exists(out) then remove(out) end

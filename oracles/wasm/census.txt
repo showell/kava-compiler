@@ -1,5 +1,6 @@
 oracles/wasm/programs/benchmark_kava_programs/fibonacci_bignum.kava	31 traps: 19 checked, 0 kept, 12 elided
 oracles/wasm/programs/benchmark_kava_programs/nibble_machine.kava	13 traps: 7 checked, 0 kept, 6 elided
+oracles/wasm/programs/benchmark_kava_programs/squares_race.kava	33 traps: 25 checked, 0 kept, 8 elided
 oracles/wasm/programs/canvas/campfire_digest.kava	96 traps: 69 checked, 14 kept, 13 elided
 oracles/wasm/programs/canvas/corner_digest.kava	429 traps: 351 checked, 32 kept, 46 elided
 oracles/wasm/programs/canvas/queens_digest.kava	163 traps: 135 checked, 0 kept, 28 elided
@@ -78,7 +79,6 @@ oracles/wasm/programs/kava/tests/wasm/top-level-constants.kava	6 traps: 5 checke
 oracles/wasm/programs/kava/tests/wasm/walks-counted.kava	8 traps: 6 checked, 0 kept, 2 elided
 oracles/wasm/programs/kava/tests/wasm/words-nested.kava	6 traps: 6 checked, 0 kept, 0 elided
 oracles/wasm/programs/kava/tests/wasm/words.kava	29 traps: 25 checked, 0 kept, 4 elided
-oracles/wasm/programs/races/squares_race.kava	33 traps: 25 checked, 0 kept, 8 elided
 oracles/wasm/programs/wasm/tests/traps/branch-free-outside.kava	4 traps: 3 checked, 0 kept, 1 elided
 oracles/wasm/programs/wasm/tests/traps/bytes-outside.kava	1 traps: 1 checked, 0 kept, 0 elided
 oracles/wasm/programs/wasm/tests/traps/div-floor-i32.kava	1 traps: 1 checked, 0 kept, 0 elided

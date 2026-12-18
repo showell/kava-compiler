@@ -1214,7 +1214,6 @@ oracles/middle/programs/wasm/tests/array-walk.kava	reads
 oracles/middle/programs/wasm/tests/bitwise.kava	reads
 oracles/middle/programs/wasm/tests/boolean-functions.kava	reads
 oracles/middle/programs/wasm/tests/boolean-locals.kava	reads
-oracles/middle/programs/wasm/tests/boolean-printing.kava	reads
 oracles/middle/programs/wasm/tests/branch-free.kava	reads
 oracles/middle/programs/wasm/tests/calls.kava	reads
 oracles/middle/programs/wasm/tests/class-fields.kava	reads
@@ -1245,7 +1244,6 @@ oracles/middle/programs/wasm/tests/object-fields.kava	reads
 oracles/middle/programs/wasm/tests/object-functions.kava	reads
 oracles/middle/programs/wasm/tests/object-heap.kava	reads
 oracles/middle/programs/wasm/tests/object-literal.kava	reads
-oracles/middle/programs/wasm/tests/object-sat-push.kava	reads
 oracles/middle/programs/wasm/tests/object-scalar-branch.kava	reads
 oracles/middle/programs/wasm/tests/object-scalar-identity.kava	reads
 oracles/middle/programs/wasm/tests/object-scalar-written.kava	reads
@@ -1254,7 +1252,6 @@ oracles/middle/programs/wasm/tests/owned-again.kava	reads
 oracles/middle/programs/wasm/tests/owned-free.kava	reads
 oracles/middle/programs/wasm/tests/pass-reset.kava	reads
 oracles/middle/programs/wasm/tests/pattern-item-read.kava	reads
-oracles/middle/programs/wasm/tests/printing.kava	reads
 oracles/middle/programs/wasm/tests/process-argv.kava	reads
 oracles/middle/programs/wasm/tests/quotient-edges.kava	reads
 oracles/middle/programs/wasm/tests/quotient-remainder.kava	reads
@@ -1309,7 +1306,6 @@ oracles/middle/programs/wasm/tests/string-slice-beside-pair.kava	reads
 oracles/middle/programs/wasm/tests/string-slice.kava	reads
 oracles/middle/programs/wasm/tests/string-utf16.kava	reads
 oracles/middle/programs/wasm/tests/string-walk.kava	reads
-oracles/middle/programs/wasm/tests/string.kava	reads
 oracles/middle/programs/wasm/tests/template-literals.kava	reads
 oracles/middle/programs/wasm/tests/top-level-constants.kava	reads
 oracles/middle/programs/wasm/tests/traps/branch-free-outside.kava	reads

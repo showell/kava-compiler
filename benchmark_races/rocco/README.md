@@ -18,7 +18,7 @@ wasm race's own record.
 
 | here | what |
 |---|---|
-| `benchmark_kava_programs/rocco.kava` | the kava contestant, a port of roc-js-interpreter's benchmark_roc_programs/rocco.roc with RoccoVector.roc, RoccoRotation.roc and RoccoPose.roc (Rocco's packages/linalg/ Vec3, Quat and Pose at b1194ae, in F64), a copy of its corpus program `oracles/wasm/extra/rocco.kava` (held to it byte for byte by run_wasm_race.shale) |
+| `benchmark_kava_programs/rocco.kava` | the kava contestant, a port of roc-js-interpreter's benchmark_roc_programs/rocco.roc with RoccoVector.roc, RoccoRotation.roc and RoccoPose.roc (Rocco's packages/linalg/ Vec3, Quat and Pose at b1194ae, in F64), and the wasm plant of the same name (its outputs under `oracles/wasm/extra/`) |
 | `benchmark_roc_programs/rocco_wasm.roc`, `RoccoVector.roc`, `RoccoRotation.roc`, `RoccoPose.roc` | the Roc contestant: rocco.roc's definitions byte for byte, its `main!` made `race_bytes` on wasm_platform/, and its three Rocco files byte for byte (benchmark_races/README.md, "What is where") |
 | `benchmark_races/wasm_race_contestants.shale` | the RACES entry (`40 63 1000`, `3000 63 1000`, `60000 63 1000`) and `ROCCO_CHECKSUMS`, the oracle |
 

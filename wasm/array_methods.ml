@@ -1,7 +1,7 @@
 (* The runtime's array methods city uses (city's F3): slice, a spread's
    copy, unshift's move and a boolean[]'s lastIndexOf. Ours, not a port: no
    Roc oracle holds their bytes; node over the strip holds what they answer
-   (oracles/wasm/extra/array-methods.kava). A group a module gets after
+   (test_programs/wasm/plants/array-methods.kava). A group a module gets after
    String_methods' (Program_module), only where a code calls one; a module
    that calls one gets String_reads' and String_methods' groups too, so each
    routine's index is one fixed fact.

@@ -8,14 +8,14 @@ proved-lines	181f0bf975935626
 printer	oracles/roc/FoundLines.roc	03c9dc85519081d85365df6aaa09a254065ade2f
 printer	oracles/roc/ReaderLines.roc	b892f0c7935de9a559d99c50fb4053b31877f993
 printer	oracles/roc/ProvedLines.roc	0a37c368a8fef630722a1f73a4f67d9ad1215ba7
-programs	1600
-files	7999
-digest	3cb1a10e73211c69c0517d8d67a10b14
-strip-js	820
+programs	1596
+files	7979
+digest	a4bc53953b4ff083eda11ead38a43374
+strip-js	816
 strip-refusal	780
-checked-js	819
+checked-js	815
 checked-refusal	780
-found-found	1388
+found-found	1384
 found-refused	tokens	3
 found-refused	reader	54
 found-refused	claims	18
@@ -27,10 +27,10 @@ found-refused	math	7
 found-refused	searches	2
 found-refused	builtins	8
 found-refused	found	48
-reader-read	1543
+reader-read	1539
 reader-refused	tokens	3
 reader-refused	reader	54
-proved-read	1000
+proved-read	996
 proved-judged	587
 proved-refused	tokens	3
 proved-refused	reader	54

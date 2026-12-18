@@ -13,7 +13,7 @@ races); this folder holds the wasm race's own record.
 
 | here | what |
 |---|---|
-| `benchmark_kava_programs/bank.kava` | the kava contestant, a copy of its corpus program `oracles/wasm/extra/bank.kava` (held to it byte for byte by run_wasm_race.shale) |
+| `benchmark_kava_programs/bank.kava` | the kava contestant, and the wasm plant of the same name (its outputs under `oracles/wasm/extra/`) |
 | `benchmark_roc_programs/bank_race_wasm.roc` | the Roc contestant: roc-js-interpreter's bank_race.roc, its definitions byte for byte, its `main!` made `race_bytes` on wasm_platform/ (benchmark_races/README.md, "What is where") |
 | `benchmark_races/wasm_race_contestants.shale` | the RACES entry (`1000000`, `5000000`, `110000000`) and `BANK_FINAL_CHECKSUMS`, the oracle |
 

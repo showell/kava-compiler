@@ -10,7 +10,8 @@
    - Outputs only: no program file is under oracles/.
    - Outputs resolve: every file in a layer's folder (Corpus.layer_folders)
      is an output of a program, <stem><suffix> with <stem> ending .kava or
-     .js, and Corpus.source finds that program's file.
+     .js, and Corpus.source finds that program's file; but the layer's own
+     list, its MANIFEST.
    - Paths named exist: every path under oracles/, test_programs/ or
      benchmark_kava_programs/ ending .kava or .js that a script, check,
      test, doc or oracle list names is a file, or a program's outputs' stem
@@ -80,7 +81,7 @@ let outputs_resolve all =
     (fun (folder, _) ->
       List.iter
         (fun path ->
-          if starts_with path folder && not (is_program path) then
+          if starts_with path folder && not (is_program path) && Filename.basename path <> "MANIFEST" then
             match stem path with
             | None -> break "outputs resolve" (path ^ " is no program's output")
             | Some s -> if not (Sys.file_exists (Corpus.source s)) then break "outputs resolve" (path ^ ": no program at " ^ Corpus.source s))

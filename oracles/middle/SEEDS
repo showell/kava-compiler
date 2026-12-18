@@ -1214,7 +1214,6 @@ wasm/tests/array-walk.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/bitwise.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/boolean-functions.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/boolean-locals.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
-wasm/tests/boolean-printing.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/branch-free.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/calls.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/class-fields.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
@@ -1245,7 +1244,6 @@ wasm/tests/object-fields.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/object-functions.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/object-heap.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/object-literal.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
-wasm/tests/object-sat-push.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/object-scalar-branch.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/object-scalar-identity.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/object-scalar-written.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
@@ -1254,7 +1252,6 @@ wasm/tests/owned-again.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/owned-free.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/pass-reset.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/pattern-item-read.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
-wasm/tests/printing.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/process-argv.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/quotient-edges.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/quotient-remainder.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
@@ -1309,7 +1306,6 @@ wasm/tests/string-slice-beside-pair.kava	13fc2eb6e5129bdf383930293d0ee8503452a12
 wasm/tests/string-slice.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/string-utf16.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/string-walk.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
-wasm/tests/string.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/template-literals.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/top-level-constants.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
 wasm/tests/traps/branch-free-outside.kava	13fc2eb6e5129bdf383930293d0ee8503452a124
