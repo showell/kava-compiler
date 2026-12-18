@@ -1,5 +1,5 @@
 (* Hand-written, not generated. The middle's end-to-end gate for its first
-   written unit, U1+U2 (docs/MIDDLE.md): for every program under
+   written unit, U1+U2: for every program under
    oracles/middle/programs, the hand-written reader (Middle.Kava_reader.read,
    middle/kava_reader.ml) and its strip edits applied as kava's
    strip mode applies them (KavaOutput.output_of: the edits inside each

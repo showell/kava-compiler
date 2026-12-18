@@ -1,6 +1,5 @@
 (* Cut over from the transpiler's output for js/roc/AstLines.roc at commit
-   18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
-   layer by layer"). *)
+   18dec86; owned and improved by hand since. *)
 
 (* The tree printer: a program's tree, or the parser's fault, as the lines
    of the `kava-tree 1` format the tree oracles hold (AstLines.roc's header

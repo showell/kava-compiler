@@ -1,4 +1,4 @@
-; The middle, written by hand (docs/MIDDLE.md; the design's module list):
+; The middle, written by hand:
 ; the reader's base modules first, each named for what it gives, its Roc
 ; oracle in its header. Wrapped, so its short names (Edits, Tokens) stay
 ; inside it. Its only dependency is the front end.

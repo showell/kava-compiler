@@ -3,7 +3,7 @@
 -- `tree` mode) against the OCaml native build (commands/tree.exe) on the
 -- corpus's largest inputs, best of a few runs, the two interleaved; and the
 -- smallest input, whose time is what starting a process costs. Recorded, not
--- raced (docs/PLAN.md, milestone 7). scripts/time_parse.shale's sums over
+-- raced. scripts/time_parse.shale's sums over
 -- one process per input measure process start more than parsing; this is
 -- the per-input view. From the repository's root (dune build first):
 --

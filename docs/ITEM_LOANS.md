@@ -1,6 +1,6 @@
 # Item loans: `f(lent xs[i])`
 
-This is the design for lending an array's item to a call, `f(lent worlds[k])`, and for the fixes to today's ownership rules that such a loan rests on. It is the third version of the design, after two adversarial reviews, and it is approved, with its open questions decided (the last section). Its rules belong to kava's ownership layer (`middle/ownership*.ml`, U3 in MIDDLE.md); [LANGUAGE.md](LANGUAGE.md) is where each rule goes once it is built, and its sections 2.9 and 2.10 say the ownership rules as they are.
+This is the design for lending an array's item to a call, `f(lent worlds[k])`, and for the fixes to today's ownership rules that such a loan rests on. It is the third version of the design, after two adversarial reviews, and it is approved, with its open questions decided (the last section). Its rules belong to kava's ownership layer (`middle/ownership*.ml`); [LANGUAGE.md](LANGUAGE.md) is where each rule goes once it is built, and its sections 2.9 and 2.10 say the ownership rules as they are.
 
 **Status:**
 

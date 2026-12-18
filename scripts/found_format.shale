@@ -1,5 +1,4 @@
--- scripts/found_format.shale: the `kava-found 1` format (docs/MIDDLE.md,
--- section 3) read back, for the gate (scripts/middle_oracles_gate.shale),
+-- scripts/found_format.shale: the `kava-found 1` format read back, for the gate (scripts/middle_oracles_gate.shale),
 -- which reads each `.found`'s refusal step. A library:
 -- `use("./found_format.shale")`.
 

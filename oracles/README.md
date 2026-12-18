@@ -103,8 +103,7 @@ roc-js-interpreter's `kava` binary by `scripts/refresh_oracles.shale`.
 
 ## The middle layers' oracles (`middle/`)
 
-The end-to-end proof for the port of kava's middle layers (docs/MIDDLE.md,
-section 3): what kava writes for each Kava program; checked by
+The end-to-end proof for the port of kava's middle layers: what kava writes for each Kava program; checked by
 `scripts/middle_oracles_gate.shale` (gate 3). Where the OCaml departs from
 the Roc on purpose (the owner's call), the oracle says the OCaml's
 outcome, edited by hand, its reason in the commit.
@@ -122,8 +121,7 @@ outcome, edited by hand, its reason in the commit.
   `kava: <why> (line <n>, column <n>)` when it exits 1. kava is given the
   program's base name as its file, as kava/programs.shale gives it, so
   checked mode's messages name the file the same way.
-- Beside each too, `<path>.found`: the `kava-found 1` oracle (docs/MIDDLE.md,
-  section 3), the ownership rules' Found or the first refusal up to them,
+- Beside each too, `<path>.found`: the `kava-found 1` oracle, the ownership rules' Found or the first refusal up to them,
   first printed by a Roc printer, now by the port's (checks/oracle_texts.ml).
 - Beside each too, `<path>.reader`: the `kava-reader 1` oracle, the
   reader's state (KavaState.State) field by field, or the `tokens` or
@@ -140,8 +138,7 @@ outcome, edited by hand, its reason in the commit.
 
 ## The VM's oracles (`vm/`)
 
-The proof for the port of the bytecode compiler and VM (docs/VM.md,
-section 3): what roc-js-interpreter's js-vm and js-canvas print, and the
+The proof for the port of the bytecode compiler and VM: what roc-js-interpreter's js-vm and js-canvas print, and the
 bytecode's places. Seeded by `scripts/refresh_vm_oracles.shale` (the VM
 cutover's S8 took the `.dump` and `.canvas-dump` files and their MANIFEST
 lines away, docs/GATES.md); checked by `scripts/vm_oracles_gate.shale`
@@ -171,7 +168,7 @@ the command printed, then a line `[exit <code>]`.
   `.canvas-places` likewise).
 - `vm/programs/vm-extra/` holds the console outputs of
   `test_programs/vm-extra/*.js`, this repository's own console inputs for
-  limits the corpus never reaches (docs/VM.md, section 3).
+  limits the corpus never reaches.
 - `vm/MANIFEST` lists the playground's programs (`playground <kind>
   <file>`), in the page's order.
 

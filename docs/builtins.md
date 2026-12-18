@@ -20,8 +20,7 @@ the lane that used them.
 
 **Error tags.** Each builtin that can fail has its own error type in
 OCaml, an ordinary variant named for the builtin, whose constructor is
-Roc's tag in OCaml's constructor style (docs/PLAN.md, "Names": OutOfBounds
-is `Out_of_bounds`), inside `Stdlib.result`: `Rlist.get_error =
+Roc's tag in OCaml's constructor style, inside `Stdlib.result`: `Rlist.get_error =
 Out_of_bounds`, `Rlist.first_error` and `Rlist.last_error` (both
 `List_was_empty`), `Rlist.find_first_error = No_match`,
 `Rstr.split_first_error = No_delimiter`, `Rstr.from_utf8_error = Bad_utf8 of
@@ -256,7 +255,7 @@ leave the library's types for OCaml's, each named with its user.
 ## The VM's values and compiler (V1, V2)
 
 What js/roc's Heap, Inspect, ValueRules and Compile call besides the rows
-above (docs/VM.md, lane 2). "Roc" is read at the box's Roc checkout.
+above. "Roc" is read at the box's Roc checkout.
 
 | Builtin | Roc meaning | Use |
 |---|---|---|
@@ -273,7 +272,7 @@ above (docs/VM.md, lane 2). "Roc" is read at the box's Roc checkout.
 | `U64.times`, `U64.max`, `U64.to_f64` | checked (past 63 bits refused); the larger; the nearest double | Inspect.roc, ValueRules.roc |
 | `U8.to_u64` | exact | Inspect.roc |
 | `F64.minus`, `F64.max`, `F64.sqrt`, `F64.pow`, `F64.rem_by` | IEEE; max is `if a > b then a else b` (a NaN gives the second); sqrt of a negative crashes; pow Roc's own (below); rem_by the dividend's sign (fmod) | Inspect.roc, ValueRules.roc |
-| `F64.sin`, `F64.cos`, `F64.tan`, `F64.atan`, `F64.pow` | Roc's own binary64 algorithms (src/builtins/float_math/: fdlibm's pow and atan, musl's sin, cos, tan and their argument reduction), ported exactly in roc_builtins/float_math.ml; the C library's differ in the last bit on some inputs, and pow(-1, y) for a huge even y is infinity, Roc's answer, where JavaScript's is 1 (docs/VM.md, lane 3) | BuiltinRules.roc, Canvas.roc, ValueRules.roc (`power`) |
+| `F64.sin`, `F64.cos`, `F64.tan`, `F64.atan`, `F64.pow` | Roc's own binary64 algorithms (src/builtins/float_math/: fdlibm's pow and atan, musl's sin, cos, tan and their argument reduction), ported exactly in roc_builtins/float_math.ml; the C library's differ in the last bit on some inputs, and pow(-1, y) for a huge even y is infinity, Roc's answer, where JavaScript's is 1 | BuiltinRules.roc, Canvas.roc, ValueRules.roc (`power`) |
 | `F64.abs` | the sign bit cleared (-0 is 0) | BuiltinRules.roc |
 | `F64.to_f32_wrap`, `F32.to_f64` | the nearest single, ties to even, infinity past its range; exact back (Math.fround) | BuiltinRules.roc |
 | `List.count_if`, `List.with_capacity` | how many items the predicate accepts; an empty list (the room is nothing to a persistent vector) | Collector.roc, Machine.roc |
@@ -288,7 +287,7 @@ above (docs/VM.md, lane 2). "Roc" is read at the box's Roc checkout.
 
 ## Try: `Roc.Rtry`
 
-A Roc `Try` is OCaml's `result` (docs/PLAN.md); its methods are here.
+A Roc `Try` is OCaml's `result`; its methods are here.
 
 | Builtin | Roc meaning | Use | Roc |
 |---|---|---|---|

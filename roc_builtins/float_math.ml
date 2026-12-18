@@ -6,7 +6,7 @@
    fdlibm's and musl's algorithms, which Roc carries in its builtins so every
    target gives the same bits; the C library's (glibc's, OCaml's
    Float.sin and Float.pow) differ from them in the last bit on some inputs,
-   which docs/VM.md's vm-numbers 1 oracle found. So the port computes them
+   which the vm-numbers 1 oracle found. So the port computes them
    as Roc does, operation for operation, every one binary64 (OCaml's floats
    are, and ocamlopt fuses no multiply-add).
 

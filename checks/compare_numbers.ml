@@ -1,5 +1,4 @@
-(* Hand-written, not generated. The VM's V1 compare against `vm-numbers 1`
-   (docs/VM.md, lane 3): every line of oracles/vm/numbers/<group>.txt,
+(* Hand-written, not generated. The VM's V1 compare against `vm-numbers 1`: every line of oracles/vm/numbers/<group>.txt,
    a call a line (the function's name, its arguments, `=>`, the answer),
    has its call made again here, on the inputs read back from the line, and
    its line written again, byte for byte. ValueRules' functions are V1's

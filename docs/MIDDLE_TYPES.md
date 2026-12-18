@@ -3,7 +3,7 @@
 This doc holds the design of what kava's middle gives a backend: the
 OCaml types of `Kava_program.read`'s result, the front-end changes they
 need, and the rules that decide each field. The middle is written by hand,
-types first (docs/MIDDLE.md); this is the types. Of its code, F1, F2, F3,
+types first; this is the types. Of its code, F1, F2, F3,
 F5, F6, F7 and F8 are written.
 
 Every citation of a `.roc` file is at roc-js-interpreter 6f8c457c (under
@@ -218,8 +218,7 @@ node ids. A plain parameter has no position. The desugaring and named
 function expressions share positions (class_desugaring.ml:206-279,
 parser.ml:688-702); F1 marks the desugaring's at the source, so a key never
 needs an assertion to tell them apart. A general id would be a second key
-for nodes that have one, since the bytecode joins facts by position
-(docs/MIDDLE.md, "The VM question"). So each fact gets the key it lacks,
+for nodes that have one, since the bytecode joins facts by position. So each fact gets the key it lacks,
 and the synthetic nodes are marked where they are made.
 
 ## The refusal (C4, FROZEN)

@@ -1,9 +1,8 @@
 (* Hand-written, not generated. The middle's compare for its unit U3, the
-   ownership rules (docs/MIDDLE.md): every program under
+   ownership rules: every program under
    oracles/middle/programs, read by the hand middle's steps of
    KavaProgram.read up to the ownership rules' found (Middle.Kava_program,
-   the one home of their order), printed in the `kava-found 1` format
-   (docs/MIDDLE.md, section 3), and compared byte for byte with its
+   the one home of their order), printed in the `kava-found 1` format, and compared byte for byte with its
    `<program>.found` oracle.
 
      compare_found.exe <oracles/middle/programs> <steps>

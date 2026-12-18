@@ -1,7 +1,6 @@
-; The VM (docs/VM.md): the 15 modules the transpiler wrote from js/roc's
+; The VM: the 15 modules the transpiler wrote from js/roc's
 ; VM layers V1 to V5, cut over at roc-js-interpreter f7166ccb with their
-; bodies unchanged and owned by hand since (docs/PLAN.md, "The cutover,
-; layer by layer"), and node_globals.ml, moved by hand. Written by hand
+; bodies unchanged and owned by hand since, and node_globals.ml, moved by hand. Written by hand
 ; since, each with an .mli: text_value (a string's value), run_status (how
 ; a run stands, and the one refusal exception), heap_store (the cells and
 ; the free list), builtin_arguments (a builtin's arguments),

@@ -1,6 +1,5 @@
 (* Cut over from the transpiler's output for js/roc/Resolve.roc at commit
-   598d741; owned and improved by hand since (docs/PLAN.md, "The cutover,
-   layer by layer"). *)
+   598d741; owned and improved by hand since. *)
 
 (* Resolve: the parsed tree with each name's slot placed. A name is local
    (how many scopes out it was declared, and its index among that scope's

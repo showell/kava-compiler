@@ -257,8 +257,7 @@ decorators" (the gate failed: "matches ... equally: make one more
 specific").
 
 Then **the middle layers' oracles** (`scripts/middle_oracles_gate.shale`,
-about 0.5 s, most of it two walks of `oracles/middle/programs`)
-(docs/MIDDLE.md): kava's `strip` and `checked` output, or its refusal, and
+about 0.5 s, most of it two walks of `oracles/middle/programs`): kava's `strip` and `checked` output, or its refusal, and
 the `kava-found 1` oracle, for each `.kava` program of the corpus, written
 into `oracles/middle/` when they were seeded (oracles/README.md). Five
 checks, each planted by hand when written:
@@ -279,7 +278,7 @@ checks, each planted by hand when written:
   program kava strips must have a Found (planted: a `kava/tests/refused`
   program's `.found` why rewritten; failed, naming both texts).
 - *The found extras*: each program of `oracles/found-extra/` (written to
-  exercise the ownership rules, docs/MIDDLE.md, section 3) must be its copy
+  exercise the ownership rules) must be its copy
   under `programs/found-extra/` byte for byte; each Found there must hold an item; each refused one must
   be refused at exactly the U3 step (`tree`, `expects`, `found`) its first
   line states (`// Refused at `found`: ...`), and a Found's first line
@@ -294,8 +293,7 @@ checks, each planted by hand when written:
 It never reads roc-js-interpreter. Its read budget (50,000) holds about
 2,500 programs; past that it needs raising.
 
-Then **the VM's oracles** (`scripts/vm_oracles_gate.shale`, about 1 s)
-(docs/VM.md, section 3): js-vm's output and its `--counts` line on both
+Then **the VM's oracles** (`scripts/vm_oracles_gate.shale`, about 1 s): js-vm's output and its `--counts` line on both
 collection schedules for each console input (the corpus, the refused
 programs, the playground's console programs and its two kava programs as
 kava strips them), and js-canvas's log for each canvas sample and rails
@@ -386,14 +384,12 @@ joins.
 
 The numbers oracle, oracles/vm/numbers/ (`vm-numbers 1`, one file a
 group, seeded from a Roc printer), is read by **the numbers compare**
-(`checks/compare_numbers.exe`, about 0.4 s), the VM's V1 (docs/VM.md,
-lane 3): each line's call made again from the line's own inputs, by the
+(`checks/compare_numbers.exe`, about 0.4 s), the VM's V1: each line's call made again from the line's own inputs, by the
 transpiled ValueRules and the library's F64, and the line written again,
 byte for byte; every one must match.
 
 Then **the VM end to end** (`checks/compare_vm.exe`, about 10 to 18 s,
-bound 60 s, lane 5's minute), the VM's V5 and everything under it
-(docs/VM.md, lane 5): the transpiled VM run by the hand drivers' bodies
+bound 60 s, lane 5's minute), the VM's V5 and everything under it: the transpiled VM run by the hand drivers' bodies
 (commands/vm_commands.ml: JsVm.roc's and JsCanvas.roc's hosts, options,
 frames, keys and clicks; commands/js_vm.ml and commands/js_canvas.ml are the
 commands; the compare calls their argument handling, js_vm_main and
@@ -554,8 +550,7 @@ failed it. Its first run found U5's anchors wrong (every operator at the
 trap's position), fixed at the cause: 1605 differences, and 9 of 37 runs.
 
 Then **the reader strips** (`checks/compare_reader_strips.exe`, about 1 s),
-the middle's end-to-end compare for its one written unit, U1+U2
-(docs/MIDDLE.md): every program under `oracles/middle/programs`, read by
+the middle's end-to-end compare for its one written unit, U1+U2: every program under `oracles/middle/programs`, read by
 the hand reader (`middle/`), its strip edits applied as kava's strip mode applies them (each
 `expect` erased), against kava's `strip` output or refusal, byte for byte.
 A reader that breaks (a Crash, an Invalid_argument, two of its edits
@@ -588,8 +583,7 @@ and one with later edits, failed it, both named as broken; and one line
 without a call changed in city.kava's oracle (a later-edits program)
 failed it, that line named.
 
-Then **the found compare** (`checks/compare_found.exe`, about 1.5 s), U3's
-(docs/MIDDLE.md): every program under `oracles/middle/programs` read by
+Then **the found compare** (`checks/compare_found.exe`, about 1.5 s), U3's compare: every program under `oracles/middle/programs` read by
 the steps of KavaProgram.read up to `found_in` that the port has (tokens,
 the reader, the tree, the expects' check, the ownership rules), printed as `kava-found 1`, against
 its `.found` oracle byte for byte. A run that raises differs first. Then
@@ -822,7 +816,7 @@ with the `Canvas` library, and a front-end compare that reads it.
 
 ## The number divergence report, not a gate
 
-The port holds Roc's numbers pragmatically (docs/PLAN.md, docs/builtins.md):
+The port holds Roc's numbers pragmatically:
 U64 and I64 in OCaml's 63-bit int, Dec as an int where it is only ever a
 whole number, and F64's texts by the library's own rules. Those are the
 places its numbers can differ from Roc's, and `gates.shale` names them on
@@ -1036,7 +1030,7 @@ cache held no release build for js/roc at fe3f57b8):
 The dev build is not the opponent: an older js-vm release build in the
 cache (2026-12-08, js/roc before the V3 to V5 lifts, so not this js/roc)
 took 109 ms on fib.js and 486 ms on loops.js, Roc ahead by 1.6x on calls
-and even on loops. Lane 6's report (docs/VM.md) holds the comparison.
+and even on loops. Lane 6's report holds the comparison.
 
 ## What we leave behind
 

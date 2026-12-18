@@ -3,7 +3,7 @@
    over the VM (vm/vm.ml): what each prints, line by
    line, handed to [out] as the Roc's `echo!` prints it, and the exit code
    it ends with. commands/js_vm.ml and commands/js_canvas.ml are the commands;
-   checks/compare_vm.ml runs these against oracles/vm (docs/VM.md, lane 5).
+   checks/compare_vm.ml runs these against oracles/vm.
 
    Both are ported whole: every option, argument and host function the Roc
    apps have. What the Roc crashes on (a canvas builtin under js-vm, which

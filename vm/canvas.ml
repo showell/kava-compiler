@@ -1,6 +1,5 @@
 (* Cut over from the transpiler's output for js/roc/Canvas.roc at commit
-   f7166ccb; owned and improved by hand since (docs/PLAN.md, "The cutover,
-   layer by layer"). *)
+   f7166ccb; owned and improved by hand since. *)
 
 open Roc
 

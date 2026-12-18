@@ -32,7 +32,7 @@
 --   one is refused at the U3 step its first line states (STATED_STEP), and
 --   a Found's states none; and each refused one has its `<name>-near-miss`
 --   beside it with a Found, and each near miss its refused program
---   (docs/MIDDLE.md, section 3).
+--  .
 
 use("./found_format.shale")
 use("./reader_format.shale")

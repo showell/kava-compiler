@@ -1,6 +1,6 @@
 -- budget: steps=300000000 reads=20000 read_bytes=1073741824 arena_bytes=1073741824
 -- scripts/vm_oracles_gate.shale: gate 3's checks of the VM's oracles
--- (oracles/vm/; docs/VM.md, section 3). gates.shale runs it; from the
+-- (oracles/vm/). gates.shale runs it; from the
 -- repository's root:
 --
 --   shale scripts/vm_oracles_gate.shale

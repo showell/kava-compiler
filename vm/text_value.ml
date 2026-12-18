@@ -1,4 +1,4 @@
-(* The VM's string value (docs/VM.md). A text is a run of bytes, valid
+(* The VM's string value. A text is a run of bytes, valid
    UTF-8, with its byte length and whether every byte is ASCII kept beside
    it, both found once, when the value is made.
 

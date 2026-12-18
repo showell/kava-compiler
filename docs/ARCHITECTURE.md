@@ -16,7 +16,7 @@ Each layer's own doc holds its detail.
   memory facts (Escapes, Liveness, Owned_frees, String_counts).
 - **wasm/** and **x86/**: the backends. Each writes its own code from the
   same facts (docs/X86.md).
-- **vm/**: the VM, which runs kava programs (docs/VM.md).
+- **vm/**: the VM, which runs kava programs.
 - **checks/** and the gates: hold each layer's output to its oracles
   (docs/GATES.md).
 

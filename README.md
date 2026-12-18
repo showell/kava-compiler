@@ -9,16 +9,16 @@ name resolution). The front end and the VM were first translated to OCaml
 mechanically, by a transpiler, held to the Roc's oracles, then cut over to
 `front_end/` and `vm/`, where they are owned and improved by hand. Kava's
 middle is written by hand (`middle/`). The transpiler and its output were
-deleted on 2026-12-14 and are in git history (docs/PLAN.md).
+deleted on 2026-12-14 and are in git history.
 
 ## What is here
 
 - `front_end/`: the lexer, parser, class desugaring, scope layout and
   name resolution, owned by hand.
-- `middle/`: kava's middle, written by hand (docs/MIDDLE.md).
+- `middle/`: kava's middle, written by hand.
 - `lowering_facts/`: the lowering's facts every backend reads (docs/X86.md).
 - `wasm/`: the wasm backend; `x86/`: the x86-64 backend (docs/X86.md).
-- `vm/`: the VM, owned by hand (docs/VM.md).
+- `vm/`: the VM, owned by hand.
 - `commands/`: the programs a person runs (`tree`, `resolve_corpus`,
   `js_vm`, `js_canvas`); `checks/`: the oracle compares and invariant
   checks the gates run.
@@ -39,7 +39,7 @@ deleted on 2026-12-14 and are in git history (docs/PLAN.md).
   oracles reach.
 - `docs/ARCHITECTURE.md`: the layers and the rules between them: facts,
   obligations stated once, encodings each layer's own.
-- `docs/PLAN.md`: the plan for the port. `docs/GATES.md`: the gates.
+- `docs/GATES.md`: the gates.
 - `docs/X86.md`: the x86-64 backend: what it is, the facts it shares with
   wasm and the obligations they put on every backend, and its steps.
 - `docs/LANGUAGE.md`: the reference for Kava as a language: what a program

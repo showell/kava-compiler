@@ -29,7 +29,7 @@ let max (a : t) b = if a > b then a else b
 let sqrt (a : t) = if a < 0.0 then Crash.crash "F64.sqrt of negative number" else Float.sqrt a
 
 (* Roc's pow (f64_pow_unsafe): its own fdlibm port (roc_builtins/float_math.ml), not
-   the C library's, which differs in the last bit (docs/VM.md, lane 3). *)
+   the C library's, which differs in the last bit. *)
 let pow (a : t) b = Float_math.pow a b
 
 (* Builtin.roc's abs (Zig's @abs): the sign bit cleared, so -0.0 is 0.0 and
@@ -39,7 +39,7 @@ let abs (a : t) = Float.abs a
 (* Roc's sine, cosine, tangent and arctangent (f64_sin_unsafe and the rest),
    which BuiltinRules and Canvas call: Roc's own fdlibm and musl ports
    (roc_builtins/float_math.ml), not the C library's, which differ in the last bit
-   on some inputs (docs/VM.md's vm-numbers 1 found them). *)
+   on some inputs. *)
 let sin (a : t) = Float_math.sin a
 let cos (a : t) = Float_math.cos a
 let tan (a : t) = Float_math.tan a

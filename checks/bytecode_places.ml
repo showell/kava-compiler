@@ -12,7 +12,7 @@
      <pc>  <Tag> <line>:<column>
      frame Slot <n> | frame Boxed <n> | frame none
 
-   This is what holds the bytecode's places (docs/VM.md), the bytecode
+   This is what holds the bytecode's places, the bytecode
    oracle (`.dump`) having retired at the cutover's S8. *)
 
 open Roc

@@ -293,8 +293,7 @@ let number_tests () =
   check "F64.floor_to_u64_try (Builtin.roc: 3.8 is Ok(3)); -0.5 is out of range" (F64.floor_to_u64_try 3.8 = Ok 3 && F64.floor_to_u64_try (-0.5) = Error F64.Out_of_range);
   (* Roc's transcendentals (roc_builtins/float_math.ml), held to the bits the pinned
      Roc's own tests hold its float_math/f64.zig to; the near misses are
-     the C library's answers, which differ in the last bit (docs/VM.md,
-     vm-numbers 1). *)
+     the C library's answers, which differ in the last bit. *)
   let bits_are x b = Int64.bits_of_float x = b in
   check "F64.sin, cos, tan, atan of 1 (f64.zig's deterministic trig bits)"
     (bits_are (F64.sin 1.0) 0x3fea_ed54_8f09_0ceeL && bits_are (F64.cos 1.0) 0x3fe1_4a28_0fb5_068cL

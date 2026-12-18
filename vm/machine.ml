@@ -1,6 +1,5 @@
 (* Cut over from the transpiler's output for js/roc/Machine.roc at commit
-   f7166ccb; owned and improved by hand since (docs/PLAN.md, "The cutover,
-   layer by layer"). *)
+   f7166ccb; owned and improved by hand since. *)
 
 (* One mutable record for the session (P3): every operation that gives a
    machine writes the one it was given and gives it back, so the record is

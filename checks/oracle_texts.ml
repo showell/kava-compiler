@@ -14,7 +14,7 @@ let tree text = Ast_lines.resolved_lines text
 (* `<program>.reader`: the `kava-reader 1` oracle. *)
 let reader ~file text = Reader_lines.lines ~file text
 
-(* `<program>.found`, the `kava-found 1` format (docs/MIDDLE.md, section 3):
+(* `<program>.found`, the `kava-found 1` format:
    a refusal up to the ownership rules, or their Found. *)
 let found_refusal_lines (refusal : Middle.Refusal.t) =
   Printf.sprintf "kava-found 1\nrefused\t%s\t%d\t%d\t%s\n" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column
