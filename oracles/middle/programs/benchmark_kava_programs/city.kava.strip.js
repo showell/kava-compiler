@@ -1,18 +1,20 @@
-// city.kava: benchmark_races/city/city.js in typed Kava, the city race's compiled
-// contestant, ported by refusal (benchmark_races/city/README.md, "Porting by refusal").
-// city.js's own header follows.
-// The city race: the playground's all_features_city_day.kava (js/tests/54-big-daddy.js until 2026-12-07), "a day in a little simulated
-// city", made into fixed work. The day is the original's six stages in a
-// function, run ROUNDS times, each round with a seed of its own, so no two
-// rounds build the same city. The first round talks: it prints what the
-// original prints, stage by stage. The rest are silent, so printing stays out
-// of the timed work. Each stage's checksum is folded into a ledger of its
-// own across the rounds; the evening's timers run once, after the last round,
-// and end by printing every ledger and the ledgers combined.
+// arguments: 2 10
+// city.kava: the city race's kava contestant (benchmark_races/city/README.md),
+// roc-js-interpreter's benchmark_kava_programs/city.kava (2026-12-08) with
+// the fair rewrite for the wasm race (that README's audit), raced against
+// benchmark_roc_programs/CityRace.roc. The race: a day in a little simulated
+// city (the playground's all_features_city_day.kava), made into fixed work.
+// The day is the original's six stages in a function, run ROUNDS times,
+// each round with a seed of its own, so no two rounds build the same city.
+// The first round talks: it prints what the original prints, stage by
+// stage. The rest are silent, so printing stays out of the timed work. Each
+// stage's checksum is folded into a ledger of its own across the rounds;
+// after the last round the evening is counted, and the run ends by printing
+// every ledger and the ledgers combined.
 // SIZE scales one city: the residents, the street map, the sieve and the
 // newsletter all grow with it. ROUNDS is the number of days. Both are the
-// full size's; a run gives its own as arguments, `node city.js
-// ROUNDS SIZE`, as benchmark_races/run_city_race.shale gives them to every contestant, so no
+// full size's; a run gives its own as arguments, ROUNDS then SIZE, as
+// benchmark_races/run_wasm_race.shale gives them to both contestants, so no
 // compiler knows them before the run. With none, the run is the full size.
 const SIZE = 10;
 const ROUNDS = 15000;
@@ -35,7 +37,7 @@ function draw(random, n) {
 // seeded with 7, and `add` its texts' characters, in order.
 
 
-function add(checksum, ...values) {
+function add(checksum, values) {
   for (const value of values) {
     for (const ch of value) checksum.sum = (checksum.sum * 31 + (ch.charCodeAt(0))) % 1000003;
   }
@@ -67,17 +69,29 @@ function byDistrictThenAge(a, b) {
   return a.id - b.id;
 }
 
-function mergeSort(items) {
+// A resident's place in the order as one number: its district's place in
+// DISTRICTS (written in the order of the names), then the eldest first, then
+// the id. Ids are unique, so no two residents share a key.
+function orderKey(r) {
+  let place = 0;
+  while (DISTRICTS[place] !== r.district) place++;
+  return place * 1099511627776 + (1000 - r.age) * 16777216 + r.id;
+}
+
+// The residents' places in `residents`, in order: the records stay where
+// they are, lent, and the sort moves their places (the audit's "residents
+// changed on both sides").
+function mergeSort(residents, items) {
   if (items.length <= 1) return items;
   const middle = Math.trunc((items.length) / ( 2));
-  const left = mergeSort(items.slice(0, middle));
-  const right = mergeSort(items.slice(middle, items.length));
+  const left = mergeSort(residents, items.slice(0, middle));
+  const right = mergeSort(residents, items.slice(middle, items.length));
   const merged = [];
   let i = 0;
   let j = 0;
   while (i < left.length && j < right.length) {
-    if (byDistrictThenAge(left[i], right[j]) <= 0) merged.push(left[i++]);
-    else merged.push(right[j++]);
+    if (byDistrictThenAge(residents[left[i]], residents[right[j]]) <= 0) { merged.push(left[i]); i++; }
+    else { merged.push(right[j]); j++; }
   }
   return [...merged, ...left.slice(i, left.length), ...right.slice(j, right.length)];
 }
@@ -245,8 +259,9 @@ function day(seed, talk) {
 
   const byDistrict = new Map();
   // The census's running facts, in locals, as CityRace.roc keeps them: the
-  // oldest is the first to begin with.
-  let oldest = residents[0];
+  // oldest, by its place in `residents`, is the first to begin with.
+  let oldest = 0;
+  let place = 0;
   let anyDoctor = false;
   let allAdults = true;
   let perks = 0;
@@ -258,18 +273,19 @@ function day(seed, talk) {
     entry.totalAge += age;
     byDistrict.set(district, entry);
 
-    if (age > oldest.age) oldest = person;
-    anyDoctor ||= person.job === "doctor";
-    allAdults &&= age >= 18;
+    if (age > residents[oldest].age) oldest = place;
+    place++;
+    anyDoctor = anyDoctor || person.job === "doctor";
+    allAdults = allAdults && age >= 18;
     perks += perksOf(sectorOf(person.job));
   }
 
-  for (const [district, count] of byDistrict) add(checksum, district, String(count.people), String(count.totalAge));
-  for (const [sector, count] of sectors.entries()) add(checksum, sector, String(count));
+  for (const [district, count] of byDistrict) add(checksum, [district, String(count.people), String(count.totalAge)]);
+  for (const [sector, count] of sectors.entries()) add(checksum, [sector, String(count)]);
   sums.push(checksum.sum);
   if (talk) {
     console.log(`census: ${residents.length} residents in ${byDistrict.size} districts, checksum ${checksum.sum}`);
-    const oldestParts = [`id: ${oldest.id}`, `name: '${oldest.name}'`, `district: '${oldest.district}'`, `age: ${oldest.age}`, `house: ${oldest.house}`, `job: '${oldest.job}'`, `sector: '${sectorOf(oldest.job)}'`];
+    const oldestParts = [`id: ${residents[oldest].id}`, `name: '${residents[oldest].name}'`, `district: '${residents[oldest].district}'`, `age: ${residents[oldest].age}`, `house: ${residents[oldest].house}`, `job: '${residents[oldest].job}'`, `sector: '${sectorOf(residents[oldest].job)}'`];
     const sectorParts = [];
     for (const [sector, count] of sectors) sectorParts.push(`'${sector}' => ${count}`);
     const flagParts = [`${anyDoctor}`, `${allAdults}`, `${perks}`];
@@ -279,47 +295,56 @@ function day(seed, talk) {
 
   // ── Stage 2: the clerk's office, where lookups can miss ──
 
+  // Each resident's place in `residents`, by id.
   const registry = new Map();
-  for (const r of residents) registry.set(r.id, r);
+  for (let k = 0; k < residents.length; k++) registry.set(residents[k].id, k);
 
   let lookups = 0;
   let missing = 0;
   const ids = [3, -1, residents.length, 7];
   for (const id of ids) {
     lookups++;
-    if (registry.has(id)) add(checksum, registry.get(id).name);
+    if (registry.has(id)) add(checksum, [residents[registry.get(id)].name]);
     else missing++;
   }
-  const refused = ageRefusal(oldest.age + 100);
-  add(checksum, String(lookups), String(missing), refused);
+  const refused = ageRefusal(residents[oldest].age + 100);
+  add(checksum, [String(lookups), String(missing), refused]);
   sums.push(checksum.sum);
   if (talk) console.log(`clerk: ${lookups} lookups, ${missing} missing, ${refused}, checksum ${checksum.sum}`);
 
   // ── Stage 3: the residents in order, by merge sort, checked by sort ──
 
-  const ordered = mergeSort(residents);
-  const expected = [...residents];
-  expected.sort((a, b) => byDistrictThenAge(a, b));
-  // The ids are unique, so the same ids in the same places are the same order.
+  const places = [];
+  for (let k = 0; k < residents.length; k++) places.push(k);
+  const ordered = mergeSort(residents, places);
+  // The check sorts each resident's order key (orderKey), so its callback
+  // reaches into no record.
+  const keys = [];
+  for (const r of residents) keys.push(orderKey(r));
+  const expected = [...keys];
+  expected.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  // The keys are unique, so the same keys in the same places are the same order.
   let agrees = true;
-  for (let k = 0; k < ordered.length; k++) if (ordered[k].id !== expected[k].id) agrees = false;
-  for (let k = 0; k < ordered.length; k += 25) add(checksum, String(ordered[k].id));
+  for (let k = 0; k < ordered.length; k++) if (keys[ordered[k]] !== expected[k]) agrees = false;
+  for (let k = 0; k < ordered.length; k += 25) add(checksum, [String(residents[ordered[k]].id)]);
   const eldest = [];
   for (const d of DISTRICTS) {
     let name = "nobody";
-    for (const r of ordered) {
-      if (r.district === d) {
-        name = r.name;
+    for (const k of ordered) {
+      if (residents[k].district === d) {
+        name = residents[k].name;
         break;
       }
     }
     eldest.push(name);
   }
-  add(checksum, String(agrees));
+  add(checksum, [`${agrees}`]);
   sums.push(checksum.sum);
   if (talk) {
     console.log(`sort: ${ordered.length} sorted, agrees with sort: ${agrees}, checksum ${checksum.sum}`);
-    console.log("eldest by district:", eldest);
+    const eldestParts = [];
+    for (const name of eldest) eldestParts.push(`'${name}'`);
+    console.log(`eldest by district: ${laidOut(eldestParts, "[", "]", 0)}`);
   }
 
   // ── Stage 4: the shortest walk from city hall to each district ──
@@ -365,8 +390,8 @@ function day(seed, talk) {
 
   let totalDistance = 0;
   for (const d of walks.distance.values()) totalDistance += d;
-  const straight = Math.sqrt((WIDTH - 1) ** 2 * 2);
-  add(checksum, String(walks.distance.size), String(totalDistance), String(walk.length), firstClosed);
+  const straight = Math.sqrt((WIDTH - 1) * (WIDTH - 1) * 2);
+  add(checksum, [String(walks.distance.size), String(totalDistance), String(walk.length), firstClosed]);
   sums.push(checksum.sum);
   if (talk) {
     console.log(`streets: ${WIDTH}x${WIDTH} corners, ${closed.size} closed (first ${firstClosed}), ${walks.distance.size} reachable`);
@@ -389,7 +414,7 @@ function day(seed, talk) {
   let lucky = 0;
   for (const resident of residents) if (isPrime[resident.house]) lucky++;
   const largest = isPrime.lastIndexOf(true);
-  add(checksum, String(primeCount), String(lucky), String(largest));
+  add(checksum, [String(primeCount), String(lucky), String(largest)]);
   sums.push(checksum.sum);
   if (talk) console.log(`sieve: ${primeCount} primes up to ${LIMIT}, the largest ${largest}; ${lucky} residents live at a prime, checksum ${checksum.sum}`);
 
@@ -414,8 +439,8 @@ function day(seed, talk) {
   ranked.sort((a, b) => (a.count !== b.count ? b.count - a.count : a.word < b.word ? -1 : 1));
   let longest = "";
   for (const word of counts.keys()) if (word.length > longest.length) longest = word;
-  for (let k = 0; k < Math.min(10, ranked.length); k++) add(checksum, ranked[k].word, String(ranked[k].count));
-  add(checksum, longest);
+  for (let k = 0; k < Math.min(10, ranked.length); k++) add(checksum, [ranked[k].word, String(ranked[k].count)]);
+  add(checksum, [longest]);
   sums.push(checksum.sum);
   if (talk) {
     console.log(`words: ${counts.size} distinct, the longest "${longest}", checksum ${checksum.sum}`);
@@ -427,7 +452,7 @@ function day(seed, talk) {
 
   // ── The evening's count: the lights on at each hour, 19:00 to 22:00 ──
 
-  for (let hour = 19; hour <= 22; hour++) add(checksum, String(hour), String(litIn(residents, hour)));
+  for (let hour = 19; hour <= 22; hour++) add(checksum, [String(hour), String(litIn(residents, hour))]);
   sums.push(checksum.sum);
 
   return { sums, residents };
@@ -437,15 +462,17 @@ function day(seed, talk) {
 
 const ledgers = [];
 for (const stage of STAGES) ledgers.push({ sum: 7 });
-let lastCity = [];
+// The last day kept whole, its residents read at evening (Steve 12-17: a
+// field's loan waits, so the Day is held, not its residents alone).
+let lastCity = { sums: [], residents: [] };
 for (let round = 0; round < rounds; round++) {
   const today = day(2026 + round, round === 0);
   for (let k = 0; k < today.sums.length; k++) {
     const ledger = { sum: ledgers[k].sum };
-    add(ledger, String(today.sums[k]));
+    add(ledger, [String(today.sums[k])]);
     ledgers[k] = ledger;
   }
-  lastCity = today.residents;
+  lastCity = today;
 }
 
 // ── The finale: evening falls on the last day's city, in order ──
@@ -453,9 +480,9 @@ for (let round = 0; round < rounds; round++) {
 // a loop: the lines come in the order node's timers printed them.)
 
 console.log(`${rounds} days in the city; the last waits for evening`);
-for (let hour = 19; hour <= 22; hour++) console.log(`${hour}:00, lights on in ${litIn(lastCity, hour)} homes`);
+for (let hour = 19; hour <= 22; hour++) console.log(`${hour}:00, lights on in ${litIn(lastCity.residents, hour)} homes`);
 const combined = { sum: 7 };
-for (const ledger of ledgers) add(combined, String(ledger.sum));
+for (const ledger of ledgers) add(combined, [String(ledger.sum)]);
 const stageSums = [];
 for (let k = 0; k < STAGES.length; k++) stageSums.push(`${STAGES[k]} ${ledgers[k].sum}`);
 console.log(`ledgers: ${stageSums.join(", ")}`);

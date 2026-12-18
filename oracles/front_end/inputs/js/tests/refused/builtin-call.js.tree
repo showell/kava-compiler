@@ -15,8 +15,8 @@ a	7	3	3	14
 n	6	2	Single
 n	9	1	Call
 n	10	1	Name
-a	11	1	Number
-a	11	2	Global	5
+a	11	1	Object
+a	11	2	Global	2
 a	11	3	3	19
 n	10	2	Single
 n	12	1	Text

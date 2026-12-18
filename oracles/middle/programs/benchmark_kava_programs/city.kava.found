@@ -1,5 +1,9 @@
 kava-found 1
-moves	0
+moves	4
+move	0	198	12
+move	1	198	22
+move	2	458	12
+move	3	458	18
 appends	0
 takes	0
 take-calls	0

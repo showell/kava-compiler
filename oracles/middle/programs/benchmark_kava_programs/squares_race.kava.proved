@@ -1,2 +1,153 @@
 kava-proved 1
-refused	typing	28	39	type: `total += count_squares(seeded_cells(size, density, seed + k), size)` has no known type (`count_squares(seeded_cells(size, density, seed + k), size)` has no known type: `count_squares` has no known answer), and `total` is i64: convert it to its type where it comes from: `toI64(...)` of a number, or annotate its source as `i64`
+judged	true
+traps	33
+trap	0	18	40	Stepped(Increment, Postfix)	i64
+trap	1	19	14	Indexed	-
+trap	2	20	24	Divided	i64
+trap	3	21	27	Remainder	i64
+trap	4	22	34	Overflow	i64
+trap	5	22	54	Stepped(Increment, Postfix)	i64
+trap	6	23	33	Overflow	i64
+trap	7	24	23	Overflow	i64
+trap	8	24	31	Overflow	i64
+trap	9	24	18	Indexed	-
+trap	10	27	41	Overflow	i64
+trap	11	27	49	Overflow	i64
+trap	12	27	57	Overflow	i64
+trap	13	28	49	Overflow	i64
+trap	14	29	51	Indexed	-
+trap	15	29	73	Indexed	-
+trap	16	29	89	Stepped(Increment, Postfix)	i64
+trap	17	67	32	Overflow	i64
+trap	18	68	40	Stepped(Increment, Postfix)	i64
+trap	19	69	18	Overflow	i64
+trap	20	69	27	Remainder	i64
+trap	21	70	21	Remainder	i64
+trap	22	82	34	Stepped(Increment, Postfix)	i64
+trap	23	82	95	Overflow	i64
+trap	24	82	39	Compound("+=")	i64
+trap	25	98	44	Indexed	-
+trap	26	98	19	Converted(i32)	i32
+trap	27	99	44	Indexed	-
+trap	28	99	19	Converted(i32)	i32
+trap	29	100	47	Indexed	-
+trap	30	100	22	Converted(i32)	i32
+trap	31	101	44	Indexed	-
+trap	32	101	19	Converted(i32)	i32
+declared-fields	0
+bindings	28
+binding	0	15	24	Items(boolean)
+binding	1	15	42	i64
+binding	2	16	7	i64
+binding	3	17	9	i64
+binding	4	18	12	i64
+binding	5	20	13	i64
+binding	6	21	13	i64
+binding	7	22	16	i64
+binding	8	23	15	i64
+binding	9	27	17	i64
+binding	10	28	17	i64
+binding	11	64	23	i64
+binding	12	64	34	i64
+binding	13	64	48	i64
+binding	14	65	9	Items(boolean)
+binding	15	66	7	i64
+binding	16	67	9	i64
+binding	17	68	12	i64
+binding	18	80	20	i64
+binding	19	80	31	i64
+binding	20	80	42	i64
+binding	21	80	56	i64
+binding	22	81	7	i64
+binding	23	82	12	i64
+binding	24	98	7	i64
+binding	25	99	7	i64
+binding	26	100	7	i64
+binding	27	101	7	i64
+expressions	82
+expression	0	17	32	Member	i64
+expression	1	18	26	Binary	boolean
+expression	2	18	40	Step	i64
+expression	3	19	14	Index	boolean
+expression	4	20	32	Call	i64
+expression	5	21	27	Binary	i64
+expression	6	22	34	Binary	i64
+expression	7	22	45	Binary	boolean
+expression	8	22	54	Step	i64
+expression	9	23	33	Binary	i64
+expression	10	24	18	Index	boolean
+expression	11	24	23	Binary	i64
+expression	12	24	31	Binary	i64
+expression	13	27	41	Binary	i64
+expression	14	27	49	Binary	i64
+expression	15	27	57	Binary	i64
+expression	16	28	49	Binary	i64
+expression	17	29	28	Binary	boolean
+expression	18	29	35	Member	i64
+expression	19	29	51	Index	boolean
+expression	20	29	73	Index	boolean
+expression	21	29	89	Step	i64
+expression	22	51	21	Call	i64
+expression	23	51	22	ArrayLit	Items(boolean)
+expression	24	51	63	Binary	boolean
+expression	25	54	21	Call	i64
+expression	26	54	22	ArrayLit	Items(boolean)
+expression	27	54	81	Binary	boolean
+expression	28	65	28	ArrayLit	Items(boolean)
+expression	29	67	32	Binary	i64
+expression	30	68	26	Binary	boolean
+expression	31	68	40	Step	i64
+expression	32	69	18	Binary	i64
+expression	33	69	27	Binary	i64
+expression	34	70	15	Call	i64
+expression	35	70	21	Binary	i64
+expression	36	70	27	Binary	boolean
+expression	37	76	21	Call	i64
+expression	38	76	34	Call	Items(boolean)
+expression	39	76	50	Binary	boolean
+expression	40	82	26	Binary	boolean
+expression	41	82	34	Step	i64
+expression	42	82	39	Binary	i64
+expression	43	82	61	Call	i64
+expression	44	82	74	Call	Items(boolean)
+expression	45	82	95	Binary	i64
+expression	46	83	15	Binary	string
+expression	47	83	29	Binary	string
+expression	48	83	36	Binary	string
+expression	49	83	45	Binary	string
+expression	50	83	52	Binary	string
+expression	51	83	61	Binary	string
+expression	52	83	71	Binary	string
+expression	53	83	85	Binary	string
+expression	54	83	93	Binary	string
+expression	55	87	17	Call	string
+expression	56	87	32	Binary	boolean
+expression	57	98	24	Call	i32
+expression	58	98	31	Call	number
+expression	59	98	39	Member	Items(string)
+expression	60	98	44	Index	string
+expression	61	98	50	Binary	i32
+expression	62	99	24	Call	i32
+expression	63	99	31	Call	number
+expression	64	99	39	Member	Items(string)
+expression	65	99	44	Index	string
+expression	66	99	50	Binary	i32
+expression	67	100	27	Call	i32
+expression	68	100	34	Call	number
+expression	69	100	42	Member	Items(string)
+expression	70	100	47	Index	string
+expression	71	100	53	Binary	i32
+expression	72	101	24	Call	i32
+expression	73	101	31	Call	number
+expression	74	101	39	Member	Items(string)
+expression	75	101	44	Index	string
+expression	76	101	50	Binary	i32
+expression	77	102	7	Binary	boolean
+expression	78	102	20	Binary	boolean
+expression	79	102	33	Binary	boolean
+expression	80	102	49	Binary	boolean
+expression	81	102	79	Call	string
+signatures	3
+signature	0	15	1	"count_squares"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
+signature	1	64	1	"seeded_cells"	Proved(Items(boolean))	[("size", Proved(i64)), ("density", Proved(i64)), ("seed", Proved(i64))]
+signature	2	80	1	"race_line"	Proved(string)	[("maps", Proved(i64)), ("size", Proved(i64)), ("density", Proved(i64)), ("seed", Proved(i64))]

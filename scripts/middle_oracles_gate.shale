@@ -274,9 +274,15 @@ function check_counts()
   end
   if #orphans > 0 then fail(WHO .. ": 3 middle counts: files that are no program's output: " .. join(take(orphans, 5), ", ")) end
   local missing = {}
+  -- A checked build is the Roc's (the port writes none yet), so a program
+  -- edited since its seed has none: checked holds at most one output,
+  -- strip exactly one (one copy of each program, 12-18; the digest makes
+  -- any deletion a deliberate edit).
   for p in keys(programs) do
     for mode in MODES do
-      if get(seen, p .. " " .. mode, 0) ~= 1 then push(missing, p .. " (" .. mode .. ": " .. get(seen, p .. " " .. mode, 0) .. " outputs)") end
+      local outputs_seen = get(seen, p .. " " .. mode, 0)
+      local is_wrong = outputs_seen > 1 or (outputs_seen == 0 and mode ~= "checked")
+      if is_wrong then push(missing, p .. " (" .. mode .. ": " .. outputs_seen .. " outputs)") end
     end
     if not has_key(found_seen, p) then push(missing, p .. " (no .found)") end
     if not has_key(reader_seen, p) then push(missing, p .. " (no .reader)") end

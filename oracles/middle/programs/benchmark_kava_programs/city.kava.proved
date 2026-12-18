@@ -1,845 +1,943 @@
 kava-proved 1
 judged	true
-traps	137
-trap	0	19	72	Indexed	-
-trap	1	19	47	Converted(i32)	i32
-trap	2	20	70	Indexed	-
-trap	3	20	45	Converted(i32)	i32
-trap	4	30	32	Overflow	i32
-trap	5	30	37	Overflow	i32
-trap	6	30	43	Remainder	i32
-trap	7	31	23	Remainder	i64
-trap	8	40	58	Overflow	i32
-trap	9	40	65	Converted(i32)	i32
-trap	10	40	63	Overflow	i32
-trap	11	40	90	Remainder	i32
-trap	12	60	35	Overflow	i32
-trap	13	60	43	Converted(i32)	i32
-trap	14	60	70	Overflow	i32
-trap	15	60	40	Overflow	i32
-trap	16	66	37	Overflow	i32
-trap	17	67	15	Overflow	i64
-trap	18	72	18	Divided	i64
-trap	19	79	31	Indexed	-
-trap	20	79	41	Indexed	-
-trap	21	79	69	Stepped(Increment, Postfix)	i64
-trap	22	79	68	Indexed	-
-trap	23	80	28	Stepped(Increment, Postfix)	i64
-trap	24	80	27	Indexed	-
-trap	25	92	23	Overflow	i64
-trap	26	92	31	Overflow	i64
-trap	27	92	45	Overflow	i64
-trap	28	93	21	Overflow	i64
-trap	29	94	29	Compound("+=")	i64
-trap	30	96	13	Overflow	i64
-trap	31	96	21	Overflow	i64
-trap	32	104	48	Remainder	i32
-trap	33	104	37	Overflow	i32
-trap	34	104	62	Stepped(Increment, Postfix)	i32
-trap	35	128	7	Compound("+=")	i32
-trap	36	130	7	Compound("+=")	i32
-trap	37	157	16	Missing	-
-trap	38	171	66	Missing	-
-trap	39	176	37	Missing	-
-trap	40	177	35	Missing	-
-trap	41	177	45	Overflow	i64
-trap	42	178	61	Missing	-
-trap	43	220	33	Overflow	i32
-trap	44	220	39	Stepped(Increment, Postfix)	i32
-trap	45	221	26	Indexed	-
-trap	46	221	68	Indexed	-
-trap	47	222	31	Indexed	-
-trap	48	223	21	Indexed	-
-trap	49	225	57	Overflow	i64
-trap	50	225	119	Overflow	i32
-trap	51	225	93	Overflow	i64
-trap	52	236	43	Indexed	-
-trap	53	237	56	Indexed	-
-trap	54	237	77	Indexed	-
-trap	55	237	105	Indexed	-
-trap	56	237	136	Indexed	-
-trap	57	243	59	Missing	-
-trap	58	243	73	Overflow	i32
-trap	59	249	35	Indexed	-
-trap	60	256	75	Missing	-
-trap	61	257	5	Stepped(Increment, Postfix)	i32
-trap	62	258	5	Compound("+=")	i32
-trap	63	264	5	Compound("+=")	i32
-trap	64	289	5	Stepped(Increment, Postfix)	i32
-trap	65	290	59	Missing	-
-trap	66	291	10	Stepped(Increment, Postfix)	i32
-trap	67	293	41	Overflow	i32
-trap	68	305	44	Stepped(Increment, Postfix)	i64
-trap	69	305	60	Indexed	-
-trap	70	305	79	Indexed	-
-trap	71	306	44	Compound("+=")	i64
-trap	72	306	87	Indexed	-
-trap	73	327	26	Converted(i32)	i32
-trap	74	327	24	Overflow	i32
-trap	75	330	35	Stepped(Increment, Postfix)	i32
-trap	76	331	37	Stepped(Increment, Postfix)	i32
-trap	77	332	14	Overflow	i32
-trap	78	332	19	Remainder	i32
-trap	79	337	35	Stepped(Increment, Postfix)	i32
-trap	80	338	37	Stepped(Increment, Postfix)	i32
-trap	81	340	13	Overflow	i32
-trap	82	340	66	Overflow	i32
-trap	83	340	77	Overflow	i64
-trap	84	341	13	Overflow	i32
-trap	85	341	69	Overflow	i32
-trap	86	341	77	Overflow	i64
-trap	87	349	43	Stepped(Increment, Postfix)	i32
-trap	88	350	37	Stepped(Increment, Postfix)	i32
-trap	89	358	28	Overflow	i32
-trap	90	358	39	Overflow	i32
-trap	91	363	53	Missing	-
-trap	92	367	44	Compound("+=")	i64
-trap	93	368	37	Overflow	i32
-trap	94	368	42	Powered	i32
-trap	95	368	47	Overflow	i32
-trap	96	373	91	Missing	-
-trap	97	379	22	Overflow	i32
-trap	98	381	36	Stepped(Increment, Postfix)	i32
-trap	99	382	26	Overflow	i32
-trap	100	382	40	Stepped(Increment, Postfix)	i32
-trap	101	383	17	Indexed	-
-trap	102	384	32	Overflow	i32
-trap	103	384	56	Compound("+=")	i32
-trap	104	384	71	Stored	-
-trap	105	387	36	Stepped(Increment, Postfix)	i32
-trap	106	387	52	Indexed	-
-trap	107	387	57	Stepped(Increment, Postfix)	i32
-trap	108	390	48	Indexed	-
-trap	109	390	66	Stepped(Increment, Postfix)	i32
-trap	110	399	42	Overflow	i32
-trap	111	399	47	Stepped(Increment, Postfix)	i32
-trap	112	401	33	Remainder	i64
-trap	113	401	26	Indexed	-
-trap	114	401	60	Indexed	-
-trap	115	401	101	Indexed	-
-trap	116	409	52	Missing	-
-trap	117	409	64	Overflow	i32
-trap	118	414	56	Overflow	i32
-trap	119	417	57	Stepped(Increment, Postfix)	i64
-trap	120	417	88	Indexed	-
-trap	121	417	111	Indexed	-
-trap	122	423	58	Stepped(Increment, Postfix)	i64
-trap	123	423	92	Indexed	-
-trap	124	423	114	Indexed	-
-trap	125	425	94	Overflow	i64
-trap	126	430	40	Stepped(Increment, Postfix)	i32
-trap	127	441	42	Stepped(Increment, Postfix)	i32
-trap	128	442	31	Overflow	i32
-trap	129	443	47	Stepped(Increment, Postfix)	i64
-trap	130	444	44	Indexed	-
-trap	131	445	40	Indexed	-
-trap	132	446	5	Stored	-
-trap	133	456	38	Stepped(Increment, Postfix)	i32
-trap	134	460	41	Stepped(Increment, Postfix)	i64
-trap	135	460	70	Indexed	-
-trap	136	460	84	Indexed	-
+traps	165
+trap	0	21	72	Indexed	-
+trap	1	21	47	Converted(i32)	i32
+trap	2	22	70	Indexed	-
+trap	3	22	45	Converted(i32)	i32
+trap	4	32	32	Overflow	i32
+trap	5	32	37	Overflow	i32
+trap	6	32	43	Remainder	i32
+trap	7	33	23	Remainder	i64
+trap	8	42	58	Overflow	i32
+trap	9	42	65	Converted(i32)	i32
+trap	10	42	63	Overflow	i32
+trap	11	42	90	Remainder	i32
+trap	12	62	35	Overflow	i32
+trap	13	62	43	Converted(i32)	i32
+trap	14	62	70	Overflow	i32
+trap	15	62	40	Overflow	i32
+trap	16	68	37	Overflow	i32
+trap	17	69	15	Overflow	i64
+trap	18	77	19	Indexed	-
+trap	19	77	43	Stepped(Increment, Postfix)	i64
+trap	20	78	16	Overflow	i64
+trap	21	78	45	Overflow	i32
+trap	22	78	34	Kept	i64
+trap	23	78	54	Overflow	i64
+trap	24	78	32	Overflow	i64
+trap	25	78	65	Overflow	i64
+trap	26	86	18	Divided	i64
+trap	27	93	46	Indexed	-
+trap	28	93	41	Indexed	-
+trap	29	93	72	Indexed	-
+trap	30	93	66	Indexed	-
+trap	31	93	102	Indexed	-
+trap	32	93	108	Stepped(Increment, Postfix)	i64
+trap	33	94	29	Indexed	-
+trap	34	94	35	Stepped(Increment, Postfix)	i64
+trap	35	106	23	Overflow	i64
+trap	36	106	31	Overflow	i64
+trap	37	106	45	Overflow	i64
+trap	38	107	21	Overflow	i64
+trap	39	108	29	Compound("+=")	i64
+trap	40	110	13	Overflow	i64
+trap	41	110	21	Overflow	i64
+trap	42	118	48	Remainder	i32
+trap	43	118	37	Overflow	i32
+trap	44	118	62	Stepped(Increment, Postfix)	i32
+trap	45	142	7	Compound("+=")	i32
+trap	46	144	7	Compound("+=")	i32
+trap	47	171	16	Missing	-
+trap	48	185	66	Missing	-
+trap	49	190	37	Missing	-
+trap	50	191	35	Missing	-
+trap	51	191	45	Overflow	i64
+trap	52	192	61	Missing	-
+trap	53	234	33	Overflow	i32
+trap	54	234	39	Stepped(Increment, Postfix)	i32
+trap	55	235	26	Indexed	-
+trap	56	235	68	Indexed	-
+trap	57	236	31	Indexed	-
+trap	58	237	21	Indexed	-
+trap	59	239	57	Overflow	i64
+trap	60	239	119	Overflow	i32
+trap	61	239	93	Overflow	i64
+trap	62	250	43	Indexed	-
+trap	63	251	56	Indexed	-
+trap	64	251	77	Indexed	-
+trap	65	251	105	Indexed	-
+trap	66	251	136	Indexed	-
+trap	67	257	59	Missing	-
+trap	68	257	73	Overflow	i32
+trap	69	271	75	Missing	-
+trap	70	272	5	Stepped(Increment, Postfix)	i32
+trap	71	273	5	Compound("+=")	i32
+trap	72	276	24	Indexed	-
+trap	73	277	5	Stepped(Increment, Postfix)	i64
+trap	74	280	5	Compound("+=")	i32
+trap	75	288	52	Indexed	-
+trap	76	288	86	Indexed	-
+trap	77	288	127	Indexed	-
+trap	78	288	166	Indexed	-
+trap	79	288	201	Indexed	-
+trap	80	288	237	Indexed	-
+trap	81	288	284	Indexed	-
+trap	82	300	46	Stepped(Increment, Postfix)	i64
+trap	83	300	73	Indexed	-
+trap	84	306	5	Stepped(Increment, Postfix)	i32
+trap	85	307	70	Missing	-
+trap	86	307	57	Indexed	-
+trap	87	308	10	Stepped(Increment, Postfix)	i32
+trap	88	310	39	Indexed	-
+trap	89	310	52	Overflow	i32
+trap	90	318	46	Stepped(Increment, Postfix)	i64
+trap	91	328	44	Stepped(Increment, Postfix)	i64
+trap	92	328	65	Indexed	-
+trap	93	328	57	Indexed	-
+trap	94	328	82	Indexed	-
+trap	95	329	44	Compound("+=")	i64
+trap	96	329	98	Indexed	-
+trap	97	329	90	Indexed	-
+trap	98	334	20	Indexed	-
+trap	99	335	25	Indexed	-
+trap	100	352	26	Converted(i32)	i32
+trap	101	352	24	Overflow	i32
+trap	102	355	35	Stepped(Increment, Postfix)	i32
+trap	103	356	37	Stepped(Increment, Postfix)	i32
+trap	104	357	14	Overflow	i32
+trap	105	357	19	Remainder	i32
+trap	106	362	35	Stepped(Increment, Postfix)	i32
+trap	107	363	37	Stepped(Increment, Postfix)	i32
+trap	108	365	13	Overflow	i32
+trap	109	365	77	Overflow	i32
+trap	110	365	88	Overflow	i64
+trap	111	366	13	Overflow	i32
+trap	112	366	80	Overflow	i32
+trap	113	366	88	Overflow	i64
+trap	114	374	43	Stepped(Increment, Postfix)	i32
+trap	115	375	37	Stepped(Increment, Postfix)	i32
+trap	116	383	28	Overflow	i32
+trap	117	383	39	Overflow	i32
+trap	118	388	53	Missing	-
+trap	119	392	44	Compound("+=")	i64
+trap	120	393	37	Overflow	i32
+trap	121	393	51	Overflow	i32
+trap	122	393	42	Overflow	i32
+trap	123	393	56	Overflow	i32
+trap	124	398	91	Missing	-
+trap	125	404	22	Overflow	i32
+trap	126	406	36	Stepped(Increment, Postfix)	i32
+trap	127	407	26	Overflow	i32
+trap	128	407	40	Stepped(Increment, Postfix)	i32
+trap	129	408	17	Indexed	-
+trap	130	409	32	Overflow	i32
+trap	131	409	56	Compound("+=")	i32
+trap	132	409	71	Stored	-
+trap	133	412	36	Stepped(Increment, Postfix)	i32
+trap	134	412	52	Indexed	-
+trap	135	412	57	Stepped(Increment, Postfix)	i32
+trap	136	415	48	Indexed	-
+trap	137	415	66	Stepped(Increment, Postfix)	i32
+trap	138	424	42	Overflow	i32
+trap	139	424	47	Stepped(Increment, Postfix)	i32
+trap	140	426	33	Remainder	i64
+trap	141	426	26	Indexed	-
+trap	142	426	60	Indexed	-
+trap	143	426	101	Indexed	-
+trap	144	434	52	Missing	-
+trap	145	434	64	Overflow	i32
+trap	146	439	56	Overflow	i32
+trap	147	442	57	Stepped(Increment, Postfix)	i64
+trap	148	442	89	Indexed	-
+trap	149	442	112	Indexed	-
+trap	150	448	58	Stepped(Increment, Postfix)	i64
+trap	151	448	92	Indexed	-
+trap	152	448	114	Indexed	-
+trap	153	450	94	Overflow	i64
+trap	154	455	40	Stepped(Increment, Postfix)	i32
+trap	155	468	42	Stepped(Increment, Postfix)	i32
+trap	156	469	35	Overflow	i32
+trap	157	470	47	Stepped(Increment, Postfix)	i64
+trap	158	471	44	Indexed	-
+trap	159	472	41	Indexed	-
+trap	160	473	5	Stored	-
+trap	161	483	38	Stepped(Increment, Postfix)	i32
+trap	162	487	41	Stepped(Increment, Postfix)	i64
+trap	163	487	70	Indexed	-
+trap	164	487	84	Indexed	-
 declared-fields	0
-bindings	176
-binding	0	17	7	i32
-binding	1	18	7	i32
-binding	2	19	7	i32
-binding	3	20	7	i32
-binding	4	29	21	Record([("state", i32)])
-binding	5	29	37	i64
-binding	6	38	20	Record([("sum", i32)])
-binding	7	38	43	Items(string)
-binding	8	39	14	string
-binding	9	40	16	string
-binding	10	44	7	Items(string)
-binding	11	45	7	Items(string)
-binding	12	46	7	Items(string)
-binding	13	47	7	Items(string)
-binding	14	48	7	Items(string)
-binding	15	53	7	Items(string)
-binding	16	55	7	Items(string)
-binding	17	58	22	string
-binding	18	59	7	i32
-binding	19	60	14	string
-binding	20	64	28	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-binding	21	64	41	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-binding	22	70	20	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	23	72	9	i64
-binding	24	73	9	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	25	74	9	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	26	75	9	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	27	76	7	i64
-binding	28	77	7	i64
-binding	29	90	18	Items(string)
-binding	30	90	35	string
-binding	31	90	49	string
-binding	32	90	64	i64
-binding	33	91	9	i64
-binding	34	92	9	i64
-binding	35	93	7	i64
-binding	36	94	14	string
-binding	37	95	9	string
-binding	38	97	9	string
-binding	39	102	16	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	40	102	39	i32
-binding	41	103	7	i32
-binding	42	104	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-binding	43	108	19	string
-binding	44	124	18	string
-binding	45	125	7	i32
-binding	46	139	21	i32
-binding	47	145	17	i32
-binding	48	145	25	i32
-binding	49	152	18	Keyed(string, Items(Record([("to", string), ("length", i64)])))
-binding	50	152	50	Members(string)
-binding	51	152	71	string
-binding	52	152	82	string
-binding	53	152	93	i64
-binding	54	154	9	Items(Record([("from", string), ("to", string)]))
-binding	55	155	14	Record([("from", string), ("to", string)])
-binding	56	163	24	Keyed(string, Items(Record([("to", string), ("length", i64)])))
-binding	57	163	56	string
-binding	58	164	9	Keyed(string, i64)
-binding	59	166	9	Keyed(string, string)
-binding	60	167	9	Members(string)
-binding	61	169	9	string
-binding	62	170	17	string
-binding	63	170	24	i64
-binding	64	176	16	Record([("to", string), ("length", i64)])
-binding	65	177	13	i64
-binding	66	212	14	i32
-binding	67	212	25	boolean
-binding	68	213	9	Record([("state", i32)])
-binding	69	214	9	Record([("sum", i32)])
-binding	70	215	9	Items(i32)
-binding	71	219	7	string
-binding	72	220	12	i32
-binding	73	221	11	string
-binding	74	222	11	string
-binding	75	223	11	string
-binding	76	225	11	Items(string)
-binding	77	230	9	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	78	231	14	string
-binding	79	233	11	Items(string)
-binding	80	234	16	string
-binding	81	236	11	string
-binding	82	240	9	Keyed(string, i32)
-binding	83	241	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-binding	84	242	11	string
-binding	85	246	9	Keyed(string, Record([("people", i32), ("totalAge", i32)]))
-binding	86	249	7	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-binding	87	250	7	boolean
-binding	88	251	7	boolean
-binding	89	252	7	i32
-binding	90	253	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-binding	91	254	11	string
-binding	92	255	11	i32
-binding	93	256	11	Record([("people", i32), ("totalAge", i32)])
-binding	94	267	15	string
-binding	95	267	25	Record([("people", i32), ("totalAge", i32)])
-binding	96	268	15	string
-binding	97	268	23	i32
-binding	98	272	11	Items(string)
-binding	99	273	11	Items(string)
-binding	100	274	17	string
-binding	101	274	25	i32
-binding	102	275	11	Items(string)
-binding	103	276	11	Items(string)
-binding	104	282	9	Keyed(i64, Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	105	283	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-binding	106	285	7	i32
-binding	107	286	7	i32
-binding	108	287	9	Items(i64)
-binding	109	288	14	i64
-binding	110	293	9	string
-binding	111	300	9	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	112	301	9	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	113	304	7	boolean
-binding	114	305	12	i64
-binding	115	306	12	i64
-binding	116	308	14	string
-binding	117	309	9	string
-binding	118	310	16	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-binding	119	327	9	i32
-binding	120	328	9	Keyed(string, Items(Record([("to", string), ("length", i64)])))
-binding	121	329	9	Members(string)
-binding	122	330	12	i32
-binding	123	331	14	i32
-binding	124	337	12	i32
-binding	125	338	14	i32
-binding	126	339	13	string
-binding	127	345	9	Record([("distance", Keyed(string, i64)), ("previous", Keyed(string, string))])
-binding	128	348	7	string
-binding	129	349	20	i32
-binding	130	350	14	i32
-binding	131	358	9	string
-binding	132	359	9	Items(string)
-binding	133	360	7	string
-binding	134	366	7	i64
-binding	135	367	14	i64
-binding	136	368	9	number
-binding	137	379	9	i32
-binding	138	380	9	Items(boolean)
-binding	139	381	12	i32
-binding	140	382	12	i32
-binding	141	384	14	i32
-binding	142	386	7	i32
-binding	143	387	12	i32
-binding	144	389	7	i32
-binding	145	390	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-binding	146	391	9	i64
-binding	147	398	7	string
-binding	148	399	12	i32
-binding	149	400	11	i64
-binding	150	404	9	Keyed(string, i32)
-binding	151	405	14	string
-binding	152	406	9	string
-binding	153	407	16	string
-binding	154	412	9	Items(Record([("word", string), ("count", i32)]))
-binding	155	413	15	string
-binding	156	413	21	i32
-binding	157	415	7	string
-binding	158	416	14	string
-binding	159	417	12	i64
-binding	160	422	11	Items(string)
-binding	161	423	14	i64
-binding	162	430	12	i32
-binding	163	438	7	Items(Record([("sum", i32)]))
-binding	164	439	12	string
-binding	165	440	5	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-binding	166	441	10	i32
-binding	167	442	9	Record([("sums", Items(i32)), ("residents", Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))])
-binding	168	443	12	i64
-binding	169	444	11	Record([("sum", i32)])
-binding	170	456	10	i32
-binding	171	457	7	Record([("sum", i32)])
-binding	172	458	12	Record([("sum", i32)])
-binding	173	459	7	Items(string)
-binding	174	460	10	i64
-binding	175	462	7	Items(string)
-expressions	509
-expression	0	19	28	Member	Items(string)
-expression	1	19	33	Member	i64
-expression	2	19	41	Binary	boolean
-expression	3	19	52	Call	i32
-expression	4	19	59	Call	number
-expression	5	19	67	Member	Items(string)
-expression	6	19	72	Index	string
-expression	7	20	26	Member	Items(string)
-expression	8	20	31	Member	i64
-expression	9	20	39	Binary	boolean
-expression	10	20	50	Call	i32
-expression	11	20	57	Call	number
-expression	12	20	65	Member	Items(string)
-expression	13	20	70	Index	string
-expression	14	30	25	Member	i32
-expression	15	30	32	Binary	i32
-expression	16	30	37	Binary	i32
-expression	17	30	43	Binary	i32
-expression	18	31	16	Member	i32
-expression	19	31	23	Binary	i64
-expression	20	40	53	Member	i32
-expression	21	40	58	Binary	i32
-expression	22	40	63	Binary	i32
-expression	23	40	70	Call	i32
-expression	24	40	84	Call	number
-expression	25	40	90	Binary	i32
-expression	26	44	25	ArrayLit	Items(string)
-expression	27	45	24	ArrayLit	Items(string)
-expression	28	46	29	ArrayLit	Items(string)
-expression	29	47	24	ArrayLit	Items(string)
-expression	30	48	24	ArrayLit	Items(string)
-expression	31	53	26	ArrayLit	Items(string)
-expression	32	55	25	ArrayLit	Items(string)
-expression	33	60	35	Binary	i32
-expression	34	60	40	Binary	i32
-expression	35	60	48	Call	i32
-expression	36	60	65	Call	number
-expression	37	60	70	Binary	i32
-expression	38	65	8	Member	string
-expression	39	65	18	Binary	boolean
-expression	40	65	23	Member	string
-expression	41	65	42	Member	string
-expression	42	65	52	Binary	boolean
-expression	43	65	55	Member	string
-expression	44	65	67	Unary	i64
-expression	45	66	8	Member	i32
-expression	46	66	13	Binary	boolean
-expression	47	66	18	Member	i32
-expression	48	66	32	Member	i32
-expression	49	66	37	Binary	i32
-expression	50	66	40	Member	i32
-expression	51	67	11	Member	i64
-expression	52	67	15	Binary	i64
-expression	53	67	18	Member	i64
-expression	54	71	12	Member	i64
-expression	55	71	20	Binary	boolean
-expression	56	72	26	Call	i64
-expression	57	72	32	Member	i64
-expression	58	73	25	Call	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	59	73	37	Call	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	60	74	26	Call	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	61	74	38	Call	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	62	74	52	Member	i64
-expression	63	75	30	ArrayLit	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	64	78	12	Binary	boolean
-expression	65	78	18	Member	i64
-expression	66	78	31	Binary	boolean
-expression	67	78	38	Member	i64
-expression	68	79	26	Call	i64
-expression	69	79	31	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	70	79	41	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	71	79	46	Binary	boolean
-expression	72	79	63	Call	i64
-expression	73	79	68	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	74	79	69	Step	i64
-expression	75	80	21	Call	i64
-expression	76	80	27	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	77	80	28	Step	i64
-expression	78	82	10	ArrayLit	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	79	82	35	Call	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	80	82	43	Member	i64
-expression	81	82	67	Call	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	82	82	76	Member	i64
-expression	83	91	22	Member	i64
-expression	84	92	23	Binary	i64
-expression	85	92	31	Binary	i64
-expression	86	92	37	Member	i64
-expression	87	92	45	Binary	i64
-expression	88	93	21	Binary	i64
-expression	89	94	29	Binary	i64
-expression	90	94	42	Member	i64
-expression	91	95	28	Call	string
-expression	92	96	13	Binary	i64
-expression	93	96	21	Binary	i64
-expression	94	96	29	Binary	boolean
-expression	95	96	44	Binary	boolean
-expression	96	96	53	Unary	boolean
-expression	97	96	69	Call	boolean
-expression	98	97	38	Call	string
-expression	99	98	46	Call	string
-expression	100	104	37	Binary	i32
-expression	101	104	41	Member	i32
-expression	102	104	48	Binary	i32
-expression	103	104	53	Binary	boolean
-expression	104	104	62	Step	i32
-expression	105	128	7	Binary	i32
-expression	106	130	7	Binary	i32
-expression	107	140	11	Binary	boolean
-expression	108	140	22	Binary	boolean
-expression	109	153	17	Call	boolean
-expression	110	153	34	Call	boolean
-expression	111	154	23	ArrayLit	Items(Record([("from", string), ("to", string)]))
-expression	112	156	9	Unary	boolean
-expression	113	156	21	Call	boolean
-expression	114	156	25	Member	string
-expression	115	156	44	Call	Keyed(string, Items(Record([("to", string), ("length", i64)])))
-expression	116	156	48	Member	string
-expression	117	156	55	ArrayLit	Items(Record([("to", string), ("length", i64)]))
-expression	118	157	16	Call	Items(Record([("to", string), ("length", i64)]))
-expression	119	157	20	Member	string
-expression	120	157	31	Call	i64
-expression	121	157	41	Member	string
-expression	122	165	15	Call	Keyed(string, i64)
-expression	123	171	11	Unary	boolean
-expression	124	171	20	Call	boolean
-expression	125	171	40	Binary	boolean
-expression	126	171	52	Binary	boolean
-expression	127	171	66	Call	i64
-expression	128	173	17	Binary	boolean
-expression	129	174	13	Call	Members(string)
-expression	130	175	9	Unary	boolean
-expression	131	175	21	Call	boolean
-expression	132	176	37	Call	Items(Record([("to", string), ("length", i64)]))
-expression	133	177	35	Call	i64
-expression	134	177	45	Binary	i64
-expression	135	177	53	Member	i64
-expression	136	178	11	Unary	boolean
-expression	137	178	24	Call	boolean
-expression	138	178	31	Member	string
-expression	139	178	47	Binary	boolean
-expression	140	178	61	Call	i64
-expression	141	178	68	Member	string
-expression	142	179	21	Call	Keyed(string, i64)
-expression	143	179	28	Member	string
-expression	144	180	21	Call	Keyed(string, string)
-expression	145	180	28	Member	string
-expression	146	215	23	ArrayLit	Items(i32)
-expression	147	220	26	Binary	boolean
-expression	148	220	33	Binary	i32
-expression	149	220	39	Step	i32
-expression	150	221	26	Index	string
-expression	151	221	31	Call	i64
-expression	152	221	51	Member	i64
-expression	153	221	68	Index	string
-expression	154	221	73	Call	i64
-expression	155	221	92	Member	i64
-expression	156	222	31	Index	string
-expression	157	222	36	Call	i64
-expression	158	222	60	Member	i64
-expression	159	223	21	Index	string
-expression	160	223	26	Call	i64
-expression	161	223	45	Member	i64
-expression	162	225	30	ArrayLit	Items(string)
-expression	163	225	53	Call	string
-expression	164	225	57	Binary	i64
-expression	165	225	63	Call	i64
-expression	166	225	90	Call	string
-expression	167	225	93	Binary	i64
-expression	168	225	99	Call	i64
-expression	169	225	119	Binary	i32
-expression	170	226	13	Binary	boolean
-expression	171	226	36	Call	i64
-expression	172	227	5	Binary	string
-expression	173	227	35	Call	string
-expression	174	230	33	ArrayLit	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	175	231	38	Call	Items(string)
-expression	176	232	18	Call	string
-expression	177	232	21	Binary	boolean
-expression	178	233	30	ArrayLit	Items(string)
-expression	179	234	35	Call	Items(string)
-expression	180	234	53	Call	i64
-expression	181	234	64	Call	string
-expression	182	236	23	Member	i64
-expression	183	236	31	Binary	boolean
-expression	184	236	43	Index	string
-expression	185	237	19	Call	i64
-expression	186	237	35	Member	i64
-expression	187	237	56	Index	string
-expression	188	237	77	Index	string
-expression	189	237	98	Call	i32
-expression	190	237	105	Index	string
-expression	191	237	129	Call	i32
-expression	192	237	136	Index	string
-expression	193	242	28	Call	string
-expression	194	242	37	Member	string
-expression	195	243	16	Call	Keyed(string, i32)
-expression	196	243	37	Call	boolean
-expression	197	243	59	Call	i32
-expression	198	243	73	Binary	i32
-expression	199	249	35	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	200	254	28	Member	string
-expression	201	255	23	Member	i32
-expression	202	256	48	Call	boolean
-expression	203	256	75	Call	Record([("people", i32), ("totalAge", i32)])
-expression	204	257	5	Member	i32
-expression	205	257	5	Step	i32
-expression	206	258	5	Binary	i32
-expression	207	258	5	Member	i32
-expression	208	259	19	Call	Keyed(string, Record([("people", i32), ("totalAge", i32)]))
-expression	209	261	13	Binary	boolean
-expression	210	261	21	Member	i32
-expression	211	262	25	Member	string
-expression	212	262	30	Binary	boolean
-expression	213	263	23	Binary	boolean
-expression	214	264	5	Binary	i32
-expression	215	264	21	Call	i32
-expression	216	264	30	Call	string
-expression	217	264	37	Member	string
-expression	218	267	83	Call	string
-expression	219	267	89	Member	i32
-expression	220	267	105	Call	string
-expression	221	267	111	Member	i32
-expression	222	268	86	Call	string
-expression	223	269	12	Call	i64
-expression	224	269	21	Member	i32
-expression	225	271	37	Member	i64
-expression	226	271	71	Member	i64
-expression	227	271	108	Member	i32
-expression	228	272	35	ArrayLit	Items(string)
-expression	229	272	49	Member	i64
-expression	230	272	72	Member	string
-expression	231	272	102	Member	string
-expression	232	272	130	Member	i32
-expression	233	272	154	Member	i32
-expression	234	272	179	Member	string
-expression	235	272	208	Call	string
-expression	236	272	215	Member	string
-expression	237	273	35	ArrayLit	Items(string)
-expression	238	274	60	Call	i64
-expression	239	275	33	ArrayLit	Items(string)
-expression	240	276	29	ArrayLit	Items(string)
-expression	241	276	48	Call	string
-expression	242	276	97	Call	string
-expression	243	276	125	Member	i64
-expression	244	276	165	Call	string
-expression	245	277	24	Call	string
-expression	246	283	42	Call	Keyed(i64, Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	247	283	44	Member	i64
-expression	248	287	22	ArrayLit	Items(i64)
-expression	249	287	26	Unary	i64
-expression	250	287	39	Member	i64
-expression	251	289	5	Step	i32
-expression	252	290	21	Call	boolean
-expression	253	290	59	Call	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	254	290	63	Member	string
-expression	255	291	10	Step	i32
-expression	256	293	29	Call	string
-expression	257	293	36	Member	i32
-expression	258	293	41	Binary	i32
-expression	259	294	29	Call	string
-expression	260	294	46	Call	string
-expression	261	295	12	Call	i64
-expression	262	295	21	Member	i32
-expression	263	296	104	Member	i32
-expression	264	300	28	Call	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	265	301	32	ArrayLit	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	266	302	16	Call	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	267	302	44	Call	i64
-expression	268	305	26	Binary	boolean
-expression	269	305	35	Member	i64
-expression	270	305	44	Step	i64
-expression	271	305	60	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	272	305	63	Member	i64
-expression	273	305	67	Binary	boolean
-expression	274	305	79	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	275	305	82	Member	i64
-expression	276	306	26	Binary	boolean
-expression	277	306	35	Member	i64
-expression	278	306	44	Binary	i64
-expression	279	306	79	Call	string
-expression	280	306	87	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	281	306	90	Member	i64
-expression	282	311	12	Member	string
-expression	283	311	22	Binary	boolean
-expression	284	312	17	Member	string
-expression	285	318	29	Call	string
-expression	286	319	12	Call	i64
-expression	287	319	21	Member	i32
-expression	288	321	33	Member	i64
-expression	289	321	98	Member	i32
-expression	290	327	24	Binary	i32
-expression	291	327	31	Call	i32
-expression	292	327	42	Call	number
-expression	293	327	48	Binary	number
-expression	294	330	26	Binary	boolean
-expression	295	330	35	Step	i32
-expression	296	331	28	Binary	boolean
-expression	297	331	37	Step	i32
-expression	298	332	14	Binary	i32
-expression	299	332	19	Binary	i32
-expression	300	332	23	Binary	boolean
-expression	301	332	36	Call	i64
-expression	302	332	54	Binary	boolean
-expression	303	332	71	Call	Members(string)
-expression	304	332	78	Call	string
-expression	305	335	16	Call	boolean
-expression	306	335	23	Call	string
-expression	307	337	26	Binary	boolean
-expression	308	337	35	Step	i32
-expression	309	338	28	Binary	boolean
-expression	310	338	37	Step	i32
-expression	311	339	26	Call	string
-expression	312	340	13	Binary	i32
-expression	313	340	17	Binary	boolean
-expression	314	340	63	Call	string
-expression	315	340	66	Binary	i32
-expression	316	340	77	Binary	i64
-expression	317	340	83	Call	i64
-expression	318	341	13	Binary	i32
-expression	319	341	17	Binary	boolean
-expression	320	341	63	Call	string
-expression	321	341	69	Binary	i32
-expression	322	341	77	Binary	i64
-expression	323	341	83	Call	i64
-expression	324	345	37	Call	Record([("distance", Keyed(string, i64)), ("previous", Keyed(string, string))])
-expression	325	345	53	Call	string
-expression	326	349	34	Binary	boolean
-expression	327	349	43	Step	i32
-expression	328	350	28	Binary	boolean
-expression	329	350	37	Step	i32
-expression	330	351	21	Call	boolean
-expression	331	351	28	Call	string
-expression	332	352	29	Call	string
-expression	333	358	21	Call	string
-expression	334	358	28	Binary	i32
-expression	335	358	39	Binary	i32
-expression	336	359	26	ArrayLit	Items(string)
-expression	337	360	17	Member	Keyed(string, i64)
-expression	338	360	30	Call	boolean
-expression	339	361	13	Binary	boolean
-expression	340	362	17	Call	i64
-expression	341	363	15	Member	Keyed(string, string)
-expression	342	363	28	Call	boolean
-expression	343	363	40	Member	Keyed(string, string)
-expression	344	363	53	Call	string
-expression	345	367	24	Member	Keyed(string, i64)
-expression	346	367	44	Binary	i64
-expression	347	368	29	Call	number
-expression	348	368	37	Binary	i32
-expression	349	368	42	Binary	i32
-expression	350	368	47	Binary	i32
-expression	351	369	29	Call	string
-expression	352	369	35	Member	Keyed(string, i64)
-expression	353	369	44	Member	i64
-expression	354	369	58	Call	string
-expression	355	369	81	Call	string
-expression	356	369	86	Member	i64
-expression	357	370	12	Call	i64
-expression	358	370	21	Member	i32
-expression	359	372	62	Member	i64
-expression	360	372	107	Member	Keyed(string, i64)
-expression	361	372	116	Member	i64
-expression	362	373	45	Member	Keyed(string, i64)
-expression	363	373	58	Call	boolean
-expression	364	373	72	Call	string
-expression	365	373	78	Member	Keyed(string, i64)
-expression	366	373	91	Call	i64
-expression	367	373	140	Call	number
-expression	368	373	150	Binary	number
-expression	369	373	194	Member	i64
-expression	370	374	39	Member	i32
-expression	371	379	22	Binary	i32
-expression	372	380	30	ArrayLit	Items(boolean)
-expression	373	381	26	Binary	boolean
-expression	374	381	36	Step	i32
-expression	375	381	53	Call	i64
-expression	376	381	56	Binary	boolean
-expression	377	382	26	Binary	i32
-expression	378	382	30	Binary	boolean
-expression	379	382	40	Step	i32
-expression	380	383	9	Unary	boolean
-expression	381	383	17	Index	boolean
-expression	382	384	32	Binary	i32
-expression	383	384	46	Binary	boolean
-expression	384	384	56	Binary	i32
-expression	385	387	26	Binary	boolean
-expression	386	387	36	Step	i32
-expression	387	387	52	Index	boolean
-expression	388	387	57	Step	i32
-expression	389	390	48	Index	boolean
-expression	390	390	57	Member	i32
-expression	391	390	66	Step	i32
-expression	392	391	38	Call	i64
-expression	393	392	29	Call	string
-expression	394	392	49	Call	string
-expression	395	392	64	Call	string
-expression	396	393	12	Call	i64
-expression	397	393	21	Member	i32
-expression	398	394	149	Member	i32
-expression	399	399	34	Binary	boolean
-expression	400	399	42	Binary	i32
-expression	401	399	47	Step	i32
-expression	402	400	22	Call	i64
-expression	403	400	46	Member	i64
-expression	404	401	5	Binary	string
-expression	405	401	26	Index	string
-expression	406	401	33	Binary	i64
-expression	407	401	39	Member	i64
-expression	408	401	60	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	409	401	66	Member	string
-expression	410	401	83	Call	string
-expression	411	401	101	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
-expression	412	401	107	Member	string
-expression	413	405	37	Call	Items(string)
-expression	414	406	31	Call	string
-expression	415	407	53	Call	string
-expression	416	408	14	Binary	boolean
-expression	417	409	15	Call	Keyed(string, i32)
-expression	418	409	33	Call	boolean
-expression	419	409	52	Call	i32
-expression	420	409	64	Binary	i32
-expression	421	412	27	ArrayLit	Items(Record([("word", string), ("count", i32)]))
-expression	422	413	50	Call	i64
-expression	423	414	14	Call	Items(Record([("word", string), ("count", i32)]))
-expression	424	414	27	Member	i32
-expression	425	414	34	Binary	boolean
-expression	426	414	39	Member	i32
-expression	427	414	49	Member	i32
-expression	428	414	56	Binary	i32
-expression	429	414	59	Member	i32
-expression	430	414	69	Member	string
-expression	431	414	75	Binary	boolean
-expression	432	414	78	Member	string
-expression	433	414	86	Unary	i32
-expression	434	416	45	Member	i64
-expression	435	416	53	Binary	boolean
-expression	436	416	62	Member	i64
-expression	437	417	26	Binary	boolean
-expression	438	417	36	Call	i64
-expression	439	417	47	Member	i64
-expression	440	417	57	Step	i64
-expression	441	417	88	Index	Record([("word", string), ("count", i32)])
-expression	442	417	91	Member	string
-expression	443	417	104	Call	string
-expression	444	417	111	Index	Record([("word", string), ("count", i32)])
-expression	445	417	114	Member	i32
-expression	446	419	12	Call	i64
-expression	447	419	21	Member	i32
-expression	448	421	33	Member	i64
-expression	449	421	95	Member	i32
-expression	450	422	28	ArrayLit	Items(string)
-expression	451	423	28	Binary	boolean
-expression	452	423	38	Call	i64
-expression	453	423	48	Member	i64
-expression	454	423	58	Step	i64
-expression	455	423	72	Call	i64
-expression	456	423	80	Call	string
-expression	457	423	81	ArrayLit	Items(string)
-expression	458	423	92	Index	Record([("word", string), ("count", i32)])
-expression	459	423	95	Member	string
-expression	460	423	114	Index	Record([("word", string), ("count", i32)])
-expression	461	423	117	Member	i32
-expression	462	424	38	Call	string
-expression	463	425	38	Call	string
-expression	464	425	66	Call	string
-expression	465	425	88	Call	i64
-expression	466	425	94	Binary	i64
-expression	467	430	33	Binary	boolean
-expression	468	430	40	Step	i32
-expression	469	430	74	Call	string
-expression	470	430	88	Call	string
-expression	471	430	94	Call	i32
-expression	472	431	12	Call	i64
-expression	473	431	21	Member	i32
-expression	474	438	29	ArrayLit	Items(Record([("sum", i32)]))
-expression	475	439	41	Call	i64
-expression	476	440	28	ArrayLit	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	477	441	32	Binary	boolean
-expression	478	441	42	Step	i32
-expression	479	442	25	Call	Record([("sums", Items(i32)), ("residents", Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))])
-expression	480	442	31	Binary	i32
-expression	481	442	46	Binary	boolean
-expression	482	443	26	Binary	boolean
-expression	483	443	33	Member	Items(i32)
-expression	484	443	38	Member	i64
-expression	485	443	47	Step	i64
-expression	486	444	44	Index	Record([("sum", i32)])
-expression	487	444	47	Member	i32
-expression	488	445	29	Call	string
-expression	489	445	35	Member	Items(i32)
-expression	490	445	40	Index	i32
-expression	491	448	19	Member	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
-expression	492	456	31	Binary	boolean
-expression	493	456	38	Step	i32
-expression	494	456	91	Call	i32
-expression	495	458	57	Call	string
-expression	496	458	64	Member	i32
-expression	497	459	29	ArrayLit	Items(string)
-expression	498	460	24	Binary	boolean
-expression	499	460	32	Member	i64
-expression	500	460	41	Step	i64
-expression	501	460	60	Call	i64
-expression	502	460	70	Index	string
-expression	503	460	84	Index	Record([("sum", i32)])
-expression	504	460	87	Member	i32
-expression	505	461	39	Call	string
-expression	506	462	26	ArrayLit	Items(string)
-expression	507	462	100	Member	i32
-expression	508	463	33	Call	string
-signatures	16
-signature	0	29	1	"draw"	Proved(i64)	[("random", Proved(Record([("state", i32)]))), ("n", Proved(i64))]
-signature	1	38	1	"add"	Unknown	[("checksum", Proved(Record([("sum", i32)]))), ("values", Proved(Items(string)))]
-signature	2	58	1	"parseNumber"	Proved(i32)	[("text", Proved(string))]
-signature	3	64	1	"byDistrictThenAge"	Proved(i64)	[("a", Proved(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))), ("b", Proved(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))]
-signature	4	70	1	"mergeSort"	Proved(Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))	[("items", Proved(Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))))]
-signature	5	90	1	"laidOut"	Proved(string)	[("parts", Proved(Items(string))), ("open", Proved(string)), ("close", Proved(string)), ("depth", Proved(i64))]
-signature	6	102	1	"litIn"	Proved(i32)	[("residents", Proved(Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))), ("hour", Proved(i32))]
-signature	7	108	1	"sectorOf"	Proved(string)	[("job", Proved(string))]
-signature	8	124	1	"perksOf"	Proved(i32)	[("sector", Proved(string))]
-signature	9	139	1	"ageRefusal"	Proved(string)	[("age", Proved(i32))]
-signature	10	145	1	"corner"	Proved(string)	[("x", Proved(i32)), ("y", Proved(i32))]
-signature	11	152	1	"connect"	Unknown	[("streets", Proved(Keyed(string, Items(Record([("to", string), ("length", i64)]))))), ("closed", Proved(Members(string))), ("a", Proved(string)), ("b", Proved(string)), ("length", Proved(i64))]
-signature	12	163	1	"shortestWalks"	Proved(Record([("distance", Keyed(string, i64)), ("previous", Keyed(string, string))]))	[("streets", Proved(Keyed(string, Items(Record([("to", string), ("length", i64)]))))), ("start", Proved(string))]
-signature	13	212	1	"day"	Proved(Record([("sums", Items(i32)), ("residents", Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))]))	[("seed", Proved(i32)), ("talk", Proved(boolean))]
-signature	14	302	17	""	Proved(number)	[("a", Proved(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))), ("b", Proved(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))]
-signature	15	414	15	""	Proved(number)	[("a", Proved(Record([("word", string), ("count", i32)]))), ("b", Proved(Record([("word", string), ("count", i32)])))]
+bindings	187
+binding	0	19	7	i32
+binding	1	20	7	i32
+binding	2	21	7	i32
+binding	3	22	7	i32
+binding	4	31	21	Record([("state", i32)])
+binding	5	31	37	i64
+binding	6	40	20	Record([("sum", i32)])
+binding	7	40	40	Items(string)
+binding	8	41	14	string
+binding	9	42	16	string
+binding	10	46	7	Items(string)
+binding	11	47	7	Items(string)
+binding	12	48	7	Items(string)
+binding	13	49	7	Items(string)
+binding	14	50	7	Items(string)
+binding	15	55	7	Items(string)
+binding	16	57	7	Items(string)
+binding	17	60	22	string
+binding	18	61	7	i32
+binding	19	62	14	string
+binding	20	66	33	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+binding	21	66	51	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+binding	22	75	24	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+binding	23	76	7	i64
+binding	24	84	25	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
+binding	25	84	48	Items(i64)
+binding	26	86	9	i64
+binding	27	87	9	Items(i64)
+binding	28	88	9	Items(i64)
+binding	29	89	9	Items(i64)
+binding	30	90	7	i64
+binding	31	91	7	i64
+binding	32	104	18	Items(string)
+binding	33	104	35	string
+binding	34	104	49	string
+binding	35	104	64	i64
+binding	36	105	9	i64
+binding	37	106	9	i64
+binding	38	107	7	i64
+binding	39	108	14	string
+binding	40	109	9	string
+binding	41	111	9	string
+binding	42	116	21	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
+binding	43	116	44	i32
+binding	44	117	7	i32
+binding	45	118	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+binding	46	122	19	string
+binding	47	138	18	string
+binding	48	139	7	i32
+binding	49	153	21	i32
+binding	50	159	17	i32
+binding	51	159	25	i32
+binding	52	166	24	Keyed(string, Items(Record([("to", string), ("length", i64)])))
+binding	53	166	61	Members(string)
+binding	54	166	82	string
+binding	55	166	93	string
+binding	56	166	104	i64
+binding	57	168	9	Items(Record([("from", string), ("to", string)]))
+binding	58	169	14	Record([("from", string), ("to", string)])
+binding	59	177	29	Keyed(string, Items(Record([("to", string), ("length", i64)])))
+binding	60	177	61	string
+binding	61	178	13	Keyed(string, i64)
+binding	62	180	13	Keyed(string, string)
+binding	63	181	13	Members(string)
+binding	64	183	9	string
+binding	65	184	17	string
+binding	66	184	24	i64
+binding	67	190	16	Record([("to", string), ("length", i64)])
+binding	68	191	13	i64
+binding	69	226	14	i32
+binding	70	226	25	boolean
+binding	71	227	9	Record([("state", i32)])
+binding	72	228	9	Record([("sum", i32)])
+binding	73	229	13	Items(i32)
+binding	74	233	7	string
+binding	75	234	12	i32
+binding	76	235	11	string
+binding	77	236	11	string
+binding	78	237	11	string
+binding	79	239	11	Items(string)
+binding	80	244	13	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
+binding	81	245	14	string
+binding	82	247	11	Items(string)
+binding	83	248	16	string
+binding	84	250	11	string
+binding	85	254	9	Keyed(string, i32)
+binding	86	255	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+binding	87	256	11	string
+binding	88	260	9	Keyed(string, Record([("people", i32), ("totalAge", i32)]))
+binding	89	263	7	i64
+binding	90	264	7	i64
+binding	91	265	7	boolean
+binding	92	266	7	boolean
+binding	93	267	7	i32
+binding	94	268	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+binding	95	269	11	string
+binding	96	270	11	i32
+binding	97	271	11	Record([("people", i32), ("totalAge", i32)])
+binding	98	283	15	string
+binding	99	283	25	Record([("people", i32), ("totalAge", i32)])
+binding	100	284	15	string
+binding	101	284	23	i32
+binding	102	288	11	Items(string)
+binding	103	289	11	Items(string)
+binding	104	290	17	string
+binding	105	290	25	i32
+binding	106	291	11	Items(string)
+binding	107	292	11	Items(string)
+binding	108	299	9	Keyed(i64, i64)
+binding	109	300	12	i64
+binding	110	302	7	i32
+binding	111	303	7	i32
+binding	112	304	9	Items(i64)
+binding	113	305	14	i64
+binding	114	310	9	string
+binding	115	317	9	Items(i64)
+binding	116	318	12	i64
+binding	117	319	9	Items(i64)
+binding	118	322	9	Items(i64)
+binding	119	323	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+binding	120	324	9	Items(i64)
+binding	121	327	7	boolean
+binding	122	328	12	i64
+binding	123	329	12	i64
+binding	124	330	9	Items(string)
+binding	125	331	14	string
+binding	126	332	9	string
+binding	127	333	16	i64
+binding	128	345	11	Items(string)
+binding	129	346	16	string
+binding	130	352	9	i32
+binding	131	353	13	Keyed(string, Items(Record([("to", string), ("length", i64)])))
+binding	132	354	13	Members(string)
+binding	133	355	12	i32
+binding	134	356	14	i32
+binding	135	362	12	i32
+binding	136	363	14	i32
+binding	137	364	13	string
+binding	138	370	13	Record([("distance", Keyed(string, i64)), ("previous", Keyed(string, string))])
+binding	139	373	7	string
+binding	140	374	20	i32
+binding	141	375	14	i32
+binding	142	383	9	string
+binding	143	384	9	Items(string)
+binding	144	385	7	string
+binding	145	391	7	i64
+binding	146	392	14	i64
+binding	147	393	9	number
+binding	148	404	9	i32
+binding	149	405	9	Items(boolean)
+binding	150	406	12	i32
+binding	151	407	12	i32
+binding	152	409	14	i32
+binding	153	411	7	i32
+binding	154	412	12	i32
+binding	155	414	7	i32
+binding	156	415	14	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+binding	157	416	9	i64
+binding	158	423	7	string
+binding	159	424	12	i32
+binding	160	425	11	i64
+binding	161	429	9	Keyed(string, i32)
+binding	162	430	14	string
+binding	163	431	9	string
+binding	164	432	16	string
+binding	165	437	9	Items(Record([("word", string), ("count", i32)]))
+binding	166	438	15	string
+binding	167	438	21	i32
+binding	168	440	7	string
+binding	169	441	14	string
+binding	170	442	12	i64
+binding	171	447	11	Items(string)
+binding	172	448	14	i64
+binding	173	455	12	i32
+binding	174	463	7	Items(Record([("sum", i32)]))
+binding	175	464	12	string
+binding	176	467	9	Record([("sums", Items(i32)), ("residents", Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))])
+binding	177	468	10	i32
+binding	178	469	13	Record([("sums", Items(i32)), ("residents", Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))])
+binding	179	470	12	i64
+binding	180	471	11	Record([("sum", i32)])
+binding	181	483	10	i32
+binding	182	484	7	Record([("sum", i32)])
+binding	183	485	12	Record([("sum", i32)])
+binding	184	486	7	Items(string)
+binding	185	487	10	i64
+binding	186	489	7	Items(string)
+expressions	567
+expression	0	21	28	Member	Items(string)
+expression	1	21	33	Member	i64
+expression	2	21	41	Binary	boolean
+expression	3	21	52	Call	i32
+expression	4	21	59	Call	number
+expression	5	21	67	Member	Items(string)
+expression	6	21	72	Index	string
+expression	7	22	26	Member	Items(string)
+expression	8	22	31	Member	i64
+expression	9	22	39	Binary	boolean
+expression	10	22	50	Call	i32
+expression	11	22	57	Call	number
+expression	12	22	65	Member	Items(string)
+expression	13	22	70	Index	string
+expression	14	32	25	Member	i32
+expression	15	32	32	Binary	i32
+expression	16	32	37	Binary	i32
+expression	17	32	43	Binary	i32
+expression	18	33	16	Member	i32
+expression	19	33	23	Binary	i64
+expression	20	42	53	Member	i32
+expression	21	42	58	Binary	i32
+expression	22	42	63	Binary	i32
+expression	23	42	70	Call	i32
+expression	24	42	84	Call	number
+expression	25	42	90	Binary	i32
+expression	26	46	25	ArrayLit	Items(string)
+expression	27	47	24	ArrayLit	Items(string)
+expression	28	48	29	ArrayLit	Items(string)
+expression	29	49	24	ArrayLit	Items(string)
+expression	30	50	24	ArrayLit	Items(string)
+expression	31	55	26	ArrayLit	Items(string)
+expression	32	57	25	ArrayLit	Items(string)
+expression	33	62	35	Binary	i32
+expression	34	62	40	Binary	i32
+expression	35	62	48	Call	i32
+expression	36	62	65	Call	number
+expression	37	62	70	Binary	i32
+expression	38	67	8	Member	string
+expression	39	67	18	Binary	boolean
+expression	40	67	23	Member	string
+expression	41	67	42	Member	string
+expression	42	67	52	Binary	boolean
+expression	43	67	55	Member	string
+expression	44	67	67	Unary	i64
+expression	45	68	8	Member	i32
+expression	46	68	13	Binary	boolean
+expression	47	68	18	Member	i32
+expression	48	68	32	Member	i32
+expression	49	68	37	Binary	i32
+expression	50	68	40	Member	i32
+expression	51	69	11	Member	i64
+expression	52	69	15	Binary	i64
+expression	53	69	18	Member	i64
+expression	54	77	19	Index	string
+expression	55	77	27	Binary	boolean
+expression	56	77	32	Member	string
+expression	57	77	43	Step	i64
+expression	58	78	16	Binary	i64
+expression	59	78	32	Binary	i64
+expression	60	78	39	Call	i64
+expression	61	78	45	Binary	i32
+expression	62	78	48	Member	i32
+expression	63	78	54	Binary	i64
+expression	64	78	65	Binary	i64
+expression	65	78	68	Member	i64
+expression	66	85	12	Member	i64
+expression	67	85	20	Binary	boolean
+expression	68	86	26	Call	i64
+expression	69	86	32	Member	i64
+expression	70	87	25	Call	Items(i64)
+expression	71	87	53	Call	Items(i64)
+expression	72	88	26	Call	Items(i64)
+expression	73	88	54	Call	Items(i64)
+expression	74	88	68	Member	i64
+expression	75	89	25	ArrayLit	Items(i64)
+expression	76	92	12	Binary	boolean
+expression	77	92	18	Member	i64
+expression	78	92	31	Binary	boolean
+expression	79	92	38	Member	i64
+expression	80	93	26	Call	i64
+expression	81	93	41	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	82	93	46	Index	i64
+expression	83	93	66	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	84	93	72	Index	i64
+expression	85	93	78	Binary	boolean
+expression	86	93	97	Call	i64
+expression	87	93	102	Index	i64
+expression	88	93	108	Step	i64
+expression	89	94	23	Call	i64
+expression	90	94	29	Index	i64
+expression	91	94	35	Step	i64
+expression	92	96	10	ArrayLit	Items(i64)
+expression	93	96	35	Call	Items(i64)
+expression	94	96	43	Member	i64
+expression	95	96	67	Call	Items(i64)
+expression	96	96	76	Member	i64
+expression	97	105	22	Member	i64
+expression	98	106	23	Binary	i64
+expression	99	106	31	Binary	i64
+expression	100	106	37	Member	i64
+expression	101	106	45	Binary	i64
+expression	102	107	21	Binary	i64
+expression	103	108	29	Binary	i64
+expression	104	108	42	Member	i64
+expression	105	109	28	Call	string
+expression	106	110	13	Binary	i64
+expression	107	110	21	Binary	i64
+expression	108	110	29	Binary	boolean
+expression	109	110	44	Binary	boolean
+expression	110	110	53	Unary	boolean
+expression	111	110	69	Call	boolean
+expression	112	111	38	Call	string
+expression	113	112	46	Call	string
+expression	114	118	37	Binary	i32
+expression	115	118	41	Member	i32
+expression	116	118	48	Binary	i32
+expression	117	118	53	Binary	boolean
+expression	118	118	62	Step	i32
+expression	119	142	7	Binary	i32
+expression	120	144	7	Binary	i32
+expression	121	154	11	Binary	boolean
+expression	122	154	22	Binary	boolean
+expression	123	167	17	Call	boolean
+expression	124	167	34	Call	boolean
+expression	125	168	23	ArrayLit	Items(Record([("from", string), ("to", string)]))
+expression	126	170	9	Unary	boolean
+expression	127	170	21	Call	boolean
+expression	128	170	25	Member	string
+expression	129	170	44	Call	Keyed(string, Items(Record([("to", string), ("length", i64)])))
+expression	130	170	48	Member	string
+expression	131	170	55	ArrayLit	Items(Record([("to", string), ("length", i64)]))
+expression	132	171	16	Call	Items(Record([("to", string), ("length", i64)]))
+expression	133	171	20	Member	string
+expression	134	171	31	Call	i64
+expression	135	171	41	Member	string
+expression	136	179	15	Call	Keyed(string, i64)
+expression	137	185	11	Unary	boolean
+expression	138	185	20	Call	boolean
+expression	139	185	40	Binary	boolean
+expression	140	185	52	Binary	boolean
+expression	141	185	66	Call	i64
+expression	142	187	17	Binary	boolean
+expression	143	188	13	Call	Members(string)
+expression	144	189	9	Unary	boolean
+expression	145	189	21	Call	boolean
+expression	146	190	37	Call	Items(Record([("to", string), ("length", i64)]))
+expression	147	191	35	Call	i64
+expression	148	191	45	Binary	i64
+expression	149	191	53	Member	i64
+expression	150	192	11	Unary	boolean
+expression	151	192	24	Call	boolean
+expression	152	192	31	Member	string
+expression	153	192	47	Binary	boolean
+expression	154	192	61	Call	i64
+expression	155	192	68	Member	string
+expression	156	193	21	Call	Keyed(string, i64)
+expression	157	193	28	Member	string
+expression	158	194	21	Call	Keyed(string, string)
+expression	159	194	28	Member	string
+expression	160	229	27	ArrayLit	Items(i32)
+expression	161	234	26	Binary	boolean
+expression	162	234	33	Binary	i32
+expression	163	234	39	Step	i32
+expression	164	235	26	Index	string
+expression	165	235	31	Call	i64
+expression	166	235	51	Member	i64
+expression	167	235	68	Index	string
+expression	168	235	73	Call	i64
+expression	169	235	92	Member	i64
+expression	170	236	31	Index	string
+expression	171	236	36	Call	i64
+expression	172	236	60	Member	i64
+expression	173	237	21	Index	string
+expression	174	237	26	Call	i64
+expression	175	237	45	Member	i64
+expression	176	239	30	ArrayLit	Items(string)
+expression	177	239	53	Call	string
+expression	178	239	57	Binary	i64
+expression	179	239	63	Call	i64
+expression	180	239	90	Call	string
+expression	181	239	93	Binary	i64
+expression	182	239	99	Call	i64
+expression	183	239	119	Binary	i32
+expression	184	240	13	Binary	boolean
+expression	185	240	36	Call	i64
+expression	186	241	5	Binary	string
+expression	187	241	35	Call	string
+expression	188	244	37	ArrayLit	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
+expression	189	245	38	Call	Items(string)
+expression	190	246	18	Call	string
+expression	191	246	21	Binary	boolean
+expression	192	247	30	ArrayLit	Items(string)
+expression	193	248	35	Call	Items(string)
+expression	194	248	53	Call	i64
+expression	195	248	64	Call	string
+expression	196	250	23	Member	i64
+expression	197	250	31	Binary	boolean
+expression	198	250	43	Index	string
+expression	199	251	19	Call	i64
+expression	200	251	35	Member	i64
+expression	201	251	56	Index	string
+expression	202	251	77	Index	string
+expression	203	251	98	Call	i32
+expression	204	251	105	Index	string
+expression	205	251	129	Call	i32
+expression	206	251	136	Index	string
+expression	207	256	28	Call	string
+expression	208	256	37	Member	string
+expression	209	257	16	Call	Keyed(string, i32)
+expression	210	257	37	Call	boolean
+expression	211	257	59	Call	i32
+expression	212	257	73	Binary	i32
+expression	213	269	28	Member	string
+expression	214	270	23	Member	i32
+expression	215	271	48	Call	boolean
+expression	216	271	75	Call	Record([("people", i32), ("totalAge", i32)])
+expression	217	272	5	Member	i32
+expression	218	272	5	Step	i32
+expression	219	273	5	Binary	i32
+expression	220	273	5	Member	i32
+expression	221	274	19	Call	Keyed(string, Record([("people", i32), ("totalAge", i32)]))
+expression	222	276	13	Binary	boolean
+expression	223	276	24	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	224	276	32	Member	i32
+expression	225	277	5	Step	i64
+expression	226	278	36	Member	string
+expression	227	278	41	Binary	boolean
+expression	228	279	34	Binary	boolean
+expression	229	280	5	Binary	i32
+expression	230	280	21	Call	i32
+expression	231	280	30	Call	string
+expression	232	280	37	Member	string
+expression	233	283	67	ArrayLit	Items(string)
+expression	234	283	84	Call	string
+expression	235	283	90	Member	i32
+expression	236	283	106	Call	string
+expression	237	283	112	Member	i32
+expression	238	284	72	ArrayLit	Items(string)
+expression	239	284	87	Call	string
+expression	240	285	12	Call	i64
+expression	241	285	21	Member	i32
+expression	242	287	37	Member	i64
+expression	243	287	71	Member	i64
+expression	244	287	108	Member	i32
+expression	245	288	35	ArrayLit	Items(string)
+expression	246	288	52	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	247	288	60	Member	i64
+expression	248	288	86	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	249	288	94	Member	string
+expression	250	288	127	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	251	288	135	Member	string
+expression	252	288	166	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	253	288	174	Member	i32
+expression	254	288	201	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	255	288	209	Member	i32
+expression	256	288	237	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	257	288	245	Member	string
+expression	258	288	274	Call	string
+expression	259	288	284	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	260	288	292	Member	string
+expression	261	289	35	ArrayLit	Items(string)
+expression	262	290	60	Call	i64
+expression	263	291	33	ArrayLit	Items(string)
+expression	264	292	29	ArrayLit	Items(string)
+expression	265	292	48	Call	string
+expression	266	292	97	Call	string
+expression	267	292	125	Member	i64
+expression	268	292	165	Call	string
+expression	269	293	24	Call	string
+expression	270	300	26	Binary	boolean
+expression	271	300	37	Member	i64
+expression	272	300	46	Step	i64
+expression	273	300	63	Call	Keyed(i64, i64)
+expression	274	300	73	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	275	300	76	Member	i64
+expression	276	304	22	ArrayLit	Items(i64)
+expression	277	304	26	Unary	i64
+expression	278	304	39	Member	i64
+expression	279	306	5	Step	i32
+expression	280	307	21	Call	boolean
+expression	281	307	47	ArrayLit	Items(string)
+expression	282	307	57	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	283	307	70	Call	i64
+expression	284	307	75	Member	string
+expression	285	308	10	Step	i32
+expression	286	310	29	Call	string
+expression	287	310	39	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	288	310	47	Member	i32
+expression	289	310	52	Binary	i32
+expression	290	311	23	ArrayLit	Items(string)
+expression	291	311	30	Call	string
+expression	292	311	47	Call	string
+expression	293	312	12	Call	i64
+expression	294	312	21	Member	i32
+expression	295	313	104	Member	i32
+expression	296	317	25	ArrayLit	Items(i64)
+expression	297	318	26	Binary	boolean
+expression	298	318	37	Member	i64
+expression	299	318	46	Step	i64
+expression	300	318	62	Call	i64
+expression	301	319	28	Call	Items(i64)
+expression	302	322	23	ArrayLit	Items(i64)
+expression	303	323	39	Call	i64
+expression	304	323	48	Call	i64
+expression	305	324	27	ArrayLit	Items(i64)
+expression	306	325	16	Call	Items(i64)
+expression	307	325	30	Binary	boolean
+expression	308	325	43	Binary	boolean
+expression	309	328	26	Binary	boolean
+expression	310	328	35	Member	i64
+expression	311	328	44	Step	i64
+expression	312	328	57	Index	i64
+expression	313	328	65	Index	i64
+expression	314	328	70	Binary	boolean
+expression	315	328	82	Index	i64
+expression	316	329	26	Binary	boolean
+expression	317	329	35	Member	i64
+expression	318	329	44	Binary	i64
+expression	319	329	73	ArrayLit	Items(string)
+expression	320	329	80	Call	string
+expression	321	329	90	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	322	329	98	Index	i64
+expression	323	329	102	Member	i64
+expression	324	330	28	ArrayLit	Items(string)
+expression	325	334	20	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	326	334	23	Member	string
+expression	327	334	33	Binary	boolean
+expression	328	335	25	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	329	335	28	Member	string
+expression	330	339	16	Call	i64
+expression	331	341	23	ArrayLit	Items(string)
+expression	332	342	12	Call	i64
+expression	333	342	21	Member	i32
+expression	334	344	33	Member	i64
+expression	335	344	98	Member	i32
+expression	336	345	35	ArrayLit	Items(string)
+expression	337	346	48	Call	i64
+expression	338	347	47	Call	string
+expression	339	352	24	Binary	i32
+expression	340	352	31	Call	i32
+expression	341	352	42	Call	number
+expression	342	352	48	Binary	number
+expression	343	355	26	Binary	boolean
+expression	344	355	35	Step	i32
+expression	345	356	28	Binary	boolean
+expression	346	356	37	Step	i32
+expression	347	357	14	Binary	i32
+expression	348	357	19	Binary	i32
+expression	349	357	23	Binary	boolean
+expression	350	357	36	Call	i64
+expression	351	357	54	Binary	boolean
+expression	352	357	71	Call	Members(string)
+expression	353	357	78	Call	string
+expression	354	360	16	Call	boolean
+expression	355	360	23	Call	string
+expression	356	362	26	Binary	boolean
+expression	357	362	35	Step	i32
+expression	358	363	28	Binary	boolean
+expression	359	363	37	Step	i32
+expression	360	364	26	Call	string
+expression	361	365	13	Binary	i32
+expression	362	365	17	Binary	boolean
+expression	363	365	74	Call	string
+expression	364	365	77	Binary	i32
+expression	365	365	88	Binary	i64
+expression	366	365	94	Call	i64
+expression	367	366	13	Binary	i32
+expression	368	366	17	Binary	boolean
+expression	369	366	74	Call	string
+expression	370	366	80	Binary	i32
+expression	371	366	88	Binary	i64
+expression	372	366	94	Call	i64
+expression	373	370	41	Call	Record([("distance", Keyed(string, i64)), ("previous", Keyed(string, string))])
+expression	374	370	62	Call	string
+expression	375	374	34	Binary	boolean
+expression	376	374	43	Step	i32
+expression	377	375	28	Binary	boolean
+expression	378	375	37	Step	i32
+expression	379	376	21	Call	boolean
+expression	380	376	28	Call	string
+expression	381	377	29	Call	string
+expression	382	383	21	Call	string
+expression	383	383	28	Binary	i32
+expression	384	383	39	Binary	i32
+expression	385	384	26	ArrayLit	Items(string)
+expression	386	385	17	Member	Keyed(string, i64)
+expression	387	385	30	Call	boolean
+expression	388	386	13	Binary	boolean
+expression	389	387	17	Call	i64
+expression	390	388	15	Member	Keyed(string, string)
+expression	391	388	28	Call	boolean
+expression	392	388	40	Member	Keyed(string, string)
+expression	393	388	53	Call	string
+expression	394	392	24	Member	Keyed(string, i64)
+expression	395	392	44	Binary	i64
+expression	396	393	29	Call	number
+expression	397	393	37	Binary	i32
+expression	398	393	42	Binary	i32
+expression	399	393	51	Binary	i32
+expression	400	393	56	Binary	i32
+expression	401	394	23	ArrayLit	Items(string)
+expression	402	394	30	Call	string
+expression	403	394	36	Member	Keyed(string, i64)
+expression	404	394	45	Member	i64
+expression	405	394	59	Call	string
+expression	406	394	82	Call	string
+expression	407	394	87	Member	i64
+expression	408	395	12	Call	i64
+expression	409	395	21	Member	i32
+expression	410	397	62	Member	i64
+expression	411	397	107	Member	Keyed(string, i64)
+expression	412	397	116	Member	i64
+expression	413	398	45	Member	Keyed(string, i64)
+expression	414	398	58	Call	boolean
+expression	415	398	72	Call	string
+expression	416	398	78	Member	Keyed(string, i64)
+expression	417	398	91	Call	i64
+expression	418	398	140	Call	number
+expression	419	398	150	Binary	number
+expression	420	398	194	Member	i64
+expression	421	399	39	Member	i32
+expression	422	404	22	Binary	i32
+expression	423	405	30	ArrayLit	Items(boolean)
+expression	424	406	26	Binary	boolean
+expression	425	406	36	Step	i32
+expression	426	406	53	Call	i64
+expression	427	406	56	Binary	boolean
+expression	428	407	26	Binary	i32
+expression	429	407	30	Binary	boolean
+expression	430	407	40	Step	i32
+expression	431	408	9	Unary	boolean
+expression	432	408	17	Index	boolean
+expression	433	409	32	Binary	i32
+expression	434	409	46	Binary	boolean
+expression	435	409	56	Binary	i32
+expression	436	412	26	Binary	boolean
+expression	437	412	36	Step	i32
+expression	438	412	52	Index	boolean
+expression	439	412	57	Step	i32
+expression	440	415	48	Index	boolean
+expression	441	415	57	Member	i32
+expression	442	415	66	Step	i32
+expression	443	416	38	Call	i64
+expression	444	417	23	ArrayLit	Items(string)
+expression	445	417	30	Call	string
+expression	446	417	50	Call	string
+expression	447	417	65	Call	string
+expression	448	418	12	Call	i64
+expression	449	418	21	Member	i32
+expression	450	419	149	Member	i32
+expression	451	424	34	Binary	boolean
+expression	452	424	42	Binary	i32
+expression	453	424	47	Step	i32
+expression	454	425	22	Call	i64
+expression	455	425	46	Member	i64
+expression	456	426	5	Binary	string
+expression	457	426	26	Index	string
+expression	458	426	33	Binary	i64
+expression	459	426	39	Member	i64
+expression	460	426	60	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	461	426	66	Member	string
+expression	462	426	83	Call	string
+expression	463	426	101	Index	Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])
+expression	464	426	107	Member	string
+expression	465	430	37	Call	Items(string)
+expression	466	431	31	Call	string
+expression	467	432	53	Call	string
+expression	468	433	14	Binary	boolean
+expression	469	434	15	Call	Keyed(string, i32)
+expression	470	434	33	Call	boolean
+expression	471	434	52	Call	i32
+expression	472	434	64	Binary	i32
+expression	473	437	27	ArrayLit	Items(Record([("word", string), ("count", i32)]))
+expression	474	438	50	Call	i64
+expression	475	439	14	Call	Items(Record([("word", string), ("count", i32)]))
+expression	476	439	27	Member	i32
+expression	477	439	34	Binary	boolean
+expression	478	439	39	Member	i32
+expression	479	439	49	Member	i32
+expression	480	439	56	Binary	i32
+expression	481	439	59	Member	i32
+expression	482	439	69	Member	string
+expression	483	439	75	Binary	boolean
+expression	484	439	78	Member	string
+expression	485	439	86	Unary	i32
+expression	486	441	45	Member	i64
+expression	487	441	53	Binary	boolean
+expression	488	441	62	Member	i64
+expression	489	442	26	Binary	boolean
+expression	490	442	36	Call	i64
+expression	491	442	47	Member	i64
+expression	492	442	57	Step	i64
+expression	493	442	82	ArrayLit	Items(string)
+expression	494	442	89	Index	Record([("word", string), ("count", i32)])
+expression	495	442	92	Member	string
+expression	496	442	105	Call	string
+expression	497	442	112	Index	Record([("word", string), ("count", i32)])
+expression	498	442	115	Member	i32
+expression	499	443	23	ArrayLit	Items(string)
+expression	500	444	12	Call	i64
+expression	501	444	21	Member	i32
+expression	502	446	33	Member	i64
+expression	503	446	95	Member	i32
+expression	504	447	28	ArrayLit	Items(string)
+expression	505	448	28	Binary	boolean
+expression	506	448	38	Call	i64
+expression	507	448	48	Member	i64
+expression	508	448	58	Step	i64
+expression	509	448	72	Call	i64
+expression	510	448	80	Call	string
+expression	511	448	81	ArrayLit	Items(string)
+expression	512	448	92	Index	Record([("word", string), ("count", i32)])
+expression	513	448	95	Member	string
+expression	514	448	114	Index	Record([("word", string), ("count", i32)])
+expression	515	448	117	Member	i32
+expression	516	449	38	Call	string
+expression	517	450	38	Call	string
+expression	518	450	66	Call	string
+expression	519	450	88	Call	i64
+expression	520	450	94	Binary	i64
+expression	521	455	33	Binary	boolean
+expression	522	455	40	Step	i32
+expression	523	455	68	ArrayLit	Items(string)
+expression	524	455	75	Call	string
+expression	525	455	89	Call	string
+expression	526	455	95	Call	i32
+expression	527	456	12	Call	i64
+expression	528	456	21	Member	i32
+expression	529	463	29	ArrayLit	Items(Record([("sum", i32)]))
+expression	530	464	41	Call	i64
+expression	531	467	33	ArrayLit	Items(i32)
+expression	532	467	48	ArrayLit	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
+expression	533	468	32	Binary	boolean
+expression	534	468	42	Step	i32
+expression	535	469	29	Call	Record([("sums", Items(i32)), ("residents", Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))])
+expression	536	469	35	Binary	i32
+expression	537	469	50	Binary	boolean
+expression	538	470	26	Binary	boolean
+expression	539	470	33	Member	Items(i32)
+expression	540	470	38	Member	i64
+expression	541	470	47	Step	i64
+expression	542	471	44	Index	Record([("sum", i32)])
+expression	543	471	47	Member	i32
+expression	544	472	23	ArrayLit	Items(string)
+expression	545	472	30	Call	string
+expression	546	472	36	Member	Items(i32)
+expression	547	472	41	Index	i32
+expression	548	483	31	Binary	boolean
+expression	549	483	38	Step	i32
+expression	550	483	91	Call	i32
+expression	551	483	105	Member	Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))
+expression	552	485	51	ArrayLit	Items(string)
+expression	553	485	58	Call	string
+expression	554	485	65	Member	i32
+expression	555	486	29	ArrayLit	Items(string)
+expression	556	487	24	Binary	boolean
+expression	557	487	32	Member	i64
+expression	558	487	41	Step	i64
+expression	559	487	60	Call	i64
+expression	560	487	70	Index	string
+expression	561	487	84	Index	Record([("sum", i32)])
+expression	562	487	87	Member	i32
+expression	563	488	39	Call	string
+expression	564	489	26	ArrayLit	Items(string)
+expression	565	489	100	Member	i32
+expression	566	490	33	Call	string
+signatures	17
+signature	0	31	1	"draw"	Proved(i64)	[("random", Proved(Record([("state", i32)]))), ("n", Proved(i64))]
+signature	1	40	1	"add"	Unknown	[("checksum", Proved(Record([("sum", i32)]))), ("values", Proved(Items(string)))]
+signature	2	60	1	"parseNumber"	Proved(i32)	[("text", Proved(string))]
+signature	3	66	1	"byDistrictThenAge"	Proved(i64)	[("a", Proved(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))), ("b", Proved(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))]
+signature	4	75	1	"orderKey"	Proved(i64)	[("r", Proved(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))]
+signature	5	84	1	"mergeSort"	Proved(Items(i64))	[("residents", Proved(Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))), ("items", Proved(Items(i64)))]
+signature	6	104	1	"laidOut"	Proved(string)	[("parts", Proved(Items(string))), ("open", Proved(string)), ("close", Proved(string)), ("depth", Proved(i64))]
+signature	7	116	1	"litIn"	Proved(i32)	[("residents", Proved(Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))), ("hour", Proved(i32))]
+signature	8	122	1	"sectorOf"	Proved(string)	[("job", Proved(string))]
+signature	9	138	1	"perksOf"	Proved(i32)	[("sector", Proved(string))]
+signature	10	153	1	"ageRefusal"	Proved(string)	[("age", Proved(i32))]
+signature	11	159	1	"corner"	Proved(string)	[("x", Proved(i32)), ("y", Proved(i32))]
+signature	12	166	1	"connect"	Unknown	[("streets", Proved(Keyed(string, Items(Record([("to", string), ("length", i64)]))))), ("closed", Proved(Members(string))), ("a", Proved(string)), ("b", Proved(string)), ("length", Proved(i64))]
+signature	13	177	1	"shortestWalks"	Proved(Record([("distance", Keyed(string, i64)), ("previous", Keyed(string, string))]))	[("streets", Proved(Keyed(string, Items(Record([("to", string), ("length", i64)]))))), ("start", Proved(string))]
+signature	14	226	1	"day"	Proved(Record([("sums", Items(i32)), ("residents", Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))]))	[("seed", Proved(i32)), ("talk", Proved(boolean))]
+signature	15	325	17	""	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	16	439	15	""	Proved(number)	[("a", Proved(Record([("word", string), ("count", i32)]))), ("b", Proved(Record([("word", string), ("count", i32)])))]
