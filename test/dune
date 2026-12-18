@@ -176,7 +176,7 @@
 (test
  (name test_wasm_narrow_division)
  (modules test_wasm_narrow_division)
- (libraries harness lowering_facts wasm_lowering wasm_backend middle)
+ (libraries harness wasm_pins lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Loop_spans (lowering_facts/loop_spans.ml): each verdict beside its near
@@ -184,7 +184,7 @@
 (test
  (name test_lowering_facts_loop_spans)
  (modules test_lowering_facts_loop_spans)
- (libraries harness lowering_facts wasm_lowering middle)
+ (libraries harness wasm_pins lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Small_products (lowering_facts/small_products.ml): each kind of bounded
@@ -232,7 +232,7 @@
  (name test_wasm_wrapped_remainders)
  (modules test_wasm_wrapped_remainders)
  (deps ../test_programs/wasm/tests/wrapped-remainders.kava ../test_programs/wasm/tests/wrapped-remainders-exits.kava)
- (libraries harness lowering_facts wasm_lowering wasm_backend middle)
+ (libraries harness wasm_pins lowering_facts wasm_lowering wasm_backend middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Range_facts (lowering_facts/range_facts.ml): each fact beside its near
@@ -241,7 +241,7 @@
 (test
  (name test_lowering_facts_range_facts)
  (modules test_lowering_facts_range_facts)
- (libraries harness lowering_facts wasm_lowering middle)
+ (libraries harness wasm_pins lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Unrolled_loops and Constant_arrays (wasm/lowering/unrolled_loops.ml,
@@ -251,7 +251,7 @@
  (name test_wasm_unrolled_loops)
  (modules test_wasm_unrolled_loops)
  (deps ../test_programs/wasm/tests/unroll-items.kava)
- (libraries harness lowering_facts wasm_lowering middle compiler)
+ (libraries harness wasm_pins lowering_facts wasm_lowering middle compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The counted module (wasm/counter.ml): Counter.roc's expects ported, and
@@ -269,7 +269,7 @@
 (test
  (name test_wasm_unions)
  (modules test_wasm_unions)
- (libraries harness lowering_facts wasm_lowering middle)
+ (libraries harness wasm_pins lowering_facts wasm_lowering middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The memory facts' escapes and liveness (lowering_facts/escapes.ml,
@@ -282,7 +282,7 @@
  (modules test_wasm_escapes)
  (deps ../benchmark_kava_programs/rocco.kava ../test_programs/canvas/campfire_page.kava
   ../test_programs/canvas/queens_page.kava ../test_programs/canvas/corner_page.kava)
- (libraries harness lowering_facts wasm_lowering growth_shapes)
+ (libraries harness wasm_pins lowering_facts wasm_lowering growth_shapes)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; Workloads at sizes (growth_counted.ml), each counted alone under
@@ -316,4 +316,12 @@
  (name printed)
  (modules printed)
  (libraries harness roc vm_commands)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The wasm tests' compile of a pin (wasm_pins.ml): its trap census, or
+; whether it compiled.
+(library
+ (name wasm_pins)
+ (modules wasm_pins)
+ (libraries wasm_lowering)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

@@ -1,4 +1,5 @@
 open Harness
+open Wasm_pins
 
 open Wasm_lowering
 open Lowering_facts
@@ -56,12 +57,6 @@ let array_items text name =
           | _ -> ())
         read.compilers_tree.statements;
       !found
-
-let census text =
-  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
-  | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
-  | Kava_refused why -> "kava refused: " ^ why
-  | Lowering_refused r -> r.what
 
 let pin ?(before = "") ?(items = "[1, 2, 3]") body =
   before ^ "function main(): void {\nconst ps: i64[] = " ^ items ^ ";\nlet t: i64 = 0;\n" ^ body ^ "\nconsole.log(t);\n}\nmain();"

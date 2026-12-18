@@ -1,4 +1,5 @@
 open Harness
+open Wasm_pins
 
 open Wasm_lowering
 open Lowering_facts
@@ -187,12 +188,6 @@ let freeable ?(nth = 0) text ~owner form =
   List.iter walk read.compilers_tree.statements;
   match List.nth_opt (List.rev !answers) nth with Some true -> "freeable" | Some false -> "kept" | None -> "no site"
 
-let refusal_of text =
-  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
-  | Compiled _ -> "compiled"
-  | Kava_refused why -> "kava refused: " ^ why
-  | Lowering_refused refusal -> refusal.what
-
 let page_lead_in text ~exports =
   match Program_module.compiled ~file:"pin.kava" ~exports ~keep:[] ~free_body:Listing text with
   | Compiled _ -> "compiled"
@@ -345,24 +340,24 @@ let () =
   pin "a conditional's arms share a fate"
     "function f(b: boolean): number[] { const x: number[] = [1]; const y: number[] = [2]; return b ? x : y; }\nconsole.log(f(true).length);" ~owner:"f" Array_literal "returned; returned";
   same "kava refuses `t = p` for a lent p, so the flow-insensitive alarm has no route through it today"
-    (refusal_of "function k(lent p: string): string { let t: string = p; t = t + \"x\"; return t; }\nconst v: string = \"a\";\nconsole.log(k(lent v));")
+    (outcome "function k(lent p: string): string { let t: string = p; t = t + \"x\"; return t; }\nconst v: string = \"a\";\nconsole.log(k(lent v));")
     "kava refused: `p` is lent: it can't be handed over (line 1, column 54)";
   let lent = "function k(lent p: string): string { let t: string = p + \"x\"; return t; }\nfunction f(u: string): i64 { const v: string = u + \"!\"; return k(lent v).length; }\nconsole.log(f(\"a\"));" in
-  same "the lent case compiles through escapes" (refusal_of lent) "compiled";
+  same "the lent case compiles through escapes" (outcome lent) "compiled";
   check "a lent parameter is not kept, by kava's proof" (not (kept lent "k" 0));
   pin "an argument to a lent parameter is passed down" lent ~owner:"f" Text_joined "passed down";
   pin "an owned value returned: its handover"
     "function f(t: string): string { own let s: string = t + \"!\"; return s; }\nconsole.log(f(\"a\"));" ~owner:"f" Text_joined "returned";
-  same "a thrown owned value is refused before escapes runs" (refusal_of "own let s: number[] = [1];\nthrow s;\n")
+  same "a thrown owned value is refused before escapes runs" (outcome "own let s: number[] = [1];\nthrow s;\n")
     "kava refused: type: `throw` is refused in typed KavaScript, since a typed program catches nothing: return a value that says what went wrong, or let a trap stop the program (line 2, column 1)";
   same "an unpacked owned value is refused before escapes runs"
-    (refusal_of "own let s: number[] = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n") "a destructuring";
+    (outcome "own let s: number[] = [1, 2];\nconst [x, y] = s;\nconsole.log(x, y);\n") "a destructuring";
   same "a captured owned value is refused before escapes runs"
-    (refusal_of "own let s: number[] = [1];\nconst g = (): i64 => s.length;\nconsole.log(g());\n") "a function value (closures come later)";
+    (outcome "own let s: number[] = [1];\nconst g = (): i64 => s.length;\nconsole.log(g());\n") "a function value (closures come later)";
   same "an owned top-level array read by a top-level function compiles (its Captured handover met at the function)"
-    (refusal_of "own const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
+    (outcome "own const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
   same "near miss: a plain top-level array read by a top-level function compiles, with no handover"
-    (refusal_of "const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
+    (outcome "const g: i64[] = [1, 2];\nfunction f(): i64 { return g.length; }\nconsole.log(f());\n") "compiled";
   let carried = "function f(n: number): number {\n  let prev: number[] = [0];\n  let cur: number[] = [0];\n  for (let i: number = 0; i < n; i++) {\n    prev = cur;\n    cur = [i];\n  }\n  return prev[0] + cur[0];\n}\nconsole.log(f(3));" in
   same "after `cur = [i]` in its loop, prev is live (read past the loop) and cur is not (written)" (live_names ~nth:2 carried ~owner:"f" Array_literal) "prev";
   let scratch = "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    const a: number[] = [i];\n    t = t + a[0];\n  }\n  return t;\n}\nconsole.log(f(3));" in
@@ -516,7 +511,7 @@ let () =
   pin "(d) near miss: writing a new string keeps nothing of it"
     ("let G: string = \"\";\n" ^ callee_contents "function save(xs: string[]): i64 { G = xs[0] + \"?\"; return 0; }" "save([s])") ~owner:"f" Text_joined "passed down";
   same "kava refuses writing an inout parameter, so escapes' mark for it is only a guard"
-    (refusal_of "function reset(inout xs: number[]): void { xs = [7, 8]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());")
+    (outcome "function reset(inout xs: number[]): void { xs = [7, 8]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());")
     "kava refused: `xs` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place (line 1, column 44)";
   pin "near miss: a value only read into an inout parameter's item is local"
     "function reset(inout xs: number[]): void { const ys: number[] = [7, 8]; xs[0] = ys[0]; }\nfunction f(): number { let a: number[] = [1]; reset(inout a); return a[0]; }\nconsole.log(f());" ~owner:"reset" Array_literal "local";
@@ -562,11 +557,11 @@ let () =
     (live_names "function f(n: number): number {\n  let t: number = 0;\n  for (let i: number = 0; i < n; i++) {\n    let hold: string[] = [];\n    for (let j: number = 0; j < n; j++) {\n      const s: string = \"a\" + j;\n      if (j === 0) { hold = [s]; }\n    }\n    for (const h of hold) { t = t + toNumber(h.length); }\n  }\n  return t;\n}\nconsole.log(f(3));" ~owner:"f" Text_joined)
     "hold";
   pin "s/d: a conditional's arm returned" "function f(n: number): string { const s: string = \"a\" + n; const t: string = n > 0 ? s : \"z\"; return t; }\nconsole.log(f(1));" ~owner:"f" Text_joined "returned";
-  same "s/a: `s || \"z\"` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nconsole.log(f(1));") "`&&` or `||` of values that are not booleans";
-  same "s/b: String(s) of a string is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nconsole.log(f(1));")
+  same "s/a: `s || \"z\"` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; return s || \"z\"; }\nconsole.log(f(1));") "`&&` or `||` of values that are not booleans";
+  same "s/b: String(s) of a string is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = String(s); return t; }\nconsole.log(f(1));")
     "`String` of a value that is not a number or an integer";
-  same "s/c: `t ||= s` is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nconsole.log(f(1));") "this compound assignment";
-  same "s/e: toString is refused before escapes runs" (refusal_of "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nconsole.log(f(1));")
+  same "s/c: `t ||= s` is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; let t: string = \"\"; t ||= s; return t; }\nconsole.log(f(1));") "this compound assignment";
+  same "s/e: toString is refused before escapes runs" (outcome "function f(n: number): string { const s: string = \"a\" + n; const t: string = s.toString(); return t; }\nconsole.log(f(1));")
     "the string method `toString` of 0 arguments (W5 lowers length, slice, charCodeAt, indexOf, includes and indexOfFrom; String_methods trim, toUpperCase, toLowerCase, repeat, padEnd, replaceAll and split)";
   let c4 operand = Printf.sprintf "function f(n: number): number {\n  let cur: string = \"start\";\n  for (let i: number = 0; i < n; i++) {\n    %s\n    console.log(cur);\n  }\n  return 0;\n}\nconsole.log(f(3));"
       (if operand then "const row: string[] = [cur, \"c\" + i];\n    cur = row[1];\n    console.log(row[0]);" else "const c: string = \"c\" + i;\n    cur = c;")

@@ -1,4 +1,5 @@
 open Harness
+open Wasm_pins
 
 open Middle
 open Wasm_backend
@@ -30,12 +31,6 @@ let remainders text =
   | Compiled c ->
       let all = Array.concat (List.map (fun (code : Wasm_module.code) -> code.body) c.wasm.codes) in
       Printf.sprintf "i64 rem %d, i32 rem %d" (count all (Wasm_instr.Numeric I64_rem_s)) (count all (Wasm_instr.Numeric I32_rem_s))
-  | Kava_refused why -> "kava refused: " ^ why
-  | Lowering_refused r -> r.what
-
-let census text =
-  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
-  | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 

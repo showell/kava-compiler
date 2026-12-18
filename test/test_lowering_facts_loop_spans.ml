@@ -1,4 +1,5 @@
 open Harness
+open Wasm_pins
 
 open Middle
 open Wasm_lowering
@@ -24,12 +25,6 @@ let verdicts text =
 
 let pin body =
   "function f(a: i64[], b: i64[]): i64 {\n" ^ body ^ "\n}\nfunction main(): void { console.log(f([1, 2, 3], [4, 5, 6, 7])); }\nmain();"
-
-let census text =
-  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
-  | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
-  | Kava_refused why -> "kava refused: " ^ why
-  | Lowering_refused r -> r.what
 
 let twin_reads text =
   match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with

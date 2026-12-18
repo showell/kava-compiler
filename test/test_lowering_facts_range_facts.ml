@@ -1,7 +1,7 @@
 open Harness
+open Wasm_pins
 
 open Middle
-open Wasm_lowering
 open Lowering_facts
 
 let proved text =
@@ -34,12 +34,6 @@ let twin_sum text ~twin =
        | _ -> "sites found"
        | exception Failure why ->
            if why = Printf.sprintf "kava bug: Range_facts: two nodes at byte %d hold one trap site" offset then "stopped, naming the sum's byte" else "stopped: " ^ why)
-
-let census text =
-  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
-  | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
-  | Kava_refused why -> "kava refused: " ^ why
-  | Lowering_refused r -> r.what
 
 let pin ?(before = "") body =
   before ^ "function f(xs: i64[], n: i64, m: i64, k: i32): i64 {\nlet t: i64 = 0;\n" ^ body

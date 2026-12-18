@@ -1,4 +1,5 @@
 open Harness
+open Wasm_pins
 
 open Wasm_backend
 open Wasm_lowering
@@ -44,12 +45,6 @@ let guards text =
   | Compiled c ->
       string_of_int
         (List.fold_left (fun n (code : Wasm_module.code) -> n + count (Array.to_list code.body) (Wasm_instr.If (Block_type.Value Value_type.I64))) 0 c.wasm.codes)
-  | Kava_refused why -> "kava refused: " ^ why
-  | Lowering_refused r -> r.what
-
-let census text =
-  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
-  | Compiled c -> Printf.sprintf "%d traps, %d checked, %d kept, %d elided" c.census.traps c.census.checked c.census.kept c.census.elided
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> r.what
 

@@ -1,14 +1,9 @@
 open Harness
+open Wasm_pins
 
 open Wasm_lowering
 open Middle
 open Lowering_facts
-
-let outcome text =
-  match Program_module.compiled ~file:"pin.kava" ~exports:[] ~keep:[] ~free_body:Listing text with
-  | Compiled _ -> "compiled"
-  | Kava_refused why -> "kava refused: " ^ why
-  | Lowering_refused refusal -> refusal.what
 
 let analysed text =
   match Program_module.analysed ~file:"pin.kava" ~exports:[] ~keep:[] text with
