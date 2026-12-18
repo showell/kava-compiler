@@ -70,7 +70,7 @@ type handover = { binding : Binding.t; name : string; at : Lexer.source_position
    and the holds proved and the owned variables' handovers, each once, in
    the order first met. *)
 (* [loans]: the byte offset of each item read (its `[`) inside an item
-   loan the rules accepted, `f(lent xs[k])` (ITEM_LOANS.md, B), which the
+   loan the rules accepted, `f(lent xs[k])`, which the
    type rules read as lent, not shared; [bare_items]: each item read passed
    bare to a `lent` parameter, whose refusal there says to lend it. Neither
    is printed by `kava-found 1`. *)
@@ -141,7 +141,7 @@ val parameter_name_text : Check_texts.parameter_name -> string
 (* Whether a type is a scalar to the ownership words: a number, an i32 or
    an i64, a boolean, a bigint, or a union (a record of scalars, copied).
    Each is copied, so `lent`, `inout` and `own` on one are refused
-   (Typing_hold_words, ITEM_LOANS.md part C). A string is not one: it
+   (Typing_hold_words). A string is not one: it
    keeps `lent` and `own`. The one list. *)
 val is_scalar : Kava_types.shape option -> bool
 

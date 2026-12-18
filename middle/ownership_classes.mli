@@ -1,5 +1,5 @@
 (* What the ownership rules know of a program's classes, for A1's
-   allow-list (docs/ITEM_LOANS.md, A1's rule 4, and rule 7's own methods):
+   allow-list:
    the classes the program declares at its top level (the desugaring's
    class table), each one's declared fields (the reader's), its methods and
    its constructor (the tree's functions by number). *)

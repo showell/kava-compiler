@@ -6,7 +6,7 @@ module State = Typing_state
 
 (* An item read `xs[i]`: a typed array of scalars read at an integer gives
    its item, with a bounds trap, and so does one inside an item loan
-   ([is_loan], ITEM_LOANS.md B), whatever its items. *)
+   ([is_loan]), whatever its items. *)
 let item_read (state : State.t) ~code ~(object_known : known) ~key ~(key_known : known) ~at ~span ~is_loan =
   let key_type =
     match key_known with

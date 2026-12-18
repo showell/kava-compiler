@@ -1,4 +1,4 @@
-(* C: no ownership words on numbers (docs/ITEM_LOANS.md, part C):
+(* C: no ownership words on numbers:
    typing_hold_words.mli says what it judges. *)
 
 module State = Typing_state

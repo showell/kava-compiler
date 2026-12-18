@@ -1,5 +1,4 @@
-(* A1's allow-list, its one home (docs/ITEM_LOANS.md, "A1. Anything put
-   into a held value is new"): a value put into a held one (a transfer, T1
+(* A1's allow-list, its one home: a value put into a held one (a transfer, T1
    to T5, which Ownership_walk finds) must be new, a value nothing else
    names, every item and field of it too, by the design's eight rules; any
    other is refused, naming it and what would share it, with a fix that

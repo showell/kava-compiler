@@ -1,5 +1,5 @@
 (* What changes a root while something of it is lent: the freeze A4 and B
-   share (docs/ITEM_LOANS.md): ownership_freeze.mli says what each part is. *)
+   share: ownership_freeze.mli says what each part is. *)
 
 type step = Field of string | Item
 

@@ -1974,7 +1974,7 @@ let () =
     "function h(n) { return Math.trunc((n) / ( 2)); }\nconst nine = 9;\n\nconsole.log(Math.trunc((nine) / ( 2)));\n"
 
 (* ---- Ownership_fresh: A1, anything put into a held value is new
-   (docs/ITEM_LOANS.md): each hole the design names (F1-F4, F7-F10) and each
+  : each hole the design names (F1-F4, F7-F10) and each
    case a build must cover, refused, beside its fix, which compiles through
    the type rules. ---- *)
 
@@ -2066,7 +2066,7 @@ let () =
     "found 5:16 fact left out: `other.tags` is part of a value that isn't held, so `q` would share it: build a new value from its fields";
   ()
 
-(* ---- A2: a call lends no item beside its container lent for change or handed over (docs/ITEM_LOANS.md, A2): the item counted by its array, through an item of an item and a callback's item, refused beside its fix ---- *)
+(* ---- A2: a call lends no item beside its container lent for change or handed over: the item counted by its array, through an item of an item and a callback's item, refused beside its fix ---- *)
 
 let () =
   let outcome text =
@@ -2092,7 +2092,7 @@ let () =
     "found 9:37 wrong: `r` is an item of `grid`, and this call lends for change (`inout grid`): pass `inout grid` and the index, and reach the item inside by a loop that counts to it";
   ()
 
-(* ---- C: no ownership words on numbers (docs/ITEM_LOANS.md, part C; D4c replaces A3): each refused beside its fix ---- *)
+(* ---- C: no ownership words on numbers: each refused beside its fix ---- *)
 
 let () =
   let outcome text =
@@ -2162,7 +2162,7 @@ let () =
     "typing 2:9 wrong: `inout s` lends a string for change, which a call can't change: drop `inout` here and on `g`'s parameter, return the new value, and write `s = g(s)`";
   ()
 
-(* ---- A4: a for-of keeps its array unchanged while an item of it that can change is in use (docs/ITEM_LOANS.md, A4; a scalar item is a copy) ---- *)
+(* ---- A4: a for-of keeps its array unchanged while an item of it that can change is in use ---- *)
 
 let () =
   let outcome text =
@@ -2608,7 +2608,7 @@ let () =
     "accepted";
   ()
 
-(* ---- B: the loan f(lent xs[i]) (docs/ITEM_LOANS.md, B): each refusal beside its fix, and the forms that compose ---- *)
+(* ---- B: the loan f(lent xs[i]): each refusal beside its fix, and the forms that compose ---- *)
 
 let () =
   let outcome text =

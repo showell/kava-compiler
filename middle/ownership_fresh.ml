@@ -1,5 +1,4 @@
-(* A1's allow-list (docs/ITEM_LOANS.md, "A1. Anything put into a held
-   value is new"): ownership_fresh.mli says what each part is. *)
+(* A1's allow-list: ownership_fresh.mli says what each part is. *)
 
 open Ownership_paths
 
@@ -189,8 +188,7 @@ let rec shared_refusal ?given_back ?lending (code : Ast.expression) (shape : Kav
       match arguments with
       | [] -> None
       | [ Single (Array_lit (entries, _)) ] ->
-        (* Every entry new, as written (the orchestrator's decision of
-           12-17, ITEM_LOANS.md): a Map's `[key, value]` by its value, a
+        (* Every entry new, as written: a Map's `[key, value]` by its value, a
            Set's item by its type. *)
         first_found entries (fun (element : Ast.element) ->
             match (made, element, shape) with

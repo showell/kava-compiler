@@ -1,5 +1,4 @@
-(* C: no ownership words on numbers (docs/ITEM_LOANS.md, part C, D1 to
-   D5; D4c replaces A3), judged once typing has proved its types, wherever
+(* C: no ownership words on numbers, judged once typing has proved its types, wherever
    kava knows the type: `lent`, `inout` and `own` on a parameter, an
    owned declaration, a `): own T` result or a call's argument (a name, a
    field or an item read, a call: any whose type the walk kept) of a number, an i32, an i64, a

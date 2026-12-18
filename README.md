@@ -23,8 +23,6 @@ docs/ARCHITECTURE.md says how the compiler is laid out.
 - `benchmark_races/` and the benchmark programs: the races (docs/RACES.md).
 - `docs/LANGUAGE.md`: Kava as a language: what a program may write, what
   the compiler proves, what each refusal asks for.
-- `docs/ITEM_LOANS.md`: the approved design for lending an array's item,
-  `f(lent xs[i])`; not built.
 
 ## Building
 

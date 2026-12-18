@@ -1,5 +1,5 @@
 (* What the ownership rules know of a program's classes, for A1's
-   allow-list (docs/ITEM_LOANS.md, rule 4 and rule 7's own methods):
+   allow-list:
    ownership_classes.mli says what each part is. *)
 
 module String_set = Set.Make (String)

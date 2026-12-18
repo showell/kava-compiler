@@ -1,5 +1,5 @@
 (* The one home of the rule that holds back an owner's old value while a
-   loop walks it (ITEM_LOANS A4: a walked value's free waits for the loop).
+   loop walks it: a walked value's free waits for the loop.
    Lower tells it each event, through its one entry ([event]), and carries
    out what it says; no other place decides or records a walk's hold.
 

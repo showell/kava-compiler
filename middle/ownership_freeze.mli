@@ -1,5 +1,5 @@
 (* What changes a root while something of it is lent, the freeze A4 and B
-   share (docs/ITEM_LOANS.md, "A4" and B's check 4), its one home: a store
+   share, its one home: a store
    through the root at any depth, a changing method called on it or a part
    of it (a builtin's, or one of the program's that stores into `this`),
    and the root passed `inout`, `own`, or bare to a parameter with no type

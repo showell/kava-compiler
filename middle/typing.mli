@@ -14,8 +14,7 @@ type proved = { typing : Typing_facts.t; traps : Trap.t list }
 
 (* The program's types judged, or the first refusal, at Typing. [loans]
    and [bare_items] are the ownership rules' (Ownership_facts.found): an
-   item read inside an accepted loan is lent, not shared (ITEM_LOANS.md,
-   B), and one passed bare to a `lent` parameter is told to lend it.
+   item read inside an accepted loan is lent, not shared, and one passed bare to a `lent` parameter is told to lend it.
    [written_methods] is each key an object literal of the program gives a
    function (Bindings_facts.written_methods). *)
 val proved_program :

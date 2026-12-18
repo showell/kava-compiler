@@ -1,4 +1,4 @@
-(* B, the item loan `f(lent xs[k])` (docs/ITEM_LOANS.md, part B), its one
+(* B, the item loan `f(lent xs[k])`, its one
    home: an argument written `lent R` and a chain of `[e]` and `.f` with at
    least one `[e]` goes to a declared function's `lent` parameter, its root
    R held by the calling function (an owned local, an `own`, `inout` or

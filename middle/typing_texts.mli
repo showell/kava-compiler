@@ -126,7 +126,7 @@ val map_source_refusal : text:string -> Kava_types.shape -> string
 val map_pair_refusal : text:string -> Kava_types.shape -> string
 val set_source_refusal : text:string -> item:Kava_types.shape -> found:Kava_types.shape option -> string
 val rest_array_refusal : text:string -> array:Kava_types.shape -> place:string -> Kava_types.shape -> string
-(* R1 (ITEM_LOANS.md, B): a bare item read of an array whose items can
+(* R1: a bare item read of an array whose items can
    change; [is_bare_loan] when it is passed to a `lent` parameter. *)
 val shared_item_refusal : text:string -> is_bare_loan:bool -> Kava_types.shape -> string
 val field_missing_refusal : object_text:string -> Kava_types.shape -> string -> string

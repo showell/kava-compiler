@@ -34,8 +34,7 @@ type held_word = Own | Lent | In_out | Unheld
 val held_word : Reader_state.t -> held_word
 
 (* Why `lent` stands outside a call's argument, its kind first: given a
-   name by a declaration (ITEM_LOANS.md's R5a: kava can't name a loan yet,
-   `not built yet:`), or returned, stored, written in a literal or used as
+   name by a declaration, or returned, stored, written in a literal or used as
    an operand (R5b: `wrong:`). *)
 val loan_outside_call_fault : Reader_state.t -> string
 

@@ -226,8 +226,7 @@ and walked_path_kept (loop : Ast.for_of_loop) ((root, _) as walked) (flow : flow
     | _ -> ()
 
 (* A4: a for-of's array is unchanged while an item of it that can change
-   is live (docs/ITEM_LOANS.md, A4; Ownership_freeze holds what changes a
-   root). A scalar item is a copy, so it is no reason to freeze. *)
+   is live. A scalar item is a copy, so it is no reason to freeze. *)
 and frozen_items_met (loop : Ast.for_of_loop) (flow : flow) =
   match Ownership_freeze.reached loop.iterable with
   | Undecided -> ()

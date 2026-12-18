@@ -1,4 +1,4 @@
-(* B, the item loan `f(lent xs[k])` (docs/ITEM_LOANS.md, part B):
+(* B, the item loan `f(lent xs[k])`:
    ownership_loans.mli says what it checks. *)
 
 open Ownership_paths
