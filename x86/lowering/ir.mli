@@ -135,6 +135,7 @@ type instruction = private
   | Reference_move of reference * reference  (* destination, source *)
   | Print_string of reference  (* the string's bytes into the output buffer *)
   | Concatenated of reference * reference * reference  (* d = a + b, a new string on the heap *)
+  | Text_appended of reference * reference * reference  (* d = s + x, s a counted place's string, its unit handed in: written in place when s's block is the place's alone and has room (Runtime's rt.append), else a new string, s dropped *)
   | Integer_text of reference * integer  (* d = an integer's decimal text, a new string *)
   | Boolean_text of reference * boolean  (* d = "true" or "false", a constant *)
   | Text_length of integer * reference  (* d = the string's length in UTF-16 units *)
@@ -170,6 +171,8 @@ type instruction = private
   | Double_of_bits of double * integer  (* d = the double of a's 64 bits *)
   | Double_sqrt of double * double  (* d = the square root of a, IEEE's (sqrtsd) *)
   | Double_remainder of double * double * double  (* d = a % b, JavaScript's (Runtime's rt.remainder) *)
+  | Text_shared of reference  (* the heap string given one holder more (String_counts' Share); a constant never counted *)
+  | Text_dropped of reference  (* the heap string given one holder fewer, its block freed with the last *)
 
 type terminator =
   | Jump of label
@@ -279,6 +282,7 @@ val print_string : t -> reference -> unit
 (* The string operations (the X3 design's step 3): each a runtime routine
    (Runtime), which allocates a new string where it makes one. *)
 val concatenated : t -> reference -> reference -> reference
+val text_appended : t -> reference -> reference -> reference
 val integer_text : t -> integer -> reference
 val boolean_text : t -> boolean -> reference
 val text_length : t -> reference -> integer
@@ -333,6 +337,11 @@ val double_bits : t -> double -> integer
 val double_of_bits : t -> integer -> double
 val double_sqrt : t -> double -> double
 val double_remainder : t -> double -> double -> double
+
+(* String_counts' actions (X3 step 10): Runtime's rt.text_shared and
+   rt.text_dropped, which preserve every register. *)
+val text_shared : t -> reference -> unit
+val text_dropped : t -> reference -> unit
 
 (* The graph built: every block ended (a block still open is the
    builder's bug). *)

@@ -12,8 +12,7 @@
 --   and oracles/wasm/extra (checks/one_copy.ml holds that every plant has
 --   its .wasm-run);
 -- - the programs wasm refuses "not compiled yet": oracles/wasm/lowering_refused.txt;
--- - the programs x86 compiles: oracles/wasm/x86_compiled.txt, and of them
---   those whose run stops at the heap's cap: oracles/wasm/x86_heap_capped.txt;
+-- - the programs x86 compiles: oracles/wasm/x86_compiled.txt;
 -- - each program's traps: oracles/wasm/census.txt.
 --
 -- The compares hold each list byte for byte (a program that silently stops
@@ -77,8 +76,7 @@ end
 function derived_x86_runs()
   local total = wasm_runs_total()
   local compiled = listed("oracles/wasm/x86_compiled.txt")
-  local capped = listed("oracles/wasm/x86_heap_capped.txt")
-  return "X86 RUNS: " .. (compiled - capped) .. " of " .. total .. " run and match; " .. (total - compiled) .. " refused not compiled yet; " .. capped .. " stopped at the heap's cap (owed the frees, X3 step 10); 0 differ"
+  return "X86 RUNS: " .. compiled .. " of " .. total .. " run and match; " .. (total - compiled) .. " refused not compiled yet; 0 differ"
 end
 
 function derived_x86_census()

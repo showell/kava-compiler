@@ -1,3 +1,0 @@
-oracles/wasm/extra/out-of-memory-string-loop.kava
-oracles/wasm/extra/strings-counted-append-global.kava
-oracles/wasm/extra/strings-counted-append-holding.kava

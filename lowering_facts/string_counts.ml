@@ -53,7 +53,9 @@
    Share_drop_after, Share_held); a constant (a text in the read-only
    image, is_constant_text) is never counted or freed; and a growth's old
    items block is freed by the growth itself, never by a fact. Answering
-   in_reset_pass false makes more strings Owned, which costs counts only. *)
+   in_reset_pass false makes more strings Owned, which costs counts only.
+   A backend that keeps no slots (keeps_slots false: x86) has no site
+   slotted, so every new string is Owned and its count alone frees it. *)
 
 open Ast
 
@@ -99,13 +101,14 @@ type t = {
   slot_borrowed : (int, unit) Hashtbl.t;  (* a string site whose value a Borrowed local may name: its slot keeps it until a release *)
   under_risk : unit Nodes.t;  (* a node of an expression that may drop a string while it runs (a dropping call, a drop point) *)
   appends : append_plan Nodes.t;  (* a counted name's append, by its statement's expression: how Lower writes it *)
+  counted_names : unit B.t;  (* a binding whose values take a unit (bound's Take): a Holding local or a global *)
   held_reads : unit Nodes.t;  (* a compound assignment whose implicit read of its target takes a unit while its right side runs *)
 }
 
 let none =
   { counting = false; actions = Nodes.create 1; holding = B.create 1; owned_conditionals = Nodes.create 1; site_kinds = Hashtbl.create 1;
     drops = Hashtbl.create 1; needs_plans = false; taken = Hashtbl.create 1; slot_borrowed = Hashtbl.create 1; under_risk = Nodes.create 1;
-    appends = Nodes.create 1; held_reads = Nodes.create 1 }
+    appends = Nodes.create 1; held_reads = Nodes.create 1; counted_names = B.create 1 }
 
 (* Whether site [n] keeps a slot in its function (its newest value in a
    local, released at each return and at a statement's end): Escapes'
@@ -508,7 +511,11 @@ and inner w (f : fn) (e : expression) =
 (* A value given to [binding]: a Holding local or a global takes a unit; a
    Borrowed local's value is stable by its mode. *)
 and bound w (f : fn) binding value =
-  if is_global w f binding || B.mem w.t.holding binding then placed w f Take value else placed w f Inert value
+  if is_global w f binding || B.mem w.t.holding binding then begin
+    B.replace w.t.counted_names binding ();
+    placed w f Take value
+  end
+  else placed w f Inert value
 
 (* A compound assignment's read of its own target (`p += v`: p's old
    value read, then v run, then the joined value written) is a read the
@@ -570,14 +577,14 @@ let rec placed_statement w (f : fn) ~result_text (s : statement) =
       | Inner s -> placed_statement w f ~result_text s)
     (parts s)
 
-let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in_reset_pass ~scalar_replaced ~owned ~answers ~is_constant_text : t =
+let of_program (read : Kava_program.read) (facts : Program_facts.t) ~escapes ~in_reset_pass ~scalar_replaced ~owned ~answers ~is_constant_text ~keeps_slots : t =
   let t =
     { counting = true; actions = Nodes.create 256; holding = B.create 16; owned_conditionals = Nodes.create 4; site_kinds = Hashtbl.create 16;
       drops = Hashtbl.create 16; needs_plans = false; taken = Hashtbl.create 16; slot_borrowed = Hashtbl.create 16; under_risk = Nodes.create 64;
-      appends = Nodes.create 16; held_reads = Nodes.create 16 }
+      appends = Nodes.create 16; held_reads = Nodes.create 16; counted_names = B.create 16 }
   in
   let sites = Array.of_list (Escapes.sites escapes) in
-  let slotted_all = Array.mapi (fun n site -> is_slotted ~in_reset_pass ~scalar_replaced ~owned n site) sites in
+  let slotted_all = Array.mapi (fun n site -> keeps_slots && is_slotted ~in_reset_pass ~scalar_replaced ~owned n site) sites in
   let slotted n = slotted_all.(n) in
   let w =
     { facts; escapes; answers; owned; in_reset_pass; constant_text = is_constant_text; sites; slotted; t; given = ref []; locals = B.create 16; called = Hashtbl.create 16; dropping = Hashtbl.create 16; appends = ref [] }
@@ -676,6 +683,9 @@ let is_slot_dropping t n : bool = t.counting && not (Hashtbl.mem t.slot_borrowed
 let counting t = t.counting
 let action t e = if t.counting then Option.value ~default:Nothing (Nodes.find_opt t.actions e) else Nothing
 let is_holding t binding : bool = t.counting && B.mem t.holding binding
+(* Whether [binding]'s place counts its string, as its values were placed:
+   a Holding local or a global (each value it is given takes a unit). *)
+let is_counted_name t binding : bool = t.counting && B.mem t.counted_names binding
 let is_owned_conditional t e : bool = t.counting && Nodes.mem t.owned_conditionals e
 let site_kind t n = Hashtbl.find_opt t.site_kinds n
 let needs_plans t = t.needs_plans

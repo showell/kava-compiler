@@ -24,8 +24,8 @@ let check what got expected =
 
 (* [text] compiled and run: its stdout and stderr, then [exit n]; or the
    lowering's refusal text. *)
-let ran ?heap_cap ?(arguments = []) text =
-  match X86_lowering.Program_executable.compiled ?heap_cap ~file:"plant.kava" text with
+let ran ?heap_cap ?poison ?(arguments = []) text =
+  match X86_lowering.Program_executable.compiled ?heap_cap ?poison ~file:"plant.kava" text with
   | Kava_refused why -> "kava refused: " ^ why
   | Lowering_refused r -> X86_lowering.Program_executable.refusal_text r
   | Compiled { bytes; _ } ->
@@ -227,6 +227,65 @@ let () =
     (ran ~heap_cap:10_000_000L
        "function grown(n: i64): i64 {\n  const xs: i64[] = [];\n  for (let i: i64 = 0; i < n; i++) xs.push(i);\n  return xs.length + xs[n - 1];\n}\nlet total: i64 = 0;\nfor (let k: i64 = 0; k < 100; k++) total = total + grown(4096);\nconst lit: i64[] = [1, 2, 3];\nfor (let i: i64 = 0; i < 100; i++) lit.push(i);\nconsole.log(total, lit.length, lit[2], lit[102]);\n")
     "819100 103 3 99\n[exit 0]"
+
+
+(* X3 step 10's counts (String_counts, x86 keeping no slots): every string
+   a pass makes is freed by its count, so 100,000 passes of each counting
+   point run in a heap of 1 MB, where a leak of one 16-byte block a pass
+   would need 1.6 MB: a Holding local overwritten and at its scope's end,
+   a call's answer used and dropped at its statement's end, x86's own
+   pieces and a template's joins, a string item overwritten, a global given
+   a new value, a function's return (its Holding local released), an Owned
+   conditional, String(n), a slice, a join, a switch's held discriminant,
+   a continue and a break past Holding locals. Node prints the same; the
+   poison check build (a freed block never handed out again, a share or a
+   drop of one stopping the run) prints it too. *)
+let counted_strings =
+  "function label(i: i64): string {\n\
+          return \"L\" + i;\n\
+        }\n\
+        let last: string = \"\";\n\
+        function keep(s: string): void {\n\
+          last = s;\n\
+        }\n\
+        function shortened(i: i64): i64 {\n\
+          let t: string = label(i);\n\
+          t += \"x\";\n\
+          if (i % 2 === 0) return t.length;\n\
+          t = t + \"y\";\n\
+          return t.length;\n\
+        }\n\
+        const names: string[] = [\"a\", \"b\", \"c\", \"d\"];\n\
+        let total: i64 = 0;\n\
+        for (let i: i64 = 0; i < 100000; i++) {\n\
+          let s: string = label(i);\n\
+          total += (s + \"!\").length + (\"n\" + i).length + `${i}-${i}`.length;\n\
+          names[i % 4] = label(i);\n\
+          keep(label(i + 1));\n\
+          total += shortened(i);\n\
+          const w: string = i % 2 === 0 ? label(i) : \"odd\";\n\
+          total += w.length + String(toNumber(i) * 0.5).length + label(i).slice(1, 3).length + names.join(\",\").length;\n\
+          switch (label(i % 3)) {\n\
+            case \"L0\":\n\
+              total += 1;\n\
+              break;\n\
+            default:\n\
+              total += 2;\n\
+          }\n\
+          if (i % 7 === 0) continue;\n\
+          let u: string = label(i);\n\
+          for (let k: i64 = 0; k < 2; k++) {\n\
+            let v: string = u + k;\n\
+            if (k === 1) break;\n\
+            total += v.length;\n\
+          }\n\
+        }\n\
+        console.log(total, last, names.join(\",\"));"
+
+let () =
+  let expected = "7729338 L100000 L99996,L99997,L99998,L99999\n[exit 0]" in
+  check "the counts free every string: 100,000 passes in a 1 MB heap" (ran ~heap_cap:1_000_000L counted_strings) expected;
+  check "the counts under the poison check build" (ran ~poison:true counted_strings) expected
 
 let () =
   check "every boolean producer, through === with true and false"

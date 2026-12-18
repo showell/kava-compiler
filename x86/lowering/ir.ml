@@ -80,6 +80,7 @@ type instruction =
   | Reference_move of reference * reference
   | Print_string of reference
   | Concatenated of reference * reference * reference
+  | Text_appended of reference * reference * reference
   | Integer_text of reference * integer
   | Boolean_text of reference * boolean
   | Text_length of integer * reference
@@ -115,6 +116,8 @@ type instruction =
   | Double_of_bits of double * integer
   | Double_sqrt of double * double
   | Double_remainder of double * double * double
+  | Text_shared of reference
+  | Text_dropped of reference
 
 type terminator = Jump of label | Branch of boolean * label * label | Exit | Return of register option
 
@@ -246,6 +249,7 @@ let of_class_fresh t (c : register_class) : register =
   | Integer_class -> Integer_register (fresh t) | Boolean_class -> Boolean_register (fresh t) | Reference_class -> Reference_register (fresh t)
   | Double_class -> Double_register (fresh_double t)
 let concatenated t a b = let d = fresh t in add t (Concatenated (d, a, b)); d
+let text_appended t s x = let d = fresh t in add t (Text_appended (d, s, x)); d
 let integer_text t a = let d = fresh t in add t (Integer_text (d, a)); d
 let boolean_text t a = let d = fresh t in add t (Boolean_text (d, a)); d
 let text_length t a = let d = fresh t in add t (Text_length (d, a)); d
@@ -290,6 +294,8 @@ let integer_of_double t a = let d = fresh t in add t (Integer_of_double (d, a));
 let double_bits t a = let d = fresh t in add t (Double_bits (d, a)); d
 let double_of_bits t a = let d = fresh_double t in add t (Double_of_bits (d, a)); d
 let double_sqrt t a = let d = fresh_double t in add t (Double_sqrt (d, a)); d
+let text_shared t s = add t (Text_shared s)
+let text_dropped t s = add t (Text_dropped s)
 let double_remainder t a b = let d = fresh_double t in add t (Double_remainder (d, a, b)); d
 
 let finished t =

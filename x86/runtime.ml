@@ -477,8 +477,8 @@ let print_string =
    code), then bumped (rt.heap, its end rt.heap_end); each block 2^k bytes
    (k from 4), an 8-byte header word (its class k in bits 32-39, its kind in
    40-47, holders past the first in 0-31) before the value, so step 10's
-   frees take an address alone. No frees yet: a run that reaches the cap
-   stops with the same text and exit 1, never the box's OOM killer. *)
+   frees take an address alone (rt.free). A run that reaches the cap stops
+   with the same text and exit 1, never the box's OOM killer. *)
 let heap_cap = 0x1_0000_0000L
 let sys_mmap = 9l
 let string_kind = 1l
@@ -501,6 +501,7 @@ let heap_init cap =
       i (Alu_ri (Cmp, Rax, -4096l));
       i (Jcc (A, "rt.out_of_memory"));
       i (Store (Rip_label "rt.heap", Rax));
+      i (Store (Rip_label "rt.heap_base", Rax));
       i (Movabs (Rcx, cap));
       i (Alu_rr (Add, Rax, Rcx));
       i (Store (Rip_label "rt.heap_end", Rax));
@@ -548,23 +549,135 @@ let allocate =
       i Ret;
     ]
 
+(* A freed block's kind in a poison check build (header bits 40 to 47). *)
+let poison_kind = 0xFFl
+
 (* rt.free: the block whose value is at rdi put on its class's list (the
    class from its header, bits 32 to 39: x86's own, so a free takes the
    address alone), the list's next in its value's first word, for
-   rt.allocate to hand out again. Spoils rax, rcx, rdx, r9. *)
-let free =
-  Assembly.
+   rt.allocate to hand out again. In a poison check build ([poison]) the
+   block is filled with 0xFF, its kind made poison_kind, and never handed
+   out again, so a later use reads poison and a share or drop of it stops
+   the run (rt.text_shared, rt.text_dropped). Spoils rax, rcx, rdx, r9. *)
+let free ~poison =
+  let l s = "rt.free." ^ s in
+  if poison then
+    Assembly.
+      [
+        Function "rt.free";
+        i (Lea (Rax, at ~displacement:(-8l) Rdi));
+        i (Load (Rcx, at Rax));
+        i (Shift_ri (Shr, Rcx, 32));
+        i (Alu_ri (And, Rcx, 0xFFl));
+        i (Mov_r32_imm (Rdx, 1l));
+        i (Shift_cl (Shl, Rdx));
+        i (Mov_rr (R9, Rcx));
+        i (Shift_ri (Shl, R9, 32));
+        i (Mov_r32_imm (Rcx, poison_kind));
+        i (Shift_ri (Shl, Rcx, 40));
+        i (Alu_rr (Or, R9, Rcx));
+        i (Store (at Rax, R9));
+        i (Alu_rr (Add, Rdx, Rax));
+        i (Alu_ri (Add, Rax, 8l));
+        i (Mov_r64_simm (Rcx, -1l));
+        Label (l "fill");
+        i (Alu_rr (Cmp, Rax, Rdx));
+        i (Jcc (Ae, l "filled"));
+        i (Store (at Rax, Rcx));
+        i (Alu_ri (Add, Rax, 8l));
+        i (Jmp (l "fill"));
+        Label (l "filled");
+        i Ret;
+      ]
+  else
+    Assembly.
+      [
+        Function "rt.free";
+        i (Lea (Rax, at ~displacement:(-8l) Rdi));
+        i (Load (Rcx, at Rax));
+        i (Shift_ri (Shr, Rcx, 32));
+        i (Alu_ri (And, Rcx, 0xFFl));
+        i (Lea (R9, Rip_label "rt.free_lists"));
+        i (Load (Rdx, Memory { base = Some R9; index = Some (Rcx, 8); displacement = 0l }));
+        i (Store (at ~displacement:8l Rax, Rdx));
+        i (Store (Memory { base = Some R9; index = Some (Rcx, 8); displacement = 0l }, Rax));
+        i Ret;
+      ]
+
+(* In a poison check build, a share or drop of the block whose header is
+   in rax (its kind poison_kind) stops the run with the check's text; the
+   flags it leaves say so. Nothing in any other build. *)
+let poison_tested ~poison =
+  if poison then
+    [ i (Push Rax); i (Shift_ri (Shr, Rax, 40)); i (Alu_ri (And, Rax, 0xFFl)); i (Alu_ri (Cmp, Rax, poison_kind)); i (Pop Rax); i (Jcc (E, "rt.poisoned")) ]
+  else []
+
+(* rt.text_shared: the heap string at rdi given one holder more (its count,
+   the header's low 32 bits, holders past the first, + 1); a string below
+   the heap (the image's constant) is never counted. Preserves every
+   register. *)
+let text_shared ~poison =
+  let l s = "rt.text_shared." ^ s in
+  List.concat_map Fun.id
     [
-      Function "rt.free";
-      i (Lea (Rax, at ~displacement:(-8l) Rdi));
-      i (Load (Rcx, at Rax));
-      i (Shift_ri (Shr, Rcx, 32));
-      i (Alu_ri (And, Rcx, 0xFFl));
-      i (Lea (R9, Rip_label "rt.free_lists"));
-      i (Load (Rdx, Memory { base = Some R9; index = Some (Rcx, 8); displacement = 0l }));
-      i (Store (at ~displacement:8l Rax, Rdx));
-      i (Store (Memory { base = Some R9; index = Some (Rcx, 8); displacement = 0l }, Rax));
-      i Ret;
+      Assembly.
+        [
+          Function "rt.text_shared";
+          i (Push Rax);
+          i (Load (Rax, Rip_label "rt.heap_base"));
+          i (Alu_rr (Cmp, Rdi, Rax));
+          i (Jcc (B, l "done"));
+          i (Load (Rax, at ~displacement:(-8l) Rdi));
+        ];
+      poison_tested ~poison;
+      Assembly.
+        [
+          i (Alu_ri (Add, Rax, 1l));
+          i (Store (at ~displacement:(-8l) Rdi, Rax));
+          Label (l "done");
+          i (Pop Rax);
+          i Ret;
+        ];
+    ]
+
+(* rt.text_dropped: the heap string at rdi given one holder fewer: its
+   block freed when it had one (its count 0), else its count - 1; a string
+   below the heap is never counted. Preserves every register. *)
+let text_dropped ~poison =
+  let l s = "rt.text_dropped." ^ s in
+  List.concat_map Fun.id
+    [
+      Assembly.
+        [
+          Function "rt.text_dropped";
+          i (Push Rax);
+          i (Load (Rax, Rip_label "rt.heap_base"));
+          i (Alu_rr (Cmp, Rdi, Rax));
+          i (Jcc (B, l "done"));
+          i (Load (Rax, at ~displacement:(-8l) Rdi));
+        ];
+      poison_tested ~poison;
+      Assembly.
+        [
+          i (Mov32_rr (Rax, Rax));
+          i (Test_rr (Rax, Rax));
+          i (Jcc (E, l "last"));
+          i (Load (Rax, at ~displacement:(-8l) Rdi));
+          i (Alu_ri (Sub, Rax, 1l));
+          i (Store (at ~displacement:(-8l) Rdi, Rax));
+          i (Jmp (l "done"));
+          Label (l "last");
+          i (Push Rcx);
+          i (Push Rdx);
+          i (Push R9);
+          i (Call "rt.free");
+          i (Pop R9);
+          i (Pop Rdx);
+          i (Pop Rcx);
+          Label (l "done");
+          i (Pop Rax);
+          i Ret;
+        ];
     ]
 
 (* rt.copy_bytes: rcx bytes from rsi to rdi, both advanced past them.
@@ -616,6 +729,81 @@ let concat =
       i (Lea (Rsi, at ~displacement:16l R11));
       i (Load (Rcx, at ~displacement:8l R11));
       i (Call "rt.copy_bytes");
+      i Ret;
+    ]
+
+(* rt.append: the string at rdi (a counted place's, its unit handed in)
+   with the string at rsi joined after it, in rax (String_counts'
+   append_plan, in place): written into rdi's own block when that is on the
+   heap, its count 0 (the place its one holder: Roc's rule) and its block,
+   2^k bytes, has room (x86's own capacity, no field); else a new string in
+   a block for twice the joined bytes, so the next appends fit, and the old
+   one dropped. rsi may be rdi (`s += s`): its units and bytes are read
+   first. SysV: spoils the caller-saved registers, never r14 or r15. *)
+let append =
+  let l s = "rt.append." ^ s in
+  Assembly.
+    [
+      Function "rt.append";
+      i (Mov_rr (R10, Rdi));
+      i (Mov_rr (R11, Rsi));
+      i (Load (R8, at R11));
+      i (Load (R9, at ~displacement:8l R11));
+      i (Load (Rax, Rip_label "rt.heap_base"));
+      i (Alu_rr (Cmp, R10, Rax));
+      i (Jcc (B, l "copy"));
+      i (Load (Rax, at ~displacement:(-8l) R10));
+      i (Mov32_rr (Rcx, Rax));
+      i (Test_rr (Rcx, Rcx));
+      i (Jcc (Ne, l "copy"));
+      i (Shift_ri (Shr, Rax, 32));
+      i (Alu_ri (And, Rax, 0xFFl));
+      i (Mov_rr (Rcx, Rax));
+      i (Mov_r32_imm (Rdx, 1l));
+      i (Shift_cl (Shl, Rdx));
+      i (Alu_ri (Sub, Rdx, 24l));
+      i (Load (Rax, at ~displacement:8l R10));
+      i (Alu_rr (Add, Rax, R9));
+      i (Alu_rr (Cmp, Rax, Rdx));
+      i (Jcc (A, l "copy"));
+      (* In place: x's bytes after s's, then s's units and bytes summed. *)
+      i (Load (Rcx, at ~displacement:8l R10));
+      i (Lea (Rdi, Memory { base = Some R10; index = Some (Rcx, 1); displacement = 16l }));
+      i (Lea (Rsi, at ~displacement:16l R11));
+      i (Mov_rr (Rcx, R9));
+      i (Call "rt.copy_bytes");
+      i (Load (Rax, at R10));
+      i (Alu_rr (Add, Rax, R8));
+      i (Store (at R10, Rax));
+      i (Load (Rax, at ~displacement:8l R10));
+      i (Alu_rr (Add, Rax, R9));
+      i (Store (at ~displacement:8l R10, Rax));
+      i (Mov_rr (Rax, R10));
+      i Ret;
+      Label (l "copy");
+      i (Load (Rdi, at ~displacement:8l R10));
+      i (Alu_rr (Add, Rdi, R9));
+      i (Alu_rr (Add, Rdi, Rdi));
+      i (Alu_ri (Add, Rdi, 16l));
+      i (Mov_r32_imm (Rsi, string_kind));
+      i (Call "rt.allocate");
+      i (Load (Rcx, at R10));
+      i (Load (Rdx, at R11));
+      i (Alu_rr (Add, Rcx, Rdx));
+      i (Store (at Rax, Rcx));
+      i (Load (Rcx, at ~displacement:8l R10));
+      i (Load (Rdx, at ~displacement:8l R11));
+      i (Alu_rr (Add, Rcx, Rdx));
+      i (Store (at ~displacement:8l Rax, Rcx));
+      i (Lea (Rdi, at ~displacement:16l Rax));
+      i (Lea (Rsi, at ~displacement:16l R10));
+      i (Load (Rcx, at ~displacement:8l R10));
+      i (Call "rt.copy_bytes");
+      i (Lea (Rsi, at ~displacement:16l R11));
+      i (Load (Rcx, at ~displacement:8l R11));
+      i (Call "rt.copy_bytes");
+      i (Mov_rr (Rdi, R10));
+      i (Call "rt.text_dropped");
       i Ret;
     ]
 
@@ -1256,6 +1444,20 @@ let slice =
         ];
     ]
 
+(* rt.poisoned: a poison check build's stop, a share or drop of a freed
+   string: its text to file 2, exit 1 (a difference wherever it runs). *)
+let poisoned =
+  let text = "x86 check build: a freed string shared or dropped\n" in
+  Assembly.
+    [
+      Function "rt.poisoned";
+      i (Lea (Rsi, Rip_label "rt.poisoned_text"));
+      i (Mov_r32_imm (Rdx, Int32.of_int (String.length text)));
+      i (Jmp "rt.trap");
+      Label "rt.poisoned_text";
+      Data text;
+    ]
+
 (* rt.out_of_memory: the buffer flushed, kava's out-of-memory text
    (Stop_texts, its one home) to file 2, exit 1. *)
 let out_of_memory =
@@ -1283,11 +1485,11 @@ let constant_string label text =
   Assembly.[ Align 8; Label label; Data (Bytes.to_string words ^ text) ]
 
 (* Every routine, its read-only texts, and its zeroed words. *)
-let routines ?(heap_cap = heap_cap) () =
+let routines ?(heap_cap = heap_cap) ?(poison = false) () =
   List.concat_map Fun.id
     [
       write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
-      free; copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; utf8_step; c_string; arguments;
+      free ~poison; text_shared ~poison; text_dropped ~poison; poisoned; copy_bytes; concat; append; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; utf8_step; c_string; arguments;
       trap_value; trap_string; number_of_text; slice; remainder;
       out_of_memory;
     ]
@@ -1313,6 +1515,7 @@ let zeroed =
       Bss ("rt.overflow_action", 32);
       Bss ("rt.heap", 8);
       Bss ("rt.heap_end", 8);
+      Bss ("rt.heap_base", 8);
       Bss ("rt.free_lists", 8 * 33);
       Bss ("rt.start_stack", 8);
       Bss ("rt.arguments_array", 8);

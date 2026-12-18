@@ -32,7 +32,7 @@ let () =
            let passes = Wasm_lowering.Pass_reset.proved_loops read facts escapes scalars in
            print_string (Lowering_facts.String_counts.dump facts (Lowering_facts.String_counts.of_program read facts ~escapes ~in_reset_pass:(Wasm_lowering.Pass_reset.is_in_proved_loop passes)
                 ~scalar_replaced:(Wasm_lowering.Scalar_sites.is_replaced_site scalars) ~owned ~answers:(Wasm_lowering.Value_records.escapes_answers values)
-                ~is_constant_text:Wasm_lowering.Constant_texts.is_constant)));
+                ~is_constant_text:Wasm_lowering.Constant_texts.is_constant ~keeps_slots:true)));
           match Wasm_lowering.Lower_exports.page_checked read facts with
           | Ok trapped -> print_endline (Printf.sprintf "page contract: kept (%d item stores' appends trap)" (List.length trapped))
           | Error refusal -> print_endline ("page contract: " ^ Wasm_lowering.Lower_refusals.text refusal))

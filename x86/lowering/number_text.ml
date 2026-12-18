@@ -60,6 +60,15 @@ let graph () : Ir.graph =
   let text_set r s = Ir.reference_move t r s in
   let concat a b = Ir.concatenated t a b in
   let text s = Ir.text_constant t s in
+  (* [a] and [b] joined, each then dropped: a new string of this routine's
+     with no other use, or a constant, which a drop skips (Runtime's
+     rt.text_dropped). *)
+  let joined a b =
+    let d = concat a b in
+    Ir.text_dropped t a;
+    Ir.text_dropped t b;
+    d
+  in
   (* rop(g1, g0, cp): g cp / 2^127 rounded to odd, g = g1 2^63 + g0. *)
   let rounded_product g1 g0 cp =
     let x1 = Ir.high_product t g0 cp in
@@ -142,7 +151,7 @@ let graph () : Ir.graph =
     place top;
     branch (Ir.compare t Greater left (imm 0)) body out;
     place body;
-    text_set z (concat z (text "0"));
+    text_set z (joined z (text "0"));
     ignore (Ir.arithmetic ~into:left t Subtract left (imm 1));
     jump top;
     place out;
@@ -175,23 +184,34 @@ let graph () : Ir.graph =
     in
     let n_most = Ir.compare t Less_or_equal n (imm integer_digits_most) in
     case (Ir.boolean_and t (Ir.compare t Less_or_equal k (reg n)) n_most)
-      (fun () -> concat s (zeros (Ir.arithmetic t Subtract n (reg k))))
+      (fun () ->
+        let z = zeros (Ir.arithmetic t Subtract n (reg k)) in
+        let d = concat s z in
+        Ir.text_dropped t z;
+        d)
       ~otherwise:(label ());
     case (Ir.boolean_and t (Ir.compare t Greater n (imm 0)) n_most)
-      (fun () -> concat (concat (Ir.text_slice t s (word 0L) n) (text ".")) (Ir.text_slice t s n k))
+      (fun () -> joined (joined (Ir.text_slice t s (word 0L) n) (text ".")) (Ir.text_slice t s n k))
       ~otherwise:(label ());
     case (Ir.boolean_and t (Ir.compare t Greater n (imm point_least)) (Ir.compare t Less_or_equal n (imm 0)))
-      (fun () -> concat (concat (text "0.") (zeros (Ir.negated t n))) s)
+      (fun () ->
+        let z = joined (text "0.") (zeros (Ir.negated t n)) in
+        let d = concat z s in
+        Ir.text_dropped t z;
+        d)
       ~otherwise:(label ());
     let e = Ir.arithmetic t Subtract n (imm 1) in
-    let mantissa = Ir.reference_variable t in
-    either (Ir.compare t Equal k (imm 1))
-      ~yes:(fun () -> text_set mantissa s)
-      ~no:(fun () -> text_set mantissa (concat (concat (Ir.text_slice t s (word 0L) (word 1L)) (text ".")) (Ir.text_slice t s (word 1L) k)));
     let sign = Ir.reference_select t (Ir.compare t Greater_or_equal e (imm 0)) ~yes:(text "e+") ~no:(text "e-") in
-    text_set into (concat (concat mantissa sign) (Ir.integer_text t (Ir.absolute t e)));
+    let tail = joined sign (Ir.integer_text t (Ir.absolute t e)) in
+    either (Ir.compare t Equal k (imm 1))
+      ~yes:(fun () ->
+        text_set into (concat s tail);
+        Ir.text_dropped t tail)
+      ~no:(fun () -> text_set into (joined (joined (joined (Ir.text_slice t s (word 0L) (word 1L)) (text ".")) (Ir.text_slice t s (word 1L) k)) tail));
     jump finish;
-    place finish
+    place finish;
+    (* The digits' text, each path's last use behind it. *)
+    Ir.text_dropped t s
   in
   place (label ());
   let x = match Ir.parameter t Double_class 0 with Double_register x -> x | _ -> failwith "x86 bug: number_text's parameter" in
@@ -247,7 +267,7 @@ let graph () : Ir.graph =
   layout digits exponent ~into:body;
   jump signed;
   place signed;
-  either negative ~yes:(fun () -> text_set result (concat (text "-") body)) ~no:(fun () -> text_set result body);
+  either negative ~yes:(fun () -> text_set result (joined (text "-") body)) ~no:(fun () -> text_set result body);
   jump finished;
   place finished;
   Ir.terminate t (Return (Some (Reference_register result)));

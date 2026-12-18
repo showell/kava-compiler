@@ -18,12 +18,10 @@
 -- be honest, but a signal is a difference whatever it printed; Shale's
 -- run names no signal's number). It prints
 -- `X86 RUNS: r of T run and match; k refused not compiled yet; d differ`
--- and fails on any difference. A run that stops at the heap's cap (each
--- compiled with a 1 GiB heap: kava's out-of-memory text last, exit 1)
--- where its oracle doesn't is no difference but a program owed the frees
--- (the X3 design's step 10): the programs that do are held, one path a
--- line, to oracles/wasm/x86_heap_capped.txt, byte for byte, its count on
--- the line; step 11 empties it. The compiling half also holds each
+-- and fails on any difference (each program is compiled with a 1 GiB heap
+-- as the poison check build, compare_x86_programs.ml's header, so a run
+-- that stops at the heap's cap, or meets a freed string, differs). The
+-- compiling half also holds each
 -- compiled program's trap census to wasm's build of it and counts its
 -- stubs' branches (`X86 CENSUS: ...`, compare_x86_programs.ml's header),
 -- and the script fails on any census difference.
@@ -45,8 +43,6 @@ function main()
   local differ = parse_int(header[6])
   local census_differ = parse_int(header[8])
   local matched = 0
-  local out_of_memory = read(folder .. "/out_of_memory.txt")
-  local capped = {}
   for i = 2, #manifest do
     local row = manifest[i]
     if row ~= "" then
@@ -62,8 +58,6 @@ function main()
       local expected = read(fields[2])
       if r.ended == "exit" and got == expected then
         matched = matched + 1
-      elseif r.ended == "exit" and get(r, "code", -1) == 1 and ends_with(r.out, out_of_memory) then
-        push(capped, sub(fields[2], 1, #fields[2] - #".wasm-run"))
       elseif r.ended ~= "exit" then
         differ = differ + 1
         print("DIFFER " .. fields[2] .. ": ended by a " .. r.ended .. ", not an exit")
@@ -73,14 +67,7 @@ function main()
       end
     end
   end
-  local capped_text = ""
-  for c in sort(capped) do capped_text = capped_text .. c .. "\n" end
-  replace(folder .. "/x86_heap_capped.txt", capped_text)
-  if read_or("oracles/wasm/x86_heap_capped.txt", "") ~= capped_text then
-    differ = differ + 1
-    print("DIFFER oracles/wasm/x86_heap_capped.txt: this run's (" .. real(folder .. "/x86_heap_capped.txt") .. ") is not the held one")
-  end
-  print("X86 RUNS: " .. matched .. " of " .. total .. " run and match; " .. refused .. " refused not compiled yet; " .. #capped .. " stopped at the heap's cap (owed the frees, X3 step 10); " .. differ .. " differ")
+  print("X86 RUNS: " .. matched .. " of " .. total .. " run and match; " .. refused .. " refused not compiled yet; " .. differ .. " differ")
   if differ > 0 then fail(WHO .. ": " .. differ .. " differ (above)") end
   if census_differ > 0 then fail(WHO .. ": " .. census_differ .. " programs' trap censuses differ from wasm's or miss a stub's branch (CENSUS DIFFERS, above)") end
 end

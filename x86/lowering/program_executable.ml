@@ -94,7 +94,7 @@ let function_code name (graph : Ir.graph) : Assembly.item list * Assembly.item l
    = 2^54 - 2), then runs the top-level statements, its stubs after it;
    then each function, the runtime, the texts and the zeroed words (the
    runtime's and the top-level bindings' the functions name). *)
-let executable ?heap_cap (program : Walk.program) ~(census : Trap_census.census) : executable =
+let executable ?heap_cap ?poison (program : Walk.program) ~(census : Trap_census.census) : executable =
   let open X86_instr in
   let selected = Select.selected ~part:Elf.entry program.entry in
   let allocation = Allocate.allocated selected in
@@ -129,7 +129,7 @@ let executable ?heap_cap (program : Walk.program) ~(census : Trap_census.census)
          [
            [ entry; allocation.items; selected.stubs ];
            Long_lists.map code functions;
-           [ Runtime.routines ?heap_cap (); Runtime.texts; [ Assembly.Align 8 ]; selected.texts; (if numbers_written then Number_text.table_data else []) ];
+           [ Runtime.routines ?heap_cap ?poison (); Runtime.texts; [ Assembly.Align 8 ]; selected.texts; (if numbers_written then Number_text.table_data else []) ];
            Long_lists.map texts functions;
            [ Runtime.zeroed; words ];
          ])
@@ -164,23 +164,51 @@ let inlining_memory (facts : Program_facts.t) : Inlining.memory =
    the depth the inliner fills by design (scripts/compiler_growth.shale). *)
 let inliner_off : Inlining.limits = { bound = 0; largest_hot = 0; growth = 0; largest_plan = 0 }
 
+(* The memory facts' string counts (lowering_facts' String_counts), by
+   x86's answers: no value records (Escapes' backend_answers: None, false,
+   false; no string method of its own past slice, which Escapes knows by
+   name); no proved loop's pass and no replaced literal; a constant is a
+   literal or a template with nothing in it (each a Text_constant in the
+   read-only image); and no slots, so every new string is Owned and its
+   count alone frees it. *)
+let string_counts facts (read : Kava_program.read) : Lowering_facts.String_counts.t =
+  let answers : Escapes.backend_answers =
+    { record_kind = (fun _ -> None); boxed = (fun _ -> false); flat_literal = (fun _ -> false); fresh_string_method = (fun _ -> false) }
+  in
+  let escapes = Escapes.of_program read facts ~answers in
+  let owned = Owned_frees.of_program read facts escapes in
+  let is_constant_text (e : Ast.expression) : bool = match e with Text _ | Template (_, [], _) -> true | _ -> false in
+  String_counts.of_program read facts ~escapes ~in_reset_pass:(fun _ -> false) ~scalar_replaced:(fun _ -> false) ~owned ~answers ~is_constant_text
+    ~keeps_slots:false
+
 (* The executable of a program kava has read, by [limits] (the growth
    probes count this part alone). *)
-let limited ?heap_cap ~limits ~file (read : Kava_program.read) : outcome =
+let limited ?heap_cap ?poison ~limits ~file (read : Kava_program.read) : outcome =
   let read = Comparators.lifted read in
   let facts = Program_facts.of_read ~exports:[] ~keep:[] read in
   let inlining = Inlining.decided facts read.compilers_tree ~limits ~memory:(inlining_memory facts) in
-  let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
-  match Walk.program ~facts ~census:checks.census ~inlining read.compilers_tree.statements with
-  | program -> Compiled (executable ?heap_cap program ~census:checks.census)
+  (* One walk over its own census (Proved_checks' census records each
+     trap's outcome once). *)
+  let walked ~counts =
+    let checks = Proved_checks.of_program ~file ~calls:(Inlining.call_graph inlining) facts read in
+    (Walk.program ~facts ~census:checks.census ~inlining ~counts read.compilers_tree.statements, checks.census)
+  in
+  (* The memory facts read a program x86 compiles (Escapes meets no
+     function value, typing has every call's shape), and the walk is where
+     x86 refuses: so a walk with counting off meets any refusal first, then
+     the facts, then the walk that counts. *)
+  match walked ~counts:String_counts.none with
   | exception Refusals.Refused refusal -> Lowering_refused refusal
+  | _ ->
+      let program, census = walked ~counts:(string_counts facts read) in
+      Compiled (executable ?heap_cap ?poison program ~census)
 
 (* The executable of a program kava has read: x86's own inliner limits. *)
-let of_read ?heap_cap ~file read = limited ?heap_cap ~limits:inlining_limits ~file read
+let of_read ?heap_cap ?poison ~file read = limited ?heap_cap ?poison ~limits:inlining_limits ~file read
 
 (* [heap_cap]: the heap's bytes, Runtime's 4 GiB unless a test asks fewer
    (its out-of-memory stop). *)
-let compiled ?heap_cap ~file text : outcome =
+let compiled ?heap_cap ?poison ~file text : outcome =
   match Kava_program.read ~file text with
   | Error (refusal : Refusal.t) -> Kava_refused (Printf.sprintf "%s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
-  | Ok read -> of_read ?heap_cap ~file read
+  | Ok read -> of_read ?heap_cap ?poison ~file read

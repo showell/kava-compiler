@@ -506,6 +506,7 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
                 emit (into_fixed Register.Rdi v);
                 emit (fixed (Call "rt.print_string"))
             | Concatenated (d, a, b) -> runtime_call emit "rt.concat" [ Ir.reference_number a; Ir.reference_number b ] (Ir.reference_number d)
+            | Text_appended (d, s, x) -> runtime_call emit "rt.append" [ Ir.reference_number s; Ir.reference_number x ] (Ir.reference_number d)
             | Integer_text (d, a) -> runtime_call emit "rt.integer_text" [ Ir.integer_number a ] (Ir.reference_number d)
             | Boolean_text (d, a) -> runtime_call emit "rt.boolean_text" [ Ir.boolean_number a ] (Ir.reference_number d)
             | Texts_equal (d, a, b) -> runtime_call emit "rt.strings_equal" [ Ir.reference_number a; Ir.reference_number b ] (Ir.boolean_number d)
@@ -703,6 +704,12 @@ let selected ~(part : string) (graph : Ir.graph) : selected =
             | Double_sqrt (d, a) ->
                 let d = Ir.double_number d and a = Ir.double_number a in
                 emit (instruction ~uses:[ a ] ~defs:[ d ] (fun m -> Float_rr (Sqrtsd, m d, m a)))
+            | Text_shared s ->
+                emit (into_fixed Register.Rdi (Ir.reference_number s));
+                emit (fixed (Call "rt.text_shared"))
+            | Text_dropped s ->
+                emit (into_fixed Register.Rdi (Ir.reference_number s));
+                emit (fixed (Call "rt.text_dropped"))
             | Double_remainder (d, a, b) ->
                 (* rt.remainder, its doubles' bits in rdi and rsi, its answer's in rax. *)
                 emit (into_fixed_word Register.Rdi (Ir.double_number a));

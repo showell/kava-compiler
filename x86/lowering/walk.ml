@@ -43,7 +43,7 @@ type local = Integer_local of Ir.integer | Boolean_local of Ir.boolean | Referen
 
 (* A loop's or a switch's labels: where `break` goes, where `continue`
    goes (a switch has none), and the source's labels it carries. *)
-type loop = { exit_label : Ir.label; continue_label : Ir.label option; labels : int list }
+type loop = { exit_label : Ir.label; continue_label : Ir.label option; labels : int list; scope_depth : int (* the scopes open at its entry: a way out releases every deeper one *) }
 
 (* A function the walk compiles: its label (its name), its parameters'
    and result's classes (None for no value), and whether it has no result
@@ -73,6 +73,10 @@ type context = {
   mutable depth : int;  (* loop depth *)
   mutable place : Lexer.source_position option;  (* the last place met: a node that keeps none (`break`, `continue`) is refused there *)
   proved_items : Ir.integer Program_facts.Node_table.t;  (* inside a fast copy (Loop_spans): each proved access (its node, physically), its array's items address read before the loop *)
+  counts : String_counts.t;
+  mutable temporaries : Ir.reference list;  (* the statement's strings dropped at its end (String_counts' Drop_after), newest first *)
+  mutable scopes : Ir.reference list list;  (* each open scope's counted strings, innermost first: a Holding local's register, a Held value's *)
+  mutable copy_depth : int;  (* inside an inlined copy: the scopes open at its entry, which its return leaves open *)
 }
 
 (* x86's If_conversion budget: an integer's and a boolean's truth are a
@@ -344,7 +348,118 @@ let read ctx binding position : value =
 let integer_variable ctx binding : Ir.integer option =
   match Hashtbl.find_opt ctx.locals (Binding.to_int binding) with Some (Integer_local r) -> Some r | _ -> None
 
-let stored ctx binding (v : value) position =
+(* ---- Counted strings (String_counts; the X3 design's step 10): each
+   string node's action carried out where it is made, a statement's
+   temporaries dropped at its end, a scope's strings at its end and at
+   every way out of it. Runtime's rt.text_shared and rt.text_dropped keep
+   every register and skip a constant (below rt.heap_base). ---- *)
+
+(* [r] in a variable of its own, so a later write to the name it came from
+   leaves the string its drop finds. *)
+let own_copy ctx r =
+  let k = Ir.reference_variable ctx.ir in
+  Ir.reference_move ctx.ir k r;
+  k
+
+let dropped_later ctx r = ctx.temporaries <- r :: ctx.temporaries
+
+(* The statement's temporaries dropped (its end: after an expression
+   statement, a declaration, a test, an update, a return's value, a
+   discriminant), oldest first. *)
+let temporaries_dropped ctx =
+  List.iter (Ir.text_dropped ctx.ir) (List.rev ctx.temporaries);
+  ctx.temporaries <- []
+
+let scope_entered ctx = ctx.scopes <- [] :: ctx.scopes
+
+let held ctx r =
+  match ctx.scopes with
+  | scoped :: outer -> ctx.scopes <- (r :: scoped) :: outer
+  | [] -> kava_bug "a string held outside every scope"
+
+(* A scope's falling end: its strings dropped, newest first, the scope
+   closed. *)
+let scope_left ctx =
+  match ctx.scopes with
+  | scoped :: outer ->
+      List.iter (Ir.text_dropped ctx.ir) scoped;
+      ctx.scopes <- outer
+  | [] -> kava_bug "a scope left that was never entered"
+
+(* A way out (a break, a continue, a return): the strings of every scope
+   deeper than [depth] dropped, the scopes left open for the walk. *)
+let scopes_released ctx ~depth =
+  let open_scopes = List.length ctx.scopes in
+  List.iteri (fun i scoped -> if open_scopes - i > depth then List.iter (Ir.text_dropped ctx.ir) scoped) ctx.scopes
+
+(* String node [e]'s action (String_counts' one decision) on its value. *)
+let counted ctx (e : expression) (v : value) =
+  match v with
+  | Ref r -> (
+      match String_counts.action ctx.counts e with
+      | Nothing -> ()
+      | Share -> Ir.text_shared ctx.ir r
+      | Drop_after -> dropped_later ctx (own_copy ctx r)
+      | Share_drop_after ->
+          Ir.text_shared ctx.ir r;
+          dropped_later ctx (own_copy ctx r)
+      | Held -> held ctx (own_copy ctx r)
+      | Share_held ->
+          Ir.text_shared ctx.ir r;
+          held ctx (own_copy ctx r))
+  | Int _ | Known _ | Bool _ | Dbl _ | Nothing | Unkept -> ()
+
+(* A part of an expression run on some paths only (a conditional's arm, a
+   logical's right side): its temporaries dropped at its end, so no drop at
+   the statement's end meets a string its path never made. Each is used
+   inside the part (an arm's own value takes no Drop_after). *)
+let region ctx run =
+  let outer = ctx.temporaries in
+  ctx.temporaries <- [];
+  let v = run () in
+  temporaries_dropped ctx;
+  ctx.temporaries <- outer;
+  v
+
+(* Whether [binding]'s place counts its string (String_counts' Take): a
+   Holding local or a global. *)
+let is_counted_name ctx binding : bool =
+  Program_facts.binding_kind ctx.facts binding = Some Value_kind.Text && String_counts.is_counted_name ctx.counts binding
+
+(* Whether [binding] is a Holding string (a parameter, a for-of's name):
+   it takes a unit where it is bound. *)
+let is_holding_text ctx binding : bool =
+  Program_facts.binding_kind ctx.facts binding = Some Value_kind.Text && String_counts.is_holding ctx.counts binding
+
+(* The right side of [e], a counted name's append String_counts planned in
+   place: `s += x` or `s = s + x`. *)
+let appended_right ctx (e : expression) : expression option =
+  match String_counts.append_plan ctx.counts e, e with
+  | Some { in_place = true; _ }, Assign { operator = Combine Add; value; _ } -> Some value
+  | Some { in_place = true; _ }, Assign { operator = Set; value = Binary { operator = Add; right; _ }; _ } -> Some right
+  | _ -> None
+
+(* Whether [receiver] is a string[] (its items counted). *)
+let is_text_array ctx (receiver : expression) : bool = Node_kinds.natural ctx.facts receiver = Some (Value_kind.Array Kava_types.Text)
+
+(* Item [i] of [items], a string's address. *)
+let text_item ctx items i layout : Ir.reference =
+  match Ir.item_load ctx.ir Reference_class items i layout with
+  | Reference_register r -> r
+  | _ -> kava_bug "a string item read into another class"
+
+(* A string[]'s store at [i], below the length: the old item dropped after
+   (the new one took its unit by its own action). *)
+let item_stored ctx ~is_text items i r layout =
+  let old = if is_text then Some (text_item ctx items i layout) else None in
+  Ir.item_store ctx.ir items i r layout;
+  Option.iter (Ir.text_dropped ctx.ir) old
+
+(* [v] written to [binding]; a counted place's old string dropped (its
+   new one took its unit by its own action: shared, or Owned and moved),
+   but rt.append's ([appended]), which dropped or kept the old itself. *)
+let stored ?(appended = false) ctx binding (v : value) position =
+  let is_counted : bool = (not appended) && is_counted_name ctx binding in
   match Hashtbl.find_opt ctx.locals (Binding.to_int binding) with
   | Some (Integer_local r) -> (
       match v with
@@ -352,10 +467,16 @@ let stored ctx binding (v : value) position =
       | Int d when Ir.integer_number d = Ir.integer_number r -> ()
       | _ -> Ir.move ctx.ir r (as_integer ctx v))
   | Some (Boolean_local r) -> Ir.boolean_move ctx.ir r (as_boolean v)
-  | Some (Reference_local r) -> Ir.reference_move ctx.ir r (as_reference v)
+  | Some (Reference_local r) ->
+      if is_counted then Ir.text_dropped ctx.ir r;
+      Ir.reference_move ctx.ir r (as_reference v)
   | Some (Double_local r) -> Ir.double_move ctx.ir r (as_double ctx v)
   | None -> (
       match Hashtbl.find_opt ctx.globals (Binding.to_int binding) with
+      | Some g when is_counted ->
+          let old = as_reference (of_register (Ir.global_load ctx.ir g.class_of g.word)) in
+          Ir.global_store ctx.ir g.word (as_register ctx g.class_of v);
+          Ir.text_dropped ctx.ir old
       | Some g -> Ir.global_store ctx.ir g.word (as_register ctx g.class_of v)
       | None -> refuse "a write to a binding X2 doesn't compile" (Some position))
 
@@ -363,6 +484,11 @@ let is_console_log (e : expression) : bool =
   match e with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
 
 let rec expression ctx (e : expression) : value =
+  let v = lowered ctx e in
+  counted ctx e v;
+  v
+
+and lowered ctx (e : expression) : value =
   let facts = ctx.facts in
   (match expression_place e with Some p -> ctx.place <- Some p | None -> ());
   match e with
@@ -407,7 +533,7 @@ let rec expression ctx (e : expression) : value =
   | Binary { operator = Add; left; right; _ } when Node_kinds.natural facts e = Some Value_kind.Text ->
       let a = piece ctx left (kept ctx (expression ctx left) ~later:right) in
       let b = piece ctx right (expression ctx right) in
-      Ref (Ir.concatenated ctx.ir a b)
+      Ref (pieces_joined ctx a b)
   | Member { receiver; key = "length"; _ } when Node_kinds.natural facts receiver = Some Value_kind.Text ->
       Int (Ir.text_length ctx.ir (as_reference (expression ctx receiver)))
   | Member { receiver; key = "length"; _ } when (match Node_kinds.natural facts receiver with Some (Value_kind.Array _) -> true | _ -> false) ->
@@ -443,7 +569,7 @@ let rec expression ctx (e : expression) : value =
       let layout, c = array_layout facts receiver in
       let i = as_integer ctx (kept ctx (expression ctx key) ~later:value) in
       let r = as_register ctx c (expression ctx value) in
-      Ir.item_store ctx.ir (Program_facts.Node_table.find ctx.proved_items e) i r layout;
+      item_stored ctx ~is_text:(is_text_array ctx receiver) (Program_facts.Node_table.find ctx.proved_items e) i r layout;
       of_register r
   | Assign { target = To_index { receiver; key; _ }; operator = Set; value; position; _ } ->
       (* LANGUAGE.md 2.2's order: the receiver, the index, the value; then
@@ -461,7 +587,7 @@ let rec expression ctx (e : expression) : value =
       Ir.array_push ctx.ir a r layout;
       Ir.terminate ctx.ir (Jump done_label);
       Ir.place ctx.ir store_label ~depth:ctx.depth;
-      Ir.item_store ctx.ir (Ir.items_address ctx.ir a) i r layout;
+      item_stored ctx ~is_text:(is_text_array ctx receiver) (Ir.items_address ctx.ir a) i r layout;
       place ctx done_label;
       of_register r
   | Call { callee = Member { receiver; key = "push"; _ }; arguments = [ Single x ]; _ }
@@ -502,6 +628,17 @@ let rec expression ctx (e : expression) : value =
           integer_operation ctx operator a b position ~is_wanted:is_operation_trap)
   | Logical (((And | Or) as operator), left, right) -> logical ctx e operator left right
   | Conditional (test, yes, no) -> conditional ctx e test yes no
+  | Assign { target = To_name (_, Local { binding; _ }, _); position; _ } when appended_right ctx e <> None ->
+      (* A counted name's append String_counts planned in place (its one
+         decision, append_plan): the place's own string, then the right
+         side, joined by rt.append, which writes the place's block in place
+         when it holds it alone and it has room, else makes a new one and
+         drops the old. *)
+      let right = Option.get (appended_right ctx e) in
+      let current = as_reference (kept ctx (read ctx binding position) ~later:right) in
+      let appended = Ref (Ir.text_appended ctx.ir current (as_reference (expression ctx right))) in
+      stored ~appended:true ctx binding appended position;
+      appended
   | Assign { target = To_name (_, Local { binding; _ }, _); operator = Set; value; position; _ } ->
       let v = expression ctx value in
       stored ctx binding v position;
@@ -509,9 +646,18 @@ let rec expression ctx (e : expression) : value =
   | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine Add; value; position; _ }
     when Program_facts.binding_kind ctx.facts binding = Some Value_kind.Text ->
       let current = as_reference (kept ctx (expression ctx (Name (name, slot, place))) ~later:value) in
-      let joined = Ref (Ir.concatenated ctx.ir current (piece ctx value (expression ctx value))) in
-      stored ctx binding joined position;
-      joined
+      (* The old string takes a unit while the right side runs when
+         String_counts says so (a global a call there may give a new
+         value), dropped once joined. *)
+      let is_old_held : bool =
+        String_counts.is_target_read_held ctx.counts e
+        || (match String_counts.append_plan ctx.counts e with Some plan -> plan.old_held | None -> false)
+      in
+      if is_old_held then Ir.text_shared ctx.ir current;
+      let joined = pieces_joined ctx (current, false) (piece ctx value (expression ctx value)) in
+      if is_old_held then Ir.text_dropped ctx.ir current;
+      stored ctx binding (Ref joined) position;
+      Ref joined
   | Assign { target = To_name (name, (Local { binding; _ } as slot), place); operator = Combine ((Add | Subtract | Multiply | Divide | Remainder) as operator); value; position; _ }
     when Program_facts.binding_kind ctx.facts binding = Some Value_kind.Number ->
       (* A number's compound: IEEE's operation (%: rt.remainder), the target read first. *)
@@ -622,9 +768,11 @@ let rec expression ctx (e : expression) : value =
            | Some trap -> Trap_census.kept ctx.census trap
            | None -> ());
           integer_only ctx a (fun () -> expression ctx a))
-  | Call { callee = Name ("String", (Global _ | Undeclared), _); arguments = [ Single a ]; _ } ->
-      (* String(x): its text by kava's piece rule (a number's -0 is "0"). *)
-      Ref (piece ctx a (expression ctx a))
+  | Call { callee = Name ("String", (Global _ | Undeclared), _); arguments = [ Single a ]; position; _ } ->
+      (* String(x): its text by kava's piece rule (a number's -0 is "0"), a
+         new string (Escapes' Stringified site), so not a string's own. *)
+      if Node_kinds.natural facts a = Some Value_kind.Text then refuse "`String` of a string (its text is itself)" (Some position);
+      Ref (fst (piece ctx a (expression ctx a)))
   | Call { callee = Name ("toNumber", (Global _ | Undeclared), at); arguments = [ Single a ]; _ } ->
       (* toNumber keeps its value (exact), its trap Kept, as wasm's. *)
       (match Trap_census.found ctx.census at ~is_wanted:(function Trap.Kept _ -> true | _ -> false) with
@@ -639,11 +787,13 @@ let rec expression ctx (e : expression) : value =
       match parts with
       | [] -> kava_bug "a template with no text"
       | first :: rest ->
-          let joined acc s = if s = "" then acc else Ir.concatenated ctx.ir acc (Ir.text_constant ctx.ir s) in
-          Ref
-            (List.fold_left2
-               (fun acc e after -> joined (Ir.concatenated ctx.ir acc (piece ctx e (expression ctx e))) after)
-               (Ir.text_constant ctx.ir first) expressions rest))
+          (* Each join past the first's is the next one's operand only,
+             dropped once joined. *)
+          let step acc e after =
+            let joined = pieces_joined ctx acc (piece ctx e (expression ctx e)) in
+            if after = "" then (joined, true) else (pieces_joined ctx (joined, true) (Ir.text_constant ctx.ir after, false), true)
+          in
+          Ref (fst (List.fold_left2 step (Ir.text_constant ctx.ir first, false) expressions rest)))
   | _ -> refuse "an expression other than an integer's or a boolean's" (expression_place e)
 
 (* A call of [f]: its arguments in order, each kept from what a later one
@@ -709,6 +859,23 @@ and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
     | Single _, Fresh, None -> kava_bug "a Fresh argument with no value"
   in
   List.iteri bind values;
+  (* The copy's own scope (its Holding strings) and its statements'
+     temporaries apart from the caller's statement's (an argument's lives to
+     the caller's statement's end); a Holding string parameter takes its
+     unit at the copy's entry. *)
+  let temporaries = ctx.temporaries and copy_depth = ctx.copy_depth in
+  ctx.temporaries <- [];
+  ctx.copy_depth <- List.length ctx.scopes;
+  scope_entered ctx;
+  List.iteri
+    (fun i (_, (p : Inlining.argument), _) ->
+      let binding = Binding.nth definition.base i in
+      match p, Hashtbl.find_opt ctx.locals (Binding.to_int binding) with
+      | Fresh, Some (Reference_local r) when is_holding_text ctx binding ->
+          Ir.text_shared ctx.ir r;
+          held ctx r
+      | _ -> ())
+    values;
   let result : Ir.register option =
     Option.map (register_variable ctx) f.result
   in
@@ -718,10 +885,13 @@ and inlined ctx (f : callee) (plan : Inlining.plan) arguments : value =
   ctx.copy_exit <- Some (exit_label, result);
   Trap_census.copy_entered ctx.census;
   List.iter (statement ctx) definition.statements;
+  scope_left ctx;
   Trap_census.copy_left ctx.census;
   ctx.context <- outer_context;
   ctx.copy_exit <- outer_exit;
   place ctx exit_label;
+  ctx.copy_depth <- copy_depth;
+  ctx.temporaries <- temporaries;
   List.iter (fun (binding, before) -> match before with Some c -> Constant_bindings.carry ctx.carried binding c | None -> Constant_bindings.dropped ctx.carried binding) !carried_before;
   match result with Some r -> of_register r | None -> if f.is_untyped then Unkept else Nothing
 
@@ -855,15 +1025,25 @@ and item_checked ctx position ~stored a i =
 
 (* A piece of a string's `+` (kava's piece rule, LANGUAGE.md): a string
    itself, an integer's decimal text, a boolean's "true" or "false", a
-   number's text (rt.number_text: -0 is "0"). *)
-and piece ctx (operand : expression) (v : value) : Ir.reference =
+   number's text (rt.number_text: -0 is "0"); and whether it is a new
+   string x86 made (an integer's or a number's text). *)
+and piece ctx (operand : expression) (v : value) : Ir.reference * bool =
   match Node_kinds.natural ctx.facts operand with
-  | Some Value_kind.Text -> as_reference v
-  | Some Value_kind.Integer -> Ir.integer_text ctx.ir (as_integer ctx v)
-  | Some Value_kind.Boolean -> Ir.boolean_text ctx.ir (as_boolean v)
-  | Some Value_kind.Number -> number_text ctx (as_double ctx v)
-  | None when is_number ctx.facts operand -> number_text ctx (as_double ctx v)
+  | Some Value_kind.Text -> (as_reference v, false)
+  | Some Value_kind.Integer -> (Ir.integer_text ctx.ir (as_integer ctx v), true)
+  | Some Value_kind.Boolean -> (Ir.boolean_text ctx.ir (as_boolean v), false)
+  | Some Value_kind.Number -> (number_text ctx (as_double ctx v), true)
+  | None when is_number ctx.facts operand -> (number_text ctx (as_double ctx v), true)
   | _ -> refuse "a piece of a string other than a string, an integer, a boolean or a number" (expression_place operand)
+
+(* Two pieces joined into a new string, each x86 made itself (its flag:
+   an integer's or a number's text, a join's own operand) dropped once
+   joined, as its only use. *)
+and pieces_joined ctx ((a, a_made) : Ir.reference * bool) ((b, b_made) : Ir.reference * bool) : Ir.reference =
+  let joined = Ir.concatenated ctx.ir a b in
+  if a_made then Ir.text_dropped ctx.ir a;
+  if b_made then Ir.text_dropped ctx.ir b;
+  joined
 
 (* A number's text, JavaScript's String(n) (Number_text's routine). *)
 and number_text ctx (d : Ir.double) : Ir.reference =
@@ -941,7 +1121,7 @@ and logical ctx e operator left right : value =
       let right_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
       Ir.terminate ctx.ir (if operator = And then Branch (l, right_label, done_label) else Branch (l, done_label, right_label));
       Ir.place ctx.ir right_label ~depth:ctx.depth;
-      Ir.boolean_move ctx.ir result (tested ctx right);
+      Ir.boolean_move ctx.ir result (region ctx (fun () -> tested ctx right));
       place ctx done_label;
       Bool result
 
@@ -955,7 +1135,9 @@ and conditional ctx e test yes no : value =
   let as_kind (v : value) : value = if kind = Value_kind.Integer then Int (as_integer ctx v) else v in
   (* A number's conditional branches: SSE2 has no select of a double. *)
   let plan = If_conversion.planned ctx.facts ctx.census ~budget ~constant_kind:(constant_kind ctx) ~is_proved_read:(fun _ -> false) ~kind e in
-  match if kind = Value_kind.Number then If_conversion.Branch else plan with
+  (* An Owned string conditional (String_counts) branches: each arm makes
+     its value on its own path. *)
+  match if kind = Value_kind.Number || String_counts.is_owned_conditional ctx.counts e then If_conversion.Branch else plan with
   | Integer_of_test { negated } ->
       let t = tested ctx test in
       let t = if negated then Ir.boolean_not ctx.ir t else t in
@@ -986,10 +1168,10 @@ and conditional ctx e test yes no : value =
           (Bool r, fun v -> Ir.boolean_move ctx.ir r (as_boolean v))
       in
       Ir.place ctx.ir yes_label ~depth:ctx.depth;
-      assign (expression ctx yes);
+      assign (region ctx (fun () -> expression ctx yes));
       Ir.terminate ctx.ir (Jump done_label);
       Ir.place ctx.ir no_label ~depth:ctx.depth;
-      assign (expression ctx no);
+      assign (region ctx (fun () -> expression ctx no));
       place ctx done_label;
       result
 
@@ -1069,7 +1251,9 @@ and printed ctx (arguments : element list) position =
           Ir.print_text ctx.ir "-0";
           Ir.terminate ctx.ir (Jump done_label);
           Ir.place ctx.ir text_label ~depth:ctx.depth;
-          Ir.print_string ctx.ir (number_text ctx d);
+          let text = number_text ctx d in
+          Ir.print_string ctx.ir text;
+          Ir.text_dropped ctx.ir text;
           place ctx done_label
       | `Value Nothing -> refuse "console.log of a void call's value" (Some position)
       | `Value Unkept -> refuse "console.log of a value of a function with no result type" (Some position)
@@ -1100,7 +1284,9 @@ and declared ctx (d : declarator) =
               let v = expression ctx init in
               let r = Ir.reference_variable ctx.ir in
               Ir.reference_move ctx.ir r (as_reference v);
-              Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r)
+              Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r);
+              (* A Holding string: its unit (its value's action) held by its scope. *)
+              if is_counted_name ctx binding then held ctx r
           | Some Value_kind.Number ->
               let v = expression ctx init in
               let r = Ir.double_variable ctx.ir in
@@ -1124,19 +1310,27 @@ and labelled ctx label =
 and statement ctx (s : statement) =
   (match snd (statement_form s) with Some p -> ctx.place <- Some p | None -> ());
   match s with
-  | Expression (Call { callee; arguments; position; _ }) when is_console_log callee -> printed ctx arguments position
-  | Expression e -> effect ctx e
-  | Declare ((Let | Const), declarators) -> List.iter (declared ctx) declarators
+  | Expression (Call { callee; arguments; position; _ }) when is_console_log callee ->
+      printed ctx arguments position;
+      temporaries_dropped ctx
+  | Expression e ->
+      effect ctx e;
+      temporaries_dropped ctx
+  | Declare ((Let | Const), declarators) ->
+      List.iter (declared ctx) declarators;
+      temporaries_dropped ctx
   | If (test, yes, no) -> (
       let is_target_local binding : bool = Hashtbl.mem ctx.locals (Binding.to_int binding) in
       match If_conversion.planned_step ctx.facts ~constant_kind:(constant_kind ctx) ~is_target_local s, yes with
       | Test_added, Expression (Update { target = To_name (name, (Local { binding; _ } as slot), place); step; position; _ }) ->
           let c = Ir.integer_of_boolean ctx.ir (tested ctx test) in
+          temporaries_dropped ctx;
           let current = expression ctx (Name (name, slot, place)) in
           let operator = match step with Increment -> Add | Decrement -> Subtract in
           stored ctx binding (integer_operation ?into:(integer_variable ctx binding) ctx operator current (Int c) position ~is_wanted:is_step_trap) position
       | _ ->
           let t = tested ctx test in
+          temporaries_dropped ctx;
           let yes_label = Ir.new_label ctx.ir and no_label = Ir.new_label ctx.ir and done_label = Ir.new_label ctx.ir in
           Ir.terminate ctx.ir (Branch (t, yes_label, no_label));
           Ir.place ctx.ir yes_label ~depth:ctx.depth;
@@ -1150,12 +1344,25 @@ and statement ctx (s : statement) =
   | For { init; test; update; body; labels; _ } ->
       statement ctx init;
       loop ctx s ~labels ~test_first:test ~body ~update ~test_after:None
-  | Block_statement { statements; _ } -> List.iter (statement ctx) statements
-  | Break None -> (match ctx.loops with l :: _ -> ended ctx (Jump l.exit_label) | [] -> kava_bug "a break outside a loop")
-  | Break (Some label) -> ended ctx (Jump (labelled ctx label).exit_label)
+  | Block_statement { statements; _ } ->
+      scope_entered ctx;
+      List.iter (statement ctx) statements;
+      scope_left ctx
+  | Break None -> (
+      match ctx.loops with
+      | l :: _ ->
+          scopes_released ctx ~depth:l.scope_depth;
+          ended ctx (Jump l.exit_label)
+      | [] -> kava_bug "a break outside a loop")
+  | Break (Some label) ->
+      let l = labelled ctx label in
+      scopes_released ctx ~depth:l.scope_depth;
+      ended ctx (Jump l.exit_label)
   | Continue None -> (
       match List.find_opt (fun l -> l.continue_label <> None) ctx.loops with
-      | Some { continue_label = Some c; _ } -> ended ctx (Jump c)
+      | Some { continue_label = Some c; scope_depth; _ } ->
+          scopes_released ctx ~depth:scope_depth;
+          ended ctx (Jump c)
       | _ -> kava_bug "a continue outside a loop")
   | Continue (Some _) -> refuse "a labelled `continue` (no program needs one)" ctx.place
   | Labelled (_, inner) -> statement ctx inner
@@ -1170,11 +1377,23 @@ and statement ctx (s : statement) =
                moved_into ctx r (expression ctx e))
            | None, Undefined -> ()
            | None, e -> effect ctx e);
+          (* The value made (a borrowed string shared by its Take), then its
+             temporaries dropped and the copy's scopes released. *)
+          temporaries_dropped ctx;
+          scopes_released ctx ~depth:ctx.copy_depth;
           ended ctx (Jump exit)
       | None, part ->
       match part with
-      | Function_body { result = None } -> (match e with Undefined -> () | e -> effect ctx e); ended ctx (Return None)
-      | Function_body { result = Some c } -> ended ctx (Return (Some (as_register ctx c (expression ctx e))))
+      | Function_body { result = None } ->
+          (match e with Undefined -> () | e -> effect ctx e);
+          temporaries_dropped ctx;
+          scopes_released ctx ~depth:0;
+          ended ctx (Return None)
+      | Function_body { result = Some c } ->
+          let r = as_register ctx c (expression ctx e) in
+          temporaries_dropped ctx;
+          scopes_released ctx ~depth:0;
+          ended ctx (Return (Some r))
       | Entry -> let form, place = statement_form s in refuse form place)
   | For_of { labels; pattern = Leaf (To_name (_, Local { binding; _ }, _)); iterable; body; _ } ->
       (* An index loop over the array (the X3 design's section 4): each trip
@@ -1183,6 +1402,7 @@ and statement ctx (s : statement) =
       let layout, c = array_layout ctx.facts iterable in
       let a = Ir.reference_variable ctx.ir in
       Ir.reference_move ctx.ir a (as_reference (expression ctx iterable));
+      temporaries_dropped ctx;
       let i = Ir.integer_variable ctx.ir in
       ignore (Ir.constant ~into:i ctx.ir 0L);
       let top = Ir.new_label ctx.ir and body_label = Ir.new_label ctx.ir and continue_label = Ir.new_label ctx.ir and exit_label = Ir.new_label ctx.ir in
@@ -1191,9 +1411,21 @@ and statement ctx (s : statement) =
       let more = Ir.compare ctx.ir Less i (Register (Ir.array_length ctx.ir a)) in
       Ir.terminate ctx.ir (Branch (more, body_label, exit_label));
       Ir.place ctx.ir body_label ~depth:ctx.depth;
-      Hashtbl.replace ctx.locals (Binding.to_int binding) (local_of_register (Ir.item_load ctx.ir c (Ir.items_address ctx.ir a) i layout));
-      ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
+      let item = Ir.item_load ctx.ir c (Ir.items_address ctx.ir a) i layout in
+      ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.scopes } :: ctx.loops;
+      (* A Holding name (String_counts) takes a unit for its trip, held by
+         the trip's own scope, which a break or a continue releases too. *)
+      let is_holding : bool = is_holding_text ctx binding in
+      (if is_holding then begin
+         let r = own_copy ctx (as_reference (of_register item)) in
+         Ir.text_shared ctx.ir r;
+         scope_entered ctx;
+         held ctx r;
+         Hashtbl.replace ctx.locals (Binding.to_int binding) (Reference_local r)
+       end
+       else Hashtbl.replace ctx.locals (Binding.to_int binding) (local_of_register item));
       statement ctx body;
+      if is_holding then scope_left ctx;
       ctx.loops <- List.tl ctx.loops;
       place ctx continue_label;
       ignore (Ir.arithmetic ~into:i ctx.ir Add i (Immediate 1l));
@@ -1253,17 +1485,21 @@ and loop_placed ctx ~labels ~test_first ~body ~update ~test_after =
   Option.iter
     (fun test ->
       let c = tested ctx test in
+      temporaries_dropped ctx;
       let body_label = Ir.new_label ctx.ir in
       Ir.terminate ctx.ir (Branch (c, body_label, exit_label));
       Ir.place ctx.ir body_label ~depth:ctx.depth)
     test_first;
-  ctx.loops <- { exit_label; continue_label = Some continue_label; labels } :: ctx.loops;
+  ctx.loops <- { exit_label; continue_label = Some continue_label; labels; scope_depth = List.length ctx.scopes } :: ctx.loops;
   statement ctx body;
   ctx.loops <- List.tl ctx.loops;
   place ctx continue_label;
-  Option.iter (effect ctx) update;
+  Option.iter (fun u -> effect ctx u; temporaries_dropped ctx) update;
   (match test_after with
-   | Some test -> Ir.terminate ctx.ir (Branch (tested ctx test, top, exit_label))
+   | Some test ->
+       let c = tested ctx test in
+       temporaries_dropped ctx;
+       Ir.terminate ctx.ir (Branch (c, top, exit_label))
    | None -> Ir.terminate ctx.ir (Jump top));
   ctx.depth <- ctx.depth - 1;
   Ir.place ctx.ir exit_label ~depth:ctx.depth
@@ -1278,8 +1514,10 @@ and switched ctx discriminant cases =
     | Some ((Value_kind.Integer | Value_kind.Text) as k) -> k
     | _ -> refuse "a `switch` on something other than an integer or a string" (expression_place discriminant)
   in
-  (* The discriminant once, in a variable of its kind; a string's case
+  (* The switch's own scope (a held discriminant: String_counts' Held); the
+     discriminant once, in a variable of its kind; a string's case
      compared by its text (===). *)
+  scope_entered ctx;
   let matched : expression -> Ir.boolean =
     match kind with
     | Value_kind.Text ->
@@ -1291,6 +1529,7 @@ and switched ctx discriminant cases =
         Ir.move ctx.ir d (as_integer ctx (expression ctx discriminant));
         fun test -> Ir.compare ctx.ir Equal d (as_source ctx (expression ctx test))
   in
+  temporaries_dropped ctx;
   let exit_label = Ir.new_label ctx.ir in
   let labels = Long_lists.map (fun _ -> Ir.new_label ctx.ir) cases in
   List.iter2
@@ -1300,19 +1539,31 @@ and switched ctx discriminant cases =
           match Node_kinds.compared_kinds (Some kind) (Node_kinds.arm_kind ctx.facts test) with
           | Compared k when Value_kind.equal k kind ->
               let c = matched test in
+              temporaries_dropped ctx;
               let next = Ir.new_label ctx.ir in
               Ir.terminate ctx.ir (Branch (c, case_label, next));
               Ir.place ctx.ir next ~depth:ctx.depth
-          | Never_equal -> ignore (expression ctx test)
+          | Never_equal ->
+              ignore (expression ctx test);
+              temporaries_dropped ctx
           | Compared _ -> refuse "a case of another kind than its discriminant" (expression_place test))
       | None -> ())
     cases labels;
   let default = List.fold_left2 (fun found (case : case) l -> match found, case.test with None, None -> Some l | _ -> found) None cases labels in
   Ir.terminate ctx.ir (Jump (match default with Some l -> l | None -> exit_label));
-  ctx.loops <- { exit_label; continue_label = None; labels = [] } :: ctx.loops;
-  List.iter2 (fun (case : case) l -> place ctx l; List.iter (statement ctx) case.statements) cases labels;
+  ctx.loops <- { exit_label; continue_label = None; labels = []; scope_depth = List.length ctx.scopes } :: ctx.loops;
+  (* Each case's declarations are its own (LANGUAGE.md): a scope of its
+     own, left as it runs on into the next. *)
+  List.iter2
+    (fun (case : case) l ->
+      place ctx l;
+      scope_entered ctx;
+      List.iter (statement ctx) case.statements;
+      scope_left ctx)
+    cases labels;
   ctx.loops <- List.tl ctx.loops;
-  place ctx exit_label
+  place ctx exit_label;
+  scope_left ctx
 
 (* A program's parts: each function's graph by its label, in written
    order; the entry's graph (the top-level statements, ending in Exit);
@@ -1391,7 +1642,7 @@ let unknown_builtins_refused (statements : statement list) =
       | _ -> ())
     statements
 
-let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) (statements : statement list) : program =
+let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining : Inlining.t) ~(counts : String_counts.t) (statements : statement list) : program =
   unknown_builtins_refused statements;
   let carried = Constant_bindings.carried_table () in
   let functions = Hashtbl.create 16 and globals = Hashtbl.create 16 in
@@ -1437,6 +1688,10 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
       depth = 0;
       place = None;
       proved_items = Program_facts.Node_table.create 8;
+      counts;
+      temporaries = [];
+      scopes = [ [] ];
+      copy_depth = 0;
     }
   in
   let function_graph (binding, (definition : declared_function)) =
@@ -1448,8 +1703,22 @@ let program ~(facts : Program_facts.t) ~(census : Trap_census.census) ~(inlining
         let local = local_of_register (Ir.parameter ctx.ir c i) in
         Hashtbl.replace ctx.locals (Binding.to_int (Binding.nth definition.base i)) local)
       f.parameters;
+    (* A Holding string parameter (String_counts: given an unstable value in
+       the body) takes its unit at the entry, its caller's lent one. *)
+    List.iteri
+      (fun i _ ->
+        let binding = Binding.nth definition.base i in
+        match Hashtbl.find_opt ctx.locals (Binding.to_int binding) with
+        | Some (Reference_local r) when is_holding_text ctx binding ->
+            Ir.text_shared ctx.ir r;
+            held ctx r
+        | _ -> ())
+      f.parameters;
     List.iter (statement ctx) definition.statements;
-    if Ir.is_open ctx.ir then Ir.terminate ctx.ir (Return None);
+    if Ir.is_open ctx.ir then begin
+      scopes_released ctx ~depth:0;
+      Ir.terminate ctx.ir (Return None)
+    end;
     (f.label, Ir.finished ctx.ir)
   in
   let functions_graphs = Long_lists.map function_graph declared in

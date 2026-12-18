@@ -57,7 +57,7 @@ let module_of_read ~file ~exports ~keep ~free_body (read : Kava_program.read) : 
           let passes = Pass_reset.proved_loops read facts escapes scalars in
           let counts =
             String_counts.of_program read facts ~escapes ~in_reset_pass:(Pass_reset.is_in_proved_loop passes) ~scalar_replaced:(Scalar_sites.is_replaced_site scalars)
-              ~owned ~answers:(Value_records.escapes_answers values) ~is_constant_text:Constant_texts.is_constant
+              ~owned ~answers:(Value_records.escapes_answers values) ~is_constant_text:Constant_texts.is_constant ~keeps_slots:true
           in
           Some { escapes; liveness = Liveness.of_program read facts escapes; passes; scalars; owned; counts }
       in
