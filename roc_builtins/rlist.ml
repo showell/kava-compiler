@@ -261,8 +261,6 @@ let fold_left f init t =
 
 let with_capacity (_capacity : int) = empty
 
-let count_if t predicate = fold_left (fun n item -> if predicate item then n + 1 else n) 0 t
-
 let to_array t =
   if t.count = 0 then [||]
   else
@@ -293,8 +291,6 @@ let map_with_index t f =
     out := append !out (f (unsafe_get t i) i)
   done;
   !out
-
-let join_map t f = fold_left (fun out item -> concat out (f item)) empty t
 
 let keep_oks t f =
   fold_left (fun out item -> match f item with Some value -> append out value | None -> out) empty t

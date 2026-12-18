@@ -11,10 +11,6 @@ type utf8_problem =
 type bad_utf8 = { problem : utf8_problem; index : int }
 
 type from_utf8_error = Bad_utf8 of bad_utf8
-type split_first_error = No_delimiter
-
-type split = { before : t; after : t }
-
 let to_utf8 (s : t) =
   let out = ref Rlist.empty in
   String.iter (fun c -> out := Rlist.append !out (Char.code c)) s;
@@ -77,13 +73,6 @@ let rec find s needle from =
   if from + n > String.length s then None
   else if String.sub s from n = needle then Some from
   else find s needle (from + 1)
-
-let split_first (s : t) (delimiter : t) : (split, split_first_error) result =
-  match find s delimiter 0 with
-  | None -> Error No_delimiter
-  | Some at ->
-    let after = at + String.length delimiter in
-    Ok { before = String.sub s 0 at; after = String.sub s after (String.length s - after) }
 
 let split_on (s : t) (separator : t) : t Rlist.t =
   if separator = "" then Rlist.of_list [ s ]

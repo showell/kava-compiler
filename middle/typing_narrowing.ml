@@ -86,8 +86,6 @@ let assigned (statements : Ast.statement list) : Binding.t list =
     statements;
   !found
 
-let assigned_in_expression (code : Ast.expression) = assigned [ Expression code ]
-
 let proves (state : State.t) (test : Ast.expression) : proof =
   if not state.has_unions then nothing
   else

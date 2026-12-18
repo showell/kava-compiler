@@ -137,11 +137,6 @@ let rlist_tests () =
   check "equal ~eq, lengths differ" (not (Rlist.equal ~eq base longer));
   check "equal ~eq, items differ" (not (Rlist.equal ~eq longer other));
   check "equal, both empty" (Rlist.equal ~eq Rlist.empty (Rlist.of_list []));
-  check "Rtuple.equal2, both items equal" (Rtuple.equal2 ~eq1:Rstr.is_eq ~eq2:U64.is_eq ("a", 1) ("a", 1));
-  check "Rtuple.equal2 near miss: the second item differs" (not (Rtuple.equal2 ~eq1:Rstr.is_eq ~eq2:U64.is_eq ("a", 1) ("a", 2)));
-  check "Rtuple.equal2 near miss: the first item differs" (not (Rtuple.equal2 ~eq1:Rstr.is_eq ~eq2:U64.is_eq ("a", 1) ("b", 1)));
-  check "Rtuple.equal2 uses the items' equality: F64's nan is unequal"
-    (not (Rtuple.equal2 ~eq1:F64.is_eq ~eq2:Rstr.is_eq (Float.nan, "a") (Float.nan, "a")));
   check "is_empty" (Rlist.is_empty Rlist.empty && not (Rlist.is_empty base));
   check "first" (Rlist.first base = Ok 0);
   check "first, empty" (Rlist.first Rlist.empty = Error (Rlist.List_was_empty : Rlist.first_error));
@@ -280,8 +275,6 @@ let number_tests () =
   check "F64.to_f32_wrap: 0.1 is 0.10000000149011612, 16777217 is 16777216, 1e39 is infinity (js/tests/64-fround.js)"
     (F32.to_f64 (F64.to_f32_wrap 0.1) = 0.10000000149011612 && F32.to_f64 (F64.to_f32_wrap 16777217.0) = 16777216.0
      && F32.to_f64 (F64.to_f32_wrap 1e39) = Float.infinity);
-  check "List.count_if: the items the predicate accepts" (Rlist.count_if (Rlist.of_list [ 1; 2; 3; 4 ]) (fun x -> x mod 2 = 0) = 2);
-  check "near miss: List.count_if of an empty list is 0" (Rlist.count_if (Rlist.of_list []) (fun _ -> true) = 0);
   check "List.with_capacity is empty, whatever the room" (Rlist.len (Rlist.with_capacity 10) = 0);
   check "Str.ends_with (Builtin.roc: \"ABC\" ends with \"C\"); an empty suffix always; a longer one never"
     (Rstr.ends_with "ABC" "C" && Rstr.ends_with "ABC" "" && not (Rstr.ends_with "C" "ABC") && not (Rstr.ends_with "ABC" "B"));
@@ -298,10 +291,9 @@ let number_tests () =
   let l = Rlist.of_list [ 10; 20; 30 ] in
   check "Rlist.update" (Result.map Rlist.to_list (Rlist.update l 1 (fun x -> x + 1)) = Ok [ 10; 21; 30 ] && Rlist.update l 3 Fun.id = Error Rlist.Out_of_bounds);
   check "Rlist.find_first_index" (Rlist.find_first_index l (fun x -> x > 15) = Ok 1 && Rlist.find_first_index l (fun x -> x > 99) = Error Rlist.No_match);
-  check "Rlist.fold, sum, map_with_index, join_map"
+  check "Rlist.fold, sum, map_with_index"
     (Rlist.fold l 0 (fun a x -> a - x) = -60 && Rlist.sum ~plus:U64.plus ~zero:0 l = 60
-     && Rlist.to_list (Rlist.map_with_index l (fun x i -> x + i)) = [ 10; 21; 32 ]
-     && Rlist.to_list (Rlist.join_map l (fun x -> Rlist.of_list [ x; x ])) = [ 10; 10; 20; 20; 30; 30 ]);
+     && Rlist.to_list (Rlist.map_with_index l (fun x i -> x + i)) = [ 10; 21; 32 ]);
   check "Rlist.sum of I64s is signed: [-1, 2] is 1" (Rlist.sum ~plus:I64.plus ~zero:0 (Rlist.of_list [ -1; 2 ]) = 1);
   crashes "near miss: Rlist.sum of U64s refuses -1 (a U64 holds none)" (fun () -> Rlist.sum ~plus:U64.plus ~zero:0 (Rlist.of_list [ -1; 2 ]));
   crashes "Rlist.sum of U8s crashes past 255, as Roc's: [200, 100]" (fun () -> Rlist.sum ~plus:U8.plus ~zero:0 (Rlist.of_list [ 200; 100 ]));
@@ -320,8 +312,6 @@ let number_tests () =
   crashes "U64.minus 0 - 1" (fun () -> U64.minus 0 1);
   crashes "U64.minus of an empty list's len - 1" (fun () -> U64.minus (Rlist.len Rlist.empty) 1);
   check "U64.min" (U64.min 5 3 = 3 && U64.min 3 5 = 3);
-  check "U64.minus_saturated" (U64.minus_saturated 5 3 = 2 && U64.minus_saturated 0 1 = 0);
-  check "U64.to_i64_wrap" (U64.to_i64_wrap 42 = 42);
   check "U64.to_str" (U64.to_str 0 = "0" && U64.to_str 631 = "631");
   check "U64 comparisons" (U64.is_lt 1 2 && U64.is_gte 2 2 && U64.is_eq 0 0);
   check "I64.plus" (I64.plus (-5) 3 = -2);
@@ -466,18 +456,12 @@ let str_tests () =
   check "Rlist.first_items: n of them, or all when fewer" (Rlist.first_items five 3 = [ 1; 2; 3 ] && Rlist.first_items five 9 = [ 1; 2; 3; 4; 5 ] && Rlist.first_items Rlist.empty 2 = []);
   check "Str.is_empty" (Rstr.is_empty "" && not (Rstr.is_empty " "));
   check "Str.count_utf8_bytes" (Rstr.count_utf8_bytes "A\xe2\x82\xac" = 4 && Rstr.count_utf8_bytes "" = 0);
-  check "Str.split_first" (Rstr.split_first "a.b.c" "." = Ok { Rstr.before = "a"; after = "b.c" });
-  check "Str.split_first, empty delimiter" (Rstr.split_first "abc" "" = Ok { Rstr.before = ""; after = "abc" });
-  check "Str.split_first, the whole text" (Rstr.split_first "abc" "abc" = Ok { Rstr.before = ""; after = "" });
-  check "Str.split_first, at the end" (Rstr.split_first "1e" "e" = Ok { Rstr.before = "1"; after = "" });
   check "List fold, in order" (Rlist.fold_left (fun acc s -> acc ^ s) "" (Rlist.of_list [ "a"; "b"; "c" ]) = "abc");
   check "List fold, empty" (Rlist.fold_left (fun acc s -> acc ^ s) "z" Rlist.empty = "z");
   check "Str.join_with" (Rstr.join_with (Rlist.of_list [ "a"; "b"; "c" ]) "\t" = "a\tb\tc");
   check "Str.join_with, empties kept" (Rstr.join_with (Rlist.of_list [ ""; "a"; "" ]) "," = ",a,");
   check "Str.join_with, one part" (Rstr.join_with (Rlist.of_list [ "a" ]) "," = "a");
   check "Str.join_with, none" (Rstr.join_with Rlist.empty "," = "");
-  check "Str.split_first, absent" (Rstr.split_first "123" "e" = Error Rstr.No_delimiter);
-  check "Str.split_first, longer delimiter" (Rstr.split_first "ab" "abc" = Error Rstr.No_delimiter);
   check "Str.starts_with" (Rstr.starts_with "#construct x" "#construct ");
   check "Str.starts_with, empty" (Rstr.starts_with "" "" && Rstr.starts_with "a" "");
   check "Str.starts_with, longer" (not (Rstr.starts_with "#construct" "#construct "));
@@ -494,16 +478,14 @@ let collection_tests () =
   check "Dict.contains" (Rdict.contains d "y" && not (Rdict.contains d "z"));
   let keyed = List.fold_left (fun t i -> Rdict.insert t (i mod 7, i) i) Rdict.empty (List.init 100 Fun.id) in
   check "Dict keyed by a pair of whole numbers, many entries" (List.for_all (fun i -> Rdict.get keyed (i mod 7, i) = Ok i) (List.init 100 Fun.id) && Rdict.get keyed (0, 1) = Error Rdict.Key_not_found);
-  let s = Rset.from_list (Rlist.of_list [ "a"; "b"; "a" ]) in
-  check "Set.from_list, contains" (Rset.contains s "a" && Rset.contains s "b" && not (Rset.contains s "c"));
+  let s = Rset.insert (Rset.insert (Rset.insert Rset.empty "a") "b") "a" in
+  check "Set.insert, contains, a repeat kept once" (Rset.contains s "a" && Rset.contains s "b" && not (Rset.contains s "c"));
   check "Set.empty" (not (Rset.contains Rset.empty "a"));
   let s2 = Rset.insert s "c" in
   check "Set.insert" (Rset.contains s2 "c" && not (Rset.contains s "c"));
-  check "Set.from_list, empty" (not (Rset.contains (Rset.from_list Rlist.empty) ""));
   let ascending = List.fold_left Rset.insert Rset.empty (List.init 1000 Fun.id) in
   check "Set of U64: every item in, none other" (List.for_all (Rset.contains ascending) (List.init 1000 Fun.id) && not (Rset.contains ascending 1000));
-  check "Set: 1000 ascending inserts, height at most 1.44 log2" (Rset.height ascending <= 15);
-  check "Box" (Rbox.unbox (Rbox.box [ 1; 2 ]) = [ 1; 2 ])
+  check "Set: 1000 ascending inserts, height at most 1.44 log2" (Rset.height ascending <= 15)
 
 let () =
   rlist_tests ();

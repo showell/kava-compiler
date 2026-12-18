@@ -31,7 +31,6 @@ let moved_back_least = 2 * dist_inc
 
 let primes = [| 0xa0761d6478bd642fL; 0xe7037ed1a0b428dbL; 0x8ebc6af09c88c6e3L; 0x589965cc75374cc3L; 0x1d8e4e27c47d124fL |]
 let text_domain = 0x10
-let whole_domain = 0x0a
 
 let frame_bytes = 9
 

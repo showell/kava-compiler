@@ -8,9 +8,6 @@ let minus a b = if b > a then Crash.crash "U64.minus: the answer is below 0" els
 let min (a : t) b = if a < b then a else b
 
 let div_trunc_by a b = if b = 0 then Crash.crash "U64.div_trunc_by: division by zero" else a / b
-let minus_saturated a b = if b > a then 0 else a - b
-
-let to_i64_wrap (a : t) = a
 
 let is_eq (a : t) b = a = b
 let is_lt (a : t) b = a < b

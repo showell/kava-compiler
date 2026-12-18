@@ -13,7 +13,6 @@ val joined : facts -> facts -> facts
 val killed : facts -> Binding.t -> facts
 
 val assigned : Ast.statement list -> Binding.t list
-val assigned_in_expression : Ast.expression -> Binding.t list
 
 val closure_written : Ast.statement list -> (Binding.t, unit) Hashtbl.t
 

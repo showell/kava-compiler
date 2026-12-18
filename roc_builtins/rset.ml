@@ -35,8 +35,3 @@ let rec contains (t : 'a t) item =
   | Node n ->
     let c = compare item n.item in
     c = 0 || contains (if c < 0 then n.left else n.right) item
-
-let from_list items =
-  let out = ref Empty in
-  Rlist.iter items (fun item -> out := insert !out item);
-  !out
