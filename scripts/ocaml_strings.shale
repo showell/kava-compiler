@@ -1,20 +1,13 @@
--- scripts/ocaml_comments.shale: a library (use("./ocaml_comments.shale")),
--- not a script to run: OCaml text read as OCaml's lexer reads its comments,
--- strings, quoted strings ({|...|}, {id|...|id}) and character literals. scripts/fault_texts.shale,
--- scripts/name_lint.shale, scripts/stack_safe_lint.shale and
--- scripts/scan_in_walk_lint.shale share it, so
--- each gate skips the same comments.
+-- scripts/ocaml_strings.shale: a library (use("./ocaml_strings.shale")),
+-- not a script to run: OCaml text's strings, quoted strings ({|...|},
+-- {id|...|id}) and character literals, read as OCaml's lexer reads them.
+-- scripts/stack_safe_lint.shale, scripts/scan_in_walk_lint.shale and
+-- scripts/fault_texts.shale share it. The OCaml holds no comment
+-- (scripts/no_comments_lint.shale), so none is read here.
 
 -- The searches here are re_find from a place, never find: find(s, t, from)
 -- is charged for the whole rest of [s] wherever it stops, re_find only up
 -- to its match, so a scan that jumps from place to place stays linear.
-
--- What a scan stops at outside comments: a string, a character literal, a
--- quoted string or a comment's start.
-const STOPS_IN_CODE = "[\"'{]|\\(\\*"
--- What a scan stops at inside a comment: those, a comment's end, and a
--- newline (each kept, so each line keeps its number).
-const STOPS_IN_COMMENT = "[\"'{\n]|\\(\\*|\\*\\)"
 
 -- The position of [pattern]'s first match in [text] at or after [from]
 -- (1 to #text + 1), or nil.
@@ -78,69 +71,7 @@ function quoted_string_close(text, i)
   return close + #m.groups[1] + 1
 end
 
--- [text] with each comment (nested ones too) blanked, its newlines kept, so
--- each line keeps its number; strings kept whole. Read as OCaml's lexer
--- reads it: a string or a quoted string (`{|...|}`) inside a comment is a
--- string, so a `*)` in it closes nothing, a `(*` inside either outside a
--- comment opens none, and a character literal such as '"' starts no string.
-function without_comments(text)
-  local kept = {}
-  local n = #text
-  local depth = 0
-  local i = 1
-  local start = 1
-  while i <= n do
-    -- Jump to the next place a branch below can act on; code between is
-    -- kept as it is, a comment's text between holds no newline.
-    local stops = STOPS_IN_CODE
-    if depth > 0 then stops = STOPS_IN_COMMENT end
-    local jump = next_match_at(text, stops, i)
-    if jump == nil then jump = n + 1 end
-    i = jump
-    local c = sub(text, i, i)
-    local two = sub(text, i, i + 1)
-    local tick_close = nil
-    if c == "'" then tick_close = char_literal_close(text, i) end
-    local brace_close = nil
-    if c == "{" then brace_close = quoted_string_close(text, i) end
-    if i > n then
-      i = n + 1
-    elseif c == "\"" then
-      local close = string_close(text, i)
-      if depth > 0 then
-        for k = 1, newline_count(text, i + 1, close) do push(kept, "\n") end
-      end
-      i = close + 1
-      if depth > 0 then start = i end
-    elseif tick_close ~= nil then
-      i = tick_close + 1
-      if depth > 0 then start = i end
-    elseif brace_close ~= nil then
-      if depth > 0 then
-        for k = 1, newline_count(text, i, brace_close) do push(kept, "\n") end
-        start = brace_close + 1
-      end
-      i = brace_close + 1
-    elseif two == "(*" then
-      if depth == 0 then push(kept, sub(text, start, i - 1)) end
-      depth = depth + 1
-      i = i + 2
-      start = i
-    elseif two == "*)" and depth > 0 then
-      depth = depth - 1
-      i = i + 2
-      start = i
-    else
-      if depth > 0 and c == "\n" then push(kept, "\n") end
-      i = i + 1
-      if depth > 0 then start = i end
-    end
-  end
-  if depth == 0 then push(kept, sub(text, start)) end
-  return join(kept, "")
-end
-
--- [text] (comments already blanked) with each string, quoted string and
+-- [text] with each string, quoted string and
 -- character literal blanked to `""` or `' '`, its newlines kept.
 function without_strings(text)
   local kept = {}

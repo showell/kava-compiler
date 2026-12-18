@@ -69,8 +69,8 @@ function allowed()
   }
 end
 
--- char_literal_close and without_comments, shared with name_lint.shale.
-use("./ocaml_comments.shale")
+-- char_literal_close and quoted_string_close, shared with the lints.
+use("./ocaml_strings.shale")
 
 -- An OCaml string literal's text: its escapes read.
 function unescaped(raw)
@@ -167,14 +167,14 @@ function parameters(head)
   return params
 end
 
--- Every binding of front_end/*.ml, comments left out: {file, name, params,
+-- Every binding of front_end/*.ml: {file, name, params,
 -- body}, the body being the rest of its line and the lines indented
 -- deeper than it after it.
 function bindings()
   local found = {}
   local files = sort(lines(trim(must(run({"git", "ls-files", "front_end/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
   for p in files do
-    local ls = lines(without_comments(read(p)))
+    local ls = lines(read(p))
     for i = 1, #ls do
       local m = re_find(ls[i], "^(\\s*)(?:let|and)(?: rec)? ([a-z_][\\w']*)(.*)$")
       if m ~= nil then
@@ -277,7 +277,7 @@ function declared_faults(triggers)
   local seen = {}
   local files = sort(lines(trim(must(run({"git", "ls-files", "front_end/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
   for p in files do
-    local ls = lines(without_comments(read(p)))
+    local ls = lines(read(p))
     local current = ""
     -- "line:column" of each literal a read text's `^` joined on.
     local joined = {}

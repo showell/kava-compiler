@@ -16,9 +16,9 @@
 -- check. This lint refuses the class in every .ml under front_end/,
 -- middle/, lowering_facts/, wasm/ and x86/ (subfolders included).
 --
--- What it reads, exactly: each file with its comments, strings and
--- character literals blanked (ocaml_comments.shale, as the stack-safe lint
--- reads them). A scan is List.<name> for the names in SCANS (length, nth,
+-- What it reads, exactly: each file with its strings and character
+-- literals blanked (ocaml_strings.shale, as the stack-safe lint reads
+-- them). A scan is List.<name> for the names in SCANS (length, nth,
 -- mem, assoc, exists, find and their _opt, q and for_all kin); Long_lists
 -- has none of them. Its list is what is piped into it (xs |> List.length),
 -- what follows an @@, or else its last argument (nth's, its first). A walk
@@ -88,7 +88,7 @@
 -- It prints `ok   scan-in-walk lint: ...`, or each hit and fails.
 
 const WHO = "scripts/scan_in_walk_lint.shale"
-use("./ocaml_comments.shale")
+use("./ocaml_strings.shale")
 const FOLDERS = {"front_end", "middle", "lowering_facts", "wasm", "x86"}
 -- The scans: List.<name>, as a pattern for the text after the dot.
 const SCANS = "^(length|nth|nth_opt|mem|memq|assoc|assoc_opt|assq|assq_opt|mem_assoc|mem_assq|exists|for_all|find|find_opt|find_map|find_all|find_index|find_mapi)([^A-Za-z0-9_']|$)"
@@ -463,8 +463,7 @@ function matching_done(text, open)
   return nil
 end
 
--- The places of the refused scans in [text] (comments and strings
--- blanked): "at<position>" -> the scanned list as written.
+-- The places of the refused scans in [text] (strings blanked): "at<position>" -> the scanned list as written.
 function refused_places(text)
   local places = {}
   local aliases = aliases_of(text)
@@ -649,7 +648,7 @@ end
 -- each entry of [allow] they use is set in [used].
 function unallowed(path, source, allow, used)
   local found = {}
-  local text = without_strings(without_comments(source))
+  local text = without_strings(source)
   local refused = refused_places(text)
   local places = {}
   local lists = {}

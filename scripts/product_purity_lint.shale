@@ -15,8 +15,7 @@
 -- - Every dune file under those folders (subfolders included): each name
 --   in its `(libraries ...)` must be in LIBRARIES, so unix, threads or any
 --   library that reaches the system can't arrive by a dune edit.
--- - Every .ml under them, its comments blanked (scripts/ocaml_comments.shale,
---   as the other lints read them): no `Sys` as a word at all (`Sys.`,
+-- - Every .ml under them: no `Sys` as a word at all (`Sys.`,
 --   `open Sys`, `module S = Sys`), so Stdlib's Sys.command can't be
 --   reached by another name. The allowed uses of Sys are none.
 --
@@ -25,7 +24,6 @@
 -- prints `ok   product-purity lint: ...`, or each hit and fails.
 
 const WHO = "scripts/product_purity_lint.shale"
-use("./ocaml_comments.shale")
 const FOLDERS = {"x86", "lowering_facts", "stop_texts", "number_table"}
 -- The libraries the product's code under FOLDERS may link: the front end,
 -- the middle, the lowering's facts, x86's own encoder, kava's stop texts
@@ -60,7 +58,7 @@ function main()
     if not is_dir(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
     for path in sort(glob(folder .. "/**/dune")) do
       dunes = dunes + 1
-      for name in libraries_named(without_comments(read(path))) do
+      for name in libraries_named(read(path)) do
         if not contains_item(LIBRARIES, name) then push(found, path .. ": links " .. name .. ", which LIBRARIES doesn't allow") end
       end
     end
@@ -69,7 +67,7 @@ function main()
     for path in paths do
       files = files + 1
       local number = 0
-      for l in lines(without_comments(read(path))) do
+      for l in lines(read(path)) do
         number = number + 1
         if re_find(l, "(^|[^A-Za-z0-9_'.])Sys([^A-Za-z0-9_']|$)") ~= nil then push(found, path .. ":" .. number .. ": " .. trim(l) .. " (Sys)") end
       end
