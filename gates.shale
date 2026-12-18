@@ -28,7 +28,8 @@
 -- its drivers, to the `.out`, `.counts` (both schedules) and `.log`
 -- oracles end to end (checks/compare_vm.ml), and runs the linear-time
 -- tripwires, and builds and runs the compares for the browser's two
--- targets (scripts/browser_targets.shale). Every line is hand-written OCaml since the middle's step 5
+-- targets (scripts/browser_targets.shale), and builds and checks the
+-- playground (scripts/build_playground.shale). Every line is hand-written OCaml since the middle's step 5
 -- deleted the transpiler and generated/. Any failing stops the run, but
 -- for gate 3's held lines (READER, STRIP and the rest; gates_derived.shale
 -- builds the ones that follow from the oracles, WASM RUNS among them): one
@@ -636,6 +637,22 @@ function gate_three(misses)
   local browser_said = {}
   for h in re_lines(browser.out, "^ok   ") do push(browser_said, "ok   3 " .. sub(h.text, 6)) end
   print(join(browser_said, "\n") .. " (" .. browser.ms .. " ms in all)")
+  -- The playground (scripts/build_playground.shale): the page's VM built by
+  -- wasm_of_ocaml and assembled, every sample run as the page runs it and
+  -- held to js-vm's output or js-canvas's golden, the page itself driven,
+  -- and its boot checked, a broken wasm's loud failure too. In the gates
+  -- since 12-18 (Steve: "yes, add build_playground to the gates"): its
+  -- check had failed unseen since 12-14 while only a person ran it. A few
+  -- seconds, its build folder kept between runs. Its bound is past the
+  -- script's own (a 580 s build and two node runs).
+  local playground = run({"shale", "scripts/build_playground.shale"}, {timeout_ms = 1200000, tail = 40})
+  local samples = re_find(playground.out, "check: \\d+ of \\d+ samples match[^\n]*")
+  local boots = re_find(playground.out, "check_boot: [^\n]*")
+  if playground.ended ~= "exit" or playground.code ~= 0 or samples == nil or boots == nil then
+    print(playground.out)
+    fail(WHO .. ": 3 playground failed")
+  end
+  print("ok   3 playground: " .. sub(samples.text, 8) .. "; " .. sub(boots.text, 13) .. " (" .. playground.ms .. " ms)")
   -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
   -- checks/linear_time/): each probe at N, 2N and 4N, held by the
   -- quadratic term of the instructions the VM executes, counted by
