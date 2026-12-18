@@ -834,31 +834,116 @@ let join =
       i Ret;
     ]
 
+(* rt.utf8_step: the UTF-8 sequence at rsi (its first byte not NUL) read
+   by the WHATWG decoder node uses for argv: in rax its bytes, in rdx its
+   UTF-16 units (1, or 2 past U+FFFF); a sequence that is not well formed
+   gives rdx 0 and in rax its maximal subpart (1 to 3 bytes), which one
+   U+FFFD replaces. The NUL fails every continuation byte's range, so no
+   read passes it. Spoils rax, rdx. *)
+let utf8_step =
+  let l s = "rt.utf8_step." ^ s in
+  let second lo hi =
+      [
+        i (Load_byte (Rdx, at ~displacement:1l Rsi));
+        i (Alu_ri (Sub, Rdx, lo));
+        i (Alu_ri (Cmp, Rdx, Int32.sub hi lo));
+        i (Jcc (A, l "bad1"));
+      ]
+  in
+  let continuation k =
+      [
+        i (Load_byte (Rdx, at ~displacement:(Int32.of_int k) Rsi));
+        i (Alu_ri (And, Rdx, 0xC0l));
+        i (Alu_ri (Cmp, Rdx, 0x80l));
+        i (Jcc (Ne, l ("bad" ^ string_of_int k)));
+      ]
+  in
+  let valid bytes units = [ i (Mov_r32_imm (Rax, bytes)); i (Mov_r32_imm (Rdx, units)); i Ret ] in
+  let bad k = Assembly.[ Label (l ("bad" ^ string_of_int k)); i (Mov_r32_imm (Rax, Int32.of_int k)); i (Alu32_rr (Xor, Rdx, Rdx)); i Ret ] in
+  List.concat_map Fun.id
+    [
+      Assembly.
+        [
+          Function "rt.utf8_step";
+          i (Load_byte (Rax, at Rsi));
+          i (Alu_ri (Cmp, Rax, 0x80l));
+          i (Jcc (B, l "one"));
+          i (Alu_ri (Cmp, Rax, 0xC2l));
+          i (Jcc (B, l "bad1"));
+          i (Alu_ri (Cmp, Rax, 0xE0l));
+          i (Jcc (B, l "two"));
+          i (Alu_ri (Cmp, Rax, 0xF0l));
+          i (Jcc (B, l "three"));
+          i (Alu_ri (Cmp, Rax, 0xF5l));
+          i (Jcc (Ae, l "bad1"));
+          i (Alu_ri (Cmp, Rax, 0xF0l));
+          i (Jcc (E, l "four_f0"));
+          i (Alu_ri (Cmp, Rax, 0xF4l));
+          i (Jcc (E, l "four_f4"));
+        ];
+      second 0x80l 0xBFl;
+      Assembly.[ i (Jmp (l "four_rest")); Label (l "four_f0") ];
+      second 0x90l 0xBFl;
+      Assembly.[ i (Jmp (l "four_rest")); Label (l "four_f4") ];
+      second 0x80l 0x8Fl;
+      [ Assembly.Label (l "four_rest") ];
+      continuation 2;
+      continuation 3;
+      valid 4l 2l;
+      Assembly.
+        [
+          Label (l "three");
+          i (Alu_ri (Cmp, Rax, 0xE0l));
+          i (Jcc (E, l "three_e0"));
+          i (Alu_ri (Cmp, Rax, 0xEDl));
+          i (Jcc (E, l "three_ed"));
+        ];
+      second 0x80l 0xBFl;
+      Assembly.[ i (Jmp (l "three_rest")); Label (l "three_e0") ];
+      second 0xA0l 0xBFl;
+      Assembly.[ i (Jmp (l "three_rest")); Label (l "three_ed") ];
+      second 0x80l 0x9Fl;
+      [ Assembly.Label (l "three_rest") ];
+      continuation 2;
+      valid 3l 1l;
+      [ Assembly.Label (l "two") ];
+      second 0x80l 0xBFl;
+      valid 2l 1l;
+      [ Assembly.Label (l "one") ];
+      valid 1l 1l;
+      bad 1;
+      bad 2;
+      bad 3;
+    ]
+
 (* rt.c_string: a new string of the NUL-ended bytes at rdi (none when rdi
-   is 0), its UTF-16 units counted (one a code point, two past U+FFFF), in
-   rax. SysV. *)
+   is 0), read as node reads argv: each sequence that is not well-formed
+   UTF-8 (rt.utf8_step) becomes U+FFFD, so the units counted are the units
+   the bytes hold, in rax. SysV. *)
 let c_string =
   let l s = "rt.c_string." ^ s in
   Assembly.
     [
       Function "rt.c_string";
       i (Mov_rr (R10, Rdi));
+      i (Mov_rr (Rsi, Rdi));
       i (Alu32_rr (Xor, Rcx, Rcx));
       i (Alu32_rr (Xor, R11, R11));
       i (Test_rr (R10, R10));
       i (Jcc (E, l "counted"));
       Label (l "count");
-      i (Load_byte (Rax, Memory { base = Some R10; index = Some (Rcx, 1); displacement = 0l }));
+      i (Load_byte (Rax, at Rsi));
       i (Test_rr (Rax, Rax));
       i (Jcc (E, l "counted"));
-      i (Alu_ri (Add, Rcx, 1l));
-      i (Mov_rr (Rdx, Rax));
-      i (Alu_ri (And, Rdx, 0xC0l));
-      i (Alu_ri (Cmp, Rdx, 0x80l));
-      i (Jcc (E, l "count"));
-      i (Alu_ri (Add, R11, 1l));
-      i (Alu_ri (Cmp, Rax, 0xF0l));
-      i (Jcc (B, l "count"));
+      i (Call "rt.utf8_step");
+      i (Alu_rr (Add, Rsi, Rax));
+      i (Test_rr (Rdx, Rdx));
+      i (Jcc (E, l "count_bad"));
+      i (Alu_rr (Add, Rcx, Rax));
+      i (Alu_rr (Add, R11, Rdx));
+      i (Jmp (l "count"));
+      Label (l "count_bad");
+      i (Alu_ri (Add, Rcx, 3l));
       i (Alu_ri (Add, R11, 1l));
       i (Jmp (l "count"));
       Label (l "counted");
@@ -874,7 +959,29 @@ let c_string =
       i (Mov_rr (R9, Rax));
       i (Lea (Rdi, at ~displacement:16l Rax));
       i (Mov_rr (Rsi, R10));
+      i (Test_rr (R10, R10));
+      i (Jcc (E, l "copied"));
+      Label (l "copy");
+      i (Load_byte (Rax, at Rsi));
+      i (Test_rr (Rax, Rax));
+      i (Jcc (E, l "copied"));
+      i (Call "rt.utf8_step");
+      i (Test_rr (Rdx, Rdx));
+      i (Jcc (E, l "copy_bad"));
+      i (Mov_rr (Rcx, Rax));
       i (Call "rt.copy_bytes");
+      i (Jmp (l "copy"));
+      Label (l "copy_bad");
+      i (Alu_rr (Add, Rsi, Rax));
+      i (Mov_r32_imm (Rdx, 0xEFl));
+      i (Store_byte (at Rdi, Rdx));
+      i (Mov_r32_imm (Rdx, 0xBFl));
+      i (Store_byte (at ~displacement:1l Rdi, Rdx));
+      i (Mov_r32_imm (Rdx, 0xBDl));
+      i (Store_byte (at ~displacement:2l Rdi, Rdx));
+      i (Alu_ri (Add, Rdi, 3l));
+      i (Jmp (l "copy"));
+      Label (l "copied");
       i (Mov_rr (Rax, R9));
       i Ret;
     ]
@@ -1083,7 +1190,7 @@ let routines ?(heap_cap = heap_cap) () =
   List.concat_map Fun.id
     [
       write_all; flush; write_text; print_i64; print_boolean; print_string; exit_routine; trap; guard; overflow; heap_init heap_cap; allocate;
-      copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; c_string; arguments;
+      copy_bytes; concat; integer_text; boolean_text; strings_equal; string_order; array_new; array_push; join; utf8_step; c_string; arguments;
       trap_value; number_of_text; slice;
       out_of_memory;
     ]

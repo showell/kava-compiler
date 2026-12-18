@@ -96,6 +96,16 @@ let () =
   check "near miss: fifteen digits read, sixteen stop" (String.concat "|" (List.map said [ [ "123456789012345" ]; [ "1234567890123456" ] ])) ("kava: toI32 of 123456789012345 traps: no i32 holds it (plant.kava, line 2, column 42)\n[exit 1]|" ^ Stop_texts.number_of_text ^ "\n[exit 1]");
   check "a string's slice" (ran "function main(): void {\n  const s: string = \"hello world\";\n  const n: i64 = s.length;\n  console.log(s.slice(0, 5), s.slice(6, n), s.slice(-5, n), s.slice(3, 1) + \"|\", s.slice(-100, 100));\n  const u: string = \"aé😀b\";\n  const m: i64 = u.length;\n  console.log(u.slice(0, 2), u.slice(2, 4), u.slice(1, m), u.slice(4, 5), u.slice(m - 1, m));\n  const digits: string = \"354224848179261915075\";\n  const d: i64 = digits.length;\n  console.log(digits.slice(d - 12, d), digits.slice(0, 20));\n  console.log(u.slice(0, 3));\n}\nmain();\n")
     ("hello world world | hello world\naé 😀 é😀b b b\n179261915075 35422484817926191507\n" ^ Stop_texts.slice_inside_pair ^ "\n[exit 1]")
+;
+  (* argv's bytes read as node reads them: each sequence that is not
+     well-formed UTF-8 becomes one U+FFFD per maximal subpart (a lone lead,
+     a cut 4-byte sequence, a surrogate's three bytes, an overlong pair), so
+     a slice never walks past the string's bytes (the step-6 review). *)
+  let shown = ran ~arguments:[ "\xf0"; "a\xf0\x9f\x98"; "\xed\xa0\x80"; "\xc0\xaf"; "\xe2\x82x"; "\xf0\x9f\x98\x80\xc3\xa9" ]
+    "const a: string[] = process.argv;\nfor (let k: i64 = 2; k < a.length; k++) {\n  const s: string = a[k];\n  console.log(s.length, s, s.slice(0, 2) + \"|\");\n}\n" in
+  let r = "\xef\xbf\xbd" in
+  check "argv that is not UTF-8: one U+FFFD per maximal subpart" shown
+    (String.concat "" [ "1 "; r; " "; r; "|\n"; "2 a"; r; " a"; r; "|\n"; "3 "; r; r; r; " "; r; r; "|\n"; "2 "; r; r; " "; r; r; "|\n"; "2 "; r; "x "; r; "x|\n"; "3 😀é 😀|\n"; "[exit 0]" ])
 
 let () =
   check "every boolean producer, through === with true and false"
