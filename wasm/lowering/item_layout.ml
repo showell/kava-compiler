@@ -38,6 +38,14 @@ let of_item (shape : Kava_types.shape) : t option =
   | Text | Array_of _ | Record _ -> Some Values
   | Big | Instance _ | Map_of _ | Set_of _ | Union _ -> None
 
+(* Whether wasm lays out an array of these items for Loop_spans' fast copy
+   (its ~lays_out): every item kind but a Map or a Set, which no array of
+   wasm's holds yet; a union's items are Inline_layout's. wasm's own answer,
+   as it was in Loop_spans before the item layouts became a backend's
+   parameter (the X0/X1 review's owed item 6). *)
+let is_laid_out (item : Kava_types.shape) : bool =
+  match Value_kind.of_shape item with Some (Map _ | Set _) | None -> false | Some _ -> true
+
 (* The kind code in its block's header (Arrays_runtime's codes). *)
 let code = function
   | Doubles | Integer_doubles -> Arrays_runtime.numbers_code

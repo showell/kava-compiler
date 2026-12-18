@@ -3415,7 +3415,7 @@ and switched ctx discriminant cases =
    fast copy (it is innermost), nor for a loop Pass_reset marks. *)
 and loop ctx s ~labels ~test_first ~body ~update ~test_after =
   let pass_proved = match ctx.shared.frees with Some frees -> Pass_reset.is_proved frees.passes s | None -> false in
-  match if Program_facts.Node_table.length ctx.proved_items = 0 && not pass_proved then Loop_spans.of_loop ctx.shared.facts s else None with
+  match if Program_facts.Node_table.length ctx.proved_items = 0 && not pass_proved then Loop_spans.of_loop ~lays_out:Item_layout.is_laid_out ctx.shared.facts s else None with
   | None -> loop_placed ctx s ~labels ~test_first ~body ~update ~test_after
   | Some plan ->
       place_read ctx (place_of_binding ctx plan.index);

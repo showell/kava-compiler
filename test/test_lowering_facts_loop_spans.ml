@@ -30,7 +30,7 @@ let verdicts text =
         (function
           | Tree_nodes.A_statement ((Ast.While _ | Ast.For _) as s) ->
               let verdict =
-                match Loop_spans.of_loop facts s with
+                match Loop_spans.of_loop ~lays_out:(fun _ -> true) facts s with
                 | None -> "kept"
                 | Some plan -> Printf.sprintf "versioned: %d arrays, %d accesses" (List.length plan.arrays) (List.length plan.accesses)
               in
@@ -68,7 +68,7 @@ let twin_reads text =
       let b_name = first (function Tree_nodes.An_expression (Ast.Name ("b", _, _) as e) -> Some e | _ -> None) in
       let twin = match a_read with Ast.Index r -> Ast.Index { r with receiver = b_name } | _ -> a_read in
       let body = Ast.Block_statement { statements = [ loop.body; Ast.Expression twin ]; scope = None; captures = false } in
-      (match Loop_spans.of_loop facts (Ast.For { loop with body }) with
+      (match Loop_spans.of_loop ~lays_out:(fun _ -> true) facts (Ast.For { loop with body }) with
        | None -> "kept"
        | Some plan ->
            let table = Program_facts.Node_table.create 4 in

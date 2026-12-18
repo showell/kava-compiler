@@ -43,19 +43,20 @@ let named = Stepped_loops.named
 
 let is_index i e : bool = Stepped_loops.is_index i e
 
-let is_whole_array facts binding : bool =
-  match Program_facts.binding_kind facts binding with
-  | Some (Value_kind.Array item) -> (
-      (* An array of Maps or of Sets has no item layout in any backend yet. *)
-      match Value_kind.of_shape item with Some (Map _ | Set _) | None -> false | Some _ -> true)
-  | _ -> false
+(* An array whose items the backend lays out ([lays_out], the backend's
+   own answer: an encoding, never this module's). *)
+let is_whole_array ~lays_out facts binding : bool =
+  match Program_facts.binding_kind facts binding with Some (Value_kind.Array item) -> lays_out item | _ -> false
 
 let is_integer facts binding : bool = Program_facts.binding_kind facts binding = Some Value_kind.Integer
 
 exception Kept
 
-(* The plan of loop [s], or None when it keeps its checks. *)
-let of_loop (facts : Program_facts.t) (s : statement) : t option =
+(* The plan of loop [s], or None when it keeps its checks; [lays_out] says
+   which items' arrays (by the items' type) the backend lays out (the X0/X1 review's owed item
+   6: a backend's encoding is its own, so it is a parameter, as Inlining's
+   limits are). *)
+let of_loop ~(lays_out : Kava_types.shape -> bool) (facts : Program_facts.t) (s : statement) : t option =
   match Stepped_loops.of_loop s with
   | Some { index = i; bound = Below; direction = Up; limit; walked; _ } -> (
       let written = Program_facts.Binding_table.create 8 in
@@ -80,12 +81,12 @@ let of_loop (facts : Program_facts.t) (s : statement) : t option =
           | Number (f, _, _) -> Float.is_integer f
           | Name (_, Local { binding; _ }, _) -> steady binding && is_integer facts binding
           | Member { receiver; key = "length"; _ } -> (
-              match named receiver with Some x -> steady x && is_whole_array facts x | None -> false)
+              match named receiver with Some x -> steady x && is_whole_array ~lays_out facts x | None -> false)
           | _ -> false
         in
         (* A store into an array the loop writes is not proved, and could
            append: the loop keeps its checks. A read of one stays checked. *)
-        let inside a = steady a && is_whole_array facts a in
+        let inside a = steady a && is_whole_array ~lays_out facts a in
         if List.exists (fun (_, a, is_store) -> is_store && not (inside a)) !accesses then raise Kept;
         let proved = List.filter_map (fun (access, a, _) -> if inside a then Some (access, a) else None) !accesses in
         if not limit_steady || not (is_integer facts i) || proved = [] then None
